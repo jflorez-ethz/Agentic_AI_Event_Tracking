@@ -176,6 +176,9 @@ def main(argv=None):
         f"treatment {spread([round(c, 2) for c in out['cost_usd']['treatment']])}.", "",
         f"**Decision rule:** keep R1+R3 only if S1–S5 all hold. Result: **{'keep' if out['kept'] else 'do not keep (or rerun failed runs)'}**.",
     ]
+    manifest = json.loads((args.set_dir / "manifest.json").read_text()) if (args.set_dir / "manifest.json").exists() else {}
+    if manifest.get("smoke"):
+        lines[2:2] = ["**Smoke test, not P1:** it checks that the runs, traces and scorer work; S1–S5 here mean nothing.", ""]
     (args.set_dir / "P1_RESULTS.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0 if out["kept"] else 1

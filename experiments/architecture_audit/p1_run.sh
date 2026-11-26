@@ -6,14 +6,22 @@
 # Writes experiments/p1_runs/<time>-<commit>/r<k>/<arm>/<Video>/{run/,meta.json,stdout.log,stderr.log}.
 # Score afterwards (no model call): .venv/bin/python experiments/architecture_audit/p1_score.py <that folder>
 # Dry run (no key, no call, nothing written): P1_DRY_RUN=1 experiments/architecture_audit/p1_run.sh
+# Smoke test (PAID, ~$0.40, 2 runs): P1_VIDEOS=LeftBag P1_REPEATS=1 experiments/architecture_audit/p1_run.sh
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 die() { echo "ERROR: $*" >&2; exit 1; }
 [ -n "${P1_DRY_RUN:-}${GEMINI_API_KEY:-}${GOOGLE_API_KEY:-}" ] || die "GEMINI_API_KEY or GOOGLE_API_KEY is missing (read -rs GEMINI_API_KEY; export GEMINI_API_KEY)"
-git diff --quiet HEAD -- src pyproject.toml experiments/architecture_audit/p1_rules.json \
-  experiments/architecture_audit/p1_rules_correction_1.json || die "uncommitted changes in src/, pyproject.toml or the P1 rules"
+# The whole tree must match HEAD (tracked and untracked files), except the uncommitted image study and
+# the P1 output folders themselves. The commit is recorded in manifest.json and in every run's meta.json.
+DIRTY=$(git status --porcelain --untracked-files=all | grep -vE '^.. "?experiments/(image_input_study|p1_runs)/' || true)
+[ -z "$DIRTY" ] || die "the tree differs from HEAD $(git rev-parse --short HEAD); commit or remove:
+$DIRTY"
 REPEATS=$(.venv/bin/python -c "import json; print(json.load(open('experiments/architecture_audit/p1_rules.json'))['repeats'])")
+# Smoke test only (not P1): P1_VIDEOS="LeftBag" P1_REPEATS=1 limits the set; its folder is named smoke-*.
+VIDEOS=${P1_VIDEOS:-}
+PREFIX=""
+if [ -n "$VIDEOS" ] || [ -n "${P1_REPEATS:-}" ]; then PREFIX="smoke-"; REPEATS=${P1_REPEATS:-$REPEATS}; fi
 
 # The 16 archived runs, their source videos (SHA-256 checked against the archived analysis).
 mapfile -t JOBS < <(.venv/bin/python - <<'EOF'
@@ -30,14 +38,19 @@ for listing in ("experiments/kpi/runs.txt", "experiments/kpi/runs_heldout.txt"):
 EOF
 )
 [ "${#JOBS[@]}" -eq 16 ] || die "expected 16 archived runs, found ${#JOBS[@]}"
+if [ -n "$VIDEOS" ]; then
+  mapfile -t JOBS < <(printf '%s\n' "${JOBS[@]}" | awk -F'\t' -v keep=" $VIDEOS " 'index(keep, " " $1 " ")')
+  [ "${#JOBS[@]}" -gt 0 ] || die "P1_VIDEOS=$VIDEOS matches none of the 16 archived runs"
+fi
 
-SET_DIR="experiments/p1_runs/$(date +%Y%m%dT%H%M%S)-$(git rev-parse --short HEAD)"
-if [ -n "${P1_DRY_RUN:-}" ]; then SET_DIR=$(mktemp -d); fi
+SET_DIR="experiments/p1_runs/${PREFIX}$(date +%Y%m%dT%H%M%S)-$(git rev-parse --short HEAD)"
+if [ -n "${P1_DRY_RUN:-}" ]; then SET_DIR=$(mktemp -d); trap 'rm -rf "$SET_DIR"' EXIT; fi
 mkdir -p "$SET_DIR"
 cat > "$SET_DIR/manifest.json" <<EOF
 {"commit": "$(git rev-parse HEAD)", "src_tree": "$(git rev-parse HEAD:src)", "started": "$(date -Is)",
  "rules": "experiments/architecture_audit/p1_rules.json", "correction": "experiments/architecture_audit/p1_rules_correction_1.json",
- "repeats": $REPEATS, "arms": {"baseline": "legacy", "treatment": "level_first"}}
+ "repeats": $REPEATS, "videos": "${VIDEOS:-all 16}", "smoke": $([ -n "$PREFIX" ] && echo true || echo false),
+ "arms": {"baseline": "legacy", "treatment": "level_first"}}
 EOF
 export SET_DIR COMMIT="$(git rev-parse HEAD)"
 
