@@ -13,6 +13,7 @@ from .gemini import DEFAULT_MODEL, GeminiAdapter, USAGE_FIELDS, completion_diagn
 from .evidence import CorroborationRequired, assess_correspondence, tool_coverage
 from .observation import FrameReference
 from .relations import validate_review
+from .review import WATCH_LEVEL
 from .video import _frame, _id, _select
 from .workflow import _ACTION_LABELS, RELATIONAL_TASK_CATEGORY, _event_label, _time, Citation, RelationalFinding, Budget, Decision, DIRECT_PERSON_LABELS, ENTRY_REFINEMENT_LABELS, EVENT_LABELS, PRIORITY_LABELS, ROUTINE_LABELS, VISUAL_TRANSITION_LABELS, Event, ReportingAgent, _overlaps
 
@@ -655,6 +656,48 @@ def additional_frame_indices(video, interval, step_ms, known):
     return additional
 
 
+# ---------- level_first routing (experiments/architecture_audit/p1_rules.json) ----------
+
+OFFSET_GRID_US = 250_000  # R3: a 500 ms grid shifted by 250 ms reaches the frames between earlier samples
+_KIND_RANK = {"claim": 0, "suspicion": 1}
+
+
+def watch_level(category):
+    """1 or 2 for a watch-list category (watch-list categories without a level count as 2), else None."""
+    if category not in PRIORITY_LABELS or category in ROUTINE_LABELS:
+        return None
+    level = WATCH_LEVEL.get(category, 2)
+    return level if level in (1, 2) else None
+
+
+def slot_class(finding):
+    """(level, kind): kind is 'claim', 'suspicion' (insufficient_evidence suspecting a watch-list category),
+    'routine' (level 3) or 'other'."""
+    observation = finding.observation
+    if observation.category == "insufficient_evidence":
+        level = watch_level(getattr(observation, "possible_category", None))
+        return (level, "suspicion") if level else (None, "other")
+    level = watch_level(observation.category)
+    if level:
+        return level, "claim"
+    return (3, "routine") if observation.category in ROUTINE_LABELS else (None, "other")
+
+
+def route_level_first(initial, delegated, max_candidates):
+    """Slots for level_first routing: every watch-list claim and suspicion first (level 1 claims, level 1
+    suspicions, level 2 claims, level 2 suspicions; earlier first), up to max_candidates; then the items
+    Investigation delegated, in its order, in the slots left. Returns (watch, leftover, over_cap, displaced)."""
+    def key(identifier):
+        level, kind = slot_class(initial[identifier])
+        return level, _KIND_RANK[kind], initial[identifier].citation.interval.start_us, identifier
+    ranked = sorted((i for i, f in initial.items() if slot_class(f)[1] in _KIND_RANK), key=key)
+    watch, over_cap = ranked[:max_candidates], ranked[max_candidates:]
+    rest = [i for i in delegated if i not in ranked]
+    leftover = rest[:max(0, max_candidates - len(watch))]
+    displaced = [i for i in rest if i not in leftover]
+    return watch, leftover, over_cap, displaced
+
+
 class AgentRun:
     """Execute the role state machine. Models supply data, Python dispatches tools."""
 
@@ -691,6 +734,10 @@ class AgentRun:
         self.initial = {}
         self.dispositions = {}
         self.resolved_associations = set()
+        self.level_first = budget.routing == "level_first"
+        self.slots = {}             # level_first: candidate id -> its slot (why, level, kind, budget)
+        self.started = set()        # level_first: candidates whose verification has begun
+        self.candidate_inspections = {}
 
     def log(self, actor, action, reason, ids=(), recipient=None, *, details=None):
         if action in {"rejected", "model_failure", "tool_failure"}:
@@ -900,7 +947,67 @@ class AgentRun:
         priority = {i for i, f in available.items() if f.observation.category in PRIORITY_LABELS}
         routine = [i for i in available if i not in priority][:max(0, limit - len(priority))]
         visible = {i: f for i, f in available.items() if i in priority or i in routine}
-        return self._investigate_visible(visible)
+        picks = self._investigate_visible(visible)
+        return self._route(picks) if self.level_first else picks
+
+    def order(self, candidates):
+        """Verification order: by cited time (legacy), or the level_first slot order."""
+        if self.level_first:
+            return list(candidates)
+        return sorted(candidates, key=lambda f: f.citation.interval.start_us)
+
+    def _route(self, picks):
+        """level_first: watch-list claims and suspicions take the slots first; routine items only what is left."""
+        limit = self.budget.max_candidates
+        watch, leftover, over_cap, displaced = route_level_first(
+            self.initial, [f.observation.id for f in picks], limit)
+        inspections = min(2, max(1, self.budget.max_inspections // max(1, len(watch))))
+        labels = {(1, "claim"): "level-1 claim", (1, "suspicion"): "level-1 suspicion",
+                  (2, "claim"): "level-2 claim", (2, "suspicion"): "level-2 suspicion"}
+        for rank, identifier in enumerate(watch + leftover, 1):
+            level, kind = slot_class(self.initial[identifier])
+            routine = identifier in leftover
+            slot = {"routing": "level_first", "rank": rank, "level": level, "kind": kind,
+                    "why": "routine item delegated by Investigation, slot left over" if routine else labels[(level, kind)],
+                    "iterations": 1 if routine else self.budget.max_verification_iterations,
+                    "inspections": 0 if routine else inspections,
+                    "suspected_category": getattr(self.initial[identifier].observation, "possible_category", None)
+                    if kind == "suspicion" else None}
+            self.slots[identifier] = slot
+            self.dispositions[identifier] = {"id": identifier, "status": "delegated"}
+            self.log("routing", "slot", slot["why"], (identifier,), details=slot)
+        for identifier in over_cap:
+            self.dispositions[identifier] = {"id": identifier, "status": "deferred", "reason":
+                f"Not checked: the {limit} slots of this video went to earlier watch-list items (level_first routing)."}
+            self.log("routing", "no_slot", "per-video cap reached", (identifier,),
+                     details={"routing": "level_first", "why": "cap", "level": slot_class(self.initial[identifier])[0]})
+        for identifier in displaced:
+            self.dispositions[identifier] = {"id": identifier, "status": "deferred",
+                                             "reason": "Slot kept for watch-list items (level_first routing)."}
+            self.log("routing", "no_slot", "slot kept for watch-list items", (identifier,),
+                     details={"routing": "level_first", "why": "displaced_routine"})
+        kept = set(watch + leftover)
+        for identifier, record in list(self.dispositions.items()):
+            if record.get("status") == "associated" and record.get("candidate_id") not in kept:
+                self.dispositions[identifier] = {"id": identifier, "status": "deferred",
+                                                 "reason": "Its delegated candidate lost its slot (level_first routing)."}
+        self.relational_tasks = self.relational_tasks[:max(0, limit - len(kept))]
+        self.log("routing", "route_delegate", "Slots given by level_first routing.", tuple(watch + leftover),
+                 "verification", details={"watch": watch, "leftover": leftover, "over_cap": over_cap,
+                                          "displaced": displaced, "inspections_per_watch_slot": inspections})
+        return [self.initial[i] for i in watch + leftover]
+
+    def iteration_limit(self, finding, task=None):
+        if self.level_first and not task and finding.observation.id in self.slots:
+            return self.slots[finding.observation.id]["iterations"]
+        return self.budget.max_verification_iterations
+
+    def _reserved_calls(self, current):
+        """level_first: one decision kept for each watch-list or suspicion slot not started yet."""
+        if not self.level_first:
+            return 0
+        return sum(1 for i, slot in self.slots.items() if slot["kind"] in _KIND_RANK
+                   and i not in self.started and i != current)
 
     def _investigation_context(self, visible, tool_result):
         def build():
@@ -1028,7 +1135,7 @@ class AgentRun:
         iterations = 0
         completed = False
         while True:
-            limit = self.budget.max_verification_iterations
+            limit = self.iteration_limit(finding)
             if limit is not None and iterations >= limit:
                 self.log("verification", "budget_exhausted", "Verification iteration limit reached.", (seed,))
                 break
@@ -1062,17 +1169,26 @@ class AgentRun:
         return [i for i, record in self.dispositions.items() if record.get("candidate_id") == candidate_id]
 
     def verification_action(self, finding, visible, iterations, last_result, *, feedback=None, task=None):
-        limit = self.budget.max_verification_iterations
-        remaining_calls = max(0, self.remaining - 1)  # reserve reporting
+        limit = self.iteration_limit(finding, task)
+        seed = finding.observation.id
+        reserved = self._reserved_calls(seed)
+        if self.level_first and not task:
+            self.started.add(seed)
+            if self.remaining - 1 - reserved <= 0:
+                self.log("verification", "budget_exhausted",
+                         "Agent calls kept for later watch-list items (level_first routing).", (seed,),
+                         details={"candidate_id": seed, "reserved_calls": reserved})
+                return None
+        remaining_calls = max(0, self.remaining - 1 - reserved)  # reserve reporting (and later watch-list slots)
         context = {
             "remaining_model_calls": remaining_calls,
             "can_inspect_and_reconsider": (
                 remaining_calls >= 2 and (limit is None or limit - iterations >= 2)
-                and self.inspections < self.budget.max_inspections
+                and self._remaining_inspections(seed, task) > 0
             ),
             "candidate_id": finding.observation.id, "duration_us": self.video.duration_us,
             "associated_ids": self._associations(finding.observation.id),
-            "remaining_inspections": self.budget.max_inspections - self.inspections,
+            "remaining_inspections": self._remaining_inspections(seed, task),
             "remaining_iterations": limit - iterations if limit is not None else None,
             "evidence": {i: _short(f) for i, f in visible.items()},
             "last_tool_result": last_result,
@@ -1082,7 +1198,7 @@ class AgentRun:
             context["sampling_steps_ms"] = [500, 250]
             context["fine_available"] = (self.can_reconsider and
                                          (task.id if task else finding.observation.id) not in self.fine_tasks)
-            if not task and finding.observation.category in _ACTION_LABELS:
+            if not task and (self.level_first or finding.observation.category in _ACTION_LABELS):
                 # Physical actions need corroboration from new source frames; say whether the default rate can add any.
                 known = self.sampled_indices | {frame.display_index for item in visible.values()
                                                 if item.citation.video_id == self.video.id for frame in item.citation.frames}
@@ -1106,6 +1222,11 @@ class AgentRun:
                 identifier: asdict(entry.relation)
                 for identifier, entry in self.relation_proposals.get(task.id if task else finding.observation.id, {}).items()
             }
+        if self.level_first and not task and seed in self.slots:
+            slot = self.slots[seed]
+            context["routing"] = {"slot": slot["why"], "inspections_for_this_candidate": slot["inspections"]}
+            if slot["suspected_category"]:
+                context["suspected_category"] = slot["suspected_category"]
         if task:
             context["relational_task"] = asdict(task)
             context["relational_selection"] = True
@@ -1119,6 +1240,34 @@ class AgentRun:
         if feedback is not None:
             context["validation_feedback"] = feedback
         return self.action("verification", context)
+
+    def _repair_inspection(self, interval, task_id, known, modality):
+        """R3 (p1_rules_correction_1.json): a 500 ms request that adds no frame is repaired inside the same budget,
+        by an aligned 250 ms grid (spans up to 5 s, the candidate's fine inspection unused), else by the 500 ms
+        grid shifted by 250 ms. Raises InspectionRejected when neither adds a frame."""
+        attempts = []
+        if interval.end_us - interval.start_us <= 5_000_000 and task_id not in self.fine_tasks:
+            aligned = Interval(interval.start_us // OFFSET_GRID_US * OFFSET_GRID_US, interval.end_us)
+            attempts.append((aligned, 250, "250 ms aligned to the scan grid"))
+        shifted = Interval(interval.start_us + OFFSET_GRID_US, interval.end_us)
+        if shifted.start_us < shifted.end_us:
+            attempts.append((shifted, 500, "500 ms offset by 250 ms"))
+        for candidate, step, grid in attempts:
+            if (modality, candidate, step) in self.seen_tools:
+                continue
+            try:
+                indices = additional_frame_indices(self.video, candidate, step, known)
+            except InspectionRejected:
+                continue
+            return candidate, step, indices, {"from": asdict(interval), "to": asdict(candidate), "why": "no_new_frames",
+                                              "grid": grid, "sampling_step_ms": step}
+        raise InspectionRejected("no_new_frames", "The request adds no source frames, even repaired.")
+
+    def _remaining_inspections(self, seed, task=None):
+        remaining = self.budget.max_inspections - self.inspections
+        if self.level_first and not task and seed in self.slots:
+            remaining = min(remaining, self.slots[seed]["inspections"] - self.candidate_inspections.get(seed, 0))
+        return max(0, remaining)
 
     def _inspection_leads(self, finding, visible):
         """Expose overlapping person observations without expanding verdict evidence."""
@@ -1267,6 +1416,9 @@ class AgentRun:
             raise InspectionRejected("inspection_repeated", "Inspection repeated for the same modality and interval")
         if self.inspections >= self.budget.max_inspections:
             raise InspectionRejected("inspection_budget_exhausted", "Global inspection budget exhausted")
+        if self.level_first and not task and task_id in self.slots and self._remaining_inspections(task_id) <= 0:
+            raise InspectionRejected("candidate_inspection_budget",
+                                     "This candidate's inspection budget is used (level_first routing).")
         if adaptive:
             if step == 250:
                 if not isinstance(question, str) or not question.strip() or len(question) > 240:
@@ -1281,10 +1433,22 @@ class AgentRun:
                 frame.display_index for item in visible.values() if item.citation.video_id == self.video.id
                 for frame in item.citation.frames
             }
-            sampling = {"sampling_step_ms": step, "new_display_indices":
-                        additional_frame_indices(self.video, interval, step, known)}
+            repair = None
+            try:
+                new_indices = additional_frame_indices(self.video, interval, step, known)
+            except InspectionRejected as exc:
+                if not (self.level_first and exc.code == "no_new_frames" and step == 500):
+                    raise
+                interval, step, new_indices, repair = self._repair_inspection(interval, task_id, known, modality)
+                key = (modality, interval, step)
+                if step == 250 and not (isinstance(question, str) and question.strip()):
+                    question = action.get("reason") if isinstance(action.get("reason"), str) else ""
+            sampling = {"sampling_step_ms": step, "new_display_indices": new_indices,
+                        **({"repair": repair} if repair else {})}
         self.seen_tools.add(key)
         self.inspections += 1
+        if self.level_first and not task:
+            self.candidate_inspections[task_id] = self.candidate_inspections.get(task_id, 0) + 1
         if adaptive and step == 250:
             self.fine_tasks.add(task_id)
         inspection_question = {}
@@ -1324,6 +1488,8 @@ class AgentRun:
             observed = {frame.display_index for entry in entries if entry.status == "success"
                         and entry.inspection is not None for frame in entry.inspection.frames}
             result.update(sampling_step_ms=step, new_display_indices=sorted(observed - known))
+            if sampling.get("repair"):
+                result["repair"] = sampling["repair"]
             self.sampled_indices.update(observed)
         new = {i: item for i, item in found.items() if i not in visible}
         visible.update(new)
@@ -1343,6 +1509,11 @@ class AgentRun:
         if seed not in selected or status not in ("supported", "unsupported", "insufficient"):
             raise VideoError("Verdict must include the delegated evidence and a valid outcome")
         category = finding.observation.category
+        suspected = None
+        if self.level_first and seed in self.slots and self.slots[seed]["kind"] == "suspicion":
+            # A suspicion is judged as a claim of its suspected category, with the corroboration that category
+            # needs plus new evidence; supported, it becomes an event of that category.
+            suspected = category = self.slots[seed]["suspected_category"]
         overlapping = {
             i: f for i, f in visible.items()
             if _overlaps(f.citation.interval, finding.citation.interval)
@@ -1356,6 +1527,8 @@ class AgentRun:
         bounds = None
         is_transition = category in VISUAL_TRANSITION_LABELS
         refined_category = None
+        if "refinement" in action and suspected:
+            raise VideoError("A suspicion is resolved as its suspected category, never refined")
         if "refinement" in action or "boundary" in action:
             if category != "person_enters_area" or status != "supported":
                 raise VideoError("Entry refinements and boundaries require a supported person-entry decision")
@@ -1372,7 +1545,7 @@ class AgentRun:
             selected, bounds = self._visual_transition(
                 finding, selected, visible, assessments, pair, refined_category=refined_category,
             )
-        elif status == "supported" and is_transition:
+        elif status == "supported" and is_transition and not suspected:
             selected, bounds = self._visual_transition(finding, selected, visible, assessments, action.get("transition"))
         elif status == "supported":
             opposing = {"object_placed": "object_removed", "object_removed": "object_placed"}
@@ -1411,6 +1584,16 @@ class AgentRun:
                 self.log("verification", "entry_boundary", "Accepted the cited physical boundary phrase.",
                          (seed, *corroborating), details={"boundary": boundary})
             selected = [seed, *corroborating]
+            if suspected and is_transition:
+                # The before/after frames must come from the new corroborating evidence, never the suspicion itself.
+                pair = action.get("transition")
+                if not isinstance(pair, dict) or pair.get("observation_id") not in corroborating:
+                    raise CorroborationRequired("A resolved suspicion needs before/after frames from the new evidence")
+                _, bounds = self._visual_transition(finding, selected, visible, assessments, pair, refined_category=suspected)
+            if suspected:
+                refined_category = suspected
+                self.log("verification", "suspicion_resolved", f"Suspicion seen as {suspected}.", tuple(selected),
+                         details={"candidate_id": seed, "suspected_category": suspected})
         self._resolve_associations(
             seed, visible, action.get("resolutions", []),
             selected if status == "supported" and not (is_transition or refined_category) else [], assessments,
@@ -1489,7 +1672,7 @@ class AgentRun:
         return tuple(sorted((*events, *extra), key=lambda event: event.interval.start_us))
 
     def completion(self):
-        delegation = next((d for d in self.trace if d.action == "delegate"), None)
+        delegation = next((d for d in self.trace if d.action == ("route_delegate" if self.level_first else "delegate")), None)
         delegated = len(delegation.observation_ids) if delegation else 0
         checks = [d for d in self.trace if d.action == "verdict" and (d.details or {}).get("completed")]
         completed = len(checks)

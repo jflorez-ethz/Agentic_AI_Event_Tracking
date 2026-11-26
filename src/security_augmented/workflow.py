@@ -53,6 +53,9 @@ _SECONDS_RANGE = re.compile(
 _VISUAL_CHANGES = re.compile(r"\b(?:visual|visible|visibility)\s+changes?\b|\bchanges? in visibility\b")
 
 
+ROUTINGS = ("legacy", "level_first")
+
+
 @dataclass(frozen=True)
 class Budget:
     max_archive_attempts: int = 24
@@ -71,14 +74,20 @@ class Budget:
     # Compact Investigation requests: observation IDs shown as O1..On and a pre-send response schema size
     # bound. Long IDs overflowed Gemini's response grammar (HTTP 400). Archived replays keep the old requests.
     short_observation_ids: bool = False
+    # Candidate routing (experiments/architecture_audit/p1_rules.json): "legacy" is the behaviour frozen at bbd92a7;
+    # "level_first" gives watch-list items and suspicions their own slots and budget (R1) and repairs inspection
+    # requests that would add no frame (R3).
+    routing: str = "legacy"
 
     def __post_init__(self):
         optional = {"max_verification_iterations", "max_failures"}
         flags = {"short_observation_ids"}
+        if self.routing not in ROUTINGS:
+            raise VideoError(f"Routing must be one of {', '.join(ROUTINGS)}")
         if any(type(getattr(self, name)) is not bool for name in flags) or any(
             (type(value) is not int or value < 0)
             for name, value in asdict(self).items()
-            if name not in flags and (value is not None or name not in optional)
+            if name not in flags | {"routing"} and (value is not None or name not in optional)
         ):
             raise VideoError("Investigation budgets must be nonnegative integers")
 
@@ -614,12 +623,15 @@ def _observe_video(video, provider, interval, modality, phase, plan, *, model_gu
 def analyze_video(
     source: Path, provider: ObservationProvider, *, budget: Budget = Budget(),
     plan: InspectionPlan = InspectionPlan(), decide=None, controller="python", movement_only=False, adaptive_sampling=True,
-    possible_category=False,
+    possible_category=False, initial_evidence=None,
 ) -> Analysis:
-    """Analyze a new video using a caller-supplied, authorized observation provider."""
+    """Analyze a new video using a caller-supplied, authorized observation provider.
+
+    initial_evidence: an archived first look of this same video (see replay_initial_scan) used instead of a new
+    initial scan; only the agents, targeted inspections and floor checks then call the provider."""
     _check_controller(controller, decide)
     video = ingest(source)
-    evidence = []
+    evidence = list(initial_evidence or ())
 
     def observe(interval, modality, phase, *, relational=False, sampling_step_ms=None, visual_question=None):
         entry = _observe_video(video, provider, interval, modality, phase, plan,
@@ -629,8 +641,9 @@ def analyze_video(
         return entry
 
     window_us = plan.window_us
-    for start in range(0, min(video.duration_us, budget.max_initial_windows * window_us), window_us):
-        observe(Interval(start, min(start + window_us, video.duration_us)), "frames", "initial")
+    if initial_evidence is None:
+        for start in range(0, min(video.duration_us, budget.max_initial_windows * window_us), window_us):
+            observe(Interval(start, min(start + window_us, video.duration_us)), "frames", "initial")
 
     def inspect(interval, modality, *, relational=False, sampling_step_ms=None, visual_question=None):
         if decide is not None:
@@ -696,6 +709,34 @@ def analyze_video(
     return replace(analysis, coverage=coverage, report=report)
 
 
+# Archived first looks use the pre-floor-check vocabulary; read person_fell as person_on_floor (p1_rules.json).
+_REPLAY_VOCABULARY = {"person_fell": "person_on_floor"}
+
+
+def replay_initial_scan(path, video):
+    """The archived initial-scan evidence of a run of this same video (run dir or analysis.json), normalised."""
+    from pydantic import TypeAdapter
+
+    path = Path(path)
+    path = path / "analysis.json" if path.is_dir() and (path / "analysis.json").exists() else \
+        path / "run/analysis.json" if path.is_dir() else path
+    stored = TypeAdapter(Analysis).validate_python(_json(path)["analysis"])
+    if (stored.video.id, stored.video.sha256) != (video.id, video.sha256):
+        raise VideoError("The archived first look is of another video")
+    out = []
+    for entry in stored.evidence:
+        if entry.phase != "initial":
+            continue
+        findings = tuple(replace(f, observation=replace(
+            f.observation, category=_REPLAY_VOCABULARY.get(f.observation.category, f.observation.category),
+            possible_category=_REPLAY_VOCABULARY.get(f.observation.possible_category, f.observation.possible_category)))
+            for f in entry.findings)
+        out.append(replace(entry, findings=findings))
+    if not out:
+        raise VideoError("The archived run has no initial-scan evidence")
+    return out
+
+
 def _analyze(video, evidence, inspect, budget, *, decide=None, controller="python", initial_scan=None, relational_tasks=False, adaptive=False, floor_ask=None,
              floor_assess=None):
     _check_controller(controller, decide)
@@ -747,7 +788,7 @@ def _analyze(video, evidence, inspect, budget, *, decide=None, controller="pytho
 
             events, report = run_graph(run, agent_initial)
         else:
-            candidates = sorted(run.investigate(agent_initial), key=lambda f: f.citation.interval.start_us)
+            candidates = run.order(run.investigate(agent_initial))
             events = run.finalize_events(tuple(run.verify(finding) for finding in candidates))
             report = run.report(events)
         completion = run.completion()
@@ -1188,6 +1229,12 @@ def main(argv=None):
                         help="Initial observations shown to Investigation before it must search (default: 16)")
     parser.add_argument("--max-verification-iterations", type=int, default=3,
                         help="Live verification decisions per candidate (default: 3)")
+    parser.add_argument("--routing", choices=ROUTINGS, default="legacy",
+                        help="Candidate routing: legacy (default) or level_first (watch-list items and suspicions first, "
+                             "per-candidate budget, inspection repair; experiments/architecture_audit/p1_rules.json)")
+    parser.add_argument("--replay-initial-scan", type=Path,
+                        help="Live mode: reuse the first look of this archived run of the same video instead of a new "
+                             "initial scan (P1). Targeted inspections and floor checks still send footage.")
     parser.add_argument("--output", type=Path, help="New directory for report and trace")
     parser.add_argument("--interactive", action="store_true", help="Ask questions after analysis")
     parser.add_argument("--question", action="append", default=[], help="Ask after initial analysis")
@@ -1218,6 +1265,8 @@ def main(argv=None):
         parser.error("Live analysis requires explicit authorization for both footage and observation text")
     if args.movement_only and not args.live:
         parser.error("--movement-only applies to live video analysis")
+    if (args.replay_initial_scan or args.routing != "legacy") and not args.live:
+        parser.error("--routing and --replay-initial-scan apply to live video analysis")
     if args.output.exists():
         parser.error("Output directory already exists")
     if any(args.output.resolve().is_relative_to(root.resolve()) for root in args.archive or ()):
@@ -1236,6 +1285,7 @@ def main(argv=None):
                 max_inspections=args.max_inspections, max_agent_calls=args.max_agent_calls,
                 max_verification_iterations=args.max_verification_iterations, max_retrievals=1, max_failures=1,
                 max_visible_observations=args.max_visible_observations, short_observation_ids=True,
+                routing=args.routing,
             )
             models = AgentModels.from_env(role_default="gemini-3.6-flash")
             physical_limit = budget.max_agent_calls * ROLE_HTTP_ATTEMPTS
@@ -1246,10 +1296,11 @@ def main(argv=None):
                 authorized=True, models=models, max_physical_requests=physical_limit,
                 max_physical_media_requests=media_limit,
             )
+            initial = replay_initial_scan(args.replay_initial_scan, ingest(args.video)) if args.replay_initial_scan else None
             with decide.adapter.client:
                 analysis = analyze_video(
                     args.video, decide.adapter, budget=budget, plan=plan, decide=decide, controller="langgraph",
-                    movement_only=args.movement_only, possible_category=True,
+                    movement_only=args.movement_only, possible_category=True, initial_evidence=initial,
                 )
             metadata = {
                 "media_attempts": decide.http_budget.media_attempts,
@@ -1259,6 +1310,8 @@ def main(argv=None):
                 "max_physical_role_requests": physical_limit,
                 "max_physical_media_requests": media_limit,
                 "max_physical_requests": physical_limit + media_limit,
+                "routing": args.routing,
+                **({"replayed_initial_scan": str(args.replay_initial_scan)} if args.replay_initial_scan else {}),
             }
         else:
             analysis = analyze_archive(args.video, args.archive)

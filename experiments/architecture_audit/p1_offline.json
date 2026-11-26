@@ -1,0 +1,213 @@
+{
+ "rows": [
+  {
+   "video": "LeftBag",
+   "baseline": {
+    "watch": 4
+   },
+   "level_first": {
+    "claim": 4
+   },
+   "over_cap": 0,
+   "displaced_routine": 0,
+   "routine_decisions_cap": 0
+  },
+  {
+   "video": "LeftBox",
+   "baseline": {
+    "watch": 1,
+    "routine": 3
+   },
+   "level_first": {
+    "claim": 1,
+    "routine": 3
+   },
+   "over_cap": 0,
+   "displaced_routine": 0,
+   "routine_decisions_cap": 3
+  },
+  {
+   "video": "LeftBag_PickedUp",
+   "baseline": {
+    "routine": 4
+   },
+   "level_first": {
+    "suspicion": 1,
+    "routine": 3
+   },
+   "over_cap": 0,
+   "displaced_routine": 1,
+   "routine_decisions_cap": 3
+  },
+  {
+   "video": "LeftBag_AtChair",
+   "baseline": {
+    "routine": 4
+   },
+   "level_first": {
+    "suspicion": 1,
+    "routine": 3
+   },
+   "over_cap": 0,
+   "displaced_routine": 1,
+   "routine_decisions_cap": 3
+  },
+  {
+   "video": "Rest_FallOnFloor",
+   "baseline": {
+    "watch": 1,
+    "routine": 3
+   },
+   "level_first": {},
+   "over_cap": 0,
+   "displaced_routine": 0,
+   "routine_decisions_cap": 0
+  },
+  {
+   "video": "Walk2",
+   "baseline": {
+    "routine": 4
+   },
+   "level_first": {
+    "routine": 4
+   },
+   "over_cap": 0,
+   "displaced_routine": 0,
+   "routine_decisions_cap": 4
+  },
+  {
+   "video": "TwoEnterShop1front",
+   "baseline": {
+    "watch": 1,
+    "routine": 3
+   },
+   "level_first": {
+    "claim": 1,
+    "routine": 3
+   },
+   "over_cap": 0,
+   "displaced_routine": 0,
+   "routine_decisions_cap": 3
+  },
+  {
+   "video": "Meet_WalkSplit",
+   "baseline": {
+    "routine": 4
+   },
+   "level_first": {
+    "routine": 4
+   },
+   "over_cap": 0,
+   "displaced_routine": 0,
+   "routine_decisions_cap": 4
+  },
+  {
+   "video": "Meet_WalkTogether1",
+   "baseline": {
+    "routine": 4
+   },
+   "level_first": {
+    "routine": 4
+   },
+   "over_cap": 0,
+   "displaced_routine": 0,
+   "routine_decisions_cap": 4
+  },
+  {
+   "video": "Rest_SlumpOnFloor",
+   "baseline": {
+    "watch": 2,
+    "routine": 2
+   },
+   "level_first": {},
+   "over_cap": 0,
+   "displaced_routine": 0,
+   "routine_decisions_cap": 0
+  },
+  {
+   "video": "Rest_WiggleOnFloor",
+   "baseline": {
+    "watch": 1,
+    "routine": 3
+   },
+   "level_first": {},
+   "over_cap": 0,
+   "displaced_routine": 0,
+   "routine_decisions_cap": 0
+  },
+  {
+   "video": "Fight_OneManDown",
+   "baseline": {
+    "watch": 1,
+    "routine": 3
+   },
+   "level_first": {},
+   "over_cap": 0,
+   "displaced_routine": 0,
+   "routine_decisions_cap": 0
+  },
+  {
+   "video": "LeftBag_BehindChair",
+   "baseline": {
+    "routine": 4
+   },
+   "level_first": {
+    "routine": 4
+   },
+   "over_cap": 0,
+   "displaced_routine": 0,
+   "routine_decisions_cap": 4
+  },
+  {
+   "video": "Rest_InChair",
+   "baseline": {
+    "routine": 4
+   },
+   "level_first": {
+    "routine": 4
+   },
+   "over_cap": 0,
+   "displaced_routine": 0,
+   "routine_decisions_cap": 4
+  },
+  {
+   "video": "Browse1",
+   "baseline": {
+    "routine": 4
+   },
+   "level_first": {},
+   "over_cap": 0,
+   "displaced_routine": 0,
+   "routine_decisions_cap": 0
+  },
+  {
+   "video": "Browse2",
+   "baseline": {
+    "routine": 4
+   },
+   "level_first": {
+    "suspicion": 1,
+    "routine": 3
+   },
+   "over_cap": 0,
+   "displaced_routine": 1,
+   "routine_decisions_cap": 3
+  }
+ ],
+ "totals": {
+  "baseline_watch": 11,
+  "level_first_claim": 6,
+  "over_cap": 0,
+  "displaced_routine": 3,
+  "routine_decisions_cap": 35,
+  "leftbag_54s_removal_slot": 1,
+  "baseline_routine": 53,
+  "level_first_routine": 35,
+  "level_first_suspicion": 3
+ },
+ "routine_decisions_baseline": 82,
+ "r3": {
+  "refused": 21,
+  "repaired": 14
+ }
+}

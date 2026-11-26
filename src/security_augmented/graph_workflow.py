@@ -54,7 +54,7 @@ def run_graph(run: AgentRun, initial: tuple[Finding, ...]) -> tuple[tuple[Event,
 
     def investigate(state: GraphState):
         candidates = run.investigate(state["initial"])
-        return {"pending": (*sorted(candidates, key=lambda f: f.citation.interval.start_us), *run.relational_tasks)}
+        return {"pending": (*run.order(candidates), *run.relational_tasks)}
 
     def start_candidate(state: GraphState):
         if not state["pending"]:
@@ -79,9 +79,10 @@ def run_graph(run: AgentRun, initial: tuple[Finding, ...]) -> tuple[tuple[Event,
         return run.visible_for(state["candidate"], shared=state["shared"])
 
     def decide(state: GraphState):
-        limit = run.budget.max_verification_iterations
+        limit = run.iteration_limit(state["candidate"], state["task"])
         if limit is not None and state["iterations"] >= limit:
-            run.log("verification", "budget_exhausted", "Verification iteration limit reached.")
+            run.log("verification", "budget_exhausted", "Verification iteration limit reached.",
+                    *(((state["candidate"].observation.id,),) if run.level_first and not state["task"] else ()))
             return unresolved(state, "Verification iteration limit reached.")
         action = run.verification_action(
             state["candidate"], visible(state), state["iterations"], state["tool_result"],
