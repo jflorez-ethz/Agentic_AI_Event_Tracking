@@ -49,6 +49,19 @@ def usd(u):
             + (u.get("candidates_token_count", 0) + u.get("thoughts_token_count", 0)) * PRICE[1]) / 1e6
 
 
+def run_cost(result):
+    """Agents, targeted inspections, floor probes and floor assessments; the replayed first look costs nothing."""
+    an = result["analysis"]
+    return (sum(usd(c["usage"]) for c in result.get("role_calls", []))
+            + sum(usd(e["inference"]["usage"]) for e in an["evidence"] if e.get("inference") and e["phase"] != "initial")
+            + sum(usd(((i.get("assessment") or {}).get("inference") or {}).get("usage")) for i in an.get("floor_incidents") or []))
+
+
+def spent(set_dir):
+    """Cost so far of the finished runs of a set (the launcher's spending cap)."""
+    return sum(run_cost(json.loads(p.read_text())) for p in Path(set_dir).glob("r*/*/*/run/analysis.json"))
+
+
 def score_run(run_dir, meta):
     result = json.loads((run_dir / "run/analysis.json").read_text())
     an = result["analysis"]
@@ -79,8 +92,7 @@ def score_run(run_dir, meta):
     resolved = [(t.get("details") or {}).get("candidate_id") for t in trace if t["action"] == "suspicion_resolved"]
     routine_decisions = sum(n for i, n in decisions.items() if initial.get(i, {}).get("category") in ROUTINE)
     verification_tokens = sum(usage_tokens(c["usage"]) for c in result.get("role_calls", []) if c["role"] == "verification")
-    cost = sum(usd(c["usage"]) for c in result.get("role_calls", [])) + sum(
-        usd(e["inference"]["usage"]) for e in an["evidence"] if e.get("inference") and e["phase"] != "initial")
+    cost = run_cost(result)
     media = len(result.get("media_attempts", []))
     return {
         "events": [round(e["t"], 2) for e in events], "reached": reached,
@@ -102,7 +114,16 @@ def mean(values):
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("set_dir", type=Path)
+    parser.add_argument("--spent", action="store_true", help="print the cost so far of the set and exit")
     args = parser.parse_args(argv)
+    if args.spent:
+        print(f"{spent(args.set_dir):.4f}")
+        return 0
+    readme = args.set_dir / "README.md"
+    if readme.exists() and readme.read_text().startswith("# ABORTED"):
+        raise SystemExit(f"{args.set_dir} is marked ABORTED ({readme}); it is never scored")
+    manifest = json.loads((args.set_dir / "manifest.json").read_text()) if (args.set_dir / "manifest.json").exists() else {}
+    corrections = manifest.get("corrections") or [manifest.get("correction", "experiments/architecture_audit/p1_rules_correction_1.json")]
     runs = defaultdict(dict)   # (arm, repeat) -> name -> score
     failures = []
     for meta_path in sorted(args.set_dir.glob("r*/*/*/meta.json")):
@@ -161,7 +182,8 @@ def main(argv=None):
     spread = lambda xs: f"{mean(xs):.1f} [{min(xs)}–{max(xs)}]" if xs else "—"
     lines = [
         "# P1 results: level_first routing (R1) + inspection repair (R3)", "",
-        f"Set `{args.set_dir}`; rules `p1_rules.json` + `p1_rules_correction_1.json`; {len(names)} videos, repeats {repeats}; "
+        f"Set `{args.set_dir}` ({manifest.get('kind', 'full')}); rules `p1_rules.json` + "
+        f"{' + '.join('`' + Path(c).name + '`' for c in corrections)}; {len(names)} videos, repeats {repeats}; "
         f"failed runs: {len(failures)}{' (' + ', '.join(failures) + ')' if failures else ''}.", "",
         "| Criterion | Baseline (legacy) | Treatment (level_first) | Met |", "| --- | --- | --- | --- |",
         f"| S1 reference events reaching the guard in all repeats | {len(base_always)} | {len(treat_always)} (lost: {len(lost)}) | {success['S1_no_recall_loss']} |",
@@ -176,7 +198,6 @@ def main(argv=None):
         f"treatment {spread([round(c, 2) for c in out['cost_usd']['treatment']])}.", "",
         f"**Decision rule:** keep R1+R3 only if S1–S5 all hold. Result: **{'keep' if out['kept'] else 'do not keep (or rerun failed runs)'}**.",
     ]
-    manifest = json.loads((args.set_dir / "manifest.json").read_text()) if (args.set_dir / "manifest.json").exists() else {}
     if manifest.get("smoke"):
         lines[2:2] = ["**Smoke test, not P1:** it checks that the runs, traces and scorer work; S1–S5 here mean nothing.", ""]
     (args.set_dir / "P1_RESULTS.md").write_text("\n".join(lines) + "\n")

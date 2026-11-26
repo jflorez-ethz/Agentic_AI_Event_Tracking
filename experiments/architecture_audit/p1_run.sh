@@ -6,7 +6,8 @@
 # Writes experiments/p1_runs/<time>-<commit>/r<k>/<arm>/<Video>/{run/,meta.json,stdout.log,stderr.log}.
 # Score afterwards (no model call): .venv/bin/python experiments/architecture_audit/p1_score.py <that folder>
 # Dry run (no key, no call, nothing written): P1_DRY_RUN=1 experiments/architecture_audit/p1_run.sh
-# Smoke test (PAID, ~$0.40, 2 runs): P1_VIDEOS=LeftBag P1_REPEATS=1 experiments/architecture_audit/p1_run.sh
+# Smoke test (PAID, ~$0.60, 2 runs): P1_VIDEOS=LeftBag P1_REPEATS=1 experiments/architecture_audit/p1_run.sh
+# Reduced P1 (p1_rules_correction_2.json, PAID, ~$5.3, cap $6.50): P1_VIDEOS="<its 5 videos>" experiments/architecture_audit/p1_run.sh
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
@@ -18,10 +19,19 @@ DIRTY=$(git status --porcelain --untracked-files=all | grep -vE '^.. "?experimen
 [ -z "$DIRTY" ] || die "the tree differs from HEAD $(git rev-parse --short HEAD); commit or remove:
 $DIRTY"
 REPEATS=$(.venv/bin/python -c "import json; print(json.load(open('experiments/architecture_audit/p1_rules.json'))['repeats'])")
-# Smoke test only (not P1): P1_VIDEOS="LeftBag" P1_REPEATS=1 limits the set; its folder is named smoke-*.
+# P1_VIDEOS limits the set. Exactly the 5 videos of p1_rules_correction_2.json with the frozen repeats is the
+# reduced P1 (folder reduced-*, spending cap); any other limit is a smoke test (folder smoke-*), never P1.
 VIDEOS=${P1_VIDEOS:-}
-PREFIX=""
-if [ -n "$VIDEOS" ] || [ -n "${P1_REPEATS:-}" ]; then PREFIX="smoke-"; REPEATS=${P1_REPEATS:-$REPEATS}; fi
+KIND=full PREFIX="" CORRECTIONS='["experiments/architecture_audit/p1_rules_correction_1.json"]' CAP_USD=""
+REDUCED=$(.venv/bin/python -c "import json; print(' '.join(sorted(json.load(open('experiments/architecture_audit/p1_rules_correction_2.json'))['videos'])))")
+if [ -n "$VIDEOS" ] || [ -n "${P1_REPEATS:-}" ]; then
+  if [ -z "${P1_REPEATS:-}" ] && [ "$(tr ' ' '\n' <<< "$VIDEOS" | grep -v '^$' | sort | tr '\n' ' ' | sed 's/ $//')" = "$REDUCED" ]; then
+    KIND=reduced PREFIX="reduced-" CAP_USD=6.50
+    CORRECTIONS='["experiments/architecture_audit/p1_rules_correction_1.json", "experiments/architecture_audit/p1_rules_correction_2.json"]'
+  else
+    KIND=smoke PREFIX="smoke-" REPEATS=${P1_REPEATS:-$REPEATS}
+  fi
+fi
 
 # The 16 archived runs, their source videos (SHA-256 checked against the archived analysis).
 mapfile -t JOBS < <(.venv/bin/python - <<'EOF'
@@ -48,11 +58,13 @@ if [ -n "${P1_DRY_RUN:-}" ]; then SET_DIR=$(mktemp -d); trap 'rm -rf "$SET_DIR"'
 mkdir -p "$SET_DIR"
 cat > "$SET_DIR/manifest.json" <<EOF
 {"commit": "$(git rev-parse HEAD)", "src_tree": "$(git rev-parse HEAD:src)", "started": "$(date -Is)",
- "rules": "experiments/architecture_audit/p1_rules.json", "correction": "experiments/architecture_audit/p1_rules_correction_1.json",
- "repeats": $REPEATS, "videos": "${VIDEOS:-all 16}", "smoke": $([ -n "$PREFIX" ] && echo true || echo false),
+ "rules": "experiments/architecture_audit/p1_rules.json", "corrections": $CORRECTIONS,
+ "kind": "$KIND", "spending_cap_usd": ${CAP_USD:-null},
+ "repeats": $REPEATS, "videos": "${VIDEOS:-all 16}", "smoke": $([ "$KIND" = smoke ] && echo true || echo false),
  "arms": {"baseline": "legacy", "treatment": "level_first"}}
 EOF
-export SET_DIR COMMIT="$(git rev-parse HEAD)"
+export SET_DIR CAP_USD COMMIT="$(git rev-parse HEAD)"
+echo "Set: $SET_DIR (kind $KIND, ${#JOBS[@]} videos x 2 arms x $REPEATS repeats${CAP_USD:+, spending cap \$$CAP_USD})"
 
 run_one() {  # repeat arm name video archived_run
   local repeat=$1 arm=$2 name=$3 video=$4 archived=$5 routing
@@ -60,7 +72,15 @@ run_one() {  # repeat arm name video archived_run
   local dir="$SET_DIR/r$repeat/$arm/$name"
   if [ -n "${P1_DRY_RUN:-}" ]; then echo "r$repeat $arm($routing) $name <- $archived"; return; fi
   mkdir -p "$dir"
-  local start end rc=0
+  local start end rc=0 spent
+  if [ -n "$CAP_USD" ]; then  # spending cap (p1_rules_correction_2.json): cost of the finished runs so far
+    spent=$(.venv/bin/python experiments/architecture_audit/p1_score.py --spent "$SET_DIR")
+    if .venv/bin/python -c "import sys; sys.exit(0 if float('$spent') >= float('$CAP_USD') else 1)"; then
+      printf '{"repeat": %d, "arm": "%s", "routing": "%s", "video": "%s", "name": "%s", "archived_run": "%s", "exit_code": 98, "skipped": "budget_cap", "spent_usd": %s, "commit": "%s"}\n' \
+        "$repeat" "$arm" "$routing" "$(basename "$video")" "$name" "$archived" "$spent" "$COMMIT" > "$dir/meta.json"
+      echo "[$(date +%T)] SKIP  r$repeat $arm $name (spent \$$spent >= cap \$$CAP_USD)"; return
+    fi
+  fi
   start=$(date +%s.%N)
   echo "[$(date +%T)] start r$repeat $arm $name"
   GOOGLE_GENAI_HTTP_CLIENT=httpx \

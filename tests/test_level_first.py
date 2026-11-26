@@ -361,3 +361,44 @@ def test_p1_scorer_on_a_set_built_from_archived_runs(tmp_path):
     assert slump["false_supported"] == 1 and out["per_run"]["baseline/r1"]["LeftBag"]["false_supported"] == 0
     assert out["suspicions"]["baseline_inspected"] == 0 and not out["success"]["S2_suspicions"]
     assert (tmp_path / "P1_RESULTS.md").read_text().startswith("# P1 results")
+
+
+def test_p1_scorer_refuses_an_aborted_set_and_sums_spending(tmp_path, capsys):
+    sys.path.insert(0, str(ROOT / "experiments/architecture_audit"))
+    import p1_score
+
+    d = tmp_path / "r1" / "baseline" / "LeftBag"
+    d.mkdir(parents=True)
+    (d / "run").symlink_to(RUNS["LeftBag"] / "run")
+    (d / "meta.json").write_text(json.dumps({"repeat": 1, "arm": "baseline", "name": "LeftBag", "video": "LeftBag.mpg",
+                                             "exit_code": 0}))
+    assert p1_score.main([str(tmp_path), "--spent"]) == 0
+    assert abs(float(capsys.readouterr().out) - 0.19) < 0.01  # archived LeftBag: agents + targeted inspections
+    (tmp_path / "README.md").write_text("# ABORTED — do not score\n")
+    with pytest.raises(SystemExit, match="ABORTED"):
+        p1_score.main([str(tmp_path)])
+    assert not (tmp_path / "p1_results.json").exists()
+
+
+def test_p1_correction_2_videos_follow_its_selection_rule():
+    """Correction 2 keeps exactly the videos whose agent input holds an object claim or object suspicion."""
+    sys.path.insert(0, str(ROOT / "experiments/architecture_audit"))
+    import replay
+    from security_augmented.agents import slot_class
+    from security_augmented.floor_check import is_candidate
+    from security_augmented.workflow import replay_initial_scan
+
+    objects = {"object_placed", "object_removed", "object_appeared", "object_disappeared"}
+    chosen = set()
+    for run in replay.runs():
+        _, _, video = replay.load(run)
+        initial = {f.observation.id: f for e in replay_initial_scan(run / "run", video) if e.modality == "frames"
+                   for f in e.findings}.values()
+        for f in initial:
+            if is_candidate(f.observation) or slot_class(f)[1] not in ("claim", "suspicion"):
+                continue
+            o = f.observation
+            if o.category in objects or (o.category == "insufficient_evidence" and o.possible_category in objects):
+                chosen.add(run.name)
+    frozen = json.loads((ROOT / "experiments/architecture_audit/p1_rules_correction_2.json").read_text())["videos"]
+    assert chosen == set(frozen)
