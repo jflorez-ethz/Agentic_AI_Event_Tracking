@@ -1,0 +1,20 @@
+{
+  "corrects": "experiments/architecture_audit/p1_rules.json (commit 0682d81) with p1_rules_correction_1.json (commit c42de4a): inputs (which videos) and a spending cap",
+  "written": "2026-11-26, after the full P1 set experiments/p1_runs/20261126T140726-9d94731 was stopped by hand (marked ABORTED, never scored) and before any run of this reduced set. No result of P1 had been looked at: the aborted set was not scored, and the smoke test (LeftBag, 1 repeat) only checked that the tools work.",
+  "why": "Budget. About $10 of API credit is left; the full P1 (96 runs) was estimated at $20-30. This reduced P1 must fit in $8 total.",
+  "videos": ["LeftBag", "LeftBox", "LeftBag_PickedUp", "LeftBag_AtChair", "Browse2"],
+  "selection_rule": "Keep a video only if, in its archived first look as replayed (workflow.replay_initial_scan), the agents' input holds an object claim or object suspicion: object_placed, object_removed (or object_appeared/object_disappeared), or insufficient_evidence with one of these as possible_category. Excluded: videos whose only watch-list items are person_on_floor (Rest_FallOnFloor, Rest_SlumpOnFloor, Rest_WiggleOnFloor, Fight_OneManDown, Browse1), because the floor check is code and identical in both arms; videos with no watch-list item for the agents (Walk2, Meet_WalkSplit, Meet_WalkTogether1, LeftBag_BehindChair, Rest_InChair); and TwoEnterShop1front, whose only watch-list item is person_enters_area (not an object). The rule was applied mechanically to the 16 archived first looks; nothing from any P1 run was used.",
+  "per_video": {
+    "LeftBag": {"agent_watch_items": "2 object_placed, 2 object_removed", "floor_candidates": 2, "usd_per_run": 0.29, "source": "4 live runs (smoke + aborted set): 0.28-0.30"},
+    "LeftBox": {"agent_watch_items": "1 object_placed", "floor_candidates": 0, "usd_per_run": 0.13, "source": "archive 0.12; 2 live runs 0.11-0.13"},
+    "LeftBag_PickedUp": {"agent_watch_items": "1 suspicion (object_removed)", "floor_candidates": 0, "usd_per_run": 0.18, "source": "archive 0.13, plus up to 0.05 for the suspicion's inspections under level_first"},
+    "LeftBag_AtChair": {"agent_watch_items": "1 suspicion (object_removed)", "floor_candidates": 0, "usd_per_run": 0.13, "source": "archive 0.07, plus up to 0.05 for the suspicion's inspections under level_first"},
+    "Browse2": {"agent_watch_items": "1 suspicion (object_placed)", "floor_candidates": 0, "usd_per_run": 0.16, "source": "archive 0.11, plus up to 0.05 for the suspicion's inspections under level_first"}
+  },
+  "price": "launch rates used by p1_score.py: $0.75 per million input tokens, $3.75 per million output and thinking tokens; floor check at about $0.042 per floor candidate (measured in the live LeftBag runs). The first look is replayed and costs nothing.",
+  "expected_usd": 5.3,
+  "runs": "5 videos x 2 arms x 3 repeats = 30 runs, same order and alternation as p1_rules.json",
+  "spending_cap": "The launcher adds up the cost of the finished runs of the set (same formula as p1_score.py, floor checks included) before it starts each run, and skips the run (meta.json exit_code 98, reason budget_cap) once that sum reaches $6.50. At most 3 runs are in flight (about $0.40 each at most), so the set cannot pass about $7.70. A skipped run counts as a failed run: the scorer then reports 'do not keep (or rerun failed runs)'.",
+  "scoring": "Unchanged S1-S5 and decision rule, computed over these 5 videos only. S2 rests on 3 suspicions x 3 repeats = 9 treatment instances. Results say nothing about the 11 excluded videos: the floor-only videos are unaffected by construction, the others are untested.",
+  "unchanged": "everything else in p1_rules.json and p1_rules_correction_1.json: arms, budgets, tool repair, metrics, success criteria S1-S5, confounders, repeats"
+}
