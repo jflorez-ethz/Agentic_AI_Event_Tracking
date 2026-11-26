@@ -11,3 +11,11 @@ repeat 1. Six were killed (exit 143): Rest_FallOnFloor, LeftBag_PickedUp and Lef
 This set is incomplete and is not P1: `p1_score.py` refuses any set whose README starts with "# ABORTED".
 The reduced P1 that replaces it is defined in `experiments/architecture_audit/p1_rules_correction_2.json`.
 Its runs must be new; none of the runs in this folder count toward it.
+
+## Update (2026-11-26, after the reduced P1)
+
+The stop did not hold. The launcher was running under `nohup`, so only the runs in flight were killed (exit 143); xargs went on
+with the queue. By 15:05 all 96 runs had folders: 90 finished with exit 0. From about 15:01 in repeat 3, Gemini answered
+HTTP 402 (credit exhausted), and runs then finished in seconds with failed evidence and still exit 0. The finished runs cost
+about $9.36 at launch rates (`p1_score.py --spent`); the cost of the killed ones is not recorded. This set ran alongside the
+reduced P1 (14:32–14:58), which contains no 402 error. The set stays ABORTED and is never scored.

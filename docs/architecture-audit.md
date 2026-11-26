@@ -250,6 +250,18 @@ The Anthropic guide recommends "the simplest solution possible, and only increas
 
 **Smallest version.** The 16 archived scans × 2 arms × 3 repeats = 96 agent-layer runs, without new initial scans.
 
+**Result (2026-11-26): do not keep.**
+- **What was run.** A budget-reduced P1 ([correction 2](../experiments/architecture_audit/p1_rules_correction_2.json)): only the 5 videos with object claims or suspicions, × 2 arms × 3 repeats. R1 and R3 were tested together, with correction 1's repair.
+- **Met:**
+  - S1: no reference event lost;
+  - S2: 9/9 suspicion instances inspected with new frames (baseline 0);
+  - S3: no false "seen".
+- **Not met:**
+  - S4: Verification tokens per video +6 %;
+  - S5: refusals −63 % against the −70 % target. All 8 `no_new_frames` refusals were repaired; the 3 left are `inspection_outside_candidate`.
+- **Suspicions.** None was resolved (0/9). In PickedUp, Perception saw the real removal 3/3 and the code would have accepted it, but Verification judged the observation's own "insufficient" claim and answered "unsupported". AtChair's grasp was not visible, and Browse2's suspicion was false. Details: [p1_suspicions.md](../experiments/architecture_audit/p1_suspicions.md).
+- **Outcome.** The code stays behind `--routing level_first`, with `legacy` as the default. The 11 videos left out are untested (6) or unaffected by construction (5, falls only).
+
 ### P2: facts and signals for objects (R2)
 
 **Problem evidence.** Same-model "supported"; 1 clear false out of 8 (small n).
@@ -277,6 +289,8 @@ The Anthropic guide recommends "the simplest solution possible, and only increas
 **Success.**
 - Refusals drop by at least 70 %.
 - No increase in media calls beyond the budget.
+
+**Result (with P1 reduced).** Not met: −63 % (2.7 → 1.0 refusals per repeat). The repair removed every `no_new_frames` refusal (8 → 0). The remaining refusals are requests that do not overlap the candidate. No media call went over the budget.
 
 ### P4: hypotheses and cue from Investigation (R4)
 
