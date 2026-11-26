@@ -1,0 +1,7 @@
+{
+  "corrects": "experiments/architecture_audit/p1_rules.json (commit 0682d81), arms.treatment.tool_repair",
+  "written": "2026-11-26, during the implementation, before any P1 run (no live call made). p1_rules.json itself is unchanged.",
+  "why": "The frozen repair sampled the same interval on a 500 ms grid shifted by 250 ms. All of its frames are new, so none is shared with the observation under check; the code accepts a 'same event' correspondence only with a shared cited frame (evidence.assess_correspondence), so evidence from the shifted grid could never corroborate anything. Found while writing the unit tests.",
+  "tool_repair": "When a 500 ms frame inspection would add no new source frame: (1) if the requested span is at most 5 s and the candidate has not used its 250 ms inspection, the tool samples the same span every 250 ms, its start aligned down to the 250 ms grid so the earlier 500 ms samples are included (new evidence can then share a frame with the observation it corroborates); this counts as the candidate's 250 ms inspection and passes the request's own reason as the visual question; (2) otherwise, the 500 ms grid shifted by 250 ms, as in p1_rules.json. Both stay inside the same inspection budget and are reported in the tool result; if neither adds a frame, the request is refused as before.",
+  "unchanged": "everything else in p1_rules.json: arms, inputs, budgets, metrics, success criteria S1-S5, confounders, repeats"
+}
