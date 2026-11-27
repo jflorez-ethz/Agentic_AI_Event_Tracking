@@ -66,6 +66,15 @@ The course project requires three distinct roles. Investigation selects and dele
     - Browse2: the suspicion was false (the case was already on the floor).
   - **What the evidence points to.** One change: tell Verification what a verdict on a suspicion means. Not implemented; it would need its own frozen test.
   - **Budget incident.** The first full set (`experiments/p1_runs/20261126T140726-9d94731`, launched under `nohup`) was meant to be stopped but kept running. It finished all 96 runs (about $9.36 in its finished runs) and hit HTTP 402 (credit exhausted) in repeat 3. It is marked ABORTED and never scored. The reduced set finished before the 402s and contains none.
+- **P1b, suspicion verdict meaning (2026-11-27; implemented, not run: no API credit).**
+  - **Change.** Under `level_first` with `--suspicion-semantics`, a suspicion slot's Verification request tells the model that its verdict answers "did the suspected event happen?" (`agents.py`, `SUSPICION_VERDICT`).
+  - **Frozen first.** [p1b_rules.json](experiments/architecture_audit/p1b_rules.json): 3 videos × 2 arms (`level_first` vs `level_first` + meaning) × 3 repeats. Success: PickedUp resolved in ≥ 2 of 3 repeats, no resolution on Browse2, no reference event lost.
+  - **Offline evidence.**
+    - `legacy` and `level_first` without the flag send byte-identical requests (contents and full config) on the 16 runs.
+    - With the flag, only the suspicion's requests change.
+    - Replaying the live P1 PickedUp answers with "supported" in place of "unsupported" resolves the suspicion as a removal at the right time; the code accepts it.
+  - **Not shown yet:** whether the model follows the meaning. That is the live P1b (18 runs, about $2, cap $3).
+  - **Launcher.** It now runs in its own process group; `p1_stop.sh` stops all of it and marks the set ABORTED.
 
 ## Recorded evaluations
 
