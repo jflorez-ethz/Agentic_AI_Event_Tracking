@@ -1,0 +1,419 @@
+{
+ "sheet": "meva_audit_sheet.csv",
+ "drawn": "random.Random(20261127): 40 of the V3 @ 0.004 sent windows with no annotated activity, then 40 of the V3-dropped windows, then shuffled",
+ "pool_sizes": {
+  "sent_no_activity": 139,
+  "dropped": 613
+ },
+ "labels": [
+  "person",
+  "vehicle",
+  "other real movement (door, object, animal)",
+  "lighting, shadow or reflection",
+  "vegetation or weather",
+  "compression or sensor noise",
+  "nothing visible"
+ ],
+ "key": {
+  "A01": {
+   "kind": "dropped",
+   "camera": "G505",
+   "window": 67
+  },
+  "A02": {
+   "kind": "dropped",
+   "camera": "G419",
+   "window": 92
+  },
+  "A03": {
+   "kind": "sent_no_activity",
+   "camera": "G424",
+   "window": 35
+  },
+  "A04": {
+   "kind": "dropped",
+   "camera": "G326",
+   "window": 78
+  },
+  "A05": {
+   "kind": "sent_no_activity",
+   "camera": "G301",
+   "window": 13
+  },
+  "A06": {
+   "kind": "sent_no_activity",
+   "camera": "G421",
+   "window": 78
+  },
+  "A07": {
+   "kind": "sent_no_activity",
+   "camera": "G505",
+   "window": 89
+  },
+  "A08": {
+   "kind": "dropped",
+   "camera": "G419",
+   "window": 111
+  },
+  "A09": {
+   "kind": "sent_no_activity",
+   "camera": "G421",
+   "window": 80
+  },
+  "A10": {
+   "kind": "dropped",
+   "camera": "G509",
+   "window": 91
+  },
+  "A11": {
+   "kind": "sent_no_activity",
+   "camera": "G421",
+   "window": 56
+  },
+  "A12": {
+   "kind": "sent_no_activity",
+   "camera": "G301",
+   "window": 29
+  },
+  "A13": {
+   "kind": "sent_no_activity",
+   "camera": "G509",
+   "window": 16
+  },
+  "A14": {
+   "kind": "sent_no_activity",
+   "camera": "G509",
+   "window": 106
+  },
+  "A15": {
+   "kind": "sent_no_activity",
+   "camera": "G505",
+   "window": 23
+  },
+  "A16": {
+   "kind": "dropped",
+   "camera": "G421",
+   "window": 61
+  },
+  "A17": {
+   "kind": "dropped",
+   "camera": "G505",
+   "window": 44
+  },
+  "A18": {
+   "kind": "dropped",
+   "camera": "G505",
+   "window": 91
+  },
+  "A19": {
+   "kind": "sent_no_activity",
+   "camera": "G424",
+   "window": 34
+  },
+  "A20": {
+   "kind": "sent_no_activity",
+   "camera": "G341",
+   "window": 111
+  },
+  "A21": {
+   "kind": "dropped",
+   "camera": "G301",
+   "window": 4
+  },
+  "A22": {
+   "kind": "dropped",
+   "camera": "G301",
+   "window": 46
+  },
+  "A23": {
+   "kind": "dropped",
+   "camera": "G326",
+   "window": 0
+  },
+  "A24": {
+   "kind": "dropped",
+   "camera": "G419",
+   "window": 73
+  },
+  "A25": {
+   "kind": "sent_no_activity",
+   "camera": "G424",
+   "window": 8
+  },
+  "A26": {
+   "kind": "sent_no_activity",
+   "camera": "G509",
+   "window": 39
+  },
+  "A27": {
+   "kind": "dropped",
+   "camera": "G326",
+   "window": 63
+  },
+  "A28": {
+   "kind": "sent_no_activity",
+   "camera": "G341",
+   "window": 110
+  },
+  "A29": {
+   "kind": "dropped",
+   "camera": "G509",
+   "window": 7
+  },
+  "A30": {
+   "kind": "sent_no_activity",
+   "camera": "G419",
+   "window": 78
+  },
+  "A31": {
+   "kind": "dropped",
+   "camera": "G505",
+   "window": 104
+  },
+  "A32": {
+   "kind": "sent_no_activity",
+   "camera": "G424",
+   "window": 42
+  },
+  "A33": {
+   "kind": "sent_no_activity",
+   "camera": "G424",
+   "window": 77
+  },
+  "A34": {
+   "kind": "dropped",
+   "camera": "G419",
+   "window": 58
+  },
+  "A35": {
+   "kind": "dropped",
+   "camera": "G301",
+   "window": 30
+  },
+  "A36": {
+   "kind": "sent_no_activity",
+   "camera": "G419",
+   "window": 29
+  },
+  "A37": {
+   "kind": "sent_no_activity",
+   "camera": "G424",
+   "window": 7
+  },
+  "A38": {
+   "kind": "dropped",
+   "camera": "G326",
+   "window": 41
+  },
+  "A39": {
+   "kind": "sent_no_activity",
+   "camera": "G423",
+   "window": 89
+  },
+  "A40": {
+   "kind": "dropped",
+   "camera": "G419",
+   "window": 84
+  },
+  "A41": {
+   "kind": "sent_no_activity",
+   "camera": "G424",
+   "window": 31
+  },
+  "A42": {
+   "kind": "sent_no_activity",
+   "camera": "G341",
+   "window": 117
+  },
+  "A43": {
+   "kind": "dropped",
+   "camera": "G326",
+   "window": 42
+  },
+  "A44": {
+   "kind": "dropped",
+   "camera": "G509",
+   "window": 9
+  },
+  "A45": {
+   "kind": "dropped",
+   "camera": "G419",
+   "window": 39
+  },
+  "A46": {
+   "kind": "dropped",
+   "camera": "G423",
+   "window": 116
+  },
+  "A47": {
+   "kind": "dropped",
+   "camera": "G419",
+   "window": 57
+  },
+  "A48": {
+   "kind": "sent_no_activity",
+   "camera": "G421",
+   "window": 53
+  },
+  "A49": {
+   "kind": "dropped",
+   "camera": "G509",
+   "window": 30
+  },
+  "A50": {
+   "kind": "sent_no_activity",
+   "camera": "G301",
+   "window": 17
+  },
+  "A51": {
+   "kind": "sent_no_activity",
+   "camera": "G505",
+   "window": 37
+  },
+  "A52": {
+   "kind": "sent_no_activity",
+   "camera": "G419",
+   "window": 10
+  },
+  "A53": {
+   "kind": "dropped",
+   "camera": "G419",
+   "window": 87
+  },
+  "A54": {
+   "kind": "dropped",
+   "camera": "G301",
+   "window": 90
+  },
+  "A55": {
+   "kind": "dropped",
+   "camera": "G301",
+   "window": 105
+  },
+  "A56": {
+   "kind": "sent_no_activity",
+   "camera": "G424",
+   "window": 11
+  },
+  "A57": {
+   "kind": "dropped",
+   "camera": "G423",
+   "window": 6
+  },
+  "A58": {
+   "kind": "sent_no_activity",
+   "camera": "G419",
+   "window": 40
+  },
+  "A59": {
+   "kind": "dropped",
+   "camera": "G301",
+   "window": 37
+  },
+  "A60": {
+   "kind": "sent_no_activity",
+   "camera": "G505",
+   "window": 51
+  },
+  "A61": {
+   "kind": "sent_no_activity",
+   "camera": "G419",
+   "window": 103
+  },
+  "A62": {
+   "kind": "dropped",
+   "camera": "G339",
+   "window": 97
+  },
+  "A63": {
+   "kind": "sent_no_activity",
+   "camera": "G424",
+   "window": 0
+  },
+  "A64": {
+   "kind": "sent_no_activity",
+   "camera": "G421",
+   "window": 81
+  },
+  "A65": {
+   "kind": "sent_no_activity",
+   "camera": "G423",
+   "window": 28
+  },
+  "A66": {
+   "kind": "dropped",
+   "camera": "G509",
+   "window": 29
+  },
+  "A67": {
+   "kind": "dropped",
+   "camera": "G301",
+   "window": 93
+  },
+  "A68": {
+   "kind": "sent_no_activity",
+   "camera": "G301",
+   "window": 14
+  },
+  "A69": {
+   "kind": "sent_no_activity",
+   "camera": "G423",
+   "window": 45
+  },
+  "A70": {
+   "kind": "sent_no_activity",
+   "camera": "G301",
+   "window": 18
+  },
+  "A71": {
+   "kind": "dropped",
+   "camera": "G419",
+   "window": 16
+  },
+  "A72": {
+   "kind": "sent_no_activity",
+   "camera": "G421",
+   "window": 58
+  },
+  "A73": {
+   "kind": "sent_no_activity",
+   "camera": "G509",
+   "window": 12
+  },
+  "A74": {
+   "kind": "dropped",
+   "camera": "G301",
+   "window": 108
+  },
+  "A75": {
+   "kind": "dropped",
+   "camera": "G326",
+   "window": 77
+  },
+  "A76": {
+   "kind": "dropped",
+   "camera": "G301",
+   "window": 81
+  },
+  "A77": {
+   "kind": "dropped",
+   "camera": "G421",
+   "window": 9
+  },
+  "A78": {
+   "kind": "sent_no_activity",
+   "camera": "G505",
+   "window": 50
+  },
+  "A79": {
+   "kind": "dropped",
+   "camera": "G301",
+   "window": 40
+  },
+  "A80": {
+   "kind": "dropped",
+   "camera": "G419",
+   "window": 47
+  }
+ }
+}
