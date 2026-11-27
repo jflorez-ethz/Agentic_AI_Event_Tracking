@@ -1,0 +1,6 @@
+{
+  "written": "2026-11-27, from experiments/cv_filter/dev_grid.json by the c2_rules.json selection rule, before any run on the test videos",
+  "selection": "Admissible on development (0 lost entirely, 0 first-look evidence lost, 0 delayed): post_windows 0 with motion_threshold 0.0005-0.008, and post_windows 1 with 0.0005-0.008. Most windows removed: motion_threshold 0.008, post_windows 0 (7 of 44). Margin: next lower grid value, 0.004, same post_windows.",
+  "params": {"motion_threshold": 0.004, "post_windows": 0},
+  "other_params": "FilterParams defaults at commit 0be4336"
+}
