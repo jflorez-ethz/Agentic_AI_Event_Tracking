@@ -1,0 +1,952 @@
+{
+ "frozen": {
+  "written": "2026-11-27, from development results only (meva_tune.json, meva_tune_noise.json), before any trigger run on the test cameras or on the CAVIAR held-out videos",
+  "choice": "V3: per-cell score on a 4x4 grid at 384 px analysis width",
+  "params": {
+   "scale_width": 384,
+   "grid": 4,
+   "motion_threshold": 0.004,
+   "change_threshold": 0.032,
+   "post_windows": 0
+  },
+  "other_params": "FilterParams defaults (as in C2); change_threshold 0.032 = the frozen 0.002 x 16 cells, as tuned",
+  "why": "No variant met all four criteria on development. Rule applied, written here before the test run: safety criteria first (S1 objects, S2 entries/exits, S4 CAVIAR dev); among variants meeting them, the lowest quiet share sent. V3 @ 0.004 meets S1 (6/344 = 1.7 %), S2 (2/309 = 0.6 %) and S4 (CAVIAR dev 0 lost, 44/44 windows sent), with quiet 20.6 % and busy 87.5 % sent. The only other variant meeting S1, S2, S4 (V4 noise baseline, thr 0.004, k 2, calibration 60 s) sends 25.3 % of quiet windows.",
+  "variants_tried_on_development": {
+   "V0": "frozen C2 score (whole-image share, 192 px): quiet 9.2 %, objects lost 37/344, entries/exits 173/309",
+   "V1": "whole-image share at 384 px, thresholds 0.0005-0.004",
+   "V2": "per-cell 3x3 and 4x4 at 192 px, thresholds 0.004-0.032",
+   "V3": "per-cell 4x4 at 384 px, thresholds 0.004-0.032",
+   "V4": "per-cell 4x4 at 384 px with a per-cell noise baseline (k x median over a 30 or 60 s calibration), thresholds 0.004 and 0.008"
+  },
+  "prediction": "S3 (quiet windows sent <= 15 %) is expected to fail on test, as on development: the extra quiet windows are mostly real but unannotated movement (a passing car, a garage door), not noise. S1, S2, S4 are the open questions.",
+  "test_run": "experiments/cv_filter/meva_threshold_test.py, once: the 4 counted test cameras and G339 (reported separately, correction 1), and all 16 CAVIAR KPI runs"
+ },
+ "params": {
+  "sample_step_ms": 200,
+  "scale_width": 384,
+  "blur_px": 5,
+  "diff_threshold": 12,
+  "min_blob_px": 12,
+  "motion_threshold": 0.004,
+  "min_consecutive": 2,
+  "window_us": 10000000,
+  "pre_s": 2.0,
+  "post_windows": 0,
+  "mog2_history_s": 120.0,
+  "mog2_var_threshold": 16.0,
+  "change_threshold": 0.032,
+  "change_heartbeat_windows": 6,
+  "warmup_s": 5.0,
+  "grid": 4
+ },
+ "verdict": {
+  "S1_objects": {
+   "lost": 0,
+   "of": 16,
+   "share": 0.0,
+   "met": true
+  },
+  "S2_entries_exits": {
+   "lost": 0,
+   "of": 43,
+   "share": 0.0,
+   "met": true
+  },
+  "S3_quiet_sent": {
+   "share": 0.275,
+   "met": false
+  },
+  "S4_caviar": {
+   "met": true
+  },
+  "kept": false
+ },
+ "meva_new": [
+  {
+   "camera": "G326",
+   "stratum": "quiet",
+   "counted": true,
+   "windows": 120,
+   "sent": 16,
+   "sent_share": 0.1333,
+   "still_change_only": 1,
+   "reasons": {
+    "still_change": 1,
+    "activity": 14,
+    "pre_buffer": 1
+   },
+   "events": 21,
+   "lost": 0,
+   "lost_by_type": {},
+   "object_events": 0,
+   "object_lost": 0,
+   "eye_usd_per_camera_hour": 1.181,
+   "obj_lost": 0,
+   "obj": 0,
+   "ent_lost": 0,
+   "ent": 12,
+   "compute": {
+    "wall_s": 78.8,
+    "cpu_s_python": 144.5,
+    "cpu_s_ffmpeg": 242.3,
+    "samples": 6001,
+    "wall_s_per_camera_hour": 236.4,
+    "cpu_s_per_camera_hour": 1160.4
+   }
+  },
+  {
+   "camera": "G419",
+   "stratum": "quiet",
+   "counted": true,
+   "windows": 120,
+   "sent": 38,
+   "sent_share": 0.3167,
+   "still_change_only": 1,
+   "reasons": {
+    "still_change": 1,
+    "activity": 35,
+    "pre_buffer": 2
+   },
+   "events": 22,
+   "lost": 0,
+   "lost_by_type": {},
+   "object_events": 0,
+   "object_lost": 0,
+   "eye_usd_per_camera_hour": 2.805,
+   "obj_lost": 0,
+   "obj": 0,
+   "ent_lost": 0,
+   "ent": 9,
+   "compute": {
+    "wall_s": 81.4,
+    "cpu_s_python": 151.9,
+    "cpu_s_ffmpeg": 251.5,
+    "samples": 6002,
+    "wall_s_per_camera_hour": 244.2,
+    "cpu_s_per_camera_hour": 1210.2
+   }
+  },
+  {
+   "camera": "G421",
+   "stratum": "quiet",
+   "counted": true,
+   "windows": 120,
+   "sent": 45,
+   "sent_share": 0.375,
+   "still_change_only": 0,
+   "reasons": {
+    "activity": 45
+   },
+   "events": 26,
+   "lost": 0,
+   "lost_by_type": {},
+   "object_events": 2,
+   "object_lost": 0,
+   "eye_usd_per_camera_hour": 3.322,
+   "obj_lost": 0,
+   "obj": 2,
+   "ent_lost": 0,
+   "ent": 15,
+   "compute": {
+    "wall_s": 86.7,
+    "cpu_s_python": 156.1,
+    "cpu_s_ffmpeg": 270.3,
+    "samples": 6003,
+    "wall_s_per_camera_hour": 260.1,
+    "cpu_s_per_camera_hour": 1279.2
+   }
+  },
+  {
+   "camera": "G339",
+   "stratum": "busy",
+   "counted": false,
+   "windows": 120,
+   "sent": 104,
+   "sent_share": 0.8667,
+   "still_change_only": 4,
+   "reasons": {
+    "activity": 98,
+    "still_change": 4,
+    "pre_buffer": 2
+   },
+   "events": 423,
+   "lost": 26,
+   "lost_by_type": {
+    "person_exits_scene_through_structure": 5,
+    "person_opens_facility_door": 5,
+    "vehicle_turns_right": 2,
+    "person_enters_scene_through_structure": 7,
+    "person_stands_up": 1,
+    "person_talks_to_person": 3,
+    "vehicle_starts": 1,
+    "vehicle_stops": 1,
+    "person_transfers_object": 1
+   },
+   "object_events": 36,
+   "object_lost": 0,
+   "eye_usd_per_camera_hour": 7.678,
+   "obj_lost": 0,
+   "obj": 36,
+   "ent_lost": 12,
+   "ent": 92,
+   "compute": {
+    "wall_s": 82.1,
+    "cpu_s_python": 135.6,
+    "cpu_s_ffmpeg": 226.5,
+    "samples": 6000,
+    "wall_s_per_camera_hour": 246.3,
+    "cpu_s_per_camera_hour": 1086.3
+   }
+  },
+  {
+   "camera": "G424",
+   "stratum": "busy",
+   "counted": true,
+   "windows": 120,
+   "sent": 115,
+   "sent_share": 0.9583,
+   "still_change_only": 1,
+   "reasons": {
+    "activity": 111,
+    "pre_buffer": 3,
+    "still_change": 1
+   },
+   "events": 127,
+   "lost": 0,
+   "lost_by_type": {},
+   "object_events": 14,
+   "object_lost": 0,
+   "eye_usd_per_camera_hour": 8.49,
+   "obj_lost": 0,
+   "obj": 14,
+   "ent_lost": 0,
+   "ent": 7,
+   "compute": {
+    "wall_s": 87.2,
+    "cpu_s_python": 142.9,
+    "cpu_s_ffmpeg": 253.2,
+    "samples": 6005,
+    "wall_s_per_camera_hour": 261.6,
+    "cpu_s_per_camera_hour": 1188.3
+   }
+  }
+ ],
+ "meva_c2": [
+  {
+   "camera": "G326",
+   "stratum": "quiet",
+   "counted": true,
+   "windows": 120,
+   "sent": 14,
+   "sent_share": 0.1167,
+   "still_change_only": 1,
+   "reasons": {
+    "still_change": 1,
+    "activity": 13
+   },
+   "events": 21,
+   "lost": 0,
+   "lost_by_type": {},
+   "object_events": 0,
+   "object_lost": 0,
+   "eye_usd_per_camera_hour": 1.034,
+   "obj_lost": 0,
+   "obj": 0,
+   "ent_lost": 0,
+   "ent": 12,
+   "compute": {
+    "wall_s": 74.5,
+    "cpu_s_python": 95.9,
+    "cpu_s_ffmpeg": 231.7,
+    "samples": 6001,
+    "wall_s_per_camera_hour": 223.5,
+    "cpu_s_per_camera_hour": 982.8
+   }
+  },
+  {
+   "camera": "G419",
+   "stratum": "quiet",
+   "counted": true,
+   "windows": 120,
+   "sent": 33,
+   "sent_share": 0.275,
+   "still_change_only": 5,
+   "reasons": {
+    "still_change": 5,
+    "activity": 28
+   },
+   "events": 22,
+   "lost": 1,
+   "lost_by_type": {
+    "person_rides_bicycle": 1
+   },
+   "object_events": 0,
+   "object_lost": 0,
+   "eye_usd_per_camera_hour": 2.436,
+   "obj_lost": 0,
+   "obj": 0,
+   "ent_lost": 0,
+   "ent": 9,
+   "compute": {
+    "wall_s": 72.5,
+    "cpu_s_python": 97.3,
+    "cpu_s_ffmpeg": 228.0,
+    "samples": 6002,
+    "wall_s_per_camera_hour": 217.5,
+    "cpu_s_per_camera_hour": 975.9
+   }
+  },
+  {
+   "camera": "G421",
+   "stratum": "quiet",
+   "counted": true,
+   "windows": 120,
+   "sent": 33,
+   "sent_share": 0.275,
+   "still_change_only": 5,
+   "reasons": {
+    "still_change": 5,
+    "activity": 27,
+    "pre_buffer": 1
+   },
+   "events": 26,
+   "lost": 4,
+   "lost_by_type": {
+    "person_puts_down_object": 1,
+    "person_sits_down": 1,
+    "person_opens_facility_door": 1,
+    "person_exits_scene_through_structure": 1
+   },
+   "object_events": 2,
+   "object_lost": 1,
+   "eye_usd_per_camera_hour": 2.436,
+   "obj_lost": 1,
+   "obj": 2,
+   "ent_lost": 1,
+   "ent": 15,
+   "compute": {
+    "wall_s": 78.2,
+    "cpu_s_python": 96.1,
+    "cpu_s_ffmpeg": 245.8,
+    "samples": 6003,
+    "wall_s_per_camera_hour": 234.6,
+    "cpu_s_per_camera_hour": 1025.7
+   }
+  },
+  {
+   "camera": "G339",
+   "stratum": "busy",
+   "counted": false,
+   "windows": 120,
+   "sent": 49,
+   "sent_share": 0.4083,
+   "still_change_only": 13,
+   "reasons": {
+    "still_change": 13,
+    "activity": 34,
+    "pre_buffer": 2
+   },
+   "events": 423,
+   "lost": 151,
+   "lost_by_type": {
+    "person_carries_heavy_object": 8,
+    "person_closes_vehicle_door": 2,
+    "person_enters_scene_through_structure": 22,
+    "person_enters_vehicle": 1,
+    "person_exits_scene_through_structure": 19,
+    "person_opens_facility_door": 15,
+    "person_opens_vehicle_door": 3,
+    "person_puts_down_object": 5,
+    "vehicle_turns_left": 8,
+    "vehicle_turns_right": 15,
+    "person_closes_trunk": 1,
+    "person_opens_trunk": 1,
+    "person_sits_down": 3,
+    "person_stands_up": 1,
+    "person_talks_to_person": 7,
+    "vehicle_reverses": 1,
+    "vehicle_starts": 10,
+    "vehicle_stops": 12,
+    "person_picks_up_object": 8,
+    "person_embraces_person": 1,
+    "person_loads_vehicle": 1,
+    "person_talks_on_phone": 1,
+    "person_transfers_object": 5,
+    "person_closes_facility_door": 1
+   },
+   "object_events": 36,
+   "object_lost": 13,
+   "eye_usd_per_camera_hour": 3.618,
+   "obj_lost": 13,
+   "obj": 36,
+   "ent_lost": 41,
+   "ent": 92,
+   "compute": {
+    "wall_s": 74.9,
+    "cpu_s_python": 88.5,
+    "cpu_s_ffmpeg": 199.7,
+    "samples": 6000,
+    "wall_s_per_camera_hour": 224.7,
+    "cpu_s_per_camera_hour": 864.6
+   }
+  },
+  {
+   "camera": "G424",
+   "stratum": "busy",
+   "counted": true,
+   "windows": 120,
+   "sent": 43,
+   "sent_share": 0.3583,
+   "still_change_only": 17,
+   "reasons": {
+    "still_change": 17,
+    "activity": 23,
+    "pre_buffer": 3
+   },
+   "events": 127,
+   "lost": 39,
+   "lost_by_type": {
+    "person_enters_scene_through_structure": 3,
+    "person_exits_scene_through_structure": 3,
+    "person_opens_facility_door": 3,
+    "person_puts_down_object": 5,
+    "person_talks_to_person": 6,
+    "vehicle_starts": 2,
+    "vehicle_stops": 1,
+    "vehicle_turns_left": 2,
+    "vehicle_turns_right": 2,
+    "hand_interacts_with_person": 9,
+    "person_closes_vehicle_door": 1,
+    "person_picks_up_object": 1,
+    "person_embraces_person": 1
+   },
+   "object_events": 14,
+   "object_lost": 6,
+   "eye_usd_per_camera_hour": 3.175,
+   "obj_lost": 6,
+   "obj": 14,
+   "ent_lost": 6,
+   "ent": 7,
+   "compute": {
+    "wall_s": 79.9,
+    "cpu_s_python": 88.9,
+    "cpu_s_ffmpeg": 226.5,
+    "samples": 6005,
+    "wall_s_per_camera_hour": 239.7,
+    "cpu_s_per_camera_hour": 946.2
+   }
+  }
+ ],
+ "caviar": {
+  "dev": {
+   "summary": {
+    "windows": 44,
+    "removed": 0,
+    "removed_share": 0.0,
+    "first_look_usd_launch": 1.0828,
+    "avoided_usd_launch": 0,
+    "avoided_usd_standard": 0,
+    "video_s": 394.0,
+    "by_scene": {
+     "calm": {
+      "windows": 1,
+      "removed": 0
+     },
+     "mixed": {
+      "windows": 18,
+      "removed": 0
+     },
+     "active": {
+      "windows": 25,
+      "removed": 0
+     }
+    },
+    "reasons": {
+     "activity": 44,
+     "post_buffer": 0,
+     "still_change": 0,
+     "pre_buffer": 0
+    },
+    "incidents": 8,
+    "lost_entirely": [],
+    "first_look_lost": [],
+    "delayed": [],
+    "not_seen_by_A": [
+     "LeftBag_PickedUp object_placed 20.36",
+     "LeftBag_AtChair object_placed 18.36"
+    ]
+   },
+   "per_video": [
+    {
+     "name": "LeftBag",
+     "incidents": [
+      {
+       "category": "object_placed",
+       "t": 38.04,
+       "evidence_windows": [
+        3,
+        4
+       ],
+       "evidence_windows_sent": [
+        3,
+        4
+       ],
+       "lost_entirely": false,
+       "first_look_windows_with_evidence": [
+        3
+       ],
+       "first_look_status": "on_time",
+       "delay_s": 0.0
+      },
+      {
+       "category": "object_removed",
+       "t": 54.44,
+       "evidence_windows": [
+        5
+       ],
+       "evidence_windows_sent": [
+        5
+       ],
+       "lost_entirely": false,
+       "first_look_windows_with_evidence": [
+        5
+       ],
+       "first_look_status": "on_time",
+       "delay_s": 0.0
+      }
+     ],
+     "sent": 6,
+     "windows": 6,
+     "compute": {
+      "wall_s": 0.988,
+      "cpu_s_python": 5.87,
+      "cpu_s_ffmpeg": 2.131,
+      "frames_decoded": 1440,
+      "samples": 289
+     }
+    },
+    {
+     "name": "LeftBox",
+     "incidents": [
+      {
+       "category": "object_placed",
+       "t": 23.08,
+       "evidence_windows": [
+        2
+       ],
+       "evidence_windows_sent": [
+        2
+       ],
+       "lost_entirely": false,
+       "first_look_windows_with_evidence": [
+        2
+       ],
+       "first_look_status": "on_time",
+       "delay_s": 0.0
+      }
+     ],
+     "sent": 4,
+     "windows": 4,
+     "compute": {
+      "wall_s": 1.953,
+      "cpu_s_python": 3.183,
+      "cpu_s_ffmpeg": 5.143,
+      "frames_decoded": 864,
+      "samples": 174
+     }
+    },
+    {
+     "name": "LeftBag_PickedUp",
+     "incidents": [
+      {
+       "category": "object_placed",
+       "t": 20.36,
+       "evidence_windows": [
+        1,
+        2
+       ],
+       "evidence_windows_sent": [
+        1,
+        2
+       ],
+       "lost_entirely": false,
+       "first_look_windows_with_evidence": [],
+       "first_look_status": "not_seen_by_A",
+       "delay_s": null
+      },
+      {
+       "category": "object_removed",
+       "t": 40.88,
+       "evidence_windows": [
+        3,
+        4
+       ],
+       "evidence_windows_sent": [
+        3,
+        4
+       ],
+       "lost_entirely": false,
+       "first_look_windows_with_evidence": [
+        4
+       ],
+       "first_look_status": "on_time",
+       "delay_s": 0.0
+      }
+     ],
+     "sent": 6,
+     "windows": 6,
+     "compute": {
+      "wall_s": 0.933,
+      "cpu_s_python": 5.547,
+      "cpu_s_ffmpeg": 2.052,
+      "frames_decoded": 1356,
+      "samples": 273
+     }
+    },
+    {
+     "name": "LeftBag_AtChair",
+     "incidents": [
+      {
+       "category": "object_placed",
+       "t": 18.36,
+       "evidence_windows": [
+        1,
+        2
+       ],
+       "evidence_windows_sent": [
+        1,
+        2
+       ],
+       "lost_entirely": false,
+       "first_look_windows_with_evidence": [],
+       "first_look_status": "not_seen_by_A",
+       "delay_s": null
+      },
+      {
+       "category": "object_removed",
+       "t": 37.2,
+       "evidence_windows": [
+        3
+       ],
+       "evidence_windows_sent": [
+        3
+       ],
+       "lost_entirely": false,
+       "first_look_windows_with_evidence": [
+        3
+       ],
+       "first_look_status": "on_time",
+       "delay_s": 0.0
+      }
+     ],
+     "sent": 5,
+     "windows": 5,
+     "compute": {
+      "wall_s": 0.753,
+      "cpu_s_python": 4.309,
+      "cpu_s_ffmpeg": 1.802,
+      "frames_decoded": 1116,
+      "samples": 224
+     }
+    },
+    {
+     "name": "Rest_FallOnFloor",
+     "incidents": [
+      {
+       "category": "person_fell",
+       "t": 26.44,
+       "evidence_windows": [
+        2
+       ],
+       "evidence_windows_sent": [
+        2
+       ],
+       "lost_entirely": false,
+       "first_look_windows_with_evidence": [
+        2
+       ],
+       "first_look_status": "on_time",
+       "delay_s": 0.0
+      }
+     ],
+     "sent": 5,
+     "windows": 5,
+     "compute": {
+      "wall_s": 0.695,
+      "cpu_s_python": 3.991,
+      "cpu_s_ffmpeg": 1.707,
+      "frames_decoded": 1008,
+      "samples": 203
+     }
+    },
+    {
+     "name": "Walk2",
+     "incidents": [],
+     "sent": 5,
+     "windows": 5,
+     "compute": {
+      "wall_s": 0.729,
+      "cpu_s_python": 4.249,
+      "cpu_s_ffmpeg": 1.727,
+      "frames_decoded": 1056,
+      "samples": 213
+     }
+    },
+    {
+     "name": "TwoEnterShop1front",
+     "incidents": [],
+     "sent": 7,
+     "windows": 7,
+     "compute": {
+      "wall_s": 3.418,
+      "cpu_s_python": 6.096,
+      "cpu_s_ffmpeg": 8.534,
+      "frames_decoded": 1645,
+      "samples": 329
+     }
+    },
+    {
+     "name": "Meet_WalkSplit",
+     "incidents": [],
+     "sent": 3,
+     "windows": 3,
+     "compute": {
+      "wall_s": 0.529,
+      "cpu_s_python": 2.595,
+      "cpu_s_ffmpeg": 2.208,
+      "frames_decoded": 624,
+      "samples": 125
+     }
+    },
+    {
+     "name": "Meet_WalkTogether1",
+     "incidents": [],
+     "sent": 3,
+     "windows": 3,
+     "compute": {
+      "wall_s": 0.588,
+      "cpu_s_python": 2.906,
+      "cpu_s_ffmpeg": 2.448,
+      "frames_decoded": 708,
+      "samples": 142
+     }
+    }
+   ]
+  },
+  "test": {
+   "summary": {
+    "windows": 33,
+    "removed": 0,
+    "removed_share": 0.0,
+    "first_look_usd_launch": 0.8028,
+    "avoided_usd_launch": 0,
+    "avoided_usd_standard": 0,
+    "video_s": 288.2,
+    "by_scene": {
+     "mixed": {
+      "windows": 12,
+      "removed": 0
+     },
+     "active": {
+      "windows": 20,
+      "removed": 0
+     },
+     "unlabelled": {
+      "windows": 1,
+      "removed": 0
+     }
+    },
+    "reasons": {
+     "activity": 33,
+     "post_buffer": 0,
+     "still_change": 0,
+     "pre_buffer": 0
+    },
+    "incidents": 5,
+    "lost_entirely": [],
+    "first_look_lost": [],
+    "delayed": [],
+    "not_seen_by_A": [
+     "LeftBag_BehindChair object_placed 20.96",
+     "LeftBag_BehindChair object_removed 34.04"
+    ]
+   },
+   "per_video": [
+    {
+     "name": "Rest_SlumpOnFloor",
+     "incidents": [
+      {
+       "category": "person_fell",
+       "t": 26.08,
+       "evidence_windows": [
+        2
+       ],
+       "evidence_windows_sent": [
+        2
+       ],
+       "lost_entirely": false,
+       "first_look_windows_with_evidence": [
+        2
+       ],
+       "first_look_status": "on_time",
+       "delay_s": 0.0
+      }
+     ],
+     "sent": 4,
+     "windows": 4,
+     "compute": {
+      "wall_s": 0.677,
+      "cpu_s_python": 3.821,
+      "cpu_s_ffmpeg": 1.659,
+      "frames_decoded": 912,
+      "samples": 184
+     }
+    },
+    {
+     "name": "Rest_WiggleOnFloor",
+     "incidents": [
+      {
+       "category": "person_fell",
+       "t": 27.76,
+       "evidence_windows": [
+        2
+       ],
+       "evidence_windows_sent": [
+        2
+       ],
+       "lost_entirely": false,
+       "first_look_windows_with_evidence": [
+        2
+       ],
+       "first_look_status": "on_time",
+       "delay_s": 0.0
+      }
+     ],
+     "sent": 6,
+     "windows": 6,
+     "compute": {
+      "wall_s": 2.885,
+      "cpu_s_python": 4.857,
+      "cpu_s_ffmpeg": 7.249,
+      "frames_decoded": 1296,
+      "samples": 261
+     }
+    },
+    {
+     "name": "Fight_OneManDown",
+     "incidents": [
+      {
+       "category": "person_fell",
+       "t": 13.72,
+       "evidence_windows": [
+        1
+       ],
+       "evidence_windows_sent": [
+        1
+       ],
+       "lost_entirely": false,
+       "first_look_windows_with_evidence": [
+        1
+       ],
+       "first_look_status": "on_time",
+       "delay_s": 0.0
+      }
+     ],
+     "sent": 4,
+     "windows": 4,
+     "compute": {
+      "wall_s": 0.721,
+      "cpu_s_python": 3.784,
+      "cpu_s_ffmpeg": 1.998,
+      "frames_decoded": 960,
+      "samples": 193
+     }
+    },
+    {
+     "name": "LeftBag_BehindChair",
+     "incidents": [
+      {
+       "category": "object_placed",
+       "t": 20.96,
+       "evidence_windows": [
+        1,
+        2
+       ],
+       "evidence_windows_sent": [
+        1,
+        2
+       ],
+       "lost_entirely": false,
+       "first_look_windows_with_evidence": [],
+       "first_look_status": "not_seen_by_A",
+       "delay_s": null
+      },
+      {
+       "category": "object_removed",
+       "t": 34.04,
+       "evidence_windows": [
+        3
+       ],
+       "evidence_windows_sent": [
+        3
+       ],
+       "lost_entirely": false,
+       "first_look_windows_with_evidence": [],
+       "first_look_status": "not_seen_by_A",
+       "delay_s": null
+      }
+     ],
+     "sent": 5,
+     "windows": 5,
+     "compute": {
+      "wall_s": 0.768,
+      "cpu_s_python": 4.458,
+      "cpu_s_ffmpeg": 1.784,
+      "frames_decoded": 1068,
+      "samples": 215
+     }
+    },
+    {
+     "name": "Rest_InChair",
+     "incidents": [],
+     "sent": 5,
+     "windows": 5,
+     "compute": {
+      "wall_s": 0.696,
+      "cpu_s_python": 4.029,
+      "cpu_s_ffmpeg": 1.678,
+      "frames_decoded": 1008,
+      "samples": 203
+     }
+    },
+    {
+     "name": "Browse1",
+     "incidents": [],
+     "sent": 5,
+     "windows": 5,
+     "compute": {
+      "wall_s": 0.743,
+      "cpu_s_python": 4.227,
+      "cpu_s_ffmpeg": 1.815,
+      "frames_decoded": 1044,
+      "samples": 210
+     }
+    },
+    {
+     "name": "Browse2",
+     "incidents": [],
+     "sent": 4,
+     "windows": 4,
+     "compute": {
+      "wall_s": 1.99,
+      "cpu_s_python": 3.156,
+      "cpu_s_ffmpeg": 5.204,
+      "frames_decoded": 876,
+      "samples": 177
+     }
+    }
+   ]
+  }
+ },
+ "eye_usd_per_window": 0.02460909090909091
+}
