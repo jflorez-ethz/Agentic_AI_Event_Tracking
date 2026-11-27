@@ -12,3 +12,7 @@ data/raw/
 # Model weights (downloaded locally, never committed)
 *.pt
 *.pth
+
+# MEVA footage and annotation clone (CC BY 4.0, downloaded locally; see data/meva/LICENSE_NOTE.md)
+data/meva/*
+!data/meva/LICENSE_NOTE.md

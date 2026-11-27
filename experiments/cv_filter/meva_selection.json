@@ -1,0 +1,287 @@
+{
+ "protocol": "Measure what the frozen trigger (activity_filter.py, C2 parameters) would send to the eye on continuous MEVA footage. Offline, no model call.",
+ "written": "2026-11-27, from the MEVA annotations and bucket listing only, before downloading any video and before any trigger result on MEVA.",
+ "source": {
+  "videos": "s3://mevadata-public-01/drops-123-r13/ (public, anonymous HTTPS), files <date>.<start>.<end>.<site>.<camera>.r13.avi",
+  "annotations": "https://gitlab.kitware.com/meva/meva-data-repo, annotation/DIVA-phase-2/MEVA/kitware (evaluation-level KPF: every instance of the 37 activities annotated in the clip)",
+  "licence": "CC BY 4.0, Kitware Inc. and IARPA (data/meva/LICENSE_NOTE.md)"
+ },
+ "rule": {
+  "population": "contiguous runs of annotated 5-minute clips from one camera on one date (next clip starts within contiguity_gap_s of the previous end), excluding IR cameras and clips without a bucket video",
+  "clips_per_camera": 4,
+  "take": "the first clips_per_camera clips of each run (20 min of continuous footage), never chosen by content",
+  "contiguity_gap_s": 10,
+  "scene_proxy": "annotated_coverage = share of the 20 min covered by at least one annotated activity (union of activity spans). It is computed from annotations only; it is a proxy for how busy a camera is, not a measure of motion",
+  "quiet_max_coverage": 0.1,
+  "busy_min_coverage": 0.5,
+  "middle_band": "runs with coverage in [0.10, 0.50) are not selected: the comparison is quiet vs busy",
+  "cameras_per_stratum": 3,
+  "distinct_cameras": true,
+  "draw": "within each stratum, candidates sorted by (date, camera, start) then shuffled with random.Random(seed); take the first draws with a camera not already chosen",
+  "seed": 20261127,
+  "min_runs_with_object_events": 2,
+  "object_events": "person_puts_down_object or person_picks_up_object annotated in the 20 min",
+  "object_constraint": "if fewer than min_runs_with_object_events chosen runs have object events, the last-drawn busy runs without object events are replaced by the next busy draws (seed + 1) that have them",
+  "distinct_camera_sets": true,
+  "distinct_camera_sets_note": "Amended 2026-11-27, before any download, after the first draw put G299 and G330 (both camera set 3-330, a shared field of view) in the busy stratum: two views of one scene. Camera set from metadata/meva-clip-camera-and-time-table.txt (field 4). A clip missing from the table takes its camera's most frequent set over its other clips; a camera with no entry at all counts as its own set."
+ },
+ "frozen_trigger": "experiments/cv_filter/frozen_params.json (motion_threshold 0.004, post_windows 0) with FilterParams defaults at commit 0be4336. T1 = the same with the persistent-change check disabled (change_threshold = infinity). No retuning on MEVA.",
+ "event_matching": "an annotated activity is lost when every 10 s window overlapping its annotated span is dropped",
+ "note": "MEVA's evaluation annotations have no 'object left unattended' activity; person_puts_down_object and person_picks_up_object are the closest annotated object events",
+ "shortlist": [
+  {
+   "stratum": "quiet",
+   "camera": "G301",
+   "camera_set": "3-301",
+   "site": "hospital",
+   "date": "2018-03-11",
+   "start": "16-10-08",
+   "end": "16-30-08",
+   "minutes": 20.0,
+   "annotated_coverage": 0.078,
+   "object_events": 0,
+   "puts_down": 0,
+   "picks_up": 0,
+   "top_activities": [
+    [
+     "vehicle_turns_right",
+     3
+    ],
+    [
+     "person_exits_scene_through_structure",
+     2
+    ],
+    [
+     "vehicle_starts",
+     2
+    ]
+   ],
+   "annotated_activities": 10,
+   "bytes": 527298694,
+   "clips": [
+    "2018-03-11.16-10-08.16-15-08.hospital.G301",
+    "2018-03-11.16-15-08.16-20-08.hospital.G301",
+    "2018-03-11.16-20-08.16-25-08.hospital.G301",
+    "2018-03-11.16-25-08.16-30-08.hospital.G301"
+   ],
+   "keys": [
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-10-08.16-15-08.hospital.G301.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-15-08.16-20-08.hospital.G301.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-20-08.16-25-08.hospital.G301.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-25-08.16-30-08.hospital.G301.r13.avi"
+   ]
+  },
+  {
+   "stratum": "quiet",
+   "camera": "G509",
+   "camera_set": "3-508",
+   "site": "bus",
+   "date": "2018-03-11",
+   "start": "16-10-00",
+   "end": "16-30-00",
+   "minutes": 20.0,
+   "annotated_coverage": 0.013,
+   "object_events": 0,
+   "puts_down": 0,
+   "picks_up": 0,
+   "top_activities": [
+    [
+     "person_exits_scene_through_structure",
+     4
+    ],
+    [
+     "person_enters_scene_through_structure",
+     3
+    ]
+   ],
+   "annotated_activities": 7,
+   "bytes": 877887502,
+   "clips": [
+    "2018-03-11.16-10-00.16-15-00.bus.G509",
+    "2018-03-11.16-15-00.16-20-00.bus.G509",
+    "2018-03-11.16-20-00.16-25-00.bus.G509",
+    "2018-03-11.16-25-00.16-30-00.bus.G509"
+   ],
+   "keys": [
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-10-00.16-15-00.bus.G509.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-15-00.16-20-00.bus.G509.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-20-00.16-25-00.bus.G509.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-25-00.16-30-00.bus.G509.r13.avi"
+   ]
+  },
+  {
+   "stratum": "quiet",
+   "camera": "G505",
+   "camera_set": "3-505",
+   "site": "bus",
+   "date": "2018-03-11",
+   "start": "16-10-00",
+   "end": "16-30-00",
+   "minutes": 20.0,
+   "annotated_coverage": 0.047,
+   "object_events": 0,
+   "puts_down": 0,
+   "picks_up": 0,
+   "top_activities": [
+    [
+     "vehicle_turns_right",
+     7
+    ],
+    [
+     "vehicle_turns_left",
+     5
+    ],
+    [
+     "vehicle_makes_u_turn",
+     3
+    ]
+   ],
+   "annotated_activities": 15,
+   "bytes": 535776970,
+   "clips": [
+    "2018-03-11.16-10-00.16-15-00.bus.G505",
+    "2018-03-11.16-15-00.16-20-00.bus.G505",
+    "2018-03-11.16-20-00.16-25-00.bus.G505",
+    "2018-03-11.16-25-00.16-30-00.bus.G505"
+   ],
+   "keys": [
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-10-00.16-15-00.bus.G505.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-15-00.16-20-00.bus.G505.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-20-00.16-25-00.bus.G505.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-25-00.16-30-00.bus.G505.r13.avi"
+   ]
+  },
+  {
+   "stratum": "busy",
+   "camera": "G299",
+   "camera_set": "3-330",
+   "site": "school",
+   "date": "2018-03-11",
+   "start": "11-35-00",
+   "end": "11-55-00",
+   "minutes": 20.0,
+   "annotated_coverage": 0.838,
+   "object_events": 325,
+   "puts_down": 135,
+   "picks_up": 190,
+   "top_activities": [
+    [
+     "person_picks_up_object",
+     190
+    ],
+    [
+     "person_puts_down_object",
+     135
+    ],
+    [
+     "person_carries_heavy_object",
+     127
+    ]
+   ],
+   "annotated_activities": 815,
+   "bytes": 662458178,
+   "clips": [
+    "2018-03-11.11-35-00.11-40-00.school.G299",
+    "2018-03-11.11-40-00.11-45-00.school.G299",
+    "2018-03-11.11-45-00.11-50-00.school.G299",
+    "2018-03-11.11-50-00.11-55-00.school.G299"
+   ],
+   "keys": [
+    "drops-123-r13/2018-03-11/11/2018-03-11.11-35-00.11-40-00.school.G299.r13.avi",
+    "drops-123-r13/2018-03-11/11/2018-03-11.11-40-00.11-45-00.school.G299.r13.avi",
+    "drops-123-r13/2018-03-11/11/2018-03-11.11-45-00.11-50-00.school.G299.r13.avi",
+    "drops-123-r13/2018-03-11/11/2018-03-11.11-50-00.11-55-00.school.G299.r13.avi"
+   ]
+  },
+  {
+   "stratum": "busy",
+   "camera": "G341",
+   "camera_set": "3-336",
+   "site": "hospital",
+   "date": "2018-03-07",
+   "start": "10-55-04",
+   "end": "11-15-04",
+   "minutes": 20.0,
+   "annotated_coverage": 0.89,
+   "object_events": 19,
+   "puts_down": 10,
+   "picks_up": 9,
+   "top_activities": [
+    [
+     "person_opens_facility_door",
+     54
+    ],
+    [
+     "person_enters_scene_through_structure",
+     46
+    ],
+    [
+     "person_exits_scene_through_structure",
+     46
+    ]
+   ],
+   "annotated_activities": 339,
+   "bytes": 824626350,
+   "clips": [
+    "2018-03-07.10-55-04.11-00-04.hospital.G341",
+    "2018-03-07.11-00-04.11-05-04.hospital.G341",
+    "2018-03-07.11-05-04.11-10-04.hospital.G341",
+    "2018-03-07.11-10-04.11-15-04.hospital.G341"
+   ],
+   "keys": [
+    "drops-123-r13/2018-03-07/11/2018-03-07.10-55-04.11-00-04.hospital.G341.r13.avi",
+    "drops-123-r13/2018-03-07/11/2018-03-07.11-00-04.11-05-04.hospital.G341.r13.avi",
+    "drops-123-r13/2018-03-07/11/2018-03-07.11-05-04.11-10-04.hospital.G341.r13.avi",
+    "drops-123-r13/2018-03-07/11/2018-03-07.11-10-04.11-15-04.hospital.G341.r13.avi"
+   ]
+  },
+  {
+   "stratum": "busy",
+   "camera": "G423",
+   "camera_set": "3-423",
+   "site": "school",
+   "date": "2018-03-11",
+   "start": "11-20-00",
+   "end": "11-40-02",
+   "minutes": 20.0,
+   "annotated_coverage": 0.623,
+   "object_events": 0,
+   "puts_down": 0,
+   "picks_up": 0,
+   "top_activities": [
+    [
+     "person_exits_scene_through_structure",
+     94
+    ],
+    [
+     "person_enters_scene_through_structure",
+     93
+    ],
+    [
+     "person_talks_to_person",
+     11
+    ]
+   ],
+   "annotated_activities": 214,
+   "bytes": 324377880,
+   "clips": [
+    "2018-03-11.11-20-00.11-25-00.school.G423",
+    "2018-03-11.11-25-00.11-30-00.school.G423",
+    "2018-03-11.11-30-00.11-35-00.school.G423",
+    "2018-03-11.11-35-00.11-40-02.school.G423"
+   ],
+   "keys": [
+    "drops-123-r13/2018-03-11/11/2018-03-11.11-20-00.11-25-00.school.G423.r13.avi",
+    "drops-123-r13/2018-03-11/11/2018-03-11.11-25-00.11-30-00.school.G423.r13.avi",
+    "drops-123-r13/2018-03-11/11/2018-03-11.11-30-00.11-35-00.school.G423.r13.avi",
+    "drops-123-r13/2018-03-11/11/2018-03-11.11-35-00.11-40-02.school.G423.r13.avi"
+   ]
+  }
+ ],
+ "shortlist_total_gb": 3.75,
+ "shortlist_total_minutes": 120.0,
+ "candidates_per_stratum": {
+  "busy": 13,
+  "quiet": 13
+ }
+}
