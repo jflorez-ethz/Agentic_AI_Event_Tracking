@@ -1,0 +1,128 @@
+"""Activity filter (brief C1): signals, causal decisions, provenance. Offline, synthetic frames only."""
+import subprocess
+
+import numpy as np
+import pytest
+
+cv2 = pytest.importorskip("cv2")
+
+from security_augmented.activity_filter import US, FilterParams, SampleScorer, Window, decide, run, windows  # noqa: E402
+
+P = FilterParams()
+
+
+def scene(square_at=None, size=(144, 192), value=200):
+    g = np.full(size, 90, np.uint8)
+    if square_at is not None:
+        x, y = square_at
+        g[y:y + 20, x:x + 12] = value
+    return g
+
+
+def w(index, score=0.0, first=None, changed=0.0, params=P):
+    start = index * params.window_us
+    return Window(index, start, start + params.window_us, 50, score,
+                  None if first is None else start + first, changed, None, None)
+
+
+def test_still_scene_has_no_motion_and_a_moving_square_has():
+    s = SampleScorer(P, (384, 288))
+    assert [s(scene()).motion for _ in range(5)] == [0.0] * 5
+    a = s(scene((20, 40)))
+    b = s(scene((40, 40)))
+    assert a.motion > P.motion_threshold and b.motion > P.motion_threshold
+    # The box is in source pixels (x2 here: 192 -> 384) and covers the moved square's old and new place.
+    x0, y0, x1, y1 = b.box
+    assert 30 <= x0 <= 42 and 70 <= y0 <= 82 and x1 >= 100 and y1 >= 118
+
+
+def test_one_noisy_sample_cannot_open_a_window():
+    s = SampleScorer(P)
+    samples = []
+    for k in range(50):
+        g = scene((60, 60)) if k == 20 else scene()  # appears for one sample only
+        samples.append(s(g, display_index=k, pts=k, source_time_us=k * 200_000))
+    motion = [x.motion for x in samples]
+    assert motion[20] > 0 and motion[21] > 0  # on and off: two motion samples, but each is a single event
+    ws = windows(samples, 10 * US, FilterParams(min_consecutive=3))
+    assert not ws[0].send
+
+
+def test_tiny_blobs_are_ignored():
+    s = SampleScorer(P)
+    s(scene())
+    g = scene(); g[60, 100] = 255; g[20, 150] = 255  # one-pixel specks: removed by blur and opening
+    assert s(g).motion == 0.0
+    g = scene(); g[10:12, 10:12] = 255  # a bright 2x2 speck at 192 px (4x4 source px) is kept: 16 px >= 12
+    assert s(g).motion > 0
+
+
+def test_quiet_windows_are_not_sent():
+    ws = decide([w(k) for k in range(4)], P)
+    assert [x.send for x in ws] == [False] * 4
+
+
+def test_activity_then_post_buffer_then_quiet():
+    ws = decide([w(0), w(1, 0.01, first=5 * US), w(2), w(3)], P)
+    assert [(x.send, x.reasons) for x in ws] == [(False, []), (True, ["activity"]), (True, ["post_buffer"]), (False, [])]
+    assert ws[2].available_at_us == ws[2].end_us
+
+
+def test_pre_buffer_sends_the_previous_window_late():
+    ws = decide([w(0), w(1, 0.01, first=1 * US)], P)
+    assert ws[0].send and ws[0].reasons == ["pre_buffer"]
+    assert ws[0].available_at_us == ws[1].end_us  # known only when window 1 ends: a 10 s delay
+    late = decide([w(0), w(1, 0.01, first=3 * US)], P)
+    assert not late[0].send
+
+
+def test_still_change_is_sent_once_then_on_heartbeat_and_reset_by_activity():
+    params = FilterParams(post_windows=0, change_heartbeat_windows=3)
+    seq = [w(0, 0.01, first=5 * US, params=params)] + [w(k, changed=0.01, params=params) for k in range(1, 8)]
+    ws = decide(seq, params)
+    assert [x.index for x in ws if "still_change" in x.reasons] == [1, 4, 7]
+    seq = [w(0, changed=0.01, params=params), w(1, 0.01, first=5 * US, params=params), w(2, changed=0.01, params=params)]
+    ws = decide(seq, params)
+    assert ws[0].reasons == ["still_change"] and ws[2].reasons == ["still_change"]
+
+
+def test_change_test_is_off_during_warmup():
+    s = SampleScorer(P)
+    samples = [s(scene((50, 50)) if k > 2 else scene(), display_index=k, pts=k, source_time_us=k * 200_000)
+               for k in range(20)]  # 4 s < warmup
+    assert windows(samples, 4 * US, P)[0].changed == 0.0
+
+
+def test_params_are_validated():
+    with pytest.raises(ValueError):
+        FilterParams(sample_step_ms=300).validate()  # 10 s is not a whole number of 300 ms steps
+    with pytest.raises(ValueError):
+        FilterParams(blur_px=4).validate()
+
+
+def test_run_on_a_synthetic_video_keeps_source_pts(tmp_path):
+    """16 s at 25 fps: still for 13 s, then a square moves. Window 0 quiet, window 1 active, provenance to PTS."""
+    from security_augmented.video import ingest
+
+    frames = []
+    for n in range(400):
+        g = np.full((288, 384), 90, np.uint8)
+        if n >= 325:
+            x = 40 + 3 * (n - 325)
+            g[100:140, x:x + 24] = 220
+        frames.append(np.dstack([g] * 3))
+    path = tmp_path / "synthetic.mkv"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "384x288", "-r", "25",
+                    "-i", "pipe:0", "-c:v", "ffv1", str(path)], input=b"".join(f.tobytes() for f in frames), check=True)
+    video = ingest(path)
+    out = run(video, FilterParams())
+    ws = out["windows"]
+    assert [x["send"] for x in ws] == [False, True] and ws[1]["reasons"] == ["activity"]
+    assert 13 * US <= ws[1]["first_active_us"] < 13.6 * US
+    peak = ws[1]["peak"]
+    assert video.frame_pts[peak["display_index"]] == peak["pts"]
+    for s in ws[1]["roi"]["from_samples"]:
+        assert video.frame_pts[s["display_index"]] == s["pts"]
+    x0, y0, x1, y1 = ws[1]["roi"]["box_source_px"]
+    assert y0 <= 100 and y1 >= 140 and x0 <= 40 + 24
+    assert out["video"]["frames"] == 400 and out["compute"]["wall_s"] > 0
