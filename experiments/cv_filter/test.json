@@ -1,0 +1,814 @@
+{
+ "split": "test",
+ "frozen_params": {
+  "written": "2026-11-27, from experiments/cv_filter/dev_grid.json by the c2_rules.json selection rule, before any run on the test videos",
+  "selection": "Admissible on development (0 lost entirely, 0 first-look evidence lost, 0 delayed): post_windows 0 with motion_threshold 0.0005-0.008, and post_windows 1 with 0.0005-0.008. Most windows removed: motion_threshold 0.008, post_windows 0 (7 of 44). Margin: next lower grid value, 0.004, same post_windows.",
+  "params": {
+   "motion_threshold": 0.004,
+   "post_windows": 0
+  },
+  "other_params": "FilterParams defaults at commit 0be4336"
+ },
+ "host": {
+  "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+  "logical_cpus": 12,
+  "ram_gib": 31,
+  "os": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "python": "3.12.11",
+  "opencv": "4.10.0",
+  "numpy": "1.26.4",
+  "gpu": null
+ },
+ "compute": {
+  "per_video": [
+   {
+    "name": "Rest_SlumpOnFloor",
+    "video_s": 36.72,
+    "wall_s": 0.484,
+    "cpu_s_python": 1.987,
+    "cpu_s_ffmpeg": 1.408,
+    "frames_decoded": 912,
+    "samples": 184
+   },
+   {
+    "name": "Rest_WiggleOnFloor",
+    "video_s": 52.04,
+    "wall_s": 2.521,
+    "cpu_s_python": 2.633,
+    "cpu_s_ffmpeg": 6.307,
+    "frames_decoded": 1296,
+    "samples": 261
+   },
+   {
+    "name": "Fight_OneManDown",
+    "video_s": 38.6,
+    "wall_s": 0.502,
+    "cpu_s_python": 2.131,
+    "cpu_s_ffmpeg": 1.464,
+    "frames_decoded": 960,
+    "samples": 193
+   },
+   {
+    "name": "LeftBag_BehindChair",
+    "video_s": 42.96,
+    "wall_s": 0.539,
+    "cpu_s_python": 2.349,
+    "cpu_s_ffmpeg": 1.529,
+    "frames_decoded": 1068,
+    "samples": 215
+   },
+   {
+    "name": "Rest_InChair",
+    "video_s": 40.56,
+    "wall_s": 0.505,
+    "cpu_s_python": 2.199,
+    "cpu_s_ffmpeg": 1.439,
+    "frames_decoded": 1008,
+    "samples": 203
+   },
+   {
+    "name": "Browse1",
+    "video_s": 42.0,
+    "wall_s": 0.566,
+    "cpu_s_python": 2.461,
+    "cpu_s_ffmpeg": 1.51,
+    "frames_decoded": 1044,
+    "samples": 210
+   },
+   {
+    "name": "Browse2",
+    "video_s": 35.28,
+    "wall_s": 1.751,
+    "cpu_s_python": 1.721,
+    "cpu_s_ffmpeg": 4.598,
+    "frames_decoded": 876,
+    "samples": 177
+   }
+  ],
+  "video_s": 288.2,
+  "wall_s": 6.87,
+  "cpu_s": 33.74,
+  "cpu_s_per_video_hour_derived": 421.5,
+  "wall_s_per_video_hour_derived": 85.8
+ },
+ "summary": {
+  "windows": 33,
+  "removed": 2,
+  "removed_share": 0.0606,
+  "first_look_usd_launch": 0.8028,
+  "avoided_usd_launch": 0.0519,
+  "avoided_usd_standard": 0.1038,
+  "video_s": 288.2,
+  "by_scene": {
+   "mixed": {
+    "windows": 12,
+    "removed": 2
+   },
+   "active": {
+    "windows": 20,
+    "removed": 0
+   },
+   "unlabelled": {
+    "windows": 1,
+    "removed": 0
+   }
+  },
+  "reasons": {
+   "activity": 28,
+   "post_buffer": 0,
+   "still_change": 3,
+   "pre_buffer": 0
+  },
+  "incidents": 5,
+  "lost_entirely": [],
+  "first_look_lost": [],
+  "delayed": [],
+  "not_seen_by_A": [
+   "LeftBag_BehindChair object_placed 20.96",
+   "LeftBag_BehindChair object_removed 34.04"
+  ]
+ },
+ "per_video": [
+  {
+   "name": "Rest_SlumpOnFloor",
+   "windows": [
+    {
+     "index": 0,
+     "start_s": 0.0,
+     "end_s": 10.0,
+     "score": 0.028393,
+     "changed": 0.01407,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 10.0,
+     "scene": "active",
+     "moving_share": 1.0,
+     "usd_launch": 0.03803325,
+     "usd_standard": 0.0760665,
+     "tokens": 27647
+    },
+    {
+     "index": 1,
+     "start_s": 10.0,
+     "end_s": 20.0,
+     "score": 0.010634,
+     "changed": 0.015589,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 20.0,
+     "scene": "active",
+     "moving_share": 1.0,
+     "usd_launch": 0.0219585,
+     "usd_standard": 0.043917,
+     "tokens": 23382
+    },
+    {
+     "index": 2,
+     "start_s": 20.0,
+     "end_s": 30.0,
+     "score": 0.011755,
+     "changed": 0.004232,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 30.0,
+     "scene": "mixed",
+     "moving_share": 0.839,
+     "usd_launch": 0.0249285,
+     "usd_standard": 0.049857,
+     "tokens": 24174
+    },
+    {
+     "index": 3,
+     "start_s": 30.0,
+     "end_s": 36.7197,
+     "score": 0.013636,
+     "changed": 0.013455,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 36.7197,
+     "scene": "mixed",
+     "moving_share": 0.801,
+     "usd_launch": 0.0183615,
+     "usd_standard": 0.036723,
+     "tokens": 17234
+    }
+   ],
+   "incidents": [
+    {
+     "category": "person_fell",
+     "t": 26.08,
+     "evidence_windows": [
+      2
+     ],
+     "evidence_windows_sent": [
+      2
+     ],
+     "lost_entirely": false,
+     "first_look_windows_with_evidence": [
+      2
+     ],
+     "first_look_status": "on_time",
+     "delay_s": 0.0
+    }
+   ]
+  },
+  {
+   "name": "Rest_WiggleOnFloor",
+   "windows": [
+    {
+     "index": 0,
+     "start_s": 0.0,
+     "end_s": 10.0,
+     "score": 0.028935,
+     "changed": 0.018446,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 10.0,
+     "scene": "active",
+     "moving_share": 0.975,
+     "usd_launch": 0.02472825,
+     "usd_standard": 0.0494565,
+     "tokens": 24099
+    },
+    {
+     "index": 1,
+     "start_s": 10.0,
+     "end_s": 20.0,
+     "score": 0.014829,
+     "changed": 0.000543,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 20.0,
+     "scene": "mixed",
+     "moving_share": 0.431,
+     "usd_launch": 0.0229635,
+     "usd_standard": 0.045927,
+     "tokens": 23650
+    },
+    {
+     "index": 2,
+     "start_s": 20.0,
+     "end_s": 30.0,
+     "score": 0.006474,
+     "changed": 0.011791,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 30.0,
+     "scene": "active",
+     "moving_share": 0.915,
+     "usd_launch": 0.0296235,
+     "usd_standard": 0.059247,
+     "tokens": 25426
+    },
+    {
+     "index": 3,
+     "start_s": 30.0,
+     "end_s": 40.0,
+     "score": 0.002532,
+     "changed": 0.001411,
+     "send": false,
+     "reasons": [],
+     "available_at_s": null,
+     "scene": "mixed",
+     "moving_share": 0.643,
+     "usd_launch": 0.02972475,
+     "usd_standard": 0.0594495,
+     "tokens": 25453
+    },
+    {
+     "index": 4,
+     "start_s": 40.0,
+     "end_s": 50.0,
+     "score": 0.002098,
+     "changed": 0.004123,
+     "send": true,
+     "reasons": [
+      "still_change"
+     ],
+     "available_at_s": 50.0,
+     "scene": "mixed",
+     "moving_share": 0.71,
+     "usd_launch": 0.0285435,
+     "usd_standard": 0.057087,
+     "tokens": 25138
+    },
+    {
+     "index": 5,
+     "start_s": 50.0,
+     "end_s": 52.04,
+     "score": 0.005172,
+     "changed": 0.013238,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 52.04,
+     "scene": "unlabelled",
+     "moving_share": null,
+     "usd_launch": 0.017304,
+     "usd_standard": 0.034608,
+     "tokens": 9172
+    }
+   ],
+   "incidents": [
+    {
+     "category": "person_fell",
+     "t": 27.76,
+     "evidence_windows": [
+      2
+     ],
+     "evidence_windows_sent": [
+      2
+     ],
+     "lost_entirely": false,
+     "first_look_windows_with_evidence": [
+      2
+     ],
+     "first_look_status": "on_time",
+     "delay_s": 0.0
+    }
+   ]
+  },
+  {
+   "name": "Fight_OneManDown",
+   "windows": [
+    {
+     "index": 0,
+     "start_s": 0.0,
+     "end_s": 10.0,
+     "score": 0.018193,
+     "changed": 0.02861,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 10.0,
+     "scene": "active",
+     "moving_share": 1.0,
+     "usd_launch": 0.03025575,
+     "usd_standard": 0.0605115,
+     "tokens": 25573
+    },
+    {
+     "index": 1,
+     "start_s": 10.0,
+     "end_s": 20.0,
+     "score": 0.015263,
+     "changed": 0.013961,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 20.0,
+     "scene": "active",
+     "moving_share": 1.0,
+     "usd_launch": 0.0227835,
+     "usd_standard": 0.045567,
+     "tokens": 23602
+    },
+    {
+     "index": 2,
+     "start_s": 20.0,
+     "end_s": 30.0,
+     "score": 0.016493,
+     "changed": 0.011357,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 30.0,
+     "scene": "active",
+     "moving_share": 1.0,
+     "usd_launch": 0.03470475,
+     "usd_standard": 0.0694095,
+     "tokens": 26781
+    },
+    {
+     "index": 3,
+     "start_s": 30.0,
+     "end_s": 38.5997,
+     "score": 0.015082,
+     "changed": 0.0,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 38.5997,
+     "scene": "mixed",
+     "moving_share": 0.366,
+     "usd_launch": 0.02132325,
+     "usd_standard": 0.0426465,
+     "tokens": 21483
+    }
+   ],
+   "incidents": [
+    {
+     "category": "person_fell",
+     "t": 13.72,
+     "evidence_windows": [
+      1
+     ],
+     "evidence_windows_sent": [
+      1
+     ],
+     "lost_entirely": false,
+     "first_look_windows_with_evidence": [
+      1
+     ],
+     "first_look_status": "on_time",
+     "delay_s": 0.0
+    }
+   ]
+  },
+  {
+   "name": "LeftBag_BehindChair",
+   "windows": [
+    {
+     "index": 0,
+     "start_s": 0.0,
+     "end_s": 10.0,
+     "score": 0.019459,
+     "changed": 0.017253,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 10.0,
+     "scene": "active",
+     "moving_share": 1.0,
+     "usd_launch": 0.027057,
+     "usd_standard": 0.054114,
+     "tokens": 24720
+    },
+    {
+     "index": 1,
+     "start_s": 10.0,
+     "end_s": 20.0,
+     "score": 0.010055,
+     "changed": 0.001447,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 20.0,
+     "scene": "active",
+     "moving_share": 1.0,
+     "usd_launch": 0.02313975,
+     "usd_standard": 0.0462795,
+     "tokens": 23697
+    },
+    {
+     "index": 2,
+     "start_s": 20.0,
+     "end_s": 30.0,
+     "score": 0.003653,
+     "changed": 0.002279,
+     "send": true,
+     "reasons": [
+      "still_change"
+     ],
+     "available_at_s": 30.0,
+     "scene": "mixed",
+     "moving_share": 0.8,
+     "usd_launch": 0.02400225,
+     "usd_standard": 0.0480045,
+     "tokens": 23927
+    },
+    {
+     "index": 3,
+     "start_s": 30.0,
+     "end_s": 40.0,
+     "score": 0.021123,
+     "changed": 0.020689,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 40.0,
+     "scene": "mixed",
+     "moving_share": 0.844,
+     "usd_launch": 0.03432225,
+     "usd_standard": 0.0686445,
+     "tokens": 26679
+    },
+    {
+     "index": 4,
+     "start_s": 40.0,
+     "end_s": 42.9597,
+     "score": 0.001411,
+     "changed": 0.016927,
+     "send": true,
+     "reasons": [
+      "still_change"
+     ],
+     "available_at_s": 42.9597,
+     "scene": "active",
+     "moving_share": 1.0,
+     "usd_launch": 0.00950025,
+     "usd_standard": 0.0190005,
+     "tokens": 7955
+    }
+   ],
+   "incidents": [
+    {
+     "category": "object_placed",
+     "t": 20.96,
+     "evidence_windows": [
+      1,
+      2
+     ],
+     "evidence_windows_sent": [
+      1,
+      2
+     ],
+     "lost_entirely": false,
+     "first_look_windows_with_evidence": [],
+     "first_look_status": "not_seen_by_A",
+     "delay_s": null
+    },
+    {
+     "category": "object_removed",
+     "t": 34.04,
+     "evidence_windows": [
+      3
+     ],
+     "evidence_windows_sent": [
+      3
+     ],
+     "lost_entirely": false,
+     "first_look_windows_with_evidence": [],
+     "first_look_status": "not_seen_by_A",
+     "delay_s": null
+    }
+   ]
+  },
+  {
+   "name": "Rest_InChair",
+   "windows": [
+    {
+     "index": 0,
+     "start_s": 0.0,
+     "end_s": 10.0,
+     "score": 0.017759,
+     "changed": 0.0,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 10.0,
+     "scene": "active",
+     "moving_share": 0.931,
+     "usd_launch": 0.03081825,
+     "usd_standard": 0.0616365,
+     "tokens": 25723
+    },
+    {
+     "index": 1,
+     "start_s": 10.0,
+     "end_s": 20.0,
+     "score": 0.014648,
+     "changed": 0.001085,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 20.0,
+     "scene": "active",
+     "moving_share": 0.984,
+     "usd_launch": 0.0213735,
+     "usd_standard": 0.042747,
+     "tokens": 23226
+    },
+    {
+     "index": 2,
+     "start_s": 20.0,
+     "end_s": 30.0,
+     "score": 0.0,
+     "changed": 0.0,
+     "send": false,
+     "reasons": [],
+     "available_at_s": null,
+     "scene": "mixed",
+     "moving_share": 0.229,
+     "usd_launch": 0.0221835,
+     "usd_standard": 0.044367,
+     "tokens": 23442
+    },
+    {
+     "index": 3,
+     "start_s": 30.0,
+     "end_s": 40.0,
+     "score": 0.014757,
+     "changed": 0.02087,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 40.0,
+     "scene": "active",
+     "moving_share": 1.0,
+     "usd_launch": 0.03003975,
+     "usd_standard": 0.0600795,
+     "tokens": 25537
+    },
+    {
+     "index": 4,
+     "start_s": 40.0,
+     "end_s": 40.5597,
+     "score": 0.00633,
+     "changed": 0.006981,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 40.5597,
+     "scene": "active",
+     "moving_share": 1.0,
+     "usd_launch": 0.01108275,
+     "usd_standard": 0.0221655,
+     "tokens": 4921
+    }
+   ],
+   "incidents": []
+  },
+  {
+   "name": "Browse1",
+   "windows": [
+    {
+     "index": 0,
+     "start_s": 0.0,
+     "end_s": 10.0,
+     "score": 0.033492,
+     "changed": 0.0,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 10.0,
+     "scene": "active",
+     "moving_share": 0.996,
+     "usd_launch": 0.025092,
+     "usd_standard": 0.050184,
+     "tokens": 24196
+    },
+    {
+     "index": 1,
+     "start_s": 10.0,
+     "end_s": 20.0,
+     "score": 0.004015,
+     "changed": 0.008608,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 20.0,
+     "scene": "mixed",
+     "moving_share": 0.644,
+     "usd_launch": 0.025401,
+     "usd_standard": 0.050802,
+     "tokens": 24300
+    },
+    {
+     "index": 2,
+     "start_s": 20.0,
+     "end_s": 30.0,
+     "score": 0.012008,
+     "changed": 0.009766,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 30.0,
+     "scene": "active",
+     "moving_share": 1.0,
+     "usd_launch": 0.02080725,
+     "usd_standard": 0.0416145,
+     "tokens": 23075
+    },
+    {
+     "index": 3,
+     "start_s": 30.0,
+     "end_s": 40.0,
+     "score": 0.009802,
+     "changed": 0.015697,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 40.0,
+     "scene": "active",
+     "moving_share": 1.0,
+     "usd_launch": 0.0238485,
+     "usd_standard": 0.047697,
+     "tokens": 23886
+    },
+    {
+     "index": 4,
+     "start_s": 40.0,
+     "end_s": 41.999712,
+     "score": 0.012153,
+     "changed": 0.02351,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 41.999712,
+     "scene": "active",
+     "moving_share": 1.0,
+     "usd_launch": 0.008019,
+     "usd_standard": 0.016038,
+     "tokens": 5832
+    }
+   ],
+   "incidents": []
+  },
+  {
+   "name": "Browse2",
+   "windows": [
+    {
+     "index": 0,
+     "start_s": 0.0,
+     "end_s": 10.0,
+     "score": 0.016674,
+     "changed": 0.0,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 10.0,
+     "scene": "active",
+     "moving_share": 0.926,
+     "usd_launch": 0.02440575,
+     "usd_standard": 0.0488115,
+     "tokens": 24013
+    },
+    {
+     "index": 1,
+     "start_s": 10.0,
+     "end_s": 20.0,
+     "score": 0.006944,
+     "changed": 0.014106,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 20.0,
+     "scene": "mixed",
+     "moving_share": 0.798,
+     "usd_launch": 0.03315975,
+     "usd_standard": 0.0663195,
+     "tokens": 26369
+    },
+    {
+     "index": 2,
+     "start_s": 20.0,
+     "end_s": 30.0,
+     "score": 0.007342,
+     "changed": 0.0,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 30.0,
+     "scene": "active",
+     "moving_share": 1.0,
+     "usd_launch": 0.0233835,
+     "usd_standard": 0.046767,
+     "tokens": 23762
+    },
+    {
+     "index": 3,
+     "start_s": 30.0,
+     "end_s": 35.28,
+     "score": 0.004919,
+     "changed": 0.0,
+     "send": true,
+     "reasons": [
+      "activity"
+     ],
+     "available_at_s": 35.28,
+     "scene": "mixed",
+     "moving_share": 0.878,
+     "usd_launch": 0.0199755,
+     "usd_standard": 0.039951,
+     "tokens": 15070
+    }
+   ],
+   "incidents": []
+  }
+ ]
+}

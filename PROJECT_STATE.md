@@ -75,6 +75,11 @@ The course project requires three distinct roles. Investigation selects and dele
     - Replaying the live P1 PickedUp answers with "supported" in place of "unsupported" resolves the suspicion as a removal at the right time; the code accepts it.
   - **Not shown yet:** whether the model follows the meaning. That is the live P1b (18 runs, about $2, cap $3).
   - **Launcher.** It now runs in its own process group; `p1_stop.sh` stops all of it and marks the set ABORTED.
+- **Cost reduction, part 1 (2026-11-27; offline, no paid call).** Brief: [docs/cost_reduction_brief.md](docs/cost_reduction_brief.md). Results: [experiments/cv_filter/C2_RESULTS.md](experiments/cv_filter/C2_RESULTS.md).
+  - **Step 0.** Tokens were already logged per call. New: wall-clock send/receive time and request bytes per HTTP request, role call start time, host and alert emission time in live runs, and a per-call trace (`python -m security_augmented.call_trace RUN_DIR`, schema [docs/trace_schema.json](docs/trace_schema.json)). No provider invoice exists: dollars are tokens × price. Visual history does not accumulate (each Perception call holds only its window's frames; roles get text only).
+  - **C1.** Local activity gate `src/security_augmented/activity_filter.py` (frame differencing + MOG2 change, causal, pre/post buffer, still-change re-send, PTS provenance; not wired in). About 0.12 core per 384×288 camera on this laptop.
+  - **C2.** Rules frozen first (`c2_rules.json`, then `frozen_params.json` before the test). Frozen point (motion 0.004, no post-buffer): dev 4/44 windows removed, test 2/33, 0 incidents lost or delayed; about 3 % of total run cost. CAVIAR has 1 calm window in 77, so it cannot show site savings; long negatives: MEVA (CC BY 4.0). Watch: the test removed a Wiggle window holding A's "person still on floor" suspicion, and a distant walker gave zero motion (Meet_WalkSplit).
+  - **Recommendation for 2 December:** no C3 integration for the submission; test B (first look at `media_resolution` low, estimated about 20 % of total cost) with a paid first-look-only test of about $0.90; C feeds the site business case.
 
 ## Recorded evaluations
 

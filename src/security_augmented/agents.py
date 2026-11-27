@@ -321,22 +321,36 @@ class RoleHTTPBudget:
         self.attempts: list[dict] | None = None
 
     def before_send(self, request):
+        # Instrumentation (docs/trace_schema.json): wall-clock send time and request body size. Read only;
+        # the request itself is unchanged.
+        sent = {"sent_unix_ms": _unix_ms(), "request_bytes": _body_bytes(request)}
         if self.attempts is None:
             if self.media_limit is not None:
                 if len(self.media_attempts) >= self.media_limit:
                     raise PhysicalRequestLimit("Gemini physical media request budget exhausted")
-                self.media_attempts.append({"request_number": len(self.media_attempts) + 1})
+                self.media_attempts.append({"request_number": len(self.media_attempts) + 1, **sent})
             return
         if self.sent >= self.limit or len(self.attempts) >= ROLE_HTTP_ATTEMPTS:
             raise PhysicalRequestLimit("Gemini physical request budget exhausted")
         self.sent += 1
-        self.attempts.append({"request_number": self.sent})
+        self.attempts.append({"request_number": self.sent, **sent})
 
     def after_response(self, response):
         if self.attempts is not None:
-            self.attempts[-1]["http_status"] = response.status_code
+            self.attempts[-1].update(http_status=response.status_code, received_unix_ms=_unix_ms())
         elif self.media_limit is not None:
-            self.media_attempts[-1]["http_status"] = response.status_code
+            self.media_attempts[-1].update(http_status=response.status_code, received_unix_ms=_unix_ms())
+
+
+def _unix_ms():
+    return int(time.time() * 1000)
+
+
+def _body_bytes(request):
+    try:
+        return len(request.content)
+    except Exception:  # a streamed body has no length yet
+        return None
 
 
 def _provider_diagnostics(exc, private=()):
@@ -505,6 +519,7 @@ class GeminiDecider:
         call = {
             "role": role, "model": model, "status": "api_error", "usage": {},
             "max_output_tokens": max_output_tokens, "thinking_level": thinking_level,
+            "started_unix_ms": _unix_ms(),
         }
         started = time.monotonic()
         try:

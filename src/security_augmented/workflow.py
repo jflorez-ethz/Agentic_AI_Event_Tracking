@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import time
 
 from .contracts import ClipInspection, FrameEvidence, Inspection, Interval, Video, VideoError
 from .gemini import GeminiAdapter, GeminiFailure, validate_webm
@@ -1307,12 +1308,18 @@ def main(argv=None):
                 max_physical_media_requests=media_limit,
             )
             initial = replay_initial_scan(args.replay_initial_scan, ingest(args.video)) if args.replay_initial_scan else None
+            from .call_trace import run_instrumentation
+
+            started_unix_ms = int(time.time() * 1000)
             with decide.adapter.client:
                 analysis = analyze_video(
                     args.video, decide.adapter, budget=budget, plan=plan, decide=decide, controller="langgraph",
                     movement_only=args.movement_only, possible_category=True, initial_evidence=initial,
                 )
+            # Batch mode: every alert is emitted when the analysis returns (docs/trace_schema.json).
+            instrumentation = run_instrumentation(started_unix_ms, int(time.time() * 1000))
             metadata = {
+                "instrumentation": instrumentation,
                 "media_attempts": decide.http_budget.media_attempts,
                 "physical_requests": decide.http_budget.sent + len(decide.http_budget.media_attempts),
                 "models": asdict(models), "role_calls": decide.calls,
