@@ -58,10 +58,16 @@ class FilterParams:
     change_threshold: float = 0.002
     change_heartbeat_windows: int = 6
     warmup_s: float = 5.0
+    # Per-region score (MEVA_THRESHOLD.md): 1 = share of the whole image (the C2 frozen behaviour); G > 1 = the
+    # largest share within any cell of a G x G grid, for motion and for the persistent change. With G > 1,
+    # motion_threshold and change_threshold are shares of a cell.
+    grid: int = 1
 
     def validate(self):
         if self.sample_step_ms <= 0 or self.window_us % (self.sample_step_ms * 1000):
             raise ValueError("the window must be a whole number of sample steps")
+        if self.grid < 1:
+            raise ValueError("grid must be >= 1")
         if self.min_consecutive < 1 or self.post_windows < 0 or self.change_heartbeat_windows < 1:
             raise ValueError("min_consecutive >= 1, post_windows >= 0, change_heartbeat_windows >= 1")
         if self.blur_px % 2 == 0:
@@ -110,6 +116,17 @@ def _blobs(mask, min_px):
     return area, (x0, y0, x1, y1)
 
 
+def _max_cell_share(mask, min_px, grid):
+    """Largest share of any cell of a grid x grid partition covered by blobs of at least min_px pixels."""
+    import cv2
+
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
+    keep = np.zeros(count, bool)
+    keep[1:] = stats[1:, cv2.CC_STAT_AREA] >= min_px
+    kept = keep[labels].astype(np.float32)
+    return float(cv2.resize(kept, (grid, grid), interpolation=cv2.INTER_AREA).max())
+
+
 class SampleScorer:
     """Stateful: feed grey frames in display order on the sample grid."""
 
@@ -134,9 +151,10 @@ class SampleScorer:
             mask = (cv2.absdiff(g, self.prev) > self.p.diff_threshold).astype(np.uint8) * 255
             mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, self.kernel)
             area, box = _blobs(mask, self.p.min_blob_px)
-            motion = area / total
-        fg = cv2.morphologyEx(self.mog.apply(g), cv2.MORPH_OPEN, self.kernel)
-        changed = _blobs((fg == 255).astype(np.uint8) * 255, self.p.min_blob_px)[0] / total
+            motion = area / total if self.p.grid == 1 else _max_cell_share(mask, self.p.min_blob_px, self.p.grid)
+        fg = (cv2.morphologyEx(self.mog.apply(g), cv2.MORPH_OPEN, self.kernel) == 255).astype(np.uint8) * 255
+        changed = (_blobs(fg, self.p.min_blob_px)[0] / total if self.p.grid == 1
+                   else _max_cell_share(fg, self.p.min_blob_px, self.p.grid))
         self.prev = g
         if box is not None and self.source_size:
             sx, sy = self.source_size[0] / g.shape[1], self.source_size[1] / g.shape[0]

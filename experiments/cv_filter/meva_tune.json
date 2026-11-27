@@ -1,0 +1,1773 @@
+{
+ "rules": "meva_threshold_rules.json + correction_1",
+ "frozen_base": {
+  "sample_step_ms": 200,
+  "scale_width": 192,
+  "blur_px": 5,
+  "diff_threshold": 12,
+  "min_blob_px": 12,
+  "motion_threshold": 0.004,
+  "min_consecutive": 2,
+  "window_us": 10000000,
+  "pre_s": 2.0,
+  "post_windows": 0,
+  "mog2_history_s": 120.0,
+  "mog2_var_threshold": 16.0,
+  "change_threshold": 0.002,
+  "change_heartbeat_windows": 6,
+  "warmup_s": 5.0
+ },
+ "variants": [
+  {
+   "name": "V0 frozen",
+   "width": 192,
+   "grid": 1,
+   "threshold": 0.004,
+   "change_threshold": 0.002,
+   "meva": {
+    "per_camera": [
+     {
+      "camera": "G301",
+      "stratum": "quiet",
+      "sent": 13,
+      "windows": 120,
+      "lost": 0,
+      "events": 10,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 2
+     },
+     {
+      "camera": "G509",
+      "stratum": "quiet",
+      "sent": 12,
+      "windows": 120,
+      "lost": 0,
+      "events": 7,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 7
+     },
+     {
+      "camera": "G505",
+      "stratum": "quiet",
+      "sent": 8,
+      "windows": 120,
+      "lost": 12,
+      "events": 15,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 0
+     },
+     {
+      "camera": "G299",
+      "stratum": "busy",
+      "sent": 88,
+      "windows": 120,
+      "lost": 77,
+      "events": 815,
+      "obj_lost": 25,
+      "obj": 325,
+      "ent_lost": 4,
+      "ent": 21
+     },
+     {
+      "camera": "G341",
+      "stratum": "busy",
+      "sent": 43,
+      "windows": 120,
+      "lost": 152,
+      "events": 339,
+      "obj_lost": 12,
+      "obj": 19,
+      "ent_lost": 43,
+      "ent": 92
+     },
+     {
+      "camera": "G423",
+      "stratum": "busy",
+      "sent": 26,
+      "windows": 121,
+      "lost": 136,
+      "events": 214,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 126,
+      "ent": 187
+     }
+    ],
+    "quiet_sent_share": 0.09166666666666666,
+    "busy_sent_share": 0.43490304709141275,
+    "obj_lost_share": 0.10755813953488372,
+    "obj_lost": 37,
+    "obj": 344,
+    "ent_lost_share": 0.5598705501618123,
+    "ent_lost": 173,
+    "ent": 309,
+    "lost": 377,
+    "events": 1400
+   },
+   "caviar": {
+    "dev": {
+     "sent": 40,
+     "windows": 44,
+     "lost": 0,
+     "fl_lost": 0,
+     "delayed": 0
+    }
+   },
+   "meets_criteria_on_dev": false
+  },
+  {
+   "name": "V1 whole image, 384 px",
+   "width": 384,
+   "grid": 1,
+   "threshold": 0.0005,
+   "change_threshold": 0.002,
+   "meva": {
+    "per_camera": [
+     {
+      "camera": "G301",
+      "stratum": "quiet",
+      "sent": 19,
+      "windows": 120,
+      "lost": 0,
+      "events": 10,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 2
+     },
+     {
+      "camera": "G509",
+      "stratum": "quiet",
+      "sent": 21,
+      "windows": 120,
+      "lost": 0,
+      "events": 7,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 7
+     },
+     {
+      "camera": "G505",
+      "stratum": "quiet",
+      "sent": 29,
+      "windows": 120,
+      "lost": 0,
+      "events": 15,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 0
+     },
+     {
+      "camera": "G299",
+      "stratum": "busy",
+      "sent": 108,
+      "windows": 120,
+      "lost": 12,
+      "events": 815,
+      "obj_lost": 8,
+      "obj": 325,
+      "ent_lost": 0,
+      "ent": 21
+     },
+     {
+      "camera": "G341",
+      "stratum": "busy",
+      "sent": 118,
+      "windows": 120,
+      "lost": 0,
+      "events": 339,
+      "obj_lost": 0,
+      "obj": 19,
+      "ent_lost": 0,
+      "ent": 92
+     },
+     {
+      "camera": "G423",
+      "stratum": "busy",
+      "sent": 80,
+      "windows": 121,
+      "lost": 6,
+      "events": 214,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 6,
+      "ent": 187
+     }
+    ],
+    "quiet_sent_share": 0.19166666666666668,
+    "busy_sent_share": 0.8476454293628809,
+    "obj_lost_share": 0.023255813953488372,
+    "obj_lost": 8,
+    "obj": 344,
+    "ent_lost_share": 0.019417475728155338,
+    "ent_lost": 6,
+    "ent": 309,
+    "lost": 18,
+    "events": 1400
+   },
+   "caviar": {
+    "dev": {
+     "sent": 44,
+     "windows": 44,
+     "lost": 0,
+     "fl_lost": 0,
+     "delayed": 0
+    }
+   },
+   "meets_criteria_on_dev": false
+  },
+  {
+   "name": "V1 whole image, 384 px",
+   "width": 384,
+   "grid": 1,
+   "threshold": 0.001,
+   "change_threshold": 0.002,
+   "meva": {
+    "per_camera": [
+     {
+      "camera": "G301",
+      "stratum": "quiet",
+      "sent": 18,
+      "windows": 120,
+      "lost": 0,
+      "events": 10,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 2
+     },
+     {
+      "camera": "G509",
+      "stratum": "quiet",
+      "sent": 21,
+      "windows": 120,
+      "lost": 0,
+      "events": 7,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 7
+     },
+     {
+      "camera": "G505",
+      "stratum": "quiet",
+      "sent": 22,
+      "windows": 120,
+      "lost": 3,
+      "events": 15,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 0
+     },
+     {
+      "camera": "G299",
+      "stratum": "busy",
+      "sent": 106,
+      "windows": 120,
+      "lost": 21,
+      "events": 815,
+      "obj_lost": 11,
+      "obj": 325,
+      "ent_lost": 0,
+      "ent": 21
+     },
+     {
+      "camera": "G341",
+      "stratum": "busy",
+      "sent": 115,
+      "windows": 120,
+      "lost": 0,
+      "events": 339,
+      "obj_lost": 0,
+      "obj": 19,
+      "ent_lost": 0,
+      "ent": 92
+     },
+     {
+      "camera": "G423",
+      "stratum": "busy",
+      "sent": 66,
+      "windows": 121,
+      "lost": 28,
+      "events": 214,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 27,
+      "ent": 187
+     }
+    ],
+    "quiet_sent_share": 0.16944444444444445,
+    "busy_sent_share": 0.7950138504155124,
+    "obj_lost_share": 0.03197674418604651,
+    "obj_lost": 11,
+    "obj": 344,
+    "ent_lost_share": 0.08737864077669903,
+    "ent_lost": 27,
+    "ent": 309,
+    "lost": 52,
+    "events": 1400
+   },
+   "caviar": {
+    "dev": {
+     "sent": 44,
+     "windows": 44,
+     "lost": 0,
+     "fl_lost": 0,
+     "delayed": 0
+    }
+   },
+   "meets_criteria_on_dev": false
+  },
+  {
+   "name": "V1 whole image, 384 px",
+   "width": 384,
+   "grid": 1,
+   "threshold": 0.002,
+   "change_threshold": 0.002,
+   "meva": {
+    "per_camera": [
+     {
+      "camera": "G301",
+      "stratum": "quiet",
+      "sent": 13,
+      "windows": 120,
+      "lost": 0,
+      "events": 10,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 2
+     },
+     {
+      "camera": "G509",
+      "stratum": "quiet",
+      "sent": 14,
+      "windows": 120,
+      "lost": 0,
+      "events": 7,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 7
+     },
+     {
+      "camera": "G505",
+      "stratum": "quiet",
+      "sent": 18,
+      "windows": 120,
+      "lost": 5,
+      "events": 15,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 0
+     },
+     {
+      "camera": "G299",
+      "stratum": "busy",
+      "sent": 103,
+      "windows": 120,
+      "lost": 28,
+      "events": 815,
+      "obj_lost": 11,
+      "obj": 325,
+      "ent_lost": 0,
+      "ent": 21
+     },
+     {
+      "camera": "G341",
+      "stratum": "busy",
+      "sent": 105,
+      "windows": 120,
+      "lost": 10,
+      "events": 339,
+      "obj_lost": 1,
+      "obj": 19,
+      "ent_lost": 2,
+      "ent": 92
+     },
+     {
+      "camera": "G423",
+      "stratum": "busy",
+      "sent": 36,
+      "windows": 121,
+      "lost": 112,
+      "events": 214,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 103,
+      "ent": 187
+     }
+    ],
+    "quiet_sent_share": 0.125,
+    "busy_sent_share": 0.6759002770083102,
+    "obj_lost_share": 0.03488372093023256,
+    "obj_lost": 12,
+    "obj": 344,
+    "ent_lost_share": 0.33980582524271846,
+    "ent_lost": 105,
+    "ent": 309,
+    "lost": 155,
+    "events": 1400
+   },
+   "caviar": {
+    "dev": {
+     "sent": 44,
+     "windows": 44,
+     "lost": 0,
+     "fl_lost": 0,
+     "delayed": 0
+    }
+   },
+   "meets_criteria_on_dev": false
+  },
+  {
+   "name": "V1 whole image, 384 px",
+   "width": 384,
+   "grid": 1,
+   "threshold": 0.004,
+   "change_threshold": 0.002,
+   "meva": {
+    "per_camera": [
+     {
+      "camera": "G301",
+      "stratum": "quiet",
+      "sent": 13,
+      "windows": 120,
+      "lost": 0,
+      "events": 10,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 2
+     },
+     {
+      "camera": "G509",
+      "stratum": "quiet",
+      "sent": 13,
+      "windows": 120,
+      "lost": 0,
+      "events": 7,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 7
+     },
+     {
+      "camera": "G505",
+      "stratum": "quiet",
+      "sent": 10,
+      "windows": 120,
+      "lost": 9,
+      "events": 15,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 0
+     },
+     {
+      "camera": "G299",
+      "stratum": "busy",
+      "sent": 95,
+      "windows": 120,
+      "lost": 43,
+      "events": 815,
+      "obj_lost": 14,
+      "obj": 325,
+      "ent_lost": 1,
+      "ent": 21
+     },
+     {
+      "camera": "G341",
+      "stratum": "busy",
+      "sent": 65,
+      "windows": 120,
+      "lost": 77,
+      "events": 339,
+      "obj_lost": 5,
+      "obj": 19,
+      "ent_lost": 24,
+      "ent": 92
+     },
+     {
+      "camera": "G423",
+      "stratum": "busy",
+      "sent": 30,
+      "windows": 121,
+      "lost": 127,
+      "events": 214,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 118,
+      "ent": 187
+     }
+    ],
+    "quiet_sent_share": 0.1,
+    "busy_sent_share": 0.5263157894736842,
+    "obj_lost_share": 0.055232558139534885,
+    "obj_lost": 19,
+    "obj": 344,
+    "ent_lost_share": 0.4627831715210356,
+    "ent_lost": 143,
+    "ent": 309,
+    "lost": 256,
+    "events": 1400
+   },
+   "caviar": {
+    "dev": {
+     "sent": 41,
+     "windows": 44,
+     "lost": 0,
+     "fl_lost": 0,
+     "delayed": 0
+    }
+   },
+   "meets_criteria_on_dev": false
+  },
+  {
+   "name": "V2 per-cell 3x3, 192 px",
+   "width": 192,
+   "grid": 3,
+   "threshold": 0.004,
+   "change_threshold": 0.018000000000000002,
+   "meva": {
+    "per_camera": [
+     {
+      "camera": "G301",
+      "stratum": "quiet",
+      "sent": 13,
+      "windows": 120,
+      "lost": 0,
+      "events": 10,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 2
+     },
+     {
+      "camera": "G509",
+      "stratum": "quiet",
+      "sent": 18,
+      "windows": 120,
+      "lost": 0,
+      "events": 7,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 7
+     },
+     {
+      "camera": "G505",
+      "stratum": "quiet",
+      "sent": 18,
+      "windows": 120,
+      "lost": 5,
+      "events": 15,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 0
+     },
+     {
+      "camera": "G299",
+      "stratum": "busy",
+      "sent": 105,
+      "windows": 120,
+      "lost": 21,
+      "events": 815,
+      "obj_lost": 11,
+      "obj": 325,
+      "ent_lost": 0,
+      "ent": 21
+     },
+     {
+      "camera": "G341",
+      "stratum": "busy",
+      "sent": 101,
+      "windows": 120,
+      "lost": 11,
+      "events": 339,
+      "obj_lost": 0,
+      "obj": 19,
+      "ent_lost": 4,
+      "ent": 92
+     },
+     {
+      "camera": "G423",
+      "stratum": "busy",
+      "sent": 58,
+      "windows": 121,
+      "lost": 54,
+      "events": 214,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 48,
+      "ent": 187
+     }
+    ],
+    "quiet_sent_share": 0.1361111111111111,
+    "busy_sent_share": 0.7313019390581718,
+    "obj_lost_share": 0.03197674418604651,
+    "obj_lost": 11,
+    "obj": 344,
+    "ent_lost_share": 0.16828478964401294,
+    "ent_lost": 52,
+    "ent": 309,
+    "lost": 91,
+    "events": 1400
+   },
+   "caviar": {
+    "dev": {
+     "sent": 43,
+     "windows": 44,
+     "lost": 0,
+     "fl_lost": 0,
+     "delayed": 0
+    }
+   },
+   "meets_criteria_on_dev": false
+  },
+  {
+   "name": "V2 per-cell 3x3, 192 px",
+   "width": 192,
+   "grid": 3,
+   "threshold": 0.008,
+   "change_threshold": 0.018000000000000002,
+   "meva": {
+    "per_camera": [
+     {
+      "camera": "G301",
+      "stratum": "quiet",
+      "sent": 13,
+      "windows": 120,
+      "lost": 0,
+      "events": 10,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 2
+     },
+     {
+      "camera": "G509",
+      "stratum": "quiet",
+      "sent": 14,
+      "windows": 120,
+      "lost": 0,
+      "events": 7,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 7
+     },
+     {
+      "camera": "G505",
+      "stratum": "quiet",
+      "sent": 17,
+      "windows": 120,
+      "lost": 5,
+      "events": 15,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 0
+     },
+     {
+      "camera": "G299",
+      "stratum": "busy",
+      "sent": 102,
+      "windows": 120,
+      "lost": 28,
+      "events": 815,
+      "obj_lost": 11,
+      "obj": 325,
+      "ent_lost": 0,
+      "ent": 21
+     },
+     {
+      "camera": "G341",
+      "stratum": "busy",
+      "sent": 76,
+      "windows": 120,
+      "lost": 52,
+      "events": 339,
+      "obj_lost": 2,
+      "obj": 19,
+      "ent_lost": 16,
+      "ent": 92
+     },
+     {
+      "camera": "G423",
+      "stratum": "busy",
+      "sent": 35,
+      "windows": 121,
+      "lost": 112,
+      "events": 214,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 103,
+      "ent": 187
+     }
+    ],
+    "quiet_sent_share": 0.12222222222222222,
+    "busy_sent_share": 0.590027700831025,
+    "obj_lost_share": 0.0377906976744186,
+    "obj_lost": 13,
+    "obj": 344,
+    "ent_lost_share": 0.3851132686084142,
+    "ent_lost": 119,
+    "ent": 309,
+    "lost": 197,
+    "events": 1400
+   },
+   "caviar": {
+    "dev": {
+     "sent": 42,
+     "windows": 44,
+     "lost": 0,
+     "fl_lost": 0,
+     "delayed": 0
+    }
+   },
+   "meets_criteria_on_dev": false
+  },
+  {
+   "name": "V2 per-cell 3x3, 192 px",
+   "width": 192,
+   "grid": 3,
+   "threshold": 0.016,
+   "change_threshold": 0.018000000000000002,
+   "meva": {
+    "per_camera": [
+     {
+      "camera": "G301",
+      "stratum": "quiet",
+      "sent": 13,
+      "windows": 120,
+      "lost": 0,
+      "events": 10,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 2
+     },
+     {
+      "camera": "G509",
+      "stratum": "quiet",
+      "sent": 13,
+      "windows": 120,
+      "lost": 0,
+      "events": 7,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 7
+     },
+     {
+      "camera": "G505",
+      "stratum": "quiet",
+      "sent": 16,
+      "windows": 120,
+      "lost": 5,
+      "events": 15,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 0
+     },
+     {
+      "camera": "G299",
+      "stratum": "busy",
+      "sent": 96,
+      "windows": 120,
+      "lost": 40,
+      "events": 815,
+      "obj_lost": 16,
+      "obj": 325,
+      "ent_lost": 0,
+      "ent": 21
+     },
+     {
+      "camera": "G341",
+      "stratum": "busy",
+      "sent": 57,
+      "windows": 120,
+      "lost": 105,
+      "events": 339,
+      "obj_lost": 7,
+      "obj": 19,
+      "ent_lost": 30,
+      "ent": 92
+     },
+     {
+      "camera": "G423",
+      "stratum": "busy",
+      "sent": 28,
+      "windows": 121,
+      "lost": 131,
+      "events": 214,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 121,
+      "ent": 187
+     }
+    ],
+    "quiet_sent_share": 0.11666666666666667,
+    "busy_sent_share": 0.5013850415512465,
+    "obj_lost_share": 0.06686046511627906,
+    "obj_lost": 23,
+    "obj": 344,
+    "ent_lost_share": 0.4886731391585761,
+    "ent_lost": 151,
+    "ent": 309,
+    "lost": 281,
+    "events": 1400
+   },
+   "caviar": {
+    "dev": {
+     "sent": 41,
+     "windows": 44,
+     "lost": 0,
+     "fl_lost": 0,
+     "delayed": 0
+    }
+   },
+   "meets_criteria_on_dev": false
+  },
+  {
+   "name": "V2 per-cell 3x3, 192 px",
+   "width": 192,
+   "grid": 3,
+   "threshold": 0.032,
+   "change_threshold": 0.018000000000000002,
+   "meva": {
+    "per_camera": [
+     {
+      "camera": "G301",
+      "stratum": "quiet",
+      "sent": 13,
+      "windows": 120,
+      "lost": 0,
+      "events": 10,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 2
+     },
+     {
+      "camera": "G509",
+      "stratum": "quiet",
+      "sent": 12,
+      "windows": 120,
+      "lost": 0,
+      "events": 7,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 7
+     },
+     {
+      "camera": "G505",
+      "stratum": "quiet",
+      "sent": 8,
+      "windows": 120,
+      "lost": 12,
+      "events": 15,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 0
+     },
+     {
+      "camera": "G299",
+      "stratum": "busy",
+      "sent": 86,
+      "windows": 120,
+      "lost": 75,
+      "events": 815,
+      "obj_lost": 25,
+      "obj": 325,
+      "ent_lost": 4,
+      "ent": 21
+     },
+     {
+      "camera": "G341",
+      "stratum": "busy",
+      "sent": 45,
+      "windows": 120,
+      "lost": 148,
+      "events": 339,
+      "obj_lost": 12,
+      "obj": 19,
+      "ent_lost": 44,
+      "ent": 92
+     },
+     {
+      "camera": "G423",
+      "stratum": "busy",
+      "sent": 26,
+      "windows": 121,
+      "lost": 136,
+      "events": 214,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 126,
+      "ent": 187
+     }
+    ],
+    "quiet_sent_share": 0.09166666666666666,
+    "busy_sent_share": 0.43490304709141275,
+    "obj_lost_share": 0.10755813953488372,
+    "obj_lost": 37,
+    "obj": 344,
+    "ent_lost_share": 0.5631067961165048,
+    "ent_lost": 174,
+    "ent": 309,
+    "lost": 371,
+    "events": 1400
+   },
+   "caviar": {
+    "dev": {
+     "sent": 40,
+     "windows": 44,
+     "lost": 0,
+     "fl_lost": 0,
+     "delayed": 0
+    }
+   },
+   "meets_criteria_on_dev": false
+  },
+  {
+   "name": "V2 per-cell 4x4, 192 px",
+   "width": 192,
+   "grid": 4,
+   "threshold": 0.004,
+   "change_threshold": 0.032,
+   "meva": {
+    "per_camera": [
+     {
+      "camera": "G301",
+      "stratum": "quiet",
+      "sent": 13,
+      "windows": 120,
+      "lost": 0,
+      "events": 10,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 2
+     },
+     {
+      "camera": "G509",
+      "stratum": "quiet",
+      "sent": 18,
+      "windows": 120,
+      "lost": 0,
+      "events": 7,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 7
+     },
+     {
+      "camera": "G505",
+      "stratum": "quiet",
+      "sent": 18,
+      "windows": 120,
+      "lost": 5,
+      "events": 15,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 0
+     },
+     {
+      "camera": "G299",
+      "stratum": "busy",
+      "sent": 105,
+      "windows": 120,
+      "lost": 21,
+      "events": 815,
+      "obj_lost": 11,
+      "obj": 325,
+      "ent_lost": 0,
+      "ent": 21
+     },
+     {
+      "camera": "G341",
+      "stratum": "busy",
+      "sent": 103,
+      "windows": 120,
+      "lost": 11,
+      "events": 339,
+      "obj_lost": 0,
+      "obj": 19,
+      "ent_lost": 4,
+      "ent": 92
+     },
+     {
+      "camera": "G423",
+      "stratum": "busy",
+      "sent": 59,
+      "windows": 121,
+      "lost": 52,
+      "events": 214,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 46,
+      "ent": 187
+     }
+    ],
+    "quiet_sent_share": 0.1361111111111111,
+    "busy_sent_share": 0.739612188365651,
+    "obj_lost_share": 0.03197674418604651,
+    "obj_lost": 11,
+    "obj": 344,
+    "ent_lost_share": 0.16181229773462782,
+    "ent_lost": 50,
+    "ent": 309,
+    "lost": 89,
+    "events": 1400
+   },
+   "caviar": {
+    "dev": {
+     "sent": 43,
+     "windows": 44,
+     "lost": 0,
+     "fl_lost": 0,
+     "delayed": 0
+    }
+   },
+   "meets_criteria_on_dev": false
+  },
+  {
+   "name": "V2 per-cell 4x4, 192 px",
+   "width": 192,
+   "grid": 4,
+   "threshold": 0.008,
+   "change_threshold": 0.032,
+   "meva": {
+    "per_camera": [
+     {
+      "camera": "G301",
+      "stratum": "quiet",
+      "sent": 13,
+      "windows": 120,
+      "lost": 0,
+      "events": 10,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 2
+     },
+     {
+      "camera": "G509",
+      "stratum": "quiet",
+      "sent": 18,
+      "windows": 120,
+      "lost": 0,
+      "events": 7,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 7
+     },
+     {
+      "camera": "G505",
+      "stratum": "quiet",
+      "sent": 18,
+      "windows": 120,
+      "lost": 5,
+      "events": 15,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 0
+     },
+     {
+      "camera": "G299",
+      "stratum": "busy",
+      "sent": 105,
+      "windows": 120,
+      "lost": 21,
+      "events": 815,
+      "obj_lost": 11,
+      "obj": 325,
+      "ent_lost": 0,
+      "ent": 21
+     },
+     {
+      "camera": "G341",
+      "stratum": "busy",
+      "sent": 102,
+      "windows": 120,
+      "lost": 19,
+      "events": 339,
+      "obj_lost": 1,
+      "obj": 19,
+      "ent_lost": 7,
+      "ent": 92
+     },
+     {
+      "camera": "G423",
+      "stratum": "busy",
+      "sent": 58,
+      "windows": 121,
+      "lost": 53,
+      "events": 214,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 47,
+      "ent": 187
+     }
+    ],
+    "quiet_sent_share": 0.1361111111111111,
+    "busy_sent_share": 0.7340720221606648,
+    "obj_lost_share": 0.03488372093023256,
+    "obj_lost": 12,
+    "obj": 344,
+    "ent_lost_share": 0.17475728155339806,
+    "ent_lost": 54,
+    "ent": 309,
+    "lost": 98,
+    "events": 1400
+   },
+   "caviar": {
+    "dev": {
+     "sent": 43,
+     "windows": 44,
+     "lost": 0,
+     "fl_lost": 0,
+     "delayed": 0
+    }
+   },
+   "meets_criteria_on_dev": false
+  },
+  {
+   "name": "V2 per-cell 4x4, 192 px",
+   "width": 192,
+   "grid": 4,
+   "threshold": 0.016,
+   "change_threshold": 0.032,
+   "meva": {
+    "per_camera": [
+     {
+      "camera": "G301",
+      "stratum": "quiet",
+      "sent": 13,
+      "windows": 120,
+      "lost": 0,
+      "events": 10,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 2
+     },
+     {
+      "camera": "G509",
+      "stratum": "quiet",
+      "sent": 14,
+      "windows": 120,
+      "lost": 0,
+      "events": 7,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 7
+     },
+     {
+      "camera": "G505",
+      "stratum": "quiet",
+      "sent": 17,
+      "windows": 120,
+      "lost": 6,
+      "events": 15,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 0
+     },
+     {
+      "camera": "G299",
+      "stratum": "busy",
+      "sent": 102,
+      "windows": 120,
+      "lost": 28,
+      "events": 815,
+      "obj_lost": 11,
+      "obj": 325,
+      "ent_lost": 0,
+      "ent": 21
+     },
+     {
+      "camera": "G341",
+      "stratum": "busy",
+      "sent": 73,
+      "windows": 120,
+      "lost": 61,
+      "events": 339,
+      "obj_lost": 3,
+      "obj": 19,
+      "ent_lost": 20,
+      "ent": 92
+     },
+     {
+      "camera": "G423",
+      "stratum": "busy",
+      "sent": 33,
+      "windows": 121,
+      "lost": 109,
+      "events": 214,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 99,
+      "ent": 187
+     }
+    ],
+    "quiet_sent_share": 0.12222222222222222,
+    "busy_sent_share": 0.5761772853185596,
+    "obj_lost_share": 0.040697674418604654,
+    "obj_lost": 14,
+    "obj": 344,
+    "ent_lost_share": 0.3851132686084142,
+    "ent_lost": 119,
+    "ent": 309,
+    "lost": 204,
+    "events": 1400
+   },
+   "caviar": {
+    "dev": {
+     "sent": 41,
+     "windows": 44,
+     "lost": 0,
+     "fl_lost": 0,
+     "delayed": 0
+    }
+   },
+   "meets_criteria_on_dev": false
+  },
+  {
+   "name": "V2 per-cell 4x4, 192 px",
+   "width": 192,
+   "grid": 4,
+   "threshold": 0.032,
+   "change_threshold": 0.032,
+   "meva": {
+    "per_camera": [
+     {
+      "camera": "G301",
+      "stratum": "quiet",
+      "sent": 13,
+      "windows": 120,
+      "lost": 0,
+      "events": 10,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 2
+     },
+     {
+      "camera": "G509",
+      "stratum": "quiet",
+      "sent": 12,
+      "windows": 120,
+      "lost": 0,
+      "events": 7,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 7
+     },
+     {
+      "camera": "G505",
+      "stratum": "quiet",
+      "sent": 14,
+      "windows": 120,
+      "lost": 7,
+      "events": 15,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 0
+     },
+     {
+      "camera": "G299",
+      "stratum": "busy",
+      "sent": 96,
+      "windows": 120,
+      "lost": 42,
+      "events": 815,
+      "obj_lost": 15,
+      "obj": 325,
+      "ent_lost": 2,
+      "ent": 21
+     },
+     {
+      "camera": "G341",
+      "stratum": "busy",
+      "sent": 53,
+      "windows": 120,
+      "lost": 126,
+      "events": 339,
+      "obj_lost": 10,
+      "obj": 19,
+      "ent_lost": 35,
+      "ent": 92
+     },
+     {
+      "camera": "G423",
+      "stratum": "busy",
+      "sent": 27,
+      "windows": 121,
+      "lost": 128,
+      "events": 214,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 118,
+      "ent": 187
+     }
+    ],
+    "quiet_sent_share": 0.10833333333333334,
+    "busy_sent_share": 0.48753462603878117,
+    "obj_lost_share": 0.07267441860465117,
+    "obj_lost": 25,
+    "obj": 344,
+    "ent_lost_share": 0.5016181229773463,
+    "ent_lost": 155,
+    "ent": 309,
+    "lost": 303,
+    "events": 1400
+   },
+   "caviar": {
+    "dev": {
+     "sent": 41,
+     "windows": 44,
+     "lost": 0,
+     "fl_lost": 0,
+     "delayed": 0
+    }
+   },
+   "meets_criteria_on_dev": false
+  },
+  {
+   "name": "V3 per-cell 4x4, 384 px",
+   "width": 384,
+   "grid": 4,
+   "threshold": 0.004,
+   "change_threshold": 0.032,
+   "meva": {
+    "per_camera": [
+     {
+      "camera": "G301",
+      "stratum": "quiet",
+      "sent": 19,
+      "windows": 120,
+      "lost": 0,
+      "events": 10,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 2
+     },
+     {
+      "camera": "G509",
+      "stratum": "quiet",
+      "sent": 21,
+      "windows": 120,
+      "lost": 0,
+      "events": 7,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 7
+     },
+     {
+      "camera": "G505",
+      "stratum": "quiet",
+      "sent": 34,
+      "windows": 120,
+      "lost": 0,
+      "events": 15,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 0
+     },
+     {
+      "camera": "G299",
+      "stratum": "busy",
+      "sent": 112,
+      "windows": 120,
+      "lost": 10,
+      "events": 815,
+      "obj_lost": 6,
+      "obj": 325,
+      "ent_lost": 0,
+      "ent": 21
+     },
+     {
+      "camera": "G341",
+      "stratum": "busy",
+      "sent": 119,
+      "windows": 120,
+      "lost": 0,
+      "events": 339,
+      "obj_lost": 0,
+      "obj": 19,
+      "ent_lost": 0,
+      "ent": 92
+     },
+     {
+      "camera": "G423",
+      "stratum": "busy",
+      "sent": 85,
+      "windows": 121,
+      "lost": 2,
+      "events": 214,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 2,
+      "ent": 187
+     }
+    ],
+    "quiet_sent_share": 0.20555555555555555,
+    "busy_sent_share": 0.8753462603878116,
+    "obj_lost_share": 0.01744186046511628,
+    "obj_lost": 6,
+    "obj": 344,
+    "ent_lost_share": 0.006472491909385114,
+    "ent_lost": 2,
+    "ent": 309,
+    "lost": 12,
+    "events": 1400
+   },
+   "caviar": {
+    "dev": {
+     "sent": 44,
+     "windows": 44,
+     "lost": 0,
+     "fl_lost": 0,
+     "delayed": 0
+    }
+   },
+   "meets_criteria_on_dev": false
+  },
+  {
+   "name": "V3 per-cell 4x4, 384 px",
+   "width": 384,
+   "grid": 4,
+   "threshold": 0.008,
+   "change_threshold": 0.032,
+   "meva": {
+    "per_camera": [
+     {
+      "camera": "G301",
+      "stratum": "quiet",
+      "sent": 19,
+      "windows": 120,
+      "lost": 0,
+      "events": 10,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 2
+     },
+     {
+      "camera": "G509",
+      "stratum": "quiet",
+      "sent": 21,
+      "windows": 120,
+      "lost": 0,
+      "events": 7,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 7
+     },
+     {
+      "camera": "G505",
+      "stratum": "quiet",
+      "sent": 28,
+      "windows": 120,
+      "lost": 2,
+      "events": 15,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 0
+     },
+     {
+      "camera": "G299",
+      "stratum": "busy",
+      "sent": 108,
+      "windows": 120,
+      "lost": 12,
+      "events": 815,
+      "obj_lost": 8,
+      "obj": 325,
+      "ent_lost": 0,
+      "ent": 21
+     },
+     {
+      "camera": "G341",
+      "stratum": "busy",
+      "sent": 118,
+      "windows": 120,
+      "lost": 0,
+      "events": 339,
+      "obj_lost": 0,
+      "obj": 19,
+      "ent_lost": 0,
+      "ent": 92
+     },
+     {
+      "camera": "G423",
+      "stratum": "busy",
+      "sent": 79,
+      "windows": 121,
+      "lost": 6,
+      "events": 214,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 6,
+      "ent": 187
+     }
+    ],
+    "quiet_sent_share": 0.18888888888888888,
+    "busy_sent_share": 0.8448753462603878,
+    "obj_lost_share": 0.023255813953488372,
+    "obj_lost": 8,
+    "obj": 344,
+    "ent_lost_share": 0.019417475728155338,
+    "ent_lost": 6,
+    "ent": 309,
+    "lost": 20,
+    "events": 1400
+   },
+   "caviar": {
+    "dev": {
+     "sent": 43,
+     "windows": 44,
+     "lost": 0,
+     "fl_lost": 0,
+     "delayed": 0
+    }
+   },
+   "meets_criteria_on_dev": false
+  },
+  {
+   "name": "V3 per-cell 4x4, 384 px",
+   "width": 384,
+   "grid": 4,
+   "threshold": 0.016,
+   "change_threshold": 0.032,
+   "meva": {
+    "per_camera": [
+     {
+      "camera": "G301",
+      "stratum": "quiet",
+      "sent": 17,
+      "windows": 120,
+      "lost": 0,
+      "events": 10,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 2
+     },
+     {
+      "camera": "G509",
+      "stratum": "quiet",
+      "sent": 21,
+      "windows": 120,
+      "lost": 0,
+      "events": 7,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 7
+     },
+     {
+      "camera": "G505",
+      "stratum": "quiet",
+      "sent": 21,
+      "windows": 120,
+      "lost": 4,
+      "events": 15,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 0
+     },
+     {
+      "camera": "G299",
+      "stratum": "busy",
+      "sent": 106,
+      "windows": 120,
+      "lost": 21,
+      "events": 815,
+      "obj_lost": 11,
+      "obj": 325,
+      "ent_lost": 0,
+      "ent": 21
+     },
+     {
+      "camera": "G341",
+      "stratum": "busy",
+      "sent": 113,
+      "windows": 120,
+      "lost": 0,
+      "events": 339,
+      "obj_lost": 0,
+      "obj": 19,
+      "ent_lost": 0,
+      "ent": 92
+     },
+     {
+      "camera": "G423",
+      "stratum": "busy",
+      "sent": 58,
+      "windows": 121,
+      "lost": 59,
+      "events": 214,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 55,
+      "ent": 187
+     }
+    ],
+    "quiet_sent_share": 0.1638888888888889,
+    "busy_sent_share": 0.7673130193905817,
+    "obj_lost_share": 0.03197674418604651,
+    "obj_lost": 11,
+    "obj": 344,
+    "ent_lost_share": 0.1779935275080906,
+    "ent_lost": 55,
+    "ent": 309,
+    "lost": 84,
+    "events": 1400
+   },
+   "caviar": {
+    "dev": {
+     "sent": 43,
+     "windows": 44,
+     "lost": 0,
+     "fl_lost": 0,
+     "delayed": 0
+    }
+   },
+   "meets_criteria_on_dev": false
+  },
+  {
+   "name": "V3 per-cell 4x4, 384 px",
+   "width": 384,
+   "grid": 4,
+   "threshold": 0.032,
+   "change_threshold": 0.032,
+   "meva": {
+    "per_camera": [
+     {
+      "camera": "G301",
+      "stratum": "quiet",
+      "sent": 13,
+      "windows": 120,
+      "lost": 0,
+      "events": 10,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 2
+     },
+     {
+      "camera": "G509",
+      "stratum": "quiet",
+      "sent": 14,
+      "windows": 120,
+      "lost": 0,
+      "events": 7,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 7
+     },
+     {
+      "camera": "G505",
+      "stratum": "quiet",
+      "sent": 16,
+      "windows": 120,
+      "lost": 6,
+      "events": 15,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 0,
+      "ent": 0
+     },
+     {
+      "camera": "G299",
+      "stratum": "busy",
+      "sent": 103,
+      "windows": 120,
+      "lost": 28,
+      "events": 815,
+      "obj_lost": 11,
+      "obj": 325,
+      "ent_lost": 0,
+      "ent": 21
+     },
+     {
+      "camera": "G341",
+      "stratum": "busy",
+      "sent": 75,
+      "windows": 120,
+      "lost": 44,
+      "events": 339,
+      "obj_lost": 2,
+      "obj": 19,
+      "ent_lost": 10,
+      "ent": 92
+     },
+     {
+      "camera": "G423",
+      "stratum": "busy",
+      "sent": 30,
+      "windows": 121,
+      "lost": 126,
+      "events": 214,
+      "obj_lost": 0,
+      "obj": 0,
+      "ent_lost": 117,
+      "ent": 187
+     }
+    ],
+    "quiet_sent_share": 0.11944444444444445,
+    "busy_sent_share": 0.5761772853185596,
+    "obj_lost_share": 0.0377906976744186,
+    "obj_lost": 13,
+    "obj": 344,
+    "ent_lost_share": 0.4110032362459547,
+    "ent_lost": 127,
+    "ent": 309,
+    "lost": 204,
+    "events": 1400
+   },
+   "caviar": {
+    "dev": {
+     "sent": 41,
+     "windows": 44,
+     "lost": 0,
+     "fl_lost": 0,
+     "delayed": 0
+    }
+   },
+   "meets_criteria_on_dev": false
+  }
+ ]
+}

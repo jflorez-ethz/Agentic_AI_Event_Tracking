@@ -1,0 +1,16 @@
+{
+  "written": "2026-11-27, from development results only (meva_tune.json, meva_tune_noise.json), before any trigger run on the test cameras or on the CAVIAR held-out videos",
+  "choice": "V3: per-cell score on a 4x4 grid at 384 px analysis width",
+  "params": {"scale_width": 384, "grid": 4, "motion_threshold": 0.004, "change_threshold": 0.032, "post_windows": 0},
+  "other_params": "FilterParams defaults (as in C2); change_threshold 0.032 = the frozen 0.002 x 16 cells, as tuned",
+  "why": "No variant met all four criteria on development. Rule applied, written here before the test run: safety criteria first (S1 objects, S2 entries/exits, S4 CAVIAR dev); among variants meeting them, the lowest quiet share sent. V3 @ 0.004 meets S1 (6/344 = 1.7 %), S2 (2/309 = 0.6 %) and S4 (CAVIAR dev 0 lost, 44/44 windows sent), with quiet 20.6 % and busy 87.5 % sent. The only other variant meeting S1, S2, S4 (V4 noise baseline, thr 0.004, k 2, calibration 60 s) sends 25.3 % of quiet windows.",
+  "variants_tried_on_development": {
+    "V0": "frozen C2 score (whole-image share, 192 px): quiet 9.2 %, objects lost 37/344, entries/exits 173/309",
+    "V1": "whole-image share at 384 px, thresholds 0.0005-0.004",
+    "V2": "per-cell 3x3 and 4x4 at 192 px, thresholds 0.004-0.032",
+    "V3": "per-cell 4x4 at 384 px, thresholds 0.004-0.032",
+    "V4": "per-cell 4x4 at 384 px with a per-cell noise baseline (k x median over a 30 or 60 s calibration), thresholds 0.004 and 0.008"
+  },
+  "prediction": "S3 (quiet windows sent <= 15 %) is expected to fail on test, as on development: the extra quiet windows are mostly real but unannotated movement (a passing car, a garage door), not noise. S1, S2, S4 are the open questions.",
+  "test_run": "experiments/cv_filter/meva_threshold_test.py, once: the 4 counted test cameras and G339 (reported separately, correction 1), and all 16 CAVIAR KPI runs"
+}

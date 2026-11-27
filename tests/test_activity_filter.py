@@ -126,3 +126,14 @@ def test_run_on_a_synthetic_video_keeps_source_pts(tmp_path):
     x0, y0, x1, y1 = ws[1]["roi"]["box_source_px"]
     assert y0 <= 100 and y1 >= 140 and x0 <= 40 + 24
     assert out["video"]["frames"] == 400 and out["compute"]["wall_s"] > 0
+
+
+def test_per_cell_score_scales_with_the_region():
+    """grid=4: a small mover in one cell scores about 16x its whole-image share; grid=1 is the frozen score."""
+    whole, cells = SampleScorer(P), SampleScorer(FilterParams(grid=4))
+    for s in (whole, cells):
+        s(scene())
+    a, b = whole(scene((10, 10))), cells(scene((10, 10)))
+    assert a.motion > 0 and 12 * a.motion <= b.motion <= 16.5 * a.motion
+    with pytest.raises(ValueError):
+        FilterParams(grid=0).validate()
