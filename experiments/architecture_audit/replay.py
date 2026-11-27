@@ -87,6 +87,50 @@ def replay(run, *, decide=None, **budget_changes):
     return analysis, {**used, "archived_decisions": len(calls), "faithful": faithful}
 
 
+def requests(run, *, rewrite=None, **budget_changes):
+    """Replay the archived decisions through the real GeminiDecider with a stub client that records every request
+    (contents, system instruction, schema, config) instead of sending it. No network, no model call.
+    rewrite(role, k, decision, context) may return a different decision for the k-th call (offline what-if).
+    Returns (analysis, used, requests): requests[i] = {"role", "contents", "config"} as passed to generate_content."""
+    from types import SimpleNamespace
+
+    from security_augmented.agents import AgentModels, GeminiDecider
+
+    stored, _, _ = load(run)
+    calls = [(c["role"], c.get("decision")) for c in stored["role_calls"]]
+    sent, state = [], {"k": 0}
+
+    class Models:
+        def generate_content(self, **kwargs):
+            sent.append({"role": state["role"], "contents": kwargs["contents"], "config": kwargs["config"]})
+            k = state["k"]
+            if k >= len(calls) or calls[k][0] != state["role"] or calls[k][1] is None:
+                raise VideoError("no archived decision for this call")
+            decision = json.loads(json.dumps(calls[k][1]))
+            if rewrite is not None:
+                decision = rewrite(state["role"], k, decision, json.loads(kwargs["contents"]))
+            state["k"] += 1
+            return SimpleNamespace(candidates=[SimpleNamespace(finish_reason="STOP")], text=json.dumps(decision),
+                                   usage_metadata=None, model_version=None)
+
+    decider = GeminiDecider(SimpleNamespace(client=SimpleNamespace(models=Models())), AgentModels())
+
+    def decide(role, context):
+        state["role"] = role
+        return decider(role, context)
+
+    analysis, used = replay(run, decide=decide, **budget_changes)
+    used = {**used, "decisions": state["k"], "archived_decisions": len(calls),
+            "faithful": state["k"] == len(calls) and len(sent) == state["k"]}
+    return analysis, used, sent
+
+
+def request_digest(request):
+    """sha256 of one request exactly as it would be sent (contents and full config)."""
+    import hashlib
+    return hashlib.sha256(json.dumps(request, sort_keys=True, default=str).encode()).hexdigest()
+
+
 def signature(analysis):
     """What a regression test compares: every trace step (actor, action, ids, details) and every event."""
     def clean(value):
