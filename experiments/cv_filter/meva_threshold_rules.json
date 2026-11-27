@@ -1,0 +1,329 @@
+{
+ "protocol": "Scale-aware T2 threshold for wide views (MEVA), keeping the CAVIAR behaviour. Offline, no model call.",
+ "written": "2026-11-27, before any tuning and before downloading any test video. Frozen: corrections go in a new file, never here.",
+ "split": {
+  "development": {
+   "cameras": [
+    {
+     "camera": "G301",
+     "camera_set": "3-301",
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G509",
+     "camera_set": "3-508",
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G505",
+     "camera_set": "3-505",
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G299",
+     "camera_set": "3-330",
+     "stratum": "busy"
+    },
+    {
+     "camera": "G341",
+     "camera_set": "3-336",
+     "stratum": "busy"
+    },
+    {
+     "camera": "G423",
+     "camera_set": "3-423",
+     "stratum": "busy"
+    }
+   ],
+   "source": "meva_selection.json shortlist (commit d40123f), already replayed in MEVA_RESULTS.md; all tuning happens here, plus the 9 CAVIAR dev videos"
+  },
+  "test": "drawn below by the same rule (strata, 4 contiguous clips, seed 20261127, distinct cameras and camera sets, at least 2 runs with object events), excluding every development camera and camera set; run once, after the frozen choice is committed"
+ },
+ "rule": {
+  "population": "contiguous runs of annotated 5-minute clips from one camera on one date (next clip starts within contiguity_gap_s of the previous end), excluding IR cameras and clips without a bucket video",
+  "clips_per_camera": 4,
+  "take": "the first clips_per_camera clips of each run (20 min of continuous footage), never chosen by content",
+  "contiguity_gap_s": 10,
+  "scene_proxy": "annotated_coverage = share of the 20 min covered by at least one annotated activity (union of activity spans). It is computed from annotations only; it is a proxy for how busy a camera is, not a measure of motion",
+  "quiet_max_coverage": 0.1,
+  "busy_min_coverage": 0.5,
+  "middle_band": "runs with coverage in [0.10, 0.50) are not selected: the comparison is quiet vs busy",
+  "cameras_per_stratum": 3,
+  "distinct_cameras": true,
+  "draw": "within each stratum, candidates sorted by (date, camera, start) then shuffled with random.Random(seed); take the first draws with a camera not already chosen",
+  "seed": 20261127,
+  "min_runs_with_object_events": 2,
+  "object_events": "person_puts_down_object or person_picks_up_object annotated in the 20 min",
+  "object_constraint": "if fewer than min_runs_with_object_events chosen runs have object events, the last-drawn busy runs without object events are replaced by the next busy draws (seed + 1) that have them",
+  "distinct_camera_sets": true,
+  "distinct_camera_sets_note": "Amended 2026-11-27, before any download, after the first draw put G299 and G330 (both camera set 3-330, a shared field of view) in the busy stratum: two views of one scene. Camera set from metadata/meva-clip-camera-and-time-table.txt (field 4). A clip missing from the table takes its camera's most frequent set over its other clips; a camera with no entry at all counts as its own set.",
+  "exclude_cameras": [
+   "G301",
+   "G509",
+   "G505",
+   "G299",
+   "G341",
+   "G423"
+  ],
+  "exclude_camera_sets": [
+   "3-301",
+   "3-330",
+   "3-336",
+   "3-423",
+   "3-505",
+   "3-508"
+  ],
+  "exclusion_note": "test cameras never share a camera set (field of view) with a development camera"
+ },
+ "trigger": {
+  "baseline": "T2 as frozen in C2 (frozen_params.json over FilterParams defaults at 0be4336)",
+  "change": "replace the fixed share-of-image motion threshold by one that scales with the scene. Candidates: per-region scores; an absolute-pixel threshold relative to the typical moving-blob size of the camera, estimated from motion blobs over a calibration period at the start of the stream (never from annotations); a per-camera noise baseline. 2-3 variants are tried on development only and all are reported.",
+  "calibration": "anything estimated per camera uses only the first part of that camera's own stream (its length is a tuned parameter, fixed before test); windows in the calibration period are sent (counted as sent)",
+  "unchanged": "10 s windows, 200 ms samples, causal decisions, buffers and the persistent-change check, except where a variant changes them explicitly"
+ },
+ "events": {
+  "truth": "MEVA kitware evaluation annotations (as MEVA_RESULTS.md); lost = every 10 s window overlapping the annotated span is dropped",
+  "object_events": [
+   "person_puts_down_object",
+   "person_picks_up_object"
+  ],
+  "entries_exits": [
+   "person_enters_scene_through_structure",
+   "person_exits_scene_through_structure"
+  ],
+  "entries_exits_note": "called level-1-relevant in the request; on the watch-list they feed 'presence out of place' (level 2, by site context)"
+ },
+ "success_on_test": {
+  "S1_objects": "object events lost <= 2 % of object events on the test cameras (pooled)",
+  "S2_entries_exits": "entries/exits lost <= 5 % of entries/exits on the test cameras (pooled)",
+  "S3_quiet": "quiet test cameras: windows sent <= 15 % (pooled over quiet cameras)",
+  "S4_caviar": "CAVIAR unchanged: on the 16 frozen KPI runs (c2_rules.json definitions), no reference event lost entirely and no first-look evidence lost",
+  "decision": "keep the variant only if S1-S4 all hold; otherwise report it as not kept",
+  "small_n": "if the test cameras hold fewer than 50 object events, 2 % means 0 or 1 lost: the count and its 95 % interval are reported next to the share"
+ },
+ "reported": [
+  "windows sent per camera and per stratum",
+  "events lost by type",
+  "cost per camera-hour simulated on traces ($0.0246 per window, launch rate) vs the $1.6 operator assumption",
+  "local compute time per camera-hour",
+  "busy windows sent (not a criterion; it is the cost of recall)"
+ ],
+ "shortlist": [
+  {
+   "stratum": "quiet",
+   "camera": "G326",
+   "camera_set": "3-329",
+   "site": "admin",
+   "date": "2018-03-11",
+   "start": "16-10-01",
+   "end": "16-30-01",
+   "minutes": 20.0,
+   "annotated_coverage": 0.027,
+   "object_events": 0,
+   "puts_down": 0,
+   "picks_up": 0,
+   "top_activities": [
+    [
+     "person_opens_facility_door",
+     7
+    ],
+    [
+     "person_enters_scene_through_structure",
+     6
+    ],
+    [
+     "person_exits_scene_through_structure",
+     6
+    ]
+   ],
+   "annotated_activities": 21,
+   "bytes": 396267784,
+   "clips": [
+    "2018-03-11.16-10-01.16-15-01.admin.G326",
+    "2018-03-11.16-15-01.16-20-01.admin.G326",
+    "2018-03-11.16-20-01.16-25-01.admin.G326",
+    "2018-03-11.16-25-01.16-30-01.admin.G326"
+   ],
+   "keys": [
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-10-01.16-15-01.admin.G326.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-15-01.16-20-01.admin.G326.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-20-01.16-25-01.admin.G326.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-25-01.16-30-01.admin.G326.r13.avi"
+   ]
+  },
+  {
+   "stratum": "quiet",
+   "camera": "G419",
+   "camera_set": "3-420",
+   "site": "school",
+   "date": "2018-03-07",
+   "start": "10-55-01",
+   "end": "11-15-01",
+   "minutes": 20.0,
+   "annotated_coverage": 0.082,
+   "object_events": 0,
+   "puts_down": 0,
+   "picks_up": 0,
+   "top_activities": [
+    [
+     "person_exits_scene_through_structure",
+     5
+    ],
+    [
+     "person_enters_scene_through_structure",
+     4
+    ],
+    [
+     "person_carries_heavy_object",
+     3
+    ]
+   ],
+   "annotated_activities": 22,
+   "bytes": 329757536,
+   "clips": [
+    "2018-03-07.10-55-01.11-00-01.school.G419",
+    "2018-03-07.11-00-01.11-05-01.school.G419",
+    "2018-03-07.11-05-01.11-10-01.school.G419",
+    "2018-03-07.11-10-01.11-15-01.school.G419"
+   ],
+   "keys": [
+    "drops-123-r13/2018-03-07/11/2018-03-07.10-55-01.11-00-01.school.G419.r13.avi",
+    "drops-123-r13/2018-03-07/11/2018-03-07.11-00-01.11-05-01.school.G419.r13.avi",
+    "drops-123-r13/2018-03-07/11/2018-03-07.11-05-01.11-10-01.school.G419.r13.avi",
+    "drops-123-r13/2018-03-07/11/2018-03-07.11-10-01.11-15-01.school.G419.r13.avi"
+   ]
+  },
+  {
+   "stratum": "quiet",
+   "camera": "G421",
+   "camera_set": "3-421",
+   "site": "school",
+   "date": "2018-03-11",
+   "start": "16-15-00",
+   "end": "16-35-00",
+   "minutes": 20.0,
+   "annotated_coverage": 0.058,
+   "object_events": 2,
+   "puts_down": 1,
+   "picks_up": 1,
+   "top_activities": [
+    [
+     "person_enters_scene_through_structure",
+     13
+    ],
+    [
+     "person_texts_on_phone",
+     2
+    ],
+    [
+     "person_opens_facility_door",
+     2
+    ]
+   ],
+   "annotated_activities": 26,
+   "bytes": 415714314,
+   "clips": [
+    "2018-03-11.16-15-00.16-20-00.school.G421",
+    "2018-03-11.16-20-00.16-25-00.school.G421",
+    "2018-03-11.16-25-00.16-30-00.school.G421",
+    "2018-03-11.16-30-00.16-35-00.school.G421"
+   ],
+   "keys": [
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-15-00.16-20-00.school.G421.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-20-00.16-25-00.school.G421.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-25-00.16-30-00.school.G421.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-30-00.16-35-00.school.G421.r13.avi"
+   ]
+  },
+  {
+   "stratum": "busy",
+   "camera": "G339",
+   "camera_set": "skip",
+   "site": "school",
+   "date": "2018-03-07",
+   "start": "10-55-07",
+   "end": "11-15-07",
+   "minutes": 20.0,
+   "annotated_coverage": 0.992,
+   "object_events": 36,
+   "puts_down": 19,
+   "picks_up": 17,
+   "top_activities": [
+    [
+     "person_exits_scene_through_structure",
+     48
+    ],
+    [
+     "person_enters_scene_through_structure",
+     44
+    ],
+    [
+     "person_talks_to_person",
+     43
+    ]
+   ],
+   "annotated_activities": 423,
+   "bytes": 684781480,
+   "clips": [
+    "2018-03-07.10-55-07.11-00-07.school.G339",
+    "2018-03-07.11-00-07.11-05-07.school.G339",
+    "2018-03-07.11-05-07.11-10-07.school.G339",
+    "2018-03-07.11-10-07.11-15-07.school.G339"
+   ],
+   "keys": [
+    "drops-123-r13/2018-03-07/11/2018-03-07.10-55-07.11-00-07.school.G339.r13.avi",
+    "drops-123-r13/2018-03-07/11/2018-03-07.11-00-07.11-05-07.school.G339.r13.avi",
+    "drops-123-r13/2018-03-07/11/2018-03-07.11-05-07.11-10-07.school.G339.r13.avi",
+    "drops-123-r13/2018-03-07/11/2018-03-07.11-10-07.11-15-07.school.G339.r13.avi"
+   ]
+  },
+  {
+   "stratum": "busy",
+   "camera": "G424",
+   "camera_set": "3-424",
+   "site": "school",
+   "date": "2018-03-13",
+   "start": "15-55-02",
+   "end": "16-15-02",
+   "minutes": 20.0,
+   "annotated_coverage": 0.625,
+   "object_events": 14,
+   "puts_down": 8,
+   "picks_up": 6,
+   "top_activities": [
+    [
+     "person_talks_to_person",
+     35
+    ],
+    [
+     "hand_interacts_with_person",
+     29
+    ],
+    [
+     "person_puts_down_object",
+     8
+    ]
+   ],
+   "annotated_activities": 127,
+   "bytes": 717918168,
+   "clips": [
+    "2018-03-13.15-55-02.16-00-02.school.G424",
+    "2018-03-13.16-00-02.16-05-02.school.G424",
+    "2018-03-13.16-05-02.16-10-02.school.G424",
+    "2018-03-13.16-10-03.16-15-02.school.G424"
+   ],
+   "keys": [
+    "drops-123-r13/2018-03-13/16/2018-03-13.15-55-02.16-00-02.school.G424.r13.avi",
+    "drops-123-r13/2018-03-13/16/2018-03-13.16-00-02.16-05-02.school.G424.r13.avi",
+    "drops-123-r13/2018-03-13/16/2018-03-13.16-05-02.16-10-02.school.G424.r13.avi",
+    "drops-123-r13/2018-03-13/16/2018-03-13.16-10-03.16-15-02.school.G424.r13.avi"
+   ]
+  }
+ ],
+ "shortlist_total_gb": 2.54,
+ "shortlist_total_minutes": 100.0,
+ "candidates_per_stratum": {
+  "quiet": 9,
+  "busy": 2
+ }
+}

@@ -14,7 +14,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-RULE_FILE = HERE / "meva_selection.json"
+RULE_FILE = HERE / "meva_selection.json"  # default; another spec file can be given as the 2nd argument
 
 
 def sec(t):
@@ -83,13 +83,17 @@ def runs(rows, gap_s):
 
 
 def main(argv=None):
-    base = Path((argv or sys.argv[1:])[0])
-    spec = json.loads(RULE_FILE.read_text())
+    args = argv or sys.argv[1:]
+    base = Path(args[0])
+    spec_file = Path(args[1]) if len(args) > 1 else RULE_FILE
+    spec = json.loads(spec_file.read_text())
     rule = spec["rule"]
     n_clips = rule["clips_per_camera"]
     candidates = []
     for run in runs(clips(base), rule["contiguity_gap_s"]):
         if len(run) < n_clips or run[0]["ir"] or any(r["key"] is None for r in run):
+            continue
+        if run[0]["camera"] in rule.get("exclude_cameras", []) or run[0]["camera_set"] in rule.get("exclude_camera_sets", []):
             continue
         take = run[:n_clips]  # the first clips of the run, never chosen by content
         dur = sum(r["dur_s"] for r in take)
@@ -133,7 +137,7 @@ def main(argv=None):
     spec["shortlist_total_gb"] = round(sum(c["bytes"] for c in chosen) / 1e9, 2)
     spec["shortlist_total_minutes"] = sum(c["minutes"] for c in chosen)
     spec["candidates_per_stratum"] = Counter(c["stratum"] for c in candidates)
-    RULE_FILE.write_text(json.dumps(spec, indent=1) + "\n")
+    spec_file.write_text(json.dumps(spec, indent=1) + "\n")
     for c in chosen:
         print(c["stratum"], c["camera"], c["site"], c["date"], c["start"], c["end"], c["minutes"], "min",
               round(c["bytes"] / 1e9, 2), "GB", "cov", c["annotated_coverage"], "obj", c["puts_down"], c["picks_up"],
