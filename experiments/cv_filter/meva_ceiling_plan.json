@@ -1,0 +1,41 @@
+{
+ "protocol": "Ceiling, trade-off curves and error analysis of the T2 trigger on MEVA. Offline, no model call, nothing sent. No new trigger is built.",
+ "written": "2026-11-27, before any of the computations below. Frozen: corrections go in a new file, never here.",
+ "data": {
+  "cameras": "the 6 development cameras (meva_selection.json) and the 5 test cameras (meva_threshold_rules.json shortlist), 20 min each, already downloaded. G339 stays reported separately (meva_threshold_correction_1.json).",
+  "annotations": "KPF per clip: *.activities.yml (activity spans and actor ids), *.geom.yml (one box per actor per frame, 1080p pixels), *.types.yml (actor class). Times = frame index / 30 + clip offset, as in meva_run.py.",
+  "caveat": "MEVA boxes exist only for actors that take part in an annotated activity. Every geometry oracle below is therefore a lower bound on what is in the scene. The share of box time outside the actor's own activity spans is reported, to show how far the boxes reach beyond the activities."
+ },
+ "windows": "10 s windows on the camera clock, exactly as activity_filter.windows() lays them out. A window 'contains' X when X overlaps [start, end).",
+ "actor_size": "Per camera: median, p10 and p90 of box height and box area over all box-frames, in 1080p pixels, at 384 px width (x 0.2) and at 192 px width (x 0.1), plus the box area as a share of the image and of one 4x4 cell.",
+ "oracles": {
+  "O1_activity": "window contains an annotated activity span (a perfect gate for the annotations; recall 100 % by definition).",
+  "O2_present": "window contains at least one annotated actor box.",
+  "O3_moving": "window contains an actor that moves: at some 200 ms sample t in the window, its box centre has moved >= 0.1 x box height since t - 1 s, or its box height has changed by >= 10 %.",
+  "O4_new_actor": "window contains the first box of an actor track (an actor appears). An actor whose first box is in the first second of a 5-minute file after the first one is a file-boundary artefact if a box of the same class overlaps it (IoU >= 0.3) in the previous file's last second; those are not counted.",
+  "O5_new_or_dwell": "O4, or the window contains an actor that has stayed within 0.5 x box height of one spot for >= 30 s (a dwell), sent once when the dwell starts and then every 6 windows while it lasts (the still_change heartbeat).",
+  "measures": "For each oracle and camera: share of windows sent, and annotated events lost (an event is lost when no sent window overlaps it), with entries/exits and object events listed separately. Cost per camera-hour [S] = share sent x 360 x $0.0246."
+ },
+ "reachability": "The 15 % quiet target is called reachable on a camera set if O3 (the best a motion gate could do on annotated actors) sends <= 15 % of quiet windows; a saving on busy cameras is called reachable if O3 sends <= 50 % of busy windows. O1 is reported alongside as the absolute floor.",
+ "curves": {
+  "C2": "whole-image share at 192 px (frozen C2 parameters), motion_threshold in [0.0005, 0.001, 0.002, 0.004, 0.008, 0.016], change_threshold frozen (0.002).",
+  "V3": "largest 4x4 cell share at 384 px, motion_threshold in [0.001, 0.002, 0.004, 0.008, 0.016, 0.032], change_threshold frozen (0.032).",
+  "axes": "per camera and per stratum: share of windows sent (x) vs share of annotated events recalled (y). Frozen points marked (C2 @ 0.004, V3 @ 0.004). Oracles O1-O5 drawn as points on the same axes.",
+  "signals": "development cameras from the 384 px cache (meva_cache.py; 192 px by area-resizing it, as in meva_tune.py); test cameras from a fresh decode of the source videos into the same kind of cache.",
+  "bootstrap": "unit = camera. Within each (split, stratum), resample cameras with replacement, B = 10000, seed 20261127; statistic = pooled share sent and pooled recall; 95 % percentile interval. With 2-3 cameras per cell the intervals are coarse and are reported as such."
+ },
+ "error_analysis": {
+  "lost_events": "Every event lost by C2 @ 0.004 and by V3 @ 0.004, on all 11 cameras. Classified by rule from the boxes of the event's own actors, first matching category wins: (a) no_box: no box for any actor during the event; (b) too_small: even if every pixel of the largest actor box moved, its area at the analysis width would stay below the threshold (C2: 0.004 x image area at 192 px; V3: 0.004 x cell area at 384 px); (c) still: the actors never meet the O3 moving test during the event; (d) other: large enough and moving, but missed (occlusion, low contrast, blur, timing). A random 10 of the (d) events, and 10 of the (b) or (c) events, are checked by eye on the peak frame to test the rule; the eye result is reported next to the rule result.",
+  "sent_windows_without_activity": "A random 40 windows sent by V3 @ 0.004 whose span contains no annotated activity (O1 false), drawn with random.Random(20261127) over all 11 cameras pooled. Each is classified by eye from 3 frames (first, peak-motion, last sample) with the moving-blob box drawn: annotated actor present (O2 true, set by rule, not by eye); unannotated person; unannotated vehicle; other real movement (door, object, animal); lighting, shadow or reflection; vegetation or weather; compression or sensor noise; nothing visible.",
+  "frames": "Frames for the eye checks are written to data/meva/audit/ (gitignored, local only). Only counts and frame identifiers (camera, clip, frame index) are committed.",
+  "blind_audit_sheet": "experiments/cv_filter/meva_audit_sheet.csv: the 40 windows above plus 40 random V3-dropped windows (same seed, next draws), shuffled together, with item id, camera, clip, start and end times and the local frame paths, and empty label columns. No trigger decision, score or oracle value appears in the sheet; the key is kept in meva_audit_key.json, committed, so the sheet can be labelled blind."
+ },
+ "independent_check": {
+  "tool": "NIST ActEV_Scorer (github.com/usnistgov/ActEV_Scorer), cloned locally, not modified.",
+  "question": "Can it score a type-agnostic temporal gate against MEVA ground truth?",
+  "if_yes": "Reference = the KPF activities of the 11 cameras converted to the ActEV reference JSON. System output for each gate (C2 @ 0.004, V3 @ 0.004 and the curves' thresholds): for every activity type in the index, one detection per run of consecutive sent windows, presenceConf = the run's maximum window score. Protocol ActEV_SDL_V2 (temporal, time-based false alarm). Report Pmiss at the full output, nAUDC, and the scorer's own count of missed instances next to our lost-event count. Differences are expected (the scorer's correctness rule needs a minimum overlap; ours needs any overlap) and are explained, not tuned away.",
+  "if_no": "Say which requirement fails, and stop there."
+ },
+ "recommendation": "From the ceiling and the error breakdown, name the one trigger design worth building next (motion, detection, or event and track) and its expected saving per camera-hour [S], taken from the matching oracle (O3 for a better motion gate, O2 for a detector, O4/O5 for event and track), labelled as a ceiling, not a measurement.",
+ "outputs": "experiments/cv_filter/meva_ceiling.py, meva_ceiling.json, meva_ceiling_curves.png, meva_audit_sheet.csv, meva_audit_key.json, MEVA_CEILING.md"
+}
