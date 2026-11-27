@@ -78,12 +78,17 @@ class Budget:
     # "level_first" gives watch-list items and suspicions their own slots and budget (R1) and repairs inspection
     # requests that would add no frame (R3).
     routing: str = "legacy"
+    # P1b (experiments/architecture_audit/p1b_rules.json): under level_first only, tell Verification what a verdict
+    # on a suspicion means. Off by default; legacy and level_first without it send the same requests as before.
+    suspicion_semantics: bool = False
 
     def __post_init__(self):
         optional = {"max_verification_iterations", "max_failures"}
-        flags = {"short_observation_ids"}
+        flags = {"short_observation_ids", "suspicion_semantics"}
         if self.routing not in ROUTINGS:
             raise VideoError(f"Routing must be one of {', '.join(ROUTINGS)}")
+        if self.suspicion_semantics is True and self.routing != "level_first":
+            raise VideoError("suspicion_semantics applies only to level_first routing")
         if any(type(getattr(self, name)) is not bool for name in flags) or any(
             (type(value) is not int or value < 0)
             for name, value in asdict(self).items()
@@ -1232,6 +1237,9 @@ def main(argv=None):
     parser.add_argument("--routing", choices=ROUTINGS, default="legacy",
                         help="Candidate routing: legacy (default) or level_first (watch-list items and suspicions first, "
                              "per-candidate budget, inspection repair; experiments/architecture_audit/p1_rules.json)")
+    parser.add_argument("--suspicion-semantics", action="store_true",
+                        help="With --routing level_first: tell Verification what a verdict on a suspicion means "
+                             "(experiments/architecture_audit/p1b_rules.json)")
     parser.add_argument("--replay-initial-scan", type=Path,
                         help="Live mode: reuse the first look of this archived run of the same video instead of a new "
                              "initial scan (P1). Targeted inspections and floor checks still send footage.")
@@ -1265,8 +1273,10 @@ def main(argv=None):
         parser.error("Live analysis requires explicit authorization for both footage and observation text")
     if args.movement_only and not args.live:
         parser.error("--movement-only applies to live video analysis")
-    if (args.replay_initial_scan or args.routing != "legacy") and not args.live:
+    if (args.replay_initial_scan or args.routing != "legacy" or args.suspicion_semantics) and not args.live:
         parser.error("--routing and --replay-initial-scan apply to live video analysis")
+    if args.suspicion_semantics and args.routing != "level_first":
+        parser.error("--suspicion-semantics requires --routing level_first")
     if args.output.exists():
         parser.error("Output directory already exists")
     if any(args.output.resolve().is_relative_to(root.resolve()) for root in args.archive or ()):
@@ -1285,7 +1295,7 @@ def main(argv=None):
                 max_inspections=args.max_inspections, max_agent_calls=args.max_agent_calls,
                 max_verification_iterations=args.max_verification_iterations, max_retrievals=1, max_failures=1,
                 max_visible_observations=args.max_visible_observations, short_observation_ids=True,
-                routing=args.routing,
+                routing=args.routing, suspicion_semantics=args.suspicion_semantics,
             )
             models = AgentModels.from_env(role_default="gemini-3.6-flash")
             physical_limit = budget.max_agent_calls * ROLE_HTTP_ATTEMPTS
@@ -1311,6 +1321,7 @@ def main(argv=None):
                 "max_physical_media_requests": media_limit,
                 "max_physical_requests": physical_limit + media_limit,
                 "routing": args.routing,
+                **({"suspicion_semantics": True} if args.suspicion_semantics else {}),
                 **({"replayed_initial_scan": str(args.replay_initial_scan)} if args.replay_initial_scan else {}),
             }
         else:
