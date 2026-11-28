@@ -1,0 +1,11 @@
+{
+ "camera": "G301",
+ "grid": 4,
+ "forbidden_cells": [false, false, false, false,
+                     false, false, false, false,
+                     false, false, false, false,
+                     false, false, false, false],
+ "forbidden_hours": [],
+ "validated_by": null,
+ "note": "Placeholder for a development camera (ARCHITECTURE.md, step I5): no forbidden cell and no forbidden hour, so R1 never fires. The real cells and hours come from the business sign-off (step G0, I3); do not invent them. Cells are row-major on the 4x4 V3 grid; hours are [start, end) on the camera's wall clock, an end lower than the start wraps past midnight."
+}
