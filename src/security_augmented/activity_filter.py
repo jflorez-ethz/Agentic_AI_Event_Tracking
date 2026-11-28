@@ -12,6 +12,13 @@ Per sample (a 200 ms grid on the source clock, first frame at or after each tick
 Per window: score = max over the window of the minimum of `min_consecutive` consecutive motion values (one noisy
 sample cannot open a window); `changed` is read at the window's last sample.
 
+Per cell (ARCHITECTURE.md, step I1): every sample also keeps the grid x grid shares behind `motion` and `changed`
+(`motion_cells`, `changed_cells`, row-major; one value when grid = 1), with motion == max(motion_cells) and
+changed == max(changed_cells) exactly. Every window keeps the same rule applied cell by cell (`motion_cells`), the
+last sample's `changed_cells`, and `active_cells`, the cells whose own score reaches motion_threshold. A cell's score
+can only be lower than or equal to the window score (motion moving from cell to cell can open a window that no single
+cell opens), so `active_cells` may be empty in an active window. The cells are recorded; no decision uses them.
+
 Decision for window k, made when window k ends and only from frames up to that instant (causal):
   activity      score >= motion_threshold;
   post_buffer   one of the `post_windows` windows after an active one (the "after" state: a person who left a
@@ -83,6 +90,8 @@ class Sample:
     motion: float
     changed: float
     box: tuple[int, int, int, int] | None  # x0, y0, x1, y1 in source pixels, union of moving blobs
+    motion_cells: tuple[float, ...] | None = None  # grid x grid shares, row-major; motion == max(motion_cells)
+    changed_cells: tuple[float, ...] | None = None  # same for the persistent change
 
 
 @dataclass
@@ -99,6 +108,9 @@ class Window:
     send: bool = False
     reasons: list = field(default_factory=list)
     available_at_us: int | None = None
+    motion_cells: list | None = None  # per-cell score, same rule as `score`, row-major
+    changed_cells: list | None = None  # per-cell `changed`, at the last sample (zeros during warm-up)
+    active_cells: list = field(default_factory=list)  # indices of cells whose own score >= motion_threshold
 
 
 # ---------- per-sample signals ----------
@@ -116,15 +128,20 @@ def _blobs(mask, min_px):
     return area, (x0, y0, x1, y1)
 
 
-def _max_cell_share(mask, min_px, grid):
-    """Largest share of any cell of a grid x grid partition covered by blobs of at least min_px pixels."""
+def _cell_shares(mask, min_px, grid):
+    """Share of each cell of a grid x grid partition covered by blobs of at least min_px pixels, row-major."""
     import cv2
 
     count, labels, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
     keep = np.zeros(count, bool)
     keep[1:] = stats[1:, cv2.CC_STAT_AREA] >= min_px
     kept = keep[labels].astype(np.float32)
-    return float(cv2.resize(kept, (grid, grid), interpolation=cv2.INTER_AREA).max())
+    return tuple(float(v) for v in cv2.resize(kept, (grid, grid), interpolation=cv2.INTER_AREA).ravel())
+
+
+def _max_cell_share(mask, min_px, grid):
+    """Largest share of any cell of a grid x grid partition covered by blobs of at least min_px pixels."""
+    return max(_cell_shares(mask, min_px, grid))
 
 
 class SampleScorer:
@@ -146,20 +163,30 @@ class SampleScorer:
 
         g = cv2.GaussianBlur(grey, (self.p.blur_px, self.p.blur_px), 0)
         total = g.shape[0] * g.shape[1]
-        motion, box = 0.0, None
+        G = self.p.grid
+        motion, box, motion_cells = 0.0, None, (0.0,) * (G * G)
         if self.prev is not None:
             mask = (cv2.absdiff(g, self.prev) > self.p.diff_threshold).astype(np.uint8) * 255
             mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, self.kernel)
             area, box = _blobs(mask, self.p.min_blob_px)
-            motion = area / total if self.p.grid == 1 else _max_cell_share(mask, self.p.min_blob_px, self.p.grid)
+            if G == 1:
+                motion = area / total
+                motion_cells = (motion,)
+            else:
+                motion_cells = _cell_shares(mask, self.p.min_blob_px, G)
+                motion = max(motion_cells)
         fg = (cv2.morphologyEx(self.mog.apply(g), cv2.MORPH_OPEN, self.kernel) == 255).astype(np.uint8) * 255
-        changed = (_blobs(fg, self.p.min_blob_px)[0] / total if self.p.grid == 1
-                   else _max_cell_share(fg, self.p.min_blob_px, self.p.grid))
+        if G == 1:
+            changed = _blobs(fg, self.p.min_blob_px)[0] / total
+            changed_cells = (changed,)
+        else:
+            changed_cells = _cell_shares(fg, self.p.min_blob_px, G)
+            changed = max(changed_cells)
         self.prev = g
         if box is not None and self.source_size:
             sx, sy = self.source_size[0] / g.shape[1], self.source_size[1] / g.shape[0]
             box = (int(box[0] * sx), int(box[1] * sy), int(np.ceil(box[2] * sx)), int(np.ceil(box[3] * sy)))
-        return Sample(display_index, pts, source_time_us, motion, changed, box)
+        return Sample(display_index, pts, source_time_us, motion, changed, box, motion_cells, changed_cells)
 
 
 # ---------- windows and decisions ----------
@@ -183,11 +210,23 @@ def windows(samples: list[Sample], duration_us: int, params: FilterParams) -> li
                    "from_samples": [{"display_index": s.display_index, "pts": s.pts,
                                      "source_time_us": s.source_time_us} for s in moving]}
         last = inside[-1] if inside else None
-        changed = last.changed if last is not None and last.source_time_us >= p.warmup_s * US else 0.0
+        warm = last is not None and last.source_time_us >= p.warmup_s * US
+        changed = last.changed if warm else 0.0
+        motion_cells = changed_cells = None
+        active_cells = []
+        if inside and all(s.motion_cells is not None for s in inside):
+            n_cells = len(inside[0].motion_cells)
+            motion_cells = [round(max((min(x.motion_cells[c] for x in inside[i:i + p.min_consecutive])
+                                       for i in range(len(inside) - p.min_consecutive + 1)), default=0.0), 6)
+                            for c in range(n_cells)]
+            active_cells = [c for c, v in enumerate(motion_cells) if v >= p.motion_threshold]
+        if last is not None and last.changed_cells is not None:
+            changed_cells = [round(v, 6) if warm else 0.0 for v in last.changed_cells]
         out.append(Window(k, start, end, len(inside), round(score, 6), first, round(changed, 6),
                           None if peak is None else {"display_index": peak.display_index, "pts": peak.pts,
                                                      "source_time_us": peak.source_time_us,
-                                                     "motion": round(peak.motion, 6)}, roi))
+                                                     "motion": round(peak.motion, 6)}, roi,
+                          motion_cells=motion_cells, changed_cells=changed_cells, active_cells=active_cells))
     return decide(out, params)
 
 

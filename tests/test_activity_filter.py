@@ -137,3 +137,64 @@ def test_per_cell_score_scales_with_the_region():
     assert a.motion > 0 and 12 * a.motion <= b.motion <= 16.5 * a.motion
     with pytest.raises(ValueError):
         FilterParams(grid=0).validate()
+
+
+# ---------- per-cell signals (ARCHITECTURE.md, step I1) ----------
+
+def moving_sequence(params, n=60, seed=20261128):
+    """A still scene, then two squares wandering at random, then a square left in place (a persistent change)."""
+    rng = np.random.default_rng(seed)
+    s, out = SampleScorer(params, (384, 288)), []
+    for k in range(n):
+        g = scene()
+        if 5 <= k < 40:
+            for _ in range(2):
+                x, y = int(rng.integers(0, 180)), int(rng.integers(0, 124))
+                g[y:y + 20, x:x + 12] = 200
+        if k >= 30:
+            g[100:120, 150:162] = 230
+        out.append(s(g, display_index=k, pts=k, source_time_us=k * 200_000))
+    return out
+
+
+def test_cell_maximum_is_exactly_the_sample_score_on_a_4x4_grid():
+    """I1 acceptance test: for grid 4, max(motion_cells) == motion on every sample (and the same for changed)."""
+    samples = moving_sequence(FilterParams(grid=4))
+    assert sum(x.motion > 0 for x in samples) > 20 and sum(x.changed > 0 for x in samples) > 20
+    for x in samples:
+        assert len(x.motion_cells) == 16 and len(x.changed_cells) == 16
+        assert max(x.motion_cells) == x.motion
+        assert max(x.changed_cells) == x.changed
+
+
+def test_grid_1_keeps_the_frozen_whole_image_score():
+    for x in moving_sequence(P):
+        assert x.motion_cells == (x.motion,) and x.changed_cells == (x.changed,)
+
+
+def test_cells_are_row_major_and_cover_the_mover():
+    s = SampleScorer(FilterParams(grid=4))
+    s(scene())
+    x = s(scene((150, 80)))  # 192 x 144 image: cells of 48 x 36 px; x 150-162 -> column 3, y 80-100 -> row 2
+    assert {c for c, v in enumerate(x.motion_cells) if v > 0} == {2 * 4 + 3}
+
+
+def test_window_active_cells_follow_the_window_rule():
+    params = FilterParams(grid=4)
+    s, samples = SampleScorer(params), []
+    for k in range(50):
+        g = scene((10 + (k % 2) * 4, 10)) if k >= 20 else scene()  # jitters inside cell 0 from 4 s
+        samples.append(s(g, display_index=k, pts=k, source_time_us=k * 200_000))
+    ws = windows(samples, 10 * US, params)
+    assert ws[0].send and ws[0].active_cells == [0]
+    assert max(ws[0].motion_cells) == ws[0].score  # the mover never leaves cell 0
+    assert len(ws[0].changed_cells) == 16
+
+
+def test_windows_without_cells_still_work():
+    """Experiment scripts build Sample positionally from cached signals: no cells, same decisions as before."""
+    from security_augmented.activity_filter import Sample
+
+    samples = [Sample(0, 0, k * 200_000, 0.01 if k > 10 else 0.0, 0.0, None) for k in range(50)]
+    ws = windows(samples, 10 * US, P)
+    assert ws[0].send and ws[0].motion_cells is None and ws[0].active_cells == []
