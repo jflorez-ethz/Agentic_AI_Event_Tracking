@@ -1,6 +1,6 @@
 # CHAD (Charlotte Anomaly Dataset): conditions of use and what it contains (30 November 2026)
 
-Nothing from CHAD is in git: `data/chad/` is in `.gitignore`. Only the 246 MB annotation archive has been downloaded. No video has been downloaded yet.
+Nothing from CHAD is in git: `data/chad/` is in `.gitignore`. Downloaded: the 246 MB annotation archive, then (option B, chosen by the owner) the 134 anomalous videos and 8 normal clips, extracted from the remote archive with CRC checks (142/142 ok, 12,206,287,937 B; free space 29.02 GB before, 37.18 GB after, other activity on the disk freed space meanwhile). The blind labelling sheet is in data/chad/labels/ (local, not in git).
 
 ## Conditions of use
 
@@ -10,6 +10,8 @@ These conditions were set by the project owner on 30 November 2026.
 - **No redistribution:** CHAD stays in `data/chad/` on this machine; no frame, clip, annotation or derived crop goes into git or any shared folder.
 - **No external service:** no CHAD image or video is sent to any external service (Gemini, Claude or any other API) without the owner's explicit agreement.
 - **Licence status:** the GitHub repository (TeCSAR-UNCC/CHAD) is Apache-2.0, but that covers the repository. For the dataset, its README says: "For questions regarding licensing and commercial use of the CHAD dataset, please contact invent@charlotte.edu". No dataset licence is written down. The owner has written to the university to confirm research use; until the answer comes, the conditions above apply.
+- **Viewing frames through Claude counts as sending.** Any frame read by the assistant's image tool goes to the model provider (Anthropic), an external service. The assistant checks CHAD outputs by numbers and file properties only, unless the owner agrees otherwise.
+  - **Incident, 30 November 2026:** one frame was sent before this was written down. It was `3_088_1` at 12.5 s, with CHAD's boxes and ids drawn (two people in the car park), opened to check `chad_overlay.py`. It was reported to the owner the same day. No other CHAD image has been viewed this way.
 - **Citation, if results are reported:** Danesh Pazho et al., "CHAD: Charlotte Anomaly Dataset", SCIA 2023 (arXiv 2212.09258).
 
 ## What was downloaded
