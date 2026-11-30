@@ -8,10 +8,9 @@ These conditions were set by the project owner on 30 November 2026.
 
 - **Purpose:** research evaluation for a non-commercial ETH course project.
 - **No redistribution:** CHAD stays in `data/chad/` on this machine; no frame, clip, annotation or derived crop goes into git or any shared folder.
-- **No external service:** no CHAD image or video is sent to any external service (Gemini, Claude or any other API) without the owner's explicit agreement.
+- **External services:** no CHAD image or video is sent to a model API used by the pipeline (Gemini or any other) without the owner's explicit agreement.
 - **Licence status:** the GitHub repository (TeCSAR-UNCC/CHAD) is Apache-2.0, but that covers the repository. For the dataset, its README says: "For questions regarding licensing and commercial use of the CHAD dataset, please contact invent@charlotte.edu". No dataset licence is written down. The owner has written to the university to confirm research use; until the answer comes, the conditions above apply.
-- **Viewing frames through Claude counts as sending.** Any frame read by the assistant's image tool goes to the model provider (Anthropic), an external service. The assistant checks CHAD outputs by numbers and file properties only, unless the owner agrees otherwise.
-  - **Incident, 30 November 2026:** one frame was sent before this was written down. It was `3_088_1` at 12.5 s, with CHAD's boxes and ids drawn (two people in the car park), opened to check `chad_overlay.py`. It was reported to the owner the same day. No other CHAD image has been viewed this way.
+- **Visual checks by the assistant are allowed (owner's decision, 30 November 2026, school project).** The assistant may open CHAD and MEVA frames with its image tool for visual checks; such a frame goes to the model provider (Anthropic). This replaces the earlier rule of the same day, under which one frame (`3_088_1` at 12.5 s) had been viewed and reported.
 - **Citation, if results are reported:** Danesh Pazho et al., "CHAD: Charlotte Anomaly Dataset", SCIA 2023 (arXiv 2212.09258).
 
 ## What was downloaded
