@@ -1,0 +1,76 @@
+"""Model-free chain (ARCHITECTURE.md, I8 reduced). Offline, synthetic frames only."""
+import numpy as np
+import pytest
+
+cv2 = pytest.importorskip("cv2")
+
+from security_augmented.activity_filter import US, FilterParams  # noqa: E402
+from security_augmented.chain import ChainConfig, run  # noqa: E402
+from security_augmented.incidents import IMMOBILE, INTRUSION, Zone  # noqa: E402
+
+V3 = FilterParams(scale_width=384, grid=4, motion_threshold=0.004, change_threshold=0.032, post_windows=0)
+W, H = 960, 540  # native size for the boards (smaller than 1080p to keep the test fast)
+DURATION = 80 * US
+
+
+def position(t_us):
+    """A person walks in from the left at 20 s, stops in cell 6 (x 480-720, y 135-270 native) at 30 s, stays."""
+    if t_us < 20 * US:
+        return None
+    x = min(500, 40 + int((t_us - 20 * US) / US * 46))
+    return x, 160
+
+
+def native(t_us):
+    rng = np.random.default_rng(int(t_us // 200_000))  # sensor noise, deterministic per sample
+    img = np.clip(np.full((H, W, 3), 90.0) + rng.normal(0, 5.5, (H, W, 3)), 0, 255).astype(np.uint8)
+    if (p := position(t_us)) is not None:
+        x, y = p
+        img[y:y + 90, x:x + 30] = 220
+    return img
+
+
+def analysis():
+    for k in range(DURATION // 200_000):
+        t = k * 200_000
+        grey = cv2.cvtColor(cv2.resize(native(t), (384, 216), interpolation=cv2.INTER_AREA), cv2.COLOR_RGB2GRAY)
+        yield t, grey
+
+
+def chain(**kw):
+    cfg = ChainConfig(camera="CAM", filter=V3, source_size=(W, H), **kw)
+    return run(analysis(), DURATION, native, cfg)
+
+
+# ---------- acceptance (ARCHITECTURE.md, I8: two runs give the same result) ----------
+
+def test_two_runs_give_the_same_windows_incidents_and_board_bytes():
+    zone = Zone("CAM", 4, tuple(c in (5, 6) for c in range(16)), ((0, 24 * 3600),), "alert")
+    a, boards_a = chain(zone=zone)
+    b, boards_b = chain(zone=zone)
+    assert a == b and boards_a == boards_b
+    assert a["windows_sent"] and len(boards_a) == len(a["windows_sent"])
+
+
+# ---------- what the chain produces ----------
+
+def test_intrusion_and_still_person_open_incidents_with_their_rule():
+    zone = Zone("CAM", 4, tuple(c in (5, 6) for c in range(16)), ((0, 24 * 3600),), "alert")
+    res, boards = chain(zone=zone)
+    by_cls = {i["cls"]: i for i in res["incidents"]}
+    assert by_cls[INTRUSION]["rules"] == ["R1"] and by_cls[INTRUSION]["pre_alert_at_us"] is not None
+    assert by_cls[IMMOBILE]["rules"] == ["R2"] and by_cls[IMMOBILE]["state"] == "open"
+    assert by_cls[IMMOBILE]["opened_us"] >= 30 * US  # after the person stops and the dwell
+    assert res["triage"] == []
+    entry = next(x for x in res["windows_sent"] if "activity" in x["reasons"])
+    assert entry["start_s"] == 20 and entry["active_cells"]  # the walk-in opens the window of 20-30 s
+    first = res["windows_sent"][0]
+    jpg = cv2.imdecode(np.frombuffer(boards[first["board"]], np.uint8), cv2.IMREAD_COLOR)
+    assert jpg.shape == (1080, 1440, 3)
+
+
+def test_without_zone_r2_goes_to_triage_and_no_incident_opens():
+    """The committed configuration: no forbidden zone, R2 in triage mode (r2_still_plan_2.json)."""
+    res, _ = chain()
+    assert res["r2_mode"] == "triage" and res["incidents"] == []
+    assert res["triage"] and all(t["rule"] == "R2" for t in res["triage"])
