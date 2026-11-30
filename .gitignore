@@ -16,3 +16,7 @@ data/raw/
 # MEVA footage and annotation clone (CC BY 4.0, downloaded locally; see data/meva/LICENSE_NOTE.md)
 data/meva/*
 !data/meva/LICENSE_NOTE.md
+
+# CHAD (Charlotte Anomaly Dataset): research evaluation only, no redistribution; never committed
+# (see experiments/cv_filter/CHAD_CHECK.md)
+data/chad/
