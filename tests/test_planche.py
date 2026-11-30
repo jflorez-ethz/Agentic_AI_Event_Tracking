@@ -5,8 +5,8 @@ import pytest
 cv2 = pytest.importorskip("cv2")
 
 from security_augmented.activity_filter import US, FilterParams, SampleScorer, Window, windows  # noqa: E402
-from security_augmented.planche import (BOARD_H, BOARD_W, EMPTY, TILE_H, TILE_W, candidate_cells, compose,  # noqa: E402
-                                        encode_jpeg, instants)
+from security_augmented.planche import (BOARD_H, BOARD_W, EMPTY, MAX_OVERLAP, TILE_H, TILE_W, candidate_cells,  # noqa: E402
+                                        compose, encode_jpeg, instants, overlap)
 
 V3 = FilterParams(scale_width=384, grid=4, motion_threshold=0.004, change_threshold=0.032, post_windows=0)
 W, H = 1920, 1080
@@ -57,8 +57,9 @@ def test_window_without_active_cell_uses_the_peak_cells():
     w.peak["motion_cells"][9] = 0.02  # cell 9 is the strongest at the peak
     assert candidate_cells(w) == [(9, "peak"), (6, "peak")]
     board, meta = compose(w, lambda t: scene(t, walker), camera="G424")
-    assert meta["fallback_peak_cells"] and [r["cell"] for r in meta["regions"]] == [9, 6]
-    assert board[:TILE_H].std() > 0 and board[TILE_H:2 * TILE_H].std() > 0  # rows R1 and R2 filled
+    # Both peak cells' regions centre on the same walker: the second shares > 30 % of its area and is skipped.
+    assert meta["fallback_peak_cells"] and [r["cell"] for r in meta["regions"]] == [9]
+    assert board[:TILE_H].std() > 0 and (board[TILE_H:2 * TILE_H] == EMPTY).all()  # R1 filled, R2 empty
 
 
 # ---------- composition details ----------
@@ -120,3 +121,17 @@ def test_end_to_end_with_the_real_filter():
     x0, y0, x1, y1 = meta["regions"][0]["box_source_px"]
     mx, my = walker(meta["instants_us"][1])
     assert x0 <= mx < x1 and y0 <= my < y1
+
+
+def test_regions_overlapping_more_than_30_percent_are_skipped():
+    """A person on the border of cells 5 and 6: both regions would centre on the same person. The second is skipped,
+    and the third zoom goes to another place (cell 15)."""
+    def border(t_us):  # x 950-990: across the border of cells 5 (x 480-960) and 6 (x 960-1440), y 330
+        return 950, 330 + int(t_us / US * 4)
+    w = win(active=(5, 6, 15), scores=cells(5, 6, 15))
+    w.motion_cells[5], w.motion_cells[6] = 0.09, 0.08
+    _, meta = compose(w, lambda t: scene(t, border), camera="C")
+    boxes = [r["box_source_px"] for r in meta["regions"]]
+    assert [r["cell"] for r in meta["regions"]] == [5, 15]
+    assert all(overlap(a, b) <= MAX_OVERLAP for i, a in enumerate(boxes) for b in boxes[i + 1:])
+    assert overlap((0, 0, 480, 270), (240, 0, 720, 270)) == 0.5 and overlap((0, 0, 10, 10), (20, 20, 30, 30)) == 0.0

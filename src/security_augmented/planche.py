@@ -12,7 +12,8 @@ Regions, in order, without duplicates:
   2. the window's `active_cells`, by per-cell score, largest first;
   3. fallback when the window has no active cell (motion moving from cell to cell, a pre_buffer window): the cells of
      the motion peak (`peak["motion_cells"]` > 0), largest first;
-  then at most 3. A cell whose centre already lies inside a chosen region is skipped. Each region is centred on the
+  then at most 3. A region that shares more than MAX_OVERLAP (30 %) of its area with a region already chosen is
+skipped, so that the three zooms show different places. Each region is centred on the
 moving pixels near its cell (difference between the peak frame and the first or last frame, inside the cell grown by
 half a cell), else on the cell's centre, and clipped to the frame. When no cell qualifies, rows 1-3 stay empty and
 the overview still shows the scene.
@@ -31,6 +32,7 @@ TILE_W, TILE_H = 480, 270
 COLS, ROWS = 3, 4
 BOARD_W, BOARD_H = TILE_W * COLS, TILE_H * ROWS  # 1440 x 1080
 MAX_REGIONS = 3
+MAX_OVERLAP = 0.30  # a region sharing more than this share of its area with a chosen one is skipped
 EMPTY = 64  # grey level of an empty tile and of padding
 DIFF = 12  # V3's diff_threshold, for centring a region on moving pixels
 STEP_US = 200_000
@@ -101,6 +103,14 @@ def region_for(cell, frames, size, grid: int = 4) -> tuple[int, int, int, int]:
     return rx, ry, rx + w, ry + h
 
 
+def overlap(a, b) -> float:
+    """Shared area of boxes a and b as a share of the smaller box's area."""
+    ix = max(0, min(a[2], b[2]) - max(a[0], b[0]))
+    iy = max(0, min(a[3], b[3]) - max(a[1], b[1]))
+    smaller = min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1]))
+    return ix * iy / smaller if smaller > 0 else 0.0
+
+
 def _rgb(img):
     return np.repeat(img[:, :, None], 3, axis=2) if img.ndim == 2 else img
 
@@ -140,11 +150,10 @@ def compose(w, frame_at, *, camera: str, change_threshold: float = 0.032, grid: 
     for c, why in candidate_cells(w, change_threshold):
         if len(regions) == MAX_REGIONS:
             break
-        x0, y0, x1, y1 = _cell_box(c, (W, H), grid)
-        ccx, ccy = (x0 + x1) / 2, (y0 + y1) / 2
-        if any(r[0] <= ccx < r[2] and r[1] <= ccy < r[3] for r, _, _ in regions):
+        box = region_for(c, frames, (W, H), grid)
+        if any(overlap(box, r) > MAX_OVERLAP for r, _, _ in regions):
             continue
-        regions.append((region_for(c, frames, (W, H), grid), c, why))
+        regions.append((box, c, why))
     board = np.full((BOARD_H, BOARD_W, 3), EMPTY, np.uint8)
     for row in range(ROWS):
         for col, f in enumerate(frames):
