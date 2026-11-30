@@ -227,7 +227,7 @@ def eye():
         frames, times, duration, size = cache(cam)
         s = StillnessScorer(p)
         shares = [s(f) for f in frames]
-        rep = [t for t, c in reports(shares, times, p) if k * p.window_us <= t < (k + 1) * p.window_us and set(c) & set(cells)]
+        rep = [t for t, c, *_ in reports(shares, times, p) if k * p.window_us <= t < (k + 1) * p.window_us and set(c) & set(cells)]
         t_rep = rep[0] if rep else (k + 1) * p.window_us
         tiles = []
         for t in (t_rep - int(p.dwell_s * US), t_rep):

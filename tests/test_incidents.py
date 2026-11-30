@@ -8,7 +8,8 @@ import numpy as np
 import pytest
 
 from security_augmented.activity_filter import US, FilterParams, Window, decide
-from security_augmented.incidents import (IMMOBILE, INTRUSION, Registry, Zone, load_zone, process, rules)
+from security_augmented.incidents import (IMMOBILE, INTRUSION, MAX_CELLS, Candidate, Registry, Zone, load_zone, pieces,
+                                          process, rules)
 
 V3 = FilterParams(scale_width=384, grid=4, motion_threshold=0.004, change_threshold=0.032, post_windows=0)
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,12 +44,12 @@ def no_network(monkeypatch):
 def test_a_still_report_opens_an_incident_that_stays_open_without_acknowledgement():
     ws = decide([w(0, motion=(9,))] + [w(k) for k in range(1, 40)], V3)  # 6.5 min, nothing moves
     still = {k: [9] for k in (4, 10, 16, 22, 28, 34, 39)}  # reported after the dwell, then every 60 s
-    reg, events = process(ws, "CAM", still=still)
+    reg, events = process(ws, "CAM", still=still, r2_mode="alert")
     assert [e[1] for e in events] == ["opened"] + ["merged"] * 6  # heartbeats every 60 s join the same incident
     (inc,) = reg.incidents
     assert inc.cls == IMMOBILE and inc.cells == [9] and inc.state == "open"
     # Quiet windows, time, and a model saying "not confirmed" do not close it.
-    process([w(k) for k in range(40, 400)], "CAM", registry=reg)
+    process([w(k) for k in range(40, 400)], "CAM", r2_mode="alert", registry=reg)
     reg.label(inc.id, "not_confirmed")
     assert reg.open() == [inc] and inc.verification == "not_confirmed"
     with pytest.raises(ValueError):
@@ -57,18 +58,58 @@ def test_a_still_report_opens_an_incident_that_stays_open_without_acknowledgemen
     assert reg.open() == [] and inc.acknowledged_by == "operator-1" and inc.acknowledged_at_us == 4010 * US
 
 
-def test_two_neighbouring_windows_less_than_60_s_apart_merge():
+def test_two_windows_of_one_intrusion_less_than_60_s_apart_merge():
+    """R1: the forbidden zone is the overlap, so an intruder crossing cells gives one incident and one pre-alert."""
     zone = Zone("CAM", 4, (True,) * 16, ((0, 24 * 3600),))
     reg = Registry()
-    seq = [w(0, motion=(5,)), w(5, motion=(6,))]  # cell 6 touches cell 5; window 5 starts 40 s after window 0 ends
+    seq = [w(0, motion=(5,)), w(5, motion=(15,))]  # other cells; window 5 starts 40 s after window 0 ends
     _, events = process(seq, "CAM", zone=zone, registry=reg)
     assert [e[1] for e in events] == ["opened", "merged"] and len(reg.incidents) == 1
-    assert reg.incidents[0].cells == [5, 6] and len(reg.incidents[0].evidence) == 2
-    # Not merged: 60 s or more after the last window, a cell that does not touch, or another class or camera.
-    for later, cam in [(w(12, motion=(6,)), "CAM"), (w(13, motion=(15,)), "CAM"), (w(14, motion=(6,)), "OTHER")]:
+    assert reg.incidents[0].cells == [5] and [e["cells"] for e in reg.incidents[0].evidence] == [[5], [15]]
+    # Not merged: 60 s or more after the last window, or another camera.
+    for later, cam in [(w(12, motion=(6,)), "CAM"), (w(13, motion=(6,)), "OTHER")]:
         kind = process([later], cam, zone=Zone(cam, 4, (True,) * 16, ((0, 24 * 3600),)), registry=reg)[1][0][1]
         assert kind == "opened"
-    assert len(reg.incidents) == 4
+    assert len(reg.incidents) == 3
+
+
+def test_r2_merges_by_real_overlap_and_never_chains_across_the_grid():
+    """r2_still_plan_2.json: cells reported one after another, each touching the previous one, used to grow one
+    incident over the whole grid. Now a piece joins only an incident whose anchor it overlaps."""
+    ws = [w(k) for k in range(8)]
+    still = {0: [0], 1: [1], 2: [2], 3: [3], 4: [7], 5: [0, 1]}  # a chain along the top row, then back
+    reg, events = process(ws, "CAM", still=still, r2_mode="alert")
+    assert [e[1] for e in events] == ["opened"] * 5 + ["merged"]
+    assert [i.cells for i in reg.incidents] == [[0], [1], [2], [3], [7]]
+    assert all(len(i.cells) <= MAX_CELLS for i in reg.incidents)
+    # [0, 1] overlaps two anchors; it joins the most recent open one it overlaps, and no anchor grows.
+    assert reg.incidents[1].evidence[-1]["cells"] == [0, 1]
+
+
+def test_a_large_candidate_is_split_into_pieces_of_at_most_4_cells():
+    assert pieces([0, 1, 4, 5]) == [[0, 1, 4, 5]]  # a 2 x 2 block stays whole
+    assert pieces([5, 6, 9, 10]) == [[5, 6, 9, 10]]  # not aligned, but fits in 2 x 2
+    nine = [0, 1, 2, 4, 5, 6, 8, 9, 10]  # a 3 x 3 block
+    assert pieces(nine) == [[0, 1, 4, 5], [2, 6], [8, 9], [10]]
+    assert pieces([0, 15]) == [[0], [15]]  # two separate components
+    reg, events = process([w(0)], "CAM", still={0: nine}, r2_mode="alert")
+    assert len(reg.incidents) == 4 and all(len(i.cells) <= MAX_CELLS for i in reg.incidents)
+    with pytest.raises(ValueError):
+        Registry().add(Candidate(IMMOBILE, "CAM", nine, 0, 10 * US, "R2", 0))
+
+
+def test_triage_mode_queues_r2_and_r1_still_alerts():
+    zone = Zone("CAM", 4, tuple(c == 5 for c in range(16)), ((0, 24 * 3600),), "triage")
+    reg, events = process([w(0, motion=(5,))], "CAM", zone=zone, still={0: [9, 10]})
+    assert [(e[1], e[3]) for e in events] == [("opened", INTRUSION), ("triage", IMMOBILE)]
+    assert [i.cls for i in reg.incidents] == [INTRUSION]
+    assert reg.triage == [{"camera": "CAM", "cls": IMMOBILE, "cells": [9, 10], "window": 0, "start_us": 0,
+                           "end_us": 10 * US, "rule": "R2"}]
+    # No zone and no mode: triage, the safe default until a camera is shown to beat chance.
+    reg, events = process([w(0)], "CAM", still={0: [3]})
+    assert reg.incidents == [] and len(reg.triage) == 1
+    with pytest.raises(ValueError):
+        process([w(0)], "CAM", still={0: [3]}, r2_mode="maybe")
 
 
 def test_r1_gives_a_pre_alert_without_any_call(no_network):
@@ -141,7 +182,7 @@ def test_end_to_end_an_object_that_appears_becomes_a_locked_incident():
     incident stays open until acknowledged."""
     pytest.importorskip("cv2")
     ws, still = _run("appears")
-    reg, _ = process(ws, "CAM", still=still)
+    reg, _ = process(ws, "CAM", still=still, r2_mode="alert")
     (inc,) = reg.incidents
     assert inc.cls == IMMOBILE and inc.state == "open" and all(c // 4 == 2 for c in inc.cells)  # y 150-190 -> row 2
     assert 70 * US < inc.last_end_us and inc.opened_us <= 70 * US + 30 * US + 10 * US  # within the dwell + a window
@@ -151,7 +192,7 @@ def test_end_to_end_a_person_who_walks_in_and_stops_becomes_an_incident():
     """V3's own still_change misses this (its background absorbs the square in about 13 s); R2's signal does not."""
     pytest.importorskip("cv2")
     ws, still = _run("walk_in_and_stop")
-    reg, _ = process(ws, "CAM", still=still)
+    reg, _ = process(ws, "CAM", still=still, r2_mode="alert")
     assert [i.cls for i in reg.incidents] == [IMMOBILE]
     assert not any("still_change" in x.reasons for x in ws)  # V3 itself still never flags it
     assert reg.incidents[0].opened_us >= 66 * US  # nothing while walking: the square stops at 66 s
@@ -162,3 +203,4 @@ def test_placeholder_zone_file_never_fires():
         z = load_zone(path)
         assert json.loads(path.read_text())["validated_by"] is None
         assert not any(z.forbidden) and not any(z.armed(h * 3600) for h in range(24))
+        assert z.r2_mode in ("alert", "triage")

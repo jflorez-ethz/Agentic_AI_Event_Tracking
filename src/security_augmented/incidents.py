@@ -1,4 +1,5 @@
-"""Local rules and incident registry (ARCHITECTURE.md, step I5). No model call, no network, no identity.
+"""Local rules and incident registry (ARCHITECTURE.md, step I5; r2_still_plan_2.json). No model call, no network,
+no identity.
 
 Rules, applied to each filter Window when it ends (causal):
   R1 intrusion   a cell of the window is in the camera's forbidden mask, at a forbidden hour. The cells used are
@@ -11,12 +12,19 @@ Rules, applied to each filter Window when it ends (causal):
                  and different from the long-memory background for dwell_s (a left object, a person lying still or
                  standing). It replaces V3's `still_change`, whose background absorbs a still object in about 13 s
                  (r2_still_plan.json); V3 still uses still_change to open windows, unchanged.
+  R2 mode        per camera (zones/<camera>.json "r2_mode"): "alert", R2 opens incidents; "triage", R2 pieces go to
+                 the registry's triage queue with their cells, for the local triage stage (I9) to confirm, and open no
+                 incident. Absent means "triage": R2 alerts directly only where it has been shown to beat chance
+                 (r2_still_plan_2.json). R1 always alerts.
 
-Registry:
-  merge          a candidate joins an open incident of the same camera and class when one of its cells is equal or
-                 adjacent (8-neighbourhood on the grid) to one of the incident's cells and it starts less than
-                 `merge_gap_us` (60 s) after the incident's last window ended. One incident = one verification
-                 request later (step I6).
+Registry (r2_still_plan_2.json; the first round's merge by neighbouring cells chained across a crowded grid):
+  split          a candidate's cells are cut into 8-connected components; a component that fits in a 2 x 2 block
+                 stays whole, a larger one is cut along the grid's aligned 2 x 2 blocks. Each piece has <= 4 cells.
+  merge          R2: a piece joins an open incident of the same camera and class only if it shares a cell with the
+                 incident's anchor (its cells at opening, never enlarged) and starts less than `merge_gap_us` (60 s)
+                 after the incident's last window ended. R1: an intrusion joins an open intrusion of the same camera
+                 within 60 s (the forbidden zone is the overlap), so one intrusion gives one pre-alert. One incident =
+                 one verification request later (step I6).
   lock           an incident stays open until a human acknowledges it. Nothing else closes it: neither time, nor the
                  background absorbing the object, nor a model label ("not_confirmed" is recorded, never a closure).
 Every incident keeps the windows and reasons it came from.
@@ -33,6 +41,8 @@ DAY_S = 24 * 3600
 INTRUSION, IMMOBILE = "intrusion", "immobile"
 CRITICAL = frozenset({INTRUSION, IMMOBILE, "fall", "assault"})
 VERIFICATION_LABELS = ("confirmed", "not_confirmed")
+R2_MODES = ("alert", "triage")
+MAX_CELLS = 4
 
 
 # ---------- zones ----------
@@ -45,6 +55,7 @@ class Zone:
     grid: int
     forbidden: tuple[bool, ...]
     hours: tuple[tuple[int, int], ...]
+    r2_mode: str = "triage"
 
     def armed(self, clock_s: float) -> bool:
         t = clock_s % DAY_S
@@ -60,12 +71,16 @@ def _hhmm(s: str) -> int:
 
 def load_zone(path) -> Zone:
     """Read a zones/<camera>.json file: {"camera", "grid", "forbidden_cells": [16 booleans, row-major],
-    "forbidden_hours": [["22:00", "06:00"], ...]}. Other keys (validated_by, note) are kept by the file only."""
+    "forbidden_hours": [["22:00", "06:00"], ...], "r2_mode": "alert" | "triage"}. Other keys (validated_by, note) are
+    kept by the file only."""
     d = json.loads(Path(path).read_text())
     grid, cells = int(d["grid"]), d["forbidden_cells"]
     if len(cells) != grid * grid or not all(isinstance(c, bool) for c in cells):
         raise ValueError(f"{path}: forbidden_cells must hold {grid * grid} booleans")
-    return Zone(d["camera"], grid, tuple(cells), tuple((_hhmm(a), _hhmm(b)) for a, b in d["forbidden_hours"]))
+    mode = d.get("r2_mode", "triage")
+    if mode not in R2_MODES:
+        raise ValueError(f"{path}: r2_mode must be one of {R2_MODES}")
+    return Zone(d["camera"], grid, tuple(cells), tuple((_hhmm(a), _hhmm(b)) for a, b in d["forbidden_hours"]), mode)
 
 
 # ---------- rules ----------
@@ -129,25 +144,58 @@ def adjacent(a: int, b: int, grid: int) -> bool:
     return abs(a // grid - b // grid) <= 1 and abs(a % grid - b % grid) <= 1
 
 
+def pieces(cells, grid: int = 4) -> list[list[int]]:
+    """Cut cells into 8-connected components; a component wider or taller than 2 cells is cut along the grid's
+    aligned 2 x 2 blocks. Every piece has at most MAX_CELLS (4) cells."""
+    left, out = set(cells), []
+    while left:
+        comp, stack = set(), [min(left)]
+        while stack:
+            c = stack.pop()
+            if c in left:
+                left.discard(c)
+                comp.add(c)
+                stack.extend(d for d in left if adjacent(c, d, grid))
+        rows, cols = {c // grid for c in comp}, {c % grid for c in comp}
+        if max(rows) - min(rows) <= 1 and max(cols) - min(cols) <= 1:
+            out.append(sorted(comp))
+        else:
+            blocks: dict[tuple, list] = {}
+            for c in comp:
+                blocks.setdefault((c // grid // 2, c % grid // 2), []).append(c)
+            out.extend(sorted(b) for _, b in sorted(blocks.items()))
+    return sorted(out)
+
+
 class Registry:
     def __init__(self, grid: int = 4, merge_gap_us: int = 60 * US):
         self.grid, self.merge_gap_us = grid, merge_gap_us
         self.incidents: list[Incident] = []
+        self.triage: list[dict] = []  # R2 pieces of a camera in triage mode, for I9 to confirm
 
     def _match(self, c: Candidate) -> Incident | None:
         for inc in reversed(self.incidents):
             if (inc.state == "open" and inc.camera == c.camera and inc.cls == c.cls
                     and c.start_us - inc.last_end_us < self.merge_gap_us
-                    and any(adjacent(a, b, self.grid) for a in inc.cells for b in c.cells)):
+                    and (c.cls == INTRUSION or set(inc.cells) & set(c.cells))):
                 return inc
         return None
 
+    def queue(self, c: Candidate) -> dict:
+        """Triage mode: keep the R2 piece with its cells and window; no incident, no alert."""
+        item = {"camera": c.camera, "cls": c.cls, "cells": list(c.cells), "window": c.window,
+                "start_us": c.start_us, "end_us": c.end_us, "rule": c.rule}
+        self.triage.append(item)
+        return item
+
     def add(self, c: Candidate) -> tuple[str, Incident]:
-        """Returns ("opened" | "merged", incident). Only an opened intrusion carries a pre-alert."""
-        ev = {"window": c.window, "rule": c.rule, "start_us": c.start_us, "end_us": c.end_us}
+        """Returns ("opened" | "merged", incident) for one piece (<= MAX_CELLS cells). Only an opened intrusion
+        carries a pre-alert. The incident's cells are its anchor and never grow; evidence keeps every piece's cells."""
+        if len(c.cells) > MAX_CELLS:
+            raise ValueError("split the candidate with pieces() first")
+        ev = {"window": c.window, "rule": c.rule, "start_us": c.start_us, "end_us": c.end_us, "cells": list(c.cells)}
         inc = self._match(c)
         if inc is not None:
-            inc.cells = sorted(set(inc.cells) | set(c.cells))
             inc.last_end_us = max(inc.last_end_us, c.end_us)
             inc.evidence.append(ev)
             return "merged", inc
@@ -184,15 +232,25 @@ class Registry:
 
 
 def process(ws, camera: str, *, zone: Zone | None = None, clock_start_s: float = 0.0, still: dict | None = None,
-            registry: Registry | None = None) -> tuple[Registry, list[tuple]]:
+            r2_mode: str | None = None, registry: Registry | None = None) -> tuple[Registry, list[tuple]]:
     """Feed windows in order through R1, R2 and the registry. still: window index -> cells from
-    stillness.still_windows. Returns the registry and the events [(window index, "opened" | "merged", incident id,
-    class)]."""
+    stillness.still_windows. r2_mode: "alert" or "triage"; None takes the zone's mode, and "triage" without a zone.
+    Every candidate is split into pieces of <= 4 cells. Returns the registry and the events [(window index,
+    "opened" | "merged" | "triage", incident id or None, class)]."""
     reg = registry or Registry(grid=zone.grid if zone else 4)
+    mode = r2_mode or (zone.r2_mode if zone else "triage")
+    if mode not in R2_MODES:
+        raise ValueError(f"r2_mode must be one of {R2_MODES}")
     still = still or {}
     events = []
     for w in ws:
         for c in rules(w, camera, zone=zone, clock_start_s=clock_start_s, still_cells=still.get(_get(w, "index"), ())):
-            kind, inc = reg.add(c)
-            events.append((c.window, kind, inc.id, inc.cls))
+            for cells in pieces(c.cells, reg.grid):
+                piece = Candidate(c.cls, c.camera, cells, c.start_us, c.end_us, c.rule, c.window)
+                if c.rule == "R2" and mode == "triage":
+                    reg.queue(piece)
+                    events.append((c.window, "triage", None, c.cls))
+                    continue
+                kind, inc = reg.add(piece)
+                events.append((c.window, kind, inc.id, inc.cls))
     return reg, events

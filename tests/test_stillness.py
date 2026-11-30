@@ -60,10 +60,49 @@ def test_short_gaps_are_tolerated_and_long_gaps_reset():
     assert reports(*series(on), StillParams(dwell_s=30))[0][0] == 74 * US
 
 
-def test_global_change_reports_nothing():
-    n = 600
-    sh = [tuple(0.05 for _ in range(16))] * n
-    assert reports(sh, [k * 200_000 for k in range(n)], StillParams(dwell_s=30)) == []
+def test_a_uniform_light_change_reports_nothing():
+    """r2_still_plan_2.json: the whole image brightens by 25 grey levels at once. The light guard resets and relearns;
+    nothing is reported, although every cell differs from the old background."""
+    p = StillParams(memory_s=60, dwell_s=15)
+    s, rng, shares = StillnessScorer(p), np.random.default_rng(1), []
+    for k in range(600):  # 2 min; the light changes at 40 s
+        g = np.full((216, 384), 90.0 + (25 if k >= 200 else 0))
+        shares.append(s(np.clip(g + rng.normal(0, 5.5, g.shape), 0, 255).astype(np.uint8)))
+    # At the frozen relearn rate (0.05 for 5 s) the background image is not fully at the new level after one
+    # relearn, so the guard fires a second time: 10 s blind instead of 5, and still nothing reported.
+    assert 1 <= s.light_changes <= 2
+    assert reports(shares, [k * 200_000 for k in range(600)], p) == []
+
+
+def test_a_crowd_standing_still_is_not_erased():
+    """14 people standing still in 14 different cells (the first round's 12-cell guard erased them all)."""
+    p = StillParams(memory_s=60, dwell_s=15)
+    s, rng, shares = StillnessScorer(p), np.random.default_rng(2), []
+    spots = [(r, c) for r in range(4) for c in range(4)][:14]
+    for k in range(400):  # people arrive at 20 s and stand
+        g = np.full((216, 384), 90.0)
+        if k >= 100:
+            for r, c in spots:
+                y, x = r * 54 + 10, c * 96 + 40
+                g[y:y + 30, x:x + 12] = 200 if (r + c) % 2 else 30  # light and dark clothes
+        shares.append(s(np.clip(g + rng.normal(0, 5.5, g.shape), 0, 255).astype(np.uint8)))
+    assert s.light_changes == 0
+    rep = reports(shares, [k * 200_000 for k in range(400)], p)
+    onsets = {c for _, _, o in rep for c in o}
+    assert onsets == {r * 4 + c for r, c in spots}
+
+
+def test_onsets_are_the_first_report_of_a_run():
+    sh, t = series(set(range(100, 1000)))
+    p = StillParams(dwell_s=30, heartbeat_s=60)
+    assert [(r[0] / US, r[2]) for r in reports(sh, t, p)] == [(50.0, [5]), (110.0, []), (170.0, [])]
+    assert still_windows(sh, t, 200 * US, p, onset_only=True) == {5: [5]}
+
+
+def test_nan_shares_reset_every_run():
+    sh, t = series(set(range(100, 1000)))
+    sh[200] = (float("nan"),) * 16  # a light change at 40 s: the run restarts after it
+    assert reports(sh, t, StillParams(dwell_s=30))[0][0] == 70.2 * US
 
 
 def test_still_windows_reads_the_whole_window():

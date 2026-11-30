@@ -1,4 +1,5 @@
-"""Stillness signal for rule R2 (experiments/cv_filter/r2_still_plan.json). Local, no model call, no identity.
+"""Stillness signal for rule R2 (experiments/cv_filter/r2_still_plan.json, r2_still_plan_2.json). Local, no model
+call, no identity.
 
 Why not V3's `changed`: V3's MOG2 uses the default learning rate 1/history (history = 600 samples = 120 s), and a new
 value joins the background as soon as the old one's weight drops below backgroundRatio 0.9, so a still object stops
@@ -10,14 +11,17 @@ Per sample (one grey frame every `step_ms`):
   a still object stays foreground for about memory_s real seconds (the first `warmup_s` use 1 / (2 x frames) so the
   model initialises); a motion guard removes pixels that changed in the last 200 ms or 1 s; the remaining still
   foreground is opened 3 x 3, blobs >= min_blob_px are kept, and its share is taken per cell of the grid.
+Light guard (r2_still_plan_2.json): per cell, the median of (frame - background image). When at least light_cells
+cells have a median of the same sign and of magnitude >= light_delta, the whole image changed at once: a light change,
+not people. The sample returns NaN shares (every run resets), and for relearn_s the background is relearned fast
+(relearn_alpha) while the samples stay NaN. A crowd standing still covers part of each cell, so its medians stay near
+0 or differ in sign, and it is not erased (the first round's "more than 12 cells" guard erased it).
 Per cell: a run starts when the share reaches cell_threshold and survives gaps <= gap_s. When it has lasted dwell_s
-the cell is reported, then every heartbeat_s while the run lasts. More than global_cells cells at once is a global
-change (lighting, camera moved): all runs reset, nothing is reported.
-Per window: the cells reported at any sample of the window (`still_windows`).
+the cell is reported (an onset), then every heartbeat_s while the run lasts (heartbeats).
+Per window: the cells reported at any sample of the window (`still_windows`), or the onsets only.
 """
 from __future__ import annotations
 
-import math
 from collections import deque
 from dataclasses import dataclass
 
@@ -28,10 +32,11 @@ US = 1_000_000
 
 @dataclass(frozen=True)
 class StillParams:
-    # Chosen on the development cameras by the frozen rule of r2_still_plan.json (r2_still.json, R2_STILL.md).
+    # Chosen on the development cameras by the frozen rule of r2_still_plan_2.json (r2_still_2.json, R2_STILL.md).
+    # No variant beats chance on the busy cameras: R2 runs in triage mode there (incidents.py).
     memory_s: float = 60.0
-    cell_threshold: float = 0.004
-    dwell_s: float = 15.0
+    cell_threshold: float = 0.016
+    dwell_s: float = 30.0
     step_ms: int = 200
     grid: int = 4
     blur_px: int = 5
@@ -43,7 +48,10 @@ class StillParams:
     warmup_s: float = 10.0
     gap_s: float = 2.0
     heartbeat_s: float = 60.0
-    global_cells: int = 12
+    light_cells: int = 14
+    light_delta: float = 6.0
+    relearn_s: float = 5.0
+    relearn_alpha: float = 0.05
     window_us: int = 10 * US
 
     @property
@@ -76,14 +84,36 @@ class StillnessScorer:
         self.kernel = np.ones((3, 3), np.uint8)
         self.past = deque(maxlen=max(1, round(params.guard_s * 1000 / params.step_ms)))  # past[0] = t - 1 s
         self.frames = 0
+        self.relearn_left = 0
+        self.light_changes = 0
+
+    def light_change(self, g: np.ndarray) -> bool:
+        """At least light_cells cells whose median of (frame - background) has the same sign and |.| >= light_delta."""
+        p = self.p
+        bg = self.mog.getBackgroundImage()
+        if bg is None or bg.shape != g.shape:
+            return False
+        d = g.astype(np.int16) - bg.astype(np.int16)
+        med = np.array([np.median(c) for rows in np.array_split(d, p.grid, axis=0)
+                        for c in np.array_split(rows, p.grid, axis=1)])
+        return max(int((med >= p.light_delta).sum()), int((med <= -p.light_delta).sum())) >= p.light_cells
 
     def __call__(self, grey: np.ndarray) -> tuple[float, ...]:
+        """Per-cell still share; all NaN on a light change and while the background is relearned after it."""
         import cv2
 
         p = self.p
         g = cv2.GaussianBlur(grey, (p.blur_px, p.blur_px), 0)
         self.frames += 1
         warm = self.frames * p.step_ms / 1000 < p.warmup_s
+        if not warm and not self.relearn_left and self.light_change(g):
+            self.light_changes += 1
+            self.relearn_left = max(1, round(p.relearn_s * 1000 / p.step_ms))
+        if self.relearn_left:
+            self.relearn_left -= 1
+            self.mog.apply(g, learningRate=p.relearn_alpha)
+            self.past.append(g)
+            return (float("nan"),) * (p.grid * p.grid)
         fg = self.mog.apply(g, learningRate=1 / (2 * self.frames) if warm else p.alpha) == 255
         moving = np.zeros(g.shape, bool)
         if self.past:
@@ -94,18 +124,19 @@ class StillnessScorer:
         return cell_shares(mask, p.min_blob_px, p.grid)
 
 
-def reports(shares, times_us, params: StillParams = StillParams()) -> list[tuple[int, list[int]]]:
-    """Per-cell dwell on a sequence of per-cell shares. Returns [(time_us, cells reported at that sample)]."""
+def reports(shares, times_us, params: StillParams = StillParams()) -> list[tuple[int, list[int], list[int]]]:
+    """Per-cell dwell on a sequence of per-cell shares (NaN = light change: every run resets).
+    Returns [(time_us, cells reported at that sample, the onsets among them)]."""
     p = params
     n = p.grid * p.grid
     run_start, last_on, last_report = [None] * n, [None] * n, [None] * n
     out = []
     for sh, t in zip(shares, times_us):
-        on = [v >= p.cell_threshold for v in sh]
-        if sum(on) > p.global_cells:
+        if any(v != v for v in sh):  # NaN: light change
             run_start, last_on, last_report = [None] * n, [None] * n, [None] * n
             continue
-        cells = []
+        on = [v >= p.cell_threshold for v in sh]
+        cells, onsets = [], []
         for c in range(n):
             if on[c]:
                 if run_start[c] is None or t - last_on[c] > p.gap_s * US:
@@ -115,18 +146,22 @@ def reports(shares, times_us, params: StillParams = StillParams()) -> list[tuple
                 run_start[c] = last_report[c] = None
             if run_start[c] is not None and on[c] and t - run_start[c] >= p.dwell_s * US:
                 if last_report[c] is None or t - last_report[c] >= p.heartbeat_s * US:
+                    if last_report[c] is None:
+                        onsets.append(c)
                     last_report[c] = t
                     cells.append(c)
         if cells:
-            out.append((t, cells))
+            out.append((t, cells, onsets))
     return out
 
 
-def still_windows(shares, times_us, duration_us: int, params: StillParams = StillParams()) -> dict[int, list[int]]:
-    """Window index -> cells reported at any sample inside that window (read over the whole window)."""
+def still_windows(shares, times_us, duration_us: int, params: StillParams = StillParams(), *,
+                  onset_only: bool = False) -> dict[int, list[int]]:
+    """Window index -> cells reported at any sample inside that window (read over the whole window); with
+    onset_only, only the cells whose run reached the dwell in that window."""
     out: dict[int, set] = {}
-    for t, cells in reports(shares, times_us, params):
+    for t, cells, onsets in reports(shares, times_us, params):
         k = int(t // params.window_us)
-        if t < duration_us:
-            out.setdefault(k, set()).update(cells)
+        if t < duration_us and (onsets if onset_only else cells):
+            out.setdefault(k, set()).update(onsets if onset_only else cells)
     return {k: sorted(v) for k, v in sorted(out.items())}
