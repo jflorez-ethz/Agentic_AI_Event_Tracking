@@ -1,0 +1,82 @@
+{
+ "beyond_plan": true,
+ "variant": {
+  "memory_s": 60,
+  "cell_threshold": 0.004,
+  "dwell_s": 15
+ },
+ "cameras": {
+  "G301": {
+   "stratum": "quiet",
+   "truths": 2,
+   "hits": 2,
+   "hits_shifted_300_500_700_s": [
+    0,
+    0,
+    0
+   ],
+   "windows_with_a_candidate": 6,
+   "windows": 120
+  },
+  "G509": {
+   "stratum": "quiet",
+   "truths": 0,
+   "hits": 0,
+   "hits_shifted_300_500_700_s": [
+    0,
+    0,
+    0
+   ],
+   "windows_with_a_candidate": 2,
+   "windows": 120
+  },
+  "G505": {
+   "stratum": "quiet",
+   "truths": 0,
+   "hits": 0,
+   "hits_shifted_300_500_700_s": [
+    0,
+    0,
+    0
+   ],
+   "windows_with_a_candidate": 2,
+   "windows": 120
+  },
+  "G299": {
+   "stratum": "busy",
+   "truths": 242,
+   "hits": 206,
+   "hits_shifted_300_500_700_s": [
+    178,
+    197,
+    127
+   ],
+   "windows_with_a_candidate": 33,
+   "windows": 120
+  },
+  "G341": {
+   "stratum": "busy",
+   "truths": 38,
+   "hits": 29,
+   "hits_shifted_300_500_700_s": [
+    29,
+    23,
+    25
+   ],
+   "windows_with_a_candidate": 34,
+   "windows": 120
+  },
+  "G423": {
+   "stratum": "busy",
+   "truths": 13,
+   "hits": 8,
+   "hits_shifted_300_500_700_s": [
+    5,
+    7,
+    3
+   ],
+   "windows_with_a_candidate": 13,
+   "windows": 121
+  }
+ }
+}

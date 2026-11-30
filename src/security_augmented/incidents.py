@@ -7,9 +7,10 @@ Rules, applied to each filter Window when it ends (causal):
                  used instead, so that a person crossing a cell border still counts. The hour is that of the
                  window's start on the camera's wall clock. An intrusion is a pre-alert at the window's end, before
                  and without any model.
-  R2 immobile    the window carries the filter's `still_change` reason (the scene stays changed without motion: a
-                 left object, a person lying still). The cells are those whose `changed_cells` value reaches
-                 change_threshold.
+  R2 immobile    the stillness signal (stillness.py) reported cells during the window: something has stayed still
+                 and different from the long-memory background for dwell_s (a left object, a person lying still or
+                 standing). It replaces V3's `still_change`, whose background absorbs a still object in about 13 s
+                 (r2_still_plan.json); V3 still uses still_change to open windows, unchanged.
 
 Registry:
   merge          a candidate joins an open incident of the same camera and class when one of its cells is equal or
@@ -91,19 +92,18 @@ def r1_cells(w) -> list:
     return active
 
 
-def rules(w, camera: str, *, motion_threshold: float, change_threshold: float, zone: Zone | None = None,
-          clock_start_s: float = 0.0) -> list[Candidate]:
-    """R1 and R2 candidates for one ended Window (a filter Window or its asdict form)."""
+def rules(w, camera: str, *, zone: Zone | None = None, clock_start_s: float = 0.0,
+          still_cells=()) -> list[Candidate]:
+    """R1 and R2 candidates for one ended Window (a filter Window or its asdict form). still_cells: the cells the
+    stillness signal reported during this window (stillness.still_windows)."""
     out = []
     idx, start, end = _get(w, "index"), _get(w, "start_us"), _get(w, "end_us")
     if zone is not None and zone.armed(clock_start_s + start / US):
         cells = [c for c in r1_cells(w) if c < len(zone.forbidden) and zone.forbidden[c]]
         if cells:
             out.append(Candidate(INTRUSION, camera, cells, start, end, "R1", idx))
-    if "still_change" in (_get(w, "reasons") or []):
-        changed = _get(w, "changed_cells") or []
-        cells = [c for c, v in enumerate(changed) if v >= change_threshold] or list(range(len(changed))) or [0]
-        out.append(Candidate(IMMOBILE, camera, cells, start, end, "R2", idx))
+    if still_cells:
+        out.append(Candidate(IMMOBILE, camera, sorted(still_cells), start, end, "R2", idx))
     return out
 
 
@@ -183,15 +183,16 @@ class Registry:
         return [asdict(i) for i in self.incidents]
 
 
-def process(ws, camera: str, *, motion_threshold: float, change_threshold: float, zone: Zone | None = None,
-            clock_start_s: float = 0.0, registry: Registry | None = None) -> tuple[Registry, list[tuple]]:
-    """Feed windows in order through R1, R2 and the registry. Returns the registry and the events
-    [(window index, "opened" | "merged", incident id, class)]."""
+def process(ws, camera: str, *, zone: Zone | None = None, clock_start_s: float = 0.0, still: dict | None = None,
+            registry: Registry | None = None) -> tuple[Registry, list[tuple]]:
+    """Feed windows in order through R1, R2 and the registry. still: window index -> cells from
+    stillness.still_windows. Returns the registry and the events [(window index, "opened" | "merged", incident id,
+    class)]."""
     reg = registry or Registry(grid=zone.grid if zone else 4)
+    still = still or {}
     events = []
     for w in ws:
-        for c in rules(w, camera, motion_threshold=motion_threshold, change_threshold=change_threshold, zone=zone,
-                       clock_start_s=clock_start_s):
+        for c in rules(w, camera, zone=zone, clock_start_s=clock_start_s, still_cells=still.get(_get(w, "index"), ())):
             kind, inc = reg.add(c)
             events.append((c.window, kind, inc.id, inc.cls))
     return reg, events

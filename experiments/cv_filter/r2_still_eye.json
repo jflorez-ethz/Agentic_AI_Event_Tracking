@@ -1,0 +1,15 @@
+{
+ "plan": "r2_still_plan.json (eye_check)",
+ "variant": {"memory_s": 60, "cell_threshold": 0.004, "dwell_s": 15},
+ "drawn": "all 6 unexplained incidents of the chosen variant (the plan asked for 20 drawn at random; only 6 exist)",
+ "frames": "data/meva/audit/r2/E01-E06.jpg (local, gitignored): cached 384 px frame at report time - dwell_s and at the report, cells drawn; key in data/meva/audit/r2/key.json",
+ "labels": {
+  "E01": {"camera": "G505", "incident": "G505-0001", "label": "parked or stopped vehicle", "false_alert": false, "note": "a small car appears top right and stays; the other cell (0) shows nothing"},
+  "E02": {"camera": "G341", "incident": "G341-0001", "label": "nothing visible", "false_alert": true, "note": "distant grass and road at the top of the image"},
+  "E03": {"camera": "G505", "incident": "G505-0002", "label": "nothing visible", "false_alert": true, "note": "distant background, top left"},
+  "E04": {"camera": "G509", "incident": "G509-0001", "label": "lighting or shadow", "false_alert": true, "note": "9 cells at once with no visible change: probably an exposure shift (below the 12-cell global guard)"},
+  "E05": {"camera": "G341", "incident": "G341-0006", "label": "ghost", "false_alert": true, "note": "probable: the cell is empty at the report; a person stood just above it 15 s earlier"},
+  "E06": {"camera": "G423", "incident": "G423-0004", "label": "other real change", "false_alert": false, "note": "a person walking toward the camera enters the cell at the report; real, but not still: a slow approach passes the motion guard"}
+ },
+ "by": "Claude (Opus 5.5), one look per item, not blind"
+}
