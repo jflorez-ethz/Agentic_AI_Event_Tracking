@@ -1,0 +1,13 @@
+{
+ "camera": "G301",
+ "grid": 4,
+ "forbidden_cells": [false, false, false, false,
+                     false, false, true, false,
+                     false, false, false, false,
+                     false, false, false, false],
+ "forbidden_hours": [["00:00", "24:00"]],
+ "r2_mode": "triage",
+ "demo": true,
+ "validated_by": null,
+ "note": "DÉMO, NON VALIDÉ PAR LE MÉTIER. Zone interdite fictive pour la démonstration du 11 décembre : la cellule 6 (porte de garage de droite), armée toute la journée. Sur G301, aucune personne qui marche n'est détectée par V3 en 20 minutes (les deux personnes de la porte, 0-72 s, ne produisent aucune fenêtre active) ; cette zone se déclenche donc sur la camionnette qui sort du garage (80-150 s), pas sur une personne. Ne jamais charger ce fichier comme configuration de production : arch_chain.py ne le lit qu'avec --demo-zone."
+}

@@ -198,8 +198,18 @@ def test_end_to_end_a_person_who_walks_in_and_stops_becomes_an_incident():
     assert reg.incidents[0].opened_us >= 66 * US  # nothing while walking: the square stops at 66 s
 
 
+def test_demo_zone_files_are_marked_and_unvalidated():
+    demos = sorted((ROOT / "experiments/cv_filter/zones").glob("*_demo.json"))
+    for path in demos:
+        d = json.loads(path.read_text())
+        assert d["demo"] is True and d["validated_by"] is None and "NON VALIDÉ" in d["note"]
+        load_zone(path)  # well formed
+
+
 def test_placeholder_zone_file_never_fires():
     for path in (ROOT / "experiments/cv_filter/zones").glob("*.json"):
+        if path.stem.endswith("_demo"):
+            continue
         z = load_zone(path)
         assert json.loads(path.read_text())["validated_by"] is None
         assert not any(z.forbidden) and not any(z.armed(h * 3600) for h in range(24))

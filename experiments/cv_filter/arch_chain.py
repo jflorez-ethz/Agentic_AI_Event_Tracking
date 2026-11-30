@@ -1,7 +1,8 @@
 """Model-free chain on a few MEVA development clips (ARCHITECTURE.md, step I8, reduced: no budget, no model, no
 metrics). Local only; development cameras only, never the test cameras.
 
-    .venv/bin/python experiments/cv_filter/arch_chain.py
+    .venv/bin/python experiments/cv_filter/arch_chain.py               # committed configuration
+    .venv/bin/python experiments/cv_filter/arch_chain.py --demo-zone   # zones/<camera>_demo.json where it exists
 
 Per clip (the first 5-minute file of G301, G341 and G299), the chain runs twice with the committed configuration
 (R2 mode from zones/<camera>.json, else triage) and the two runs must match exactly (acceptance test). It runs once
@@ -36,7 +37,7 @@ V3 = replace(mt.FROZEN, **json.loads((HERE / "meva_threshold_frozen.json").read_
 OUT = mc.meva_run.MEVA / "chain"
 
 
-def clip_inputs(cam, t0, t1):
+def clip_inputs(cam, t0, t1, demo_zone=False):
     entry = next(e for e in mc.DEV if e["camera"] == cam)
     z = np.load(mc.meva_run.MEVA / "cache" / f"{cam}.npz")
     W, H = (int(v) for v in z["source_size"])
@@ -50,14 +51,14 @@ def clip_inputs(cam, t0, t1):
                               "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1"], capture_output=True, check=True).stdout
         return np.frombuffer(raw, np.uint8).reshape(H, W, 3)
 
-    zone_file = HERE / "zones" / f"{cam}.json"
+    zone_file = HERE / "zones" / f"{cam}{'_demo' if demo_zone and (HERE / 'zones' / f'{cam}_demo.json').exists() else ''}.json"
     zone = load_zone(zone_file) if zone_file.exists() else None
     clock = mc.meva_run.sec(entry["start"]) + t0
     return entry, frames, frame_at, (W, H), zone, clock
 
 
-def chain_once(cam, t0, t1, r2_mode=None):
-    entry, frames, frame_at, size, zone, clock = clip_inputs(cam, t0, t1)
+def chain_once(cam, t0, t1, r2_mode=None, demo_zone=False):
+    entry, frames, frame_at, size, zone, clock = clip_inputs(cam, t0, t1, demo_zone)
     cfg = ChainConfig(camera=cam, filter=V3, zone=zone, r2_mode=r2_mode, clock_start_s=clock, source_size=size)
     return run(frames, (t1 - t0) * US, frame_at, cfg)
 
@@ -82,17 +83,19 @@ def summary(res):
             "triage": [{"window": t["window"], "cells": t["cells"], "rule": t["rule"]} for t in res["triage"]]}
 
 
-def main():
+def main(demo_zone=False):
     assert not {c for c, _, _ in CLIPS} & TEST_CAMERAS
+    tag = "_demo-zone" if demo_zone else ""
     out = {"step": "ARCHITECTURE.md I8, reduced (no budget, no model, no metrics)",
+           "zones": "zones/<camera>_demo.json where it exists (DEMO, NOT VALIDATED)" if demo_zone else "committed",
            "clips": [], "filter": "V3 frozen (meva_threshold_frozen.json)", "boards": "data/meva/chain/ (local)"}
     for cam, t0, t1 in CLIPS:
-        a, boards_a = chain_once(cam, t0, t1)
-        b, boards_b = chain_once(cam, t0, t1)
+        a, boards_a = chain_once(cam, t0, t1, demo_zone=demo_zone)
+        b, boards_b = chain_once(cam, t0, t1, demo_zone=demo_zone)
         identical = a == b and boards_a == boards_b
-        save(a, boards_a, f"{cam}_{t0:03d}-{t1:03d}")
-        demo, boards_d = chain_once(cam, t0, t1, r2_mode="alert")
-        save(demo, boards_d, f"{cam}_{t0:03d}-{t1:03d}_r2-alert-demo")
+        save(a, boards_a, f"{cam}_{t0:03d}-{t1:03d}{tag}")
+        demo, boards_d = chain_once(cam, t0, t1, r2_mode="alert", demo_zone=demo_zone)
+        save(demo, boards_d, f"{cam}_{t0:03d}-{t1:03d}{tag}_r2-alert-demo")
         out["clips"].append({"camera": cam, "stratum": next(e for e in mc.DEV if e["camera"] == cam)["stratum"],
                              "from_s": t0, "to_s": t1, "two_runs_identical": identical,
                              "configured": summary(a),
@@ -102,10 +105,10 @@ def main():
         print(cam, "identical", identical, "| sent", len(s["configured"]["windows_sent"]), "of", a["windows"],
               "| incidents", len(s["configured"]["incidents"]), "| triage", len(s["configured"]["triage"]),
               "| demo incidents", len(s["r2_alert_demo"]["incidents"]), flush=True)
-    (HERE / "arch_chain.json").write_text(json.dumps(out, indent=1) + "\n")
+    (HERE / f"arch_chain{tag.replace('-', '_')}.json").write_text(json.dumps(out, indent=1) + "\n")
     if not all(c["two_runs_identical"] for c in out["clips"]):
         raise SystemExit("two runs differ")
 
 
 if __name__ == "__main__":
-    main()
+    main(demo_zone="--demo-zone" in sys.argv[1:])
