@@ -15,7 +15,8 @@ sample cannot open a window); `changed` is read at the window's last sample.
 Per cell (ARCHITECTURE.md, step I1): every sample also keeps the grid x grid shares behind `motion` and `changed`
 (`motion_cells`, `changed_cells`, row-major; one value when grid = 1), with motion == max(motion_cells) and
 changed == max(changed_cells) exactly. Every window keeps the same rule applied cell by cell (`motion_cells`), the
-last sample's `changed_cells`, and `active_cells`, the cells whose own score reaches motion_threshold. A cell's score
+last sample's `changed_cells`, `active_cells`, the cells whose own score reaches motion_threshold, and the peak
+sample's own per-cell shares (`peak["motion_cells"]`). A cell's score
 can only be lower than or equal to the window score (motion moving from cell to cell can open a window that no single
 cell opens), so `active_cells` may be empty in an active window. The cells are recorded; no decision uses them.
 
@@ -225,7 +226,9 @@ def windows(samples: list[Sample], duration_us: int, params: FilterParams) -> li
         out.append(Window(k, start, end, len(inside), round(score, 6), first, round(changed, 6),
                           None if peak is None else {"display_index": peak.display_index, "pts": peak.pts,
                                                      "source_time_us": peak.source_time_us,
-                                                     "motion": round(peak.motion, 6)}, roi,
+                                                     "motion": round(peak.motion, 6),
+                                                     "motion_cells": None if peak.motion_cells is None
+                                                     else [round(v, 6) for v in peak.motion_cells]}, roi,
                           motion_cells=motion_cells, changed_cells=changed_cells, active_cells=active_cells))
     return decide(out, params)
 

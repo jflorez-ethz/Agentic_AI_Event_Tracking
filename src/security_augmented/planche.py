@@ -1,0 +1,175 @@
+"""Board ("planche") composer for the triage stage (ARCHITECTURE.md, step E4 / I7). Local, deterministic, no model.
+
+One image of exactly 1440 x 1080 for one sent filter Window:
+
+    columns  three instants: first active sample, motion peak, last sample of the window
+    rows 1-3 up to three regions of 480 x 270 source pixels each, cut at native resolution (no downscaling)
+    row 4    the whole frame, downscaled to fit 480 x 270, at the same three instants
+
+Regions, in order, without duplicates:
+  1. cells of a persistent change (the window's `changed_cells` >= change_threshold), largest first, when the window
+     carries `still_change`;
+  2. the window's `active_cells`, by per-cell score, largest first;
+  3. fallback when the window has no active cell (motion moving from cell to cell, a pre_buffer window): the cells of
+     the motion peak (`peak["motion_cells"]` > 0), largest first;
+  then at most 3. A cell whose centre already lies inside a chosen region is skipped. Each region is centred on the
+moving pixels near its cell (difference between the peak frame and the first or last frame, inside the cell grown by
+half a cell), else on the cell's centre, and clipped to the frame. When no cell qualifies, rows 1-3 stay empty and
+the overview still shows the scene.
+
+The caller provides `frame_at(t_us)`, returning the native frame (H x W x 3 uint8, or H x W grey) nearest t_us; the
+composer reads nothing else, so the same window and frames always give the same pixels and the same JPEG bytes.
+The board carries an opaque id (no camera name); the mapping stays in the metadata returned beside it.
+"""
+from __future__ import annotations
+
+import hashlib
+
+import numpy as np
+
+TILE_W, TILE_H = 480, 270
+COLS, ROWS = 3, 4
+BOARD_W, BOARD_H = TILE_W * COLS, TILE_H * ROWS  # 1440 x 1080
+MAX_REGIONS = 3
+EMPTY = 64  # grey level of an empty tile and of padding
+DIFF = 12  # V3's diff_threshold, for centring a region on moving pixels
+STEP_US = 200_000
+
+
+def _get(w, name, default=None):
+    return w.get(name, default) if isinstance(w, dict) else getattr(w, name, default)
+
+
+def instants(w) -> list[int]:
+    """First active sample (window start if none), motion peak (middle if none), last sample of the window."""
+    start, end = _get(w, "start_us"), _get(w, "end_us")
+    first = _get(w, "first_active_us")
+    peak = (_get(w, "peak") or {}).get("source_time_us")
+    return [first if first is not None else start,
+            peak if peak is not None else (start + end) // 2,
+            max(start, end - STEP_US)]
+
+
+def candidate_cells(w, change_threshold: float = 0.032) -> list[tuple[int, str]]:
+    """Cells in the order regions are chosen, with the reason: 'still_change', 'active' or 'peak' (fallback)."""
+    out, seen = [], set()
+
+    def add(cells, why):
+        for c in cells:
+            if c not in seen:
+                seen.add(c)
+                out.append((c, why))
+
+    changed = _get(w, "changed_cells") or []
+    if "still_change" in (_get(w, "reasons") or []):
+        add(sorted((c for c, v in enumerate(changed) if v >= change_threshold), key=lambda c: (-changed[c], c)),
+            "still_change")
+    scores = _get(w, "motion_cells") or []
+    active = list(_get(w, "active_cells") or [])
+    add(sorted(active, key=lambda c: (-(scores[c] if c < len(scores) else 0), c)), "active")
+    if not active:
+        peak_cells = (_get(w, "peak") or {}).get("motion_cells") or []
+        add(sorted((c for c, v in enumerate(peak_cells) if v > 0), key=lambda c: (-peak_cells[c], c)), "peak")
+    return out
+
+
+def _grey(img):
+    return img if img.ndim == 2 else img.mean(axis=2)
+
+
+def _cell_box(c, size, grid):
+    W, H = size
+    r, q = divmod(c, grid)
+    return q * W / grid, r * H / grid, (q + 1) * W / grid, (r + 1) * H / grid
+
+
+def region_for(cell, frames, size, grid: int = 4) -> tuple[int, int, int, int]:
+    """A TILE_W x TILE_H box (clipped to the frame) centred on moving pixels near the cell, else on its centre."""
+    W, H = size
+    x0, y0, x1, y1 = _cell_box(cell, size, grid)
+    mx, my = (x1 - x0) / 2, (y1 - y0) / 2
+    gx0, gy0, gx1, gy1 = int(max(0, x0 - mx)), int(max(0, y0 - my)), int(min(W, x1 + mx)), int(min(H, y1 + my))
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    first, peak, last = (_grey(f[gy0:gy1, gx0:gx1]).astype(np.int16) for f in frames)
+    moving = (np.abs(peak - first) > DIFF) | (np.abs(peak - last) > DIFF)
+    if moving.any():
+        ys, xs = np.nonzero(moving)
+        cx, cy = gx0 + float(xs.mean()), gy0 + float(ys.mean())
+    w, h = min(TILE_W, W), min(TILE_H, H)
+    rx = int(round(min(max(cx - w / 2, 0), W - w)))
+    ry = int(round(min(max(cy - h / 2, 0), H - h)))
+    return rx, ry, rx + w, ry + h
+
+
+def _rgb(img):
+    return np.repeat(img[:, :, None], 3, axis=2) if img.ndim == 2 else img
+
+
+def _fit(img, w, h):
+    """Paste img centred on a w x h grey tile (downscale only when larger, aspect kept)."""
+    import cv2
+    tile = np.full((h, w, 3), EMPTY, np.uint8)
+    ih, iw = img.shape[:2]
+    k = min(1.0, w / iw, h / ih)
+    if k < 1.0:
+        img = cv2.resize(img, (max(1, round(iw * k)), max(1, round(ih * k))), interpolation=cv2.INTER_AREA)
+        ih, iw = img.shape[:2]
+    oy, ox = (h - ih) // 2, (w - iw) // 2
+    tile[oy:oy + ih, ox:ox + iw] = img
+    return tile
+
+
+def _label(tile, text):
+    import cv2
+    cv2.putText(tile, text, (6, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 0), 3, cv2.LINE_AA)
+    cv2.putText(tile, text, (6, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 0), 1, cv2.LINE_AA)
+
+
+def opaque_id(camera: str, window_start_us: int, salt: str = "") -> str:
+    return hashlib.sha256(f"{salt}|{camera}|{window_start_us}".encode()).hexdigest()[:16]
+
+
+def compose(w, frame_at, *, camera: str, change_threshold: float = 0.032, grid: int = 4, salt: str = ""):
+    """Returns (board: 1080 x 1440 x 3 uint8 RGB, metadata dict). See the module docstring."""
+    times = instants(w)
+    frames = [_rgb(np.asarray(frame_at(t))) for t in times]
+    H, W = frames[0].shape[:2]
+    if any(f.shape[:2] != (H, W) for f in frames):
+        raise ValueError("the three frames must have the same size")
+    regions = []
+    for c, why in candidate_cells(w, change_threshold):
+        if len(regions) == MAX_REGIONS:
+            break
+        x0, y0, x1, y1 = _cell_box(c, (W, H), grid)
+        ccx, ccy = (x0 + x1) / 2, (y0 + y1) / 2
+        if any(r[0] <= ccx < r[2] and r[1] <= ccy < r[3] for r, _, _ in regions):
+            continue
+        regions.append((region_for(c, frames, (W, H), grid), c, why))
+    board = np.full((BOARD_H, BOARD_W, 3), EMPTY, np.uint8)
+    for row in range(ROWS):
+        for col, f in enumerate(frames):
+            if row < MAX_REGIONS:
+                if row >= len(regions):
+                    continue
+                x0, y0, x1, y1 = regions[row][0]
+                tile = _fit(f[y0:y1, x0:x1], TILE_W, TILE_H)
+                name = f"R{row + 1}"
+            else:
+                tile = _fit(f, TILE_W, TILE_H)
+                name = "V"
+            _label(tile, f"{name} t{col + 1}")
+            board[row * TILE_H:(row + 1) * TILE_H, col * TILE_W:(col + 1) * TILE_W] = tile
+    meta = {"id": opaque_id(camera, _get(w, "start_us"), salt), "camera": camera, "window": _get(w, "index"),
+            "instants_us": times, "frame_size": [W, H],
+            "regions": [{"name": f"R{i + 1}", "box_source_px": list(b), "cell": c, "why": why}
+                        for i, (b, c, why) in enumerate(regions)],
+            "fallback_peak_cells": any(why == "peak" for _, _, why in regions)}
+    return board, meta
+
+
+def encode_jpeg(board, quality: int = 90) -> bytes:
+    import cv2
+    ok, buf = cv2.imencode(".jpg", board[:, :, ::-1], [cv2.IMWRITE_JPEG_QUALITY, quality])
+    if not ok:
+        raise RuntimeError("JPEG encoding failed")
+    return buf.tobytes()
