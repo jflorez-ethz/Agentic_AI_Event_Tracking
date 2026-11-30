@@ -74,3 +74,50 @@ def test_without_zone_r2_goes_to_triage_and_no_incident_opens():
     res, _ = chain()
     assert res["r2_mode"] == "triage" and res["incidents"] == []
     assert res["triage"] and all(t["rule"] == "R2" for t in res["triage"])
+
+
+# ---------- optional R1 confirmation by a person detector (off by default) ----------
+
+class BrightBlob:
+    """Stub detector: the bright synthetic person (grey 220) becomes a box of the given class."""
+    name = "stub"
+
+    def __init__(self, cls="person"):
+        self.cls, self.calls = cls, 0
+
+    def __call__(self, image):
+        self.calls += 1
+        ys, xs = np.nonzero(image.min(axis=2) > 200)
+        if not len(xs):
+            return []
+        return [(float(xs.min()), float(ys.min()), float(xs.max() + 1), float(ys.max() + 1), 0.9, self.cls)]
+
+
+ZONE = Zone("CAM", 4, tuple(c in (5, 6) for c in range(16)), ((0, 24 * 3600),), "triage")
+
+
+def test_r1_confirmed_by_a_detected_person_opens_the_incident_with_the_detection():
+    det = BrightBlob("person")
+    res, _ = run(analysis(), DURATION, native, ChainConfig(camera="CAM", filter=V3, source_size=(W, H), zone=ZONE,
+                                                           r1_confirm=True), detector=det)
+    (inc,) = [i for i in res["incidents"] if i["cls"] == INTRUSION]
+    note = inc["evidence"][0]["confirmation"]
+    assert note["person"] and note["detector"] == "stub" and note["confidence"] == 0.9 and det.calls >= 1
+    assert inc["pre_alert_at_us"] is not None and res["r1_rejected"] == []
+
+
+def test_r1_without_a_person_opens_nothing_and_is_kept_as_rejected():
+    for det in (BrightBlob("car"), lambda image: []):
+        res, _ = run(analysis(), DURATION, native, ChainConfig(camera="CAM", filter=V3, source_size=(W, H), zone=ZONE,
+                                                               r1_confirm=True), detector=det)
+        assert [i for i in res["incidents"] if i["cls"] == INTRUSION] == []
+        assert res["r1_rejected"] and all(not r["confirmation"]["person"] for r in res["r1_rejected"])
+        assert all(len(r["confirmation"]["checked_us"]) == 3 for r in res["r1_rejected"])  # peak, first, last
+
+
+def test_confirmation_is_off_by_default():
+    calls = []
+    res, _ = run(analysis(), DURATION, native, ChainConfig(camera="CAM", filter=V3, source_size=(W, H), zone=ZONE),
+                 detector=lambda image: calls.append(1) or [])
+    assert calls == [] and res["r1_confirm"] is False
+    assert [i["cls"] for i in res["incidents"]] == [INTRUSION]  # R1 alerts on motion, as validated

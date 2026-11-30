@@ -15,7 +15,8 @@ Rules, applied to each filter Window when it ends (causal):
   R2 mode        per camera (zones/<camera>.json "r2_mode"): "alert", R2 opens incidents; "triage", R2 pieces go to
                  the registry's triage queue with their cells, for the local triage stage (I9) to confirm, and open no
                  incident. Absent means "triage": R2 alerts directly only where it has been shown to beat chance
-                 (r2_still_plan_2.json). R1 always alerts.
+                 (r2_still_plan_2.json). R1 always alerts, unless the optional person confirmation (process's
+                 r1_confirm, off by default) finds nobody in the forbidden cells.
 
 Registry (r2_still_plan_2.json; the first round's merge by neighbouring cells chained across a crowded grid):
   split          a candidate's cells are cut into 8-connected components; a component that fits in a 2 x 2 block
@@ -172,6 +173,7 @@ class Registry:
         self.grid, self.merge_gap_us = grid, merge_gap_us
         self.incidents: list[Incident] = []
         self.triage: list[dict] = []  # R2 pieces of a camera in triage mode, for I9 to confirm
+        self.rejected: list[dict] = []  # R1 pieces the optional confirmation turned down (no incident, no alert)
 
     def _match(self, c: Candidate) -> Incident | None:
         for inc in reversed(self.incidents):
@@ -188,12 +190,15 @@ class Registry:
         self.triage.append(item)
         return item
 
-    def add(self, c: Candidate) -> tuple[str, Incident]:
+    def add(self, c: Candidate, note: dict | None = None) -> tuple[str, Incident]:
         """Returns ("opened" | "merged", incident) for one piece (<= MAX_CELLS cells). Only an opened intrusion
-        carries a pre-alert. The incident's cells are its anchor and never grow; evidence keeps every piece's cells."""
+        carries a pre-alert. The incident's cells are its anchor and never grow; evidence keeps every piece's cells,
+        and `note` (e.g. the detector's confirmation) when given."""
         if len(c.cells) > MAX_CELLS:
             raise ValueError("split the candidate with pieces() first")
         ev = {"window": c.window, "rule": c.rule, "start_us": c.start_us, "end_us": c.end_us, "cells": list(c.cells)}
+        if note:
+            ev["confirmation"] = note
         inc = self._match(c)
         if inc is not None:
             inc.last_end_us = max(inc.last_end_us, c.end_us)
@@ -232,11 +237,14 @@ class Registry:
 
 
 def process(ws, camera: str, *, zone: Zone | None = None, clock_start_s: float = 0.0, still: dict | None = None,
-            r2_mode: str | None = None, registry: Registry | None = None) -> tuple[Registry, list[tuple]]:
+            r2_mode: str | None = None, registry: Registry | None = None,
+            r1_confirm=None) -> tuple[Registry, list[tuple]]:
     """Feed windows in order through R1, R2 and the registry. still: window index -> cells from
     stillness.still_windows. r2_mode: "alert" or "triage"; None takes the zone's mode, and "triage" without a zone.
-    Every candidate is split into pieces of <= 4 cells. Returns the registry and the events [(window index,
-    "opened" | "merged" | "triage", incident id or None, class)]."""
+    Every candidate is split into pieces of <= 4 cells. r1_confirm (optional, default None = no confirmation, the
+    validated behaviour): a callable (window, piece) -> dict with a boolean "person"; an R1 piece without a person
+    opens no incident and raises no pre-alert, it is kept in registry.rejected. Returns the registry and the events
+    [(window index, "opened" | "merged" | "triage" | "rejected", incident id or None, class)]."""
     reg = registry or Registry(grid=zone.grid if zone else 4)
     mode = r2_mode or (zone.r2_mode if zone else "triage")
     if mode not in R2_MODES:
@@ -251,6 +259,15 @@ def process(ws, camera: str, *, zone: Zone | None = None, clock_start_s: float =
                     reg.queue(piece)
                     events.append((c.window, "triage", None, c.cls))
                     continue
-                kind, inc = reg.add(piece)
+                note = None
+                if c.rule == "R1" and r1_confirm is not None:
+                    note = r1_confirm(w, piece)
+                    if not note.get("person"):
+                        reg.rejected.append({"camera": piece.camera, "cls": piece.cls, "cells": list(piece.cells),
+                                             "window": piece.window, "start_us": piece.start_us,
+                                             "end_us": piece.end_us, "rule": piece.rule, "confirmation": note})
+                        events.append((c.window, "rejected", None, c.cls))
+                        continue
+                kind, inc = reg.add(piece, note)
                 events.append((c.window, kind, inc.id, inc.cls))
     return reg, events
