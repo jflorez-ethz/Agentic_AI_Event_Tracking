@@ -2270,12 +2270,14 @@ graph = [
     { name = "langgraph" },
 ]
 tracking = [
+    { name = "pillow" },
     { name = "rfdetr" },
     { name = "supervision" },
     { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
     { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
     { name = "torchvision", version = "0.29.2", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
     { name = "torchvision", version = "0.29.2+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
+    { name = "transformers" },
     { name = "ultralytics" },
 ]
 
@@ -2285,12 +2287,14 @@ requires-dist = [
     { name = "jsonschema", marker = "extra == 'dev'", specifier = ">=4,<5" },
     { name = "langgraph", marker = "extra == 'graph'", specifier = ">=1.2,<2" },
     { name = "opencv-python", specifier = "==4.10.0.84" },
+    { name = "pillow", marker = "extra == 'tracking'", specifier = "==13.0.0" },
     { name = "pydantic", specifier = ">=2,<3" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=9" },
     { name = "rfdetr", marker = "extra == 'tracking'", specifier = "==1.12.1" },
     { name = "supervision", marker = "extra == 'tracking'", specifier = "==0.30.9" },
     { name = "torch", marker = "extra == 'tracking'", specifier = "==2.15.0", index = "https://download.pytorch.org/whl/cpu" },
     { name = "torchvision", marker = "extra == 'tracking'", specifier = "==0.29.2", index = "https://download.pytorch.org/whl/cpu" },
+    { name = "transformers", marker = "extra == 'tracking'", specifier = "==5.24.1" },
     { name = "ultralytics", marker = "extra == 'tracking'", specifier = "==8.4.218" },
 ]
 provides-extras = ["dev", "graph", "tracking"]

@@ -24,6 +24,10 @@ tracking = [
     "supervision==0.30.9",
     "rfdetr==1.12.1",
     "ultralytics==8.4.218",
+    # Imported directly by the pose study (experiments/cv_filter/r2_person.py: ViTPose) and the R1 person detector
+    # (src/security_augmented/person_detect.py: PIL); both were only transitive through rfdetr and torchvision.
+    "transformers==5.24.1",
+    "pillow==13.0.0",
 ]
 
 [tool.setuptools.packages.find]
