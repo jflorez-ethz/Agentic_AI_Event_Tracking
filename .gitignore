@@ -20,3 +20,6 @@ data/meva/*
 # CHAD (Charlotte Anomaly Dataset): research evaluation only, no redistribution; never committed
 # (see experiments/cv_filter/CHAD_CHECK.md)
 data/chad/
+
+# Old virtual environment kept during the uv migration (never committed)
+.venv-backup/
