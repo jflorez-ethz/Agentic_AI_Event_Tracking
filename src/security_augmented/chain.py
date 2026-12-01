@@ -36,6 +36,7 @@ class ChainConfig:
     jpeg_quality: int = 90
     r1_confirm: bool = False  # off: the validated behaviour (R1 alerts on motion in a forbidden cell)
     r1_threshold: float = 0.3
+    compose_boards: bool = True  # False: windows, incidents and queues only (counting calls without decoding frames)
 
 
 def make_r1_confirm(frame_at, detector, threshold: float = 0.3):
@@ -84,6 +85,11 @@ def run(frames, duration_us: int, frame_at, cfg: ChainConfig, detector=None):
     boards, sent = {}, []
     for w in ws:
         if not w.send:
+            continue
+        if not cfg.compose_boards:
+            sent.append({"window": w.index, "start_s": w.start_us / US, "end_s": w.end_us / US, "reasons": w.reasons,
+                         "available_at_s": None if w.available_at_us is None else w.available_at_us / US,
+                         "active_cells": w.active_cells, "board": None})
             continue
         board, meta = compose(w, frame_at, camera=cfg.camera, change_threshold=cfg.filter.change_threshold)
         jpg = encode_jpeg(board, cfg.jpeg_quality)

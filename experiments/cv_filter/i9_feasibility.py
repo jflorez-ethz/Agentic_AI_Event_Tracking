@@ -3,7 +3,10 @@ sent: weights downloaded once from Hugging Face, inference offline on this machi
 
     .venv/bin/python experiments/cv_filter/i9_feasibility.py <model key>     # one model per process (memory)
 
-Keys: smolvlm_256m, smolvlm2_500m, qwen3vl_2b, qwen3vl_2b_small (the same Qwen model with a 640 x 480 pixel budget).
+Keys: smolvlm_256m, smolvlm2_500m, qwen3vl_2b, qwen3vl_2b_small (the same Qwen model with a 640 x 480 pixel budget),
+qwen3vl_2b_small_int8 (the latter with PyTorch dynamic int8 quantisation of every nn.Linear: int8 weights, activations
+quantised on the fly; peak memory then includes the float32 load before quantisation), and qwen3vl_2b_small_int8lm
+(the same, applied to the language model only: the vision encoder and the output layer stay float32).
 Appends one entry to experiments/cv_filter/i9_feasibility.json: per board the answer, wall time, input and output
 tokens; the model's peak resident memory. Greedy decoding, 64 new tokens at most, float32, PyTorch's default threads.
 The boards come from data/meva/chain/ (arch_chain.py, MEVA development cameras); data/meva/audit/planche/i9_boards.json
@@ -31,6 +34,8 @@ MODELS = {
     "smolvlm2_500m": ("HuggingFaceTB/SmolVLM2-500M-Video-Instruct", "smolvlm", None),
     "qwen3vl_2b": ("Qwen/Qwen3-VL-2B-Instruct", "qwen", None),
     "qwen3vl_2b_small": ("Qwen/Qwen3-VL-2B-Instruct", "qwen", 640 * 480),
+    "qwen3vl_2b_small_int8": ("Qwen/Qwen3-VL-2B-Instruct", "qwen", 640 * 480),
+    "qwen3vl_2b_small_int8lm": ("Qwen/Qwen3-VL-2B-Instruct", "qwen", 640 * 480),
 }
 
 
@@ -43,6 +48,12 @@ def load(key):
         kw = {"min_pixels": 64 * 32 * 32, "max_pixels": max_pixels}
     proc = AutoProcessor.from_pretrained(repo, **kw)
     model = AutoModelForImageTextToText.from_pretrained(repo, dtype=torch.float32).eval()
+    if key.endswith("_int8"):
+        from torch.ao.quantization import quantize_dynamic
+        model = quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8)
+    elif key.endswith("_int8lm"):  # the language model only; the vision encoder and lm_head stay float32
+        from torch.ao.quantization import quantize_dynamic
+        model.model.language_model = quantize_dynamic(model.model.language_model, {torch.nn.Linear}, dtype=torch.qint8)
     return proc, model, family
 
 

@@ -89,3 +89,59 @@ The SmolVLM models are about as slow per board (12–15 s), because their image 
 - **Qwen3-VL-2B at a 640×480 budget is the only candidate worth keeping**, as a check on candidates: "is there a person in these zooms?". It is not a fall detector.
 - **It is too slow on this laptop to see every sent window.** Feed it only the R1 and R2 candidates, and measure the queue on a real hour before promising latency.
 - **Before relying on it for falls,** test it on the CHAD falls once they are labelled (chad_eval_plan.json). This test had none.
+
+## Quantised Qwen3-VL-2B (2 December 2026)
+
+**Answer: none of the quantised versions I could run gets under 10 s without losing correctness.** The 4-bit and block-wise 8-bit versions could not be run (see below).
+
+| Version (640×480 budget, same 10 boards and prompt) | Seconds per board, median (min–max) | Peak memory | Right first word | Answers |
+|---|---:|---:|---:|---|
+| float32, transformers (reference, above) | 11.8 (9.3–14.1) | 13.0 GB | 10/10 | sensible, but "lying" is wrong |
+| PyTorch dynamic int8, every linear layer | 8.1 (6.6–9.0) | 20.2 GB | 0/10 | broken: it repeats the options ("INTRUSION, PERSON_DOWN or NOTHING."), says INTRUSION on cars |
+| PyTorch dynamic int8, language model only (vision in float32) | 8.8 (8.6–15.0) | 17.4 GB | 0/10 | broken the same way; on G509 w19 it ignores the format and describes the man |
+
+- **PyTorch dynamic int8** (`torch.ao.quantization.quantize_dynamic`, marked deprecated in favour of `torchao`) uses one scale per weight tensor.
+  - It cuts the time by about a quarter, but the model stops following the instruction.
+  - The peak memory is higher than in float32, because the float32 weights are loaded before being converted.
+- **The official GGUF builds were prepared but not run.** They are Q8_0 (8-bit), Q4_K_M (4-bit) and F16, all `Qwen/Qwen3-VL-2B-Instruct-GGUF`, Apache-2.0, with the F16 image encoder.
+  - They quantise by small blocks, which usually keeps the answers far better than one scale per tensor.
+  - The script, [i9_quant.py](i9_quant.py), runs llama.cpp b12898 (MIT, CPU build, SHA-256 checked against the release digest, in `~/.local/share/`) as a server on 127.0.0.1. It also runs F16 under llama.cpp, to separate the engine's effect from the quantisation's.
+  - **Starting that downloaded binary was refused by the session's permission check.** It needs the owner's approval: run `.venv/bin/python experiments/cv_filter/i9_quant.py` yourself, or allow it.
+- **4-bit in PyTorch** would need new packages (`torchao` or `optimum-quanto`), not installed here.
+
+## Demo path to Gemini (not called)
+
+**Code:** `src/security_augmented/triage_gemini.py`, tested with a fake client (`tests/test_triage_gemini.py`). No Gemini call has been made.
+
+- **What is sent, and only that:**
+  - R1: one call per intrusion incident confirmed by RF-DETR Nano, on the board of its first window. One incident means one request.
+  - R2: one call per sent window that carries an R2 candidate in the triage queue.
+  - Every other window stays local.
+- **Each call:** one board (JPEG, inline) and a fixed question. The answer is constrained to JSON: verdict INTRUSION, PERSON_DOWN or NOTHING; region; one sentence.
+  - Thinking is set to LOW, with at most 1,024 output tokens, thinking included.
+- **Safeguard:** no client can be created without `authorized=True` and an API key, as for the existing adapter.
+- **Input per call:** 1,120 image tokens (Gemini 3, default resolution, whatever the board's size) plus about 122 question tokens, so about 1,242 tokens.
+
+**Calls counted on 20 minutes per camera** (`i9_gemini_calls.py`, development cameras, R1 confirmation on):
+
+| Camera | Zones | Sent windows | R1 calls (confirmed incidents) | R2 calls | Calls per hour |
+|---|---|---:|---:|---:|---:|
+| G509 | committed (no forbidden zone) | 21/120 | 0 | 2 | 6 |
+| G509 | demo zone (stairs, NOT VALIDATED) | 21/120 | 6 | 2 | 24 |
+| G301 | committed | 19/120 | 0 | 3 | 9 |
+| G301 | demo zone (garage, NOT VALIDATED) | 19/120 | 0 (7 vehicle pieces rejected by the detector) | 3 | 9 |
+
+**Estimated cost per camera-hour, USD.** Three assumptions for billed output per call: answer only (60 tokens), LOW thinking as typically guessed (400), the cap (1,024). Prices are those recorded on 28 November 2026.
+
+| Camera, zones | Flash-Lite (2026 and 2027) | Flash, 2026 | Flash, from January 2027 |
+|---|---|---|---|
+| G509, demo zone (24 calls/h) | 0.013 / 0.033 / 0.070 | 0.028 / 0.058 / 0.115 | 0.056 / 0.117 / 0.229 |
+| G509, committed (6 calls/h) | 0.003 / 0.008 / 0.018 | 0.007 / 0.015 / 0.029 | 0.014 / 0.029 / 0.057 |
+| G301, either (9 calls/h) | 0.005 / 0.012 / 0.026 | 0.010 / 0.022 / 0.043 | 0.021 / 0.044 / 0.086 |
+
+- **The ceiling is far below the operator's 1.56 USD per camera-hour.** Even the worst case, G509 with the demo zone on Flash in 2027 at the output cap, costs 0.23 USD per hour.
+- **These are estimates [E]:**
+  - The thinking tokens are unknown until a real call.
+  - 20 minutes per camera is a short sample.
+  - On busy cameras R2 produces many more candidates (R2_STILL.md: 84 queue items per busy camera-hour).
+  - The G509 demo zone counts 6 confirmed intrusions in 20 minutes, because people use those stairs; a real forbidden zone would be chosen where nobody should be.

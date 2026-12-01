@@ -1,0 +1,304 @@
+{
+ "window_s": [
+  0,
+  1200
+ ],
+ "r1_confirm": "RF-DETR Nano",
+ "model_default": "gemini-3.6-flash",
+ "cameras": {
+  "G509": {
+   "committed": {
+    "windows": 120,
+    "windows_sent": 21,
+    "r1_incidents_confirmed": 0,
+    "r1_rejected_pieces": 0,
+    "r2_windows": 2,
+    "calls": [
+     {
+      "window": 15,
+      "rule": "R2",
+      "cells": [
+       5,
+       9,
+       11,
+       12,
+       13,
+       15
+      ],
+      "incident": null
+     },
+     {
+      "window": 35,
+      "rule": "R2",
+      "cells": [
+       11,
+       15
+      ],
+      "incident": null
+     }
+    ],
+    "calls_per_hour": 6.0,
+    "usd_per_hour": {
+     "gemini-3.5-flash-lite": {
+      "2026": {
+       "answer only (~60 tokens, no thinking)": 0.0031,
+       "LOW thinking, typical guess (~400 tokens)": 0.0082,
+       "cap (max_output_tokens = 1024)": 0.0176
+      },
+      "2027": {
+       "answer only (~60 tokens, no thinking)": 0.0031,
+       "LOW thinking, typical guess (~400 tokens)": 0.0082,
+       "cap (max_output_tokens = 1024)": 0.0176
+      }
+     },
+     "gemini-3.6-flash": {
+      "2026": {
+       "answer only (~60 tokens, no thinking)": 0.0069,
+       "LOW thinking, typical guess (~400 tokens)": 0.0146,
+       "cap (max_output_tokens = 1024)": 0.0286
+      },
+      "2027": {
+       "answer only (~60 tokens, no thinking)": 0.0139,
+       "LOW thinking, typical guess (~400 tokens)": 0.0292,
+       "cap (max_output_tokens = 1024)": 0.0573
+      }
+     }
+    }
+   },
+   "demo_zone": {
+    "windows": 120,
+    "windows_sent": 21,
+    "r1_incidents_confirmed": 6,
+    "r1_rejected_pieces": 0,
+    "r2_windows": 2,
+    "calls": [
+     {
+      "window": 15,
+      "rule": "R2",
+      "cells": [
+       5,
+       9,
+       11,
+       12,
+       13,
+       15
+      ],
+      "incident": null
+     },
+     {
+      "window": 18,
+      "rule": "R1",
+      "cells": [
+       9,
+       10
+      ],
+      "incident": "G509-0001"
+     },
+     {
+      "window": 31,
+      "rule": "R1",
+      "cells": [
+       9,
+       10
+      ],
+      "incident": "G509-0002"
+     },
+     {
+      "window": 35,
+      "rule": "R2",
+      "cells": [
+       11,
+       15
+      ],
+      "incident": null
+     },
+     {
+      "window": 38,
+      "rule": "R1",
+      "cells": [
+       10
+      ],
+      "incident": "G509-0003"
+     },
+     {
+      "window": 68,
+      "rule": "R1",
+      "cells": [
+       9,
+       10
+      ],
+      "incident": "G509-0004"
+     },
+     {
+      "window": 105,
+      "rule": "R1",
+      "cells": [
+       9,
+       10
+      ],
+      "incident": "G509-0005"
+     },
+     {
+      "window": 119,
+      "rule": "R1",
+      "cells": [
+       10
+      ],
+      "incident": "G509-0006"
+     }
+    ],
+    "calls_per_hour": 24.0,
+    "usd_per_hour": {
+     "gemini-3.5-flash-lite": {
+      "2026": {
+       "answer only (~60 tokens, no thinking)": 0.0125,
+       "LOW thinking, typical guess (~400 tokens)": 0.0329,
+       "cap (max_output_tokens = 1024)": 0.0704
+      },
+      "2027": {
+       "answer only (~60 tokens, no thinking)": 0.0125,
+       "LOW thinking, typical guess (~400 tokens)": 0.0329,
+       "cap (max_output_tokens = 1024)": 0.0704
+      }
+     },
+     "gemini-3.6-flash": {
+      "2026": {
+       "answer only (~60 tokens, no thinking)": 0.0278,
+       "LOW thinking, typical guess (~400 tokens)": 0.0584,
+       "cap (max_output_tokens = 1024)": 0.1145
+      },
+      "2027": {
+       "answer only (~60 tokens, no thinking)": 0.0555,
+       "LOW thinking, typical guess (~400 tokens)": 0.1167,
+       "cap (max_output_tokens = 1024)": 0.229
+      }
+     }
+    }
+   }
+  },
+  "G301": {
+   "committed": {
+    "windows": 120,
+    "windows_sent": 19,
+    "r1_incidents_confirmed": 0,
+    "r1_rejected_pieces": 0,
+    "r2_windows": 3,
+    "calls": [
+     {
+      "window": 9,
+      "rule": "R2",
+      "cells": [
+       6
+      ],
+      "incident": null
+     },
+     {
+      "window": 11,
+      "rule": "R2",
+      "cells": [
+       5,
+       10
+      ],
+      "incident": null
+     },
+     {
+      "window": 15,
+      "rule": "R2",
+      "cells": [
+       6
+      ],
+      "incident": null
+     }
+    ],
+    "calls_per_hour": 9.0,
+    "usd_per_hour": {
+     "gemini-3.5-flash-lite": {
+      "2026": {
+       "answer only (~60 tokens, no thinking)": 0.0047,
+       "LOW thinking, typical guess (~400 tokens)": 0.0124,
+       "cap (max_output_tokens = 1024)": 0.0264
+      },
+      "2027": {
+       "answer only (~60 tokens, no thinking)": 0.0047,
+       "LOW thinking, typical guess (~400 tokens)": 0.0124,
+       "cap (max_output_tokens = 1024)": 0.0264
+      }
+     },
+     "gemini-3.6-flash": {
+      "2026": {
+       "answer only (~60 tokens, no thinking)": 0.0104,
+       "LOW thinking, typical guess (~400 tokens)": 0.0219,
+       "cap (max_output_tokens = 1024)": 0.0429
+      },
+      "2027": {
+       "answer only (~60 tokens, no thinking)": 0.0208,
+       "LOW thinking, typical guess (~400 tokens)": 0.0438,
+       "cap (max_output_tokens = 1024)": 0.0859
+      }
+     }
+    }
+   },
+   "demo_zone": {
+    "windows": 120,
+    "windows_sent": 19,
+    "r1_incidents_confirmed": 0,
+    "r1_rejected_pieces": 7,
+    "r2_windows": 3,
+    "calls": [
+     {
+      "window": 9,
+      "rule": "R2",
+      "cells": [
+       6
+      ],
+      "incident": null
+     },
+     {
+      "window": 11,
+      "rule": "R2",
+      "cells": [
+       5,
+       10
+      ],
+      "incident": null
+     },
+     {
+      "window": 15,
+      "rule": "R2",
+      "cells": [
+       6
+      ],
+      "incident": null
+     }
+    ],
+    "calls_per_hour": 9.0,
+    "usd_per_hour": {
+     "gemini-3.5-flash-lite": {
+      "2026": {
+       "answer only (~60 tokens, no thinking)": 0.0047,
+       "LOW thinking, typical guess (~400 tokens)": 0.0124,
+       "cap (max_output_tokens = 1024)": 0.0264
+      },
+      "2027": {
+       "answer only (~60 tokens, no thinking)": 0.0047,
+       "LOW thinking, typical guess (~400 tokens)": 0.0124,
+       "cap (max_output_tokens = 1024)": 0.0264
+      }
+     },
+     "gemini-3.6-flash": {
+      "2026": {
+       "answer only (~60 tokens, no thinking)": 0.0104,
+       "LOW thinking, typical guess (~400 tokens)": 0.0219,
+       "cap (max_output_tokens = 1024)": 0.0429
+      },
+      "2027": {
+       "answer only (~60 tokens, no thinking)": 0.0208,
+       "LOW thinking, typical guess (~400 tokens)": 0.0438,
+       "cap (max_output_tokens = 1024)": 0.0859
+      }
+     }
+    }
+   }
+  }
+ }
+}
