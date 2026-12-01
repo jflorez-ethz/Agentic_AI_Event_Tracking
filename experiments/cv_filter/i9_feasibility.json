@@ -1,0 +1,405 @@
+{
+ "prompt": "This is a composite surveillance image. Rows R1 to R3 are zooms on the places where something moved, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants. Treat the zoomed places as a forbidden zone. Question: is there a person in the forbidden zone, a person lying on the ground, or nothing abnormal? Start your answer with exactly one word: INTRUSION, PERSON_DOWN or NOTHING. Then give one short sentence saying what you see.",
+ "runs": [
+  {
+   "model": "smolvlm_256m",
+   "repo": "HuggingFaceTB/SmolVLM-256M-Instruct",
+   "max_pixels": null,
+   "threads": 10,
+   "load_s": 3.8,
+   "peak_rss_gb": 2.13,
+   "boards": [
+    {
+     "camera": "G509",
+     "window": 12,
+     "board": "9b3ca8f7b9666356.jpg",
+     "seconds": 11.22,
+     "tokens_in": 986,
+     "tokens_out": 5,
+     "answer": "NOTHING."
+    },
+    {
+     "camera": "G509",
+     "window": 15,
+     "board": "c0bc73ddf8965927.jpg",
+     "seconds": 12.84,
+     "tokens_in": 986,
+     "tokens_out": 5,
+     "answer": "NOTHING."
+    },
+    {
+     "camera": "G509",
+     "window": 16,
+     "board": "3dc0b4455fa67a7c.jpg",
+     "seconds": 12.93,
+     "tokens_in": 986,
+     "tokens_out": 5,
+     "answer": "NOTHING."
+    },
+    {
+     "camera": "G509",
+     "window": 18,
+     "board": "6bc2f728c86aa606.jpg",
+     "seconds": 12.84,
+     "tokens_in": 986,
+     "tokens_out": 5,
+     "answer": "NOTHING."
+    },
+    {
+     "camera": "G509",
+     "window": 19,
+     "board": "31539235f17e5526.jpg",
+     "seconds": 12.81,
+     "tokens_in": 986,
+     "tokens_out": 5,
+     "answer": "NOTHING."
+    },
+    {
+     "camera": "G301",
+     "window": 8,
+     "board": "ff4f1559e3a23608.jpg",
+     "seconds": 12.76,
+     "tokens_in": 986,
+     "tokens_out": 5,
+     "answer": "NOTHING."
+    },
+    {
+     "camera": "G301",
+     "window": 11,
+     "board": "bb550a172d0d5543.jpg",
+     "seconds": 12.74,
+     "tokens_in": 986,
+     "tokens_out": 5,
+     "answer": "NOTHING."
+    },
+    {
+     "camera": "G301",
+     "window": 12,
+     "board": "b40be6a90cc2ea6d.jpg",
+     "seconds": 12.69,
+     "tokens_in": 986,
+     "tokens_out": 5,
+     "answer": "NOTHING."
+    },
+    {
+     "camera": "G301",
+     "window": 17,
+     "board": "cd8788267be77d45.jpg",
+     "seconds": 12.78,
+     "tokens_in": 986,
+     "tokens_out": 5,
+     "answer": "NOTHING."
+    },
+    {
+     "camera": "G301",
+     "window": 24,
+     "board": "08e7c396d048b9d8.jpg",
+     "seconds": 12.61,
+     "tokens_in": 986,
+     "tokens_out": 5,
+     "answer": "NOTHING."
+    }
+   ]
+  },
+  {
+   "model": "smolvlm2_500m",
+   "repo": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+   "max_pixels": null,
+   "threads": 10,
+   "load_s": 3.4,
+   "peak_rss_gb": 2.93,
+   "boards": [
+    {
+     "camera": "G509",
+     "window": 12,
+     "board": "9b3ca8f7b9666356.jpg",
+     "seconds": 12.62,
+     "tokens_in": 986,
+     "tokens_out": 4,
+     "answer": "NOTHING"
+    },
+    {
+     "camera": "G509",
+     "window": 15,
+     "board": "c0bc73ddf8965927.jpg",
+     "seconds": 15.09,
+     "tokens_in": 986,
+     "tokens_out": 11,
+     "answer": "INTRUSION, PERSON_DOWN"
+    },
+    {
+     "camera": "G509",
+     "window": 16,
+     "board": "3dc0b4455fa67a7c.jpg",
+     "seconds": 14.57,
+     "tokens_in": 986,
+     "tokens_out": 6,
+     "answer": "PERSON_DOWN"
+    },
+    {
+     "camera": "G509",
+     "window": 18,
+     "board": "6bc2f728c86aa606.jpg",
+     "seconds": 14.54,
+     "tokens_in": 986,
+     "tokens_out": 4,
+     "answer": "NOTHING"
+    },
+    {
+     "camera": "G509",
+     "window": 19,
+     "board": "31539235f17e5526.jpg",
+     "seconds": 14.55,
+     "tokens_in": 986,
+     "tokens_out": 6,
+     "answer": "PERSON_DOWN"
+    },
+    {
+     "camera": "G301",
+     "window": 8,
+     "board": "ff4f1559e3a23608.jpg",
+     "seconds": 14.41,
+     "tokens_in": 986,
+     "tokens_out": 6,
+     "answer": "PERSON_DOWN"
+    },
+    {
+     "camera": "G301",
+     "window": 11,
+     "board": "bb550a172d0d5543.jpg",
+     "seconds": 14.79,
+     "tokens_in": 986,
+     "tokens_out": 11,
+     "answer": "INTRUSION, PERSON_DOWN"
+    },
+    {
+     "camera": "G301",
+     "window": 12,
+     "board": "b40be6a90cc2ea6d.jpg",
+     "seconds": 14.62,
+     "tokens_in": 986,
+     "tokens_out": 6,
+     "answer": "PERSON_DOWN"
+    },
+    {
+     "camera": "G301",
+     "window": 17,
+     "board": "cd8788267be77d45.jpg",
+     "seconds": 14.63,
+     "tokens_in": 986,
+     "tokens_out": 6,
+     "answer": "PERSON_DOWN"
+    },
+    {
+     "camera": "G301",
+     "window": 24,
+     "board": "08e7c396d048b9d8.jpg",
+     "seconds": 14.62,
+     "tokens_in": 986,
+     "tokens_out": 6,
+     "answer": "PERSON_DOWN"
+    }
+   ]
+  },
+  {
+   "model": "qwen3vl_2b",
+   "repo": "Qwen/Qwen3-VL-2B-Instruct",
+   "max_pixels": null,
+   "threads": 10,
+   "load_s": 5.0,
+   "peak_rss_gb": 12.98,
+   "boards": [
+    {
+     "camera": "G509",
+     "window": 12,
+     "board": "9b3ca8f7b9666356.jpg",
+     "seconds": 55.82,
+     "tokens_in": 1650,
+     "tokens_out": 25,
+     "answer": "NOTHING. There is no person in the forbidden zone, no person lying on the ground, and no abnormal activity."
+    },
+    {
+     "camera": "G509",
+     "window": 15,
+     "board": "c0bc73ddf8965927.jpg",
+     "seconds": 50.67,
+     "tokens_in": 1650,
+     "tokens_out": 3,
+     "answer": "NOTHING"
+    },
+    {
+     "camera": "G509",
+     "window": 16,
+     "board": "3dc0b4455fa67a7c.jpg",
+     "seconds": 50.68,
+     "tokens_in": 1650,
+     "tokens_out": 3,
+     "answer": "NOTHING"
+    },
+    {
+     "camera": "G509",
+     "window": 18,
+     "board": "6bc2f728c86aa606.jpg",
+     "seconds": 54.91,
+     "tokens_in": 1650,
+     "tokens_out": 18,
+     "answer": "INTRUSION, a person is lying on the ground in the forbidden zone."
+    },
+    {
+     "camera": "G509",
+     "window": 19,
+     "board": "31539235f17e5526.jpg",
+     "seconds": 50.75,
+     "tokens_in": 1650,
+     "tokens_out": 3,
+     "answer": "PERSON_DOWN"
+    },
+    {
+     "camera": "G301",
+     "window": 8,
+     "board": "ff4f1559e3a23608.jpg",
+     "seconds": 50.53,
+     "tokens_in": 1650,
+     "tokens_out": 3,
+     "answer": "NOTHING"
+    },
+    {
+     "camera": "G301",
+     "window": 11,
+     "board": "bb550a172d0d5543.jpg",
+     "seconds": 50.52,
+     "tokens_in": 1650,
+     "tokens_out": 3,
+     "answer": "NOTHING"
+    },
+    {
+     "camera": "G301",
+     "window": 12,
+     "board": "b40be6a90cc2ea6d.jpg",
+     "seconds": 55.79,
+     "tokens_in": 1650,
+     "tokens_out": 25,
+     "answer": "NOTHING. There is no person in the forbidden zone, no one lying on the ground, and no abnormal activity."
+    },
+    {
+     "camera": "G301",
+     "window": 17,
+     "board": "cd8788267be77d45.jpg",
+     "seconds": 50.74,
+     "tokens_in": 1650,
+     "tokens_out": 3,
+     "answer": "NOTHING"
+    },
+    {
+     "camera": "G301",
+     "window": 24,
+     "board": "08e7c396d048b9d8.jpg",
+     "seconds": 51.31,
+     "tokens_in": 1650,
+     "tokens_out": 3,
+     "answer": "NOTHING"
+    }
+   ]
+  },
+  {
+   "model": "qwen3vl_2b_small",
+   "repo": "Qwen/Qwen3-VL-2B-Instruct",
+   "max_pixels": 307200,
+   "threads": 10,
+   "load_s": 4.2,
+   "peak_rss_gb": 12.98,
+   "boards": [
+    {
+     "camera": "G509",
+     "window": 12,
+     "board": "9b3ca8f7b9666356.jpg",
+     "seconds": 12.5,
+     "tokens_in": 420,
+     "tokens_out": 25,
+     "answer": "NOTHING. There is no person in the forbidden zone, no person lying on the ground, and no abnormal activity."
+    },
+    {
+     "camera": "G509",
+     "window": 15,
+     "board": "c0bc73ddf8965927.jpg",
+     "seconds": 11.53,
+     "tokens_in": 420,
+     "tokens_out": 15,
+     "answer": "NOTHING. There are no people or objects in the forbidden zone."
+    },
+    {
+     "camera": "G509",
+     "window": 16,
+     "board": "3dc0b4455fa67a7c.jpg",
+     "seconds": 14.08,
+     "tokens_in": 420,
+     "tokens_out": 26,
+     "answer": "NOTHING. There is no person in the forbidden zone, no person lying on the ground, and no abnormal activity visible."
+    },
+    {
+     "camera": "G509",
+     "window": 18,
+     "board": "6bc2f728c86aa606.jpg",
+     "seconds": 12.44,
+     "tokens_in": 420,
+     "tokens_out": 18,
+     "answer": "INTRUSION, a person is lying on the ground in the forbidden zone."
+    },
+    {
+     "camera": "G509",
+     "window": 19,
+     "board": "31539235f17e5526.jpg",
+     "seconds": 12.02,
+     "tokens_in": 420,
+     "tokens_out": 18,
+     "answer": "INTRUSION, a person is lying on the ground in the forbidden zone."
+    },
+    {
+     "camera": "G301",
+     "window": 8,
+     "board": "ff4f1559e3a23608.jpg",
+     "seconds": 9.41,
+     "tokens_in": 420,
+     "tokens_out": 3,
+     "answer": "NOTHING"
+    },
+    {
+     "camera": "G301",
+     "window": 11,
+     "board": "bb550a172d0d5543.jpg",
+     "seconds": 9.35,
+     "tokens_in": 420,
+     "tokens_out": 3,
+     "answer": "NOTHING"
+    },
+    {
+     "camera": "G301",
+     "window": 12,
+     "board": "b40be6a90cc2ea6d.jpg",
+     "seconds": 13.79,
+     "tokens_in": 420,
+     "tokens_out": 25,
+     "answer": "NOTHING. There is no person in the forbidden zone, no one lying on the ground, and no abnormal activity."
+    },
+    {
+     "camera": "G301",
+     "window": 17,
+     "board": "cd8788267be77d45.jpg",
+     "seconds": 9.38,
+     "tokens_in": 420,
+     "tokens_out": 3,
+     "answer": "NOTHING"
+    },
+    {
+     "camera": "G301",
+     "window": 24,
+     "board": "08e7c396d048b9d8.jpg",
+     "seconds": 9.34,
+     "tokens_in": 420,
+     "tokens_out": 3,
+     "answer": "NOTHING"
+    }
+   ]
+  }
+ ]
+}
