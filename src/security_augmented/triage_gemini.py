@@ -55,7 +55,10 @@ class TriageCall:
 
 def plan_calls(result: dict) -> list[TriageCall]:
     """The calls a chain result would make, in window order. See the module docstring for the rule."""
-    boards = {w["window"]: w.get("board") for w in result["windows_sent"]}
+    # Every candidate window has a board (chain.run composes one even when V3 did not send the window); older results
+    # without boards_by_window fall back to the sent windows' boards.
+    boards = {int(k): v["board"] for k, v in result["boards_by_window"].items()} if "boards_by_window" in result \
+        else {w["window"]: w.get("board") for w in result["windows_sent"]}
     calls = []
     for inc in result["incidents"]:
         if inc["cls"] != "intrusion":

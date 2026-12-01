@@ -82,25 +82,39 @@ def run(frames, duration_us: int, frame_at, cfg: ChainConfig, detector=None):
         confirm = make_r1_confirm(frame_at, detector, cfg.r1_threshold)
     reg, events = process(ws, cfg.camera, zone=cfg.zone, clock_start_s=cfg.clock_start_s, still=reports, r2_mode=mode,
                           r1_confirm=confirm)
-    boards, sent = {}, []
+    # Boards: every window V3 sent, and every window that carries a rule candidate (R2 triage item, R1 or R2
+    # incident evidence). A candidate can sit in a window V3 did not send: a person who stopped makes no motion, which
+    # is exactly what R2 is for. Its board is centred on the candidate's cells (focus), so the triage path always has
+    # a board to send for each candidate.
+    focus: dict[int, list] = {}
+    for item in reg.triage:
+        focus.setdefault(item["window"], []).extend(item["cells"])
+    for inc in reg.incidents:
+        for ev in inc.evidence:
+            focus.setdefault(ev["window"], []).extend(ev["cells"])
+    focus = {k: list(dict.fromkeys(v)) for k, v in focus.items()}
+    boards, sent, by_window = {}, [], {}
     for w in ws:
-        if not w.send:
+        if not (w.send or w.index in focus):
             continue
-        if not cfg.compose_boards:
-            sent.append({"window": w.index, "start_s": w.start_us / US, "end_s": w.end_us / US, "reasons": w.reasons,
-                         "available_at_s": None if w.available_at_us is None else w.available_at_us / US,
-                         "active_cells": w.active_cells, "board": None})
-            continue
-        board, meta = compose(w, frame_at, camera=cfg.camera, change_threshold=cfg.filter.change_threshold)
-        jpg = encode_jpeg(board, cfg.jpeg_quality)
-        name = f"{meta['id']}.jpg"
-        boards[name] = jpg
-        sent.append({"window": w.index, "start_s": w.start_us / US, "end_s": w.end_us / US, "reasons": w.reasons,
-                     "available_at_s": None if w.available_at_us is None else w.available_at_us / US,
-                     "active_cells": w.active_cells, "board": name, "board_sha256": hashlib.sha256(jpg).hexdigest(),
-                     "regions": meta["regions"], "fallback_peak_cells": meta["fallback_peak_cells"]})
+        why = "+".join(x for x, on in (("sent", w.send), ("candidate", w.index in focus)) if on)
+        entry = {"window": w.index, "start_s": w.start_us / US, "end_s": w.end_us / US, "reasons": w.reasons,
+                 "available_at_s": None if w.available_at_us is None else w.available_at_us / US,
+                 "active_cells": w.active_cells, "board": None}
+        if cfg.compose_boards:
+            board, meta = compose(w, frame_at, camera=cfg.camera, change_threshold=cfg.filter.change_threshold,
+                                  focus_cells=focus.get(w.index, ()))
+            jpg = encode_jpeg(board, cfg.jpeg_quality)
+            name = f"{meta['id']}.jpg"
+            boards[name] = jpg
+            entry.update({"board": name, "board_sha256": hashlib.sha256(jpg).hexdigest(), "regions": meta["regions"],
+                          "fallback_peak_cells": meta["fallback_peak_cells"]})
+        if w.send:
+            sent.append(entry)
+        by_window[w.index] = {"board": entry["board"], "why": why, "regions": entry.get("regions", []),
+                              "board_sha256": entry.get("board_sha256")}
     result = {"camera": cfg.camera, "duration_s": duration_us / US, "r2_mode": mode,
-              "windows": len(ws), "windows_sent": sent,
+              "windows": len(ws), "windows_sent": sent, "boards_by_window": by_window,
               "incidents": [{**asdict(i), "rules": sorted({e["rule"] for e in i.evidence})} for i in reg.incidents],
               "triage": reg.triage,
               "r1_confirm": cfg.r1_confirm, "r1_rejected": reg.rejected,

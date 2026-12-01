@@ -7,6 +7,9 @@ One image of exactly 1440 x 1080 for one sent filter Window:
     row 4    the whole frame, downscaled to fit 480 x 270, at the same three instants
 
 Regions, in order, without duplicates:
+  0. the caller's focus cells (`focus_cells`: the cells of a rule candidate, R1 or R2), in the given order; a window
+     V3 did not send (a person who stopped, an object left) has no motion of its own, and these cells are then the
+     only regions;
   1. cells of a persistent change (the window's `changed_cells` >= change_threshold), largest first, when the window
      carries `still_change`;
   2. the window's `active_cells`, by per-cell score, largest first;
@@ -52,8 +55,9 @@ def instants(w) -> list[int]:
             max(start, end - STEP_US)]
 
 
-def candidate_cells(w, change_threshold: float = 0.032) -> list[tuple[int, str]]:
-    """Cells in the order regions are chosen, with the reason: 'still_change', 'active' or 'peak' (fallback)."""
+def candidate_cells(w, change_threshold: float = 0.032, focus_cells=()) -> list[tuple[int, str]]:
+    """Cells in the order regions are chosen, with the reason: 'candidate' (focus), 'still_change', 'active' or
+    'peak' (fallback)."""
     out, seen = [], set()
 
     def add(cells, why):
@@ -62,6 +66,7 @@ def candidate_cells(w, change_threshold: float = 0.032) -> list[tuple[int, str]]
                 seen.add(c)
                 out.append((c, why))
 
+    add(focus_cells, "candidate")
     changed = _get(w, "changed_cells") or []
     if "still_change" in (_get(w, "reasons") or []):
         add(sorted((c for c, v in enumerate(changed) if v >= change_threshold), key=lambda c: (-changed[c], c)),
@@ -139,7 +144,8 @@ def opaque_id(camera: str, window_start_us: int, salt: str = "") -> str:
     return hashlib.sha256(f"{salt}|{camera}|{window_start_us}".encode()).hexdigest()[:16]
 
 
-def compose(w, frame_at, *, camera: str, change_threshold: float = 0.032, grid: int = 4, salt: str = ""):
+def compose(w, frame_at, *, camera: str, change_threshold: float = 0.032, grid: int = 4, salt: str = "",
+            focus_cells=()):
     """Returns (board: 1080 x 1440 x 3 uint8 RGB, metadata dict). See the module docstring."""
     times = instants(w)
     frames = [_rgb(np.asarray(frame_at(t))) for t in times]
@@ -147,7 +153,7 @@ def compose(w, frame_at, *, camera: str, change_threshold: float = 0.032, grid: 
     if any(f.shape[:2] != (H, W) for f in frames):
         raise ValueError("the three frames must have the same size")
     regions = []
-    for c, why in candidate_cells(w, change_threshold):
+    for c, why in candidate_cells(w, change_threshold, focus_cells):
         if len(regions) == MAX_REGIONS:
             break
         box = region_for(c, frames, (W, H), grid)

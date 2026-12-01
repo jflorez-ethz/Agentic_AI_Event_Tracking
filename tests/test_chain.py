@@ -49,7 +49,7 @@ def test_two_runs_give_the_same_windows_incidents_and_board_bytes():
     a, boards_a = chain(zone=zone)
     b, boards_b = chain(zone=zone)
     assert a == b and boards_a == boards_b
-    assert a["windows_sent"] and len(boards_a) == len(a["windows_sent"])
+    assert a["windows_sent"] and len(boards_a) == len(a["boards_by_window"]) >= len(a["windows_sent"])  # + candidates
 
 
 # ---------- what the chain produces ----------
@@ -121,3 +121,22 @@ def test_confirmation_is_off_by_default():
                  detector=lambda image: calls.append(1) or [])
     assert calls == [] and res["r1_confirm"] is False
     assert [i["cls"] for i in res["incidents"]] == [INTRUSION]  # R1 alerts on motion, as validated
+
+
+# ---------- R2 candidates in windows V3 did not send (bug: candidate without a board) ----------
+
+def test_an_r2_candidate_in_a_window_v3_did_not_send_gets_its_own_board():
+    """A person who stops stays still: V3 sends nothing more, R2 reports after its dwell. That window must still get
+    a board, centred on the candidate's cells, or the triage path has nothing to send (KeyError: None)."""
+    from security_augmented.triage_gemini import plan_calls
+    res, boards = chain()  # committed configuration: R2 in triage mode
+    sent = {w["window"] for w in res["windows_sent"]}
+    r2_windows = {t["window"] for t in res["triage"]}
+    assert r2_windows - sent, "the scene must have an R2 candidate outside V3's sent windows"
+    calls = plan_calls(res)
+    assert calls and all(c.board is not None and c.board in boards for c in calls)
+    for k in r2_windows - sent:
+        entry = res["boards_by_window"][k]
+        cells = {c for t in res["triage"] if t["window"] == k for c in t["cells"]}
+        assert entry["why"] == "candidate" and entry["regions"][0]["cell"] in cells
+        assert entry["regions"][0]["why"] == "candidate"
