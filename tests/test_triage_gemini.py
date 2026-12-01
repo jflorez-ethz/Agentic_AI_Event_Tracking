@@ -6,7 +6,8 @@ from types import SimpleNamespace
 import pytest
 
 from security_augmented.triage_gemini import (IMAGE_TOKENS, QUESTION, SCHEMA, GeminiTriage, estimate_cost,
-                                               plan_calls, question_tokens)
+                                               max_cost, plan_calls, question_tokens, real_cost,
+                                               select_calls, TriageCall)
 
 
 def result():
@@ -77,3 +78,23 @@ def test_cost_estimate_follows_the_token_accounting():
     assert estimate_cost(1, "gemini-3.6-flash", "2026", output_tokens=200) == pytest.approx((n_in * 0.75 + 200 * 3.75) / 1e6)
     assert estimate_cost(10, "gemini-3.5-flash-lite", "2026", output_tokens=0) == pytest.approx(10 * n_in * 0.30 / 1e6)
     assert estimate_cost(1, "gemini-3.6-flash", "2027", output_tokens=200) == pytest.approx((n_in * 1.5 + 200 * 7.5) / 1e6)
+
+
+def test_real_cost_uses_reported_tokens_and_max_cost_bounds_it():
+    usage = {"prompt_token_count": 1300, "candidates_token_count": 30, "thoughts_token_count": 120}
+    assert real_cost(usage, "gemini-3.6-flash", "2026") == pytest.approx((1300 * 0.75 + 150 * 3.75) / 1e6)
+    assert real_cost({}, "gemini-3.6-flash", "2026") == 0
+    bound = max_cost(1, "gemini-3.6-flash", "2026")
+    assert bound == pytest.approx((2 * (IMAGE_TOKENS + question_tokens()) * 0.75 + 1024 * 3.75) / 1e6)
+    assert real_cost(usage, "gemini-3.6-flash", "2026") < bound
+    assert max_cost(10, "gemini-3.6-flash", "2026") == pytest.approx(10 * bound)
+
+
+def test_select_calls_caps_at_10_r1_first_alternating_cameras():
+    a = [TriageCall("A", k, "R1" if k < 3 else "R2", f"a{k}") for k in range(8)]
+    b = [TriageCall("B", k, "R2", f"b{k}") for k in range(8)]
+    picked = select_calls({"A": a, "B": b}, max_calls=50)
+    assert len(picked) == 10
+    assert [(c.camera, c.window, c.rule) for c in picked[:5]] == [("A", 0, "R1"), ("A", 1, "R1"), ("A", 2, "R1"),
+                                                                    ("A", 3, "R2"), ("B", 0, "R2")]
+    assert select_calls({"A": a}, max_calls=2) == a[:2]

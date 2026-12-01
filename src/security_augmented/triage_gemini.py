@@ -74,6 +74,20 @@ def plan_calls(result: dict) -> list[TriageCall]:
     return sorted(calls, key=lambda c: (c.window, c.rule))
 
 
+def select_calls(calls_by_camera: dict, max_calls: int = 10) -> list[TriageCall]:
+    """At most max_calls (never more than 10): confirmed R1 incidents first, then R2 windows, alternating cameras in
+    the given order, each camera's calls in window order."""
+    max_calls = min(max_calls, 10)
+    picked = []
+    for rule in ("R1", "R2"):
+        queues = [[c for c in calls if c.rule == rule] for calls in calls_by_camera.values()]
+        while any(queues) and len(picked) < max_calls:
+            for q in queues:
+                if q and len(picked) < max_calls:
+                    picked.append(q.pop(0))
+    return picked
+
+
 def question_tokens() -> int:
     """Rough text-token count of the question (about 4 characters per token)."""
     return len(QUESTION) // 4 + 1
@@ -84,6 +98,22 @@ def estimate_cost(n_calls: int, model: str = DEFAULT_MODEL, period: str = "2026"
     price_in, price_out = PRICES[model][period]
     per_call = ((IMAGE_TOKENS + question_tokens()) * price_in + output_tokens * price_out) / 1e6
     return n_calls * per_call
+
+
+def real_cost(usage: dict, model: str = DEFAULT_MODEL, period: str = "2026") -> float:
+    """USD from the usage Gemini reports: prompt tokens x input price + (visible + thinking) tokens x output price."""
+    price_in, price_out = PRICES[model][period]
+    out_tokens = usage.get("candidates_token_count", 0) + usage.get("thoughts_token_count", 0)
+    return (usage.get("prompt_token_count", 0) * price_in + out_tokens * price_out) / 1e6
+
+
+def max_cost(n_calls: int, model: str = DEFAULT_MODEL, period: str = "2026", *, max_output_tokens: int = 1024,
+             input_tokens: int | None = None) -> float:
+    """An upper bound for n_calls: output at its cap, input at twice the estimate unless given (Gemini's own image
+    accounting may differ from the documented 1,120 tokens)."""
+    price_in, price_out = PRICES[model][period]
+    n_in = input_tokens if input_tokens is not None else 2 * (IMAGE_TOKENS + question_tokens())
+    return n_calls * (n_in * price_in + max_output_tokens * price_out) / 1e6
 
 
 class GeminiTriage:
@@ -118,7 +148,7 @@ class GeminiTriage:
                 or data["verdict"] not in VERDICTS or data["region"] not in REGIONS):
             raise ValueError(f"unexpected answer: {response.text[:200]}")
         return {**data, "camera": call.camera, "window": call.window, "rule": call.rule, "incident": call.incident,
-                "model": self.model, "latency_ms": latency_ms,
+                "model": self.model, "model_version": getattr(response, "model_version", None), "latency_ms": latency_ms,
                 "usage": {k: v for k in ("prompt_token_count", "candidates_token_count", "thoughts_token_count",
                                          "total_token_count") if type(v := getattr(usage, k, None)) is int}}
 

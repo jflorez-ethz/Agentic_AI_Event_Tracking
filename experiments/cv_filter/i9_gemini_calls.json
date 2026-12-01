@@ -13,6 +13,8 @@
     "r1_incidents_confirmed": 0,
     "r1_rejected_pieces": 0,
     "r2_windows": 2,
+    "n_calls": 2,
+    "calls_per_hour": 6.0,
     "calls": [
      {
       "window": 15,
@@ -37,7 +39,6 @@
       "incident": null
      }
     ],
-    "calls_per_hour": 6.0,
     "usd_per_hour": {
      "gemini-3.5-flash-lite": {
       "2026": {
@@ -71,6 +72,8 @@
     "r1_incidents_confirmed": 6,
     "r1_rejected_pieces": 0,
     "r2_windows": 2,
+    "n_calls": 8,
+    "calls_per_hour": 24.0,
     "calls": [
      {
       "window": 15,
@@ -147,7 +150,6 @@
       "incident": "G509-0006"
      }
     ],
-    "calls_per_hour": 24.0,
     "usd_per_hour": {
      "gemini-3.5-flash-lite": {
       "2026": {
@@ -183,6 +185,8 @@
     "r1_incidents_confirmed": 0,
     "r1_rejected_pieces": 0,
     "r2_windows": 3,
+    "n_calls": 3,
+    "calls_per_hour": 9.0,
     "calls": [
      {
       "window": 9,
@@ -210,7 +214,6 @@
       "incident": null
      }
     ],
-    "calls_per_hour": 9.0,
     "usd_per_hour": {
      "gemini-3.5-flash-lite": {
       "2026": {
@@ -244,6 +247,8 @@
     "r1_incidents_confirmed": 0,
     "r1_rejected_pieces": 7,
     "r2_windows": 3,
+    "n_calls": 3,
+    "calls_per_hour": 9.0,
     "calls": [
      {
       "window": 9,
@@ -271,7 +276,6 @@
       "incident": null
      }
     ],
-    "calls_per_hour": 9.0,
     "usd_per_hour": {
      "gemini-3.5-flash-lite": {
       "2026": {

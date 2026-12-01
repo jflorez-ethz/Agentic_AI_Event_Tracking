@@ -1,0 +1,586 @@
+{
+ "window_s": [
+  0,
+  1200
+ ],
+ "r1_confirm": "RF-DETR Nano",
+ "model_default": "gemini-3.6-flash",
+ "cameras": {
+  "G299": {
+   "committed": {
+    "windows": 120,
+    "windows_sent": 112,
+    "r1_incidents_confirmed": 0,
+    "r1_rejected_pieces": 0,
+    "r2_windows": 36,
+    "n_calls": 36,
+    "calls_per_hour": 108.0,
+    "calls": [
+     {
+      "window": 3,
+      "rule": "R2",
+      "cells": [
+       7
+      ],
+      "incident": null
+     },
+     {
+      "window": 4,
+      "rule": "R2",
+      "cells": [
+       6
+      ],
+      "incident": null
+     },
+     {
+      "window": 5,
+      "rule": "R2",
+      "cells": [
+       2,
+       3,
+       4,
+       5,
+       8,
+       9,
+       12,
+       13,
+       14,
+       15
+      ],
+      "incident": null
+     },
+     {
+      "window": 6,
+      "rule": "R2",
+      "cells": [
+       0
+      ],
+      "incident": null
+     },
+     {
+      "window": 8,
+      "rule": "R2",
+      "cells": [
+       6,
+       10
+      ],
+      "incident": null
+     },
+     {
+      "window": 9,
+      "rule": "R2",
+      "cells": [
+       4,
+       7
+      ],
+      "incident": null
+     },
+     {
+      "window": 11,
+      "rule": "R2",
+      "cells": [
+       8,
+       9,
+       13
+      ],
+      "incident": null
+     },
+     {
+      "window": 12,
+      "rule": "R2",
+      "cells": [
+       0
+      ],
+      "incident": null
+     },
+     {
+      "window": 17,
+      "rule": "R2",
+      "cells": [
+       5,
+       6,
+       9
+      ],
+      "incident": null
+     },
+     {
+      "window": 25,
+      "rule": "R2",
+      "cells": [
+       5,
+       9
+      ],
+      "incident": null
+     },
+     {
+      "window": 29,
+      "rule": "R2",
+      "cells": [
+       6
+      ],
+      "incident": null
+     },
+     {
+      "window": 37,
+      "rule": "R2",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "incident": null
+     },
+     {
+      "window": 38,
+      "rule": "R2",
+      "cells": [
+       10
+      ],
+      "incident": null
+     },
+     {
+      "window": 66,
+      "rule": "R2",
+      "cells": [
+       7
+      ],
+      "incident": null
+     },
+     {
+      "window": 74,
+      "rule": "R2",
+      "cells": [
+       6
+      ],
+      "incident": null
+     },
+     {
+      "window": 76,
+      "rule": "R2",
+      "cells": [
+       13
+      ],
+      "incident": null
+     },
+     {
+      "window": 78,
+      "rule": "R2",
+      "cells": [
+       9
+      ],
+      "incident": null
+     },
+     {
+      "window": 79,
+      "rule": "R2",
+      "cells": [
+       7
+      ],
+      "incident": null
+     },
+     {
+      "window": 80,
+      "rule": "R2",
+      "cells": [
+       11
+      ],
+      "incident": null
+     },
+     {
+      "window": 85,
+      "rule": "R2",
+      "cells": [
+       5,
+       6,
+       7,
+       10,
+       11,
+       15
+      ],
+      "incident": null
+     },
+     {
+      "window": 86,
+      "rule": "R2",
+      "cells": [
+       9,
+       13
+      ],
+      "incident": null
+     },
+     {
+      "window": 87,
+      "rule": "R2",
+      "cells": [
+       14
+      ],
+      "incident": null
+     },
+     {
+      "window": 91,
+      "rule": "R2",
+      "cells": [
+       6,
+       7,
+       10,
+       11
+      ],
+      "incident": null
+     },
+     {
+      "window": 92,
+      "rule": "R2",
+      "cells": [
+       13,
+       14
+      ],
+      "incident": null
+     },
+     {
+      "window": 96,
+      "rule": "R2",
+      "cells": [
+       11,
+       14
+      ],
+      "incident": null
+     },
+     {
+      "window": 97,
+      "rule": "R2",
+      "cells": [
+       6,
+       7,
+       10
+      ],
+      "incident": null
+     },
+     {
+      "window": 101,
+      "rule": "R2",
+      "cells": [
+       12,
+       13
+      ],
+      "incident": null
+     },
+     {
+      "window": 102,
+      "rule": "R2",
+      "cells": [
+       10,
+       11
+      ],
+      "incident": null
+     },
+     {
+      "window": 103,
+      "rule": "R2",
+      "cells": [
+       7
+      ],
+      "incident": null
+     },
+     {
+      "window": 105,
+      "rule": "R2",
+      "cells": [
+       6
+      ],
+      "incident": null
+     },
+     {
+      "window": 109,
+      "rule": "R2",
+      "cells": [
+       7,
+       13
+      ],
+      "incident": null
+     },
+     {
+      "window": 110,
+      "rule": "R2",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       8,
+       11,
+       12,
+       14,
+       15
+      ],
+      "incident": null
+     },
+     {
+      "window": 114,
+      "rule": "R2",
+      "cells": [
+       7,
+       12,
+       13
+      ],
+      "incident": null
+     },
+     {
+      "window": 115,
+      "rule": "R2",
+      "cells": [
+       6
+      ],
+      "incident": null
+     },
+     {
+      "window": 117,
+      "rule": "R2",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       5,
+       11,
+       14,
+       15
+      ],
+      "incident": null
+     },
+     {
+      "window": 119,
+      "rule": "R2",
+      "cells": [
+       4
+      ],
+      "incident": null
+     }
+    ],
+    "usd_per_hour": {
+     "gemini-3.5-flash-lite": {
+      "2026": {
+       "answer only (~60 tokens, no thinking)": 0.0564,
+       "LOW thinking, typical guess (~400 tokens)": 0.1482,
+       "cap (max_output_tokens = 1024)": 0.3167
+      },
+      "2027": {
+       "answer only (~60 tokens, no thinking)": 0.0564,
+       "LOW thinking, typical guess (~400 tokens)": 0.1482,
+       "cap (max_output_tokens = 1024)": 0.3167
+      }
+     },
+     "gemini-3.6-flash": {
+      "2026": {
+       "answer only (~60 tokens, no thinking)": 0.1249,
+       "LOW thinking, typical guess (~400 tokens)": 0.2626,
+       "cap (max_output_tokens = 1024)": 0.5153
+      },
+      "2027": {
+       "answer only (~60 tokens, no thinking)": 0.2498,
+       "LOW thinking, typical guess (~400 tokens)": 0.5252,
+       "cap (max_output_tokens = 1024)": 1.0306
+      }
+     }
+    }
+   }
+  },
+  "G341": {
+   "committed": {
+    "windows": 120,
+    "windows_sent": 119,
+    "r1_incidents_confirmed": 0,
+    "r1_rejected_pieces": 0,
+    "r2_windows": 15,
+    "n_calls": 15,
+    "calls_per_hour": 45.0,
+    "calls": [
+     {
+      "window": 3,
+      "rule": "R2",
+      "cells": [
+       0,
+       1
+      ],
+      "incident": null
+     },
+     {
+      "window": 4,
+      "rule": "R2",
+      "cells": [
+       2,
+       3,
+       5,
+       6,
+       7,
+       9,
+       10
+      ],
+      "incident": null
+     },
+     {
+      "window": 5,
+      "rule": "R2",
+      "cells": [
+       4,
+       8
+      ],
+      "incident": null
+     },
+     {
+      "window": 13,
+      "rule": "R2",
+      "cells": [
+       1,
+       2,
+       3,
+       5,
+       6,
+       9
+      ],
+      "incident": null
+     },
+     {
+      "window": 16,
+      "rule": "R2",
+      "cells": [
+       0
+      ],
+      "incident": null
+     },
+     {
+      "window": 17,
+      "rule": "R2",
+      "cells": [
+       4,
+       5,
+       6,
+       8,
+       9,
+       10
+      ],
+      "incident": null
+     },
+     {
+      "window": 19,
+      "rule": "R2",
+      "cells": [
+       1,
+       2,
+       3
+      ],
+      "incident": null
+     },
+     {
+      "window": 23,
+      "rule": "R2",
+      "cells": [
+       1,
+       9,
+       10
+      ],
+      "incident": null
+     },
+     {
+      "window": 25,
+      "rule": "R2",
+      "cells": [
+       4,
+       6
+      ],
+      "incident": null
+     },
+     {
+      "window": 49,
+      "rule": "R2",
+      "cells": [
+       5,
+       6
+      ],
+      "incident": null
+     },
+     {
+      "window": 50,
+      "rule": "R2",
+      "cells": [
+       0,
+       8
+      ],
+      "incident": null
+     },
+     {
+      "window": 83,
+      "rule": "R2",
+      "cells": [
+       2
+      ],
+      "incident": null
+     },
+     {
+      "window": 84,
+      "rule": "R2",
+      "cells": [
+       3
+      ],
+      "incident": null
+     },
+     {
+      "window": 90,
+      "rule": "R2",
+      "cells": [
+       6
+      ],
+      "incident": null
+     },
+     {
+      "window": 91,
+      "rule": "R2",
+      "cells": [
+       1,
+       2
+      ],
+      "incident": null
+     }
+    ],
+    "usd_per_hour": {
+     "gemini-3.5-flash-lite": {
+      "2026": {
+       "answer only (~60 tokens, no thinking)": 0.0235,
+       "LOW thinking, typical guess (~400 tokens)": 0.0618,
+       "cap (max_output_tokens = 1024)": 0.132
+      },
+      "2027": {
+       "answer only (~60 tokens, no thinking)": 0.0235,
+       "LOW thinking, typical guess (~400 tokens)": 0.0618,
+       "cap (max_output_tokens = 1024)": 0.132
+      }
+     },
+     "gemini-3.6-flash": {
+      "2026": {
+       "answer only (~60 tokens, no thinking)": 0.052,
+       "LOW thinking, typical guess (~400 tokens)": 0.1094,
+       "cap (max_output_tokens = 1024)": 0.2147
+      },
+      "2027": {
+       "answer only (~60 tokens, no thinking)": 0.1041,
+       "LOW thinking, typical guess (~400 tokens)": 0.2188,
+       "cap (max_output_tokens = 1024)": 0.4294
+      }
+     }
+    }
+   }
+  }
+ }
+}

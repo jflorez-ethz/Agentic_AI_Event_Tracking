@@ -145,3 +145,28 @@ The SmolVLM models are about as slow per board (12–15 s), because their image 
   - 20 minutes per camera is a short sample.
   - On busy cameras R2 produces many more candidates (R2_STILL.md: 84 queue items per busy camera-hour).
   - The G509 demo zone counts 6 confirmed intrusions in 20 minutes, because people use those stairs; a real forbidden zone would be chosen where nobody should be.
+
+### Busy cameras (G299, G341)
+
+Same path and counting: 20 minutes each, development cameras, no demo zone on these cameras, so R1 never fires and every call is an R2 candidate ([i9_gemini_calls_G299-G341.json](i9_gemini_calls_G299-G341.json)).
+
+| Camera | Sent windows | Calls (20 min) | Calls per hour | Flash-Lite | Flash, 2026 | Flash, from January 2027 |
+|---|---:|---:|---:|---|---|---|
+| G299 (gym) | 112/120 | 36 | 108 | 0.056 / 0.148 / 0.317 | 0.125 / 0.263 / 0.515 | 0.250 / 0.525 / 1.031 |
+| G341 | 119/120 | 15 | 45 | 0.024 / 0.062 / 0.132 | 0.052 / 0.109 / 0.215 | 0.104 / 0.219 / 0.429 |
+
+USD per camera-hour; the three figures are 60 / 400 / 1,024 billed output tokens per call, as above.
+
+- **Busy cameras send 5 to 18 times more calls than the quiet ones,** almost all R2 candidates, which do not beat chance there (R2_STILL.md, R2_PERSON.md).
+- **On G299, Flash in 2027 at the output cap reaches 1.03 USD per hour,** two thirds of the operator's 1.56. With the typical thinking guess it is 0.53.
+- **The R2 + detector filter (R2_PERSON.md) would cut these calls** (49 to 31 reported windows per busy hour on the development cameras). It is not in the demo path yet.
+
+## First real calls: ready, not run
+
+[gemini_first_calls.py](gemini_first_calls.py) sends at most 10 candidate boards from G509 and G301 (demo zones, R1 confirmed by the detector), then stops.
+
+- **Before sending, it shows what will go:** it writes the boards to `data/meva/gemini_first_calls/` for review, and prints the list and the maximum cost (output at its 1,024-token cap, input at twice the estimate).
+- **It sends only after confirmation:** 'send' typed at an interactive terminal.
+- **What it records per call:** the answer, the input, thinking and output tokens, the real cost from the reported tokens, the response time and the model version. Results go to `gemini_first_calls.json`.
+- **It has not been run.** The owner runs it with their key: `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini_first_calls.py`.
+- **On the first 20 minutes it should pick 10 of the 11 candidate calls:** G509's 6 confirmed intrusions first, then R2 candidates alternating G509 and G301.
