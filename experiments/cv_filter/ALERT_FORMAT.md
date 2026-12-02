@@ -279,7 +279,7 @@ Lecture :
 | 9 | État de la caméra | **corrigé** : `registry.status_json()` | section 9 |
 | 10 | Signalements secondaires | **corrigé** : `status_json()["secondary"]`, avec phrase, zoom et planche | — |
 | 11 | Objet « non vérifié » après 10 minutes | **corrigé en v3** : les candidats objet existent ; une question qui attend plus de 10 minutes ouvre l'incident `unverified` (testé) | section 0 |
-| 12 | Délai cible par classe | **corrigé pour l'affichage** : `deadline_s`. **Les valeurs attendent la signature métier** (Julian, ARCHITECTURE.md 13.2) | section 3 |
+| 12 | Délai cible par classe | **corrigé pour l'affichage** : `deadline_s`. **Les valeurs attendent la signature métier** (Julian, ARCHITECTURE.md 15.7) | section 3 |
 | 13 | Noms affichables | **corrigé** : `cls_label` en français | section 3 |
 | 14 | Persistance | **corrigé pour ce qui ne se recalcule pas** : actions de l'opérateur (`ActionLog`), identifiants (`IncidentIds`), réponses (`CallJournal`). Le registre se reconstruit par rejeu. **Reste à l'étape 4/5** : une boucle en direct qui alimente le registre au fil de la vidéo, au lieu d'un rejeu en bloc | section 1 |
 

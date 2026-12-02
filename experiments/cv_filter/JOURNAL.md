@@ -1,6 +1,6 @@
 # Journal du projet — filtre de coût, règles et chemin Gemini
 
-Mis à jour le 2 décembre 2026, après l'étape 2 (branche objet abandonné, à blanc).
+Mis à jour le 2 décembre 2026, après l'ajout de l'évaluation générale au plan (ARCHITECTURE.md, section 15).
 
 À lire en premier dans toute nouvelle session : Fable, Opus, Astra ou un coéquipier.
 
@@ -66,7 +66,8 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 | 02/12 | `fb8e1d7` | **Test de fumée de la question v3 préparé (non envoyé)** et **contrat d'alerte** pour l'écran | 5 planches par le vrai chemin hybride, attendus écrits en les regardant ; coût maximal 0,0295 $ (2026) ; essai à blanc : schéma valide 5 sur 5 avec le faux client. ALERT_FORMAT.md : champs produits aujourd'hui, exemple G509, 14 manques listés | `gemini_v3_smoke_cases.json`, ALERT_FORMAT.md |
 | 02/12 | `cb61553` | **Contrat d'alerte, version 2** : manques comblés côté opérateur, aucun appel | Réponses de Gemini (classe, zoom, phrase, heure) sur chaque incident, intrusions R1 comprises ; état « fermé » distinct d'« acquitté » (`close` : nom, heure, motif) ; identifiant stable `G509-20180311-0001` ; heure murale ; planche à `data/boards/<caméra>/<sha256>.jpg` ; actions de l'opérateur rejouées au redémarrage. Sur les 14 manques : 9 corrigés, 2 en partie (délais cibles affichés mais non signés ; persistance des actions, sans boucle en direct), 3 renvoyés (image « avant » et objet non vérifié à l'étape 2 ; T0 vient de l'annotation) | ALERT_FORMAT.md, `alert_example_G509.json` |
 | 02/12 | `d94664c` | **Test de fumée de la question v3, lancé par Christian** (14:47) | **5 sur 5 justes et conformes au schéma**, 0,0105 $. Bagarre CAVIAR reconnue (FIGHT et PERSON_DOWN sur Z1) alors que S18 l'avait ratée. **Délai moyen 8,4 s** contre environ 4 s aux lots 1 et 2 ; V02 (gymnase) 14,8 s, juste sous la limite de 15 s | `gemini_v3_smoke.json` |
-| 02/12 | après `d94664c` | **Étape 2 : branche objet abandonné**, faux client, aucun appel ; validation sur 20 min de G509, G301, G299, G341 | 30 pièces ; 3 éligibles et 3 questions, toutes sur G509 (9 par heure), **aucune ne montre un vrai objet** (vu à l'œil) ; 0 question sur G301, G299 et G341. 9 pièces « entourées » (5 min de présence) sur les caméras chargées. Sur 145 dépôts MEVA annotés (G299, G341), **0 devient éligible** | `object_branch_validation.json`, `object_branch_<caméra>.json` |
+| 02/12 | `07251ba` | **Étape 2 : branche objet abandonné**, faux client, aucun appel ; validation sur 20 min de G509, G301, G299, G341 | 30 pièces ; 3 éligibles et 3 questions, toutes sur G509 (9 par heure), **aucune ne montre un vrai objet** (vu à l'œil) ; 0 question sur G301, G299 et G341. 9 pièces « entourées » (5 min de présence) sur les caméras chargées. Sur 145 dépôts MEVA annotés (G299, G341), **0 devient éligible** | `object_branch_validation.json`, `object_branch_<caméra>.json` |
+| 02/12 | après `07251ba` | **Évaluation générale conçue et ajoutée au plan** ; lot 3 requalifié en pilote ; aucun code, aucun appel | Inventaire de contamination ; gel `v1-gel` avant l'évaluation ; sources neuves vérifiées en ligne (UCF-Crime : archive de 102,96 Go joignable ; PETS 2006 : hôtes injoignables d'ici ; ABODA, Le2i, CAVIAR, MEVA joignables) ; 5 395 appels au plus, 11,29 $ au tarif moyen, 31,85 $ au maximum | ARCHITECTURE.md §11, §13, §15 |
 
 ---
 
@@ -256,6 +257,13 @@ Pour rejouer : `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini
 - **Matériel :** pas de carte NVIDIA, tout tourne sur CPU.
 - **Gemini :** modèle `gemini-3.6-flash`. **Aucun appel payant sans que Christian tape `send`.** Les scripts affichent la liste et le coût maximal avant d'envoyer.
 - **Zones interdites :** seulement des zones de démonstration non validées (G301, G509, G341, G423). Les scripts ne les lisent qu'avec une option explicite (`--demo-zone`).
+- **Le but est un système qui marche sur des sites jamais vus, pas un système réglé pour nos tests** (Christian, 2 décembre). Conséquences, détaillées dans ARCHITECTURE.md section 15 :
+  - **Le lot 3 est un pilote technique** sur des données contaminées (G509, G299, chutes CAVIAR). On y corrige les bugs ; on n'y modifie ni la question, ni les seuils, ni les paramètres. Ses résultats ne sont pas une preuve.
+  - **Gel** : après le pilote, code, question, seuils et paramètres sont figés dans un commit `v1-gel`. Aucun changement après avoir vu un résultat de l'évaluation générale ; tout changement ultérieur s'évalue sur un autre jeu neuf.
+  - **Données neuves, plusieurs sources** : caméras de test MEVA et caméras MEVA neuves, CHAD étiqueté, UCF-Crime, PETS 2006 ou ABODA, Le2i, scènes filmées par l'équipe avec consentement.
+  - **Vérité écrite à l'aveugle** par Julian (Roy en second lecteur), jamais par quelqu'un qui a vu le système.
+  - **Critères écrits d'avance** : réussite si au moins 90 % des événements sont signalés dans le délai et si la borne basse atteint 75 % ; échec si la borne haute est sous 90 % ; sinon indéterminé. Les échecs sont rapportés au même titre que les réussites.
+  - **Tout ce qui a été mesuré jusqu'ici** (lots 1 et 2, test de fumée, validations) l'a été sur des données de mise au point : ce sont des cas, pas des preuves de généralité.
 - **Architecture retenue pour la version 1 : le chemin hybride** (ARCHITECTURE.md, seconde rédaction du 2 décembre).
   - **Une fenêtre, un appel**, clé (caméra, session, début de fenêtre, version de question). La question v3 a une base commune (FIGHT, PERSON_DOWN, OBJECT_LEFT) et une clause par zoom signalé ; la réponse est une liste de 0 à 3 constats. Zooms nommés Z1 à Z3 ; attribution : R1, personne immobile, objet, puis mouvement V3.
   - R1 garde sa pré-alerte sans modèle ; aucune réponse ne la retire. Le détecteur, s'il écarte un morceau, retarde l'intrusion sans la supprimer : la fenêtre part avec la clause R1.
@@ -282,6 +290,10 @@ Pour rejouer : `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini
 - **Valeurs choisies sans mesure dans ARCHITECTURE.md [E]** : délai de requête 15 s, péremption 20 s, silence de 120 s après acquittement, cadence de 5 s, 4 pièces objet, plafond de 12. À régler sur développement.
 - **Calendrier** : les étapes 1, 4 et 2 tombent les 4, 5 et 6 décembre, week-end compris ; l'étape objet est la plus exposée.
 - **Réflexion de Gemini** : piste d'économie à tester (ARCHITECTURE.md, section 12 : triplets LOW / LOW / MINIMAL sur 27 planches du lot 3, 54 appels) ; Google documente MINIMAL pour ce modèle. Le gain en jetons et la qualité sur la route V3 restent à mesurer (critique V1, §8).
+- **Généralité** : rien n'est encore établi sur des données neuves. L'évaluation générale (ARCHITECTURE.md §15) le mesurera ; ses seuils (90 %, 75 %, 2 fausses alertes par heure, délais métier) sont proposés et attendent la validation de Julian avant le gel.
+- **Sources de l'évaluation générale à sécuriser** : étiquetage CHAD et accord d'envoi de Christian ; PETS 2006 injoignable depuis cette machine le 2 décembre (réessayer d'un autre réseau, sinon ABODA) ; UCF-Crime à extraire vidéo par vidéo d'une archive de 103 Go et à trier (montages, caméras mobiles) ; tournage et consentements.
+- **Gemini a pu voir les jeux publics à l'entraînement** (UCF-Crime, PETS, CAVIAR, Le2i) : seules les scènes filmées par l'équipe sont certainement inconnues du modèle.
+- **Contrôle de lumière de la branche objet** (étape 2 bis) : à faire avant le pilote, sur les caméras de développement seulement ; après le gel, il ne pourra plus changer.
 - **Petites personnes (moins de 52 px)** : détection non mesurée, faute de vérité terrain sur les caméras de développement.
 - **Délai d'alerte réel** : non mesuré de bout en bout. Gemini a répondu en 4,0 s en moyenne au lot 1 [M].
 - **Délai de réponse de Gemini avec la question v3** : 8,4 s en moyenne sur 5 appels, 14,8 s au maximum (V02), contre environ 4 s aux lots 1 et 2. À la limite de 15 s, une réponse un peu plus lente devient un échec. **À mesurer au lot 3 (distribution des délais), puis décider : relever la limite, ou passer en réflexion MINIMAL** (ARCHITECTURE.md section 12).
@@ -292,22 +304,27 @@ Pour rejouer : `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini
 
 ## 8. Prochaines étapes, dans l'ordre
 
-Détail, critères d'acceptation et replis : ARCHITECTURE.md, section 13.
+Détail, critères d'acceptation et replis : ARCHITECTURE.md, sections 11, 13 et 15.
 
-| # | Étape indispensable | Responsables | Date limite |
+| # | Étape | Responsables | Date limite |
 |---|---|---|---|
-| 1 | ~~Chemin hybride~~ **fait à blanc** (`hybrid_dry_run.json`) | Opus, avec Chris et Joshua | ven. 4 déc. |
-| 4 | **Écran opérateur minimal**, avec ses horloges | Joshua | sam. 5 déc. |
-| 2 | ~~Branche objet~~ **faite à blanc** ; validation ouverte (aucun abandon réel repéré sur MEVA) | Chris avec Opus ; Roy, Julian | dim. 6 déc. |
-| 3 | **Lot 3** (environ 160 appels ; 0,30 $ en moyenne, 0,93 $ prudent) : attendus figés, puis envoi | Julian, Chris ; Christian tape `send` | manifeste sam. 5 ; envoi et analyse lun. 7 déc. |
-| 5 | **Répétition de bout en bout** au point d'équipe, délais mesurés | Joshua, Julian, équipe | mer. 9 déc. |
-| 6 | **Vidéo de 5 minutes et rendu** | équipe | ven. 11 déc. |
+| 1 | ~~Chemin hybride~~ **fait à blanc** | Opus | fait |
+| 2 | ~~Branche objet~~ **faite à blanc**, validation ouverte | Opus | fait |
+| 2 bis | **Contrôle de lumière de la branche objet** (développement seulement) | Opus, Chris | jeu. 3 déc. |
+| P0 | **Scripts du pilote et de l'évaluation générale, scoreur** ; liste, coût maximal, attente de `send` | Opus | ven. 4 déc. |
+| D | **Données neuves** : téléchargements (MEVA neuves, UCF-Crime, PETS ou ABODA, Le2i, 3 clips CAVIAR), **tournage** des 16 scènes, zones MEVA dessinées à l'aveugle, **étiquetage à l'aveugle** (CHAD compris) | Roy, Julian ; Christian pour l'accord CHAD | tournage ven. 4 ; étiquetage lun. 7 au soir |
+| 4 | **Écran opérateur minimal**, au contrat ALERT_FORMAT.md | Joshua | sam. 5 déc. |
+| 3 | **Pilote (lot 3)** : environ 160 appels, 0,33 $ en moyenne, 0,94 $ au plus ; bugs seulement | Chris ; Christian tape `send` | manifeste sam. 5 ; envoi lun. 7 matin |
+| G | **Gel `v1-gel`** : code, question, paramètres, zones, scoreur, critères, empreintes des feuilles de vérité | Opus ; Christian vérifie | lun. 7 au soir |
+| E | **Évaluation générale** : 5 395 appels au plus, 11,29 $ en moyenne, 31,85 $ au plus ; plafond proposé 35 $ | Christian tape `send` ; Julian, Ziyi | mar. 8 déc. |
+| 5 | **Répétition de bout en bout** au point d'équipe | Joshua, Julian, équipe | mer. 9 déc. |
+| 6 | **Vidéo de 5 minutes et rendu**, avec les verdicts de l'évaluation, échecs compris | équipe | ven. 11 déc. |
 
-**En parallèle :** vérités CHAD, objets longs, annotation de G299 et G509 (Roy, Julian, 4–5 déc.) ; bagarres sur CHAD, inventaire nuit, réserves incendie et rôdeur (8 déc.) ; bilan économique avec les relectures mesurées (Ziyi, 8 déc.).
+**Si une source n'est pas prête au gel :** l'évaluation part le 8 sur les sources prêtes ; une classe sans source est dite « non évaluée ». Une source en retard peut être évaluée après, sur le système figé, avec sa vérité écrite à l'aveugle.
 
 **Démo de repli :** l'intrusion de G509 seule, que la chaîne produit déjà (pré-alerte à 190 s, sans appel).
 
-**Si le temps le permet, sinon plus tard :** essai MINIMAL (10 déc.) ; Flash-Lite ; `i9_quant.py` si un GPU ou llama.cpp devient disponible.
+**Plus tard (version 2, à évaluer sur un autre jeu neuf) :** réflexion MINIMAL ; Flash-Lite ; `i9_quant.py` si un GPU ou llama.cpp devient disponible ; couverture de l'incendie et du rôdeur.
 
 ---
 
@@ -357,7 +374,7 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, section 13.
 | C2_RESULTS.md, MEVA_RESULTS.md, MEVA_THRESHOLD.md | Filtres C2 et V3, avant ce journal |
 | MEVA_CEILING.md | Plafond de tout filtre sur MEVA |
 | FABLE_INDEPENDENT.md, ARCHITECTURE_PROPOSAL.md, ARCHITECTURE_CRITIQUE.md | Conception et critique du 28 novembre (historique) |
-| ARCHITECTURE.md | **Architecture de la version 1**, seconde rédaction : contrat d'appel, fusion, horloges, objet abandonné, rentabilité, sept classes, lot 3, essai MINIMAL, calendrier ; rédactions précédentes dans `113ab57` et `45abc5a` |
+| ARCHITECTURE.md | **Architecture de la version 1**, troisième rédaction : contrat d'appel, fusion, horloges, objet abandonné, rentabilité, sept classes, pilote (§11), essai MINIMAL, calendrier (§13), **évaluation générale (§15)** ; rédactions précédentes dans `20ae1be`, `113ab57` et `45abc5a` |
 | R2_STILL.md, R2_PERSON.md | R2 : signal, test du hasard, détecteur, posture, GPU |
 | CHAD_CHECK.md | CHAD : conditions, contenu, téléchargement |
 | I9_FEASIBILITY.md | Triage local, quantification, chemin Gemini, coûts |
