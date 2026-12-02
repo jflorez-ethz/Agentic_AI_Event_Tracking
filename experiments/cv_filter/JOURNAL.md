@@ -1,6 +1,6 @@
 # Journal du projet — filtre de coût, règles et chemin Gemini
 
-Mis à jour le 2 décembre 2026, après la réduction de l'évaluation générale (découpes autour des incidents, base normale continue).
+Mis à jour le 2 décembre 2026, après le tirage du rappel (60 incidents par classe), le plafond de 12 $ et le nettoyage du disque.
 
 À lire en premier dans toute nouvelle session : Fable, Opus, Astra ou un coéquipier.
 
@@ -69,7 +69,8 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 | 02/12 | `07251ba` | **Étape 2 : branche objet abandonné**, faux client, aucun appel ; validation sur 20 min de G509, G301, G299, G341 | 30 pièces ; 3 éligibles et 3 questions, toutes sur G509 (9 par heure), **aucune ne montre un vrai objet** (vu à l'œil) ; 0 question sur G301, G299 et G341. 9 pièces « entourées » (5 min de présence) sur les caméras chargées. Sur 145 dépôts MEVA annotés (G299, G341), **0 devient éligible** | `object_branch_validation.json`, `object_branch_<caméra>.json` |
 | 02/12 | `1d24317` | **Évaluation générale conçue et ajoutée au plan** ; lot 3 requalifié en pilote ; aucun code, aucun appel | Inventaire de contamination ; gel `v1-gel` avant l'évaluation ; sources neuves vérifiées en ligne (UCF-Crime : archive de 102,96 Go joignable ; PETS 2006 : hôtes injoignables d'ici ; ABODA, Le2i, CAVIAR, MEVA joignables) ; 5 395 appels au plus, 11,29 $ au tarif moyen, 31,85 $ au maximum | ARCHITECTURE.md §11, §13, §15 |
 | 02/12 | `81c9645` | **Décisions de Christian ; contrôle de lumière de la branche objet (étape 2 bis) ; données neuves préparées sans téléchargement** ; aucun appel | G509 : **0 question objet au lieu de 3** (4 pièces fermées « changement de lumière ») ; objets synthétiques gardés. Seules **4 caméras MEVA** sont vraiment neuves (aucune chargée). UCF-Crime : extraction vidéo par vidéo vérifiée. Le2i : téléchargement manuel (anti-robot). **7 $ ≈ 1 409 appels à la borne** (dépense attendue 2,95 $) ; tout envoyer : 5 695 appels, 11,92 $ attendus | ARCHITECTURE.md §7.2, §15.0, §15.4, §15.8 ; `object_light_check.json`, `meva_general_selection.json`, `general_eval_sources.json` |
-| 02/12 | après `81c9645` | **Évaluation générale réduite** ; script Le2i ; inventaire du disque ; aucun appel, rien téléchargé | Rappel sur des découpes autour de chaque incident (règle figée `general_eval_cut_rule.json`), fausses alertes et coût sur 2,9 h de vidéo normale continue, incendies exclus. **3 791 appels, 7,93 $ attendus, 18,96 $ garantis** ; le rappel seul vaut 13,80 $ garantis : **7 $ ne suffit pas, plafond proposé 20 $**. Calcul estimé à 2 h 40 – 3 h 50 au total | ARCHITECTURE.md §15.4 bis, §15.8, §15.8 bis, §15.9 ; `general_eval_reduced.json` |
+| 02/12 | `970fdb3` | **Évaluation générale réduite** ; script Le2i ; inventaire du disque ; aucun appel, rien téléchargé | Rappel sur des découpes autour de chaque incident (règle figée `general_eval_cut_rule.json`), fausses alertes et coût sur 2,9 h de vidéo normale continue, incendies exclus. **3 791 appels, 7,93 $ attendus, 18,96 $ garantis** ; le rappel seul vaut 13,80 $ garantis : **7 $ ne suffit pas, plafond proposé 20 $**. Calcul estimé à 2 h 40 – 3 h 50 au total | ARCHITECTURE.md §15.4 bis, §15.8, §15.8 bis, §15.9 ; `general_eval_reduced.json` |
+| 02/12 | après `970fdb3` | **Rappel tiré** (au plus 60 bagarres et 60 personnes au sol, stratifiés par source ; tous les objets et intrusions), **plafond 12 $**, nettoyage du disque autorisé par Christian ; aucun appel, rien téléchargé | 2 399 appels, 5,02 $ attendus, 11,995 $ garantis, après la plus petite réduction de la base normale (vidéos normales UCF de 30 à 12 min). Avec 60 cas, un rappel de 90 % donne 79,5 % à 96,2 % : réussite à 54 sur 60 ou plus, échec à 48 ou moins | ARCHITECTURE.md §15.0, §15.4 bis, §15.7, §15.8 ; `general_eval_recall_draw.json`, `general_eval_drawn.json` |
 
 ---
 
@@ -251,7 +252,8 @@ Disque : 30,70 Go libres (et non 37), 22,7 Go utilisables ; environ 16 Go gardé
 - **Fausses alertes et coût** sur 2,9 h de vidéo normale continue seulement : 4 caméras MEVA neuves (80 min), G424 (20 min, seule caméra chargée), G326 (20 min), 8 clips normaux CHAD (24 min), 30 min de vidéos normales UCF tirées avec graine.
 - **Incendies exclus** (non couverts) : Arson et Explosion ne sont plus téléchargés.
 - **Incidents gardés [E]** : bagarre plus de 125, personne au sol environ 150 (dont 143 chutes jouées de Le2i), objet abandonné environ 17, intrusion quelques-unes.
-- **Coût** : 3 791 appels, 7,93 $ attendus, 18,96 $ garantis. **Plafond proposé 20 $** ; à 7 $, le script refusera de partir, car il ne retire jamais un incident.
+- **Coût avant tirage** : 3 791 appels, 7,93 $ attendus, 18,96 $ garantis. **Après le tirage de Christian** (60 bagarres, 60 personnes au sol) et la plus petite réduction de la base normale (vidéos normales UCF de 30 à 12 min, base de 2,6 h) : **2 399 appels, 5,02 $ attendus, 11,995 $ garantis, plafond 12 $** (`general_eval_drawn.json`). Calcul : environ 1 h 50 à 2 h 35 en tout.
+- **Décidabilité (15.7)** : avec 60 cas, réussite à 54 ou plus (90 % : intervalle exact 79,5 % à 96,2 %), échec à 48 ou moins, indéterminé entre les deux. Objet abandonné (environ 17) : réussite seulement à 17 sur 17. Intrusion (quelques cas) : jamais de réussite possible.
 - **Temps de calcul mesuré** sur ce CPU : la validation de l'étape 2 a pris **8 minutes au total** pour 4 × 20 min (4 processus en parallèle ; 7,7 à 8,0 min par caméra chargée). Pour le plan réduit : environ 75 min de calcul local, 65 à 135 min d'appels, 15 min de mesures. Calcul local lundi soir après le gel, envoi mardi 9 h.
 - **Le2i** : téléchargement à la main (instructions plus bas), puis `le2i_prepare.py` (vérifie les CRC, garde les découpes autour des chutes, efface l'archive sur demande ; testé sur une archive synthétique).
 
@@ -263,24 +265,11 @@ Disque : 30,70 Go libres (et non 37), 22,7 Go utilisables ; environ 16 Go gardé
 5. `.venv/bin/python -I experiments/cv_filter/le2i_prepare.py` : vérifie chaque fichier, écrit `data/le2i/cuts/` et `data/le2i/manifest.json`.
 6. Une fois le manifeste relu : `... le2i_prepare.py --delete-zip` efface l'archive.
 
-**Disque : ce qui occupe de la place et ne sert plus** (30,70 Go libres ; rien n'a été supprimé, décision de Christian) :
-
-| Élément | Taille | Sert encore ? | Peut-on le supprimer ? |
-|---|---:|---|---|
-| `~/.cache/huggingface/hub/models--Qwen--Qwen3-VL-2B-Instruct-GGUF` | 7,21 Go | non : seulement `i9_quant.py`, jamais lancé (version 2) | oui ; se retélécharge |
-| `~/.cache/huggingface/hub/models--Qwen--Qwen3-VL-2B-Instruct` | 4,27 Go | non : triage local abandonné (`i9_feasibility.py`) | oui |
-| `~/.cache/huggingface/hub/models--HuggingFaceTB--SmolVLM2-500M-Video-Instruct` | 2,03 Go | non | oui |
-| `~/.cache/huggingface/hub/models--HuggingFaceTB--SmolVLM-256M-Instruct` | 0,52 Go | non | oui |
-| `~/.local/share/llama.cpp-b12898` | 0,08 Go | non : `i9_quant.py` seulement | oui |
-| **Sous-total, triage local abandonné** | **14,11 Go** | | |
-| `~/.roboflow/models/rf-detr-medium.pth` | 0,41 Go | seulement `r2_person.py` (variantes Medium) ; la chaîne utilise Nano | oui ; se retélécharge si `r2_person.py` est relancé |
-| `data/chad/CHAD_Meta.zip` | 0,26 Go | non : déjà extrait dans `data/chad/meta/` | oui |
-| `data/meva/chain/` | 0,21 Go | non : planches d'anciens rejeux, régénérables | oui |
-| MEVA G505 et G423 : vidéos et caches | 1,84 Go | non pour le pilote et l'évaluation ; seulement pour refaire les mesures de développement | oui, en acceptant de les retélécharger |
-| `~/.cache/uv` | 3,39 Go | en partie : la `.venv` et les outils uv peuvent partager des fichiers avec lui | `uv cache prune` seulement (retire ce qui ne sert plus) ; pas `uv cache clean` avant l'évaluation |
-| `.venv-backup/` | — | n'existe plus | — |
-
-À garder : `.venv` (1,80 Go), RF-DETR Nano, ViTPose (plan CHAD), les modèles docling (autre outil), `data/meva/repo`, les vidéos et caches MEVA utilisés, `data/chad/videos`, `data/raw` (CAVIAR, pilote).
+**Disque, nettoyage autorisé par Christian (2 décembre).** Fait :
+- **supprimés** : index des modèles Qwen3-VL-2B, de sa version GGUF, de SmolVLM2 et de SmolVLM (dossiers `models--…`) ; llama.cpp (`~/.local/share/llama.cpp-b12898`) ; `~/.roboflow/models/rf-detr-medium.pth` ; `data/chad/CHAD_Meta.zip` ; `data/meva/chain/` (anciennes planches de rejeu, que la démo de repli réécrit) ; `uv cache prune` (n'a retiré que 0,7 Mo).
+- **Gardés**, comme demandé : vidéos et caches MEVA de G505 et G423.
+- **Pas encore libéré : 14,01 Go.** Le cache Hugging Face range les fichiers des modèles dans `blobs/`, en sous-dossiers. Supprimer les dossiers `models--…` n'efface pas ces fichiers, et leur suppression m'a été refusée par le contrôle de permissions. Les modèles restants (ViTPose, deux modèles docling) se résolvent tous ; les 30 fichiers orphelins viennent des quatre modèles supprimés. À lancer par Christian : `! python3 /tmp/claude-1000/-home-xian-Projects-security-augmented/209f0e33-7d36-43fc-9229-7ee01eacf196/scratchpad/hf_prune_orphans.py --dry-run`, puis sans `--dry-run`. Le script refuse de toucher à quoi que ce soit si un modèle restant a un lien cassé.
+- **Espace libre :** 21,14 Go avant (il était de 30,70 Go quelques heures plus tôt : le téléchargement Le2i de 8,95 Go en cours l'explique sans doute), 22,12 Go après ; environ 36 Go une fois les 14,01 Go libérés.
 
 **Pourquoi 37 Go sont devenus 30,7 Go.** Les 37,18 Go ont été mesurés le 30 novembre, juste après le téléchargement de CHAD (CHAD_CHECK.md). Le 1er décembre, entre 14 h 35 et 15 h 22, l'essai de triage local a téléchargé 14,03 Go de modèles (Qwen3-VL-2B, sa version GGUF, deux SmolVLM), plus llama.cpp (0,08 Go). Les rejeux ont ajouté environ 0,3 Go. Cela aurait dû laisser environ 22,8 Go : il y en a 30,7, donc environ 7,9 Go ont été libérés entre-temps. `.venv-backup/`, présent le 1er décembre et absent aujourd'hui, en explique sans doute une grande partie, mais sa taille n'est plus mesurable ; le reste vient d'une activité hors du projet que je ne peux pas retracer.
 
@@ -319,7 +308,9 @@ Disque : 30,70 Go libres (et non 37), 22,7 Go utilisables ; environ 16 Go gardé
   - la règle d'exception sur la limite de 15 s est acceptée telle qu'écrite (au-delà de 5 % de réponses valides au-dessus de 15 s au pilote : 99e centile, plafonné à 30 s) ;
   - la réflexion MINIMAL passe en version 2 ;
   - accord pour envoyer des images CHAD à Gemini dans le cadre de l'évaluation générale ;
-  - **plafond de l'évaluation générale : 7 $** (décision du 2 décembre ; **le plan réduit en demande 20 $, proposition en attente de Christian** : le rappel seul vaut 13,80 $ garantis), sans jamais s'arrêter au milieu. Le script compte localement les appels prévus, les multiplie par une borne par appel qui ne peut pas être dépassée (0,004965 $), réduit la sélection avant de commencer par un tirage stratifié (graine 20261208) figé au gel, et refuse de partir au-delà de 7 $.
+  - **rappel tiré** : au plus 60 incidents par classe pour les bagarres et les personnes au sol, au hasard avec la graine 20261208, stratifiés par source (bagarre : UCF Fighting 20, Assault 20, CHAD 20 ; personne au sol : F1 et toutes les chutes CHAD, puis Le2i jusqu'à 60) ; tous les objets abandonnés et toutes les intrusions. Ordre du tirage commité avant toute étiquette (`general_eval_recall_draw.json`) ;
+  - **plafond de l'évaluation générale : 12 $** (coût garanti arrondi au dollar supérieur, au plus 12 $), sans jamais s'arrêter au milieu ; une reprise n'est faite que si le budget garanti restant la couvre ;
+  - Le2i : Christian télécharge l'archive à la main ; **rien n'est fait dessus avant qu'il dise qu'elle est déposée**. Le script compte localement les appels prévus, les multiplie par une borne par appel qui ne peut pas être dépassée (0,004965 $), réduit la sélection avant de commencer par un tirage stratifié (graine 20261208) figé au gel, et refuse de partir au-delà de 7 $.
 - **Le but est un système qui marche sur des sites jamais vus, pas un système réglé pour nos tests** (Christian, 2 décembre). Conséquences, détaillées dans ARCHITECTURE.md section 15 :
   - **Le lot 3 est un pilote technique** sur des données contaminées (G509, G299, chutes CAVIAR). On y corrige les bugs ; on n'y modifie ni la question, ni les seuils, ni les paramètres. Ses résultats ne sont pas une preuve.
   - **Gel** : après le pilote, code, question, seuils et paramètres sont figés dans un commit `v1-gel`. Aucun changement après avoir vu un résultat de l'évaluation générale ; tout changement ultérieur s'évalue sur un autre jeu neuf.
@@ -381,7 +372,7 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, sections 11, 13 et
 | 4 | **Écran opérateur minimal**, au contrat ALERT_FORMAT.md | Joshua | sam. 5 déc. |
 | 3 | **Pilote (lot 3)** : environ 160 appels, 0,33 $ en moyenne, 0,94 $ au plus ; bugs seulement | Chris ; Christian tape `send` | manifeste sam. 5 ; envoi lun. 7 matin |
 | G | **Gel `v1-gel`** : code, question, paramètres, zones, scoreur, critères, empreintes des feuilles de vérité | Opus ; Christian vérifie | lun. 7 au soir |
-| E | **Évaluation générale réduite** : calcul local lundi soir après le gel, envoi mardi 9 h ; 3 791 appels, 7,93 $ attendus, 18,96 $ garantis ; **plafond proposé 20 $** (à décider) | Opus (calcul local) ; Christian tape `send` ; Julian, Ziyi | mar. 8 déc. |
+| E | **Évaluation générale réduite et tirée** : calcul local lundi soir après le gel, envoi mardi 9 h ; 2 399 appels, 5,02 $ attendus, 11,995 $ garantis ; **plafond 12 $** | Opus (calcul local) ; Christian tape `send` ; Julian, Ziyi | mar. 8 déc. |
 | 5 | **Répétition de bout en bout** au point d'équipe | Joshua, Julian, équipe | mer. 9 déc. |
 | 6 | **Vidéo de 5 minutes et rendu**, avec les verdicts de l'évaluation, échecs compris | équipe | ven. 11 déc. |
 
@@ -464,6 +455,8 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, sections 11, 13 et
 | `general_eval_sources.json` | Sources neuves : fichiers, tailles, durées, fenêtres, appels et coûts estimés (écrit sans téléchargement) |
 | `general_eval_cut_rule.json` | Règle figée de découpe autour des incidents (rappel de l'évaluation générale) |
 | `general_eval_reduced.json` | Plan réduit : par source, minutes, appels, coût attendu et garanti, temps de calcul, incidents par classe |
+| `general_eval_recall_draw.json` | Tirage du rappel figé avant toute étiquette : parts par classe et par source, ordre des vidéos UCF-Crime et CHAD, règle d'ordre de Le2i |
+| `general_eval_drawn.json` | Plan avec le tirage : appels, coût attendu et garanti, plafond de 12 $, seuils de décision attendus |
 | `le2i_prepare.py` | Le2i : vérifie l'archive téléchargée à la main, garde les découpes autour des chutes, écrit le manifeste |
 
 ---

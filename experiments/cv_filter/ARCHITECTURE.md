@@ -1,6 +1,6 @@
 # Architecture, version 1 : chemin hybride (V3, règles locales, planche, Gemini)
 
-Date : 2 décembre 2026, cinquième rédaction : évaluation générale réduite (15.4 bis : rappel sur des découpes autour des incidents, base normale continue pour les fausses alertes et le coût), plafond proposé, ordre des téléchargements, répartition du calcul. Quatrième rédaction : `81c9645`.
+Date : 2 décembre 2026, sixième rédaction : rappel tiré au plus 60 incidents par classe pour les bagarres et les personnes au sol (décision de Christian), plafond de 12 $, seuils de décision attendus. Cinquième rédaction : `970fdb3`.
 La première rédaction de la version 1 est dans `113ab57` ; l'architecture du 28 novembre dans `45abc5a`.
 Ce document ne change aucun code. Aucun appel n'a été lancé pour l'écrire.
 
@@ -629,7 +629,9 @@ Règles pour toutes les étapes : V3 figé ; `i1_check.py` et la suite complète
 | La règle d'exception sur la limite de 15 s est **acceptée telle qu'écrite** (11.3) | si plus de 5 % des réponses valides du pilote dépassent 15 s, la limite devient le 99e centile mesuré, plafonné à 30 s ; c'est le seul paramètre qui peut changer après le pilote |
 | La réflexion **MINIMAL passe en version 2** | pilote et évaluation générale en `LOW` (section 12) |
 | **Accord pour envoyer des images CHAD à Gemini** dans le cadre de l'évaluation générale | le script garde l'option explicite qui l'atteste (15.10) ; l'accord ne vaut pas pour un autre usage |
-| **Plafond de dépense de l'évaluation générale : 7 $** | le script ne s'arrête jamais au milieu faute de budget et refuse de partir au-delà du plafond (15.8). **Le plan réduit de 15.4 bis garde tous les incidents et coûte 18,96 $ garantis (7,93 $ attendus) : 7 $ ne suffit pas. Proposition : 20 $, à décider par Christian.** Tant qu'il n'a pas décidé, le plafond reste 7 $ et le script refusera de partir |
+| Plafond de dépense de l'évaluation générale : 7 $ (premier choix) | remplacé par la décision suivante |
+| **Rappel tiré : au plus 60 incidents par classe pour les bagarres et les personnes au sol**, au hasard avec une graine fixe, stratifiés par source ; **tous** les objets abandonnés et toutes les intrusions ; base normale et pièges inchangés. Tirage commité avant toute étiquette et avant le gel | `general_eval_recall_draw.json` (15.4 bis) |
+| **Plafond = coût garanti arrondi au dollar supérieur, sans dépasser 12 $** | coût garanti du tirage : 12,54 $ ; la plus petite réduction de la base normale qui tient (vidéos normales UCF de 30 à 12 min) donne 11,995 $ : **plafond 12 $** (15.8) |
 
 ### 15.1 Contamination : ce qui ne peut plus servir de preuve
 
@@ -734,7 +736,20 @@ Liste exacte des fichiers, tailles, durées et coûts par source : `general_eval
 
 **3. Incendies exclus.** Les 100 vidéos UCF-Crime Arson et Explosion ne sont ni téléchargées ni envoyées : la version 1 ne couvre pas l'incendie, qui est rapporté « non couvert ».
 
-**Ce que le plan réduit garde** (`general_eval_reduced.json` ; [E] tant que les étiquettes à l'aveugle ne sont pas faites) :
+**Tirage du rappel (décision de Christian, `general_eval_recall_draw.json`, commité avant toute étiquette).** Bagarres et personnes au sol : au plus 60 incidents par classe. Objets abandonnés et intrusions : tous.
+
+| Classe | Sources et parts |
+|---|---|
+| Bagarre (60) | UCF-Crime Fighting 20, UCF-Crime Assault 20, CHAD 20 ; une source qui en a moins donne tout, et le manque passe aux autres dans cet ordre |
+| Personne au sol (60) | la scène filmée F1 et toutes les chutes de CHAD (chacune a moins de 20 cas), puis Le2i jusqu'à 60 |
+| Objet abandonné | tous : ABODA, scènes filmées P1–P6 |
+| Intrusion | toutes : scène filmée I1, entrées dans les zones dessinées à l'aveugle sur la base normale MEVA |
+
+- **Ordre figé maintenant.** UCF-Crime et CHAD : la liste de leurs vidéos, mélangée avec la graine 20261208. Le2i, dont l'archive n'est pas encore là : le rang de chaque vidéo est l'empreinte SHA-256 de « 20261208|le2i|<nom dans l'archive> ».
+- **Arrêt mécanique, après l'étiquetage à l'aveugle.** On prend les vidéos dans cet ordre, en sautant celles sans incident de la classe, indécidables ou exclues par la règle unique (caméra non fixe, plans coupés), jusqu'à la part de la source. Un événement CHAD vu par plusieurs caméras compte pour un incident et part avec toutes ses vues.
+- Les 3 clips CAVIAR restent à part, hors quota.
+
+**Ce que le plan réduit garde, avant le tirage** (`general_eval_reduced.json` ; [E] tant que les étiquettes à l'aveugle ne sont pas faites) :
 
 | Classe | Incidents gardés |
 |---|---|
@@ -809,6 +824,15 @@ Pour les fausses alertes et le coût, par strate (caméra calme, caméra chargé
 | Coût total au tarif 2027, relecture comprise | borne haute < 1,56 $ par caméra-heure | borne basse > 1,56 $ | indéterminé |
 
 - Phrases pour le coût : réussite, « sur [strate], le système coûte X $ par caméra-heure, relecture comprise, contre 1,56 $ pour l'opérateur » ; échec, « sur [strate], le système coûte plus cher que l'opérateur : nous ne le recommandons pas pour ces caméras » ; indéterminé, « nous ne savons pas encore s'il est moins cher sur [strate] ».
+- **Seuils attendus** (intervalle exact de Clopper-Pearson à 95 %, à titre indicatif ; le bootstrap par groupes de 15.6, utilisé pour le verdict, est un peu plus large) :
+
+  | Incidents | Réussite si | Échec si | Indéterminé |
+  |---|---|---|---|
+  | 60 (bagarre, personne au sol) | 54 ou plus (90 % : intervalle 79,5 % à 96,2 %) | 48 ou moins (80 %) | 49 à 53 |
+  | environ 17 (objet abandonné) | 17 sur 17 seulement (borne basse 80,5 %) | 12 ou moins | 13 à 16 |
+  | 11 ou moins (intrusion) | jamais : même 11 sur 11 laisse une borne basse de 71,5 % | 7 ou moins sur 11 | le reste |
+
+  Avec 60 cas, **les critères restent décidables** pour les bagarres et les personnes au sol, sauf si le rappel observé tombe entre 81 % et 89 %. L'objet abandonné ne peut réussir que sans aucun raté. L'intrusion ne peut qu'échouer ou rester indéterminée. Les 48 à 53 chutes de Le2i viennent de 4 pièces : l'intervalle par vidéo ne corrige pas cette ressemblance, ce qui sera dit avec le résultat.
 - **Le seuil de 90 %, la borne de 75 %, les 2 alertes par heure et les délais métier sont proposés, non signés.** Julian les fait valider ou les marque provisoires avant le gel ; ils ne changent plus après.
 - **Les échecs sont rapportés au même titre que les réussites** : même tableau, même place dans la vidéo, dans l'ordre des classes et non dans l'ordre des résultats.
 - Les résultats sur « caméras neuves d'un site vu » sont donnés à côté, jamais fondus dans la phrase sur les sites jamais vus.
@@ -823,20 +847,23 @@ Pour les fausses alertes et le coût, par strate (caméra calme, caméra chargé
 3. **Si le coût garanti dépasse le plafond, le script ne retire jamais un incident.** Il ne peut réduire que la base normale, par un tirage avec la graine 20261208 qui garde au moins 10 minutes de chaque caméra ou source. Si cela ne suffit pas, il refuse de partir et l'écrit (« Refus : coût garanti X $ au-delà du plafond de P $ ; aucun incident n'est retiré ; rien n'est envoyé »).
 4. La sélection finale et ses comptes sont écrits dans `general_eval_selection.json`, commité avant l'envoi.
 
-**Estimation du plan réduit** (`general_eval_reduced.json`) :
+5. **Reprises.** Pour que la garantie tienne sans compter chaque appel deux fois, une reprise après échec n'est faite que si le budget garanti restant la couvre. Sinon la fenêtre est « non jugée », comptée comme un raté si elle portait un incident, et le script continue : il ne s'arrête jamais au milieu.
+
+**Estimation avec le tirage** (`general_eval_drawn.json`) :
 
 | Ensemble | Minutes de vidéo | Appels | Coût attendu | Coût garanti |
 |---|---:|---:|---:|---:|
-| Rappel (découpes) | 450 | 2 760 | 5,78 $ | 13,80 $ |
+| Rappel tiré (découpes) | 240 | 1 476 | 3,09 $ | 7,38 $ |
 | Pièges filmés | 48 | 288 | 0,60 $ | 1,44 $ |
-| Base normale | 174 | 743 | 1,55 $ | 3,72 $ |
-| **Total** | **672** | **3 791** | **7,93 $** | **18,96 $** |
+| Base normale, avant réduction | 174 | 743 | 1,56 $ | 3,71 $ |
+| **Total avant réduction** | **462** | **2 507** | **5,25 $** | **12,54 $** |
+| Base normale réduite : vidéos UCF normales de 30 à 12 min | 156 | 635 | 1,33 $ | 3,18 $ |
+| **Total retenu** | **444** | **2 399** | **5,02 $** | **11,995 $** |
 
-Par source, au coût garanti : UCF-Crime Fighting 4,25 $ et Assault 2,25 $ ; Le2i 4,29 $ ; scènes filmées 1,58 $ et pièges 1,44 $ ; MEVA neuves 1,44 $ ; CHAD 0,72 $ pour les incidents et 0,72 $ pour les clips normaux ; ABODA 0,65 $ ; UCF normales 0,90 $ ; G424 0,58 $ ; G326 0,08 $ ; CAVIAR 0,06 $.
-
-**Plafond proposé : 20 $** (coût garanti 18,96 $, plus une petite marge pour l'incertitude des comptes [E]). La dépense attendue est d'environ 8 $. **Avec 7 $, le rappel seul (13,80 $ garantis) ne passe pas** : il faudrait retirer des incidents, ce que le plan exclut. Christian décide. Tant qu'il n'a pas décidé, le plafond reste 7 $ et le script refusera de partir.
-
-**Les comptes [E] les plus incertains :** la durée des vidéos Le2i (60 s supposées), le nombre de clips CHAD de bagarre (25 supposés), la part de fenêtres envoyées par V3 sur les découpes (toutes supposées envoyées). Le comptage exact du point 1 les remplace avant tout envoi.
+- **Plafond : 12 $** (coût garanti arrondi au dollar supérieur, comme décidé). La dépense attendue est d'environ 5 $.
+- **La plus petite réduction qui tient** retire 107 appels, soit 18 minutes de vidéo normale à 6 appels par minute. Je l'ai prise sur les vidéos normales UCF, qui passent de 30 à 12 minutes, au-dessus du plancher de 10 minutes par source. La retirer des clips normaux CHAD coûterait autant.
+- La base normale passe à **2,6 h**.
+- Les comptes du rappel sont des bornes hautes [E] : tous les clips CHAD de bagarre envoyés (environ 25), 11 clips CHAD de chute, 59 chutes Le2i si CHAD n'en donne aucune. Le comptage exact après le gel les remplace. S'il dépasse 12 $, le script réduit encore la base normale (au plus jusqu'aux planchers), sinon il refuse de partir. Il ne retire jamais un incident tiré.
 
 ### 15.8 bis Temps de calcul sur ce CPU
 
@@ -849,10 +876,10 @@ Par source, au coût garanti : UCF-Crime Fighting 4,25 $ et Assault 2,25 $ ; Le2
 | Travail | Temps |
 |---|---:|
 | Caches 384 px des 4 caméras MEVA neuves | environ 5 min |
-| Chaîne locale (V3, règles, branche objet, planches) sur 672 min de vidéo, 4 processus | environ 75 min |
-| Appels Gemini : 3 791 × 8,4 s, 8 requêtes en parallèle (4 si le fournisseur limite, à vérifier au pilote) | 65 à 135 min |
+| Chaîne locale (V3, règles, branche objet, planches) sur 444 min de vidéo, 4 processus | environ 50 min |
+| Appels Gemini : 2 399 × 8,4 s, 8 requêtes en parallèle (4 si le fournisseur limite, à vérifier au pilote) | 42 à 84 min |
 | Rejeu causal, appariement, bootstrap | environ 15 min |
-| **Total** | **environ 2 h 40 à 3 h 50** |
+| **Total** | **environ 1 h 50 à 2 h 35** |
 
 **Cela tient dans une journée, sans réduire davantage.** Si le pilote montre des délais ou des limites pires que prévu, deux réductions restent possibles sans perdre d'incident :
 - ramener la base normale à environ 1,5 h (tirage du point 3 de 15.8) ;
@@ -865,7 +892,7 @@ Par source, au coût garanti : UCF-Crime Fighting 4,25 $ et Assault 2,25 $ ; Le2
 | Étape | Quand | Ajout sur le disque | Pic pendant l'étape | Libre après |
 |---|---|---:|---:|---:|
 | 1. Le2i : archive téléchargée à la main dans `data/le2i/`, puis `le2i_prepare.py` (vérifie, garde les découpes autour des chutes) et `--delete-zip` | jeu. 3 | +0,3 Go gardés [E] | +9,3 Go (archive et découpes) | 30,4 Go |
-| 2. UCF-Crime : Fighting (2,00 Go), Assault (0,97 Go), normales de test tirées (0,4 Go [E]), membre par membre | jeu. 3 | +3,4 Go | +3,4 Go | 27,0 Go |
+| 2. UCF-Crime : Fighting (2,00 Go) et Assault (0,97 Go) en entier, pour pouvoir sauter une vidéo exclue sans retélécharger ; normales de test tirées, 12 min (environ 0,2 Go [E]) ; membre par membre | jeu. 3 | +3,2 Go | +3,2 Go | 27,2 Go |
 | 3. MEVA : 4 caméras neuves (2,16 Go) et leurs caches 384 px (2,0 Go) | jeu. 3 | +4,2 Go | +4,2 Go | 22,8 Go |
 | 4. ABODA (0,27 Go), 3 clips CAVIAR (0,02 Go) | jeu. 3 | +0,3 Go | +0,3 Go | 22,5 Go |
 | 5. Scènes filmées, transcodées en 720p avant la copie | ven. 4 – sam. 5 | +3,4 Go [E] | +3,4 Go | 19,1 Go |
