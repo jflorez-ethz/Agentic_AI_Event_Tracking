@@ -734,6 +734,8 @@ Liste exacte des fichiers, tailles, durées et coûts par source : `general_eval
 | CHAD, 8 clips normaux | 24 min | site jamais vu |
 | UCF-Crime, vidéos normales de test tirées avec la graine 20261208 jusqu'à 30 min | 30 min | sites réels variés |
 
+**Ce que mesure Le2i (constaté le 2 décembre, `le2i_manifest.json`).** Les vidéos Le2i durent 12 s en moyenne et commencent en médiane 6 s avant la chute. R2 ne peut pas s'y déclencher (30 s d'immobilité), et la chaîne n'a pas de mise en route. **Le2i mesure donc le jugement de Gemini sur une chute vue dans une ou deux fenêtres, pas la chaîne complète.** La chaîne complète sur les chutes se mesure sur CHAD. Les résultats Le2i et CHAD sont rapportés séparément dans la classe personne au sol. Les 60 vidéos sans annotation de Lecture room et d'Office ne sont pas utilisées. L'archive Le2i a été supprimée par Christian ; les 99 découpes et le manifeste restent.
+
 **3. Incendies exclus.** Les 100 vidéos UCF-Crime Arson et Explosion ne sont ni téléchargées ni envoyées : la version 1 ne couvre pas l'incendie, qui est rapporté « non couvert ».
 
 **Tirage du rappel (décision de Christian, `general_eval_recall_draw.json`, commité avant toute étiquette).** Bagarres et personnes au sol : au plus 60 incidents par classe. Objets abandonnés et intrusions : tous.

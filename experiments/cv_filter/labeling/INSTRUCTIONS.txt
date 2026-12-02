@@ -1,0 +1,91 @@
+ÉTIQUETAGE À L'AVEUGLE — ÉVALUATION GÉNÉRALE (Security, Augmented)
+Version du 2 décembre 2026. Lecteur principal : Julian. Second lecteur (20 % des vidéos) : Roy.
+
+1. POURQUOI CE TRAVAIL
+Vos étiquettes sont la vérité de référence. Le système sera jugé sur elles : ce que vous voyez dans la vidéo,
+pas ce que le système en dit. Elles doivent donc être écrites sans rien savoir du système.
+
+2. RÈGLES D'AVEUGLE (À RESPECTER STRICTEMENT)
+- N'ouvrez jamais le dossier data/eval/hidden/ : il contient la correspondance entre les identifiants et les
+  fichiers d'origine.
+- Ne regardez aucune planche, aucune réponse de Gemini, aucun incident, aucun résultat du système, et n'en
+  parlez pas avec Christian ni avec Chris tant que les feuilles ne sont pas rendues.
+- Ne cherchez pas les vidéos ailleurs (sur Internet, dans le dossier d'origine) : travaillez uniquement à partir
+  du chemin donné dans la feuille.
+- Roy remplit sa feuille (*_roy_20pc.csv) sans voir celle de Julian, et inversement.
+
+3. LES FEUILLES
+Dossier : data/eval/labels/
+  chad_julian.csv, ucf_julian.csv, aboda_julian.csv, meva_julian.csv   (une ligne par vidéo, ordre aléatoire)
+  chad_roy_20pc.csv, ucf_roy_20pc.csv, aboda_roy_20pc.csv, meva_roy_20pc.csv   (second lecteur, 20 %)
+  filmed_julian.csv   (vide : les scènes filmées y seront ajoutées après le tournage)
+Colonnes déjà remplies : id, chemin (lien vers la vidéo), duree_s.
+Colonnes à remplir : classe, debut_s, fin_s, t_dernier_proprietaire_s, notes, lecteur.
+
+4. COMMENT REMPLIR
+- Ouvrez la vidéo avec un lecteur qui affiche le temps à la dixième de seconde (VLC ou mpv). Regardez-la en
+  entier, au moins une fois à vitesse normale.
+- Une ligne par événement. Si une vidéo contient plusieurs événements, copiez la ligne (même id, même chemin)
+  et remplissez une ligne par événement.
+- Si la vidéo ne contient aucun des événements ci-dessous : classe = rien, debut_s et fin_s vides.
+- Temps en secondes depuis le début de la vidéo, avec une décimale (ex. 12.4). Précision visée : 0,5 s.
+- lecteur : vos initiales.
+- notes : tout ce qui peut aider (ce que vous voyez, doute, qualité de l'image). Une phrase suffit.
+
+5. LES CLASSES
+Valeurs permises dans la colonne classe : bagarre, personne_au_sol, objet_abandonne, intrusion, rien, indecidable.
+
+bagarre
+  Contact physique agressif entre au moins deux personnes : coups, coups de pied, poussées violentes, lutte au
+  corps à corps, une personne frappée alors qu'elle est au sol.
+  debut_s : première image du premier contact agressif. fin_s : dernière image de contact agressif, avant une
+  séparation qui dure au moins 5 s (ou la fin de la vidéo).
+  Pas une bagarre : sport ou jeu (même rugueux), accolade, danse, bousculade involontaire dans une foule, dispute
+  sans contact. Si vous hésitez, mettez bagarre et écrivez pourquoi dans notes.
+
+personne_au_sol
+  Une personne qui tombe, s'effondre, ou se trouve allongée au sol plus de 5 s, quelle qu'en soit la cause
+  (chute, malaise, coup reçu, personne endormie au sol).
+  debut_s : première image où la personne est au sol. fin_s : dernière image avant qu'elle se relève (ou la fin
+  de la vidéo).
+  Pas une personne au sol : quelqu'un qui s'assoit volontairement par terre ou sur une marche, s'accroupit,
+  ramasse un objet, s'allonge sur un banc ou un lit, fait des étirements ou du sport. Une chute suivie d'un relevé
+  immédiat (moins de 5 s au sol) : mettez personne_au_sol et écrivez « relevé rapide » dans notes.
+  Une même chute vue pendant une bagarre : une ligne bagarre et une ligne personne_au_sol.
+
+objet_abandonne
+  Un objet (sac, sac à dos, valise, carton, paquet) posé par une personne qui s'en éloigne et le laisse sans
+  surveillance.
+  debut_s : image où l'objet est posé. t_dernier_proprietaire_s : dernière image où la personne qui l'a posé est
+  encore près de l'objet (à portée de main, environ 2 m). fin_s : image où quelqu'un le reprend (ou la fin de la
+  vidéo).
+  Notez tous les dépôts où le propriétaire s'éloigne, même s'il revient vite : ne décidez pas vous-même si c'est
+  « assez long » ; les temps suffisent.
+  Pas un objet abandonné : un objet posé à côté de son propriétaire qui reste près de lui ; du mobilier ; un objet
+  déjà présent au début de la vidéo et jamais touché (mettez-le dans notes si vous le remarquez).
+  Si vous ne savez pas qui a posé l'objet : laissez t_dernier_proprietaire_s vide et écrivez-le dans notes.
+
+intrusion
+  Uniquement pour les vidéos qui ont une zone interdite dessinée (caméras MEVA et scènes filmées). Les zones vous
+  seront fournies à part, sur une image de référence de chaque caméra, avec leur horaire.
+  Une intrusion = une personne qui entre dans la zone interdite pendant l'horaire interdit.
+  debut_s : première image où la personne est dans la zone. fin_s : dernière image où elle y est encore.
+  Tant que la zone d'une caméra ne vous a pas été fournie, n'étiquetez pas d'intrusion sur cette caméra.
+
+rien
+  Aucun des événements ci-dessus dans toute la vidéo. C'est une réponse normale et fréquente.
+
+indecidable
+  L'image ne permet pas de décider : trop sombre, trop floue, personnes trop petites, caméra qui bouge, vidéo
+  montée en plusieurs plans, écran noir. Écrivez la raison dans notes.
+
+6. CAS LIMITES FRÉQUENTS
+- Plusieurs personnes au sol en même temps : une ligne par personne.
+- Une bagarre qui commence avant le début de la vidéo : debut_s = 0 et « commencée avant » dans notes.
+- Un événement qui continue après la fin : fin_s = durée de la vidéo et « continue après » dans notes.
+- Une vidéo avec un texte incrusté (titre, date) : ignorez le texte, jugez l'image.
+- Si la vidéo ne s'ouvre pas : classe indecidable, notes « ne s'ouvre pas ».
+
+7. QUAND VOUS AVEZ FINI
+Prévenez Christian. Les feuilles remplies ne vont pas dans git ; leur empreinte SHA-256 est notée dans le journal
+avant le gel. Toute correction ultérieure se fait dans un fichier d'errata daté, jamais dans la feuille.

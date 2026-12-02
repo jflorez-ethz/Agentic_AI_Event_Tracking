@@ -1,6 +1,6 @@
 # Journal du projet — filtre de coût, règles et chemin Gemini
 
-Mis à jour le 2 décembre 2026, après la préparation de Le2i (archive déposée par Christian).
+Mis à jour le 2 décembre 2026, après le téléchargement des sources neuves et la préparation des feuilles d'étiquetage à l'aveugle.
 
 À lire en premier dans toute nouvelle session : Fable, Opus, Astra ou un coéquipier.
 
@@ -71,7 +71,8 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 | 02/12 | `81c9645` | **Décisions de Christian ; contrôle de lumière de la branche objet (étape 2 bis) ; données neuves préparées sans téléchargement** ; aucun appel | G509 : **0 question objet au lieu de 3** (4 pièces fermées « changement de lumière ») ; objets synthétiques gardés. Seules **4 caméras MEVA** sont vraiment neuves (aucune chargée). UCF-Crime : extraction vidéo par vidéo vérifiée. Le2i : téléchargement manuel (anti-robot). **7 $ ≈ 1 409 appels à la borne** (dépense attendue 2,95 $) ; tout envoyer : 5 695 appels, 11,92 $ attendus | ARCHITECTURE.md §7.2, §15.0, §15.4, §15.8 ; `object_light_check.json`, `meva_general_selection.json`, `general_eval_sources.json` |
 | 02/12 | `970fdb3` | **Évaluation générale réduite** ; script Le2i ; inventaire du disque ; aucun appel, rien téléchargé | Rappel sur des découpes autour de chaque incident (règle figée `general_eval_cut_rule.json`), fausses alertes et coût sur 2,9 h de vidéo normale continue, incendies exclus. **3 791 appels, 7,93 $ attendus, 18,96 $ garantis** ; le rappel seul vaut 13,80 $ garantis : **7 $ ne suffit pas, plafond proposé 20 $**. Calcul estimé à 2 h 40 – 3 h 50 au total | ARCHITECTURE.md §15.4 bis, §15.8, §15.8 bis, §15.9 ; `general_eval_reduced.json` |
 | 02/12 | `11239f8` | **Rappel tiré** (au plus 60 bagarres et 60 personnes au sol, stratifiés par source ; tous les objets et intrusions), **plafond 12 $**, nettoyage du disque autorisé par Christian ; aucun appel, rien téléchargé | 2 399 appels, 5,02 $ attendus, 11,995 $ garantis, après la plus petite réduction de la base normale (vidéos normales UCF de 30 à 12 min). Avec 60 cas, un rappel de 90 % donne 79,5 % à 96,2 % : réussite à 54 sur 60 ou plus, échec à 48 ou moins | ARCHITECTURE.md §15.0, §15.4 bis, §15.7, §15.8 ; `general_eval_recall_draw.json`, `general_eval_drawn.json` |
-| 02/12 | après `11239f8` | **Le2i préparé** (archive déposée à la main par Christian) ; 14 Go de modèles orphelins supprimés par Christian ; aucun appel | Archive de 9 608 701 260 octets (8,95 Gio), CRC vérifiés. 6 archives de scène, 190 vidéos : **99 chutes appariées et découpées** (29 Mo), 31 vidéos annotées sans chute, **60 vidéos sans annotation** (Lecture room, Office). Vidéos de 12 s en moyenne : la part Le2i du tirage coûte au plus 95 appels au lieu de 354, mais la vidéo commence en médiane 6 s avant la chute, pas 60 | `le2i_manifest.json` |
+| 02/12 | `ffaff04` | **Le2i préparé** (archive déposée à la main par Christian) ; 14 Go de modèles orphelins supprimés par Christian ; aucun appel | Archive de 9 608 701 260 octets (8,95 Gio), CRC vérifiés. 6 archives de scène, 190 vidéos : **99 chutes appariées et découpées** (29 Mo), 31 vidéos annotées sans chute, **60 vidéos sans annotation** (Lecture room, Office). Vidéos de 12 s en moyenne : la part Le2i du tirage coûte au plus 95 appels au lieu de 354, mais la vidéo commence en médiane 6 s avant la chute, pas 60 | `le2i_manifest.json` |
+| 02/12 | après `ffaff04` | **Sources neuves téléchargées et vérifiées ; feuilles d'étiquetage à l'aveugle prêtes** ; aucun appel | ABODA (11 vidéos, `git fsck` et tailles), MEVA G300/G328/G331/G638 (16 fichiers, 80,1 min, tailles), UCF-Crime Fighting 50 (143,9 min) et Assault 50 (72,2 min), CRC-32 vérifiés. **La première vidéo normale tirée dure 60 min** (12 prévues) : décision à prendre. 9 feuilles, identifiants opaques, liens physiques | `fresh_*_manifest.json`, `labeling/INSTRUCTIONS.txt` |
 
 ---
 
@@ -256,6 +257,36 @@ Disque : 30,70 Go libres (et non 37), 22,7 Go utilisables ; environ 16 Go gardé
 - **Coût avant tirage** : 3 791 appels, 7,93 $ attendus, 18,96 $ garantis. **Après le tirage de Christian** (60 bagarres, 60 personnes au sol) et la plus petite réduction de la base normale (vidéos normales UCF de 30 à 12 min, base de 2,6 h) : **2 399 appels, 5,02 $ attendus, 11,995 $ garantis, plafond 12 $** (`general_eval_drawn.json`). Calcul : environ 1 h 50 à 2 h 35 en tout.
 - **Décidabilité (15.7)** : avec 60 cas, réussite à 54 ou plus (90 % : intervalle exact 79,5 % à 96,2 %), échec à 48 ou moins, indéterminé entre les deux. Objet abandonné (environ 17) : réussite seulement à 17 sur 17. Intrusion (quelques cas) : jamais de réussite possible.
 - **Temps de calcul mesuré** sur ce CPU : la validation de l'étape 2 a pris **8 minutes au total** pour 4 × 20 min (4 processus en parallèle ; 7,7 à 8,0 min par caméra chargée). Pour le plan réduit : environ 75 min de calcul local, 65 à 135 min d'appels, 15 min de mesures. Calcul local lundi soir après le gel, envoi mardi 9 h.
+- **Le2i : ce qu'il mesure** (noté aussi dans ARCHITECTURE.md 15.4 bis). Vidéos de 12 s en moyenne, R2 ne peut pas s'y déclencher : **Le2i mesure le jugement de Gemini sur des chutes vues dans une ou deux fenêtres, pas la chaîne complète.** La chaîne complète sur les chutes se mesure sur CHAD. Les 60 vidéos sans annotation de Lecture room et d'Office ne sont pas utilisées. **L'archive Le2i a été supprimée par Christian** ; les 99 découpes (`data/le2i/cuts/`) et le manifeste restent.
+- **Sources neuves téléchargées le 2 décembre** (`fresh_data.py` ; rien dans git ; espace libre vérifié avant et après chaque source, jamais sous 8 Go) :
+
+  | Source | Fichiers | Vérification | Libre avant → après |
+  |---|---|---|---|
+  | ABODA (`data/aboda/repo`) | 11 vidéos, 20,9 min | `git fsck` complet ; tailles identiques à celles de l'API GitHub ; SHA-256 notés | 47,04 → 46,50 Go |
+  | MEVA G300, G328, G331, G638 (`data/meva/videos`) | 16 fichiers de 5 min, 80,1 min | tailles identiques au listage du dépôt (l'ETag en plusieurs morceaux ne permet pas de contrôle MD5) ; SHA-256 notés | 46,50 → 44,34 Go |
+  | UCF-Crime (`data/ucf_crime`) | Fighting 50 (143,9 min), Assault 50 (72,2 min), 1 vidéo normale | extraction membre par membre ; CRC-32 et taille de chaque vidéo comparés au répertoire de l'archive | 44,34 → 40,06 Go |
+
+  - **Les vidéos d'incident sont gardées entières** : la règle de découpe utilise les temps écrits à l'aveugle par Julian, qui n'existent pas encore. Elles seront découpées après l'étiquetage.
+  - **Ordre des vidéos normales UCF** figé avant tout téléchargement (`general_eval_normal_draw.json`). **La première tirée (`Normal_Videos_935`) dure 60 minutes** : la règle « jusqu'à 12 min, la dernière gardée entière » en garde donc 60, ce qui ajouterait environ 290 appels (1,44 $ garantis) et ferait dépasser le plafond de 12 $. **Décision à prendre par Christian** : soit garder les 12 premières minutes de cette vidéo (vidéo continue, coupée à 12 min), soit sauter les vidéos de plus de 12 min dans l'ordre de tirage. Elle est dans la feuille UCF en attendant ; sa durée de 3 600 s la distingue des autres.
+  - Les caches 384 px des 4 caméras MEVA neuves (environ 2 Go) ne sont pas encore construits : ils le seront après le gel, avec le calcul local.
+- **Feuilles d'étiquetage à l'aveugle** (`fresh_data.py sheets` ; `data/eval/labels/`, ignoré par git ; instructions dans `labeling/INSTRUCTIONS.txt`, copiées à côté des feuilles) :
+  - une feuille par source pour Julian et une feuille de second lecteur (20 %, tirée avec graine) pour Roy. Colonnes : id, chemin, durée, classe (bagarre, personne au sol, objet abandonné, intrusion, rien, indécidable), début, fin, dernière présence du propriétaire (objets seulement), notes, lecteur ;
+  - **identifiants opaques et ordre aléatoire** (graine `20261208|sheet|<source>`). Les vidéos sont atteintes par des **liens physiques** dans `data/eval/videos/<source>/` : contrairement à des liens symboliques, ils ne montrent pas le nom d'origine (par exemple `Fighting038_x264.mp4`). La correspondance est dans `data/eval/hidden/`, que les étiqueteurs n'ouvrent pas ;
+  - **CHAD : nouvelle feuille.** L'ancienne (`data/chad/labels/chad_label_sheet.csv`, gardée pour le plan de posture) montre l'annotation d'origine (`anomalous_segments_s`) et des noms qui révèlent l'anomalie (suffixe `_1`) : elle enfreint la règle d'aveugle ;
+  - la feuille MEVA couvre les 16 fichiers des caméras neuves et les 8 fichiers de G424 et G326. **Les intrusions ne s'étiquettent qu'une fois les zones dessinées par Julian sur une image de référence**, ce qui reste à faire.
+
+  | Feuille vide | Lignes | SHA-256 |
+  |---|---:|---|
+  | `chad_julian.csv` | 142 | `b1258022653d9dfe9643f8a70ffb91a6b0d6c67e41026b4c7b760cf7e4cd3ecf` |
+  | `chad_roy_20pc.csv` | 28 | `aad050fc9db0c5b85ae419cc72279079905bd7a42d6a53e9a29c1b96a162e6d1` |
+  | `ucf_julian.csv` | 101 | `29c5b38e4821078abc4f9921b926e36d78ac8e7b85b087a74295d5c5f12d5278` |
+  | `ucf_roy_20pc.csv` | 20 | `39d9478d4e235aa60aafcb23999f8e5107fe4416c60aeabd69777a100a861094` |
+  | `aboda_julian.csv` | 11 | `a3dc5b1c1cbf13cb0a3a7ca4d8e0bcd010ca66aa818121dbce205db999cb5e34` |
+  | `aboda_roy_20pc.csv` | 2 | `da86acd303cfc1fb9ef69f12df16447da19b5bd6073849c0c0407338eb174c7e` |
+  | `meva_julian.csv` | 24 | `063236a5f89cbc685be3b7e159e747f8c7d210e38a4d7b577354c5396f7cf64d` |
+  | `meva_roy_20pc.csv` | 5 | `544bb622a9c3b577c55a450af557838ee68da0512f3d75cff8d81d97507260b4` |
+  | `filmed_julian.csv` (en-tête seul) | 0 | `e57e93018b782b02facaf8b08be605decebefd6b71dfd946fc4935fd05580e9f` |
+
 - **Le2i, préparé le 2 décembre** (`le2i_manifest.json`, découpes dans `data/le2i/cuts/`, archive gardée jusqu'à la relecture de Christian) :
   - archive de 9 608 701 260 octets (les 8,95 Go du portail sont des gibioctets), SHA-256 `01df91e3…`, CRC de tous les fichiers vérifiés ; elle contient 6 archives de scène stockées et un README (320×240, 25 i/s ; certaines vidéos sont en fait en 320×180 et à 24 i/s) ;
   - 190 vidéos : Coffee_room_01 (48, 48 chutes), Coffee_room_02 (22, 14 chutes), Home_01 (30, 30 chutes), Home_02 (30, 7 chutes), Lecture room (27) et Office (33) **sans aucun fichier d'annotation**. Le dossier d'annotations de Coffee_room_02 s'appelle `Annotations_files` ;
@@ -467,6 +498,10 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, sections 11, 13 et
 | `general_eval_drawn.json` | Plan avec le tirage : appels, coût attendu et garanti, plafond de 12 $, seuils de décision attendus |
 | `le2i_prepare.py` | Le2i : vérifie l'archive téléchargée à la main (archives de scène lues sur place), garde les découpes autour des chutes dans l'ordre de tirage, écrit le manifeste |
 | `le2i_manifest.json` | Manifeste Le2i : 190 vidéos, rang de tirage, chutes, découpes et empreintes ; aucune image |
+| `fresh_data.py` | Téléchargement vérifié des sources neuves (ABODA, MEVA, UCF-Crime) et feuilles d'étiquetage à l'aveugle |
+| `fresh_aboda_manifest.json`, `fresh_meva_manifest.json`, `fresh_ucf_manifest.json`, `fresh_sheets_manifest.json` | Fichiers téléchargés, vérifications, empreintes, durées ; empreintes des feuilles vides |
+| `general_eval_normal_draw.json` | Ordre figé des vidéos normales de test UCF-Crime pour la base normale |
+| `labeling/INSTRUCTIONS.txt` | Instructions d'étiquetage à l'aveugle (Julian, Roy) |
 
 ---
 

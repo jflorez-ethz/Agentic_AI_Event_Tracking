@@ -1,0 +1,185 @@
+{
+ "source": "https://mevadata-public-01.s3.amazonaws.com/",
+ "selection": "meva_general_selection.json",
+ "all_checks_ok": true,
+ "files": [
+  {
+   "key": "drops-123-r13/2018-03-11/16/2018-03-11.16-15-04.16-20-04.school.G300.r13.avi",
+   "file": "data/meva/videos/2018-03-11.16-15-04.16-20-04.school.G300.r13.avi",
+   "bytes": 136560056,
+   "expected_bytes": 136560056,
+   "size_ok": true,
+   "etag": "ffc3e0d6d5e0464799f6834c6d7bad4f-17",
+   "md5_matches_etag": "multipart etag: size check only",
+   "sha256": "31c922af8006338086da2a5ea1a39893ad70935a5a92c87daf092bfeb41e53c0",
+   "duration_s": 300.0
+  },
+  {
+   "key": "drops-123-r13/2018-03-11/16/2018-03-11.16-20-04.16-25-04.school.G300.r13.avi",
+   "file": "data/meva/videos/2018-03-11.16-20-04.16-25-04.school.G300.r13.avi",
+   "bytes": 152442298,
+   "expected_bytes": 152442298,
+   "size_ok": true,
+   "etag": "0669d7eaf58da194e085c0079f664b33-19",
+   "md5_matches_etag": "multipart etag: size check only",
+   "sha256": "3e9844b217ffa3795ad5798eacb1d6f967485e17ea4fa1418281e57d622d266c",
+   "duration_s": 300.0
+  },
+  {
+   "key": "drops-123-r13/2018-03-11/16/2018-03-11.16-25-04.16-30-04.school.G300.r13.avi",
+   "file": "data/meva/videos/2018-03-11.16-25-04.16-30-04.school.G300.r13.avi",
+   "bytes": 186145528,
+   "expected_bytes": 186145528,
+   "size_ok": true,
+   "etag": "0ff6e45872cda013f9fbc5d3dc446237-23",
+   "md5_matches_etag": "multipart etag: size check only",
+   "sha256": "60cb850cfbdbb56726821e1e952f5597c150ea48a13c6dcfc8235ef459616844",
+   "duration_s": 300.0
+  },
+  {
+   "key": "drops-123-r13/2018-03-11/16/2018-03-11.16-30-04.16-35-04.school.G300.r13.avi",
+   "file": "data/meva/videos/2018-03-11.16-30-04.16-35-04.school.G300.r13.avi",
+   "bytes": 167245672,
+   "expected_bytes": 167245672,
+   "size_ok": true,
+   "etag": "d31b88c3c0bc6dc978edb9021430ddde-20",
+   "md5_matches_etag": "multipart etag: size check only",
+   "sha256": "b1b44dc62e27b5bad6d0becf9004adb98ca18046ab23b6f5ed8640dbd47be898",
+   "duration_s": 300.0
+  },
+  {
+   "key": "drops-123-r13/2018-03-11/11/2018-03-11.11-15-00.11-20-00.school.G328.r13.avi",
+   "file": "data/meva/videos/2018-03-11.11-15-00.11-20-00.school.G328.r13.avi",
+   "bytes": 104261846,
+   "expected_bytes": 104261846,
+   "size_ok": true,
+   "etag": "af65aeee85ee12b2bb61c670ec14621f-13",
+   "md5_matches_etag": "multipart etag: size check only",
+   "sha256": "336190b4e7e827d78d26c53404b79a93dea5c68e9de2491270b145e1c56d1715",
+   "duration_s": 300.0
+  },
+  {
+   "key": "drops-123-r13/2018-03-11/11/2018-03-11.11-20-00.11-25-00.school.G328.r13.avi",
+   "file": "data/meva/videos/2018-03-11.11-20-00.11-25-00.school.G328.r13.avi",
+   "bytes": 112627400,
+   "expected_bytes": 112627400,
+   "size_ok": true,
+   "etag": "cc0c65036a474f0f2c5899f4cf43473b-14",
+   "md5_matches_etag": "multipart etag: size check only",
+   "sha256": "21a976d0160889a8b7317b76364db9f93c71aff2d5d703904cb813027aadd151",
+   "duration_s": 300.033
+  },
+  {
+   "key": "drops-123-r13/2018-03-11/11/2018-03-11.11-25-00.11-30-00.school.G328.r13.avi",
+   "file": "data/meva/videos/2018-03-11.11-25-00.11-30-00.school.G328.r13.avi",
+   "bytes": 130828836,
+   "expected_bytes": 130828836,
+   "size_ok": true,
+   "etag": "30d85f195a68dc9b87242043ac115be7-16",
+   "md5_matches_etag": "multipart etag: size check only",
+   "sha256": "69824869ed07b56853da13fc9bd030718243a7396264592f56df621f34750b07",
+   "duration_s": 300.033
+  },
+  {
+   "key": "drops-123-r13/2018-03-11/11/2018-03-11.11-30-00.11-35-00.school.G328.r13.avi",
+   "file": "data/meva/videos/2018-03-11.11-30-00.11-35-00.school.G328.r13.avi",
+   "bytes": 131433880,
+   "expected_bytes": 131433880,
+   "size_ok": true,
+   "etag": "ad3b62512921a0de8a7a38b1047d0e80-16",
+   "md5_matches_etag": "multipart etag: size check only",
+   "sha256": "3cbc6888305ce05a769ad6e759237966bddb2cf5a2efb9c06edea49ddac391d6",
+   "duration_s": 300.033
+  },
+  {
+   "key": "drops-123-r13/2018-03-11/16/2018-03-11.16-10-00.16-15-00.bus.G331.r13.avi",
+   "file": "data/meva/videos/2018-03-11.16-10-00.16-15-00.bus.G331.r13.avi",
+   "bytes": 72867366,
+   "expected_bytes": 72867366,
+   "size_ok": true,
+   "etag": "f2c4c4e283acac94c237368badfa4dbb-9",
+   "md5_matches_etag": "multipart etag: size check only",
+   "sha256": "77bff6ac6f403a15086e08d9265297747c9a8ee8c13afc4b9f8d05e39f72a260",
+   "duration_s": 300.3
+  },
+  {
+   "key": "drops-123-r13/2018-03-11/16/2018-03-11.16-15-00.16-20-00.bus.G331.r13.avi",
+   "file": "data/meva/videos/2018-03-11.16-15-00.16-20-00.bus.G331.r13.avi",
+   "bytes": 90110124,
+   "expected_bytes": 90110124,
+   "size_ok": true,
+   "etag": "9a20954c6bc163124df721d2a593c3ba-11",
+   "md5_matches_etag": "multipart etag: size check only",
+   "sha256": "353322267508f34566fff075d6afbb0d4f30518e0d179ada44ffc12acad5f8ed",
+   "duration_s": 300.3
+  },
+  {
+   "key": "drops-123-r13/2018-03-11/16/2018-03-11.16-20-00.16-25-00.bus.G331.r13.avi",
+   "file": "data/meva/videos/2018-03-11.16-20-00.16-25-00.bus.G331.r13.avi",
+   "bytes": 87225020,
+   "expected_bytes": 87225020,
+   "size_ok": true,
+   "etag": "e20faa0560f540a8b0cd09520aee3fd2-11",
+   "md5_matches_etag": "multipart etag: size check only",
+   "sha256": "e9428729f0ef403fa8676d6bd7c7b9f274cbdb6b1b5a1f7b0bbe658154f2995c",
+   "duration_s": 300.333
+  },
+  {
+   "key": "drops-123-r13/2018-03-11/16/2018-03-11.16-25-00.16-30-00.bus.G331.r13.avi",
+   "file": "data/meva/videos/2018-03-11.16-25-00.16-30-00.bus.G331.r13.avi",
+   "bytes": 74571462,
+   "expected_bytes": 74571462,
+   "size_ok": true,
+   "etag": "32cf58fca7bc39ba7cf8f984620a8b35-9",
+   "md5_matches_etag": "multipart etag: size check only",
+   "sha256": "7f6062ed92a68e324c68d683b3cf10cbfeb0876795725bb32798de08e5713e48",
+   "duration_s": 300.267
+  },
+  {
+   "key": "drops-123-r13/2018-03-11/16/2018-03-11.16-15-00.16-19-59.school.G638.r13.avi",
+   "file": "data/meva/videos/2018-03-11.16-15-00.16-19-59.school.G638.r13.avi",
+   "bytes": 192788286,
+   "expected_bytes": 192788286,
+   "size_ok": true,
+   "etag": "87a025fba31f5cc378ab87f9c447accd-23",
+   "md5_matches_etag": "multipart etag: size check only",
+   "sha256": "6617c9b9d7b50ec8fee9ec720dd872c4468088aab5477ee913983e3cee2193a3",
+   "duration_s": 300.067
+  },
+  {
+   "key": "drops-123-r13/2018-03-11/16/2018-03-11.16-20-00.16-25-01.school.G638.r13.avi",
+   "file": "data/meva/videos/2018-03-11.16-20-00.16-25-01.school.G638.r13.avi",
+   "bytes": 174593006,
+   "expected_bytes": 174593006,
+   "size_ok": true,
+   "etag": "5c355b8a39bcea710038a0ebb22fa42e-21",
+   "md5_matches_etag": "multipart etag: size check only",
+   "sha256": "4ad91bb5794c33564b49b2406194e8e1bc5c70aa9b25a07f522ed6ab96d2598b",
+   "duration_s": 302.0
+  },
+  {
+   "key": "drops-123-r13/2018-03-11/16/2018-03-11.16-25-02.16-30-01.school.G638.r13.avi",
+   "file": "data/meva/videos/2018-03-11.16-25-02.16-30-01.school.G638.r13.avi",
+   "bytes": 171381662,
+   "expected_bytes": 171381662,
+   "size_ok": true,
+   "etag": "e1fd9c9e56add4a114b339a7164d749d-21",
+   "md5_matches_etag": "multipart etag: size check only",
+   "sha256": "483acfcb31f5a4dd4575cfa4bde11f43f4a0bbe53ef9828503f4385761f26784",
+   "duration_s": 300.0
+  },
+  {
+   "key": "drops-123-r13/2018-03-11/16/2018-03-11.16-30-02.16-35-01.school.G638.r13.avi",
+   "file": "data/meva/videos/2018-03-11.16-30-02.16-35-01.school.G638.r13.avi",
+   "bytes": 172045502,
+   "expected_bytes": 172045502,
+   "size_ok": true,
+   "etag": "d7c78d8c55f1ba2418d155b4641168be-21",
+   "md5_matches_etag": "multipart etag: size check only",
+   "sha256": "d01900698f212c2d6d455893f2ee6d9e8fd505af1f658d1f88331bf0059387af",
+   "duration_s": 300.0
+  }
+ ],
+ "free_gb_before": 46.5,
+ "free_gb_after": 44.34
+}
