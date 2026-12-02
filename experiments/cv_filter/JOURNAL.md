@@ -1,6 +1,6 @@
 # Journal du projet — filtre de coût, règles et chemin Gemini
 
-Mis à jour le 2 décembre 2026, au commit `9f9900c`.
+Mis à jour le 2 décembre 2026, après `9f9900c` : réécriture d'ARCHITECTURE.md pour la version 1.
 
 À lire en premier dans toute nouvelle session : Fable, Opus, Astra ou un coéquipier.
 
@@ -59,6 +59,7 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 | 02/12 | `9dd319e` | **Premier lot Gemini**, lancé par Christian | **9 justes sur 10**, 0,01745 $ ; raté : planche 4 (deux personnes dans l'escalier) | GEMINI_TESTS.md |
 | 02/12 | `72f71de` | Question v2 par règle ; sécurité de la pré-alerte ; confirmation R2 ; second lot préparé ; portée sur CAVIAR | **0 des 14 événements CAVIAR** n'atteint Gemini par les règles ; V3 les voit tous les 14 | GEMINI_TESTS.md, `caviar_reach.json` |
 | 02/12 | `9f9900c` | **Second lot Gemini analysé** | **11 sur 18** (11 sur 12 sur les planches valides), 0,03449 $ ; G299 avec toutes les fenêtres V3 : 336 appels par heure | GEMINI_TESTS.md |
+| 02/12 | après `9f9900c` | **ARCHITECTURE.md réécrit pour la version 1** (chemin hybride), sans changement de code | Réflexion de Gemini : 216 des 251 jetons de sortie, 44 % du coût d'un appel ; sans elle, G341 passerait de 85 % à 48 % de l'opérateur en 2027 [C]. Plan en 6 étapes indispensables jusqu'au 11 décembre | ARCHITECTURE.md |
 
 ---
 
@@ -158,7 +159,9 @@ Par type sur les deux lots : intrusion 8 sur 9, rien à signaler 8 sur 9, chute 
 - Feuille d'étiquetage à l'aveugle dans `data/chad/labels/chad_label_sheet.csv` (134 lignes, ordre aléatoire) : **vide, à remplir par l'équipe.**
 - Plan d'évaluation figé dans `chad_eval_plan.json`.
 
-**Pas construit :** budget de vérification (I6), métriques d'incident (I4), écran opérateur, aiguillage R2 personne/objet, chemin hybride.
+**Pas construit :** chemin hybride, aiguillage R2 personne/objet, écran opérateur, métriques d'incident (I4). Le budget de vérification (I6) est abandonné : ARCHITECTURE.md le remplace par un compteur d'appels et un plafond sur les seuls candidats `object_left`.
+
+**Architecture de référence :** ARCHITECTURE.md, version 1 du 2 décembre (chemin hybride). Elle n'a pas encore été critiquée par Astra.
 
 ---
 
@@ -185,12 +188,12 @@ Par type sur les deux lots : intrusion 8 sur 9, rien à signaler 8 sur 9, chute 
 - **Matériel :** pas de carte NVIDIA, tout tourne sur CPU.
 - **Gemini :** modèle `gemini-3.6-flash`. **Aucun appel payant sans que Christian tape `send`.** Les scripts affichent la liste et le coût maximal avant d'envoyer.
 - **Zones interdites :** seulement des zones de démonstration non validées (G301, G509, G341, G423). Les scripts ne les lisent qu'avec une option explicite (`--demo-zone`).
-- **Prochaine architecture envisagée : le chemin hybride.**
-  - Toutes les fenêtres V3 deviennent une planche envoyée à Gemini.
-  - R1 garde sa pré-alerte immédiate, sans modèle.
-  - R2 est aiguillé selon le détecteur : personne présente → chemin « chute » ; personne absente depuis 60 s → objet abandonné.
-  - Les candidats R1 et R2 passent en priorité et sont marqués comme tels dans la question.
-  - **ARCHITECTURE.md doit être réécrit par Fable en conséquence** : il décrit encore R2 comme alerte directe et le triage local comme option principale.
+- **Architecture retenue pour la version 1 : le chemin hybride** (ARCHITECTURE.md, réécrit le 2 décembre).
+  - Toutes les fenêtres V3 deviennent une planche envoyée à Gemini ; une fenêtre, un appel ; ordre R1, R2, V3.
+  - R1 garde sa pré-alerte immédiate, sans modèle ; une réponse de Gemini ne la retire jamais.
+  - R2 est aiguillé selon RF-DETR Nano : personne présente → candidat PERSON_DOWN ; personne absente depuis 60 s → candidat OBJECT_LEFT, plafonné à 12 appels par caméra-heure [E, à fixer après comptage].
+  - Le triage local par petit modèle vision-langage est abandonné en version 1.
+  - Si le rejeu payant de G299 montre plusieurs fausses alertes par heure, la démo et le dossier économique se limitent aux caméras calmes.
 
 ---
 
@@ -202,7 +205,9 @@ Par type sur les deux lots : intrusion 8 sur 9, rien à signaler 8 sur 9, chute 
   - La règle temporelle proposée (personne absente depuis N s, plus une image « avant » sur la planche) n'est pas construite.
   - Elle n'est pas validable sur CAVIAR : 8 des 9 événements d'objet sont trop proches de la fin du clip.
 - **Nuit et infrarouge** : jamais testés (MEVA de jour uniquement).
-- **Coût des caméras chargées** : à 80–85 % de l'opérateur en 2027 avec toutes les fenêtres V3. Les jetons de réflexion du gymnase (163 à 391) dépassent la moyenne, donc le coût est peut-être sous-estimé.
+- **Coût des caméras chargées** : à 80–85 % de l'opérateur en 2027 avec toutes les fenêtres V3, avant tout temps humain ; deux à trois fausses alertes par heure consomment la marge. Sur les 5 planches du gymnase, la réflexion moyenne est de 221 jetons (deux réponses n'en rapportent aucun, les trois autres vont de 163 à 391) : trop peu pour corriger la moyenne de 216.
+- **Fausses alertes de Gemini sur les fenêtres ordinaires d'une caméra chargée** : jamais mesurées. Sur 5 planches du gymnase, Gemini répond deux fois OBJECT_LEFT (S04, S08).
+- **Réflexion de Gemini** : piste d'économie à tester (ARCHITECTURE.md, section 8) ; le niveau minimal accepté par `gemini-3.6-flash` reste à vérifier dans sa documentation.
 - **Petites personnes (moins de 52 px)** : détection non mesurée, faute de vérité terrain sur les caméras de développement.
 - **Délai d'alerte réel** : non mesuré de bout en bout. Gemini a répondu en 4,0 s en moyenne au lot 1 [M].
 - **Écran opérateur** : non construit.
@@ -212,18 +217,21 @@ Par type sur les deux lots : intrusion 8 sur 9, rien à signaler 8 sur 9, chute 
 
 ## 8. Prochaines étapes, dans l'ordre
 
-1. **Fable réécrit ARCHITECTURE.md** pour le chemin hybride (section 6), puis **Astra critique**.
-2. **Opus implémente le chemin hybride :**
-   - `plan_calls` en mode « toutes les fenêtres V3 », avec priorité R1, puis R2, puis V3, et une fenêtre par appel ;
-   - question combinée, marquant les candidats ;
-   - incidents ouverts sur réponse de Gemini pour les fenêtres V3 seules ;
-   - plafond d'appels par heure et par caméra.
-   - Esquisse dans GEMINI_TESTS.md, sections 9 à 11.
-3. **Aiguillage R2** : personne → chute ; personne absente depuis 60 s → objet abandonné, avec une image « avant » sur la planche (GEMINI_TESTS.md, sections 10 et 11).
-4. **L'équipe étiquette CHAD**, puis l'évaluation `chad_eval_plan.json` est lancée : détection, posture « couché », règle réglée sur une moitié et testée sur l'autre.
-5. **Troisième lot Gemini**, sur le chemin hybride et sur CHAD, seulement avec l'accord de Christian pour envoyer des images CHAD.
-6. **Démo du 11 décembre :** zone G509 (intrusion d'une vraie personne), une chute, la file opérateur ; écran opérateur minimal (Joshua) ; vidéo de 5 minutes.
-7. Si un GPU ou llama.cpp devient disponible : `i9_quant.py`, qui teste Qwen3-VL-2B en GGUF 8 et 4 bits.
+Détail et tests d'acceptation : ARCHITECTURE.md, section 9.
+
+1. **Astra critique ARCHITECTURE.md** (version 1).
+2. **Opus implémente le chemin hybride** : `plan_calls` en mode « toutes les fenêtres V3 », ordre R1, R2, V3, une fenêtre par appel, question selon la règle, incident ouvert sur verdict de Gemini pour les fenêtres V3 seules. Acceptation à blanc : 21 fenêtres V3 sur G509, 112 sur G299, pré-alerte de G509 inchangée à 190 s.
+3. **Lot 3, payant, lancé par Christian** : le chemin hybride rejoué sur 20 minutes de G509 et de G299 et sur les 4 clips de chute CAVIAR ; environ 160 appels, 0,3 $ [E]. Il mesure les fausses alertes par caméra-heure et dit si une chute passe par le vrai chemin.
+4. **Écran opérateur minimal** (Joshua).
+5. **Répétition de bout en bout** pour le point d'équipe du 9 décembre, avec le délai mesuré.
+6. **Vidéo de 5 minutes et rendu, le 11 décembre.**
+
+**Plus tard** (non indispensable à la démo) :
+- aiguillage R2 personne/objet (`r2_route`, minuteur de 60 s, plafond, image « avant ») ;
+- test de la réflexion minimale : 27 planches en `LOW` et au niveau minimal, 54 appels, environ 0,08 $ [E] ; à joindre au lot 3 si le temps le permet ;
+- CHAD : étiquetage par l'équipe, `chad_eval_plan.json`, puis lot Gemini sur chutes et bagarres, avec l'accord de Christian pour envoyer des images CHAD ;
+- validation des objets abandonnés, signature métier, nuit, Flash-Lite ;
+- si un GPU ou llama.cpp devient disponible : `i9_quant.py`.
 
 ---
 
@@ -266,7 +274,8 @@ Par type sur les deux lots : intrusion 8 sur 9, rien à signaler 8 sur 9, chute 
 |---|---|
 | C2_RESULTS.md, MEVA_RESULTS.md, MEVA_THRESHOLD.md | Filtres C2 et V3, avant ce journal |
 | MEVA_CEILING.md | Plafond de tout filtre sur MEVA |
-| FABLE_INDEPENDENT.md, ARCHITECTURE_PROPOSAL.md, ARCHITECTURE_CRITIQUE.md, ARCHITECTURE.md | Conception, critique, architecture (**à réécrire**) |
+| FABLE_INDEPENDENT.md, ARCHITECTURE_PROPOSAL.md, ARCHITECTURE_CRITIQUE.md | Conception et critique du 28 novembre (historique) |
+| ARCHITECTURE.md | **Architecture de la version 1** (chemin hybride), coûts, limites, plan jusqu'au 11 décembre ; la version du 28 novembre est dans `45abc5a` |
 | R2_STILL.md, R2_PERSON.md | R2 : signal, test du hasard, détecteur, posture, GPU |
 | CHAD_CHECK.md | CHAD : conditions, contenu, téléchargement |
 | I9_FEASIBILITY.md | Triage local, quantification, chemin Gemini, coûts |
@@ -288,8 +297,8 @@ Par type sur les deux lots : intrusion 8 sur 9, rien à signaler 8 sur 9, chute 
 
 **À lire d'abord :**
 1. Ce journal.
-2. GEMINI_TESTS.md : l'état le plus récent.
-3. ARCHITECTURE.md, en sachant qu'il est à réécrire.
+2. ARCHITECTURE.md : la version 1 et le plan jusqu'à la démo.
+3. GEMINI_TESTS.md : le détail des deux lots.
 4. R2_PERSON.md et I9_FEASIBILITY.md, pour comprendre pourquoi R2 et le triage local ont été mis de côté.
 
 **Environnement :** `uv sync --all-extras`. Sans `--all-extras`, uv retire `langgraph`, dont l'extra `graph` et ses tests ont besoin. Python et outils sont dans `.venv/`.

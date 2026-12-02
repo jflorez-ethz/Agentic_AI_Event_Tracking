@@ -1,404 +1,264 @@
-# Architecture finale : réponse à la critique, coûts, évaluation et plan d'implémentation
+# Architecture, version 1 : chemin hybride (V3, règles locales, planche, Gemini)
 
-Date : 2026-11-28.
-Rien n'a été construit, aucun appel payant, aucune image envoyée. Les données MEVA restent en local.
+Date : 2 décembre 2026. Remplace la version du 28 novembre (`45abc5a`).
+Ce document ne change aucun code. Rien n'a été envoyé pour l'écrire.
 
-**Lu pour ce document :** `ARCHITECTURE_CRITIQUE.md`, `ARCHITECTURE_PROPOSAL.md`, `MEVA_CEILING.md`, `src/security_augmented/activity_filter.py`, `frozen_params.json`, `meva_threshold_frozen.json`, `../image_input_study/STEP1.md`, `../kpi/KPI.md`, `../kpi/heldout_truth.md`, et la structure des 16 `analysis.json` archivés.
+**Sources.** JOURNAL.md, GEMINI_TESTS.md, R2_STILL.md, R2_PERSON.md, I9_FEASIBILITY.md, MEVA_CEILING.md, `gemini_first_calls.json`, `gemini_second_batch.json`. Chaque chiffre renvoie à l'un d'eux.
 
-**Étiquettes.**
-- [M] mesuré dans le dépôt.
-- [S] simulé sur traces (débits extrapolés de 20 minutes par caméra).
-- [C] calculé exactement à partir d'un tarif publié ou d'un plafond de jetons.
-- [E] estimé, sans mesure.
-- [H] hypothèse du dossier économique.
+**Étiquettes.** [M] mesuré. [S] débit extrapolé de 20 minutes par caméra. [C] calculé à partir de chiffres mesurés et d'un tarif. [E] estimé ou proposé, sans mesure. [B] vérifié à l'œil.
 
 ## Résumé
 
-1. **J'accepte presque toute la critique.** Trois de mes chiffres étaient faux : le prix du regard, le plafond de 40 appels et le seuil d'escalade de 10 %.
-2. **Le plafond de vérification passe en dollars** : 0,60 $/h par caméra, soit 24 appels en décembre 2026 et 12 à partir de janvier 2027, quand le tarif Flash double [C].
-3. **Le seuil d'escalade tenable sur caméra chargée est de 3,5 %, pas de 10 %.** Au-delà, les doutes non vérifiés retombent sur l'opérateur et coûtent plus cher que les appels.
-4. **Le critère de décision devient celui de la critique** : les incidents métier réellement reçus par l'opérateur dans le délai métier, pour un coût total qui inclut le temps humain.
-5. **Le test payant retenu est celui de la critique : au plus 77 appels, 0,049280 $ au maximum [C].** Mon estimation de 15 $ rachetait des réponses déjà archivées et envoyait des images MEVA.
-6. **Ce test peut réfuter la cascade, pas la valider.** Les 77 fenêtres ne contiennent que 13 événements critiques : même un sans-faute laisse une borne basse à 75 %.
-7. **Le triage local passe avant tout appel payant.** S'il suffit, la dépense est nulle et aucune planche ne quitte la machine.
+1. **Toutes les fenêtres que V3 envoie deviennent une planche (une image) jugée par Gemini Flash** : 0,00186 $ par appel en 2026, 0,00371 $ dès janvier 2027 [M, 28 appels].
+2. **Les règles locales ne décident plus seules, sauf R1.** R1 (zone interdite) garde sa pré-alerte immédiate, avant tout appel ; une réponse de Gemini l'étiquette et ne la retire jamais.
+3. **R2 (immobilité) n'alerte pas : il aiguille.** Avec une personne dans la zone, c'est un candidat PERSON_DOWN ; sans personne depuis 60 s, un candidat OBJECT_LEFT, plafonné par heure et par caméra.
+4. **Le triage local par petit modèle vision-langage est abandonné en version 1** : 11,8 s par planche sur ce CPU [M].
+5. **Coût par caméra-heure, toutes fenêtres V3 [S]** : 0,11 à 0,12 $ sur caméra calme et 0,62 à 0,66 $ sur caméra chargée en 2026 ; le double en 2027, soit 80 à 85 % de l'opérateur (1,56 $) sur caméra chargée.
+6. **Gemini sur 28 planches choisies à la main** : 20 sur 28 au total ; lot 2 : 11 sur 18 brut, 11 sur 12 sur les planches valides. Intrusions et chutes passent ; objets abandonnés et bagarres ne sont pas validés.
+7. **Ce qui n'est pas mesuré pèse plus que ce qui l'est** : le taux de fausses alertes de Gemini sur les fenêtres ordinaires d'une caméra chargée, les bagarres, la nuit, le délai de bout en bout.
 
-## 1. Réponse à la critique
+## 1. Ce qui change depuis `45abc5a`, et pourquoi
 
-### 1.1 Hypothèses
-
-| # | Point de la critique | Décision | Raison |
-|---|---|---|---|
-| H1 | Débits extrapolés de 20 minutes, G424 seule en strate chargée | Accepté | Tous les coûts horaires ci-dessous portent l'étiquette [S] et sont donnés par regard d'abord. |
-| H2 | V3 protège le chevauchement, pas l'identification à temps ni la bonne cellule | Accepté | Le rappel devient un rappel d'incident dans le délai, et la couverture se mesure sur l'acteur pertinent (étapes G1 et G3). |
-| H3 | Le plafond O4/O5 ne représente pas un suivi réel | Accepté | C'était aussi mon point 2.3.1. Le suivi sort de l'architecture. |
-| H4 | Trois instants et six cellules : la mosaïque peut être réduite en interne et annuler le recadrage | Accepté | `STEP1.md` confirme que le coût est par image et que la doc ne dit pas ce que le modèle garde des pixels [M]. La planche passe à 3 régions au plus, sur un canevas fixe de 1440×1080. |
-| H5 | Prix du petit regard estimé, gros regard au tarif promotionnel | Accepté | Mon « 258 jetons par tuile » était faux pour Gemini 3. J'utilise les chiffres de la critique. |
-| H6 | 10 % d'escalades consomment 34,5 appels sur 40 | Accepté | Le seuil devient 3,5 % (section 3.4). |
-| H7 | 40 appels par heure ne garantissent pas 1,60 $/h | Accepté | 40 vérifications de deux fenêtres coûtent 1,344 $ puis 2,688 $ en visuel seul [C]. Le plafond passe en dollars, sur une seule fenêtre. |
-| H8 | Règles de persistance : l'activité d'une cellule ne prouve pas la continuité d'un individu ; le fond absorbe l'objet | Accepté | La règle « rôdeur » sort de la version 1 et la classe est déclarée non couverte. L'incident d'immobilité est verrouillé jusqu'à acquittement. |
-| H9 | Latences de 4 s, 5 s et 15 à 25 s non mesurées | Accepté | Ce sont des objectifs. `KPI.md` mesure aujourd'hui une médiane de 63 s en direct simulé [M]. |
-| H10 | Une infirmation automatique peut fermer une intrusion réelle ; l'audit à 1 % voit peu de positifs | Accepté | Aucun modèle ne clôt un incident critique. L'audit ajoute une relecture humaine des doubles négatifs. |
-| H11 | Les annotations ne décrivent pas le besoin métier | Accepté | Étape G0 : signature métier avant tout score. |
-| H12 | Nuit et infrarouge non couverts | Accepté, mesure reportée | Aucune donnée nocturne en local. La ligne « nuit » porte « aucune heure évaluée ». |
-
-### 1.2 Comptabilité et matériau
-
-| Point | Décision | Raison |
+| Version du 28 novembre | Version 1 | Raison |
 |---|---|---|
-| Tarifs, formule de coût et tableau des jetons visuels | Accepté | J'ai revérifié l'arithmétique : 0,035007 $ pour le regard LeftBag, 0,115920 $ pour 345 planches, 0,049280 $ pour 77 appels. |
-| Une planche est une seule image composée | Accepté | Sinon le poste visuel est multiplié par le nombre de tuiles. |
-| Témoin « Flash seul sur planche, sortie bornée » | Reporté | C'est un appel Flash payant, exclu du test retenu. Son coût est calculé en 3.2 ; il ne serait lancé que si le triage Lite échoue, pour savoir si la planche ou le modèle est en cause. |
-| Le cache MEVA ne contient pas les masques par cellule | Accepté | Étape I1 : le filtre doit rendre les 16 valeurs par cellule. |
-| Jointure KPF par acteur, couverture de l'acteur pertinent | Accepté | Étape G3. |
-| Réutiliser les 77 premiers regards archivés comme comparateur historique | Accepté | La référence reste la vérité terrain XML ; la concordance avec Flash est un diagnostic secondaire. |
+| Triage local (option L) avant tout appel payant | **Abandonné** | Qwen3-VL-2B : 9,3 à 14,1 s par planche, toute la machine prise ; il décrit un homme qui marche comme « couché ». SmolVLM inutilisables. Quantification 8 bits PyTorch : 0 juste sur 10 (I9_FEASIBILITY.md) |
+| Triage Lite (score 0 à 3), puis vérification Flash sur 20 images (0,0246 $) | **Un seul étage : Flash sur la planche** (0,00186 $) | La planche Flash est mesurée, lisible, et 13 fois moins chère que le regard vidéo (GEMINI_TESTS.md §8) |
+| Seuls les candidats des règles et les doutes vont au modèle | **Toutes les fenêtres V3** | Par les règles seules, 0 des 14 événements CAVIAR connus atteint Gemini ; V3 envoie une fenêtre près des 14 (`caviar_reach.json`) |
+| R2 ouvre un incident verrouillé | **R2 aiguille vers Gemini** | R2 ne bat le hasard sur aucune caméra chargée, avec ou sans détecteur (0 variante sur 48) ; 17 de ses 20 signalements vus à l'œil sont faux (R2_STILL.md, R2_PERSON.md) |
+| Budget de vérification de 0,60 $/h, incident « caméra saturée » | **Compteur d'appels ; plafond sur les seuls candidats OBJECT_LEFT** | Le volume est borné par construction : une fenêtre, un appel, 360 par heure au plus |
+| Audit à 1 % par le modèle complet | **Plus tard** | Non indispensable à la démo ; reste nécessaire avant tout déploiement |
 
-### 1.3 Protocole
+**Ce qui reste valable, sans changement :**
+- V3 figé (384 px, grille 4×4, seuils 0,004 et 0,032), vérifié par `i1_check.py` à chaque étape.
+- La planche de 1440×1080 : 3 régions natives au plus et la vue d'ensemble, à 3 instants.
+- Le registre : fusion par ancre, **seul l'opérateur clôt un incident**, une réponse de modèle n'est qu'une étiquette.
+- Le critère de jugement : incidents métier reçus par l'opérateur dans le délai, pour un coût total qui compte le temps humain (0,139 $ par alerte relue : 20 s [E] à 25 $/h).
+- Les délais métier proposés, **toujours non signés par une personne du métier** : intrusion 15 s, agression 30 s, chute 60 s, objet 60 s après éligibilité. La présence prolongée (rôdeur) reste hors version 1.
 
-| # | Point | Décision | Raison |
-|---|---|---|---|
-| P1 | Signature métier préalable, deux lecteurs à l'aveugle | Accepté | Section 2. Je ne peux que proposer ; une personne du métier doit signer. |
-| P2 | Gel dev/test, graine 20261128, G339 à part, confirmation sur caméras neuves | Accepté ; caméras neuves reportées | Aucune caméra neuve n'est disponible en local. |
-| P3 | Score de doute ordinal, rejeu chronologique de toutes les fenêtres, appariement un à un par incident | Accepté | Le score est discret (0 à 3) : une sortie de 64 jetons ne porte pas un score continu calibré. |
-| P4 | Bootstrap de 10 000 tirages par caméra entière, délais à 10, 20 et 60 s | Accepté | Avec 3 caméras par cellule et G424 seule, les intervalles resteront grossiers. |
-| P5 | Rejeu par blocs, rafale de 41 demandes, panne réseau, compteur glissant, audit dans une enveloppe distincte | Accepté avec un amendement | Voir 1.5. |
-| P6 | Ventilation jour/nuit, taille, foule, classe ; audit humain stratifié des rejets | Accepté | |
-| P7 | Critère signé avant score : 95 % de rappel, borne basse 85 %, sur les incidents métier dans leur délai | Accepté | C'est le critère de la section 2. |
-
-### 1.4 Étage local, défaillances, opérateur, test payant
-
-| Point | Décision | Raison |
-|---|---|---|
-| Essayer un petit modèle visuel local (Qwen3-VL-2B, SmolVLM2-2.2B) | Accepté, et placé avant le test payant | C'est la seule variante évaluable sur MEVA sans rien envoyer. Je n'ai pas vérifié ces deux fiches. |
-| « Coût marginal d'API nul » | Accepté avec réserve | La carte graphique de cette machine ne répond pas (`nvidia-smi` échoue) [M]. Sur 12 cœurs, l'évaluation hors ligne reste possible, le temps réel est douteux. |
-| Les huit modes de défaillance | Accepté | Repris en 3.6. |
-| Comparaison à l'opérateur à périmètre égal, étude humaine en mosaïque de 16 flux | Accepté sur le principe, reporté | Elle demande plusieurs opérateurs. |
-| Test payant conditionnel de 77 appels Lite au plus | Accepté | Section 5.3. |
-| Le test à 600 paires rachetait des réponses disponibles et envoyait MEVA | Accepté | Section 5.4. |
-
-### 1.5 Le seul amendement
-
-**Point P5 : « au 41e doute, transmettre immédiatement un incident non vérifié à l'opérateur ».**
-J'accepte la règle pour les intrusions, les alertes et les immobilités.
-Je l'amende pour les simples doutes, avec ce calcul.
-
-- Une revue d'alerte coûte environ 0,139 $ : 20 s [E] à 25 $/h [H].
-- Sur caméra chargée, 10 % de doutes font 34,5 demandes par heure [S].
-- Avec 12 vérifications par heure au tarif 2027, 22,5 doutes par heure débordent.
-- Transmis un par un, ils coûtent 22,5 × 0,139 = 3,13 $/h de temps humain [E], soit le double de l'opérateur.
-
-Amendement : quand le budget est épuisé, les simples doutes sont regroupés en un seul incident « caméra saturée » par caméra et par tranche de 5 minutes, avec la liste des zones et les planches.
-Rien n'est jeté, rien n'est confirmé automatiquement, et la charge humaine reste bornée à 12 incidents par heure.
-
-## 2. Critère de décision et délais métier
-
-### 2.1 Critère
-
-Une architecture est jugée sur deux nombres, calculés sur les mêmes incidents.
-
-- **Rappel utile** : incidents métier distincts que l'opérateur reçoit dans le délai métier, divisés par toutes les références métier. Un raté compte comme un délai infini.
-- **Coût total par caméra-heure** : appels payants, plus machine locale, plus minutes d'opérateur multipliées par son tarif.
-
-Les minutes d'opérateur comptent toutes les alertes reçues : confirmées, non vérifiées, pré-alertes et incidents « caméra saturée ».
-Un envoi au modèle, une escalade ou un chevauchement ne valent aucun crédit.
-
-Repère [M] : la chaîne actuelle produit 46 fausses alertes par heure sur les 9 clips CAVIAR de développement (5 fausses en 394 s, clips joués et denses).
-À 0,139 $ la revue, le temps humain peut donc dépasser de loin le coût des appels.
-
-### 2.2 Délais proposés, à faire valider par une personne du métier
-
-Le délai court du début observable, ou de l'éligibilité quand la définition contient une durée.
-
-| Classe | Début ou éligibilité | Délai proposé | Qui alerte en premier |
-|---|---|---|---|
-| Franchissement d'une zone interdite | premier mouvement dans la zone, à l'horaire interdit | 15 s | règle locale, sans modèle |
-| Agression physique | premier contact | 30 s | triage, puis vérification |
-| Chute avec personne à terre | personne au sol | 60 s | triage sur la fenêtre de la chute, sinon règle d'immobilité |
-| Objet déposé puis abandonné | objet immobile sans porteur depuis 60 s | 60 s après éligibilité | règle d'immobilité |
-| Présence prolongée en zone sensible | 5 minutes dans la zone | 60 s après éligibilité | **non couvert en version 1** |
-
-Ces valeurs sont les miennes [E].
-Le plan existant visait 30 s pour tous les événements [M, `KPI.md`].
-Sont aussi à valider : les zones et horaires par caméra, la distinction sport/agression, et la charge acceptable, que je propose à 2 alertes par caméra-heure.
-
-## 3. Architecture finale
-
-### 3.1 Flux
+## 2. Flux
 
 ```mermaid
 flowchart TD
-    CAM["Caméra 1080p"] --> E0["E0 Acquisition (local)<br/>gris 384 px toutes les 200 ms<br/>tampon 30 s en 1080p"]
-    E0 --> D0{"D0 flux vivant ?"}
-    D0 -- "non" --> TECH["Alerte technique"]
-    D0 -- "oui" --> E1["E1 Signaux V3 (local)<br/>mouvement et changement par cellule 4x4"]
-    E1 --> E2["E2 Fenêtre 10 s et décision V3 (local)<br/>activity, still_change, pre_buffer"]
-    E2 --> D1{"D1 fenêtre ouverte ?"}
-    D1 -- "non" --> FERME["Rien n'est envoyé"]
-    E2 --> E3["E3 Règles locales<br/>R1 zone interdite, R2 immobilité"]
-    E3 -- "R1" --> PRE["Pré-alerte immédiate"]
-    E3 -- "R1, R2" --> REG
-    D1 -- "oui" --> E4["E4 Planche (local)<br/>1 image 1440x1080 : 3 régions x 3 instants + vue d'ensemble"]
-    E4 --> E5["E5 Triage : score 0 à 3<br/>option L modèle local, option P Lite payant"]
-    E5 --> D3{"D3 score >= 2 ?"}
-    D3 -- "non" --> JOURNAL["Journal"]
-    D3 -- "oui" --> REG["E6 Registre d'incidents (local)<br/>fusion, verrou jusqu'à acquittement"]
-    REG --> D4{"D4 budget de vérification disponible ?"}
-    D4 -- "oui" --> E7["E7 Vérification Flash (payant)<br/>une fenêtre, configuration actuelle"]
-    D4 -- "non, critique" --> NV["Incident non vérifié"]
-    D4 -- "non, simple doute" --> SAT["Incident caméra saturée<br/>1 par 5 minutes"]
-    E7 --> ETAT["Étiquette : confirmé ou non confirmé par le modèle"]
-    PRE --> FILE["E8 File opérateur<br/>seul l'opérateur clôt un incident critique"]
-    NV --> FILE
-    SAT --> FILE
-    ETAT --> FILE
-    FERME -. "tirage" .-> E9["E9 Audit (enveloppe séparée)<br/>modèle + relecture humaine"]
-    JOURNAL -. "tirage" .-> E9
+    CAM["Caméra"] --> E1["E1 Signaux V3 (local)<br/>mouvement et changement par cellule 4x4, toutes les 200 ms"]
+    E1 --> E2["E2 Fenêtre de 10 s, décision V3 (local)"]
+    E1 --> E3["E3 Immobilité R2 (local)<br/>mémoire 60 s, durée 30 s"]
+    E2 --> R1{"R1 : cellule active<br/>en zone interdite ?"}
+    R1 -- "oui" --> PRE["Pré-alerte immédiate<br/>sans attendre Gemini"]
+    E3 --> AIG{"Aiguillage R2<br/>RF-DETR Nano (local)"}
+    AIG -- "personne dans la zone" --> CP["Candidat PERSON_DOWN"]
+    AIG -- "personne absente depuis 60 s" --> CO["Candidat OBJECT_LEFT<br/>plafond par heure et par caméra"]
+    AIG -- "ni l'un ni l'autre" --> ATT["En attente, visible au registre"]
+    E2 -- "fenêtre envoyée par V3" --> PL["E4 Planche (local)<br/>1 image 1440x1080"]
+    R1 -- "oui" --> PL
+    CP --> PL
+    CO --> PL
+    E2 -- "fenêtre fermée, sans candidat" --> RIEN["Rien n'est envoyé"]
+    PL --> G["E5 Gemini Flash (payant)<br/>1 appel par fenêtre, question selon la règle<br/>ordre : R1, R2, V3"]
+    G -- "verdict autre que NOTHING" --> REG["E6 Registre d'incidents (local)"]
+    G -- "NOTHING" --> J["Journal"]
+    PRE --> REG
+    G -. "étiquette seulement" .-> PRE
+    REG --> FILE["E7 File opérateur<br/>seul l'opérateur clôt"]
 ```
 
-### 3.2 Étages : entrées, sorties, lieu
+## 3. Étages
 
-| Étage | Entrée | Sortie et format | Lieu |
-|---|---|---|---|
-| E0 Acquisition | flux 1080p | images grises `uint8` de 384 px de large, une toutes les 200 ms, avec PTS ; tampon circulaire de 30 s d'images natives | local |
-| E1 Signaux | image grise | `Sample` existant, plus `motion_cells` et `changed_cells` : 16 réels chacun | local |
-| E2 Fenêtre | `Sample` de 10 s | `Window` existant (`score`, `reasons`, `peak`, `roi`, `available_at_us`), plus `active_cells` et `changed_cells` | local |
-| E3 Règles | `Window`, masque de zones et horaires par caméra (JSON : 16 booléens et plages horaires) | candidat `{classe, cellules, début_us, règle}` | local |
-| E4 Planche | `Window`, tampon natif | un JPEG 1440×1080 et un JSON d'accompagnement (boîtes sources des régions, 3 instants, identifiant opaque) | local |
-| E5 Triage | la planche et une consigne fixe | JSON de 64 jetons au plus : `{"s": 0-3, "c": classe, "r": région}` | option L : local. Option P : payant, **une image, pas de vidéo, pas d'audio** |
-| E6 Registre | candidats de E3 et scores de E5 | incident `{id, classe, caméra, cellules, ouvert_us, état, pièces}` | local |
-| E7 Vérification | les images de la fenêtre signalée, comme le premier regard actuel (20 images) | observation au format actuel (`findings`, `interval`) | payant |
-| E8 File opérateur | incident | fiche : classe, zone, état, extrait du tampon, planche ; horodatage de l'acquittement | local |
-| E9 Audit | tirage de fenêtres, y compris celles fermées par D1 | réponse du modèle complet, et étiquette humaine sur un sous-tirage | payant et humain, en différé |
-
-**La planche.**
-- Trois régions au plus, de 480×270 pixels sources chacune, sans réduction.
-- Chaque région est centrée sur un amas en mouvement, pas sur une cellule fixe, pour ne pas couper l'acteur en bordure.
-- Trois instants par région : premier échantillon actif, pic de mouvement, dernier échantillon. `Window.peak` et `Window.roi` les donnent déjà.
-- Une quatrième ligne : l'image entière réduite à 480×270 aux trois mêmes instants.
-- Régions retenues : la cellule en `still_change` d'abord, puis les plus actives.
-
-### 3.3 Ce qui est réutilisé de V3
-
-| Élément existant | Usage | Changement |
-|---|---|---|
-| `SampleScorer` (différence d'images, MOG2 120 s, ouverture 3×3, amas ≥ 12 px) | E1 | Il rend en plus les 16 valeurs par cellule. Le maximum reste identique. |
-| Paramètres V3 figés : 384 px, grille 4, seuil de mouvement 0,004, seuil de changement 0,032 | D1 | Aucun. |
-| `activity` | ouvre la fenêtre | Aucun. |
-| `still_change`, renvoi toutes les 6 fenêtres | ouvre la fenêtre **et** crée le candidat R2 | Aucun dans le filtre. Le verrou est dans le registre. |
-| `pre_buffer`, 2 s | la fenêtre précédente part en retard quand l'activité commence tôt | Aucun. Elle reçoit sa propre planche. |
-| `post_buffer` | désactivé dans V3 figé (`post_windows` = 0) [M] | Laissé à 0. Le réactiver changerait un filtre validé ; l'« après-chute » repose sur `still_change`. |
-
-### 3.4 Règles de décision
-
-| Décision | Règle | Paramètres |
-|---|---|---|
-| D0 flux vivant | PTS qui avancent et différence entre images non nulle | panne après 5 s sans image nouvelle [E] |
-| D1 fenêtre ouverte | `decide()` existant | V3 figé |
-| R1 zone interdite | une cellule active appartient au masque interdit, à l'horaire interdit | pré-alerte à la fin de la fenêtre, sans attendre de modèle |
-| R2 immobilité | la fenêtre porte `still_change` | incident ouvert et verrouillé ; le fond peut absorber l'objet, l'incident reste |
-| D3 escalade | score de triage ≥ 2 | 0 rien, 1 doute faible (journal et sur-tirage d'audit), 2 doute fort, 3 alerte |
-| Sortie invalide ou tronquée | traitée comme un score 2 | aucune relance |
-| Fusion | même caméra, même classe, cellules voisines, moins de 60 s d'écart | un incident, une seule demande de vérification |
-| D4 budget | compteur glissant de 3 600 s par caméra, en dollars réellement facturés, reprises comprises | 0,60 $/h, dont 25 % réservés aux intrusions et aux scores 3 |
-| Ordre de service | intrusion, score 3, R2, score 2 | |
-| D5 étiquette | la vérification ajoute « confirmé » ou « non confirmé par le modèle » | elle ne clôt jamais une intrusion, une chute ou une agression |
-| Clôture | acquittement humain pour les classes critiques | horodaté |
-
-**Pourquoi 3,5 %.**
-Le budget de 0,60 $/h paie 12 vérifications à 0,0492 $ [C].
-Sur 345 fenêtres actives par heure [S], cela fait 3,5 %.
-Sur caméra calme, 12 sur 99 font 12 %.
-
-### 3.5 Quand le plafond est atteint
-
-1. La réserve de 25 % continue de servir les intrusions et les scores 3.
-2. Réserve épuisée aussi : intrusion, score 3 et R2 partent tout de suite à l'opérateur, marqués « non vérifié », un par incident après fusion.
-3. Les scores 2 sont regroupés en un incident « caméra saturée » par caméra et par tranche de 5 minutes.
-4. Aucune confirmation automatique, aucun abandon silencieux.
-5. Les minutes passées en mode dégradé sont comptées et rapportées.
-6. L'audit a sa propre enveloppe et ne consomme jamais ce budget.
-
-### 3.6 Modes de défaillance et replis
-
-| Cause | Effet | Détection | Repli |
-|---|---|---|---|
-| Flux figé, horloge vivante | silence apparent | D0 | alerte technique |
-| Personne trop petite, cellule en bordure, geste entre deux instants | D1 fermé ou triage négatif | couverture par taille (G3), audit des rejets | région centrée sur l'amas ; sinon zone déclarée à couverture limitée |
-| Foule, sport, occultation | doutes en rafale ou menace masquée | débit de doutes par cellule | règle du plafond (3.5), caméra signalée dégradée |
-| Plus de 3 régions actives | des acteurs hors planche | nombre de régions par fenêtre | la vue d'ensemble reste ; la perte est mesurée en G3, pas corrigée |
-| Immobilité, fond qui s'adapte | disparition après une chute | test de R2 quand D1 ferme (G2) | incident verrouillé jusqu'à acquittement |
-| Nuit, pluie, saut d'exposition, caméra déplacée | tempête d'ouvertures ou silence | plus de 12 cellules actives d'un coup, dérive du débit | recalibrage, supervision humaine ; nuit : aucune heure évaluée |
-| Sortie invalide, panne, délai dépassé | file ou clôture injustifiée | âge des demandes, erreurs de schéma | score 2 d'office ; après 5 s sans réponse, les candidats de règle partent non vérifiés |
-| Budget épuisé | vérifications impossibles | compteur glissant | 3.5 |
-| Triage et vérification ratent le même incident | audit rassurant à tort | relecture humaine des doubles négatifs | suspendre la couverture de la classe |
-| Infirmation erronée | retrait d'une alerte critique | historique des transitions | impossible par construction : seul l'opérateur clôt |
-| Modèle local trop lent | file de planches | âge de la file | bascule vers l'option P si elle est validée, sinon règles seules |
-
-## 4. Coûts
-
-### 4.1 Tarifs et coûts unitaires
-
-Tarifs relevés par la critique le 28 novembre 2026, en dollars par million de jetons, entrée / sortie.
-Lite : 0,30 / 2,50. Flash : 0,75 / 3,75 jusqu'au 31 décembre 2026, puis 1,50 / 7,50.
-
-| Poste | Coût unitaire | Statut |
-|---|---:|---|
-| Planche Lite, visuel seul, résolution haute (1 120 jetons) | 0,000336 $ | [C] |
-| Planche Lite sous contrat (1 600 jetons d'entrée, 64 de sortie) | 0,000640 $ au plus | [C] plafond |
-| Témoin Flash sur planche, même contrat | 0,001440 $ (2026), 0,002880 $ (2027) au plus | [C] plafond |
-| Premier regard Flash, moyenne sur CAVIAR | 0,0246 $ (2026) | [M] au tarif promotionnel |
-| Le même au tarif 2027 | 0,0492 $ | [C] : entrée et sortie doublent |
-| Premier regard LeftBag (21 881 en entrée, 685 visibles, 4 274 de réflexion) | 0,035007 $ | [M] |
-| Fenêtre complète, 20 images hautes, visuel seul | 0,016800 $ (2026), 0,033600 $ (2027) | [C] |
-| Revue d'une alerte par l'opérateur | 0,139 $ | [E] 20 s, [H] 25 $/h |
-| Opérateur par caméra-heure | 1,5625 $ | [H] 25 $/h sur 16 écrans |
-
-### 4.2 Par caméra-heure, au tarif de 2027
-
-| Poste | Calme (99 fenêtres actives/h [S]) | Chargée (345/h [S]) | Statut |
-|---|---:|---:|---|
-| Triage Lite | 0,063 $ au plus | 0,221 $ au plus | [C] sur débit [S] |
-| Vérifications | 0,148 $ pour 3 par heure | 0,590 $, budget plein (12 par heure) | calme [E], chargée [C] plafond |
-| Audit modèle, 1 % des fenêtres | 0,177 $ | 0,177 $ | [C] sur 3,6 fenêtres/h |
-| Audit humain, un dixième des fenêtres auditées | 0,050 $ | 0,050 $ | [E] |
-| Alertes à l'opérateur, 2 par heure | 0,278 $ | 0,278 $ | [E] cible, non mesurée |
-| **Total** | **0,72 $** | **1,32 $** | [E] |
-| Référence : V3 puis Flash sur chaque fenêtre active | 4,87 $ | 16,97 $ | [S] |
-
-- Au tarif de décembre 2026, les totaux sont 0,55 $ et 1,23 $, avec 24 vérifications par heure pour le même budget.
-- Avec l'option L, la ligne de triage tombe à zéro en appels, et le coût de la machine reste à chiffrer.
-- Le coût du calcul local de V3 n'est pas inclus.
-- **Sur caméra chargée, la marge sous l'opérateur est de 0,24 $, et elle suppose à la fois un taux de doute de 3,5 % au plus et 2 alertes par heure au plus.** Aucune de ces deux valeurs n'est mesurée.
-- Si le taux de doute est de 10 %, le regroupement « caméra saturée » ajoute jusqu'à 12 incidents par heure, soit 1,67 $ : le total passe à environ 3 $.
-
-## 5. Plan d'évaluation
-
-Le plan est figé dans un fichier commité avant tout calcul (étape I0).
-
-### 5.1 Critères de réussite
-
-| # | Critère | Seuil |
-|---|---|---|
-| K1 | Rappel utile par classe critique | ≥ 95 %, borne basse à 95 % ≥ 85 % ; une classe sans effectif suffisant reste « ouverte » |
-| K2 | Demandes uniques de vérification | ≤ 12 par caméra-heure (3,5 % des fenêtres actives en chargé, 12 % en calme) |
-| K3 | Alertes reçues par l'opérateur, tous états | ≤ 2 par caméra-heure, à valider par le métier |
-| K4 | Coût total au tarif de 2027 | < 1,5625 $ par caméra-heure |
-| K5 | Latence du triage | p95 < 4 s |
-| K6 | Couverture de l'acteur pertinent par la planche, par tranche de taille | ≥ 95 % |
-| K7 | Événements d'objet et chutes qui reçoivent un incident R2 dans le délai | ≥ 90 % |
-
-### 5.2 Étapes gratuites, dans l'ordre
-
-| Étape | Ce qu'on fait | Critère | Si le critère échoue |
-|---|---|---|---|
-| G0 | Signature métier : classes, délais, zones, charge acceptable ; correspondance figée avec les types MEVA et les XML CAVIAR | table signée | on s'arrête : aucun score n'a de sens |
-| G1 | Instrument : rejeu par cellule, appariement un à un par incident, délais. Vérifier que le rejeu redonne les ensembles de fenêtres de `meva_ceiling.json` et 38 ratés sur 2 019 avec l'ancien critère | identité exacte | corriger le rejeu avant de continuer |
-| G2 | Chaîne sans modèle (V3, R1, R2, registre) rejouée sur les 11 caméras et les 24 séquences CAVIAR ; tester R2 quand D1 ferme | K7 ; candidats R2 ≤ 10 par heure en calme, ≤ 30 en chargé | ajuster la mémoire du fond sur les caméras de développement, une seule fois ; sinon chute et objet reposent sur le triage seul |
-| G3 | Géométrie des planches : couverture de l'acteur pertinent aux trois instants, par taille (< 34, 34–52, > 52 px) | K6 | passer à 4 régions ou changer le centrage, sur développement ; sinon déclarer la tranche de taille non couverte |
-| G4 | Triage local (deux modèles candidats) sur CAVIAR et MEVA, entièrement hors réseau | K1, K2, K5 | qualité insuffisante : essayer l'option P (5.3). Qualité suffisante mais trop lent : question de matériel, pas d'architecture |
-| G5 | Rejeu de la politique de budget : blocs réels de 20 minutes, heures synthétiques, budget entamé, rafale au-delà du plafond, panne réseau | aucune intrusion hors délai ; K3 et K4 tenus hors rafale | revoir la part réservée et le regroupement |
-| G6 | Feuille d'audit à l'aveugle déjà prête, remplie par un coéquipier | au plus 4 fenêtres rejetées sur 40 avec une personne ou un véhicule | revoir le seuil de V3 avant tout le reste |
-
-Sur MEVA, seules les chaînes exécutables en local sont publiées : règles seules, et triage local.
-Aucune vérification Flash n'existe sur MEVA ; toute substitution est signalée.
-
-### 5.3 Le seul test payant
-
-**Condition.** G0 à G3 réussis, et le triage local (G4) insuffisant ou inexploitable.
-Si le triage local suffit, la dépense est nulle.
-
-**Ce qui serait envoyé, exactement.**
-- Destinataire : `gemini-3.5-flash-lite`, service standard.
-- Au plus 77 requêtes : une par premier regard archivé des 16 analyses CAVIAR (9 de `kpi/runs.txt`, 7 de `kpi/runs_heldout.txt`), sur le même support temporel que l'archive.
-- Les fenêtres que D1 ferme ne sont pas envoyées ; elles sont listées comme ratés amont.
-- Par requête : une seule image JPEG 1440×1080 (la planche), une consigne de triage fixe, un identifiant opaque.
-- Jamais : vidéo, audio, image MEVA, appel Flash, outil, relance.
-- Plafonds par requête : 1 600 jetons d'entrée, 64 de sortie réflexion comprise. Toute requête au-dessus du plafond d'entrée est rejetée avant génération.
-
-**Coût.** Au maximum 77 × (1 600 × 0,30 + 64 × 2,50) / 1 000 000 = **0,049280 $ hors taxes** [C].
-La facture exacte sera la somme des compteurs réels, inférieure ou égale à ce plafond.
-
-**Critères, figés avant l'appel.**
-
-| # | Critère | Seuil | Si le critère échoue |
-|---|---|---|---|
-| T1 | Contrat respecté, sorties valides | ≥ 95 % de sorties valides ; les troncatures comptent comme score 2 | allonger la sortie à 128 jetons demande un nouveau test (0,061600 $ au plus) |
-| T2 | Événements critiques avec un score ≥ 2 dans le délai, sur les 13 de la vérité terrain | 10 ou plus pour continuer ; 4 ratés ou plus réfutent | abandonner Lite ; le témoin Flash sur planche (0,110880 $ au plus) dit si la planche ou le modèle est en cause |
-| T3 | Score ≥ 2 sur les fenêtres sans événement | ≤ 25 % | la cascade est réservée aux caméras calmes |
-| T4 | Latence | p95 < 4 s | triage hors du chemin d'alerte : règles seules en temps réel |
-| T5 | Coût mesuré par requête | ≤ 0,000640 $ | recalculer K4 avec le coût mesuré |
-
-### 5.4 Pourquoi 0,05 $ et non 15 $
-
-Mon estimation : 600 fenêtres × (0,0015 + 0,0246) = 15,66 $.
-
-| Écart | Montant |
-|---|---:|
-| Racheter 600 premiers regards Flash, alors que 77 sont archivés et que la référence doit être la vérité terrain | 14,76 $ |
-| 600 fenêtres au lieu de 77 (les 523 autres étaient surtout des images MEVA, qui ne doivent pas sortir) | 0,78 $ |
-| Prix du petit regard : 0,0015 $ estimé contre 0,00064 $ sous contrat | 0,07 $ |
-| **Reste** | **0,049280 $** |
-
-**Je retiens 0,049280 $ au maximum.**
-Mon chiffre était faux pour deux raisons de fond, pas pour une question d'arrondi : 94 % servaient à payer une référence inutile, et le reste enfreignait la règle des données locales.
-
-### 5.5 Ce que 77 réponses permettent de conclure
-
-Les 77 fenêtres couvrent 16 clips et environ 11 minutes.
-Elles contiennent **13 événements critiques** [M] : 8 en développement et 5 en réserve, soit 4 personnes à terre et 9 objets posés ou retirés.
-Aucune agression mesurée, aucune intrusion, aucune présence prolongée.
-
-| Résultat sur 13 | Intervalle exact à 95 % | Lecture |
-|---|---|---|
-| 13 retrouvés | 75 % à 100 % | compatible avec la cible, sans l'établir |
-| 12 retrouvés | 64 % à 100 % | idem |
-| 10 retrouvés | 46 % à 95 % | limite |
-| 9 retrouvés ou moins | borne haute à 91 % au mieux | la cible de 95 % est réfutée |
-
-- **Pour valider K1, il faudrait au moins 23 positifs sans aucun raté, ou environ 36 avec un seul raté.** Avec 13, la borne basse de 85 % est hors d'atteinte quel que soit le résultat.
-- Sur les 64 fenêtres sans événement, un taux observé de 10 % donnerait un intervalle d'environ 4 à 19 %. Il ne peut donc pas établir 3,5 %.
-- Les fenêtres d'un même clip ne sont pas indépendantes : les intervalles réels sont plus larges.
-- CAVIAR est un hall joué en 384×288. Il ne dit rien du gymnase, des personnes de 34 px ni de la nuit.
-
-**Conclusion : c'est suffisant pour abandonner la cascade Lite à peu de frais, pas pour décider de la déployer.**
-La décision de déploiement demande une mesure de bout en bout sur des caméras représentatives, avec des incidents en nombre suffisant par classe.
-Ce document ne la planifie pas : elle suppose des données que nous n'avons pas et une autorisation d'envoi.
-
-## 6. Plan d'implémentation pour un autre modèle
-
-Règles pour toutes les étapes : aucun appel réseau avant P2, données MEVA en local, V3 figé inchangé.
-Une étape est finie quand son test d'acceptation passe et que les tests existants passent encore.
-
-| # | Étape | Fichiers | À réutiliser | Test d'acceptation |
+| Étage | Entrée | Sortie | Lieu | État |
 |---|---|---|---|---|
-| I0 | Figer le plan | créer `experiments/cv_filter/arch_plan.json` | sections 2 et 5 de ce document, graine 20261128 | commité avant tout fichier de résultat ; contient K1–K7 et T1–T5 |
-| I1 | Signaux par cellule | modifier `src/security_augmented/activity_filter.py` ; compléter `tests/test_activity_filter.py` | `_max_cell_share` devient le maximum d'une nouvelle fonction qui rend la grille ; `Sample` et `Window` gagnent `motion_cells`, `changed_cells`, `active_cells` | tests existants inchangés et verts ; pour la grille 4, `max(motion_cells) == motion` sur chaque échantillon |
-| I2 | Rejeu avec cellules | créer `experiments/cv_filter/arch_replay.py` | `SampleScorer`, `windows()`, `decide()` ; le cache de `meva_cache.py` ; `load_annotations` de `meva_ceiling.py` | mêmes fenêtres envoyées que `windows_detail` de `meva_ceiling.json` pour V3 à 0,004, sur les 11 caméras |
-| I3 | Référence métier | créer `experiments/cv_filter/arch_business.json` | types MEVA de `meva_threshold_rules.json`, XML CAVIAR, `kpi/heldout_truth.json` | champ `validated_by` rempli par une personne du métier ; chaque type est rattaché à une classe ou marqué hors périmètre |
-| I4 | Métriques d'incident | créer `experiments/cv_filter/arch_metrics.py` et `tests/test_arch_metrics.py` | le bootstrap par caméra de `meva_ceiling.py` | jeu jouet de 3 incidents : rappel et délais attendus ; avec l'ancien critère, 38 ratés sur 2 019 |
-| I5 | Registre et règles | créer `src/security_augmented/incidents.py`, `tests/test_incidents.py`, `experiments/cv_filter/zones/<caméra>.json` | `Window.reasons` (`still_change`), `active_cells` | un `still_change` ouvre un incident qui reste ouvert sans acquittement ; deux fenêtres voisines à moins de 60 s fusionnent ; R1 produit une pré-alerte sans appel |
-| I6 | Budget de vérification | créer `src/security_augmented/verify_budget.py`, `tests/test_verify_budget.py` | aucun | rafale au-delà du plafond : la réserve sert l'intrusion ; les scores 2 donnent un seul incident « caméra saturée » par 5 minutes ; les reprises sont débitées |
-| I7 | Planche | créer `src/security_augmented/planche.py`, `tests/test_planche.py`, `experiments/cv_filter/arch_planche_coverage.py` | `Window.peak`, `Window.roi`, les 44 vidéos locales | image de 1440×1080 exactement ; sortie identique à chaque exécution ; rapport de couverture par tranche de taille (K6) |
-| I8 | Chaîne sans modèle | créer `experiments/cv_filter/arch_chain.py` | I2, I4, I5, I6 | deux exécutions donnent le même résultat ; tableau K7 et débits de candidats produits (G2) |
-| I9 | Interface de triage et modèle local | créer `src/security_augmented/triage.py`, `tests/test_triage.py`, `experiments/cv_filter/arch_local_vlm.py` | I7 | une sortie invalide devient un score 2 ; l'exécution hors réseau produit un JSON valide sur 5 planches ; latence et mémoire mesurées |
-| I10 | Chaîne complète en local et rafales | compléter `arch_chain.py` ; créer `ARCH_RESULTS.md` | I8, I9 | tableau K1–K7 avec intervalles, par strate et par taille ; ligne « nuit : aucune heure évaluée » |
-| **P1** | **Dépend du test payant.** Client Lite sous contrat, en mode à blanc par défaut | créer `src/security_augmented/triage_lite.py`, `tests/test_triage_lite.py` | le client Gemini existant du dépôt, que je n'ai pas lu ; I9 | le mode à blanc écrit au plus 77 requêtes sur disque sans rien envoyer : une image chacune, aucune image MEVA, plafond calculé de 0,049280 $ |
-| **P2** | **Payant, autorisation explicite requise.** Exécuter le test | créer `experiments/cv_filter/arch_paid_test.json` | P1, `kpi/runs.txt`, `kpi/runs_heldout.txt` | somme des compteurs rapportée et inférieure au plafond ; tableau T1–T5 |
-| **P3** | **Dépend de P2 et d'une décision humaine.** Brancher le filtre dans la chaîne | à définir après P2 | la docstring du filtre précise qu'il n'est pas branché | hors périmètre tant que K1 n'est pas établi sur des caméras représentatives |
+| E1 Signaux | image grise 384 px, toutes les 200 ms | mouvement et changement, 16 valeurs par cellule | local | construit (`activity_filter.py`) |
+| E2 Fenêtre | 10 s de signaux | décision V3 : `activity`, `still_change`, `pre_buffer` | local | construit, figé |
+| E3 Immobilité | image grise | morceaux immobiles de 4 cellules au plus | local | construit (`stillness.py`) |
+| Règles et aiguillage | fenêtres, morceaux, zone de la caméra, détecteur | candidats `{classe, cellules, règle, fenêtre}` ; pré-alerte R1 | local | R1 et confirmations construits (`incidents.py`) ; **aiguillage à construire** |
+| E4 Planche | fenêtre, images natives | un JPEG 1440×1080, identique à chaque exécution | local | construit (`planche.py`) ; **image « avant » à ajouter** pour OBJECT_LEFT |
+| E5 Gemini | la planche et une question fixe par règle | JSON `{verdict, region, reason}`, 5 verdicts | payant | client et question v2 construits (`triage_gemini.py`) ; **mode « toutes les fenêtres V3 » à construire** |
+| E6 Registre | pré-alertes R1, verdicts de Gemini | incident `{id, classe, caméra, cellules, état, étiquette, pièces}` | local | construit pour R1 et R2 ; **ouverture sur verdict Gemini à construire** |
+| E7 File opérateur | incidents | fiche : classe, zone, planche, étiquette ; acquittement horodaté | local | **non construit** |
 
-## 7. Questions ouvertes
+**Ce qui quitte la machine :** une image JPEG et une question par appel. Jamais de vidéo ni d'audio.
+Des planches MEVA et CAVIAR ont déjà été envoyées, par Christian (lots 1 et 2). Envoyer une image CHAD demande son accord explicite.
+
+## 4. Règles de décision
+
+### 4.1 Quelles fenêtres partent, et dans quel ordre
+
+- **Une fenêtre donne un appel au plus**, soit 360 par caméra-heure au plus, hors candidats OBJECT_LEFT.
+- Part toute fenêtre que V3 envoie, et toute fenêtre qui porte un candidat R1 ou R2, même si V3 l'avait fermée (une planche est déjà composée pour chaque candidat, `93b4117`).
+- **Ordre de service : R1, puis R2, puis V3 seul.**
+- **La question dit quelle règle a signalé les zooms.** C'est la leçon du lot 1 : sans cela, deux personnes qui marchent dans l'escalier interdit sont jugées « rien d'anormal » ; la question v2 corrige ce cas (S01).
+  - Fenêtre avec candidat : la question v2 de la règle (`R1` ou `R2`), plus l'indication de classe pour R2 (personne immobile ou objet laissé).
+  - Fenêtre V3 seule : la question `V3` (FIGHT, PERSON_DOWN, OBJECT_LEFT ou NOTHING).
+  - Fenêtre qui porte plusieurs candidats : un seul appel, avec la question du candidat le plus prioritaire.
+
+### 4.2 R1 : zone interdite
+
+- Une cellule active dans le masque interdit, à l'horaire interdit, ouvre un incident et envoie la **pré-alerte à la fin de la fenêtre**, sans appel à Gemini.
+- **Option par caméra : confirmation par RF-DETR Nano** (local, 181 ms par découpe [M]). Elle écarte les véhicules : les 7 fenêtres de la camionnette de G301 sont rejetées, la personne de G509 est gardée [M]. Désactivée par défaut ; activée pour la démo.
+- La planche part ensuite à Gemini, en premier. La réponse devient une étiquette : INTRUSION donne « confirmé », tout le reste « non confirmé ».
+- **L'étiquette ne change ni l'état de l'incident ni la pré-alerte** (`apply_answers`, test `test_a_nothing_from_gemini_on_an_r1_incident_keeps_the_pre_alert_and_the_incident_open`).
+
+### 4.3 R2 : aiguillage selon le détecteur
+
+R2 reste en mode triage sur toutes les caméras : il ne crée aucun incident seul.
+Le booléen `r2_confirm` est remplacé par un aiguillage à trois sorties (GEMINI_TESTS.md §11).
+
+| Ce que voit RF-DETR Nano dans le morceau immobile | Sortie | Suite |
+|---|---|---|
+| Une personne, sur deux images à 10 s d'écart | candidat `immobile_person` | question R2 ; PERSON_DOWN ouvre un incident, NOTHING va au journal |
+| Aucune personne dans le morceau ni ses voisines, sans interruption depuis 60 s | candidat `object_left` | question R2 avec l'indication « objet » ; la première image de la planche est remplacée par une image d'avant le début de l'immobilité ; OBJECT_LEFT ouvre un incident |
+| Ni l'un ni l'autre | attente | rien n'est jeté : le morceau reste visible au registre |
+
+- **Plafond des candidats `object_left` : 12 appels par caméra-heure [E]**, sur un compteur glissant de 3 600 s. Raison : un morceau immobile sans personne est exactement la fausse alerte typique de R2 (herbe, sol vide, fantômes : 17 sur 20 [B]).
+  - La valeur 12 est une proposition. Elle se fixe après un comptage à blanc sur les caméras de développement.
+  - Au-delà du plafond, le candidat n'est pas envoyé ; il reste au registre, marqué « non envoyé », et il est compté. Aucun abandon silencieux.
+  - Coût du plafond plein : 0,022 $/h en 2026, 0,045 $/h en 2027 [C].
+- Le chemin « personne » existe déjà sous la forme de `r2_confirm`. Le chemin « objet », le minuteur et l'image « avant » sont à construire.
+
+### 4.4 Ce qui ouvre un incident
+
+| Source | Ouverture | Alerte à l'opérateur |
+|---|---|---|
+| R1 | à la fin de la fenêtre, sans modèle | pré-alerte immédiate ; l'étiquette de Gemini s'ajoute ensuite |
+| Candidat R2, personne | sur verdict PERSON_DOWN | à la réponse de Gemini |
+| Candidat R2, objet | sur verdict OBJECT_LEFT | à la réponse de Gemini |
+| Fenêtre V3 seule | sur tout verdict autre que NOTHING | à la réponse de Gemini |
+
+- **Fusion :** même caméra, même classe, moins de 60 s d'écart : un seul incident.
+- **Clôture :** acquittement humain, horodaté. Aucun modèle ne clôt.
+- **Réponse invalide, délai dépassé ou panne :** la fenêtre est marquée « non jugée » et comptée. Une pré-alerte R1 n'en dépend pas. Si les échecs durent, une seule alerte technique « analyse indisponible » par caméra, plutôt qu'une alerte par fenêtre.
+
+## 5. Coûts
+
+### 5.1 Coût d'un appel [M]
+
+Moyenne sur les 28 appels des deux lots (`gemini-3.6-flash`, réflexion `LOW`, sortie plafonnée à 1 024 jetons) :
+
+| Poste | Jetons | Part du coût de l'appel |
+|---|---:|---:|
+| Entrée (image : 1 120 ; question : 60 à 125) | 1 220 | 49 % |
+| Réflexion | 216 | 44 % |
+| Réponse visible | 35 | 7 % |
+
+- **0,00186 $ par appel en 2026** (0,75 $ et 3,75 $ par million de jetons), **0,00371 $ dès janvier 2027** (tarif doublé).
+- Total facturé pour les 28 appels : 0,05194 $.
+- Délai de réponse : 4,0 s en moyenne au lot 1 ; de 2,7 à 8,1 s au lot 2 [M].
+
+### 5.2 Par caméra-heure, toutes les fenêtres V3 [S]
+
+Appels : fenêtres envoyées par V3 en 20 minutes, multipliées par 3 (GEMINI_TESTS.md §9). Opérateur : 1,5625 $ par caméra-heure (25 $/h sur 16 écrans).
+
+| Caméra | Appels/h | 2026 ($/h) | Part de l'opérateur | 2027 ($/h) | Part de l'opérateur |
+|---|---:|---:|---:|---:|---:|
+| G509 (calme) | 63 | 0,117 | 7 % | 0,234 | 15 % |
+| G301 (calme) | 57 | 0,106 | 7 % | 0,211 | 14 % |
+| G299 (gymnase) | 336 | 0,623 | 40 % | **1,246** | **80 %** |
+| G341 (chargée) | 357 | 0,662 | 42 % | **1,324** | **85 %** |
+
+**Ce que ce tableau ne contient pas :**
+- **Le temps de l'opérateur.** Chaque alerte relue coûte environ 0,139 $ [E]. Sur une caméra chargée en 2027, la marge sous l'opérateur est de 0,24 à 0,32 $/h : **deux à trois fausses alertes par heure la consomment.** Le taux de fausses alertes du chemin hybride n'est pas mesuré (section 7).
+- **Les jetons du gymnase.** Sur les 5 planches du gymnase, la réflexion moyenne est de 221 jetons, deux réponses n'en rapportant aucun ; les trois autres vont de 163 à 391. L'échantillon est trop petit pour corriger la moyenne, dans un sens ou dans l'autre.
+- Les candidats `object_left` : 0,045 $/h au plus en 2027, au plafond de 12.
+- Le calcul local (V3, immobilité, RF-DETR Nano) : il tient sur ce CPU, son coût n'est pas chiffré.
+- Les reprises après erreur, et un audit.
+
+**Lecture.** Sur caméra calme, le chemin coûte 7 à 15 % de l'opérateur. Sur caméra chargée, il reste dessous, mais sans marge en 2027 : aucun filtre de mouvement ne peut y réduire le volume (un filtre parfait envoie encore 76 à 91 % des fenêtres, MEVA_CEILING.md). La seule réserve connue est le coût par appel (section 8).
+
+## 6. Résultats Gemini par type d'événement [M]
+
+28 planches, choisies à la main. **Ce sont des cas, pas des taux.**
+
+| Type | Lot 1 (question v1) | Lot 2 (question v2), brut | Lot 2, planches valides | Les deux lots, brut |
+|---|---:|---:|---:|---:|
+| Intrusion | 5 sur 6 | 3 sur 3 | 3 sur 3 | **8 sur 9** |
+| Candidat sans rien à signaler | 4 sur 4 | 4 sur 5 | 4 sur 4 | **8 sur 9** |
+| Chute (CAVIAR) | — | 3 sur 4 | 3 sur 4 | **3 sur 4** |
+| Objet abandonné (CAVIAR) | — | 1 sur 5 | 1 sur 1 | **1 sur 5** |
+| Bagarre (CAVIAR) | — | 0 sur 1 | aucune | **0 sur 1** |
+| **Total** | **9 sur 10** | **11 sur 18** | **11 sur 12** | **20 sur 28** |
+
+- **« Planche valide »** : l'événement y est visible et la réponse attendue tient. Six planches du lot 2 sont écartées après examen [B] :
+  - 4 mauvaises planches : S13, S14, S17 (objet de 5 à 15 pixels ou invisible) et S18 (la bagarre n'apparaît qu'au dernier instant) ;
+  - 2 réponses attendues discutables : S04 (un sac sur les gradins du gymnase) et S15 (le propriétaire reste dans le champ).
+- **La seule erreur de Gemini sur planche valide est S09** : la personne est au sol à un instant sur trois, puis se relève.
+- **Le seul raté d'intrusion vient de la question v1** ; la v2 le corrige (S01).
+- **Le score sur planches valides ne dit pas que les objets et les bagarres marchent.** Il dit que l'échec vient de la planche, et la planche fait partie du système : aujourd'hui, un objet abandonné ou une bagarre a peu de chances d'être signalé.
+- **Sur les 5 planches du gymnase, Gemini répond deux fois OBJECT_LEFT** (S04, S08) pour des affaires posées au milieu du public. C'est le signe le plus net d'un risque de fausses alertes sur caméra chargée.
+
+## 7. Limites connues
+
+| Limite | État | Ce qui la lèverait |
+|---|---|---|
+| **Fausses alertes sur les fenêtres ordinaires d'une caméra chargée** | jamais mesuré ; 2 OBJECT_LEFT sur 5 planches du gymnase | un rejeu payant de 20 minutes de G299 par le chemin hybride (étape 3 du plan) |
+| **Bagarres** | un seul cas, mal cadré (0 sur 1) ; aucune règle locale ne les vise | CHAD, après l'étiquetage par l'équipe et avec l'accord de Christian pour l'envoi |
+| **Objets abandonnés** | non validés (1 sur 5) ; l'aiguillage « objet » n'est pas construit ; non validable sur CAVIAR (8 des 9 événements à moins de 30 s de la fin du clip) | des séquences longues avec dépôt ; l'image « avant » sur la planche |
+| **Nuit et infrarouge** | jamais testés ; MEVA est de jour | une collecte nocturne |
+| **Caméras chargées en 2027** | 80 à 85 % de l'opérateur avant tout temps humain | section 8 ; à défaut, la version 1 ne se justifie économiquement que sur caméra calme |
+| Chutes | 3 sur 4, sur des planches construites à la main à l'instant de la chute | les mêmes clips rejoués par le vrai chemin (étape 3) ; CHAD |
+| Délai d'alerte de bout en bout | non mesuré ; fenêtre de 10 s, puis environ 4 s de réponse | l'étape 5 du plan |
+| Petites personnes (moins de 52 px) | détection non mesurée | une vérité terrain sur les caméras chargées de test |
+| Zones interdites | zones de démonstration seulement, non validées | une personne du métier |
+| Délais et charge acceptable | proposés, non signés | une personne du métier |
+| Échantillons | 28 appels ; 20 minutes par caméra | davantage d'heures et de cas par classe |
+| Rôdeur | hors version 1 | un vrai suivi |
+
+## 8. Piste d'économie : réduire la réflexion de Gemini
+
+**Constat [M].** La réflexion fait 216 des 251 jetons de sortie d'un appel moyen, soit 86 % de la sortie et 44 % du coût.
+Elle varie de 59 à 707 jetons ; 24 appels sur 28 sont entre 59 et 404, et 2 n'en rapportent aucun. Ces deux-là sont justes (S02, S07).
+
+**Gain maximal [C].** Sans aucune réflexion, l'appel coûterait 0,00105 $ en 2026 et 0,00209 $ en 2027.
+G341 passerait de 1,324 à 0,75 $/h en 2027, soit de 85 % à 48 % de l'opérateur ; G299 de 1,246 à 0,70 $/h.
+C'est une borne : le niveau le plus bas ne garantit pas zéro jeton de réflexion.
+
+**Risque.** Les cas difficiles sont ceux où la réflexion est longue (S10, chute : 437 ; S16, objet : 362 ; tous deux justes). Moins de réflexion peut faire perdre exactement ces cas.
+
+**Comment le tester.** Le code fixe aujourd'hui `thinking_level="LOW"` (`GeminiTriage`). Vérifier d'abord dans la documentation du modèle quel niveau inférieur il accepte (`MINIMAL`, ou un budget de réflexion en jetons) : je ne l'ai pas vérifié pour `gemini-3.6-flash`.
+
+1. **Figer le plan avant l'envoi** (`gemini_thinking_plan.json`) : les planches, les réponses attendues déjà écrites, les critères ci-dessous.
+2. **Mêmes planches, même question v2, deux niveaux.** Les 27 planches distinctes des deux lots (la planche 4 du lot 1 est S01), empreintes SHA-256 vérifiées, envoyées une fois en `LOW` et une fois au niveau minimal : 54 appels, environ 0,08 $ [E].
+   - Le second passage en `LOW` sert de témoin : il dit combien de réponses changent d'un envoi à l'autre sans rien modifier. Sans lui, un écart d'une réponse ne s'interprète pas.
+3. **Critères, par planche et non en moyenne :**
+   - aucune réponse INTRUSION ou PERSON_DOWN juste en `LOW` ne devient fausse au niveau minimal ;
+   - pas plus de désaccords avec `LOW` que le témoin n'en montre avec lui-même ;
+   - pas plus de verdicts d'alerte sur les planches « rien à signaler » ;
+   - 100 % de sorties valides au schéma.
+   - Sont rapportés : jetons de réflexion, coût et délai par appel.
+4. **Ce que le test peut conclure.** Un échec suffit à écarter le niveau minimal. Un succès ne prouve pas l'équivalence : avec une vingtaine de positifs et aucun écart, un taux de perte de 14 % reste compatible [C].
+5. **Donc, en cas de succès, déployer par étapes :**
+   - niveau minimal sur les fenêtres V3 seules, qui font le volume ; `LOW` conservé sur les candidats R1 et R2, peu nombreux ;
+   - refaire la comparaison appariée sur le lot CHAD (chutes et bagarres réelles) avant de la tenir pour acquise.
+
+**Autres pistes, non étudiées ici :** Flash-Lite sur la planche (jamais appelé) ; résolution d'image inférieure (l'image fait 45 % du coût, mais les zooms existent pour le détail).
+
+## 9. Plan d'implémentation jusqu'à la démo du 11 décembre
+
+Règles pour toutes les étapes : V3 figé, `i1_check.py` et la suite complète verts, un commit par étape avec JOURNAL.md, aucun appel payant sans que Christian tape `send`.
+La démo montre : une intrusion sur G509 (zone de démonstration), une chute CAVIAR, la file opérateur.
+
+| # | Étape | Qui | Test d'acceptation | Pour la démo |
+|---|---|---|---|---|
+| 1 | **Chemin hybride** : `plan_calls` en mode « toutes les fenêtres V3 », ordre R1, R2, V3, une fenêtre par appel, question selon la règle ; incident ouvert sur verdict de Gemini pour les fenêtres V3 seules | Opus | À blanc (faux client), sur 20 minutes : G509 avec zone de démo donne 21 fenêtres V3, G299 en donne 112, plus les fenêtres candidates que V3 avait fermées, comptées à part ; jamais deux appels pour une fenêtre. La pré-alerte de G509 reste à 190 s et survit à un NOTHING. Deux exécutions identiques | indispensable |
+| 2 | **Aiguillage R2** : `r2_route` (personne, objet, attente), minuteur « sans personne depuis 60 s », plafond de 12 par heure, image « avant » sur la planche | Opus | Tests synthétiques : personne présente → `immobile_person` ; absente 60 s → `object_left` ; absente 59 s → attente, visible au registre ; le 13e candidat de l'heure est marqué « non envoyé » et compté. Comptage à blanc des candidats `object_left` par heure sur G509, G301, G299, G341 | **plus tard** (la démo ne montre pas d'objet ; le chemin « personne » existe déjà par `r2_confirm`) |
+| 3 | **Lot 3, payant : le chemin hybride rejoué en vrai.** 20 minutes de G509 (zone de démo, confirmation R1), 20 minutes de G299, et les 4 clips de chute CAVIAR, par le vrai chemin. Environ 160 appels, 0,3 $ [E] ; plan et réponses attendues figés avant | Christian (`send`) | Intrusion de G509 étiquetée « confirmé », pré-alerte inchangée. Au moins 3 des 4 chutes donnent PERSON_DOWN sur une planche composée par la chaîne, pas à la main. Verdicts d'alerte comptés par caméra-heure sur G509 et G299, chacun regardé à l'œil. Coût par appel et délai rapportés, par caméra | indispensable |
+| 4 | **Écran opérateur minimal** : file des incidents (classe, caméra, planche, étiquette), acquittement | Joshua | Sur le rejeu de G509 : la pré-alerte s'affiche avant l'étiquette de Gemini ; un NOTHING ne la retire pas ; l'acquittement clôt l'incident avec son horodatage ; rien d'autre ne le clôt | indispensable |
+| 5 | **Répétition de bout en bout**, pour le point d'équipe du 9 décembre : G509, une chute CAVIAR, la file | équipe | Deux répétitions donnent les mêmes incidents. Délai mesuré de l'événement à l'affichage, pour la pré-alerte et pour l'alerte venue de Gemini | indispensable |
+| 6 | **Vidéo de 5 minutes et rendu** | équipe | Toute l'équipe apparaît ; chaque chiffre dit vient de ce document ou de JOURNAL.md ; les limites de la section 7 sont dites | indispensable |
+| 7 | Test de la réflexion minimale (section 8) | Christian (`send`) | Les quatre critères de la section 8 | **plus tard** ; à joindre au lot 3 si le temps le permet |
+| 8 | CHAD : étiquetage, `chad_eval_plan.json`, puis lot Gemini sur chutes et bagarres | équipe, puis Christian (accord explicite pour envoyer des images CHAD) | Par classe : nombre de cas, justes, intervalle ; les bagarres sortent de « non testé » | **plus tard** |
+| 9 | Validation des objets abandonnés sur des séquences longues | — | Rappel et fausses alertes par heure, comparés au hasard (vérité décalée) | **plus tard** |
+| 10 | Signature métier (zones, délais, charge), audit des fenêtres fermées, nuit, Flash-Lite, modèle local en GGUF | — | — | **plus tard** |
+
+**Si l'étape 3 échoue :**
+- *Les chutes ne passent pas par le vrai chemin* (la planche de la chaîne ne montre pas la personne au sol) : la démo montre l'intrusion par le chemin complet, et la chute sur une planche du lot 2, présentée comme telle.
+- *G299 produit plusieurs fausses alertes par heure* : la démo et le dossier économique se limitent aux caméras calmes, et le dire.
+
+## 10. Questions ouvertes
 
 | Question | Ce qui la trancherait |
 |---|---|
-| Les délais, zones et charge acceptable sont-ils les bons ? | la signature métier (G0) |
-| Que garde le modèle des pixels d'une planche de 1440×1080 à 1 120 jetons ? | pour l'option L, la résolution d'entrée du modèle local est connue ; pour l'option P, seul un essai payant le dit |
-| Un plafond de 64 jetons de sortie, réflexion comprise, est-il accepté par Lite ? | la vérification du compte avant génération, au moment du test autorisé |
-| R2 tient-il quand le fond absorbe l'objet ou la personne ? `STEP1.md` mesure qu'une personne à terre disparaît du fond en quelques secondes dans une autre configuration [M] | G2, sur les 4 chutes CAVIAR et les événements d'objet MEVA |
-| Quel est le taux de doute réel sur une caméra chargée ? | G4 en local sur G424 et les caméras chargées de développement ; aucune réponse possible par le test payant |
-| Combien de temps prend réellement une revue d'alerte, et combien un opérateur en accepte-t-il ? | l'étude humaine en mosaïque de 16 flux, reportée |
-| Un modèle local de 2 milliards de paramètres voit-il une personne de 34 px ? | G4, ventilé par taille |
-| Quel matériel pour le triage local en temps réel ? | G4 : latence mesurée ; la carte graphique de cette machine ne répond pas |
-| Peut-on vérifier pour moins de 0,0492 $ (moins d'images, résolution moyenne, réflexion bornée) ? | un essai Flash payant, hors du test retenu |
-| La présence prolongée peut-elle être couverte ? | un vrai suivi mesuré en local ; hors version 1 |
-| La nuit et l'infrarouge | une collecte nocturne indépendante |
-| Le rappel utile sur agression et intrusion | aucune donnée locale n'en contient assez : classes « ouvertes » |
-| Les 8 séquences CAVIAR non analysées peuvent-elles ajouter des positifs ? | vérifier leur correspondance temporelle, comme le demande la critique ; elles restent trop peu pour atteindre 23 positifs par classe |
+| Combien de fausses alertes par heure sur une caméra chargée ? | étape 3 |
+| La planche composée par la chaîne montre-t-elle une chute aussi bien que celle centrée à la main ? | étape 3 |
+| La réflexion minimale garde-t-elle la justesse ? | étape 7, puis CHAD |
+| Quel plafond pour les candidats `object_left` ? | comptage à blanc de l'étape 2 |
+| Gemini reconnaît-il une bagarre sur une planche de 10 s ? | étape 8 |
+| La question V3 doit-elle dire que des affaires posées près de leurs propriétaires sont normales (S04, S08) ? | une question v3, testée sur les planches du gymnase |
+| Combien de temps prend une relecture d'alerte ? | une mesure avec l'écran de l'étape 4 |
