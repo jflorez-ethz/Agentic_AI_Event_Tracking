@@ -199,6 +199,8 @@ class Incident:
     cls_label: str = ""  # display name (CLASS_LABELS_FR)
     frame_size: list | None = None  # [W, H] of the native frame
     anchor_box_px: list | None = None  # [x0, y0, x1, y1]: the anchor's cells on the native frame; None: full frame
+    object: dict | None = None  # left object (objects.meta): piece, before_us (the "before" image), still_start_us,
+    #                             last_presence_us, eligible_us, question_us, delayed_us, passers
 
 
 CLOCK_KEYS = ("window_end_us", "local_decision_us", "sent_us", "response_us", "incident_us", "displayed_us",
@@ -507,6 +509,9 @@ class Registry:
                 n["at_wall"] = self.wall(n["at_us"])
             for a in d["answers"]:
                 a["response_wall"] = self.wall(a.get("response_us"))
+            if d["object"]:
+                for k in [k for k in d["object"] if k.endswith("_us") and k != "delayed_us"]:
+                    d["object"][k.replace("_us", "_wall")] = self.wall(d["object"][k])
             out.append(d)
         return out
 

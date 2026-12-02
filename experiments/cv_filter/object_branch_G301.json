@@ -1,0 +1,99 @@
+{
+ "camera": "G301",
+ "stratum": "quiet",
+ "windows": 120,
+ "v3_windows": 19,
+ "r2_pieces_without_person": 3,
+ "pieces": 3,
+ "duplicates": 0,
+ "states": {
+  "withdrawn": 3
+ },
+ "eligible": 0,
+ "questions": 0,
+ "questions_per_hour": 0.0,
+ "extra_windows": 0,
+ "owner_unknown": 0,
+ "passers": 0,
+ "cap_comparison": {
+  "6": {
+   "sent": 0,
+   "held_back": 0,
+   "max_delay_s": 0.0
+  },
+  "12": {
+   "sent": 0,
+   "held_back": 0,
+   "max_delay_s": 0.0
+  },
+  "24": {
+   "sent": 0,
+   "held_back": 0,
+   "max_delay_s": 0.0
+  },
+  "None": {
+   "sent": 0,
+   "held_back": 0,
+   "max_delay_s": 0.0
+  }
+ },
+ "asked": [],
+ "pieces_detail": [
+  {
+   "id": "G301-obj-001",
+   "cells": [
+    6
+   ],
+   "created_us": 100000000,
+   "still_start_us": 60000000,
+   "state": "withdrawn",
+   "observations": 16,
+   "absent_observations": 2,
+   "unknown_observations": 0,
+   "passers": 0,
+   "owner_unknown": false,
+   "closed_us": 75000000
+  },
+  {
+   "id": "G301-obj-002",
+   "cells": [
+    5,
+    10
+   ],
+   "created_us": 120000000,
+   "still_start_us": 89000000,
+   "state": "withdrawn",
+   "observations": 26,
+   "absent_observations": 12,
+   "unknown_observations": 0,
+   "passers": 0,
+   "owner_unknown": false,
+   "closed_us": 125000000
+  },
+  {
+   "id": "G301-obj-003",
+   "cells": [
+    6
+   ],
+   "created_us": 160000000,
+   "still_start_us": 60000000,
+   "state": "withdrawn",
+   "observations": 8,
+   "absent_observations": 2,
+   "unknown_observations": 0,
+   "passers": 0,
+   "owner_unknown": false,
+   "closed_us": 75000000
+  }
+ ],
+ "truth": {
+  "object_activity_types": {},
+  "puts_down_with_box": 0,
+  "puts_down_without_box": 0,
+  "not_picked_up_within_120_s": 0,
+  "reached": 0,
+  "reached_not_picked_up": 0,
+  "asked_on_a_put_down": 0,
+  "puts": []
+ }
+}

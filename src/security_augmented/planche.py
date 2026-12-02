@@ -170,8 +170,11 @@ def opaque_id(camera: str, window_start_us: int, salt: str = "") -> str:
 
 
 def compose(w, frame_at, *, camera: str, change_threshold: float = 0.032, grid: int = 4, salt: str = "",
-            focus_cells=(), zoom_prefix: str = "R"):
-    """Returns (board: 1080 x 1440 x 3 uint8 RGB, metadata dict). See the module docstring."""
+            focus_cells=(), zoom_prefix: str = "R", row_instants: dict | None = None):
+    """Returns (board: 1080 x 1440 x 3 uint8 RGB, metadata dict). See the module docstring. row_instants: focus
+    cell -> three instants for the row of the zoom chosen for that cell (the left-object row shows the instant before
+    the deposit, the start of the stillness and the window's last instant, ARCHITECTURE.md 4.2); every other row and
+    the overview keep the window's three instants."""
     times = instants(w)
     frames = [_rgb(np.asarray(frame_at(t))) for t in times]
     H, W = frames[0].shape[:2]
@@ -185,12 +188,16 @@ def compose(w, frame_at, *, camera: str, change_threshold: float = 0.032, grid: 
         if any(overlap(box, r) > MAX_OVERLAP for r, _, _ in regions):
             continue
         regions.append((box, c, why))
+    row_instants = row_instants or {}
+    own = {i: [int(t) for t in row_instants[c]] for i, (_, c, _) in enumerate(regions) if c in row_instants}
+    own_frames = {i: [_rgb(np.asarray(frame_at(t))) for t in ts] for i, ts in own.items()}
     board = np.full((BOARD_H, BOARD_W, 3), EMPTY, np.uint8)
     for row in range(ROWS):
         for col, f in enumerate(frames):
             if row < MAX_REGIONS:
                 if row >= len(regions):
                     continue
+                f = own_frames[row][col] if row in own_frames else f
                 x0, y0, x1, y1 = regions[row][0]
                 tile = _fit(f[y0:y1, x0:x1], TILE_W, TILE_H)
                 name = f"{zoom_prefix}{row + 1}"
@@ -202,7 +209,7 @@ def compose(w, frame_at, *, camera: str, change_threshold: float = 0.032, grid: 
     meta = {"id": opaque_id(camera, _get(w, "start_us"), salt), "camera": camera, "window": _get(w, "index"),
             "instants_us": times, "frame_size": [W, H],
             "regions": [{"name": f"{zoom_prefix}{i + 1}", "box_source_px": list(b), "cell": c, "why": why,
-                         "cells": covered_cells(b, c, (W, H), grid)}
+                         "cells": covered_cells(b, c, (W, H), grid), "instants_us": own.get(i, list(times))}
                         for i, (b, c, why) in enumerate(regions)],
             "fallback_peak_cells": any(why == "peak" for _, _, why in regions)}
     return board, meta

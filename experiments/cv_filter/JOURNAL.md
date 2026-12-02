@@ -1,6 +1,6 @@
 # Journal du projet — filtre de coût, règles et chemin Gemini
 
-Mis à jour le 2 décembre 2026, après la version 2 du contrat d'alerte.
+Mis à jour le 2 décembre 2026, après l'étape 2 (branche objet abandonné, à blanc).
 
 À lire en premier dans toute nouvelle session : Fable, Opus, Astra ou un coéquipier.
 
@@ -65,7 +65,8 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 | 02/12 | `3e2eb26` | **Étape 1 : chemin hybride**, à blanc, faux client, aucun appel | G509 (zone de démo) : 21 fenêtres V3, 0 réclamée par une règle seule, 21 appels. G299 : 112 fenêtres V3, 0 réclamée par une règle seule, 112 appels, dont 31 avec un candidat personne. Clés uniques ; deux exécutions et deux rejeux identiques ; 0 appel après redémarrage. Pré-alerte de G509 à 190 s, intacte après une réponse vide, tardive ou invalide | `hybrid_dry_run.json` |
 | 02/12 | `fb8e1d7` | **Test de fumée de la question v3 préparé (non envoyé)** et **contrat d'alerte** pour l'écran | 5 planches par le vrai chemin hybride, attendus écrits en les regardant ; coût maximal 0,0295 $ (2026) ; essai à blanc : schéma valide 5 sur 5 avec le faux client. ALERT_FORMAT.md : champs produits aujourd'hui, exemple G509, 14 manques listés | `gemini_v3_smoke_cases.json`, ALERT_FORMAT.md |
 | 02/12 | `cb61553` | **Contrat d'alerte, version 2** : manques comblés côté opérateur, aucun appel | Réponses de Gemini (classe, zoom, phrase, heure) sur chaque incident, intrusions R1 comprises ; état « fermé » distinct d'« acquitté » (`close` : nom, heure, motif) ; identifiant stable `G509-20180311-0001` ; heure murale ; planche à `data/boards/<caméra>/<sha256>.jpg` ; actions de l'opérateur rejouées au redémarrage. Sur les 14 manques : 9 corrigés, 2 en partie (délais cibles affichés mais non signés ; persistance des actions, sans boucle en direct), 3 renvoyés (image « avant » et objet non vérifié à l'étape 2 ; T0 vient de l'annotation) | ALERT_FORMAT.md, `alert_example_G509.json` |
-| 02/12 | après `cb61553` | **Test de fumée de la question v3, lancé par Christian** (14:47) | **5 sur 5 justes et conformes au schéma**, 0,0105 $. Bagarre CAVIAR reconnue (FIGHT et PERSON_DOWN sur Z1) alors que S18 l'avait ratée. **Délai moyen 8,4 s** contre environ 4 s aux lots 1 et 2 ; V02 (gymnase) 14,8 s, juste sous la limite de 15 s | `gemini_v3_smoke.json` |
+| 02/12 | `d94664c` | **Test de fumée de la question v3, lancé par Christian** (14:47) | **5 sur 5 justes et conformes au schéma**, 0,0105 $. Bagarre CAVIAR reconnue (FIGHT et PERSON_DOWN sur Z1) alors que S18 l'avait ratée. **Délai moyen 8,4 s** contre environ 4 s aux lots 1 et 2 ; V02 (gymnase) 14,8 s, juste sous la limite de 15 s | `gemini_v3_smoke.json` |
+| 02/12 | après `d94664c` | **Étape 2 : branche objet abandonné**, faux client, aucun appel ; validation sur 20 min de G509, G301, G299, G341 | 30 pièces ; 3 éligibles et 3 questions, toutes sur G509 (9 par heure), **aucune ne montre un vrai objet** (vu à l'œil) ; 0 question sur G301, G299 et G341. 9 pièces « entourées » (5 min de présence) sur les caméras chargées. Sur 145 dépôts MEVA annotés (G299, G341), **0 devient éligible** | `object_branch_validation.json`, `object_branch_<caméra>.json` |
 
 ---
 
@@ -118,7 +119,7 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 
 ## 5. État actuel (2 décembre 2026)
 
-**Construit et testé** (497 tests passent ; suite complète en 15 à 18 minutes) :
+**Construit et testé** (510 tests passent ; suite complète en 15 minutes environ) :
 - `activity_filter.py` : V3, figé, avec signaux par cellule.
 - `stillness.py` : signal d'immobilité de R2.
 - `incidents.py` :
@@ -199,7 +200,32 @@ Pour rejouer : `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini
 - **Restent ouverts :** image « avant » et objet « non vérifié » (étape 2) ; début observable T0 (vient de l'annotation, pas de la chaîne) ; valeurs des délais cibles (signature métier) ; boucle en direct au lieu d'un rejeu en bloc (étapes 4 et 5).
 - Le fuseau horaire n'est pas fourni par MEVA : l'heure murale est l'heure locale du site.
 
-**Pas construit :** automate objet, écran opérateur, métriques d'incident (I4). Le budget de vérification (I6) est abandonné : il reste un compteur d'appels et un plafond de 12 questions objet par caméra-heure [E].
+**Étape 2, branche objet abandonné : construite et testée à blanc** (`objects.py` ; `chain.py`, `hybrid.py`, `planche.py`, `incidents.py` ; tests `test_objects.py`) :
+- aiguillage de R2 par RF-DETR Nano : personne → candidat « personne immobile » ; personne → pièce objet ;
+- automate par pièce (ARCHITECTURE.md 7.2) : observation toutes les 5 s, tampon de 120 s observé à la création, propriétaire = 2 observations de suite, passant compté sans remise à zéro, horloge d'absence depuis la dernière présence, persistance, éligibilité à 60 s (8 « personne » sur 12, 15 s d'inconnu au plus), retour du propriétaire, retrait, « entourée » après 5 minutes, 4 pièces actives au plus ;
+- image « avant » sur la ligne du zoom objet (avant, début d'immobilité, fin de fenêtre) ; **elle est prise au moins 5 s avant le début estimé de l'immobilité** [E] : le début estimé (début du signal R2 moins 30 s) arrive en retard d'au moins 1 s à cause de la garde de mouvement, et sans marge l'image « avant » montrait déjà l'objet (trouvé sur la scène synthétique) ;
+- plafond de 12 questions par heure et par caméra, glissant et persistant (`ObjectBudget`) ; la 13e attend l'expiration d'un débit ;
+- OBJECT_LEFT n'ouvre un incident que sur un candidat objet ; l'incident s'ancre sur la pièce et porte son `object` ; ailleurs, un indice qui peut créer une pièce au passage suivant (`object_hints`) ;
+- objet « non vérifié » après 10 minutes d'attente : déclenché et testé.
+
+**Validation sur séquences longues [M]** (`object_branch_validation.json`, 20 min par caméra, configuration validée sans zone) :
+
+| Caméra | Morceaux R2 sans personne | Pièces (doublons) | Fin des pièces | Éligibles | Questions/h | Dépôts annotés (non repris en 120 s) | Dépôts touchés par une pièce |
+|---|---:|---:|---|---:|---:|---|---:|
+| G509 | 4 | 3 (1) | 3 posées | 3 | 9 | 0 | — |
+| G301 | 3 | 3 (0) | 3 retirées | 0 | 0 | 0 | — |
+| G299 | 14 | 12 (2) | 6 entourées, 2 retirées, 4 non éligibles à la fin | 0 | 0 | 135 (63) | 4, aucune éligible |
+| G341 | 20 | 12 (8) | 7 retirées, 3 entourées, 2 non éligibles à la fin | 0 | 0 | 10 (8) | 0 |
+
+- **Les 3 questions de G509 ne montrent aucun vrai objet [B]** : nées ensemble vers 124 s sur trois zones (mur et entrée du passage, escalier vide, herbe), l'image « avant » (115 s) et le début d'immobilité sont identiques. C'est probablement un changement de lumière, que le contrôle de persistance n'écarte pas.
+- **Sur les 145 dépôts annotés, aucun ne devient éligible.** Les 4 dépôts touchés sur G299 sont tous rattachés à une pièce créée à 1 180 s, 20 s avant la fin de la vidéo.
+- **Sur caméra chargée, la branche est aveugle par construction** : 9 pièces sur 24 sont « entourées ».
+- MEVA n'a **aucune activité d'abandon** sur ces caméras (seulement `person_puts_down_object`), et les boîtes n'existent que pendant les activités : l'absence du propriétaire ne se lit pas dans les annotations.
+- Le plafond ne joue pas : au plus 3 éligibles en 20 minutes.
+- `hybrid_dry_run.json` (acceptation de l'étape 1) date d'avant la branche objet et n'a pas été relancé : ses comptes de fenêtres V3 ne changent pas, mais sur G509 la fenêtre 18 porte maintenant aussi des zooms objet (voir `alert_example_G509.json`).
+- **Conclusion : l'automate est testé, la validation est ouverte.** Il faut des scènes d'abandon réelles, par exemple des scénarios filmés avec consentement (ARCHITECTURE.md 7.4, point 4).
+
+**Pas construit :** écran opérateur, métriques d'incident (I4). Le budget de vérification (I6) est abandonné : il reste un compteur d'appels et un plafond de 12 questions objet par caméra-heure [E].
 
 **Architecture de référence :** ARCHITECTURE.md, seconde rédaction du 2 décembre, qui applique toute la revue [ARCHITECTURE_V1_CRITIQUE.md](ARCHITECTURE_V1_CRITIQUE.md). La première rédaction est dans `113ab57`.
 - **Jamais envoyé :** la question v3 et la réponse à plusieurs constats. Un seul des 28 appels passés utilisait la question des fenêtres ordinaires.
@@ -247,7 +273,7 @@ Pour rejouer : `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini
 
 - **Bagarres** : un seul cas testé (CAVIAR, mal cadré). À tester sur CHAD après l'étiquetage.
 - **Étiquetage CHAD** : à faire par l'équipe (`data/chad/labels/`, instructions dans `INSTRUCTIONS.txt`). Sans lui, chutes, sommeil et bagarres restent non mesurés sur des données réalistes.
-- **Objets abandonnés** : non validés (1 sur 5).
+- **Objets abandonnés** : non validés (1 sur 5 au lot 2). La branche de l'étape 2 tourne, mais elle ne repère aucun des 145 dépôts MEVA annotés, ses 3 questions sur G509 ne montrent aucun objet, et elle est aveugle dans une foule. Il faut des séquences d'abandon réelles (scénarios filmés avec consentement), et un contrôle qui écarte les changements de lumière avant la question.
   - La règle temporelle proposée (personne absente depuis N s, plus une image « avant » sur la planche) n'est pas construite.
   - Elle n'est pas validable sur CAVIAR : 8 des 9 événements d'objet sont trop proches de la fin du clip.
 - **Nuit et infrarouge** : jamais testés (MEVA de jour uniquement).
@@ -272,7 +298,7 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, section 13.
 |---|---|---|---|
 | 1 | ~~Chemin hybride~~ **fait à blanc** (`hybrid_dry_run.json`) | Opus, avec Chris et Joshua | ven. 4 déc. |
 | 4 | **Écran opérateur minimal**, avec ses horloges | Joshua | sam. 5 déc. |
-| 2 | **Branche objet** : automate, image « avant », compteur, validation sur séquences longues | Chris avec Opus ; Roy, Julian | dim. 6 déc. |
+| 2 | ~~Branche objet~~ **faite à blanc** ; validation ouverte (aucun abandon réel repéré sur MEVA) | Chris avec Opus ; Roy, Julian | dim. 6 déc. |
 | 3 | **Lot 3** (environ 160 appels ; 0,30 $ en moyenne, 0,93 $ prudent) : attendus figés, puis envoi | Julian, Chris ; Christian tape `send` | manifeste sam. 5 ; envoi et analyse lun. 7 déc. |
 | 5 | **Répétition de bout en bout** au point d'équipe, délais mesurés | Joshua, Julian, équipe | mer. 9 déc. |
 | 6 | **Vidéo de 5 minutes et rendu** | équipe | ven. 11 déc. |
@@ -300,6 +326,7 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, section 13.
 | `chain.py` | Chaîne complète : V3, immobilité, règles, planches ; options de confirmation, `compose_boards` |
 | `triage_gemini.py` | Chemin des lots 1 et 2 : choix des appels, questions v1 et v2, schéma, coûts, `GeminiTriage` (autorisation exigée), `apply_answers` |
 | `hybrid.py` | Chemin hybride (version 1) : union par fenêtre, clé, zooms, question v3, schéma à constats, matrice, rejeu, journal des clés, mode dégradé, `HybridGemini` (autorisation exigée) |
+| `objects.py` | Branche objet abandonné : automate par pièce, observations toutes les 5 s, image « avant », plafond horaire (`ObjectBudget`), `ObjectTracker` |
 | `gemini.py` | Adaptateur Gemini d'origine de l'application (premier regard vidéo) |
 
 ### Scripts (`experiments/cv_filter/`)
@@ -318,6 +345,7 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, section 13.
 | `gemini_first_calls.py` | Premier lot, 10 planches (envoie après `send`) |
 | `gemini_second_batch.py` | Second lot, 18 planches difficiles (`--prepare`, puis envoi après `send`, empreintes vérifiées) |
 | `hybrid_dry_run.py` | Acceptation de l'étape 1 : chemin hybride sur 20 min de G509 et de G299, faux client, rien n'est envoyé |
+| `object_branch_validation.py` | Validation de la branche objet sur 20 min de G509, G301, G299, G341 (`<caméra>`, puis `--summary`) ; planches dans `data/meva/chain/objects_<caméra>/` |
 | `alert_example.py` | Exemple réel d'incident G509 au format d'alerte (vraie chaîne, faux client, actions de l'opérateur simulées) |
 | `gemini_v3_smoke.py` | Test de fumée de la question v3 : 5 planches (`--prepare`, `--dry-run` avec faux client, puis envoi après `send`, empreintes et schéma vérifiés) |
 | `chad_*.py` | CHAD : chargeur restreint, inspection, candidats, index du zip distant, téléchargement vérifié, feuille d'étiquetage, identifiants dessinés sur l'image |
@@ -347,7 +375,8 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, section 13.
 | `meva_threshold_frozen.json` | Paramètres figés de V3 |
 | `gemini_second_batch_cases.json` | Réponses attendues du lot 2, écrites avant l'envoi |
 | `gemini_v3_smoke_cases.json` | Test de fumée v3 : planches, questions, attendus écrits avant l'envoi |
-| `alert_example_G509.json` | Exemple d'incident au format d'alerte, version 2 |
+| `alert_example_G509.json` | Exemple d'incident au format d'alerte (version 3) |
+| `object_branch_validation.json`, `object_branch_<caméra>.json` | Validation de la branche objet : pièces, éligibles, questions par heure, dépôts annotés |
 
 ---
 
@@ -362,7 +391,7 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, section 13.
 **Environnement :** `uv sync --all-extras`. Sans `--all-extras`, uv retire `langgraph`, dont l'extra `graph` et ses tests ont besoin. Python et outils sont dans `.venv/`.
 
 **Tests :**
-- `.venv/bin/python -m pytest -q` : 497 tests, 15 à 18 minutes.
+- `.venv/bin/python -m pytest -q` : 510 tests, 15 minutes environ.
 - `.venv/bin/python experiments/cv_filter/i1_check.py` : doit afficher « OK » pour G326, G421 et G424.
 
 **Chemin hybride à blanc :** `.venv/bin/python experiments/cv_filter/hybrid_dry_run.py` (environ 25 minutes ; faux client).

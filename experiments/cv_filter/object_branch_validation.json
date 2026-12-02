@@ -1,0 +1,269 @@
+{
+ "step": "ARCHITECTURE.md 7.4, validation on 20 min per development camera, no call",
+ "cameras": [
+  {
+   "camera": "G509",
+   "stratum": "quiet",
+   "r2_pieces_without_person": 4,
+   "pieces": 3,
+   "duplicates": 1,
+   "states": {
+    "asked": 3
+   },
+   "eligible": 3,
+   "questions": 3,
+   "questions_per_hour": 9.0,
+   "extra_windows": 0,
+   "owner_unknown": 0,
+   "passers": 0,
+   "cap_comparison": {
+    "6": {
+     "sent": 3,
+     "held_back": 0,
+     "max_delay_s": 0.0
+    },
+    "12": {
+     "sent": 3,
+     "held_back": 0,
+     "max_delay_s": 0.0
+    },
+    "24": {
+     "sent": 3,
+     "held_back": 0,
+     "max_delay_s": 0.0
+    },
+    "None": {
+     "sent": 3,
+     "held_back": 0,
+     "max_delay_s": 0.0
+    }
+   },
+   "truth": {
+    "object_activity_types": {},
+    "puts_down_with_box": 0,
+    "puts_down_without_box": 0,
+    "not_picked_up_within_120_s": 0,
+    "reached": 0,
+    "reached_not_picked_up": 0,
+    "asked_on_a_put_down": 0
+   },
+   "asked": [
+    {
+     "piece": "G509-obj-001",
+     "cells": [
+      5
+     ],
+     "still_start_s": 124.2,
+     "before_s": 115.0,
+     "last_presence_s": null,
+     "eligible_s": 185.0,
+     "question_s": 185.0,
+     "delayed_s": 0.0,
+     "passers": 0,
+     "window": 18,
+     "window_reasons": [
+      "V3",
+      "object"
+     ]
+    },
+    {
+     "piece": "G509-obj-002",
+     "cells": [
+      9,
+      12,
+      13
+     ],
+     "still_start_s": 124.0,
+     "before_s": 115.0,
+     "last_presence_s": null,
+     "eligible_s": 185.0,
+     "question_s": 185.0,
+     "delayed_s": 0.0,
+     "passers": 0,
+     "window": 18,
+     "window_reasons": [
+      "V3",
+      "object"
+     ]
+    },
+    {
+     "piece": "G509-obj-003",
+     "cells": [
+      11,
+      15
+     ],
+     "still_start_s": 125.0,
+     "before_s": 115.0,
+     "last_presence_s": null,
+     "eligible_s": 185.0,
+     "question_s": 185.0,
+     "delayed_s": 0.0,
+     "passers": 0,
+     "window": 18,
+     "window_reasons": [
+      "V3",
+      "object"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "G301",
+   "stratum": "quiet",
+   "r2_pieces_without_person": 3,
+   "pieces": 3,
+   "duplicates": 0,
+   "states": {
+    "withdrawn": 3
+   },
+   "eligible": 0,
+   "questions": 0,
+   "questions_per_hour": 0.0,
+   "extra_windows": 0,
+   "owner_unknown": 0,
+   "passers": 0,
+   "cap_comparison": {
+    "6": {
+     "sent": 0,
+     "held_back": 0,
+     "max_delay_s": 0.0
+    },
+    "12": {
+     "sent": 0,
+     "held_back": 0,
+     "max_delay_s": 0.0
+    },
+    "24": {
+     "sent": 0,
+     "held_back": 0,
+     "max_delay_s": 0.0
+    },
+    "None": {
+     "sent": 0,
+     "held_back": 0,
+     "max_delay_s": 0.0
+    }
+   },
+   "truth": {
+    "object_activity_types": {},
+    "puts_down_with_box": 0,
+    "puts_down_without_box": 0,
+    "not_picked_up_within_120_s": 0,
+    "reached": 0,
+    "reached_not_picked_up": 0,
+    "asked_on_a_put_down": 0
+   },
+   "asked": []
+  },
+  {
+   "camera": "G299",
+   "stratum": "busy",
+   "r2_pieces_without_person": 14,
+   "pieces": 12,
+   "duplicates": 2,
+   "states": {
+    "surrounded": 6,
+    "withdrawn": 2,
+    "ended": 4
+   },
+   "eligible": 0,
+   "questions": 0,
+   "questions_per_hour": 0.0,
+   "extra_windows": 0,
+   "owner_unknown": 0,
+   "passers": 1,
+   "cap_comparison": {
+    "6": {
+     "sent": 0,
+     "held_back": 0,
+     "max_delay_s": 0.0
+    },
+    "12": {
+     "sent": 0,
+     "held_back": 0,
+     "max_delay_s": 0.0
+    },
+    "24": {
+     "sent": 0,
+     "held_back": 0,
+     "max_delay_s": 0.0
+    },
+    "None": {
+     "sent": 0,
+     "held_back": 0,
+     "max_delay_s": 0.0
+    }
+   },
+   "truth": {
+    "object_activity_types": {
+     "person_picks_up_object": 190,
+     "person_puts_down_object": 135,
+     "person_transfers_object": 19,
+     "person_carries_heavy_object": 127
+    },
+    "puts_down_with_box": 135,
+    "puts_down_without_box": 0,
+    "not_picked_up_within_120_s": 63,
+    "reached": 4,
+    "reached_not_picked_up": 3,
+    "asked_on_a_put_down": 0
+   },
+   "asked": []
+  },
+  {
+   "camera": "G341",
+   "stratum": "busy",
+   "r2_pieces_without_person": 20,
+   "pieces": 12,
+   "duplicates": 8,
+   "states": {
+    "withdrawn": 7,
+    "surrounded": 3,
+    "ended": 2
+   },
+   "eligible": 0,
+   "questions": 0,
+   "questions_per_hour": 0.0,
+   "extra_windows": 0,
+   "owner_unknown": 1,
+   "passers": 4,
+   "cap_comparison": {
+    "6": {
+     "sent": 0,
+     "held_back": 0,
+     "max_delay_s": 0.0
+    },
+    "12": {
+     "sent": 0,
+     "held_back": 0,
+     "max_delay_s": 0.0
+    },
+    "24": {
+     "sent": 0,
+     "held_back": 0,
+     "max_delay_s": 0.0
+    },
+    "None": {
+     "sent": 0,
+     "held_back": 0,
+     "max_delay_s": 0.0
+    }
+   },
+   "truth": {
+    "object_activity_types": {
+     "person_carries_heavy_object": 10,
+     "person_picks_up_object": 9,
+     "person_puts_down_object": 10,
+     "person_transfers_object": 6
+    },
+    "puts_down_with_box": 10,
+    "puts_down_without_box": 0,
+    "not_picked_up_within_120_s": 8,
+    "reached": 0,
+    "reached_not_picked_up": 0,
+    "asked_on_a_put_down": 0
+   },
+   "asked": []
+  }
+ ]
+}

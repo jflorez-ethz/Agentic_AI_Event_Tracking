@@ -134,9 +134,12 @@ def window_union(ws, reg: Registry, objects: dict | None = None) -> tuple[list[d
                 {"role": "person", "cells": list(t["cells"]), "anchor": list(t["cells"]), "rejected": False,
                  "note": note})
     for k, lists in (objects or {}).items():
-        for cells in lists:
-            pieces.setdefault(int(k), []).append(
-                {"role": "object", "cells": sorted(cells), "anchor": sorted(cells), "rejected": False, "note": None})
+        for item in lists:
+            cells = sorted(item["cells"] if isinstance(item, dict) else item)
+            piece = {"role": "object", "cells": cells, "anchor": cells, "rejected": False, "note": None}
+            if isinstance(item, dict) and item.get("object"):
+                piece["object"] = dict(item["object"])  # objects.meta: piece, before_us, still_start_us, ...
+            pieces.setdefault(int(k), []).append(piece)
     out = []
     for w in ws:
         k = _get(w, "index")
@@ -515,6 +518,8 @@ def apply_outcome(reg: Registry, call: HybridCall, outcome: dict, piece_incident
                                  key=call.key, times={"window_end_us": call.end_us, "local_decision_us": call.ready_us},
                                  board=board_ref(call, p["zooms"][0] if p["zooms"] else None))
                 reg.label(inc.id, "unverified", at_us=outcome["at_us"], key=call.key)
+                if inc.object is None and p.get("object"):
+                    inc.object = dict(p["object"])
         return
     if call.key in reg.applied_keys:
         return
@@ -584,11 +589,17 @@ def apply_outcome(reg: Registry, call: HybridCall, outcome: dict, piece_incident
         if f["verdict"] == "OBJECT_LEFT" and (full or "object" not in z["roles"]):
             log["object_hints"].append({"window": call.window, "region": f["region"], "cells": cells,
                                         "reason": f["reason"]})
-            reg.secondary.append({"kind": "object_hint", "cells": cells, **answer_of(f)})
+            reg.secondary.append({"kind": "object_hint", "cells": cells, "t_us": at, **answer_of(f)})
             continue
+        note = {"finding": f}
+        if f["verdict"] == "OBJECT_LEFT":  # on an object candidate: anchor on the piece, keep its history
+            piece = next(p for p in call.pieces if p["role"] == "object" and f["region"] in p["zooms"])
+            cells, note["object"] = piece["cells"], piece.get("object")
         _, inc = reg.add(Candidate(VERDICT_CLASS[f["verdict"]], call.camera, cells, call.start_us, call.end_us,
-                                   "model", call.window), {"finding": f}, full_frame=full, at_us=at, times=times,
+                                   "model", call.window), note, full_frame=full, at_us=at, times=times,
                          source="model", key=call.key, board=board_ref(call, None if full else f["region"]))
+        if note.get("object") and inc.object is None:
+            inc.object = dict(note["object"])
         reg.record_answer(inc.id, answer_of(f))
     objects_hit = {f["region"] for f in findings if f["verdict"] == "OBJECT_LEFT"}
     for p in call.pieces:

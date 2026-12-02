@@ -214,7 +214,7 @@ def test_object_left_alerts_only_on_an_object_candidate():
                                                             "reason": "seen"}]
     obj = entry(9, ["object"], [piece("object", [12])], [region("Z1", 12, "object", [12, 13])])
     reg, log = replay(calls_for(obj), Scripted({9: answer([f("OBJECT_LEFT", "Z1")])}))
-    assert [(i.cls, i.anchor) for i in reg.incidents] == [(OBJECT_LEFT, [12, 13])]
+    assert [(i.cls, i.anchor) for i in reg.incidents] == [(OBJECT_LEFT, [12])]  # the piece's anchor, not the zoom's
     reg, log = replay(calls_for(obj), Scripted({9: answer([])}))
     assert reg.incidents == [] and log["judged_no_object"] == [{"window": 9, "cells": [12]}]
 

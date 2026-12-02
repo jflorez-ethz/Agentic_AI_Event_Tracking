@@ -1,0 +1,356 @@
+{
+ "camera": "G341",
+ "stratum": "busy",
+ "windows": 120,
+ "v3_windows": 119,
+ "r2_pieces_without_person": 20,
+ "pieces": 12,
+ "duplicates": 8,
+ "states": {
+  "withdrawn": 7,
+  "surrounded": 3,
+  "ended": 2
+ },
+ "eligible": 0,
+ "questions": 0,
+ "questions_per_hour": 0.0,
+ "extra_windows": 0,
+ "owner_unknown": 1,
+ "passers": 4,
+ "cap_comparison": {
+  "6": {
+   "sent": 0,
+   "held_back": 0,
+   "max_delay_s": 0.0
+  },
+  "12": {
+   "sent": 0,
+   "held_back": 0,
+   "max_delay_s": 0.0
+  },
+  "24": {
+   "sent": 0,
+   "held_back": 0,
+   "max_delay_s": 0.0
+  },
+  "None": {
+   "sent": 0,
+   "held_back": 0,
+   "max_delay_s": 0.0
+  }
+ },
+ "asked": [],
+ "pieces_detail": [
+  {
+   "id": "G341-obj-001",
+   "cells": [
+    0,
+    1
+   ],
+   "created_us": 40000000,
+   "still_start_us": 9000000,
+   "state": "withdrawn",
+   "observations": 45,
+   "absent_observations": 2,
+   "unknown_observations": 2,
+   "passers": 0,
+   "owner_unknown": false,
+   "closed_us": 220000000
+  },
+  {
+   "id": "G341-obj-002",
+   "cells": [
+    5
+   ],
+   "created_us": 50000000,
+   "still_start_us": 13800000,
+   "state": "surrounded",
+   "observations": 61,
+   "absent_observations": 0,
+   "unknown_observations": 2,
+   "passers": 0,
+   "owner_unknown": false,
+   "closed_us": 300000000
+  },
+  {
+   "id": "G341-obj-003",
+   "cells": [
+    9
+   ],
+   "created_us": 50000000,
+   "still_start_us": 13000000,
+   "state": "surrounded",
+   "observations": 61,
+   "absent_observations": 0,
+   "unknown_observations": 2,
+   "passers": 0,
+   "owner_unknown": false,
+   "closed_us": 300000000
+  },
+  {
+   "id": "G341-obj-004",
+   "cells": [
+    10
+   ],
+   "created_us": 50000000,
+   "still_start_us": 16000000,
+   "state": "surrounded",
+   "observations": 61,
+   "absent_observations": 0,
+   "unknown_observations": 2,
+   "passers": 0,
+   "owner_unknown": false,
+   "closed_us": 300000000
+  },
+  {
+   "id": "G341-obj-005",
+   "cells": [
+    4,
+    8
+   ],
+   "created_us": 60000000,
+   "still_start_us": 23000000,
+   "state": "withdrawn",
+   "observations": 11,
+   "absent_observations": 10,
+   "unknown_observations": 0,
+   "passers": 1,
+   "owner_unknown": true,
+   "closed_us": 155000000
+  },
+  {
+   "id": "G341-obj-006",
+   "cells": [
+    1
+   ],
+   "created_us": 240000000,
+   "still_start_us": 205800000,
+   "state": "withdrawn",
+   "observations": 26,
+   "absent_observations": 2,
+   "unknown_observations": 0,
+   "passers": 0,
+   "owner_unknown": false,
+   "closed_us": 245000000
+  },
+  {
+   "id": "G341-obj-007",
+   "cells": [
+    4
+   ],
+   "created_us": 260000000,
+   "still_start_us": 221400000,
+   "state": "withdrawn",
+   "observations": 22,
+   "absent_observations": 18,
+   "unknown_observations": 0,
+   "passers": 1,
+   "owner_unknown": false,
+   "closed_us": 245000000
+  },
+  {
+   "id": "G341-obj-008",
+   "cells": [
+    0
+   ],
+   "created_us": 510000000,
+   "still_start_us": 470800000,
+   "state": "withdrawn",
+   "observations": 40,
+   "absent_observations": 5,
+   "unknown_observations": 0,
+   "passers": 2,
+   "owner_unknown": false,
+   "closed_us": 585000000
+  },
+  {
+   "id": "G341-obj-009",
+   "cells": [
+    8
+   ],
+   "created_us": 510000000,
+   "still_start_us": 473000000,
+   "state": "withdrawn",
+   "observations": 59,
+   "absent_observations": 6,
+   "unknown_observations": 0,
+   "passers": 0,
+   "owner_unknown": false,
+   "closed_us": 680000000
+  },
+  {
+   "id": "G341-obj-010",
+   "cells": [
+    2
+   ],
+   "created_us": 840000000,
+   "still_start_us": 809600000,
+   "state": "ended",
+   "observations": 97,
+   "absent_observations": 4,
+   "unknown_observations": 0,
+   "passers": 0,
+   "owner_unknown": false,
+   "closed_us": 1200000000
+  },
+  {
+   "id": "G341-obj-011",
+   "cells": [
+    3
+   ],
+   "created_us": 850000000,
+   "still_start_us": 813000000,
+   "state": "withdrawn",
+   "observations": 85,
+   "absent_observations": 2,
+   "unknown_observations": 0,
+   "passers": 0,
+   "owner_unknown": false,
+   "closed_us": 1150000000
+  },
+  {
+   "id": "G341-obj-012",
+   "cells": [
+    6
+   ],
+   "created_us": 910000000,
+   "still_start_us": 879000000,
+   "state": "ended",
+   "observations": 83,
+   "absent_observations": 1,
+   "unknown_observations": 0,
+   "passers": 0,
+   "owner_unknown": false,
+   "closed_us": 1200000000
+  }
+ ],
+ "truth": {
+  "object_activity_types": {
+   "person_carries_heavy_object": 10,
+   "person_picks_up_object": 9,
+   "person_puts_down_object": 10,
+   "person_transfers_object": 6
+  },
+  "puts_down_with_box": 10,
+  "puts_down_without_box": 0,
+  "not_picked_up_within_120_s": 8,
+  "reached": 0,
+  "reached_not_picked_up": 0,
+  "asked_on_a_put_down": 0,
+  "puts": [
+   {
+    "start_s": 218.033333,
+    "end_s": 218.766666,
+    "cells": [
+     10
+    ],
+    "box_h_px": 81,
+    "picked_up_within_120_s": false,
+    "picked_after_s": null,
+    "reached": false
+   },
+   {
+    "start_s": 222.4,
+    "end_s": 222.9,
+    "cells": [
+     7
+    ],
+    "box_h_px": 61,
+    "picked_up_within_120_s": true,
+    "picked_after_s": 5.9,
+    "reached": false
+   },
+   {
+    "start_s": 239.2,
+    "end_s": 239.666666,
+    "cells": [
+     6
+    ],
+    "box_h_px": 34,
+    "picked_up_within_120_s": false,
+    "picked_after_s": null,
+    "reached": false
+   },
+   {
+    "start_s": 229.6,
+    "end_s": 230.6,
+    "cells": [
+     6,
+     7
+    ],
+    "box_h_px": 61,
+    "picked_up_within_120_s": false,
+    "picked_after_s": null,
+    "reached": false
+   },
+   {
+    "start_s": 432.8,
+    "end_s": 433.433333,
+    "cells": [
+     6
+    ],
+    "box_h_px": 13,
+    "picked_up_within_120_s": false,
+    "picked_after_s": null,
+    "reached": false
+   },
+   {
+    "start_s": 350.133333,
+    "end_s": 350.866666,
+    "cells": [
+     7,
+     11
+    ],
+    "box_h_px": 55,
+    "picked_up_within_120_s": false,
+    "picked_after_s": null,
+    "reached": false
+   },
+   {
+    "start_s": 528.333333,
+    "end_s": 529.033333,
+    "cells": [
+     6
+    ],
+    "box_h_px": 13,
+    "picked_up_within_120_s": false,
+    "picked_after_s": null,
+    "reached": false
+   },
+   {
+    "start_s": 664.233333,
+    "end_s": 665.733333,
+    "cells": [
+     6,
+     10
+    ],
+    "box_h_px": 40,
+    "picked_up_within_120_s": true,
+    "picked_after_s": 24.7,
+    "reached": false
+   },
+   {
+    "start_s": 1019.1,
+    "end_s": 1019.6,
+    "cells": [
+     9
+    ],
+    "box_h_px": 69,
+    "picked_up_within_120_s": false,
+    "picked_after_s": null,
+    "reached": false
+   },
+   {
+    "start_s": 1033.833333,
+    "end_s": 1034.333333,
+    "cells": [
+     7
+    ],
+    "box_h_px": 59,
+    "picked_up_within_120_s": false,
+    "picked_after_s": null,
+    "reached": false
+   }
+  ]
+ }
+}

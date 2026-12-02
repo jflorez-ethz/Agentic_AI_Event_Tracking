@@ -1,10 +1,22 @@
 # Format de l'alerte : contrat entre la chaîne et l'écran opérateur
 
-Version 2, 2 décembre 2026. La version 1 date de `fb8e1d7` (code de l'étape 1, `3e2eb26`).
+Version 3, 2 décembre 2026 : branche objet abandonné (étape 2). La version 2 date de `cb61553`, la version 1 de `fb8e1d7`.
 Destinataire : Joshua (écran opérateur, étape 4 d'ARCHITECTURE.md).
 Ce document décrit **ce que le code produit aujourd'hui**, champ par champ. Chaque champ ajouté depuis la version 1 a son test dans `tests/test_alert_contract.py`.
 
 ## 0. Changements depuis la version précédente (pour Joshua)
+
+### Version 3 (étape 2, objet abandonné)
+
+| Changement | Avant (v2) | Maintenant (v3) | Ce que l'écran doit faire |
+|---|---|---|---|
+| **Champ `object`** sur l'incident | absent | pour un incident `object_left` : `piece`, `source` (`r2` ou `hint`), `still_start_us` (début de l'immobilité), **`before_us` (instant de l'image « avant »)**, `last_presence_us` (dernière présence d'une personne à côté), `eligible_us`, `question_us`, `delayed_us` (retenue par le plafond horaire), `passers` ; chaque temps a son jumeau `*_wall`. `null` pour les autres classes | afficher « déposé vers `still_start_wall`, personne depuis `last_presence_wall` » |
+| **Image « avant » sur la planche** | n'existait pas | la ligne du zoom objet montre trois instants : **avant le dépôt** (`before_us`), début de l'immobilité, fin de la fenêtre ; les autres lignes gardent les trois instants de la fenêtre. Chaque zoom de la fenêtre porte `instants_us` | afficher la ligne du zoom objet avec ses trois heures |
+| **Ancre d'un objet** | cellules du zoom | cellules de la pièce suivie par l'automate (4 au plus) | — |
+| **Objet « non vérifié »** | codé, jamais déclenché | une question objet qui attend plus de 10 minutes (mode dégradé) ouvre un incident `object_left`, `verification = "unverified"`, `source = "failed_judgement"`, avec son `object` | l'afficher comme un objet à vérifier par l'opérateur |
+| **Indice d'objet** | `secondary` seulement | porte aussi `t_us` : il peut créer une pièce au passage suivant (`chain.run(..., object_hints=...)`) | — |
+
+### Version 2
 
 | Changement | Avant (v1) | Maintenant (v2) | Ce que l'écran doit faire |
 |---|---|---|---|
@@ -74,6 +86,7 @@ Chaque appel est ajouté à l'`ActionLog` du registre. **Aucun modèle ne peut f
 | `notifications` | liste | `{kind, at_us, at_wall, key}`, plus `label` pour `kind = label` (section 7) |
 | `clock`, `clock_wall` | objets | 9 horodatages (section 8) |
 | `follows` | texte ou `null` | l'incident acquitté ou fermé que celui-ci suit au même endroit (au moins 120 s après) |
+| `object` | objet ou `null` | objet abandonné : `piece`, `source`, `still_start_us`, `before_us` (image « avant »), `last_presence_us`, `eligible_us`, `question_us`, `delayed_us`, `passers`, et leurs `*_wall` (section 6 bis) |
 | `acknowledged_by`, `acknowledged_at_us`, `acknowledged_at_wall` | — | écrits par `acknowledge` |
 | `closed_by`, `closed_at_us`, `closed_at_wall`, `close_reason` | — | écrits par `close` |
 
@@ -115,6 +128,27 @@ Une entrée par appel qui concerne l'incident :
 | `key`, `full_frame`, `after_acknowledgement` | selon le cas | clé d'appel ; constat sur V ; `late` ou `persistent` (sans notification) |
 
 Zooms, raisons d'envoi et question restent dans la fenêtre (`result["hybrid"]["windows"]`, exemple en section 9) et dans l'appel (`hybrid.plan`).
+
+## 6 bis. Objet abandonné
+
+Branche de l'étape 2 (`objects.py`, ARCHITECTURE.md section 7) :
+
+1. Un morceau R2 sans personne (RF-DETR Nano) crée une pièce, ancrée sur 4 cellules au plus.
+2. La pièce est observée toutes les 5 s : une personne, personne, ou inconnu.
+3. Elle devient éligible 60 s après la dernière présence d'une personne à côté, si l'objet persiste.
+4. Une seule question est alors posée à Gemini, dans la limite de 12 par heure et par caméra.
+
+Seul un OBJECT_LEFT sur le zoom de ce candidat ouvre un incident `object_left` ; ailleurs, OBJECT_LEFT n'est qu'un indice (`status_json()["secondary"]`).
+
+| Champ de `object` | Sens |
+|---|---|
+| `still_start_us` | début estimé de l'immobilité (début du signal R2 moins 30 s) |
+| `before_us` | instant de l'image « avant », au moins 5 s avant ce début : c'est la première colonne de la ligne du zoom objet |
+| `last_presence_us` | dernière observation d'une personne restée à côté (2 observations de suite) ; `null` si personne n'a été vu |
+| `eligible_us`, `question_us`, `delayed_us` | éligibilité ; question ; retard dû au plafond horaire |
+| `passers` | passants vus une seule fois, qui n'ont pas remis l'horloge à zéro |
+
+**La branche est aveugle dans une foule** : une pièce entourée pendant 5 minutes est close sans question (« entourée, non évaluée »).
 
 ## 7. Notifications
 
@@ -159,7 +193,7 @@ Produit par `experiments/cv_filter/alert_example.py`, recopié de `alert_example
  "opened_us": 180000000,
  "last_end_us": 200000000,
  "state": "open",
- "evidence": [{"window": 18, "rule": "R1", "start_us": 180000000, "end_us": 190000000, "cells": [9, 10], "source": "rule", "clock": {"window_end_us": 190000000, "local_decision_us": 190000000, "incident_us": 190000000}, "board": {"path": "data/boards/G509/ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf.jpg", "sha256": "ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf", "window": 18, "zoom": "Z1"}, "confirmation": {"person": true, "t_us": 189800000, "confidence": 0.841, "detector": "rfdetr_nano_384", "checked_us": [187200000, 184600000, 189800000]}}, {"window": 19, "rule": "R1", "start_us": 190000000, "end_us": 200000000, "cells": [10], "source": "rule", "clock": {"window_end_us": 200000000, "local_decision_us": 200000000, "incident_us": 200000000}, "board": {"path": "data/boards/G509/2fe5fbf265626f97101b7d2129ed821e5a514e6e5832497a10b2dc47d29c8826.jpg", "sha256": "2fe5fbf265626f97101b7d2129ed821e5a514e6e5832497a10b2dc47d29c8826", "window": 19, "zoom": "Z1"}, "confirmation": {"person": true, "t_us": 190200000, "confidence": 0.958, "detector": "rfdetr_nano_384", "checked_us": [190200000]}}],
+ "evidence": [{"window": 18, "rule": "R1", "start_us": 180000000, "end_us": 190000000, "cells": [9, 10], "source": "rule", "clock": {"window_end_us": 190000000, "local_decision_us": 190000000, "incident_us": 190000000}, "board": {"path": "data/boards/G509/50fe4eae09248fff473e6a8ee07730f4747ca2ae0d3ceeeff3c9b65c10ae36d5.jpg", "sha256": "50fe4eae09248fff473e6a8ee07730f4747ca2ae0d3ceeeff3c9b65c10ae36d5", "window": 18, "zoom": "Z1"}, "confirmation": {"person": true, "t_us": 189800000, "confidence": 0.841, "detector": "rfdetr_nano_384", "checked_us": [187200000, 184600000, 189800000]}}, {"window": 19, "rule": "R1", "start_us": 190000000, "end_us": 200000000, "cells": [10], "source": "rule", "clock": {"window_end_us": 200000000, "local_decision_us": 200000000, "incident_us": 200000000}, "board": {"path": "data/boards/G509/2fe5fbf265626f97101b7d2129ed821e5a514e6e5832497a10b2dc47d29c8826.jpg", "sha256": "2fe5fbf265626f97101b7d2129ed821e5a514e6e5832497a10b2dc47d29c8826", "window": 19, "zoom": "Z1"}, "confirmation": {"person": true, "t_us": 190200000, "confidence": 0.958, "detector": "rfdetr_nano_384", "checked_us": [190200000]}}],
  "pre_alert_at_us": 190000000,
  "verification": "not_confirmed",
  "acknowledged_by": null,
@@ -170,8 +204,8 @@ Produit par `experiments/cv_filter/alert_example.py`, recopié de `alert_example
  "follows": null,
  "clock": {"window_end_us": 190000000, "local_decision_us": 190000000, "sent_us": 190000000, "response_us": 194000000, "incident_us": 190000000, "displayed_us": null, "card_opened_us": null, "acknowledged_us": null, "closed_us": null},
  "notifications": [{"kind": "pre_alert", "at_us": 190000000, "key": null, "at_wall": "2018-03-11T16:13:10.000"}, {"kind": "label", "at_us": 194000000, "key": "G509|alert-example|180000000|v3", "label": "not_confirmed", "at_wall": "2018-03-11T16:13:14.000"}, {"kind": "update", "at_us": 200000000, "key": null, "at_wall": "2018-03-11T16:13:20.000"}],
- "answers": [{"key": "G509|alert-example|180000000|v3", "window": 18, "verdict": null, "region": null, "reason": null, "summary": "FAKE CLIENT: no Gemini call was made.", "sent_us": 190000000, "response_us": 194000000, "board": {"path": "data/boards/G509/ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf.jpg", "sha256": "ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf", "window": 18, "zoom": "Z1"}, "response_wall": "2018-03-11T16:13:14.000"}, {"key": "G509|alert-example|190000000|v3", "window": 19, "verdict": null, "region": null, "reason": null, "summary": "FAKE CLIENT: no Gemini call was made.", "sent_us": 200000000, "response_us": 204000000, "board": {"path": "data/boards/G509/2fe5fbf265626f97101b7d2129ed821e5a514e6e5832497a10b2dc47d29c8826.jpg", "sha256": "2fe5fbf265626f97101b7d2129ed821e5a514e6e5832497a10b2dc47d29c8826", "window": 19, "zoom": "Z1"}, "response_wall": "2018-03-11T16:13:24.000"}],
- "board": {"path": "data/boards/G509/ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf.jpg", "sha256": "ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf", "window": 18, "zoom": "Z1"},
+ "answers": [{"key": "G509|alert-example|180000000|v3", "window": 18, "verdict": null, "region": null, "reason": null, "summary": "FAKE CLIENT: no Gemini call was made.", "sent_us": 190000000, "response_us": 194000000, "board": {"path": "data/boards/G509/50fe4eae09248fff473e6a8ee07730f4747ca2ae0d3ceeeff3c9b65c10ae36d5.jpg", "sha256": "50fe4eae09248fff473e6a8ee07730f4747ca2ae0d3ceeeff3c9b65c10ae36d5", "window": 18, "zoom": "Z1"}, "response_wall": "2018-03-11T16:13:14.000"}, {"key": "G509|alert-example|190000000|v3", "window": 19, "verdict": null, "region": null, "reason": null, "summary": "FAKE CLIENT: no Gemini call was made.", "sent_us": 200000000, "response_us": 204000000, "board": {"path": "data/boards/G509/2fe5fbf265626f97101b7d2129ed821e5a514e6e5832497a10b2dc47d29c8826.jpg", "sha256": "2fe5fbf265626f97101b7d2129ed821e5a514e6e5832497a10b2dc47d29c8826", "window": 19, "zoom": "Z1"}, "response_wall": "2018-03-11T16:13:24.000"}],
+ "board": {"path": "data/boards/G509/50fe4eae09248fff473e6a8ee07730f4747ca2ae0d3ceeeff3c9b65c10ae36d5.jpg", "sha256": "50fe4eae09248fff473e6a8ee07730f4747ca2ae0d3ceeeff3c9b65c10ae36d5", "window": 18, "zoom": "Z1"},
  "closed_by": null,
  "closed_at_us": null,
  "close_reason": null,
@@ -179,6 +213,7 @@ Produit par `experiments/cv_filter/alert_example.py`, recopié de `alert_example
  "cls_label": "Intrusion en zone interdite",
  "frame_size": [1920, 1072],
  "anchor_box_px": [480, 536, 1440, 804],
+ "object": null,
  "opened_wall": "2018-03-11T16:13:00.000",
  "pre_alert_at_wall": "2018-03-11T16:13:10.000",
  "acknowledged_at_wall": null,
@@ -213,14 +248,14 @@ Produit par `experiments/cv_filter/alert_example.py`, recopié de `alert_example
  "start_us": 180000000,
  "end_us": 190000000,
  "ready_us": 190000000,
- "reasons": ["V3", "R1"],
+ "reasons": ["V3", "R1", "object"],
  "board": "6bc2f728c86aa606.jpg",
- "board_sha256": "ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf",
- "regions": [{"name": "Z1", "box_source_px": [986, 605, 1466, 875], "cell": 10, "why": "R1", "cells": [10, 14]}, {"name": "Z2", "box_source_px": [660, 631, 1140, 901], "cell": 9, "why": "active", "cells": [9]}]
+ "board_sha256": "50fe4eae09248fff473e6a8ee07730f4747ca2ae0d3ceeeff3c9b65c10ae36d5",
+ "regions": [{"name": "Z1", "box_source_px": [986, 605, 1466, 875], "cell": 10, "why": "R1", "cells": [10, 14], "instants_us": [184600000, 187200000, 189800000]}, {"name": "Z2", "box_source_px": [452, 258, 932, 528], "cell": 5, "why": "object", "cells": [5], "instants_us": [115000000, 124200000, 189800000]}, {"name": "Z3", "box_source_px": [660, 631, 1140, 901], "cell": 9, "why": "object", "cells": [9], "instants_us": [115000000, 124000000, 189800000]}]
 }
 ```
 
-**L'état de la caméra** (`registry.status_json()`) sur ces 5 minutes : `{"degraded": [], "technical": [], "not_judged": [], "not_shown": [], "secondary": []}`.
+**L'état de la caméra** (`registry.status_json()`) sur ces 5 minutes : `{"degraded": [], "technical": [], "not_judged": [], "not_shown": [{"window": 18, "role": "object", "cells": [11, 15], "start_us": 180000000, "end_us": 190000000, "start_wall": "2018-03-11T16:13:00.000", "end_wall": "2018-03-11T16:13:10.000"}], "secondary": []}`.
 
 Lecture :
 - Un homme entre dans l'escalier interdit (cellules 9 et 10, rectangle `[480, 536, 1440, 804]` sur une image `[1920, 1072]`) pendant la fenêtre 180–190 s.
@@ -229,11 +264,11 @@ Lecture :
 - La fenêtre 19 s'y ajoute (`update`, 200 s) avec sa propre réponse.
 - L'opérateur acquitte à 16:13:25 et ferme à 16:14:00 avec un motif.
 
-## 10. Les 14 manques de la version 1
+## 10. Les 14 manques de la version 1 (état en v3)
 
 | # | Manque | État | Où |
 |---|---|---|---|
-| 1 | Image « avant » d'un objet abandonné | **attend l'étape 2** : il faut d'abord l'automate objet, qui épingle l'image d'avant le dépôt dès la création de la pièce (ARCHITECTURE.md 7.2). Aucun candidat objet n'est produit aujourd'hui | — |
+| 1 | Image « avant » d'un objet abandonné | **corrigé en v3** : `object.before_us` et la première colonne de la ligne du zoom objet | section 6 bis |
 | 2 | Phrase de Gemini pour une intrusion R1 | **corrigé** : `answers[].reason` et `summary`, toutes classes | section 5 |
 | 3 | Heure de la réponse pour une intrusion R1 | **corrigé** : `clock.sent_us`, `clock.response_us`, `answers[].response_us` | sections 5, 8 |
 | 4 | Chemin de la planche | **corrigé** : `board.path` = `data/boards/<caméra>/<sha256>.jpg` sur l'incident, les pièces et les réponses ; `store_boards` l'écrit (`alert_example.py`, `hybrid_dry_run.py`) | section 1 |
@@ -243,7 +278,7 @@ Lecture :
 | 8 | Identifiant stable | **corrigé** : `IncidentIds`, compteur persistant par caméra et par jour ; même ouverture, même numéro après redémarrage | section 3 |
 | 9 | État de la caméra | **corrigé** : `registry.status_json()` | section 9 |
 | 10 | Signalements secondaires | **corrigé** : `status_json()["secondary"]`, avec phrase, zoom et planche | — |
-| 11 | Objet « non vérifié » après 10 minutes | **attend l'étape 2** : le code existe et il est testé à blanc, mais aucun candidat objet n'est produit avant l'automate | — |
+| 11 | Objet « non vérifié » après 10 minutes | **corrigé en v3** : les candidats objet existent ; une question qui attend plus de 10 minutes ouvre l'incident `unverified` (testé) | section 0 |
 | 12 | Délai cible par classe | **corrigé pour l'affichage** : `deadline_s`. **Les valeurs attendent la signature métier** (Julian, ARCHITECTURE.md 13.2) | section 3 |
 | 13 | Noms affichables | **corrigé** : `cls_label` en français | section 3 |
 | 14 | Persistance | **corrigé pour ce qui ne se recalcule pas** : actions de l'opérateur (`ActionLog`), identifiants (`IncidentIds`), réponses (`CallJournal`). Le registre se reconstruit par rejeu. **Reste à l'étape 4/5** : une boucle en direct qui alimente le registre au fil de la vidéo, au lieu d'un rejeu en bloc | section 1 |
