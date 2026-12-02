@@ -1,0 +1,324 @@
+# Journal du projet — filtre de coût, règles et chemin Gemini
+
+Mis à jour le 2 décembre 2026, au commit `9f9900c`.
+
+À lire en premier dans toute nouvelle session : Fable, Opus, Astra ou un coéquipier.
+
+Chaque chiffre renvoie au document ou au commit qui le contient. Les documents restent la source de vérité.
+
+Étiquettes : [M] mesuré, [S] simulé sur traces, [E] estimé, [B] vérifié à l'œil.
+
+---
+
+## 1. Objectif et contraintes
+
+**Objectif.** « Security, Augmented » aide des opérateurs de vidéosurveillance. Une caméra produit des fenêtres de 10 s. Un modèle de vision payant (Gemini) regarde certaines fenêtres et signale ce qui doit alerter l'opérateur.
+
+**But chiffré.** Coûter moins qu'un opérateur, sans rater les incidents graves (chute, bagarre, intrusion, objet abandonné, rôdeur) et en alertant vite. L'opérateur coûte **1,5625 $ par caméra-heure** (25 $/h répartis sur 16 écrans), arrondi à 1,56 ou 1,6 selon les documents (`docs/master_analysis.md`, ARCHITECTURE_CRITIQUE.md).
+
+**Repère de départ.** Un premier regard Gemini Flash sur une fenêtre coûtait en moyenne **0,0246 $**, mesuré sur CAVIAR au tarif de lancement. Tout envoyer revenait donc à **8,86 $ par caméra-heure**, soit 5,5 fois l'opérateur (MEVA_CEILING.md).
+
+**Contraintes :**
+- **Rien de payant ni d'envoi** sans l'accord explicite de Christian, qui tape `send` lui-même.
+- **Toujours figer et commiter le plan avant de mesurer.** Régler uniquement sur les caméras de développement, jamais sur les caméras de test.
+- **Données.**
+  - MEVA : 11 caméras de 20 minutes.
+    - Développement : G301, G509, G505 (calmes) ; G299, G341, G423 (chargées).
+    - Test : G326, G419, G421, G424 ; G339 est comptée à part.
+  - CAVIAR : clips joués de 25 à 66 s en 384×288 ; les événements critiques de 16 vidéos du KPI sont connus.
+  - CHAD : téléchargé, étiquetage en attente.
+- **Tout tourne sur CPU** : l'Acer Aspire A515-58P n'a qu'une puce Intel Iris Xe (R2_PERSON.md).
+
+---
+
+## 2. Chronologie
+
+| Date | Commit | Étape | Résultat chiffré | Document |
+|---|---|---|---|---|
+| 27/11 (avant ce journal) | — | **C2, V3.** Filtre de mouvement local devant Gemini ; V3 = grille 4×4, analyse à 384 px, seuils 0,004 et 0,032 | V3 sur test : 27,5 % des fenêtres calmes envoyées, 0 événement perdu en calme, **38 événements perdus sur 2 019** au total | C2_RESULTS.md, MEVA_RESULTS.md, MEVA_THRESHOLD.md |
+| 27/11 | `6329758` → `d6fb7c6` | **Plafond MEVA** (plan figé, puis calcul) | Filtre parfait (O1) sur caméras chargées : 91 % des fenêtres en développement, 76 % sur G424 ; **aucun filtre de mouvement ne peut économiser sur caméra chargée**. Sur caméra calme, 37 des 40 fenêtres « vides » de V3 montrent un vrai mouvement non annoté | MEVA_CEILING.md |
+| 28/11 | `261f342` | Proposition indépendante de Fable, écrite avant de lire l'existant | Cascade « regard bon marché, puis escalade » | FABLE_INDEPENDENT.md |
+| 28/11 | `0f44e43` | Proposition d'architecture hybride | Comparaison avec V3 et le déclencheur suivi O4/O5 | ARCHITECTURE_PROPOSAL.md |
+| 28/11 | `607e6ce` | **Critique** de la cascade et de son protocole | Tarifs, comptabilité des jetons ; test payant ramené à 77 appels au plus (0,049 $) | ARCHITECTURE_CRITIQUE.md |
+| 28/11 | `45abc5a` | **Architecture finale** et plan I0 à I10, puis P1 à P3 | Plafond de vérification 0,60 $/h ; délais métier proposés | ARCHITECTURE.md |
+| 28/11 | `d21e91a`, `3136fff` | **I1 :** signaux par cellule ; création de `i1_check.py` | Décisions V3 identiques : 16 / 45 / 115 fenêtres sur G326 / G421 / G424 | — |
+| 28/11 | `ff786d2` | **I5 :** règles R1 (zone interdite) et R2 (immobilité), registre d'incidents | MOG2 absorbe un objet immobile en **13 s** ; `still_change` ne se déclenche que 10 fois en 3,7 h de MEVA | R2_STILL.md |
+| 28–30/11 | `aec15c1` → `33a10e4` | **R2, tour 1 :** signal d'immobilité propre, avec mémoire en secondes réelles | Cause des 13 s : `history × ln(1/0,9)`. Sur caméra chargée, le rappel est **dû au hasard** (G299 : 206 vérités touchées contre 127 à 197 avec vérité décalée) | R2_STILL.md |
+| 30/11 | `9038782` → `61d2cd3` | **R2, tour 2 :** garde de lumière, signalements de début, découpage et fusion par ancre, mode triage, test du hasard obligatoire | **Aucune variante ne bat le hasard** sur G299 ou G341. 49 à 105 fenêtres signalées par heure chargée ; 17 fausses alertes sur 20 vues à l'œil. Les 6 caméras passent en mode triage | R2_STILL.md |
+| 30/11 | `76d9592` → `e51c92a` | **R2 suivi de RF-DETR et ViTPose** (CPU) | Le détecteur élimine **17 fausses alertes sur 17** et garde 104 personnes arrêtées sur 108. Mais **0 variante sur 48** ne bat le hasard sur caméra chargée. Posture : assis reconnu 13 fois sur 67 | R2_PERSON.md |
+| 30/11 | `45c2eac` → `d3d1cb7` | **CHAD :** vérification, scripts, plan d'évaluation figé, téléchargement | Étiquettes binaires ; points du squelette stockés en (y, x, c). 142 vidéos (134 anormales et 8 normales), 12 206 287 937 octets, CRC vérifié | CHAD_CHECK.md, `chad_eval_plan.json` |
+| 30/11 | `1439f66` | **I7 :** composeur de planche | Image de 1440×1080 exactement, identique à chaque exécution ; repli sur les cellules du pic de mouvement | — |
+| 30/11 | `0818b12` | **I8 réduit :** chaîne sans modèle | Deux exécutions identiques sur G301, G341 et G299 ; aucun incident avec la configuration validée | `arch_chain.json` |
+| 30/11 | `431b147`, `bf319e8` | Planche : écarter une région qui chevauche une autre à plus de 30 % ; zone de démo G301 | Chevauchement maximal de 29,8 % sur 73 planches. Zone G301 : **1 incident R1**, sur une camionnette | `arch_chain_demo_zone.json` |
+| 30/11 | `d882087` | Migration vers uv | — | `pyproject.toml`, `uv.lock` |
+| 30/11 | `553df87` | **Confirmation de R1 par RF-DETR Nano** (option) ; zone de démo G509 | G509 : 1 intrusion à 180 s, pré-alerte à 190 s, **une personne**. G301 avec confirmation : 0 incident, la camionnette est rejetée | `arch_chain_demo_zone_*.json` |
+| 01/12 | `6b249ab`, `96307e2` | `.venv-backup/` ignoré ; `transformers` et `pillow` déclarés | `uv sync --all-extras` ne casse rien | — |
+| 01/12 | `f517e34` | **I9 : triage local sur CPU** | Qwen3-VL-2B à 640×480 : 11,8 s par planche en médiane, 10 justes sur 10. Les SmolVLM sont inutilisables. **Une planche toutes les 10 s n'est pas tenable** | I9_FEASIBILITY.md |
+| 01/12 | `33b282e` | Quantification ; chemin vers Gemini (code) | 8 bits PyTorch : 8,1 s mais **0 juste sur 10**. GGUF de llama.cpp non lancés : permission refusée | I9_FEASIBILITY.md |
+| 01/12 | `00e26ae`, `93b4117` | Comptage des appels sur caméras chargées ; script du premier lot ; correction des candidats sans planche | Cause du `KeyError` : des candidats R2 tombaient dans des fenêtres non envoyées par V3 ; une planche est maintenant fabriquée pour chaque candidat | — |
+| 02/12 | `9dd319e` | **Premier lot Gemini**, lancé par Christian | **9 justes sur 10**, 0,01745 $ ; raté : planche 4 (deux personnes dans l'escalier) | GEMINI_TESTS.md |
+| 02/12 | `72f71de` | Question v2 par règle ; sécurité de la pré-alerte ; confirmation R2 ; second lot préparé ; portée sur CAVIAR | **0 des 14 événements CAVIAR** n'atteint Gemini par les règles ; V3 les voit tous les 14 | GEMINI_TESTS.md, `caviar_reach.json` |
+| 02/12 | `9f9900c` | **Second lot Gemini analysé** | **11 sur 18** (11 sur 12 sur les planches valides), 0,03449 $ ; G299 avec toutes les fenêtres V3 : 336 appels par heure | GEMINI_TESTS.md |
+
+---
+
+## 3. Ce qui a marché
+
+- **V3 protège le rappel de filtrage.**
+  - 0 événement perdu sur les caméras calmes de test.
+  - 38 perdus sur 2 019, presque tous des personnes lointaines ou dans la foule du gymnase (MEVA_CEILING.md).
+- **La planche, ou la vérification d'une seule image, est bon marché et lisible** : en moyenne 1 220 jetons d'entrée, 216 de réflexion et 35 de sortie, soit **0,00186 $ par appel Flash** en 2026 et 0,00371 $ dès janvier 2027 [M, 28 appels].
+  - C'est **13 fois moins** que l'ancien regard vidéo à 0,0246 $.
+- **Le détecteur RF-DETR Nano écarte les fausses alertes sans personne** : 17 sur 17 sur les incidents R2 vus à l'œil (R2_PERSON.md). Sur la zone de G301, il rejette les 7 fenêtres de la camionnette (`arch_chain_demo_zone_G301_r1_confirm.json`).
+- **R1 suivi du détecteur produit une vraie intrusion** sur G509 : un homme dans l'escalier, pré-alerte à 190 s.
+- **Gemini avec la question v2** [M, GEMINI_TESTS.md, sections 7 et 8] :
+
+  | Type | Justes |
+  |---|---|
+  | Intrusion | **8 sur 9** ; le seul raté, dû à la question v1, est corrigé par la v2 |
+  | Candidat sans rien à signaler | **8 sur 9** |
+  | Chute (CAVIAR) | **3 sur 4** |
+
+- **Mesures reproductibles :**
+  - Chaque étape vérifie les décisions de V3 avec `i1_check.py`.
+  - La chaîne est déterministe : deux exécutions donnent les mêmes octets de planche.
+  - Le second lot vérifie l'empreinte SHA-256 de chaque planche avant de l'envoyer.
+
+---
+
+## 4. Ce qui n'a pas marché, et pourquoi
+
+- **Sur caméra chargée, aucun filtre de mouvement ne fait économiser.** Un filtre parfait envoie encore 76 à 91 % des fenêtres (MEVA_CEILING.md).
+- **R2 seul ne bat pas le hasard sur caméra chargée, ni R2 suivi du détecteur.**
+  - Dans une foule, l'immobilité est la norme : il y a presque toujours quelqu'un debout dans la cellule.
+  - Avec la vérité décalée de 5 à 12 minutes, on obtient autant de « réussites » (G299 : 0,45 contre 0,45).
+  - R2_STILL.md, R2_PERSON.md.
+- **L'ancienne garde globale de R2** (plus de 12 cellules) effaçait les foules debout ; elle a été remplacée par une garde de lumière (R2_STILL.md, 2e tour).
+- **La posture ViTPose, avec une règle simple, n'est pas fiable** : assis 13 sur 67, debout 69 sur 122. La position couchée n'a pas pu être mesurée sur MEVA (R2_PERSON.md).
+- **Le triage local sur CPU est trop lent.**
+  - Qwen3-VL-2B met 9,3 à 14,1 s par planche et décrit à tort un homme qui marche comme « couché au sol ».
+  - Les SmolVLM (256M et 500M) sont inutilisables : toujours NOTHING, ou des réponses au hasard (I9_FEASIBILITY.md).
+- **La quantification 8 bits de PyTorch est inutilisable** : 6,6 à 9,0 s, mais 0 juste sur 10, le modèle répétant la liste des options. Les GGUF Q8 et Q4 de llama.cpp n'ont pas été testés : permission refusée (I9_FEASIBILITY.md).
+- **Le chemin « candidats des règles → Gemini » ne transmet aucun des 14 événements CAVIAR.**
+  - 12 surviennent moins de 30 s avant la fin du clip, donc avant que R2 puisse se déclencher.
+  - Aucune règle ne vise les bagarres.
+  - Aucune zone interdite n'est définie sur CAVIAR.
+  - `caviar_reach.json`, GEMINI_TESTS.md section 6.
+- **Gemini sur objets abandonnés et bagarres : objets 1 sur 5, bagarre 0 sur 1.** Ce sont surtout des planches inadaptées : objets de 5 à 15 pixels ou invisibles, fenêtre de 10 s mal placée (GEMINI_TESTS.md section 7).
+- **La confirmation R2 par le détecteur écarte les objets abandonnés,** puisqu'il n'y a personne autour (GEMINI_TESTS.md section 11).
+
+---
+
+## 5. État actuel (2 décembre 2026)
+
+**Construit et testé** (455 tests passent ; suite complète en 14 à 15 minutes) :
+- `activity_filter.py` : V3, figé, avec signaux par cellule.
+- `stillness.py` : signal d'immobilité de R2.
+- `incidents.py` :
+  - R1 et R2, mode triage par caméra (`triage` par défaut) ;
+  - découpage en morceaux de 4 cellules au plus, fusion par ancre ;
+  - confirmations R1 et R2 en option ;
+  - liste `rejected`.
+- `person_check.py`, `person_detect.py` : RF-DETR Nano.
+- `planche.py` : planche de 1440×1080 ; cellules prioritaires ; chevauchement limité à 30 %.
+- `chain.py` : chaîne complète ; une planche pour chaque fenêtre envoyée et chaque fenêtre candidate.
+- `triage_gemini.py` :
+  - choix des appels, question v2 par règle (`R1`, `R2`, `V3`), schéma à 5 verdicts ;
+  - `apply_answers`, qui ne fait qu'étiqueter : un NOTHING ne retire jamais une pré-alerte ;
+  - coûts réel et maximal.
+
+**Configuration validée.** Aucune zone interdite métier. R2 est en mode triage sur toutes les caméras. Les confirmations par le détecteur sont désactivées par défaut.
+
+**Zones de démonstration, non validées :** `zones/G301_demo.json`, `G509_demo.json`, `G341_demo.json`, `G423_demo.json`.
+
+**Coûts mesurés [M] :** 0,00186 $ par appel Flash en 2026 (28 appels), le double en 2027.
+
+| Chemin | G509 | G301 | G299 (gymnase) | G341 | Source |
+|---|---|---|---|---|---|
+| Candidats R1 et R2, avec confirmation R2 (appels/h) | 18 (zone de démo), 0 sans | 0 | 93 | 21 | GEMINI_TESTS.md §3 |
+| Toutes les fenêtres V3 (appels/h) | 63 | 57 | **336** | **357** | GEMINI_TESTS.md §9 |
+| Toutes les fenêtres V3, Flash 2026 ($/h) | 0,117 | 0,106 | 0,623 | 0,662 | GEMINI_TESTS.md §9 |
+| Toutes les fenêtres V3, Flash 2027 ($/h) | 0,234 | 0,211 | **1,246** | **1,324** | GEMINI_TESTS.md §9 |
+
+Sur les caméras chargées, cela représente 80 à 85 % de l'opérateur dès 2027.
+
+**Résultats Gemini [M]** (`gemini_first_calls.json`, `gemini_second_batch.json`) :
+
+| | Lot 1 (question v1) | Lot 2 (question v2) |
+|---|---|---|
+| Score | 9 sur 10 | **11 sur 18 brut, 11 sur 12 sur les planches valides** |
+| Coût | 0,01745 $ | 0,03449 $ |
+
+Les 7 échecs du lot 2 se répartissent ainsi : 1 erreur de Gemini (S09), 4 mauvaises planches (S13, S14, S17, S18) et 2 réponses attendues discutables (S04, S15).
+
+Par type sur les deux lots : intrusion 8 sur 9, rien à signaler 8 sur 9, chute 3 sur 4, objet abandonné 1 sur 5, bagarre 0 sur 1.
+
+**CHAD.**
+- 142 vidéos dans `data/chad/videos/`.
+- Feuille d'étiquetage à l'aveugle dans `data/chad/labels/chad_label_sheet.csv` (134 lignes, ordre aléatoire) : **vide, à remplir par l'équipe.**
+- Plan d'évaluation figé dans `chad_eval_plan.json`.
+
+**Pas construit :** budget de vérification (I6), métriques d'incident (I4), écran opérateur, aiguillage R2 personne/objet, chemin hybride.
+
+---
+
+## 6. Décisions et règles de travail
+
+- **Rendu : 11 décembre 2026.** Le code et une vidéo de 5 minutes où toute l'équipe apparaît. Points d'équipe les 2 et 9 décembre.
+- **Équipe :**
+  - Chris : perception et filtre.
+  - Joshua : intégration, contexte du site, interface.
+  - Roy : données.
+  - Julian : validation.
+  - Ziyi : business case, avec Roy.
+  - Christian : partie modèle, Gemini.
+- **Rôles des modèles :** Fable conçoit, Astra critique, Opus implémente, une étape à la fois.
+- **Méthode :**
+  - Figer et commiter le plan (fichier `*_plan*.json`) avant toute mesure.
+  - Régler uniquement sur les 6 caméras de développement, jamais sur les caméras de test.
+  - Relancer `i1_check.py` et la suite complète à chaque étape.
+  - Un commit par étape.
+- **Licences.** C'est un projet d'école : on ne s'en préoccupe plus.
+  - Claude peut ouvrir les images MEVA et CHAD pour vérifier.
+  - **Envoyer des images CHAD à une API externe (Gemini) demande l'accord explicite de Christian.** Un e-mail a été envoyé à l'université de Charlotte.
+  - Rien de CHAD dans git : `data/chad/` est ignoré.
+- **Matériel :** pas de carte NVIDIA, tout tourne sur CPU.
+- **Gemini :** modèle `gemini-3.6-flash`. **Aucun appel payant sans que Christian tape `send`.** Les scripts affichent la liste et le coût maximal avant d'envoyer.
+- **Zones interdites :** seulement des zones de démonstration non validées (G301, G509, G341, G423). Les scripts ne les lisent qu'avec une option explicite (`--demo-zone`).
+- **Prochaine architecture envisagée : le chemin hybride.**
+  - Toutes les fenêtres V3 deviennent une planche envoyée à Gemini.
+  - R1 garde sa pré-alerte immédiate, sans modèle.
+  - R2 est aiguillé selon le détecteur : personne présente → chemin « chute » ; personne absente depuis 60 s → objet abandonné.
+  - Les candidats R1 et R2 passent en priorité et sont marqués comme tels dans la question.
+  - **ARCHITECTURE.md doit être réécrit par Fable en conséquence** : il décrit encore R2 comme alerte directe et le triage local comme option principale.
+
+---
+
+## 7. Questions ouvertes et risques
+
+- **Bagarres** : un seul cas testé (CAVIAR, mal cadré). À tester sur CHAD après l'étiquetage.
+- **Étiquetage CHAD** : à faire par l'équipe (`data/chad/labels/`, instructions dans `INSTRUCTIONS.txt`). Sans lui, chutes, sommeil et bagarres restent non mesurés sur des données réalistes.
+- **Objets abandonnés** : non validés (1 sur 5).
+  - La règle temporelle proposée (personne absente depuis N s, plus une image « avant » sur la planche) n'est pas construite.
+  - Elle n'est pas validable sur CAVIAR : 8 des 9 événements d'objet sont trop proches de la fin du clip.
+- **Nuit et infrarouge** : jamais testés (MEVA de jour uniquement).
+- **Coût des caméras chargées** : à 80–85 % de l'opérateur en 2027 avec toutes les fenêtres V3. Les jetons de réflexion du gymnase (163 à 391) dépassent la moyenne, donc le coût est peut-être sous-estimé.
+- **Petites personnes (moins de 52 px)** : détection non mesurée, faute de vérité terrain sur les caméras de développement.
+- **Délai d'alerte réel** : non mesuré de bout en bout. Gemini a répondu en 4,0 s en moyenne au lot 1 [M].
+- **Écran opérateur** : non construit.
+- **Échantillons** : petits et choisis à la main (28 appels Gemini). Ce ne sont pas des taux.
+
+---
+
+## 8. Prochaines étapes, dans l'ordre
+
+1. **Fable réécrit ARCHITECTURE.md** pour le chemin hybride (section 6), puis **Astra critique**.
+2. **Opus implémente le chemin hybride :**
+   - `plan_calls` en mode « toutes les fenêtres V3 », avec priorité R1, puis R2, puis V3, et une fenêtre par appel ;
+   - question combinée, marquant les candidats ;
+   - incidents ouverts sur réponse de Gemini pour les fenêtres V3 seules ;
+   - plafond d'appels par heure et par caméra.
+   - Esquisse dans GEMINI_TESTS.md, sections 9 à 11.
+3. **Aiguillage R2** : personne → chute ; personne absente depuis 60 s → objet abandonné, avec une image « avant » sur la planche (GEMINI_TESTS.md, sections 10 et 11).
+4. **L'équipe étiquette CHAD**, puis l'évaluation `chad_eval_plan.json` est lancée : détection, posture « couché », règle réglée sur une moitié et testée sur l'autre.
+5. **Troisième lot Gemini**, sur le chemin hybride et sur CHAD, seulement avec l'accord de Christian pour envoyer des images CHAD.
+6. **Démo du 11 décembre :** zone G509 (intrusion d'une vraie personne), une chute, la file opérateur ; écran opérateur minimal (Joshua) ; vidéo de 5 minutes.
+7. Si un GPU ou llama.cpp devient disponible : `i9_quant.py`, qui teste Qwen3-VL-2B en GGUF 8 et 4 bits.
+
+---
+
+## 9. Index des fichiers
+
+### Modules (`src/security_augmented/`)
+
+| Fichier | Rôle |
+|---|---|
+| `activity_filter.py` | Filtre V3 : mouvement et changement par cellule, fenêtres de 10 s, décisions (`activity`, `still_change`, `pre_buffer`) |
+| `stillness.py` | Signal d'immobilité de R2 : MOG2 à mémoire en secondes réelles, garde de mouvement, garde de lumière, signalement de début |
+| `incidents.py` | Règles R1 et R2, découpage, registre (fusion par ancre, verrou jusqu'à acquittement humain), mode triage, confirmations |
+| `person_check.py` | Fonctions pures : géométrie des découpes, règle de conservation, règle de posture |
+| `person_detect.py` | RF-DETR Nano, chargé au premier usage |
+| `planche.py` | Planche de 1440×1080 : 3 régions natives et la vue d'ensemble, à 3 instants |
+| `chain.py` | Chaîne complète : V3, immobilité, règles, planches ; options de confirmation, `compose_boards` |
+| `triage_gemini.py` | Choix des appels, questions v1 et v2, schéma, coûts, `GeminiTriage` (autorisation exigée), `apply_answers` |
+| `gemini.py` | Adaptateur Gemini d'origine de l'application (premier regard vidéo) |
+
+### Scripts (`experiments/cv_filter/`)
+
+| Fichier | Rôle |
+|---|---|
+| `i1_check.py` | Non-régression V3 sur G326, G421, G424 : **à relancer à chaque étape** |
+| `meva_ceiling.py`, `meva_actev.py` | Plafond, oracles, courbes ; vérification par le scoreur NIST |
+| `meva_run.py`, `meva_cache.py`, `meva_select.py`, `meva_tune*.py`, `meva_threshold_test.py`, `replay.py` | Pipeline MEVA, cache 384 px, choix des caméras, réglage et test de V3, rejeu CAVIAR |
+| `r2_still.py`, `r2_still_2.py` | R2, tours 1 et 2 : variantes, test du hasard, contrôle à l'œil, fantômes |
+| `r2_person.py` | R2 suivi de RF-DETR et ViTPose ; tailles, vitesses, postures |
+| `arch_chain.py` | Rejeu de la chaîne sur des clips de développement (`--demo-zone`, `--cameras`, `--r1-confirm`) |
+| `i9_feasibility.py`, `i9_quant.py` | Modèles locaux de vision et langage sur CPU ; GGUF (non lancé) |
+| `i9_gemini_calls.py` | Comptage des appels et coûts par heure (`--r2-confirm`, jetons mesurés) |
+| `caviar_reach.py` | Événements CAVIAR transmis ou non à Gemini |
+| `gemini_first_calls.py` | Premier lot, 10 planches (envoie après `send`) |
+| `gemini_second_batch.py` | Second lot, 18 planches difficiles (`--prepare`, puis envoi après `send`, empreintes vérifiées) |
+| `chad_*.py` | CHAD : chargeur restreint, inspection, candidats, index du zip distant, téléchargement vérifié, feuille d'étiquetage, identifiants dessinés sur l'image |
+
+### Documents (`experiments/cv_filter/`)
+
+| Fichier | Rôle |
+|---|---|
+| C2_RESULTS.md, MEVA_RESULTS.md, MEVA_THRESHOLD.md | Filtres C2 et V3, avant ce journal |
+| MEVA_CEILING.md | Plafond de tout filtre sur MEVA |
+| FABLE_INDEPENDENT.md, ARCHITECTURE_PROPOSAL.md, ARCHITECTURE_CRITIQUE.md, ARCHITECTURE.md | Conception, critique, architecture (**à réécrire**) |
+| R2_STILL.md, R2_PERSON.md | R2 : signal, test du hasard, détecteur, posture, GPU |
+| CHAD_CHECK.md | CHAD : conditions, contenu, téléchargement |
+| I9_FEASIBILITY.md | Triage local, quantification, chemin Gemini, coûts |
+| GEMINI_TESTS.md | Les deux lots Gemini, la question v2, la portée sur CAVIAR, toutes les fenêtres V3, objets abandonnés |
+| JOURNAL.md | Ce journal |
+
+### Données de résultats et de configuration
+
+| Fichier | Rôle |
+|---|---|
+| `*_plan*.json` | Plans figés : `meva_ceiling_plan.json`, `r2_still_plan.json`, `r2_still_plan_2.json`, `r2_person_plan.json`, `chad_eval_plan.json` |
+| `zones/*.json` | Zones par caméra ; les `*_demo.json` ne sont pas validées |
+| `meva_threshold_frozen.json` | Paramètres figés de V3 |
+| `gemini_second_batch_cases.json` | Réponses attendues du lot 2, écrites avant l'envoi |
+
+---
+
+## 10. Comment reprendre
+
+**À lire d'abord :**
+1. Ce journal.
+2. GEMINI_TESTS.md : l'état le plus récent.
+3. ARCHITECTURE.md, en sachant qu'il est à réécrire.
+4. R2_PERSON.md et I9_FEASIBILITY.md, pour comprendre pourquoi R2 et le triage local ont été mis de côté.
+
+**Environnement :** `uv sync --all-extras`. Sans `--all-extras`, uv retire `langgraph`, dont l'extra `graph` et ses tests ont besoin. Python et outils sont dans `.venv/`.
+
+**Tests :**
+- `.venv/bin/python -m pytest -q` : 455 tests, environ 15 minutes.
+- `.venv/bin/python experiments/cv_filter/i1_check.py` : doit afficher « OK » pour G326, G421 et G424.
+
+**Chaîne :**
+- `.venv/bin/python experiments/cv_filter/arch_chain.py` : configuration validée.
+- `... arch_chain.py --demo-zone --cameras G509 --r1-confirm` : intrusion de démo.
+- Les planches sont écrites dans `data/meva/chain/`.
+
+**Gemini** (seulement Christian, avec sa clé) :
+- `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini_first_calls.py`
+- `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini_second_batch.py` (refaire d'abord `--prepare` si les planches ont changé)
+- Les deux scripts affichent la liste et le coût maximal, puis attendent `send`.
+
+**Comptage des coûts :** `.venv/bin/python experiments/cv_filter/i9_gemini_calls.py --r2-confirm G509 G301 G299 G341`
+
+**Données locales, jamais dans git :**
+
+| Dossier | Contenu |
+|---|---|
+| `data/meva/` | Vidéos, caches 384 px (`cache/*.npz`), annotations KPF (`repo/`), planches et contrôles |
+| `data/chad/` | `CHAD_Meta.zip`, `meta/`, `videos/` (142), `labels/` (feuille d'étiquetage), `hidden/` (candidats, à ne pas montrer à l'étiqueteur) |
+| `data/raw/`, `data/annotations/` | Clips CAVIAR et leurs XML |
+| `data/gemini_batches/` | Planches des lots Gemini |
+
+**Poids des modèles :** `~/.roboflow/models/` (RF-DETR) et `~/.cache/huggingface/` (ViTPose, Qwen3-VL, SmolVLM, GGUF). llama.cpp est dans `~/.local/share/llama.cpp-b12898/`.
+
+**Règle :** après chaque étape terminée, mettre à jour ce journal (chronologie, état actuel, prochaines étapes) dans le même commit.
