@@ -1,6 +1,6 @@
 # Architecture, version 1 : chemin hybride (V3, règles locales, planche, Gemini)
 
-Date : 2 décembre 2026, troisième rédaction : évaluation générale ajoutée (section 15), lot 3 requalifié en pilote (section 11), calendrier refait (section 13). Seconde rédaction : `20ae1be`, après la revue [ARCHITECTURE_V1_CRITIQUE.md](ARCHITECTURE_V1_CRITIQUE.md) (`e706dd3`).
+Date : 2 décembre 2026, quatrième rédaction : décisions de Christian (section 15.0), contrôle de lumière de la branche objet fait (7.2), sources neuves préparées et plafond de 7 $ (15.4, 15.8). Troisième rédaction : `1d24317` (évaluation générale, pilote, calendrier). Seconde : `20ae1be`.
 La première rédaction de la version 1 est dans `113ab57` ; l'architecture du 28 novembre dans `45abc5a`.
 Ce document ne change aucun code. Aucun appel n'a été lancé pour l'écrire.
 
@@ -330,6 +330,7 @@ Défauts de la proposition de `113ab57`, corrigés ici :
 | Retrait | persistance perdue : pièce close « retiré » | — |
 | Déplacement | nouvelle pièce, nouvelle horloge | — |
 | Objet entouré | présence continue pendant 5 minutes : pièce close « entouré, non évalué », comptée | — |
+| **Contrôle de lumière** (étape 2 bis, fait) | à l'éligibilité, avant toute question : l'image « avant » et l'image courante sont comparées sur une copie grise de toute l'image (192 px de large). La pièce est close « changement de lumière », sans question, si le changement est **diffus** (moins de 10 % des pixels changés le sont de plus de 25 niveaux), **non localisé** (part de pixels fortement changés dans l'ancre moins de 2 fois celle de ses voisines) ou **sans contour** (moins de 12 pixels de bord franc dans l'image de différence) | seuils [E] réglés sur les seules caméras de développement et sur des scènes synthétiques (`object_light_check.json`) |
 | Pièces actives | 4 par caméra au plus ; au-delà, la plus récente attend | [E] |
 
 **Limite assumée.** Dans une foule, quelqu'un est presque toujours à côté : la pièce finit « entouré, non évalué ». La branche objet ne couvre pas un sac abandonné au milieu d'un public dense.
@@ -499,7 +500,7 @@ Le JSON du lot 1 est daté du 1er décembre ; le journal l'a consigné le 2.
 
 - **Test en cas de doute :** si la correction change ce que le système décide sur une entrée où le code suivait déjà ARCHITECTURE.md, c'est un réglage.
 - Chaque correction du pilote est un commit qui dit quel comportement décrit n'était pas respecté.
-- **Un seul paramètre peut changer, par une règle écrite d'avance :** la limite de 15 s. Si plus de 5 % des réponses valides du pilote arrivent après 15 s, la limite devient le 99e centile mesuré, arrondi à la seconde supérieure et plafonné à 30 s ; sinon elle reste à 15 s. La péremption (20 s) et le seuil du mode dégradé (30 s) sont alors augmentés du même nombre de secondes. Motif : le test de fumée v3 a mesuré 8,4 s en moyenne et 14,8 s au maximum sur 5 appels.
+- **Un seul paramètre peut changer, par une règle écrite d'avance, acceptée telle quelle par Christian le 2 décembre :** la limite de 15 s. Si plus de 5 % des réponses valides du pilote arrivent après 15 s, la limite devient le 99e centile mesuré, arrondi à la seconde supérieure et plafonné à 30 s ; sinon elle reste à 15 s. La péremption (20 s) et le seuil du mode dégradé (30 s) sont alors augmentés du même nombre de secondes. Motif : le test de fumée v3 a mesuré 8,4 s en moyenne et 14,8 s au maximum sur 5 appels.
 - Tout autre défaut de performance vu au pilote est noté comme limite, et le système part tel quel à l'évaluation générale.
 
 ## 12. Essai de la réflexion MINIMAL
@@ -530,6 +531,8 @@ Un succès autorise seulement un essai de MINIMAL sur les fenêtres ordinaires, 
 
 **Le lot 3 se fait en `LOW`.** Cet essai est le premier travail qui glisse si le calendrier se tend.
 
+**Décision de Christian (2 décembre) : la réflexion MINIMAL passe en version 2.** Elle n'est ni au pilote, ni à l'évaluation générale.
+
 **Conséquence du gel (15.3).** Le niveau de réflexion fait partie de ce qui est figé avant l'évaluation générale : celle-ci se fait en `LOW`. Passer à MINIMAL est un réglage de performance : il ne peut être décidé ni sur le pilote, ni sur les résultats de l'évaluation générale. S'il est essayé, c'est après, comme une version 2, et il se juge sur un autre jeu neuf. Le délai mesuré au test de fumée (8,4 s en moyenne, 14,8 s au maximum) se traite d'ici là par la seule règle écrite en 11.3 sur la limite de 15 s.
 
 **Le tirage de planches décrit plus haut** (27 planches « du manifeste du lot 3 ») reste valable pour mesurer le bruit LOW / LOW et l'effet de MINIMAL sur des données de mise au point ; il ne prouve rien sur des données neuves.
@@ -544,12 +547,12 @@ Règles pour toutes les étapes : V3 figé ; `i1_check.py` et la suite complète
 |---|---|---|---|---|
 | 1 | ~~Chemin hybride~~ | Opus | **fait à blanc** (`hybrid_dry_run.json`) | fait le 2 déc. |
 | 2 | ~~Branche objet~~ | Opus | **automate fait et testé ; validation ouverte** : aucun abandon réel sur MEVA (`object_branch_validation.json`) | fait le 2 déc. |
-| 2 bis | **Contrôle de lumière de la branche objet.** Les 3 questions de G509 viennent de trois pièces nées ensemble, sans objet : une pièce ne doit pas être posée à Gemini quand le changement est global | Opus ; Chris | Sur les caméras de développement seulement : les 3 pièces de G509 ne donnent plus de question ; la scène synthétique de la boîte en donne toujours une ; tests ; suite complète | **jeu. 3 déc.** |
+| 2 bis | ~~Contrôle de lumière de la branche objet~~ | Opus | **fait** : sur G509, 0 question objet au lieu de 3 ; la boîte synthétique, un sac de 4×4 pixels et un sac sombre restent des objets ; tests | fait le 2 déc. |
 | P0 | **Scripts du pilote et de l'évaluation générale, et scoreur** (15.6, 15.10) | Opus | Essai à blanc avec faux client sur les données du pilote ; le scoreur redonne les valeurs attendues sur un jeu jouet de 6 incidents | **ven. 4 déc.** |
-| D | **Données neuves** : téléchargements, tournage, zones MEVA dessinées à l'aveugle, étiquetage à l'aveugle (15.4, 15.5) | Roy (données, tournage) ; Julian (vérité) ; Christian (accord CHAD) | Par source : fichiers en local avec empreintes ; feuille d'étiquetage remplie sans voir le système ; empreinte de la feuille commitée | tournage **ven. 4** ; étiquetage **lun. 7 au soir** |
+| D | **Données neuves** : téléchargements dans l'ordre de 15.4 (Le2i d'abord, à la main), tournage, zones MEVA dessinées à l'aveugle, étiquetage à l'aveugle (15.4, 15.5) | Roy (données, tournage) ; Julian (vérité) | Par source : fichiers en local avec empreintes ; feuille d'étiquetage remplie sans voir le système ; empreinte de la feuille commitée | téléchargements **jeu. 3** ; tournage **ven. 4** ; étiquetage **lun. 7 au soir** |
 | 4 | **Écran opérateur minimal**, au contrat ALERT_FORMAT.md | Joshua | Pré-alerte, mise à jour, acquittement et fermeture distincts ; horloges exportables | **sam. 5 déc.** |
 | 3 | **Pilote (lot 3)** : manifeste figé, envoi, corrections de bugs seulement (section 11) | Chris vérifie les planches ; Christian tape `send` ; Opus corrige | Les critères de 11.2 ; chaque correction justifiée comme bug (11.3) | manifeste **sam. 5** ; envoi **lun. 7 matin** |
-| G | **Gel** (15.3) | Opus ; Christian vérifie | Un commit étiqueté `v1-gel` : code, question, schéma, paramètres, zones, scoreur, critères de 15.7, manifestes et empreintes des feuilles de vérité ; arbre propre | **lun. 7 au soir** |
+| G | **Gel** (15.3) | Opus ; Christian vérifie | Un commit étiqueté `v1-gel` : code, question, schéma, paramètres, zones, scoreur, critères de 15.7, manifestes et empreintes des feuilles de vérité, **sélection sous 7 $ (`general_eval_selection.json`, 15.8)** ; arbre propre | **lun. 7 au soir** |
 | E | **Évaluation générale** (section 15) : envoi sur les sources prêtes au gel, puis calcul | Christian tape `send` ; Julian et Ziyi lisent les résultats | Le script refuse de partir si le code diffère de `v1-gel` ; tableaux de 15.6 avec intervalles ; verdicts de 15.7 appliqués tels qu'écrits | envoi **mar. 8 matin** ; résultats **mar. 8 au soir** |
 | 5 | **Répétition de bout en bout**, au point d'équipe | Joshua intègre ; Julian chronomètre | Deux rejeux des mêmes réponses archivées donnent les mêmes incidents ; délai mesuré jusqu'à l'affichage | **mer. 9 déc.** |
 | 6 | **Vidéo de 5 minutes et rendu** | Toute l'équipe | Les phrases de 15.7, selon les verdicts ; échecs dits au même titre que les réussites | **ven. 11 déc.** |
@@ -561,10 +564,11 @@ Règles pour toutes les étapes : V3 figé ; `i1_check.py` et la suite complète
 | Source en retard | Ce qu'on fait |
 |---|---|
 | CHAD non étiqueté, ou accord d'envoi absent | CHAD sort de l'envoi du 8. Les bagarres et les chutes reposent sur UCF-Crime, Le2i et les scènes filmées ; si ces sources manquent aussi, la classe est déclarée « non évaluée » |
-| UCF-Crime non téléchargé (103 Go : extraction par vidéo) | réduire le tirage aux vidéos obtenues, dans l'ordre du tirage ; à défaut, « non évalué » pour l'incendie et les sites réels |
+| UCF-Crime non téléchargé (extraction vidéo par vidéo, vérifiée possible) | réduire aux vidéos obtenues, dans l'ordre du tirage ; à défaut, « non évalué » pour les sites réels |
+| Le2i non téléchargé (archive unique de 8,95 Go, contrôle anti-robot : à télécharger à la main) | les chutes reposent sur CHAD et la scène filmée |
 | PETS 2006 injoignable | ABODA à sa place ; à défaut, les objets reposent sur les seules scènes filmées |
 | Tournage impossible le 4 | tournage le 5 ou le 6, étiquetage le 7 ; à défaut, objet abandonné « non évalué sur données neuves » |
-| Caméras MEVA neuves non téléchargées | les caméras de test locales suffisent pour les fausses alertes et le coût, avec leur réserve (15.1) |
+| Caméras MEVA neuves non téléchargées (4 caméras, 2,16 Go) | les caméras de test locales suffisent pour les fausses alertes et le coût, avec leur réserve (15.1) |
 | Étiquetage en retard | une source sans feuille remplie et empreinte commitée avant l'envoi n'est pas envoyée |
 
 - **Une source en retard peut être évaluée après le 8**, tant que le système est celui du gel et que sa vérité a été écrite à l'aveugle. Elle est rapportée avec sa date.
@@ -600,6 +604,8 @@ Règles pour toutes les étapes : V3 figé ; `i1_check.py` et la suite complète
 | Objet abandonné | automate construit ; 0 abandon réel repéré sur MEVA ; 3 questions sans objet sur G509 ; aveugle dans une foule | étape 2 bis, puis PETS 2006 ou ABODA et scènes filmées |
 | Bagarre | 0 sur 1 (S18), puis 1 sur 1 (V05), contaminés | CHAD avec accord d'envoi, UCF-Crime |
 | PETS 2006 | hôtes officiels injoignables depuis cette machine le 2 décembre | réessai depuis un autre réseau ; ABODA en remplacement |
+| Aucune caméra chargée neuve | MEVA n'en a plus hors des champs de vue déjà utilisés | la strate chargée repose sur G424 (et G339 à part) ; à dire avec les résultats |
+| Le contrôle de lumière prend un objet peu contrasté (moins de 25 niveaux de gris) pour de la lumière | limite écrite dans `objects.py` | scènes filmées : un sac sombre sur sol sombre en fait partie si possible |
 | Modèle exposé aux jeux publics | Gemini a pu voir UCF-Crime, PETS, CAVIAR, Le2i à l'entraînement | les scènes filmées, seules certainement inconnues |
 | Incendie, rôdeur, immobilité debout | non couverts | une extension du produit, après données et politique |
 | Nuit, infrarouge | aucune strate locale | inventaire de Roy, puis collecte |
@@ -615,6 +621,15 @@ Règles pour toutes les étapes : V3 figé ; `i1_check.py` et la suite complète
 
 **But.** Savoir si le système marche dans des cas généraux, sur des caméras et des sites qu'il n'a jamais vus. Pas s'il passe les tests sur lesquels il a été réglé.
 **Principe.** Un système figé, des données neuves, une vérité écrite par des humains sans voir le système, des critères écrits d'avance, et les échecs rapportés comme les réussites.
+
+### 15.0 Décisions de Christian (2 décembre 2026)
+
+| Décision | Effet |
+|---|---|
+| La règle d'exception sur la limite de 15 s est **acceptée telle qu'écrite** (11.3) | si plus de 5 % des réponses valides du pilote dépassent 15 s, la limite devient le 99e centile mesuré, plafonné à 30 s ; c'est le seul paramètre qui peut changer après le pilote |
+| La réflexion **MINIMAL passe en version 2** | pilote et évaluation générale en `LOW` (section 12) |
+| **Accord pour envoyer des images CHAD à Gemini** dans le cadre de l'évaluation générale | le script garde l'option explicite qui l'atteste (15.10) ; l'accord ne vaut pas pour un autre usage |
+| **Plafond de dépense de l'évaluation générale : 7 $** | le script ne s'arrête jamais au milieu faute de budget : il réduit la sélection avant de commencer, par un tirage stratifié figé au gel, et refuse de partir au-delà de 7 $ (15.8) |
 
 ### 15.1 Contamination : ce qui ne peut plus servir de preuve
 
@@ -639,7 +654,7 @@ Trois réserves qui valent pour tout ce qui suit :
 - **Les lecteurs.** Christian, Chris et les assistants ont vu les planches contaminées. La vérité de l'évaluation est écrite par d'autres (15.5).
 
 **Ce qui reste réellement neuf :**
-1. les caméras MEVA jamais téléchargées (26 candidates dans `meva_selection.json`, hors des ensembles de caméras déjà utilisés) : neuves à tous les étages, V3 compris ;
+1. les **4 caméras MEVA jamais utilisées** (G300, G328, G331, G638 ; `meva_general_selection.json`) : neuves à tous les étages, V3 compris. Ce sont les seules : les 769 clips annotés de MEVA sont dans le même lot, et toutes les autres caméras partagent un champ de vue avec une caméra déjà utilisée. **Aucune n'est chargée** (couverture d'activité de 7 % à 43 %) ;
 2. les 4 caméras de test MEVA, pour tout ce qui vient après le filtre ;
 3. CHAD, une fois étiqueté ;
 4. tout jeu jamais ouvert : UCF-Crime, PETS 2006, ABODA, Le2i ;
@@ -665,16 +680,20 @@ Disponibilité vérifiée le 2 décembre 2026 depuis cette machine (requêtes d'
 | Source | Disponible ? | Classes testables | Taille | Comment l'obtenir | Ce qui manque |
 |---|---|---|---|---|---|
 | **MEVA, caméras de test** (G326, G419, G421, G424 ; G339 à part) | oui, en local | fausses alertes par heure, coût ; **intrusion**, avec une zone dessinée à l'aveugle | 5 × 20 min | déjà là | aucune chute, bagarre ni abandon annotés ; même centre que le développement |
-| **MEVA, 6 caméras neuves** (3 calmes, 3 chargées) | oui (`mevadata.org` répond ; même dépôt public que le 27 novembre) | les mêmes, et le taux d'envoi de V3 | 6 × 20 min, environ 4 Go | tirage à graine fixe dans `meva_selection.json`, hors des ensembles de caméras déjà utilisés ; `meva_run.py` | téléchargement ; même centre |
+| **MEVA, 4 caméras jamais utilisées** : G300 (école, calme), G328 (école), G331 (bus), G638 (école) | oui : 16 fichiers de 5 min dans le dépôt public `drops-123-r13` | les mêmes, et le taux d'envoi de V3 | **80 min, 2,157 Go** | règle figée `meva_general_selection.json` (graine 20261208, une suite de 20 min par caméra) ; `meva_run.py` | téléchargement ; même centre ; **aucune caméra chargée** neuve : la strate chargée ne repose que sur G424 (et G339, à part) |
 | **CHAD** | oui, en local (142 vidéos, 86 min, 4 caméras d'un même parking) | **bagarre, chute**, autres anomalies ; quelques minutes normales | 134 anormales + 8 normales, 12,2 Go | déjà là | **étiquetage (134 lignes vides) ; accord explicite de Christian pour l'envoi ; réponse de l'université sur la licence** ; clips de 36 s en moyenne : l'objet abandonné n'y est pas testable ; un seul site |
-| **UCF-Crime** | **oui** : la page du projet répond, l'archive aussi (102,96 Go, lecture par plages acceptée) | **bagarre** (Fighting, Assault) ; **incendie** (Arson, Explosion) ; fausses alertes sur vidéos normales ; vrais incidents, autres lieux | 1 900 vidéos, 128 h, 13 classes ; tirage retenu : 69 vidéos, 300 min au plus | extraction vidéo par vidéo dans l'archive distante, comme pour CHAD ; sinon le dossier par classe indiqué sur la page | téléchargement ; **tri à l'aveugle** (beaucoup de montages, de plans coupés, de caméras mobiles, de filigranes) ; 320×240 ; annotations temporelles pour les 290 vidéos de test seulement ; licence de recherche à relire |
+| **UCF-Crime** | **oui** ; **extraction partielle vérifiée** : le répertoire central (1 981 entrées) a été lu à distance, chaque vidéo est un membre compressé à part, avec son décalage | **bagarre** (Fighting, Assault) ; **incendie** (Arson, Explosion : non couvert, descriptif) ; fausses alertes sur vidéos normales | Fighting 50 vidéos (2,00 Go), Assault 50 (0,97 Go), Arson 50 (1,95 Go), Explosion 50 (1,94 Go), 50 vidéos normales tirées parmi les 150 de test (1,71 Go) : **8,57 Go** | requêtes de plages sur l'archive, membre par membre (`general_eval_sources.json` donne la liste) | **tri à l'aveugle** (montages, caméras mobiles) ; 320×240 ; la liste de test officielle n'a que 5 Fighting et 3 Assault : on prend aussi l'entraînement (rien n'est entraîné ici) ; durées inconnues avant extraction (en-tête en fin de fichier compressé), estimées d'après la taille [E] |
 | **PETS 2006** | **non vérifiable d'ici** : les deux hôtes officiels ne répondent pas (délai dépassé ; le nom ne se résout qu'en IPv6). La page existe en copie archivée (2019), pas la preuve que les archives s'y trouvent | **objet abandonné** : 7 scénarios × 4 caméras, gare de Londres ; S3 = bagage repris (piège) | 7 archives de 0,88 à 1,10 Go | réessayer depuis le réseau de l'ETH ; sinon écrire à l'université de Reading | accès ; **règle PETS = 30 s** : vérifier sur la vérité fournie si la vidéo continue 60 s après le départ du propriétaire, sinon le scénario n'est pas éligible à notre règle |
-| **ABODA** (remplaçant de PETS) | **oui** : dépôt GitHub `kevinlin311tw/ABODA`, 11 vidéos, 261 Mo | **objet abandonné** : intérieur, extérieur, foule, nuit, changements de lumière | 11 séquences | `git clone` | aucune licence écrite dans le dépôt ; vérité à écrire par nous |
-| **Le2i** (chutes) | oui : la fiche du portail de l'université répond | **personne au sol** : 4 lieux intérieurs, caméra fixe, chutes jouées | environ 190 vidéos ; tirage de 30 | portail `search-data.ubfc.fr` | téléchargement ; licence CC BY-NC-SA 3.0 (non commerciale) ; chutes jouées |
+| **ABODA** (remplaçant de PETS) | **oui** : dépôt GitHub `kevinlin311tw/ABODA` | **objet abandonné** : intérieur, extérieur, foule, nuit, changements de lumière | 11 vidéos, **270,3 Mo, 20,9 min** (39 à 225 s chacune, 640 ou 720×480, 30 i/s ; en-têtes lus à distance) | `git clone` | aucune licence écrite ; **plusieurs vidéos finissent trop tôt pour 60 s d'absence** : la vérité à l'aveugle dira lesquelles restent éligibles ; vérité à écrire par nous |
+| **Le2i** (chutes) | oui, mais **le lien de téléchargement est protégé par un contrôle anti-robot** : téléchargement à la main dans un navigateur | **personne au sol** : 4 lieux intérieurs, caméra fixe, chutes jouées, 320×240, 25 i/s | **une archive unique de 8,95 Go** ; tirage de 30 vidéos après extraction | `FallDataset.zip` sur `search-data.ubfc.fr` | pas d'extraction partielle possible d'ici ; licence CC BY-NC-SA ; chutes jouées |
 | **CAVIAR, 3 clips jamais téléchargés** | oui : la page répond et liste Fight_Chase, Fight_RunAway1, Fight_RunAway2 | bagarre | environ 1 min en tout | page CAVIAR d'Édimbourg | **site déjà vu** : rapporté à part, jamais dans « sites jamais vus » |
 | **Scènes filmées par l'équipe** | à tourner | **objet abandonné** ; intrusion et chute jouées ; fausses alertes | 14 scènes × 2 caméras, plus 2 scènes ordinaires de 10 min | protocole ci-dessous | tournage, consentements, étiquetage |
 
-**Tirage UCF-Crime**, à graine fixe (20261208), avant tout visionnage : Fighting 20, Assault 10, Arson 9, Explosion 10, Normal 20. Les vidéos de la liste de test (qui ont une annotation temporelle) passent d'abord. Une personne qui ne voit aucun résultat écarte les vidéos sans caméra fixe ou coupées en plans, selon cette seule règle, et prend la suivante du tirage. Total plafonné à 300 minutes.
+**Tirage UCF-Crime :** on télécharge les fichiers listés ci-dessus. La réduction aux vidéos réellement envoyées se fait ensuite par le tirage du plafond de 7 $ (15.8). Avant ce tirage, une personne qui ne voit aucun résultat écarte les vidéos sans caméra fixe ou coupées en plans, selon cette seule règle.
+
+**Disque.** 30,70 Go libres mesurés le 2 décembre ; 8 Go à garder : **22,7 Go disponibles.** Ordre des téléchargements, pour que le pic tienne : Le2i d'abord (8,95 Go, puis 30 vidéos gardées et l'archive effacée), puis UCF-Crime (8,57 Go), les 4 caméras MEVA (2,16 Go), ABODA (0,27 Go), les scènes filmées transcodées en 720p avant la copie (environ 3,4 Go ; les originaux restent sur les appareils de l'équipe). **Total gardé : environ 16 Go**, pic à environ 11 Go pendant Le2i. PETS 2006 (6,6 Go), s'il devient joignable, ne tient qu'en renonçant aux vidéos UCF Arson et Explosion (3,89 Go) et en effaçant les vues PETS non retenues.
+
+Liste exacte des fichiers, tailles, durées et coûts par source : `general_eval_sources.json` (écrit sans rien télécharger : répertoire de l'archive UCF-Crime, en-têtes AVI d'ABODA et listage du dépôt MEVA lus à distance).
 
 **Protocole de tournage (objet abandonné).**
 - **Qui.** Seuls des membres de l'équipe apparaissent, avec un consentement écrit qui couvre l'envoi d'images à Gemini. Aucun passant : salle ou couloir réservé. Les fichiers restent en local et sont effacés à la fin du projet.
@@ -755,26 +774,39 @@ Pour les fausses alertes et le coût, par strate (caméra calme, caméra chargé
 - Les résultats sur « caméras neuves d'un site vu » sont donnés à côté, jamais fondus dans la phrase sur les sites jamais vus.
 - Rien de ce qui vient des données contaminées (lots 1 et 2, test de fumée, pilote) n'est présenté comme une preuve de généralité. Ces résultats peuvent illustrer, avec la mention « cas de mise au point ».
 
-### 15.8 Coût de l'évaluation
+### 15.8 Coût de l'évaluation : plafond de 7 $
 
-Coût par appel avec la question v3 [M, 5 appels du test de fumée] : **0,0021 $ en moyenne**, **0,0059 $ au maximum** (entrée au double de l'estimation, sortie au plafond de 1 024 jetons). Bornes hautes : chaque fenêtre de 10 s envoyée, alors que V3 en ferme une partie (27,5 % envoyées sur les caméras calmes de test, 96 % sur la chargée [M]).
+**Décision de Christian : 7 $ au plus. Le script ne s'arrête jamais au milieu faute de budget, et refuse de partir au-delà de 7 $.** Pour tenir les deux à la fois, la sélection est réduite avant le premier appel, sur une estimation qui ne peut pas être dépassée.
 
-| Lot | Minutes de vidéo | Appels, borne haute | Coût au tarif moyen | Coût maximal |
+1. **Comptage exact, en local.** Avant tout appel, le script fait tourner toute la chaîne sur toutes les vidéos candidates (V3, règles, branche objet, planches). Il connaît alors le nombre exact d'appels prévus, et en compte deux pour chaque fenêtre qui porte un candidat de règle (une reprise est possible).
+2. **Coût par appel.** Coût moyen mesuré avec la question v3 : 0,0021 $ [M, 5 appels]. **Borne : 0,004965 $** = 1 500 jetons d'entrée (maximum mesuré 1 391) au tarif d'entrée, plus 1 024 jetons de sortie (le plafond, réflexion comprise) au tarif de sortie, tarifs de décembre 2026. Le script vérifie que la plus longue question tient sous 1 500 jetons d'entrée. Une réponse ne peut pas coûter plus que la borne : la dépense réelle ne peut donc pas dépasser l'estimation haute.
+3. **Estimation haute = appels prévus × borne.** Elle est affichée avec l'estimation au coût moyen, source par source.
+4. **Réduction, si l'estimation haute dépasse 7 $.** Tirage aléatoire de vidéos (graine 20261208), stratifié par source et par classe étiquetée à l'aveugle. Chaque strate garde au moins 2 unités : vidéo ; clip de 5 min pour MEVA ; groupe d'événement pour CHAD ; scène avec ses deux vues pour le tournage. On retire une unité au hasard dans la strate qui a le plus d'appels prévus, puis on recommence, jusqu'à ce que l'estimation haute passe sous 7 $. Si les minimums seuls dépassent 7 $, le script le dit et ne part pas.
+5. **Gel de la sélection.** La liste des vidéos retenues, les estimations et la graine sont écrites dans `general_eval_selection.json`, commité dans `v1-gel`, avant tout envoi et avant tout résultat.
+6. **Refus.** Au lancement, le script recalcule l'estimation haute de la sélection figée. Si elle dépasse 7 $, il refuse et l'écrit clairement (« Refus : estimation haute X $ au-delà du plafond de 7 $ ; rien n'est envoyé »).
+7. **Si l'évaluation glisse en janvier 2027**, le tarif double : la borne devient 0,00993 $ par appel, et le même tirage retient environ moitié moins d'appels.
+
+**Ce que 7 $ permet :** 1 409 appels au plus à la borne. La dépense attendue est alors d'environ 1 409 × 0,0021 = **2,95 $** : la borne coûte la moitié de ce que 7 $ achèterait en moyenne, et c'est le prix de la garantie.
+
+**Ordre de grandeur par source** (`general_eval_sources.json` ; part de fenêtres envoyées par V3 supposée là où elle n'est pas mesurée [E]) :
+
+| Source | Minutes | Appels attendus si tout est gardé | Coût attendu | Borne |
 |---|---:|---:|---:|---:|
-| Pilote (lot 3) | 43 | 160 | 0,33 $ | 0,94 $ |
-| MEVA, 5 caméras de test (318 fenêtres V3 connues) | 100 | 600 | 1,26 $ | 3,54 $ |
-| MEVA, 6 caméras neuves | 120 | 720 | 1,51 $ | 4,25 $ |
-| CHAD, 142 vidéos | 86 | 661 | 1,38 $ | 3,90 $ |
-| UCF-Crime, 69 vidéos, plafonné | 300 | 1 800 | 3,77 $ | 10,63 $ |
-| PETS 2006 (28 vues ; durées à vérifier) ou ABODA | 84 | 504 | 1,05 $ | 2,98 $ |
-| Scènes filmées (16 scènes, 2 caméras) | 152 | 912 | 1,91 $ | 5,38 $ |
-| CAVIAR, 3 clips | 3 | 18 | 0,04 $ | 0,11 $ |
-| Le2i, 30 vidéos (si le temps le permet) | 30 | 180 | 0,38 $ | 1,06 $ |
-| **Évaluation générale, tout compris** | **875** | **5 395** | **11,29 $** | **31,85 $** |
+| MEVA, 4 caméras jamais utilisées | 80 | 288 | 0,60 $ | 1,43 $ |
+| MEVA, caméras de test (V3 connu : 214, plus 104 pour G339) | 100 | 318 | 0,67 $ | 1,58 $ |
+| CHAD | 86 | 568 | 1,19 $ | 2,82 $ |
+| UCF-Crime, Fighting et Assault | 222 | 1 330 | 2,78 $ | 6,60 $ |
+| UCF-Crime, 50 vidéos normales | 127 | 763 | 1,60 $ | 3,79 $ |
+| UCF-Crime, Arson et Explosion (incendie, non couvert) | 290 | 1 741 | 3,64 $ | 8,64 $ |
+| ABODA | 21 | 130 | 0,27 $ | 0,65 $ |
+| Le2i, 30 vidéos | 30 | 180 | 0,38 $ | 0,89 $ |
+| Scènes filmées | 152 | 365 | 0,76 $ | 1,81 $ |
+| CAVIAR, 3 clips | 2 | 12 | 0,03 $ | 0,06 $ |
+| **Tout** | **1 110** | **5 695** | **11,92 $** | **28,28 $** |
 
-- L'estimation réaliste est plus basse, autour de 3 000 appels et 6 $ [E], puisque V3 ferme des fenêtres.
-- **Plafond de dépense :** Christian le fixe avant l'envoi ; je propose 35 $. Le script s'arrête de lui-même s'il est atteint.
-- Temps : 14,6 heures de vidéo. Les réponses se collectent sur plusieurs vidéos en parallèle ; à 8 s par appel et 8 sessions, environ 1 h 30 pour 5 400 appels [E].
+**Ce qui tient dans 7 $ : environ un quart des appels.** Répartition attendue par le tirage, à titre indicatif, puisque la vraie dépend des comptages exacts : scènes filmées 365 (toutes, seules données certainement inconnues du modèle), CHAD 280, UCF bagarres 240, UCF normales 139, ABODA 130, Le2i 90, MEVA G424 (seule caméra chargée) 115, MEVA neuves 50 ; Arson et Explosion 0, puisque l'incendie n'est pas couvert. Soit 1 409 appels.
+
+**Conséquence à dire d'avance :** avec ce budget, l'objet abandonné repose sur 6 scènes positives filmées et sur ABODA. La personne au sol repose sur les chutes de CHAD et sur une quinzaine de vidéos Le2i. Plusieurs classes seront probablement **indéterminées** (15.7), faute de cas assez nombreux.
 
 ### 15.9 Calendrier
 
@@ -789,4 +821,5 @@ Section 13 : contrôle de lumière le jeudi 3, scripts et scoreur le vendredi 4,
 4. Il **attend que Christian tape `send`** dans un terminal interactif ; toute autre entrée n'envoie rien.
 5. Il tient le journal des appels : une interruption se reprend sans rien repayer.
 6. Il écrit les réponses, les jetons, le coût réel et les délais ; le calcul des mesures est un second script, qui n'appelle rien.
-7. Pour CHAD, il exige en plus une option explicite qui atteste l'accord de Christian pour l'envoi de ces images.
+7. Pour CHAD, il exige en plus une option explicite qui atteste l'accord de Christian pour l'envoi de ces images (accord donné le 2 décembre pour l'évaluation générale).
+8. Il applique la règle du plafond de 7 $ (15.8) : sélection figée, estimation haute affichée, refus au-delà.

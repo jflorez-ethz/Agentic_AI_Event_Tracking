@@ -230,3 +230,58 @@ def test_an_object_question_waiting_10_minutes_is_shown_unverified():
     late = [i for i in reg.incidents if i.verification == "unverified"]
     assert late and all(i.cls == "object_left" and i.source == "failed_judgement" and i.object for i in late)
     assert log["not_judged"] == []  # objects wait instead of being dropped as stale
+
+
+# ---------- the light check (step 2 bis) ----------
+
+def _grey_frame(img):
+    from security_augmented.objects import CHECK_WIDTH
+    g = img.mean(axis=2) if img.ndim == 3 else img
+    return cv2.resize(np.asarray(g, np.float32), (CHECK_WIDTH, round(g.shape[0] * CHECK_WIDTH / g.shape[1])),
+                      interpolation=cv2.INTER_AREA)
+
+
+def test_change_features_tell_an_object_from_a_light_change():
+    from security_augmented.objects import change_features
+    b = _grey_frame(native(10 * S))
+    yy, xx = np.mgrid[0:b.shape[0], 0:b.shape[1]]
+    small, dark = b.copy(), b.copy()
+    small[40:44, 60:64] = 160  # a bag of 4 x 4 pixels at 192 px wide
+    dark[40:52, 60:76] = 30
+    objects = {"box": _grey_frame(native(80 * S)), "small": small, "dark bag": dark}
+    lights = {"uniform +8": b + 8, "uniform -40": b - 40,
+              "lamp +30": b + 30 * np.exp(-((xx - 72) ** 2 + (yy - 40) ** 2) / (2 * 30 ** 2)),
+              "lamp +60 narrow": b + 60 * np.exp(-((xx - 72) ** 2 + (yy - 40) ** 2) / (2 * 12 ** 2))}
+    for name, after in objects.items():
+        f = change_features(b, np.clip(after, 0, 255), [5])
+        assert not f["light_like"], (name, f)
+    for name, after in lights.items():
+        f = change_features(b, np.clip(after, 0, 255), [5])
+        assert f["light_like"], (name, f)
+    # each criterion on its own: diffuse, not local, no contour
+    assert change_features(b, b + 8, [5])["concentration"] == 0.0
+    assert change_features(b, np.clip(b - 40, 0, 255), [5])["locality"] < 2.0
+    assert change_features(b, b + 30 * np.exp(-((xx - 72) ** 2 + (yy - 40) ** 2) / (2 * 30 ** 2)), [5])["edge_px"] == 0
+
+
+def test_a_light_change_closes_the_piece_without_a_question_and_an_object_is_still_asked():
+    def frames(shift_from=None, box_from=None):
+        def grey(t):
+            g = np.full((108, 192), 90.0, np.float32)
+            if shift_from is not None and t >= shift_from * S:
+                g += 9.0  # the whole image a little brighter, as at G509 around 124 s
+            if box_from is not None and t >= box_from * S:
+                g[30:50, 55:80] = 170.0  # a box in cell 5
+            return g
+        return grey
+    observe, crop = scene({5: (20, 10_000)})  # persistence holds in both cases (the crop sees "something")
+    light = ObjectTracker("C", observe, crop, duration_us=120 * S, frame_grey=frames(shift_from=20))
+    (p,) = light.run([(60 * S, [5], 20 * S, "r2", 5)])
+    assert p.state == "light_change" and p.question_us is None and p.light["light_like"] and p.closed_us == 80 * S
+    assert questions(light.pieces) == {}
+    obj = ObjectTracker("C", observe, crop, duration_us=120 * S, frame_grey=frames(box_from=20))
+    (q,) = obj.run([(60 * S, [5], 20 * S, "r2", 5)])
+    assert q.state == "asked" and not q.light["light_like"]
+    blind = ObjectTracker("C", observe, crop, duration_us=120 * S)  # no frame: no check, never a silent drop
+    (r,) = blind.run([(60 * S, [5], 20 * S, "r2", 5)])
+    assert r.state == "asked" and r.light is None

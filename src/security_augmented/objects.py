@@ -30,6 +30,17 @@ One piece per plausible object (ObjectPiece), anchored on <= 4 cells. It lives e
   owner returns   the clock restarts (an eligible piece not yet asked goes back to watching).
   surrounded      someone stays next to it for 5 minutes: closed "surrounded, not evaluated", counted. The branch is
                   blind to a bag left in the middle of a dense crowd.
+  light check     at eligibility, before any question, the before image and the current image are compared on a grey
+                  copy of the whole frame (change_features). The piece is closed "light_change", without a question,
+                  when the change looks like light rather than an object: diffuse (fewer than LIGHT_CONCENTRATION_MIN of
+                  the changed pixels change strongly) or not localised (the anchor changes less than LIGHT_LOCALITY_MIN
+                  times the median of its neighbouring cells). An object adds a sharp, local change; a light change
+                  shifts many pixels a little, the neighbours as much as the anchor. At eligibility nobody has been seen
+                  near the anchor for 60 s, so the neighbouring cells are quiet unless the light changed. Thresholds
+                  [E] set on the development cameras (G509, G301, G299, G341) and on synthetic scenes only: G509's three
+                  questions of step 2, which showed no object, have concentration <= 0.001 and locality <= 1.28; a
+                  real local change (G301's garage door) 0.80 and 13.9. Without a frame, no check (never a silent
+                  drop). Limit: an object of low contrast with its background (< 25 grey levels) is taken for light.
   active pieces   at most 4 per camera; a newer piece waits for a free slot (its before image is already pinned).
 Questions (7.3): one per piece, at eligibility, through an hourly cap per camera (ObjectBudget: sliding 3,600 s,
 persistent when given a path). The 12th question goes, the 13th waits: the piece stays eligible, marked "not sent",
@@ -59,6 +70,12 @@ PERSIST_MARGIN = 2.0  # grey levels [E]
 WITHDRAW_AFTER = 2  # persistence misses in a row [E]
 LIGHT_GUARD_US = 1 * US
 BEFORE_MARGIN_US = 5 * US  # [E], see the module docstring
+LIGHT_CONCENTRATION_MIN = 0.10  # [E] strong / mild changed pixels below this: diffuse change, light
+LIGHT_LOCALITY_MIN = 2.0  # [E] strong share of the anchor / of its neighbours below this: not localised, light
+LIGHT_EDGE_PX_MIN = 12  # [E] fewer sharp-edged changed pixels than this in the anchor: no contour, light
+EDGE_GREY = 12.0  # gradient of the difference image, grey levels per pixel at CHECK_WIDTH, counted as a sharp edge
+STRONG_GREY, MILD_GREY = 25, 6  # grey-level changes counted as strong and as mild
+CHECK_WIDTH = 192  # width of the grey copy of the frame used by the light check
 ALIVE = ("waiting_slot", "watching", "eligible")
 
 
@@ -72,6 +89,42 @@ def neighbours(cells, grid: int = 4) -> list[int]:
                 if 0 <= r + dr < grid and 0 <= q + dq < grid:
                     out.add((r + dr) * grid + q + dq)
     return sorted(out)
+
+
+def change_features(before, now, cells, grid: int = 4) -> dict:
+    """Change between two grey frames of the same size (H x W arrays, CHECK_WIDTH wide), seen from the anchor `cells`.
+      concentration  share of anchor pixels changed by more than STRONG_GREY / share changed by more than MILD_GREY
+                     (0 when nothing changed): low when many pixels change a little, as with light;
+      locality       (strong share in the anchor + 0.001) / (median strong share of the neighbouring cells + 0.001):
+                     about 1 when the neighbours change as much as the anchor;
+      edge_px        anchor pixels where the change itself has a sharp edge (gradient of the difference image >=
+                     EDGE_GREY per pixel): an object has a contour, a light spot or a brightness shift has none.
+    light_like when any of the three says light. Strong shares, not means, so that a small object (a few pixels of a
+    cell) still counts as local."""
+    import cv2
+    import numpy as np
+    before, now = np.asarray(before, np.float32), np.asarray(now, np.float32)
+    H, W = before.shape
+    diff = now - before
+    d = np.abs(diff)
+    grad = np.hypot(cv2.Sobel(diff, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(diff, cv2.CV_32F, 0, 1, ksize=3)) / 8.0
+
+    def cell(a, c):
+        r, q = divmod(c, grid)
+        return a[r * H // grid:(r + 1) * H // grid, q * W // grid:(q + 1) * W // grid]
+    anchor = np.concatenate([cell(d, c).ravel() for c in cells])
+    anchor_grad = np.concatenate([cell(grad, c).ravel() for c in cells])
+    ring = [c for c in neighbours(cells, grid) if c not in cells]
+    strong = float((anchor > STRONG_GREY).mean())
+    mild = float((anchor > MILD_GREY).mean())
+    ring_strong = float(np.median([(cell(d, c) > STRONG_GREY).mean() for c in ring])) if ring else 0.0
+    concentration = strong / mild if mild > 0 else 0.0
+    locality = (strong + 0.001) / (ring_strong + 0.001)
+    edge_px = int((anchor_grad >= EDGE_GREY).sum())
+    return {"strong_share": round(strong, 4), "ring_strong_share": round(ring_strong, 4),
+            "concentration": round(concentration, 4), "locality": round(locality, 3), "edge_px": edge_px,
+            "light_like": (concentration < LIGHT_CONCENTRATION_MIN or locality < LIGHT_LOCALITY_MIN
+                           or edge_px < LIGHT_EDGE_PX_MIN)}
 
 
 @dataclass
@@ -105,6 +158,7 @@ class ObjectPiece:
     passers: int = 0
     duplicates: int = 0
     closed_us: int | None = None
+    light: dict | None = None  # the light check at eligibility (change_features), None when not made
     _person_run: int = 0
     _presence_since: int | None = None
     _misses: int = 0
@@ -211,8 +265,9 @@ class ObjectTracker:
     and the native frames when built with `from_frames`."""
 
     def __init__(self, camera: str, observe, crop, *, duration_us: int, dwell_us: int = 30 * US, grid: int = 4,
-                 light_times=(), budget: ObjectBudget | None = None, max_active: int = MAX_ACTIVE):
-        self.camera, self.observe, self.crop = camera, observe, crop
+                 light_times=(), budget: ObjectBudget | None = None, max_active: int = MAX_ACTIVE, frame_grey=None):
+        """frame_grey(t_us) -> grey copy of the whole frame (CHECK_WIDTH wide) for the light check, or None."""
+        self.camera, self.observe, self.crop, self.frame_grey = camera, observe, crop, frame_grey
         self.duration_us, self.dwell_us, self.grid = duration_us, dwell_us, grid
         self.light = sorted(light_times)
         self.budget = budget if budget is not None else ObjectBudget()
@@ -258,7 +313,16 @@ class ObjectTracker:
                 return cv2.resize(np.asarray(g, np.float32), (64, 36), interpolation=cv2.INTER_AREA)
             except Exception:
                 return None
-        return cls(camera, observe, crop, **kw)
+
+        def frame_grey(t):
+            try:
+                img = frame(t)
+                g = img.mean(axis=2) if img.ndim == 3 else img
+                h = max(1, round(g.shape[0] * CHECK_WIDTH / g.shape[1]))
+                return cv2.resize(np.asarray(g, np.float32), (CHECK_WIDTH, h), interpolation=cv2.INTER_AREA)
+            except Exception:
+                return None
+        return cls(camera, observe, crop, frame_grey=frame_grey, **kw)
 
     # ----- helpers -----
     def _light(self, t: int) -> bool:
@@ -332,12 +396,27 @@ class ObjectTracker:
             for p in self.pieces:
                 if p.state in ("watching", "eligible") and p.activated_us is not None:
                     self._observe(p, t)
+                if p.state == "eligible" and p.light is None and self._light_change(p, t):
+                    continue
                 if p.state == "eligible":
                     self._ask(p, t)
         for p in self.pieces:
             if p.state in ALIVE:
                 p.state, p.closed_us = "ended" if p.state != "eligible" else "eligible_at_end", self.duration_us
         return self.pieces
+
+    def _light_change(self, p: ObjectPiece, t: int) -> bool:
+        """The light check, once, at the first eligibility: closes the piece "light_change" when light-like."""
+        if self.frame_grey is None or p.before_us is None:
+            return False
+        before, now = self.frame_grey(p.before_us), self.frame_grey(t)
+        if before is None or now is None or before.shape != now.shape:
+            return False
+        p.light = {**change_features(before, now, p.cells, self.grid), "t_us": t}
+        if p.light["light_like"]:
+            p.state, p.closed_us = "light_change", t
+            return True
+        return False
 
     def _ask(self, p: ObjectPiece, t: int) -> None:
         if not self.budget.allows(self.camera, t):

@@ -1,6 +1,6 @@
 # Journal du projet — filtre de coût, règles et chemin Gemini
 
-Mis à jour le 2 décembre 2026, après l'ajout de l'évaluation générale au plan (ARCHITECTURE.md, section 15).
+Mis à jour le 2 décembre 2026, après le contrôle de lumière de la branche objet, les décisions de Christian et la préparation des données neuves.
 
 À lire en premier dans toute nouvelle session : Fable, Opus, Astra ou un coéquipier.
 
@@ -67,7 +67,8 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 | 02/12 | `cb61553` | **Contrat d'alerte, version 2** : manques comblés côté opérateur, aucun appel | Réponses de Gemini (classe, zoom, phrase, heure) sur chaque incident, intrusions R1 comprises ; état « fermé » distinct d'« acquitté » (`close` : nom, heure, motif) ; identifiant stable `G509-20180311-0001` ; heure murale ; planche à `data/boards/<caméra>/<sha256>.jpg` ; actions de l'opérateur rejouées au redémarrage. Sur les 14 manques : 9 corrigés, 2 en partie (délais cibles affichés mais non signés ; persistance des actions, sans boucle en direct), 3 renvoyés (image « avant » et objet non vérifié à l'étape 2 ; T0 vient de l'annotation) | ALERT_FORMAT.md, `alert_example_G509.json` |
 | 02/12 | `d94664c` | **Test de fumée de la question v3, lancé par Christian** (14:47) | **5 sur 5 justes et conformes au schéma**, 0,0105 $. Bagarre CAVIAR reconnue (FIGHT et PERSON_DOWN sur Z1) alors que S18 l'avait ratée. **Délai moyen 8,4 s** contre environ 4 s aux lots 1 et 2 ; V02 (gymnase) 14,8 s, juste sous la limite de 15 s | `gemini_v3_smoke.json` |
 | 02/12 | `07251ba` | **Étape 2 : branche objet abandonné**, faux client, aucun appel ; validation sur 20 min de G509, G301, G299, G341 | 30 pièces ; 3 éligibles et 3 questions, toutes sur G509 (9 par heure), **aucune ne montre un vrai objet** (vu à l'œil) ; 0 question sur G301, G299 et G341. 9 pièces « entourées » (5 min de présence) sur les caméras chargées. Sur 145 dépôts MEVA annotés (G299, G341), **0 devient éligible** | `object_branch_validation.json`, `object_branch_<caméra>.json` |
-| 02/12 | après `07251ba` | **Évaluation générale conçue et ajoutée au plan** ; lot 3 requalifié en pilote ; aucun code, aucun appel | Inventaire de contamination ; gel `v1-gel` avant l'évaluation ; sources neuves vérifiées en ligne (UCF-Crime : archive de 102,96 Go joignable ; PETS 2006 : hôtes injoignables d'ici ; ABODA, Le2i, CAVIAR, MEVA joignables) ; 5 395 appels au plus, 11,29 $ au tarif moyen, 31,85 $ au maximum | ARCHITECTURE.md §11, §13, §15 |
+| 02/12 | `1d24317` | **Évaluation générale conçue et ajoutée au plan** ; lot 3 requalifié en pilote ; aucun code, aucun appel | Inventaire de contamination ; gel `v1-gel` avant l'évaluation ; sources neuves vérifiées en ligne (UCF-Crime : archive de 102,96 Go joignable ; PETS 2006 : hôtes injoignables d'ici ; ABODA, Le2i, CAVIAR, MEVA joignables) ; 5 395 appels au plus, 11,29 $ au tarif moyen, 31,85 $ au maximum | ARCHITECTURE.md §11, §13, §15 |
+| 02/12 | après `1d24317` | **Décisions de Christian ; contrôle de lumière de la branche objet (étape 2 bis) ; données neuves préparées sans téléchargement** ; aucun appel | G509 : **0 question objet au lieu de 3** (4 pièces fermées « changement de lumière ») ; objets synthétiques gardés. Seules **4 caméras MEVA** sont vraiment neuves (aucune chargée). UCF-Crime : extraction vidéo par vidéo vérifiée. Le2i : téléchargement manuel (anti-robot). **7 $ ≈ 1 409 appels à la borne** (dépense attendue 2,95 $) ; tout envoyer : 5 695 appels, 11,92 $ attendus | ARCHITECTURE.md §7.2, §15.0, §15.4, §15.8 ; `object_light_check.json`, `meva_general_selection.json`, `general_eval_sources.json` |
 
 ---
 
@@ -120,7 +121,7 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 
 ## 5. État actuel (2 décembre 2026)
 
-**Construit et testé** (510 tests passent ; suite complète en 15 minutes environ) :
+**Construit et testé** (512 tests passent ; suite complète en 15 minutes environ) :
 - `activity_filter.py` : V3, figé, avec signaux par cellule.
 - `stillness.py` : signal d'immobilité de R2.
 - `incidents.py` :
@@ -201,6 +202,12 @@ Pour rejouer : `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini
 - **Restent ouverts :** image « avant » et objet « non vérifié » (étape 2) ; début observable T0 (vient de l'annotation, pas de la chaîne) ; valeurs des délais cibles (signature métier) ; boucle en direct au lieu d'un rejeu en bloc (étapes 4 et 5).
 - Le fuseau horaire n'est pas fourni par MEVA : l'heure murale est l'heure locale du site.
 
+**Étape 2 bis, contrôle de lumière : fait** (`objects.change_features`, tests `test_objects.py`). À l'éligibilité, l'image « avant » et l'image courante sont comparées sur toute l'image (copie grise de 192 px). La pièce est close « changement de lumière », sans question, si le changement est diffus (moins de 10 % des pixels changés le sont de plus de 25 niveaux), non localisé (part de pixels fortement changés dans l'ancre moins de 2 fois celle des voisines) ou sans contour (moins de 12 pixels de bord franc dans l'image de différence). Seuils [E] réglés sur les caméras de développement et des scènes synthétiques (`object_light_check.json`) :
+- les 3 pièces de G509 (lumière, vue à l'œil) : concentration au plus 0,0016, 0 à 3 pixels de bord → écartées. Revalidation de G509 : **4 pièces, toutes « changement de lumière », 0 question** (une pièce fermée libère son ancre, d'où une quatrième) ;
+- gardés comme objets : la boîte synthétique (144 pixels de bord), un sac de 4×4 pixels (32), un sac sombre (108), la porte de garage de G301 (302) ;
+- écartés comme lumière : décalages uniformes (+8, −40), spots de lumière en dégradé (+30, +60).
+- Mon premier critère de localité comparait des moyennes par cellule et aurait écarté le petit sac : remplacé par la part de pixels fortement changés.
+
 **Étape 2, branche objet abandonné : construite et testée à blanc** (`objects.py` ; `chain.py`, `hybrid.py`, `planche.py`, `incidents.py` ; tests `test_objects.py`) :
 - aiguillage de R2 par RF-DETR Nano : personne → candidat « personne immobile » ; personne → pièce objet ;
 - automate par pièce (ARCHITECTURE.md 7.2) : observation toutes les 5 s, tampon de 120 s observé à la création, propriétaire = 2 observations de suite, passant compté sans remise à zéro, horloge d'absence depuis la dernière présence, persistance, éligibilité à 60 s (8 « personne » sur 12, 15 s d'inconnu au plus), retour du propriétaire, retrait, « entourée » après 5 minutes, 4 pièces actives au plus ;
@@ -226,7 +233,19 @@ Pour rejouer : `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini
 - `hybrid_dry_run.json` (acceptation de l'étape 1) date d'avant la branche objet et n'a pas été relancé : ses comptes de fenêtres V3 ne changent pas, mais sur G509 la fenêtre 18 porte maintenant aussi des zooms objet (voir `alert_example_G509.json`).
 - **Conclusion : l'automate est testé, la validation est ouverte.** Il faut des scènes d'abandon réelles, par exemple des scénarios filmés avec consentement (ARCHITECTURE.md 7.4, point 4).
 
-**Pas construit :** écran opérateur, métriques d'incident (I4). Le budget de vérification (I6) est abandonné : il reste un compteur d'appels et un plafond de 12 questions objet par caméra-heure [E].
+**Données neuves préparées, rien téléchargé** (`general_eval_sources.json`, `meva_general_selection.json`) :
+
+| Source | Fichiers | Taille | Durée | Note |
+|---|---|---:|---:|---|
+| MEVA, 4 caméras jamais utilisées : G300, G328, G331, G638 | 16 fichiers de 5 min | 2,16 Go | 80 min | les seules hors des champs de vue déjà utilisés ; aucune chargée |
+| UCF-Crime : Fighting, Assault, Arson, Explosion (50 chacune), 50 normales de test | 250 membres de l'archive | 8,57 Go | environ 640 min [E] | extraction vidéo par vidéo vérifiée (répertoire central lu à distance) ; la liste de test n'a que 5 Fighting et 3 Assault |
+| ABODA | 11 vidéos | 0,27 Go | 20,9 min | plusieurs trop courtes pour 60 s d'absence |
+| Le2i | 1 archive | 8,95 Go | — | anti-robot : téléchargement à la main ; garder 30 vidéos puis effacer l'archive |
+| PETS 2006 | 7 archives | 6,6 Go | — | injoignable d'ici |
+
+Disque : 30,70 Go libres (et non 37), 22,7 Go utilisables ; environ 16 Go gardés, pic d'environ 11 Go pendant Le2i.
+
+**Pas construit :** écran opérateur, métriques d'incident (I4), scripts du pilote et de l'évaluation générale (P0). Le budget de vérification (I6) est abandonné : il reste un compteur d'appels et un plafond de 12 questions objet par caméra-heure [E].
 
 **Architecture de référence :** ARCHITECTURE.md, seconde rédaction du 2 décembre, qui applique toute la revue [ARCHITECTURE_V1_CRITIQUE.md](ARCHITECTURE_V1_CRITIQUE.md). La première rédaction est dans `113ab57`.
 - **Jamais envoyé :** la question v3 et la réponse à plusieurs constats. Un seul des 28 appels passés utilisait la question des fenêtres ordinaires.
@@ -257,6 +276,11 @@ Pour rejouer : `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini
 - **Matériel :** pas de carte NVIDIA, tout tourne sur CPU.
 - **Gemini :** modèle `gemini-3.6-flash`. **Aucun appel payant sans que Christian tape `send`.** Les scripts affichent la liste et le coût maximal avant d'envoyer.
 - **Zones interdites :** seulement des zones de démonstration non validées (G301, G509, G341, G423). Les scripts ne les lisent qu'avec une option explicite (`--demo-zone`).
+- **Décisions de Christian (2 décembre)**, ARCHITECTURE.md 15.0 :
+  - la règle d'exception sur la limite de 15 s est acceptée telle qu'écrite (au-delà de 5 % de réponses valides au-dessus de 15 s au pilote : 99e centile, plafonné à 30 s) ;
+  - la réflexion MINIMAL passe en version 2 ;
+  - accord pour envoyer des images CHAD à Gemini dans le cadre de l'évaluation générale ;
+  - **plafond de l'évaluation générale : 7 $**, sans jamais s'arrêter au milieu. Le script compte localement les appels prévus, les multiplie par une borne par appel qui ne peut pas être dépassée (0,004965 $), réduit la sélection avant de commencer par un tirage stratifié (graine 20261208) figé au gel, et refuse de partir au-delà de 7 $.
 - **Le but est un système qui marche sur des sites jamais vus, pas un système réglé pour nos tests** (Christian, 2 décembre). Conséquences, détaillées dans ARCHITECTURE.md section 15 :
   - **Le lot 3 est un pilote technique** sur des données contaminées (G509, G299, chutes CAVIAR). On y corrige les bugs ; on n'y modifie ni la question, ni les seuils, ni les paramètres. Ses résultats ne sont pas une preuve.
   - **Gel** : après le pilote, code, question, seuils et paramètres sont figés dans un commit `v1-gel`. Aucun changement après avoir vu un résultat de l'évaluation générale ; tout changement ultérieur s'évalue sur un autre jeu neuf.
@@ -293,7 +317,9 @@ Pour rejouer : `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini
 - **Généralité** : rien n'est encore établi sur des données neuves. L'évaluation générale (ARCHITECTURE.md §15) le mesurera ; ses seuils (90 %, 75 %, 2 fausses alertes par heure, délais métier) sont proposés et attendent la validation de Julian avant le gel.
 - **Sources de l'évaluation générale à sécuriser** : étiquetage CHAD et accord d'envoi de Christian ; PETS 2006 injoignable depuis cette machine le 2 décembre (réessayer d'un autre réseau, sinon ABODA) ; UCF-Crime à extraire vidéo par vidéo d'une archive de 103 Go et à trier (montages, caméras mobiles) ; tournage et consentements.
 - **Gemini a pu voir les jeux publics à l'entraînement** (UCF-Crime, PETS, CAVIAR, Le2i) : seules les scènes filmées par l'équipe sont certainement inconnues du modèle.
-- **Contrôle de lumière de la branche objet** (étape 2 bis) : à faire avant le pilote, sur les caméras de développement seulement ; après le gel, il ne pourra plus changer.
+- **Contrôle de lumière de la branche objet (fait)** : réglé sur les seules caméras de développement et des scènes synthétiques. Il prend un objet peu contrasté (moins de 25 niveaux de gris) pour de la lumière ; à vérifier sur les scènes filmées.
+- **Aucune caméra MEVA chargée neuve** : la strate chargée de l'évaluation générale repose sur G424 (et G339 à part), déjà vues par V3.
+- **Budget de 7 $** : environ un quart des appels possibles ; plusieurs classes risquent d'être « indéterminées » faute de cas (objet abandonné : 6 scènes filmées et ABODA ; chutes : CHAD et une quinzaine de vidéos Le2i).
 - **Petites personnes (moins de 52 px)** : détection non mesurée, faute de vérité terrain sur les caméras de développement.
 - **Délai d'alerte réel** : non mesuré de bout en bout. Gemini a répondu en 4,0 s en moyenne au lot 1 [M].
 - **Délai de réponse de Gemini avec la question v3** : 8,4 s en moyenne sur 5 appels, 14,8 s au maximum (V02), contre environ 4 s aux lots 1 et 2. À la limite de 15 s, une réponse un peu plus lente devient un échec. **À mesurer au lot 3 (distribution des délais), puis décider : relever la limite, ou passer en réflexion MINIMAL** (ARCHITECTURE.md section 12).
@@ -310,13 +336,13 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, sections 11, 13 et
 |---|---|---|---|
 | 1 | ~~Chemin hybride~~ **fait à blanc** | Opus | fait |
 | 2 | ~~Branche objet~~ **faite à blanc**, validation ouverte | Opus | fait |
-| 2 bis | **Contrôle de lumière de la branche objet** (développement seulement) | Opus, Chris | jeu. 3 déc. |
+| 2 bis | ~~Contrôle de lumière~~ **fait** : 0 question objet sur G509 | Opus | fait |
 | P0 | **Scripts du pilote et de l'évaluation générale, scoreur** ; liste, coût maximal, attente de `send` | Opus | ven. 4 déc. |
-| D | **Données neuves** : téléchargements (MEVA neuves, UCF-Crime, PETS ou ABODA, Le2i, 3 clips CAVIAR), **tournage** des 16 scènes, zones MEVA dessinées à l'aveugle, **étiquetage à l'aveugle** (CHAD compris) | Roy, Julian ; Christian pour l'accord CHAD | tournage ven. 4 ; étiquetage lun. 7 au soir |
+| D | **Données neuves** : téléchargements dans l'ordre Le2i (à la main), UCF-Crime, MEVA (4 caméras), ABODA, 3 clips CAVIAR ; **tournage** des 16 scènes ; zones MEVA dessinées à l'aveugle ; **étiquetage à l'aveugle** (CHAD compris) | Roy, Julian | téléchargements jeu. 3 ; tournage ven. 4 ; étiquetage lun. 7 au soir |
 | 4 | **Écran opérateur minimal**, au contrat ALERT_FORMAT.md | Joshua | sam. 5 déc. |
 | 3 | **Pilote (lot 3)** : environ 160 appels, 0,33 $ en moyenne, 0,94 $ au plus ; bugs seulement | Chris ; Christian tape `send` | manifeste sam. 5 ; envoi lun. 7 matin |
 | G | **Gel `v1-gel`** : code, question, paramètres, zones, scoreur, critères, empreintes des feuilles de vérité | Opus ; Christian vérifie | lun. 7 au soir |
-| E | **Évaluation générale** : 5 395 appels au plus, 11,29 $ en moyenne, 31,85 $ au plus ; plafond proposé 35 $ | Christian tape `send` ; Julian, Ziyi | mar. 8 déc. |
+| E | **Évaluation générale** : plafond de 7 $ (1 409 appels au plus, environ 2,95 $ attendus), sélection stratifiée figée au gel | Christian tape `send` ; Julian, Ziyi | mar. 8 déc. |
 | 5 | **Répétition de bout en bout** au point d'équipe | Joshua, Julian, équipe | mer. 9 déc. |
 | 6 | **Vidéo de 5 minutes et rendu**, avec les verdicts de l'évaluation, échecs compris | équipe | ven. 11 déc. |
 
@@ -393,7 +419,10 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, sections 11, 13 et
 | `gemini_second_batch_cases.json` | Réponses attendues du lot 2, écrites avant l'envoi |
 | `gemini_v3_smoke_cases.json` | Test de fumée v3 : planches, questions, attendus écrits avant l'envoi |
 | `alert_example_G509.json` | Exemple d'incident au format d'alerte (version 3) |
-| `object_branch_validation.json`, `object_branch_<caméra>.json` | Validation de la branche objet : pièces, éligibles, questions par heure, dépôts annotés |
+| `object_branch_validation.json`, `object_branch_<caméra>.json` | Validation de la branche objet : pièces, éligibles, questions par heure, dépôts annotés (G509 refait avec le contrôle de lumière) |
+| `object_light_check.json` | Contrôle de lumière sur les pièces des caméras de développement et sur des scènes synthétiques |
+| `meva_general_selection.json` | Règle figée et tirage des 4 caméras MEVA jamais utilisées, pour l'évaluation générale |
+| `general_eval_sources.json` | Sources neuves : fichiers, tailles, durées, fenêtres, appels et coûts estimés (écrit sans téléchargement) |
 
 ---
 
@@ -408,7 +437,7 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, sections 11, 13 et
 **Environnement :** `uv sync --all-extras`. Sans `--all-extras`, uv retire `langgraph`, dont l'extra `graph` et ses tests ont besoin. Python et outils sont dans `.venv/`.
 
 **Tests :**
-- `.venv/bin/python -m pytest -q` : 510 tests, 15 minutes environ.
+- `.venv/bin/python -m pytest -q` : 512 tests, 15 minutes environ.
 - `.venv/bin/python experiments/cv_filter/i1_check.py` : doit afficher « OK » pour G326, G421 et G424.
 
 **Chemin hybride à blanc :** `.venv/bin/python experiments/cv_filter/hybrid_dry_run.py` (environ 25 minutes ; faux client).

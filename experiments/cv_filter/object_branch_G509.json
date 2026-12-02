@@ -4,98 +4,40 @@
  "windows": 120,
  "v3_windows": 21,
  "r2_pieces_without_person": 4,
- "pieces": 3,
- "duplicates": 1,
+ "pieces": 4,
+ "duplicates": 0,
  "states": {
-  "asked": 3
+  "light_change": 4
  },
- "eligible": 3,
- "questions": 3,
- "questions_per_hour": 9.0,
+ "eligible": 4,
+ "questions": 0,
+ "questions_per_hour": 0.0,
  "extra_windows": 0,
  "owner_unknown": 0,
  "passers": 0,
  "cap_comparison": {
   "6": {
-   "sent": 3,
+   "sent": 4,
    "held_back": 0,
    "max_delay_s": 0.0
   },
   "12": {
-   "sent": 3,
+   "sent": 4,
    "held_back": 0,
    "max_delay_s": 0.0
   },
   "24": {
-   "sent": 3,
+   "sent": 4,
    "held_back": 0,
    "max_delay_s": 0.0
   },
   "None": {
-   "sent": 3,
+   "sent": 4,
    "held_back": 0,
    "max_delay_s": 0.0
   }
  },
- "asked": [
-  {
-   "piece": "G509-obj-001",
-   "cells": [
-    5
-   ],
-   "still_start_s": 124.2,
-   "before_s": 115.0,
-   "last_presence_s": null,
-   "eligible_s": 185.0,
-   "question_s": 185.0,
-   "delayed_s": 0.0,
-   "passers": 0,
-   "window": 18,
-   "window_reasons": [
-    "V3",
-    "object"
-   ]
-  },
-  {
-   "piece": "G509-obj-002",
-   "cells": [
-    9,
-    12,
-    13
-   ],
-   "still_start_s": 124.0,
-   "before_s": 115.0,
-   "last_presence_s": null,
-   "eligible_s": 185.0,
-   "question_s": 185.0,
-   "delayed_s": 0.0,
-   "passers": 0,
-   "window": 18,
-   "window_reasons": [
-    "V3",
-    "object"
-   ]
-  },
-  {
-   "piece": "G509-obj-003",
-   "cells": [
-    11,
-    15
-   ],
-   "still_start_s": 125.0,
-   "before_s": 115.0,
-   "last_presence_s": null,
-   "eligible_s": 185.0,
-   "question_s": 185.0,
-   "delayed_s": 0.0,
-   "passers": 0,
-   "window": 18,
-   "window_reasons": [
-    "V3",
-    "object"
-   ]
-  }
- ],
+ "asked": [],
  "pieces_detail": [
   {
    "id": "G509-obj-001",
@@ -104,13 +46,13 @@
    ],
    "created_us": 160000000,
    "still_start_us": 124200000,
-   "state": "asked",
+   "state": "light_change",
    "observations": 30,
    "absent_observations": 30,
    "unknown_observations": 0,
    "passers": 0,
    "owner_unknown": false,
-   "closed_us": null
+   "closed_us": 185000000
   },
   {
    "id": "G509-obj-002",
@@ -121,13 +63,13 @@
    ],
    "created_us": 160000000,
    "still_start_us": 124000000,
-   "state": "asked",
+   "state": "light_change",
    "observations": 30,
    "absent_observations": 29,
    "unknown_observations": 0,
    "passers": 0,
    "owner_unknown": false,
-   "closed_us": null
+   "closed_us": 185000000
   },
   {
    "id": "G509-obj-003",
@@ -137,13 +79,29 @@
    ],
    "created_us": 160000000,
    "still_start_us": 125000000,
-   "state": "asked",
+   "state": "light_change",
    "observations": 30,
    "absent_observations": 29,
    "unknown_observations": 0,
    "passers": 0,
    "owner_unknown": false,
-   "closed_us": null
+   "closed_us": 185000000
+  },
+  {
+   "id": "G509-obj-004",
+   "cells": [
+    11,
+    15
+   ],
+   "created_us": 360000000,
+   "still_start_us": 320800000,
+   "state": "light_change",
+   "observations": 29,
+   "absent_observations": 26,
+   "unknown_observations": 0,
+   "passers": 0,
+   "owner_unknown": false,
+   "closed_us": 380000000
   }
  ],
  "truth": {
