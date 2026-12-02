@@ -64,7 +64,8 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 | 02/12 | `20ae1be` | **ARCHITECTURE.md, seconde rédaction : toute la revue appliquée**, sans changement de code ni appel | Un appel par fenêtre, question composée v3 à 0–3 constats ; fusion par ancre fixe, écart < 60 s ; délai compté du début observable à l'affichage ; automate objet (60 s d'absence, 12 questions/h) ; six étapes indispensables datées du 4 au 11 décembre | ARCHITECTURE.md |
 | 02/12 | `3e2eb26` | **Étape 1 : chemin hybride**, à blanc, faux client, aucun appel | G509 (zone de démo) : 21 fenêtres V3, 0 réclamée par une règle seule, 21 appels. G299 : 112 fenêtres V3, 0 réclamée par une règle seule, 112 appels, dont 31 avec un candidat personne. Clés uniques ; deux exécutions et deux rejeux identiques ; 0 appel après redémarrage. Pré-alerte de G509 à 190 s, intacte après une réponse vide, tardive ou invalide | `hybrid_dry_run.json` |
 | 02/12 | `fb8e1d7` | **Test de fumée de la question v3 préparé (non envoyé)** et **contrat d'alerte** pour l'écran | 5 planches par le vrai chemin hybride, attendus écrits en les regardant ; coût maximal 0,0295 $ (2026) ; essai à blanc : schéma valide 5 sur 5 avec le faux client. ALERT_FORMAT.md : champs produits aujourd'hui, exemple G509, 14 manques listés | `gemini_v3_smoke_cases.json`, ALERT_FORMAT.md |
-| 02/12 | après `fb8e1d7` | **Contrat d'alerte, version 2** : manques comblés côté opérateur, aucun appel | Réponses de Gemini (classe, zoom, phrase, heure) sur chaque incident, intrusions R1 comprises ; état « fermé » distinct d'« acquitté » (`close` : nom, heure, motif) ; identifiant stable `G509-20180311-0001` ; heure murale ; planche à `data/boards/<caméra>/<sha256>.jpg` ; actions de l'opérateur rejouées au redémarrage. Sur les 14 manques : 9 corrigés, 2 en partie (délais cibles affichés mais non signés ; persistance des actions, sans boucle en direct), 3 renvoyés (image « avant » et objet non vérifié à l'étape 2 ; T0 vient de l'annotation) | ALERT_FORMAT.md, `alert_example_G509.json` |
+| 02/12 | `cb61553` | **Contrat d'alerte, version 2** : manques comblés côté opérateur, aucun appel | Réponses de Gemini (classe, zoom, phrase, heure) sur chaque incident, intrusions R1 comprises ; état « fermé » distinct d'« acquitté » (`close` : nom, heure, motif) ; identifiant stable `G509-20180311-0001` ; heure murale ; planche à `data/boards/<caméra>/<sha256>.jpg` ; actions de l'opérateur rejouées au redémarrage. Sur les 14 manques : 9 corrigés, 2 en partie (délais cibles affichés mais non signés ; persistance des actions, sans boucle en direct), 3 renvoyés (image « avant » et objet non vérifié à l'étape 2 ; T0 vient de l'annotation) | ALERT_FORMAT.md, `alert_example_G509.json` |
+| 02/12 | après `cb61553` | **Test de fumée de la question v3, lancé par Christian** (14:47) | **5 sur 5 justes et conformes au schéma**, 0,0105 $. Bagarre CAVIAR reconnue (FIGHT et PERSON_DOWN sur Z1) alors que S18 l'avait ratée. **Délai moyen 8,4 s** contre environ 4 s aux lots 1 et 2 ; V02 (gymnase) 14,8 s, juste sous la limite de 15 s | `gemini_v3_smoke.json` |
 
 ---
 
@@ -179,7 +180,7 @@ Par type sur les deux lots : intrusion 8 sur 9, rien à signaler 8 sur 9, chute 
 
 **Sortie de `arch_chain_demo_zone_G509_r1_confirm.json` régénérée :** deux planches diffèrent du fichier commité (`553df87`). Le code de `20ae1be` produit exactement la même sortie que le nouveau : l'écart date de `93b4117` (planche pour chaque candidat), pas de l'étape 1. La pré-alerte reste à 190 s.
 
-**Test de fumée v3, prêt, non envoyé** (`gemini_v3_smoke.py`, attendus dans `gemini_v3_smoke_cases.json`, planches dans `data/gemini_batches/v3_smoke/`) :
+**Test de fumée v3, envoyé le 2 décembre (Christian) : 5 sur 5 justes et conformes au schéma, 0,0105 $** [M] (`gemini_v3_smoke.py`, attendus dans `gemini_v3_smoke_cases.json`, planches dans `data/gemini_batches/v3_smoke/`) :
 
 | Cas | Planche | Attendu, écrit avant l'envoi |
 |---|---|---|
@@ -189,7 +190,9 @@ Par type sur les deux lots : intrusion 8 sur 9, rien à signaler 8 sur 9, chute 
 | V04 chute | Rest_FallOnFloor fenêtre 2 (20–30 s), au sol à t3 | PERSON_DOWN |
 | V05 bagarre | Fight_OneManDown fenêtre 1 (10–20 s), contact à t1, un homme au sol à t2–t3 | FIGHT ; PERSON_DOWN admis en plus |
 
-Christian lance l'envoi (`GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini_v3_smoke.py`, puis `send`). Le script vérifie les empreintes des planches et des questions, le schéma de chaque réponse (0 à 3 constats, INTRUSION seulement avec une clause R1, zones présentes), puis enregistre réponses, jetons, coût et délai dans `gemini_v3_smoke.json`.
+Réponses [M] (`gemini_v3_smoke.json`) : V01 INTRUSION sur Z1 et Z2 ; V02 et V03 aucun constat ; V04 PERSON_DOWN ; V05 FIGHT et PERSON_DOWN (la bagarre ratée par S18 est reconnue sur la fenêtre 10–20 s). Réflexion : 94 à 576 jetons (aucun pour V03). **Délais : 5,3 à 14,8 s, moyenne 8,4 s**, le double des lots 1 et 2 (environ 4 s) ; V02 à 14,8 s frôle la limite de 15 s (ARCHITECTURE.md 4.5). Cinq planches choisies à la main : ce sont des cas, pas des taux.
+
+Pour rejouer : `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini_v3_smoke.py`, puis `send`. Le script vérifie les empreintes des planches et des questions, le schéma de chaque réponse (0 à 3 constats, INTRUSION seulement avec une clause R1, zones présentes), puis enregistre réponses, jetons, coût et délai dans `gemini_v3_smoke.json`.
 
 **Contrat d'alerte, version 2 :** [ALERT_FORMAT.md](ALERT_FORMAT.md), exemple réel G509 dans `alert_example_G509.json` (`alert_example.py` : vraie chaîne, faux client, actions de l'opérateur simulées).
 - Ajouté au registre (`incidents.py`, `hybrid.py`) : `answers` (classe, zoom, phrase, résumé et heure de chaque réponse de Gemini, intrusions R1 comprises) ; état `closed` et méthode `close(id, by, at_us, reason)`, distincte d'`acknowledge` (prise en charge) ; `IncidentIds` (identifiant caméra + jour + compteur persistant, stable au redémarrage) ; heure murale (`origin`, champs `*_wall`, `video_us`) ; `board` (chemin fixe par empreinte, `store_boards`) ; `anchor_box_px`, `frame_size`, `deadline_s`, `cls_label` ; `status_json()` (état de la caméra, signalements secondaires) ; `ActionLog` (actions de l'opérateur rejouées à la reconstruction).
@@ -255,6 +258,7 @@ Christian lance l'envoi (`GEMINI_API_KEY=... .venv/bin/python experiments/cv_fil
 - **Réflexion de Gemini** : piste d'économie à tester (ARCHITECTURE.md, section 12 : triplets LOW / LOW / MINIMAL sur 27 planches du lot 3, 54 appels) ; Google documente MINIMAL pour ce modèle. Le gain en jetons et la qualité sur la route V3 restent à mesurer (critique V1, §8).
 - **Petites personnes (moins de 52 px)** : détection non mesurée, faute de vérité terrain sur les caméras de développement.
 - **Délai d'alerte réel** : non mesuré de bout en bout. Gemini a répondu en 4,0 s en moyenne au lot 1 [M].
+- **Délai de réponse de Gemini avec la question v3** : 8,4 s en moyenne sur 5 appels, 14,8 s au maximum (V02), contre environ 4 s aux lots 1 et 2. À la limite de 15 s, une réponse un peu plus lente devient un échec. **À mesurer au lot 3 (distribution des délais), puis décider : relever la limite, ou passer en réflexion MINIMAL** (ARCHITECTURE.md section 12).
 - **Écran opérateur** : non construit.
 - **Échantillons** : petits et choisis à la main (28 appels Gemini). Ce ne sont pas des taux.
 

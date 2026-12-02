@@ -1,0 +1,210 @@
+{
+ "date": "2026-12-02T14:47:42",
+ "model": "gemini-3.6-flash",
+ "prices": "2026",
+ "question_version": "v3",
+ "max_cost_usd": 0.029516,
+ "sent": 5,
+ "answered": 5,
+ "schema_ok": 5,
+ "correct": 5,
+ "real_cost_usd": 0.010465,
+ "mean_latency_ms": 8374,
+ "calls": [
+  {
+   "id": "V01",
+   "group": "intrusion",
+   "source": "G509",
+   "window": 18,
+   "required": [
+    [
+     "INTRUSION",
+     [
+      "Z1",
+      "Z2"
+     ]
+    ]
+   ],
+   "acceptable": [],
+   "text": "{\"findings\": [{\"verdict\": \"INTRUSION\", \"region\": \"Z1\", \"reason\": \"A person is present in the forbidden zone Z1 at t2 and t3.\"}, {\"verdict\": \"INTRUSION\", \"region\": \"Z2\", \"reason\": \"A person is present in the forbidden zone Z2 at t2 and t3.\"}], \"summary\": \"A person is seen walking down the stairs through forbidden zones Z1 and Z2.\"}",
+   "findings": [
+    {
+     "verdict": "INTRUSION",
+     "region": "Z1",
+     "reason": "A person is present in the forbidden zone Z1 at t2 and t3."
+    },
+    {
+     "verdict": "INTRUSION",
+     "region": "Z2",
+     "reason": "A person is present in the forbidden zone Z2 at t2 and t3."
+    }
+   ],
+   "schema_ok": true,
+   "schema_problems": [],
+   "correct": true,
+   "latency_ms": 6548,
+   "model": "gemini-3.6-flash",
+   "model_version": "gemini-3.6-flash",
+   "usage": {
+    "prompt_token_count": 1391,
+    "candidates_token_count": 100,
+    "thoughts_token_count": 254,
+    "total_token_count": 1745
+   },
+   "usd": 0.002371,
+   "tokens": {
+    "input": 1391,
+    "thinking": 254,
+    "output": 100
+   }
+  },
+  {
+   "id": "V02",
+   "group": "gym_person",
+   "source": "G299",
+   "window": 3,
+   "required": [],
+   "acceptable": [
+    "OBJECT_LEFT"
+   ],
+   "text": "{\"findings\":[],\"summary\":\"No suspicious activities, fights, collapsed persons, or unattended objects are detected in the indoor gymnasium event.\"}",
+   "findings": [],
+   "schema_ok": true,
+   "schema_problems": [],
+   "correct": true,
+   "latency_ms": 14767,
+   "model": "gemini-3.6-flash",
+   "model_version": "gemini-3.6-flash",
+   "usage": {
+    "prompt_token_count": 1317,
+    "candidates_token_count": 27,
+    "thoughts_token_count": 94,
+    "total_token_count": 1438
+   },
+   "usd": 0.001442,
+   "tokens": {
+    "input": 1317,
+    "thinking": 94,
+    "output": 27
+   }
+  },
+  {
+   "id": "V03",
+   "group": "normal",
+   "source": "G301",
+   "window": 17,
+   "required": [],
+   "acceptable": [],
+   "text": "{\"findings\":[],\"summary\":\"A white SUV drives through an outdoor parking area in front of a building.\"}",
+   "findings": [],
+   "schema_ok": true,
+   "schema_problems": [],
+   "correct": true,
+   "latency_ms": 7496,
+   "model": "gemini-3.6-flash",
+   "model_version": "gemini-3.6-flash",
+   "usage": {
+    "prompt_token_count": 1271,
+    "candidates_token_count": 22,
+    "total_token_count": 1293
+   },
+   "usd": 0.001036,
+   "tokens": {
+    "input": 1271,
+    "thinking": null,
+    "output": 22
+   }
+  },
+  {
+   "id": "V04",
+   "group": "fall",
+   "source": "Rest_FallOnFloor.mpg",
+   "window": 2,
+   "required": [
+    [
+     "PERSON_DOWN",
+     [
+      "Z1",
+      "V"
+     ]
+    ]
+   ],
+   "acceptable": [],
+   "text": "{\"findings\":[{\"verdict\":\"PERSON_DOWN\",\"region\":\"Z1\",\"reason\":\"A person is lying collapsed on the tile floor at timestamp t3.\"}],\"summary\":\"A person walking across an indoor atrium area collapses and lies motionless on the floor.\"}",
+   "findings": [
+    {
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the tile floor at timestamp t3."
+    }
+   ],
+   "schema_ok": true,
+   "schema_problems": [],
+   "correct": true,
+   "latency_ms": 5327,
+   "model": "gemini-3.6-flash",
+   "model_version": "gemini-3.6-flash",
+   "usage": {
+    "prompt_token_count": 1271,
+    "candidates_token_count": 52,
+    "thoughts_token_count": 230,
+    "total_token_count": 1553
+   },
+   "usd": 0.002011,
+   "tokens": {
+    "input": 1271,
+    "thinking": 230,
+    "output": 52
+   }
+  },
+  {
+   "id": "V05",
+   "group": "fight",
+   "source": "Fight_OneManDown.mpg",
+   "window": 1,
+   "required": [
+    [
+     "FIGHT",
+     [
+      "Z1",
+      "V"
+     ]
+    ]
+   ],
+   "acceptable": [
+    "PERSON_DOWN"
+   ],
+   "text": "{\n  \"findings\": [\n    {\n      \"verdict\": \"FIGHT\",\n      \"region\": \"Z1\",\n      \"reason\": \"Two individuals are engaged in a physical struggle in frame t1.\"\n    },\n    {\n      \"verdict\": \"PERSON_DOWN\",\n      \"region\": \"Z1\",\n      \"reason\": \"A person is lying collapsed on the floor in frames t2 and t3.\"\n    }\n  ],\n  \"summary\": \"A physical fight breaks out between two people in a hallway, resulting in one person lying on the ground.\"\n}",
+   "findings": [
+    {
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are engaged in a physical struggle in frame t1."
+    },
+    {
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor in frames t2 and t3."
+    }
+   ],
+   "schema_ok": true,
+   "schema_problems": [],
+   "correct": true,
+   "latency_ms": 7734,
+   "model": "gemini-3.6-flash",
+   "model_version": "gemini-3.6-flash",
+   "usage": {
+    "prompt_token_count": 1271,
+    "candidates_token_count": 131,
+    "thoughts_token_count": 576,
+    "total_token_count": 1978
+   },
+   "usd": 0.003605,
+   "tokens": {
+    "input": 1271,
+    "thinking": 576,
+    "output": 131
+   }
+  }
+ ]
+}
