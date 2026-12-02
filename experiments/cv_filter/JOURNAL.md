@@ -1,6 +1,6 @@
 # Journal du projet — filtre de coût, règles et chemin Gemini
 
-Mis à jour le 2 décembre 2026, après le tirage du rappel (60 incidents par classe), le plafond de 12 $ et le nettoyage du disque.
+Mis à jour le 2 décembre 2026, après la préparation de Le2i (archive déposée par Christian).
 
 À lire en premier dans toute nouvelle session : Fable, Opus, Astra ou un coéquipier.
 
@@ -70,7 +70,8 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 | 02/12 | `1d24317` | **Évaluation générale conçue et ajoutée au plan** ; lot 3 requalifié en pilote ; aucun code, aucun appel | Inventaire de contamination ; gel `v1-gel` avant l'évaluation ; sources neuves vérifiées en ligne (UCF-Crime : archive de 102,96 Go joignable ; PETS 2006 : hôtes injoignables d'ici ; ABODA, Le2i, CAVIAR, MEVA joignables) ; 5 395 appels au plus, 11,29 $ au tarif moyen, 31,85 $ au maximum | ARCHITECTURE.md §11, §13, §15 |
 | 02/12 | `81c9645` | **Décisions de Christian ; contrôle de lumière de la branche objet (étape 2 bis) ; données neuves préparées sans téléchargement** ; aucun appel | G509 : **0 question objet au lieu de 3** (4 pièces fermées « changement de lumière ») ; objets synthétiques gardés. Seules **4 caméras MEVA** sont vraiment neuves (aucune chargée). UCF-Crime : extraction vidéo par vidéo vérifiée. Le2i : téléchargement manuel (anti-robot). **7 $ ≈ 1 409 appels à la borne** (dépense attendue 2,95 $) ; tout envoyer : 5 695 appels, 11,92 $ attendus | ARCHITECTURE.md §7.2, §15.0, §15.4, §15.8 ; `object_light_check.json`, `meva_general_selection.json`, `general_eval_sources.json` |
 | 02/12 | `970fdb3` | **Évaluation générale réduite** ; script Le2i ; inventaire du disque ; aucun appel, rien téléchargé | Rappel sur des découpes autour de chaque incident (règle figée `general_eval_cut_rule.json`), fausses alertes et coût sur 2,9 h de vidéo normale continue, incendies exclus. **3 791 appels, 7,93 $ attendus, 18,96 $ garantis** ; le rappel seul vaut 13,80 $ garantis : **7 $ ne suffit pas, plafond proposé 20 $**. Calcul estimé à 2 h 40 – 3 h 50 au total | ARCHITECTURE.md §15.4 bis, §15.8, §15.8 bis, §15.9 ; `general_eval_reduced.json` |
-| 02/12 | après `970fdb3` | **Rappel tiré** (au plus 60 bagarres et 60 personnes au sol, stratifiés par source ; tous les objets et intrusions), **plafond 12 $**, nettoyage du disque autorisé par Christian ; aucun appel, rien téléchargé | 2 399 appels, 5,02 $ attendus, 11,995 $ garantis, après la plus petite réduction de la base normale (vidéos normales UCF de 30 à 12 min). Avec 60 cas, un rappel de 90 % donne 79,5 % à 96,2 % : réussite à 54 sur 60 ou plus, échec à 48 ou moins | ARCHITECTURE.md §15.0, §15.4 bis, §15.7, §15.8 ; `general_eval_recall_draw.json`, `general_eval_drawn.json` |
+| 02/12 | `11239f8` | **Rappel tiré** (au plus 60 bagarres et 60 personnes au sol, stratifiés par source ; tous les objets et intrusions), **plafond 12 $**, nettoyage du disque autorisé par Christian ; aucun appel, rien téléchargé | 2 399 appels, 5,02 $ attendus, 11,995 $ garantis, après la plus petite réduction de la base normale (vidéos normales UCF de 30 à 12 min). Avec 60 cas, un rappel de 90 % donne 79,5 % à 96,2 % : réussite à 54 sur 60 ou plus, échec à 48 ou moins | ARCHITECTURE.md §15.0, §15.4 bis, §15.7, §15.8 ; `general_eval_recall_draw.json`, `general_eval_drawn.json` |
+| 02/12 | après `11239f8` | **Le2i préparé** (archive déposée à la main par Christian) ; 14 Go de modèles orphelins supprimés par Christian ; aucun appel | Archive de 9 608 701 260 octets (8,95 Gio), CRC vérifiés. 6 archives de scène, 190 vidéos : **99 chutes appariées et découpées** (29 Mo), 31 vidéos annotées sans chute, **60 vidéos sans annotation** (Lecture room, Office). Vidéos de 12 s en moyenne : la part Le2i du tirage coûte au plus 95 appels au lieu de 354, mais la vidéo commence en médiane 6 s avant la chute, pas 60 | `le2i_manifest.json` |
 
 ---
 
@@ -123,7 +124,7 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 
 ## 5. État actuel (2 décembre 2026)
 
-**Construit et testé** (514 tests passent ; suite complète en 15 minutes environ) :
+**Construit et testé** (515 tests passent ; suite complète en 15 minutes environ) :
 - `activity_filter.py` : V3, figé, avec signaux par cellule.
 - `stillness.py` : signal d'immobilité de R2.
 - `incidents.py` :
@@ -255,6 +256,13 @@ Disque : 30,70 Go libres (et non 37), 22,7 Go utilisables ; environ 16 Go gardé
 - **Coût avant tirage** : 3 791 appels, 7,93 $ attendus, 18,96 $ garantis. **Après le tirage de Christian** (60 bagarres, 60 personnes au sol) et la plus petite réduction de la base normale (vidéos normales UCF de 30 à 12 min, base de 2,6 h) : **2 399 appels, 5,02 $ attendus, 11,995 $ garantis, plafond 12 $** (`general_eval_drawn.json`). Calcul : environ 1 h 50 à 2 h 35 en tout.
 - **Décidabilité (15.7)** : avec 60 cas, réussite à 54 ou plus (90 % : intervalle exact 79,5 % à 96,2 %), échec à 48 ou moins, indéterminé entre les deux. Objet abandonné (environ 17) : réussite seulement à 17 sur 17. Intrusion (quelques cas) : jamais de réussite possible.
 - **Temps de calcul mesuré** sur ce CPU : la validation de l'étape 2 a pris **8 minutes au total** pour 4 × 20 min (4 processus en parallèle ; 7,7 à 8,0 min par caméra chargée). Pour le plan réduit : environ 75 min de calcul local, 65 à 135 min d'appels, 15 min de mesures. Calcul local lundi soir après le gel, envoi mardi 9 h.
+- **Le2i, préparé le 2 décembre** (`le2i_manifest.json`, découpes dans `data/le2i/cuts/`, archive gardée jusqu'à la relecture de Christian) :
+  - archive de 9 608 701 260 octets (les 8,95 Go du portail sont des gibioctets), SHA-256 `01df91e3…`, CRC de tous les fichiers vérifiés ; elle contient 6 archives de scène stockées et un README (320×240, 25 i/s ; certaines vidéos sont en fait en 320×180 et à 24 i/s) ;
+  - 190 vidéos : Coffee_room_01 (48, 48 chutes), Coffee_room_02 (22, 14 chutes), Home_01 (30, 30 chutes), Home_02 (30, 7 chutes), Lecture room (27) et Office (33) **sans aucun fichier d'annotation**. Le dossier d'annotations de Coffee_room_02 s'appelle `Annotations_files` ;
+  - **99 chutes découpées** selon `general_eval_cut_rule.json`, dans l'ordre de tirage figé. Le nom d'une vidéo, pour le rang, est son chemin dans son archive de scène (par exemple `Coffee_room_01/Videos/video (1).avi`) : précisé avant toute extraction, c'est le seul nom unique ;
+  - **les vidéos sont courtes : 12 s en moyenne (5,3 à 78 s)**. La découpe garde la vidéo entière dans 98 cas sur 99, et **la vidéo ne commence en médiane que 6 s avant la chute** (0 s dans certains cas). La chaîne n'aura donc pas les 60 s de mise en route prévues : sur Le2i, le rappel mesure surtout ce que Gemini voit dans une ou deux fenêtres, pas la chaîne complète. À dire avec le résultat ; pas de décision prise ;
+  - les 59 chutes de la part Le2i (premières dans l'ordre de tirage) font au plus **95 appels au lieu de 354** estimés, soit 1,29 $ de moins sur le coût garanti ;
+  - les 60 vidéos de Lecture room et d'Office ne sont pas découpées : sans annotation, elles ne peuvent entrer dans le rappel qu'après l'étiquetage à l'aveugle de Julian (décision de Christian).
 - **Le2i** : téléchargement à la main (instructions plus bas), puis `le2i_prepare.py` (vérifie les CRC, garde les découpes autour des chutes, efface l'archive sur demande ; testé sur une archive synthétique).
 
 **Le2i, téléchargement à la main** (à faire par Christian) :
@@ -265,7 +273,7 @@ Disque : 30,70 Go libres (et non 37), 22,7 Go utilisables ; environ 16 Go gardé
 5. `.venv/bin/python -I experiments/cv_filter/le2i_prepare.py` : vérifie chaque fichier, écrit `data/le2i/cuts/` et `data/le2i/manifest.json`.
 6. Une fois le manifeste relu : `... le2i_prepare.py --delete-zip` efface l'archive.
 
-**Disque, nettoyage autorisé par Christian (2 décembre).** Fait :
+**Disque, nettoyage autorisé par Christian (2 décembre).** Christian a ensuite supprimé les 14,01 Go de fichiers orphelins avec `hf_prune_orphans.py` : l'espace libre est passé de 21 à 34 Go, puis 36,09 Go avant la préparation de Le2i. Fait auparavant :
 - **supprimés** : index des modèles Qwen3-VL-2B, de sa version GGUF, de SmolVLM2 et de SmolVLM (dossiers `models--…`) ; llama.cpp (`~/.local/share/llama.cpp-b12898`) ; `~/.roboflow/models/rf-detr-medium.pth` ; `data/chad/CHAD_Meta.zip` ; `data/meva/chain/` (anciennes planches de rejeu, que la démo de repli réécrit) ; `uv cache prune` (n'a retiré que 0,7 Mo).
 - **Gardés**, comme demandé : vidéos et caches MEVA de G505 et G423.
 - **Pas encore libéré : 14,01 Go.** Le cache Hugging Face range les fichiers des modèles dans `blobs/`, en sous-dossiers. Supprimer les dossiers `models--…` n'efface pas ces fichiers, et leur suppression m'a été refusée par le contrôle de permissions. Les modèles restants (ViTPose, deux modèles docling) se résolvent tous ; les 30 fichiers orphelins viennent des quatre modèles supprimés. À lancer par Christian : `! python3 /tmp/claude-1000/-home-xian-Projects-security-augmented/209f0e33-7d36-43fc-9229-7ee01eacf196/scratchpad/hf_prune_orphans.py --dry-run`, puis sans `--dry-run`. Le script refuse de toucher à quoi que ce soit si un modèle restant a un lien cassé.
@@ -457,7 +465,8 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, sections 11, 13 et
 | `general_eval_reduced.json` | Plan réduit : par source, minutes, appels, coût attendu et garanti, temps de calcul, incidents par classe |
 | `general_eval_recall_draw.json` | Tirage du rappel figé avant toute étiquette : parts par classe et par source, ordre des vidéos UCF-Crime et CHAD, règle d'ordre de Le2i |
 | `general_eval_drawn.json` | Plan avec le tirage : appels, coût attendu et garanti, plafond de 12 $, seuils de décision attendus |
-| `le2i_prepare.py` | Le2i : vérifie l'archive téléchargée à la main, garde les découpes autour des chutes, écrit le manifeste |
+| `le2i_prepare.py` | Le2i : vérifie l'archive téléchargée à la main (archives de scène lues sur place), garde les découpes autour des chutes dans l'ordre de tirage, écrit le manifeste |
+| `le2i_manifest.json` | Manifeste Le2i : 190 vidéos, rang de tirage, chutes, découpes et empreintes ; aucune image |
 
 ---
 
@@ -472,7 +481,7 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, sections 11, 13 et
 **Environnement :** `uv sync --all-extras`. Sans `--all-extras`, uv retire `langgraph`, dont l'extra `graph` et ses tests ont besoin. Python et outils sont dans `.venv/`.
 
 **Tests :**
-- `.venv/bin/python -m pytest -q` : 514 tests, 15 minutes environ.
+- `.venv/bin/python -m pytest -q` : 515 tests, 15 minutes environ.
 - `.venv/bin/python experiments/cv_filter/i1_check.py` : doit afficher « OK » pour G326, G421 et G424.
 
 **Chemin hybride à blanc :** `.venv/bin/python experiments/cv_filter/hybrid_dry_run.py` (environ 25 minutes ; faux client).

@@ -11,9 +11,13 @@ Output: data/le2i/cuts/<scene>__<video>.mp4, one per fall (H.264, CRF 18, the ar
         rate), and data/le2i/manifest.json: for every video of the archive, its member name, size, CRC check, fall
         frames from Le2i's annotation, and the cut kept (or why none). Nothing from Le2i goes into git.
 
+The archive (seen on 2 December 2026) holds one stored zip per scene (Coffee_room_01, Coffee_room_02, Home_01,
+Home_02, Lecture_room, Office) and a README; the scene zips are read in place, never written to disk. A video's
+name is its path inside its scene zip, e.g. "Coffee_room_01/Videos/video (1).avi".
+
 Steps:
-  1. Integrity: every member's CRC-32 is checked while it is read (zipfile raises on a mismatch); the archive's
-     SHA-256 is recorded in the manifest. Member names are never used as paths: each video is copied to a temporary
+  1. Integrity: the outer archive and every scene zip are checked with testzip (CRC-32 of every member); each video
+     is CRC-checked again while it is read; the archive's SHA-256 is recorded in the manifest. Member names are never used as paths: each video is copied to a temporary
      file with a fixed name, so a crafted name cannot write outside data/le2i.
   2. Pairing: a video (.avi, .mp4, .mpg, .mov, .mkv) is paired with the annotation text file of the same scene and
      number (Le2i ships, per scene, "Videos/video (N).avi" and "Annotation_files/video (N).txt"; the script matches
@@ -22,6 +26,8 @@ Steps:
      format); 0 and 0, or no annotation, means no fall: the video is listed, not kept.
   4. Cut (general_eval_cut_rule.json, "person_down"): from 60 s before the fall's first frame to 60 s after its
      last, clipped to the video; re-encoded with ffmpeg so that the cut is exact at any frame.
+  5. Order: videos are handled in the draw order frozen in general_eval_recall_draw.json: the SHA-256 of
+     "20261208|le2i|<video name>", smallest first; each row keeps its rank, and the first ones fill Le2i's share.
 These fall frames only place the cut. The truth of the evaluation is written blind by Julian on the cuts
 (ARCHITECTURE.md 15.5).
 """
@@ -40,6 +46,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data/le2i"
 ZIP = DATA / "FallDataset.zip"
 RULE = Path(__file__).resolve().parent / "general_eval_cut_rule.json"
+DRAW_SEED = 20261208
 VIDEO_EXT = {".avi", ".mp4", ".mpg", ".mpeg", ".mov", ".mkv"}
 
 
@@ -107,6 +114,62 @@ def probe(path: Path):
             "duration_s": float(f.get("duration") or 0)}
 
 
+def draw_rank_key(video_name: str) -> str:
+    return hashlib.sha256(f"{DRAW_SEED}|le2i|{video_name}".encode()).hexdigest()
+
+
+class Archive:
+    """The outer zip and the scene zips stored in it, read in place: names() lists every file with its path inside
+    its scene zip; read() and open() return its bytes and a stream (CRC-checked by zipfile)."""
+
+    def __init__(self, path: Path):
+        self.outer = zipfile.ZipFile(path)
+        self.where = {}  # inner name -> (scene zip or None, member)
+        self.inner = {}
+        for n in self.outer.namelist():
+            if n.lower().endswith(".zip"):
+                z = zipfile.ZipFile(self.outer.open(n))
+                self.inner[n] = z
+                for m in z.namelist():
+                    if not m.endswith("/"):
+                        self.where[m] = (n, m)
+            elif not n.endswith("/"):
+                self.where[n] = (None, n)
+
+    def names(self):
+        return list(self.where)
+
+    def _zip(self, name):
+        outer, member = self.where[name]
+        return (self.inner[outer] if outer else self.outer), member
+
+    def read(self, name) -> bytes:
+        z, m = self._zip(name)
+        return z.read(m)
+
+    def open(self, name):
+        z, m = self._zip(name)
+        return z.open(m)
+
+    def size(self, name) -> int:
+        z, m = self._zip(name)
+        return z.getinfo(m).file_size
+
+    def container(self, name):
+        return self.where[name][0]
+
+    def testzip(self):
+        """First bad member (outer or inner), or None."""
+        bad = self.outer.testzip()
+        if bad:
+            return bad
+        for n, z in self.inner.items():
+            bad = z.testzip()
+            if bad:
+                return f"{n}/{bad}"
+        return None
+
+
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -132,52 +195,65 @@ def main(argv=None):
     if not args.zip.exists():
         raise SystemExit(f"{args.zip} not found: download FallDataset.zip by hand first (see the docstring).")
     rule = json.loads(RULE.read_text())["classes"]["person_down"]
-    with zipfile.ZipFile(args.zip) as z:
-        names = z.namelist()
-        pairs, unpaired = pair(names)
-        if args.list:
-            print(len(names), "members;", len(pairs), "videos;", len(unpaired), "unpaired groups")
-            for v, a in pairs[:20]:
-                print(" ", v, "<->", a)
-            for u in unpaired[:20]:
-                print("  unpaired", u)
-            return
-        cuts = args.out / "cuts"
-        cuts.mkdir(parents=True, exist_ok=True)
-        rows = []
-        with tempfile.TemporaryDirectory(dir=args.out) as tmp:
-            tmp = Path(tmp)
-            for video, note in pairs:
-                row = {"member": video, "annotation": note, "bytes": z.getinfo(video).file_size}
-                text = z.read(note).decode("utf-8", "replace") if note else ""  # CRC checked by zipfile
-                frames = fall_frames(text) if note else None
-                row["fall_frames"] = list(frames) if frames else None
-                if frames is None:
-                    row["kept"] = None
-                    row["why_not"] = "no annotation" if note is None else "no fall in the annotation"
-                    with z.open(video) as src:  # still read it whole: its CRC is checked
-                        while src.read(1 << 22):
-                            pass
-                    row["crc_ok"] = True
-                    rows.append(row)
-                    continue
-                local = tmp / ("video" + PurePosixPath(video).suffix.lower())
-                with z.open(video) as src, local.open("wb") as dst:
-                    shutil.copyfileobj(src, dst, 1 << 22)
-                row["crc_ok"] = True
-                info = probe(local)
-                start, end = cut_window(*frames, info["fps"], info["duration_s"], rule["before_s"], rule["after_s"])
-                name = safe_name(video) + ".mp4"
-                subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{start}", "-i", str(local),
-                                "-t", f"{end - start}", "-an", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
-                                str(cuts / name)], check=True)
-                row.update({"video": info, "cut_s": [start, end], "kept": f"cuts/{name}",
-                            "kept_sha256": sha256(cuts / name)})
-                local.unlink()
+    z = Archive(args.zip)
+    names = z.names()
+    pairs, unpaired = pair(names)
+    pairs.sort(key=lambda p: draw_rank_key(p[0]))
+    if args.list:
+        scenes = {}
+        for v, a in pairs:
+            sc = scene_of(v)
+            scenes.setdefault(sc, [0, 0])
+            scenes[sc][0] += 1
+            scenes[sc][1] += a is not None
+        print(len(names), "files in", len(z.inner), "scene zips;", len(pairs), "videos;", len(unpaired), "unpaired groups")
+        for sc, (n, a) in sorted(scenes.items()):
+            print(f"  {sc:20s} {n:3d} videos, {a:3d} with an annotation file")
+        for u in unpaired[:5]:
+            print("  unpaired", u)
+        return
+    bad = z.testzip()
+    if bad:
+        raise SystemExit(f"CRC error in {bad}: the archive is damaged, nothing written")
+    print("integrity: every member of the archive and of the scene zips passes its CRC check", flush=True)
+    cuts = args.out / "cuts"
+    cuts.mkdir(parents=True, exist_ok=True)
+    rows = []
+    with tempfile.TemporaryDirectory(dir=args.out) as tmp:
+        tmp = Path(tmp)
+        for rank, (video, note) in enumerate(pairs, 1):
+            row = {"draw_rank": rank, "member": video, "scene_zip": z.container(video), "annotation": note,
+                   "bytes": z.size(video)}
+            text = z.read(note).decode("utf-8", "replace") if note else ""  # CRC checked by zipfile
+            frames = fall_frames(text) if note else None
+            row["fall_frames"] = list(frames) if frames else None
+            if frames is None:
+                row["kept"] = None
+                row["why_not"] = "no annotation file in the archive" if note is None else "no fall in the annotation"
                 rows.append(row)
-                print(name, row["cut_s"], flush=True)
-    manifest = {"archive": str(args.zip.name), "archive_sha256": sha256(args.zip), "rule": rule,
-                "videos": len(rows), "falls_kept": sum(r["kept"] is not None for r in rows),
+                continue
+            local = tmp / ("video" + PurePosixPath(video).suffix.lower())
+            with z.open(video) as src, local.open("wb") as dst:
+                shutil.copyfileobj(src, dst, 1 << 22)
+            row["crc_ok"] = True
+            info = probe(local)
+            start, end = cut_window(*frames, info["fps"], info["duration_s"], rule["before_s"], rule["after_s"])
+            name = safe_name(video) + ".mp4"
+            subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{start}", "-i", str(local),
+                            "-t", f"{end - start}", "-an", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
+                            str(cuts / name)], check=True)
+            row.update({"video": info, "cut_s": [start, end], "kept": f"cuts/{name}",
+                        "kept_sha256": sha256(cuts / name)})
+            local.unlink()
+            rows.append(row)
+            print(rank, name, row["cut_s"], flush=True)
+    readme = z.read("README.txt").decode("utf-8", "replace") if "README.txt" in names else None
+    manifest = {"archive": str(args.zip.name), "archive_bytes": args.zip.stat().st_size,
+                "archive_sha256": sha256(args.zip), "integrity": "testzip passed on the archive and every scene zip",
+                "video_name": "path inside its scene zip; draw order = SHA-256 of '20261208|le2i|<video name>'",
+                "readme": readme, "rule": rule, "scene_zips": sorted(z.inner),
+                "videos": len(rows), "with_annotation": sum(r["annotation"] is not None for r in rows),
+                "falls_kept": sum(r["kept"] is not None for r in rows),
                 "unpaired": unpaired, "rows": rows}
     (args.out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
     print(manifest["falls_kept"], "cuts kept of", len(rows), "videos;", len(unpaired), "unpaired groups (see manifest)")
