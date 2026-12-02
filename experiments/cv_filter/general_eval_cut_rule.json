@@ -1,0 +1,22 @@
+{
+ "protocol": "Cut rule of the general evaluation's recall set (ARCHITECTURE.md 15.4 bis). Each video of the recall set is cut around each annotated incident, so that the system sees every incident with enough time before and after, without paying for the rest of the video.",
+ "written": "2026-12-02, before any blind label, any download of the fresh sources and any run of the system on them. Frozen: a change goes in a new file and is evaluated on another fresh set (ARCHITECTURE.md 15.3).",
+ "times_from": "the blind truth sheet of ARCHITECTURE.md 15.5 (t0_s, fin_s, t_dernier_proprietaire_s), never from the system's output. Exception, to save disk only: Le2i is cut before labelling with the fall frames shipped in its archive (le2i_prepare.py), with the same before_s and after_s; Julian then labels the cuts blind.",
+ "classes": {
+  "fight": {"start": "t0_s - before_s", "end": "fin_s + after_s", "before_s": 60, "after_s": 60},
+  "person_down": {"start": "t0_s - before_s", "end": "fin_s + after_s", "before_s": 60, "after_s": 60},
+  "intrusion": {"start": "t0_s - before_s", "end": "fin_s + after_s", "before_s": 60, "after_s": 60},
+  "object_left": {"start": "t0_s - before_s", "end": "t_dernier_proprietaire_s + eligibility_s + deadline_s + margin_s",
+                   "before_s": 60, "eligibility_s": 60, "deadline_s": 60, "margin_s": 30,
+                   "why": "the object becomes eligible 60 s after its owner was last near it, the alert must then come within the 60 s deadline, and 30 s of margin cover the window grid and a late answer"}
+ },
+ "assembly": [
+  "every cut is clipped to the video's start and end",
+  "two cuts of the same video that overlap or touch are merged into one, so that no window is sent twice",
+  "a video whose incidents leave less than 10 s uncovered is kept whole",
+  "windows of 10 s start at the cut's start; the system runs on each cut as on a fresh video (no state carried over)",
+  "a video labelled 'aucun' or 'indécidable' is not in the recall set"
+ ],
+ "not_cut": "the normal base (false alerts and cost) is never cut: continuous video only (ARCHITECTURE.md 15.4 bis)",
+ "pieges": "the filmed trap scenes (N1-N6) are kept whole (4 min each): they test object false alerts and are reported apart"
+}

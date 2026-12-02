@@ -31,3 +31,10 @@ data/gemini_batches/
 # files (stable ids, operator actions); local, never committed
 data/boards/
 data/registry/
+
+# Fresh sources of the general evaluation (ARCHITECTURE.md 15.4): third-party videos, local only, never committed
+data/le2i/
+data/ucf_crime/
+data/aboda/
+data/filmed/
+data/eval/
