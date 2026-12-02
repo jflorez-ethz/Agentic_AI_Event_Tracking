@@ -7,6 +7,12 @@ no metrics. Local and deterministic: the same frames give the same windows, inci
     each sent window + native frames --> planche.compose (I7) --> JPEG
 
 R2's mode comes from the camera's zone file (absent: triage), unless the caller forces one.
+
+Hybrid path (cfg.hybrid, ARCHITECTURE.md version 1, step 1; hybrid.py): R2 is in triage mode and every R2 piece is
+routed by the person detector (a person: "person still" candidate; nobody: waiting for the object automaton of step
+2). The windows to send are the union of V3's sent windows and the windows claimed by a rule (hybrid.window_union);
+each gets one board whose zooms are named Z1-Z3 and ordered R1, person, object, then V3's own cells. The result gains
+"hybrid": the windows with their reasons, pieces, board and regions; hybrid.plan turns it into calls.
 Optional R1 confirmation (cfg.r1_confirm, off by default): an R1 piece raises its pre-alert only if a pretrained
 detector (RF-DETR Nano unless another detector is given) finds a person whose box centre lies in the piece's
 forbidden cells, at the motion peak, else the first or the last instant of the window (native crop of the cells with
@@ -38,6 +44,7 @@ class ChainConfig:
     r1_threshold: float = 0.3
     r2_confirm: bool = False  # off by default; on: an R2 piece needs a detected person, else it is dropped
     compose_boards: bool = True  # False: windows, incidents and queues only (counting calls without decoding frames)
+    hybrid: bool = False  # the hybrid path: union of reasons per window, Z1-Z3 zooms, R2 routed by the detector
 
 
 def make_person_confirm(frame_at, detector, threshold: float = 0.3):
@@ -66,9 +73,11 @@ def make_person_confirm(frame_at, detector, threshold: float = 0.3):
 make_r1_confirm = make_person_confirm  # the name used before R2 had the same check
 
 
-def run(frames, duration_us: int, frame_at, cfg: ChainConfig, detector=None):
+def run(frames, duration_us: int, frame_at, cfg: ChainConfig, detector=None, objects: dict | None = None):
     """frames: iterable of (time_us, grey analysis frame) in display order; frame_at(t_us): native frame for boards.
-    detector: used only with cfg.r1_confirm (default RF-DETR Nano). Returns (result dict, {board name: JPEG bytes})."""
+    detector: used with cfg.r1_confirm, cfg.r2_confirm or cfg.hybrid (default RF-DETR Nano). objects (hybrid only):
+    window index -> list of cell lists, object candidates (step 2 produces them). Returns (result dict,
+    {board name: JPEG bytes})."""
     scorer, still = SampleScorer(cfg.filter, cfg.source_size), StillnessScorer(cfg.still)
     samples, shares, times = [], [], []
     for t, grey in frames:
@@ -77,16 +86,17 @@ def run(frames, duration_us: int, frame_at, cfg: ChainConfig, detector=None):
         times.append(int(t))
     ws = windows(samples, duration_us, cfg.filter)
     reports = still_windows(shares, times, duration_us, cfg.still)
-    mode = cfg.r2_mode or (cfg.zone.r2_mode if cfg.zone else "triage")
+    mode = "triage" if cfg.hybrid else cfg.r2_mode or (cfg.zone.r2_mode if cfg.zone else "triage")
+    r2_check = cfg.r2_confirm or cfg.hybrid
     confirm = None
-    if cfg.r1_confirm or cfg.r2_confirm:
+    if cfg.r1_confirm or r2_check:
         if detector is None:
             from .person_detect import NanoDetector
             detector = NanoDetector()
         confirm = make_person_confirm(frame_at, detector, cfg.r1_threshold)
     reg, events = process(ws, cfg.camera, zone=cfg.zone, clock_start_s=cfg.clock_start_s, still=reports, r2_mode=mode,
                           r1_confirm=confirm if cfg.r1_confirm else None,
-                          r2_confirm=confirm if cfg.r2_confirm else None)
+                          r2_confirm=confirm if r2_check else None)
     # Boards: every window V3 sent, and every window that carries a rule candidate (R2 triage item, R1 or R2
     # incident evidence). A candidate can sit in a window V3 did not send: a person who stopped makes no motion, which
     # is exactly what R2 is for. Its board is centred on the candidate's cells (focus), so the triage path always has
@@ -98,6 +108,15 @@ def run(frames, duration_us: int, frame_at, cfg: ChainConfig, detector=None):
         for ev in inc.evidence:
             focus.setdefault(ev["window"], []).extend(ev["cells"])
     focus = {k: list(dict.fromkeys(v)) for k, v in focus.items()}
+    prefix, union, side = "R", None, None
+    if cfg.hybrid:
+        from .hybrid import focus as hybrid_focus, window_union
+        union, side = window_union(ws, reg, objects)
+        by_index = {x.index: x for x in ws}
+        focus = {e["window"]: hybrid_focus(e, by_index[e["window"]]) for e in union}
+        prefix = "Z"
+    elif objects:
+        raise ValueError("object candidates need the hybrid path")
     boards, sent, by_window = {}, [], {}
     for w in ws:
         if not (w.send or w.index in focus):
@@ -108,7 +127,7 @@ def run(frames, duration_us: int, frame_at, cfg: ChainConfig, detector=None):
                  "active_cells": w.active_cells, "board": None}
         if cfg.compose_boards:
             board, meta = compose(w, frame_at, camera=cfg.camera, change_threshold=cfg.filter.change_threshold,
-                                  focus_cells=focus.get(w.index, ()))
+                                  focus_cells=focus.get(w.index, ()), zoom_prefix=prefix)
             jpg = encode_jpeg(board, cfg.jpeg_quality)
             name = f"{meta['id']}.jpg"
             boards[name] = jpg
@@ -123,5 +142,13 @@ def run(frames, duration_us: int, frame_at, cfg: ChainConfig, detector=None):
               "incidents": [{**asdict(i), "rules": sorted({e["rule"] for e in i.evidence})} for i in reg.incidents],
               "triage": reg.triage,
               "r1_confirm": cfg.r1_confirm, "r2_confirm": cfg.r2_confirm, "rejected": reg.rejected,
-              "events": [list(e) for e in events]}
+              "events": [list(e) for e in events], "hybrid_path": cfg.hybrid}
+    if cfg.hybrid:
+        for e in union:
+            b = by_window[e["window"]]
+            e["board"] = b["board"]
+            if cfg.compose_boards:
+                e["board_sha256"], e["regions"] = b["board_sha256"], b["regions"]
+        result["hybrid"] = {"windows": union, **side, "v3_windows": sum("V3" in e["reasons"] for e in union),
+                            "rule_only_windows": sum("V3" not in e["reasons"] for e in union)}
     return result, boards

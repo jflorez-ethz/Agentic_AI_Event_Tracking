@@ -7,7 +7,8 @@ One image of exactly 1440 x 1080 for one sent filter Window:
     row 4    the whole frame, downscaled to fit 480 x 270, at the same three instants
 
 Regions, in order, without duplicates:
-  0. the caller's focus cells (`focus_cells`: the cells of a rule candidate, R1 or R2), in the given order; a window
+  0. the caller's focus cells (`focus_cells`: the cells of a rule candidate, R1 or R2, as cell numbers, or as
+     (cell, reason) pairs, e.g. the hybrid path's roles "R1", "person", "object"), in the given order; a window
      V3 did not send (a person who stopped, an object left) has no motion of its own, and these cells are then the
      only regions;
   1. cells of a persistent change (the window's `changed_cells` >= change_threshold), largest first, when the window
@@ -24,6 +25,11 @@ the overview still shows the scene.
 The caller provides `frame_at(t_us)`, returning the native frame (H x W x 3 uint8, or H x W grey) nearest t_us; the
 composer reads nothing else, so the same window and frames always give the same pixels and the same JPEG bytes.
 The board carries an opaque id (no camera name); the mapping stays in the metadata returned beside it.
+
+Zoom rows are labelled R1-R3 by default (the boards of the first two Gemini batches); the hybrid path names them
+Z1-Z3 (`zoom_prefix="Z"`), since R1 and R2 also name rules. Each region's metadata lists the grid cells the zoom
+covers (`cells`: cells with at least COVER_MIN of their area inside the zoom, the region's own cell always included,
+most covered first), so that a finding on a zoom can be placed on the grid.
 """
 from __future__ import annotations
 
@@ -39,6 +45,7 @@ MAX_OVERLAP = 0.30  # a region sharing more than this share of its area with a c
 EMPTY = 64  # grey level of an empty tile and of padding
 DIFF = 12  # V3's diff_threshold, for centring a region on moving pixels
 STEP_US = 200_000
+COVER_MIN = 0.25  # a zoom covers a cell when it holds at least this share of the cell's area
 
 
 def _get(w, name, default=None):
@@ -66,7 +73,11 @@ def candidate_cells(w, change_threshold: float = 0.032, focus_cells=()) -> list[
                 seen.add(c)
                 out.append((c, why))
 
-    add(focus_cells, "candidate")
+    for f in focus_cells:
+        if isinstance(f, (tuple, list)):
+            add([f[0]], f[1])
+        else:
+            add([f], "candidate")
     changed = _get(w, "changed_cells") or []
     if "still_change" in (_get(w, "reasons") or []):
         add(sorted((c for c, v in enumerate(changed) if v >= change_threshold), key=lambda c: (-changed[c], c)),
@@ -108,6 +119,20 @@ def region_for(cell, frames, size, grid: int = 4) -> tuple[int, int, int, int]:
     return rx, ry, rx + w, ry + h
 
 
+def covered_cells(box, cell, size, grid: int = 4) -> list[int]:
+    """Cells holding at least COVER_MIN of their area inside box, most covered first; `cell` (the region's own) is
+    always first."""
+    cover = []
+    for c in range(grid * grid):
+        x0, y0, x1, y1 = _cell_box(c, size, grid)
+        ix = max(0.0, min(box[2], x1) - max(box[0], x0))
+        iy = max(0.0, min(box[3], y1) - max(box[1], y0))
+        share = ix * iy / ((x1 - x0) * (y1 - y0))
+        if share >= COVER_MIN or c == cell:
+            cover.append((c != cell, -round(share, 6), c))
+    return [c for _, _, c in sorted(cover)]
+
+
 def overlap(a, b) -> float:
     """Shared area of boxes a and b as a share of the smaller box's area."""
     ix = max(0, min(a[2], b[2]) - max(a[0], b[0]))
@@ -145,7 +170,7 @@ def opaque_id(camera: str, window_start_us: int, salt: str = "") -> str:
 
 
 def compose(w, frame_at, *, camera: str, change_threshold: float = 0.032, grid: int = 4, salt: str = "",
-            focus_cells=()):
+            focus_cells=(), zoom_prefix: str = "R"):
     """Returns (board: 1080 x 1440 x 3 uint8 RGB, metadata dict). See the module docstring."""
     times = instants(w)
     frames = [_rgb(np.asarray(frame_at(t))) for t in times]
@@ -168,7 +193,7 @@ def compose(w, frame_at, *, camera: str, change_threshold: float = 0.032, grid: 
                     continue
                 x0, y0, x1, y1 = regions[row][0]
                 tile = _fit(f[y0:y1, x0:x1], TILE_W, TILE_H)
-                name = f"R{row + 1}"
+                name = f"{zoom_prefix}{row + 1}"
             else:
                 tile = _fit(f, TILE_W, TILE_H)
                 name = "V"
@@ -176,7 +201,8 @@ def compose(w, frame_at, *, camera: str, change_threshold: float = 0.032, grid: 
             board[row * TILE_H:(row + 1) * TILE_H, col * TILE_W:(col + 1) * TILE_W] = tile
     meta = {"id": opaque_id(camera, _get(w, "start_us"), salt), "camera": camera, "window": _get(w, "index"),
             "instants_us": times, "frame_size": [W, H],
-            "regions": [{"name": f"R{i + 1}", "box_source_px": list(b), "cell": c, "why": why}
+            "regions": [{"name": f"{zoom_prefix}{i + 1}", "box_source_px": list(b), "cell": c, "why": why,
+                         "cells": covered_cells(b, c, (W, H), grid)}
                         for i, (b, c, why) in enumerate(regions)],
             "fallback_peak_cells": any(why == "peak" for _, _, why in regions)}
     return board, meta

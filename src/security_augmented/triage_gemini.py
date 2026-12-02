@@ -1,4 +1,6 @@
-"""Demo path to Gemini for triage: only rule candidates are sent, one board each. Nothing is sent without an
+"""Demo path to Gemini for triage (batches 1 and 2, questions v1 and v2): only rule candidates are sent, one board
+each. Kept to reproduce those batches; version 1 uses the hybrid path instead (hybrid.py: one call per window, question
+v3, a list of findings). Nothing is sent without an
 explicitly authorized client (the same rule as gemini.GeminiAdapter.from_env).
 
 Which boards go to Gemini, from one chain result (chain.run):

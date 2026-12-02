@@ -152,3 +152,44 @@ def test_r2_confirmation_drops_r2_candidates_without_a_person():
     nobody, _ = run(analysis(), DURATION, native, ChainConfig(camera="CAM", filter=V3, source_size=(W, H), r2_confirm=True),
                     detector=lambda image: [])
     assert nobody["triage"] == [] and nobody["rejected"] and all(r["rule"] == "R2" for r in nobody["rejected"])
+
+
+# ---------- hybrid path (ARCHITECTURE.md version 1, step 1) ----------
+
+def test_hybrid_chain_sends_every_v3_window_and_every_rule_window_once_with_z_zooms():
+    from security_augmented.hybrid import plan
+    a, boards_a = run(analysis(), DURATION, native, ChainConfig(camera="CAM", filter=V3, source_size=(W, H), zone=ZONE,
+                                                                r1_confirm=True, hybrid=True), detector=BrightBlob("car"))
+    b, boards_b = run(analysis(), DURATION, native, ChainConfig(camera="CAM", filter=V3, source_size=(W, H), zone=ZONE,
+                                                                r1_confirm=True, hybrid=True), detector=BrightBlob("car"))
+    assert a == b and boards_a == boards_b  # two replays identical
+    h = a["hybrid"]
+    sent = {x["window"] for x in a["windows_sent"]}
+    assert h["v3_windows"] == len(sent) and {e["window"] for e in h["windows"]} >= sent
+    # The detector saw a car, not a person: R1 pieces are turned down, yet their windows go, with the R1 role.
+    r1_windows = {e["window"] for e in h["windows"] if "R1" in e["reasons"]}
+    assert r1_windows and all(p["rejected"] for e in h["windows"] for p in e["pieces"] if p["role"] == "R1")
+    assert [i for i in a["incidents"] if i["cls"] == INTRUSION] == []  # no pre-alert without a person
+    # R2 pieces without a person wait for the object automaton (step 2): not sent, counted.
+    assert h["object_pending"] and h["r2_unchecked"] == []
+    calls = plan(a)
+    assert len({c.key for c in calls}) == len(calls) == len(h["windows"])
+    for e in h["windows"]:
+        assert e["board"] in boards_a and all(r["name"].startswith("Z") for r in e["regions"])
+    first_r1 = next(e for e in h["windows"] if "R1" in e["reasons"])
+    assert first_r1["regions"][0]["why"] == "R1"  # the R1 piece gets the first zoom
+    assert any("FORBIDDEN ZONE" in c.question for c in calls if "R1" in c.reasons)
+
+
+def test_hybrid_chain_routes_r2_by_the_detector():
+    res, _ = run(analysis(), DURATION, native, ChainConfig(camera="CAM", filter=V3, source_size=(W, H), hybrid=True),
+                 detector=BrightBlob("person"))
+    roles = {p["role"] for e in res["hybrid"]["windows"] for p in e["pieces"]}
+    assert roles == {"person"} and res["r2_mode"] == "triage" and res["incidents"] == []
+    person = next(e for e in res["hybrid"]["windows"] if "person" in e["reasons"])
+    assert person["regions"][0]["why"] == "person"
+
+
+def test_object_candidates_need_the_hybrid_path():
+    with pytest.raises(ValueError):
+        run(analysis(), DURATION, native, ChainConfig(camera="CAM", filter=V3, source_size=(W, H)), objects={3: [[5]]})

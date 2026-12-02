@@ -1,6 +1,6 @@
 # Journal du projet — filtre de coût, règles et chemin Gemini
 
-Mis à jour le 2 décembre 2026, après l'application de la revue (`e706dd3`) à ARCHITECTURE.md.
+Mis à jour le 2 décembre 2026, après l'étape 1 du plan (chemin hybride, à blanc).
 
 À lire en premier dans toute nouvelle session : Fable, Opus, Astra ou un coéquipier.
 
@@ -61,7 +61,8 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 | 02/12 | `9f9900c` | **Second lot Gemini analysé** | **11 sur 18** (11 sur 12 sur les planches valides), 0,03449 $ ; G299 avec toutes les fenêtres V3 : 336 appels par heure | GEMINI_TESTS.md |
 | 02/12 | après `9f9900c` | **ARCHITECTURE.md réécrit pour la version 1** (chemin hybride), sans changement de code | Réflexion de Gemini : 216 des 251 jetons de sortie, 44 % du coût d'un appel ; sans elle, G341 passerait de 85 % à 48 % de l'opérateur en 2027 [C]. Le tableau marque cinq étapes indispensables | ARCHITECTURE.md |
 | 02/12 | `e706dd3` | **Revue de la V1** : comptes vérifiés, objets réintégrés, plan pour sept classes, CHAD et nuit | G299/G341 en janvier : marge de 2,28/1,71 relectures par heure à 20 s, avant autres frais. Aucun nouvel appel. | ARCHITECTURE_V1_CRITIQUE.md |
-| 02/12 | après `e706dd3` | **ARCHITECTURE.md, seconde rédaction : toute la revue appliquée**, sans changement de code ni appel | Un appel par fenêtre, question composée v3 à 0–3 constats ; fusion par ancre fixe, écart < 60 s ; délai compté du début observable à l'affichage ; automate objet (60 s d'absence, 12 questions/h) ; six étapes indispensables datées du 4 au 11 décembre | ARCHITECTURE.md |
+| 02/12 | `20ae1be` | **ARCHITECTURE.md, seconde rédaction : toute la revue appliquée**, sans changement de code ni appel | Un appel par fenêtre, question composée v3 à 0–3 constats ; fusion par ancre fixe, écart < 60 s ; délai compté du début observable à l'affichage ; automate objet (60 s d'absence, 12 questions/h) ; six étapes indispensables datées du 4 au 11 décembre | ARCHITECTURE.md |
+| 02/12 | après `20ae1be` | **Étape 1 : chemin hybride**, à blanc, faux client, aucun appel | G509 (zone de démo) : 21 fenêtres V3, 0 réclamée par une règle seule, 21 appels. G299 : 112 fenêtres V3, 0 réclamée par une règle seule, 112 appels, dont 31 avec un candidat personne. Clés uniques ; deux exécutions et deux rejeux identiques ; 0 appel après redémarrage. Pré-alerte de G509 à 190 s, intacte après une réponse vide, tardive ou invalide | `hybrid_dry_run.json` |
 
 ---
 
@@ -114,7 +115,7 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 
 ## 5. État actuel (2 décembre 2026)
 
-**Construit et testé** (455 tests passent ; suite complète en 14 à 15 minutes) :
+**Construit et testé** (483 tests passent ; suite complète en 18 minutes environ) :
 - `activity_filter.py` : V3, figé, avec signaux par cellule.
 - `stillness.py` : signal d'immobilité de R2.
 - `incidents.py` :
@@ -161,7 +162,22 @@ Par type sur les deux lots : intrusion 8 sur 9, rien à signaler 8 sur 9, chute 
 - Feuille d'étiquetage à l'aveugle dans `data/chad/labels/chad_label_sheet.csv` (134 lignes, ordre aléatoire) : **vide, à remplir par l'équipe.**
 - Plan d'évaluation figé dans `chad_eval_plan.json`.
 
-**Pas construit :** chemin hybride (union par fenêtre, question v3, schéma à constats, matrice constat × route), automate objet, fusion d'intrusion par zone, horodatages d'incident, écran opérateur, métriques d'incident (I4). Le budget de vérification (I6) est abandonné : il reste un compteur d'appels et un plafond de 12 questions objet par caméra-heure [E].
+**Construit à l'étape 1** (`hybrid.py`, `incidents.py`, `planche.py`, `chain.py` ; tests `test_hybrid.py`, `test_chain.py`) :
+- union des raisons par fenêtre (V3, R1, personne immobile, objet) ; clé d'appel (caméra, session, début de fenêtre, version) ; un appel par clé, y compris après redémarrage (`CallJournal`) ;
+- zooms Z1–Z3 dans l'ordre R1, personne, objet, puis cellules de V3 ; cellules couvertes par chaque zoom ;
+- question v3 composée, base commune et une clause par zoom signalé ; réponse en liste de 0 à 3 constats, schéma propre à chaque appel ;
+- matrice constat × route de la section 4.4 ; le détecteur retarde une intrusion sans jamais la supprimer (morceau écarté : la fenêtre part avec la clause R1 ; sans réponse valide, intrusion ouverte « unverified ») ;
+- fusion par ancre fixe, même classe, écart strictement inférieur à 60 s ; ancre de l'intrusion = composante de la zone interdite (**corrige** la fusion de toutes les intrusions d'une caméra) ; plein cadre à part ; règles après acquittement (tardif, persistant sous 120 s, puis nouvel incident lié) ;
+- horodatages de la section 6.2 par incident et par pièce ; notifications (pré-alerte, alerte, mise à jour, étiquette) ;
+- file d'envoi par priorité, délai de 15 s, une reprise pour les seules fenêtres à candidat, péremption à 20 s, mode dégradé, compteurs.
+
+**Ce que l'étape 1 n'établit pas :** la question v3 n'a jamais été envoyée ; aucun candidat objet n'est encore produit (étape 2) et l'image « avant » n'existe pas ; `displayed_us` et `card_opened_us` attendent l'écran (étape 4) ; le rejeu en temps réel causal (6.3) n'est pas encore branché sur la vidéo.
+
+**Constaté à blanc :** sur les 20 minutes, aucune fenêtre n'est réclamée par une règle seule : tous les candidats tombent dans des fenêtres que V3 envoie déjà. Sur G299, 2 morceaux personne n'ont pas de zoom (« non montrés ») ; 14 morceaux R2 sans personne attendent l'automate objet (4 sur G509).
+
+**Sortie de `arch_chain_demo_zone_G509_r1_confirm.json` régénérée :** deux planches diffèrent du fichier commité (`553df87`). Le code de `20ae1be` produit exactement la même sortie que le nouveau : l'écart date de `93b4117` (planche pour chaque candidat), pas de l'étape 1. La pré-alerte reste à 190 s.
+
+**Pas construit :** automate objet, écran opérateur, métriques d'incident (I4). Le budget de vérification (I6) est abandonné : il reste un compteur d'appels et un plafond de 12 questions objet par caméra-heure [E].
 
 **Architecture de référence :** ARCHITECTURE.md, seconde rédaction du 2 décembre, qui applique toute la revue [ARCHITECTURE_V1_CRITIQUE.md](ARCHITECTURE_V1_CRITIQUE.md). La première rédaction est dans `113ab57`.
 - **Jamais envoyé :** la question v3 et la réponse à plusieurs constats. Un seul des 28 appels passés utilisait la question des fenêtres ordinaires.
@@ -231,7 +247,7 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, section 13.
 
 | # | Étape indispensable | Responsables | Date limite |
 |---|---|---|---|
-| 1 | **Chemin hybride** : union par fenêtre, question v3, schéma à constats, matrice, fusion, horodatages, mode dégradé | Opus, avec Chris et Joshua | ven. 4 déc. |
+| 1 | ~~Chemin hybride~~ **fait à blanc** (`hybrid_dry_run.json`) | Opus, avec Chris et Joshua | ven. 4 déc. |
 | 4 | **Écran opérateur minimal**, avec ses horloges | Joshua | sam. 5 déc. |
 | 2 | **Branche objet** : automate, image « avant », compteur, validation sur séquences longues | Chris avec Opus ; Roy, Julian | dim. 6 déc. |
 | 3 | **Lot 3** (environ 160 appels ; 0,30 $ en moyenne, 0,93 $ prudent) : attendus figés, puis envoi | Julian, Chris ; Christian tape `send` | manifeste sam. 5 ; envoi et analyse lun. 7 déc. |
@@ -259,7 +275,8 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, section 13.
 | `person_detect.py` | RF-DETR Nano, chargé au premier usage |
 | `planche.py` | Planche de 1440×1080 : 3 régions natives et la vue d'ensemble, à 3 instants |
 | `chain.py` | Chaîne complète : V3, immobilité, règles, planches ; options de confirmation, `compose_boards` |
-| `triage_gemini.py` | Choix des appels, questions v1 et v2, schéma, coûts, `GeminiTriage` (autorisation exigée), `apply_answers` |
+| `triage_gemini.py` | Chemin des lots 1 et 2 : choix des appels, questions v1 et v2, schéma, coûts, `GeminiTriage` (autorisation exigée), `apply_answers` |
+| `hybrid.py` | Chemin hybride (version 1) : union par fenêtre, clé, zooms, question v3, schéma à constats, matrice, rejeu, journal des clés, mode dégradé, `HybridGemini` (autorisation exigée) |
 | `gemini.py` | Adaptateur Gemini d'origine de l'application (premier regard vidéo) |
 
 ### Scripts (`experiments/cv_filter/`)
@@ -277,6 +294,7 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, section 13.
 | `caviar_reach.py` | Événements CAVIAR transmis ou non à Gemini |
 | `gemini_first_calls.py` | Premier lot, 10 planches (envoie après `send`) |
 | `gemini_second_batch.py` | Second lot, 18 planches difficiles (`--prepare`, puis envoi après `send`, empreintes vérifiées) |
+| `hybrid_dry_run.py` | Acceptation de l'étape 1 : chemin hybride sur 20 min de G509 et de G299, faux client, rien n'est envoyé |
 | `chad_*.py` | CHAD : chargeur restreint, inspection, candidats, index du zip distant, téléchargement vérifié, feuille d'étiquetage, identifiants dessinés sur l'image |
 
 ### Documents (`experiments/cv_filter/`)
@@ -316,8 +334,10 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, section 13.
 **Environnement :** `uv sync --all-extras`. Sans `--all-extras`, uv retire `langgraph`, dont l'extra `graph` et ses tests ont besoin. Python et outils sont dans `.venv/`.
 
 **Tests :**
-- `.venv/bin/python -m pytest -q` : 455 tests, environ 15 minutes.
+- `.venv/bin/python -m pytest -q` : 483 tests, environ 18 minutes.
 - `.venv/bin/python experiments/cv_filter/i1_check.py` : doit afficher « OK » pour G326, G421 et G424.
+
+**Chemin hybride à blanc :** `.venv/bin/python experiments/cv_filter/hybrid_dry_run.py` (environ 25 minutes ; faux client).
 
 **Chaîne :**
 - `.venv/bin/python experiments/cv_filter/arch_chain.py` : configuration validée.
