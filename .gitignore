@@ -23,3 +23,6 @@ data/chad/
 
 # Old virtual environment kept during the uv migration (never committed)
 .venv-backup/
+
+# Boards prepared for Gemini test batches (MEVA and CAVIAR frames; never committed)
+data/gemini_batches/

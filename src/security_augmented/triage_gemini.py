@@ -8,8 +8,10 @@ Which boards go to Gemini, from one chain result (chain.run):
   R2   one call per sent window that carries at least one R2 triage-queue item, on that window's board.
 Every other sent window stays local.
 
-Each call: the board JPEG (one image, inline) and a fixed question; the answer is constrained to JSON
-{"verdict": INTRUSION | PERSON_DOWN | NOTHING, "region": R1 | R2 | R3 | V | none, "reason": "..."}.
+Each call: the board JPEG (one image, inline) and the question for the rule that flagged it (question_for, v2);
+the answer is constrained to JSON {"verdict": INTRUSION | PERSON_DOWN | OBJECT_LEFT | FIGHT | NOTHING,
+"region": R1 | R2 | R3 | V | none, "reason": "..."}. Answers are recorded on incidents as labels only (apply_answers):
+Gemini never withdraws a pre-alert.
 
 Cost (estimate_cost) follows the critique's accounting (ARCHITECTURE_CRITIQUE.md): per call, input tokens x input
 price + (visible + thinking output tokens) x output price; Gemini 3 bills an image at a fixed 1,120 tokens at the
@@ -23,17 +25,50 @@ import os
 import time
 from dataclasses import dataclass, field
 
-QUESTION = ("This is a composite surveillance image. Rows R1 to R3 are zooms on the places where something moved, at "
-            "three instants t1, t2, t3 (columns); row V is the whole scene at the same instants. The zoomed places were "
-            "flagged by a rule: a forbidden zone, or something that stayed still. Is there a person in the flagged "
-            "zone, a person lying on the ground, or nothing abnormal? Answer with the JSON schema only; 'region' is "
-            "where you see it, 'reason' one short sentence about what is visible.")
-VERDICTS = ("INTRUSION", "PERSON_DOWN", "NOTHING")
+# v1: the question of the first batch (gemini_first_calls.json, 1 December 2026), kept as sent.
+QUESTION_V1 = ("This is a composite surveillance image. Rows R1 to R3 are zooms on the places where something moved, "
+               "at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants. The zoomed places "
+               "were flagged by a rule: a forbidden zone, or something that stayed still. Is there a person in the "
+               "flagged zone, a person lying on the ground, or nothing abnormal? Answer with the JSON schema only; "
+               "'region' is where you see it, 'reason' one short sentence about what is visible.")
+VERDICTS_V1 = ("INTRUSION", "PERSON_DOWN", "NOTHING")
+
+# v2 (2 December 2026): the first batch missed two people walking up a forbidden staircase (G509 w68: "People are
+# walking normally... NOTHING"). v1 did not say which rule flagged the zooms and asked about "anything abnormal", so
+# normal-looking walking read as nothing. v2 states the rule and what each answer means for it.
+PROMPT_VERSION = "v2"
+LAYOUT = ("This is a composite surveillance image. Rows R1 to R3 are zooms at full resolution on the flagged places, "
+          "at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles "
+          "mean no zoom. ")
+RULE_CONTEXT = {
+    "R1": ("The zoomed places are a FORBIDDEN ZONE. Any person visible in a zoom at any instant is an INTRUSION, "
+           "whatever their number, size, distance, direction or behaviour: people walking normally, passing through "
+           "or far away are intruders too. Answer PERSON_DOWN instead only if that person is lying on the ground. "
+           "Answer NOTHING only if no person is visible in the zooms."),
+    "R2": ("Something stayed still in the zoomed places for at least 30 seconds. Answer PERSON_DOWN if a person is "
+           "lying or collapsed on the ground, OBJECT_LEFT if an object (bag, box, package) is left there with no one "
+           "attending it, and NOTHING if it is background, furniture, a parked vehicle, or people standing, walking, "
+           "or sitting on a seat or bench."),
+    "V3": ("Something moved in the zoomed places; no forbidden zone is defined here. Answer FIGHT if people are "
+           "hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the "
+           "ground, OBJECT_LEFT if an object is left with no one attending it, and NOTHING otherwise."),
+}
+ENDING = (" Judge only what is visible. Answer with the JSON schema only: 'verdict', 'region' (the zoom or V where you "
+          "see it, or none), and 'reason', one short sentence about what is visible.")
+VERDICTS = ("INTRUSION", "PERSON_DOWN", "OBJECT_LEFT", "FIGHT", "NOTHING")
 REGIONS = ("R1", "R2", "R3", "V", "none")
 SCHEMA = {"type": "object", "additionalProperties": False, "required": ["verdict", "region", "reason"],
           "properties": {"verdict": {"type": "string", "enum": list(VERDICTS)},
                          "region": {"type": "string", "enum": list(REGIONS)},
                          "reason": {"type": "string"}}}
+
+
+def question_for(rule: str) -> str:
+    """The v2 question for a board flagged by `rule` ('R1', 'R2' or 'V3')."""
+    return LAYOUT + RULE_CONTEXT[rule] + ENDING
+
+
+QUESTION = question_for("R1")  # the longest variant, used for the token estimate
 
 IMAGE_TOKENS = 1120  # Gemini 3, default (high) media resolution, per image
 PRICES = {  # USD per million tokens (input, output incl. thinking), recorded 2026-11-28 (ARCHITECTURE_CRITIQUE.md)
@@ -119,6 +154,15 @@ def max_cost(n_calls: int, model: str = DEFAULT_MODEL, period: str = "2026", *, 
     return n_calls * (n_in * price_in + max_output_tokens * price_out) / 1e6
 
 
+def apply_answers(registry, answers) -> None:
+    """Record Gemini's answers on the incidents as labels only (incidents.Registry.label): an R1 answer INTRUSION
+    labels the incident 'confirmed', any other 'not_confirmed'. A label never closes an incident and never touches
+    its pre-alert: the operator already has it, and only the operator closes it (ARCHITECTURE.md, D5)."""
+    for a in answers:
+        if a.get("incident") and "verdict" in a:
+            registry.label(a["incident"], "confirmed" if a["verdict"] == "INTRUSION" else "not_confirmed")
+
+
 class GeminiTriage:
     """Sends planned calls. Built from an injected client (tests) or from the environment with authorization."""
 
@@ -140,7 +184,7 @@ class GeminiTriage:
 
     def ask(self, call: TriageCall, jpeg: bytes) -> dict:
         """One request: the board and the question. Returns the parsed answer with usage and latency."""
-        contents = [{"role": "user", "parts": [{"text": QUESTION},
+        contents = [{"role": "user", "parts": [{"text": question_for(call.rule)},
                                                {"inline_data": {"mime_type": "image/jpeg", "data": jpeg}}]}]
         start = time.monotonic()
         response = self.client.models.generate_content(model=self.model, contents=contents, config=self.config)
@@ -152,6 +196,7 @@ class GeminiTriage:
             raise ValueError(f"unexpected answer: {response.text[:200]}")
         return {**data, "camera": call.camera, "window": call.window, "rule": call.rule, "incident": call.incident,
                 "model": self.model, "model_version": getattr(response, "model_version", None), "latency_ms": latency_ms,
+                "prompt_version": PROMPT_VERSION,
                 "usage": {k: v for k in ("prompt_token_count", "candidates_token_count", "thoughts_token_count",
                                          "total_token_count") if type(v := getattr(usage, k, None)) is int}}
 

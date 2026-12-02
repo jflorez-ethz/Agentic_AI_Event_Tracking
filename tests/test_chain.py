@@ -103,7 +103,7 @@ def test_r1_confirmed_by_a_detected_person_opens_the_incident_with_the_detection
     (inc,) = [i for i in res["incidents"] if i["cls"] == INTRUSION]
     note = inc["evidence"][0]["confirmation"]
     assert note["person"] and note["detector"] == "stub" and note["confidence"] == 0.9 and det.calls >= 1
-    assert inc["pre_alert_at_us"] is not None and res["r1_rejected"] == []
+    assert inc["pre_alert_at_us"] is not None and res["rejected"] == []
 
 
 def test_r1_without_a_person_opens_nothing_and_is_kept_as_rejected():
@@ -111,8 +111,8 @@ def test_r1_without_a_person_opens_nothing_and_is_kept_as_rejected():
         res, _ = run(analysis(), DURATION, native, ChainConfig(camera="CAM", filter=V3, source_size=(W, H), zone=ZONE,
                                                                r1_confirm=True), detector=det)
         assert [i for i in res["incidents"] if i["cls"] == INTRUSION] == []
-        assert res["r1_rejected"] and all(not r["confirmation"]["person"] for r in res["r1_rejected"])
-        assert all(len(r["confirmation"]["checked_us"]) == 3 for r in res["r1_rejected"])  # peak, first, last
+        assert res["rejected"] and all(not r["confirmation"]["person"] for r in res["rejected"])
+        assert all(len(r["confirmation"]["checked_us"]) == 3 for r in res["rejected"])  # peak, first, last
 
 
 def test_confirmation_is_off_by_default():
@@ -140,3 +140,15 @@ def test_an_r2_candidate_in_a_window_v3_did_not_send_gets_its_own_board():
         cells = {c for t in res["triage"] if t["window"] == k for c in t["cells"]}
         assert entry["why"] == "candidate" and entry["regions"][0]["cell"] in cells
         assert entry["regions"][0]["why"] == "candidate"
+
+
+def test_r2_confirmation_drops_r2_candidates_without_a_person():
+    """Demo path: an R2 candidate reaches Gemini only if the detector finds a person in its cells."""
+    base, _ = chain()
+    assert base["triage"]
+    found, _ = run(analysis(), DURATION, native, ChainConfig(camera="CAM", filter=V3, source_size=(W, H), r2_confirm=True),
+                   detector=BrightBlob("person"))
+    assert found["triage"] and all(t["rule"] == "R2" for t in found["triage"])
+    nobody, _ = run(analysis(), DURATION, native, ChainConfig(camera="CAM", filter=V3, source_size=(W, H), r2_confirm=True),
+                    detector=lambda image: [])
+    assert nobody["triage"] == [] and nobody["rejected"] and all(r["rule"] == "R2" for r in nobody["rejected"])

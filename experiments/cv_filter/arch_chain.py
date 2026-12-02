@@ -106,7 +106,7 @@ def summary(res):
             "r1_confirm": res["r1_confirm"],
             "r1_rejected": [{"window": r["window"], "cells": r["cells"], "checked_s": [t / US for t in
                                                                                         r["confirmation"]["checked_us"]]}
-                            for r in res["r1_rejected"]]}
+                            for r in res["rejected"] if r["rule"] == "R1"]}
 
 
 def main(demo_zone=False, cameras=None, r1_confirm=False):

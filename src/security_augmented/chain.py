@@ -36,10 +36,11 @@ class ChainConfig:
     jpeg_quality: int = 90
     r1_confirm: bool = False  # off: the validated behaviour (R1 alerts on motion in a forbidden cell)
     r1_threshold: float = 0.3
+    r2_confirm: bool = False  # off by default; on: an R2 piece needs a detected person, else it is dropped
     compose_boards: bool = True  # False: windows, incidents and queues only (counting calls without decoding frames)
 
 
-def make_r1_confirm(frame_at, detector, threshold: float = 0.3):
+def make_person_confirm(frame_at, detector, threshold: float = 0.3):
     """(window, piece) -> {"person", "t_us", "confidence", "detector", "checked_us"}."""
     def confirm(w, piece):
         first, peak, last = instants(w)
@@ -62,6 +63,9 @@ def make_r1_confirm(frame_at, detector, threshold: float = 0.3):
     return confirm
 
 
+make_r1_confirm = make_person_confirm  # the name used before R2 had the same check
+
+
 def run(frames, duration_us: int, frame_at, cfg: ChainConfig, detector=None):
     """frames: iterable of (time_us, grey analysis frame) in display order; frame_at(t_us): native frame for boards.
     detector: used only with cfg.r1_confirm (default RF-DETR Nano). Returns (result dict, {board name: JPEG bytes})."""
@@ -75,13 +79,14 @@ def run(frames, duration_us: int, frame_at, cfg: ChainConfig, detector=None):
     reports = still_windows(shares, times, duration_us, cfg.still)
     mode = cfg.r2_mode or (cfg.zone.r2_mode if cfg.zone else "triage")
     confirm = None
-    if cfg.r1_confirm:
+    if cfg.r1_confirm or cfg.r2_confirm:
         if detector is None:
             from .person_detect import NanoDetector
             detector = NanoDetector()
-        confirm = make_r1_confirm(frame_at, detector, cfg.r1_threshold)
+        confirm = make_person_confirm(frame_at, detector, cfg.r1_threshold)
     reg, events = process(ws, cfg.camera, zone=cfg.zone, clock_start_s=cfg.clock_start_s, still=reports, r2_mode=mode,
-                          r1_confirm=confirm)
+                          r1_confirm=confirm if cfg.r1_confirm else None,
+                          r2_confirm=confirm if cfg.r2_confirm else None)
     # Boards: every window V3 sent, and every window that carries a rule candidate (R2 triage item, R1 or R2
     # incident evidence). A candidate can sit in a window V3 did not send: a person who stopped makes no motion, which
     # is exactly what R2 is for. Its board is centred on the candidate's cells (focus), so the triage path always has
@@ -117,6 +122,6 @@ def run(frames, duration_us: int, frame_at, cfg: ChainConfig, detector=None):
               "windows": len(ws), "windows_sent": sent, "boards_by_window": by_window,
               "incidents": [{**asdict(i), "rules": sorted({e["rule"] for e in i.evidence})} for i in reg.incidents],
               "triage": reg.triage,
-              "r1_confirm": cfg.r1_confirm, "r1_rejected": reg.rejected,
+              "r1_confirm": cfg.r1_confirm, "r2_confirm": cfg.r2_confirm, "rejected": reg.rejected,
               "events": [list(e) for e in events]}
     return result, boards

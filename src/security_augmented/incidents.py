@@ -238,12 +238,14 @@ class Registry:
 
 def process(ws, camera: str, *, zone: Zone | None = None, clock_start_s: float = 0.0, still: dict | None = None,
             r2_mode: str | None = None, registry: Registry | None = None,
-            r1_confirm=None) -> tuple[Registry, list[tuple]]:
+            r1_confirm=None, r2_confirm=None) -> tuple[Registry, list[tuple]]:
     """Feed windows in order through R1, R2 and the registry. still: window index -> cells from
     stillness.still_windows. r2_mode: "alert" or "triage"; None takes the zone's mode, and "triage" without a zone.
     Every candidate is split into pieces of <= 4 cells. r1_confirm (optional, default None = no confirmation, the
     validated behaviour): a callable (window, piece) -> dict with a boolean "person"; an R1 piece without a person
-    opens no incident and raises no pre-alert, it is kept in registry.rejected. Returns the registry and the events
+    opens no incident and raises no pre-alert, it is kept in registry.rejected. r2_confirm (optional, default None):
+    the same check for R2 pieces, before they are queued or open an incident (a still object without a person is then
+    dropped too). Returns the registry and the events
     [(window index, "opened" | "merged" | "triage" | "rejected", incident id or None, class)]."""
     reg = registry or Registry(grid=zone.grid if zone else 4)
     mode = r2_mode or (zone.r2_mode if zone else "triage")
@@ -255,19 +257,20 @@ def process(ws, camera: str, *, zone: Zone | None = None, clock_start_s: float =
         for c in rules(w, camera, zone=zone, clock_start_s=clock_start_s, still_cells=still.get(_get(w, "index"), ())):
             for cells in pieces(c.cells, reg.grid):
                 piece = Candidate(c.cls, c.camera, cells, c.start_us, c.end_us, c.rule, c.window)
-                if c.rule == "R2" and mode == "triage":
-                    reg.queue(piece)
-                    events.append((c.window, "triage", None, c.cls))
-                    continue
+                confirm = r1_confirm if c.rule == "R1" else r2_confirm if c.rule == "R2" else None
                 note = None
-                if c.rule == "R1" and r1_confirm is not None:
-                    note = r1_confirm(w, piece)
+                if confirm is not None:
+                    note = confirm(w, piece)
                     if not note.get("person"):
                         reg.rejected.append({"camera": piece.camera, "cls": piece.cls, "cells": list(piece.cells),
                                              "window": piece.window, "start_us": piece.start_us,
                                              "end_us": piece.end_us, "rule": piece.rule, "confirmation": note})
                         events.append((c.window, "rejected", None, c.cls))
                         continue
+                if c.rule == "R2" and mode == "triage":
+                    reg.queue(piece)
+                    events.append((c.window, "triage", None, c.cls))
+                    continue
                 kind, inc = reg.add(piece, note)
                 events.append((c.window, kind, inc.id, inc.cls))
     return reg, events

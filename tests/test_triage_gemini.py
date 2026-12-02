@@ -98,3 +98,33 @@ def test_select_calls_caps_at_10_r1_first_alternating_cameras():
     assert [(c.camera, c.window, c.rule) for c in picked[:5]] == [("A", 0, "R1"), ("A", 1, "R1"), ("A", 2, "R1"),
                                                                     ("A", 3, "R2"), ("B", 0, "R2")]
     assert select_calls({"A": a}, max_calls=2) == a[:2]
+
+
+# ---------- Gemini never withdraws a pre-alert; v2 questions per rule ----------
+
+def test_a_nothing_from_gemini_on_an_r1_incident_keeps_the_pre_alert_and_the_incident_open():
+    from security_augmented.incidents import INTRUSION, Candidate, Registry
+    from security_augmented.triage_gemini import apply_answers
+    reg = Registry()
+    _, inc = reg.add(Candidate(INTRUSION, "G509", [9], 680_000_000, 690_000_000, "R1", 68),
+                     {"person": True, "confidence": 0.9})
+    pre_alert = inc.pre_alert_at_us
+    assert pre_alert == 690_000_000  # sent to the operator when the window ended, before any Gemini call
+    apply_answers(reg, [{"incident": inc.id, "verdict": "NOTHING", "region": "none", "reason": "walking normally"}])
+    assert inc.state == "open" and inc.pre_alert_at_us == pre_alert and inc.verification == "not_confirmed"
+    assert reg.open() == [inc]
+    apply_answers(reg, [{"incident": inc.id, "verdict": "INTRUSION", "region": "R1", "reason": "two people"}])
+    assert inc.verification == "confirmed" and inc.state == "open"
+
+
+def test_each_call_gets_the_question_of_its_rule():
+    from security_augmented.triage_gemini import question_for
+    fake = FakeClient(json.dumps({"verdict": "NOTHING", "region": "none", "reason": "Empty stairs."}))
+    triage = GeminiTriage(fake)
+    calls = plan_calls(result())
+    triage.run(calls, {c.board: b"x" for c in calls})
+    texts = [r["contents"][0]["parts"][0]["text"] for r in fake.requests]
+    assert texts == [question_for(c.rule) for c in calls] and texts[0] != texts[1]
+    r1 = question_for("R1")
+    assert "Any person visible in a zoom" in r1 and "walking normally" in r1 and "whatever their number" in r1
+    assert "OBJECT_LEFT" in question_for("R2") and "FIGHT" in question_for("V3")
