@@ -149,6 +149,8 @@ def run(frames, duration_us: int, frame_at, cfg: ChainConfig, detector=None, obj
             e["board"] = b["board"]
             if cfg.compose_boards:
                 e["board_sha256"], e["regions"] = b["board_sha256"], b["regions"]
+        result["clock_start_s"] = cfg.clock_start_s
         result["hybrid"] = {"windows": union, **side, "v3_windows": sum("V3" in e["reasons"] for e in union),
+                            "frame_size": list(cfg.source_size) if cfg.source_size else None,
                             "rule_only_windows": sum("V3" not in e["reasons"] for e in union)}
     return result, boards

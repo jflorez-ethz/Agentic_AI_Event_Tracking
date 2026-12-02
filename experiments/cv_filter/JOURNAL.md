@@ -1,6 +1,6 @@
 # Journal du projet — filtre de coût, règles et chemin Gemini
 
-Mis à jour le 2 décembre 2026, après la préparation du test de fumée v3 et le contrat d'alerte.
+Mis à jour le 2 décembre 2026, après la version 2 du contrat d'alerte.
 
 À lire en premier dans toute nouvelle session : Fable, Opus, Astra ou un coéquipier.
 
@@ -63,7 +63,8 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 | 02/12 | `e706dd3` | **Revue de la V1** : comptes vérifiés, objets réintégrés, plan pour sept classes, CHAD et nuit | G299/G341 en janvier : marge de 2,28/1,71 relectures par heure à 20 s, avant autres frais. Aucun nouvel appel. | ARCHITECTURE_V1_CRITIQUE.md |
 | 02/12 | `20ae1be` | **ARCHITECTURE.md, seconde rédaction : toute la revue appliquée**, sans changement de code ni appel | Un appel par fenêtre, question composée v3 à 0–3 constats ; fusion par ancre fixe, écart < 60 s ; délai compté du début observable à l'affichage ; automate objet (60 s d'absence, 12 questions/h) ; six étapes indispensables datées du 4 au 11 décembre | ARCHITECTURE.md |
 | 02/12 | `3e2eb26` | **Étape 1 : chemin hybride**, à blanc, faux client, aucun appel | G509 (zone de démo) : 21 fenêtres V3, 0 réclamée par une règle seule, 21 appels. G299 : 112 fenêtres V3, 0 réclamée par une règle seule, 112 appels, dont 31 avec un candidat personne. Clés uniques ; deux exécutions et deux rejeux identiques ; 0 appel après redémarrage. Pré-alerte de G509 à 190 s, intacte après une réponse vide, tardive ou invalide | `hybrid_dry_run.json` |
-| 02/12 | après `3e2eb26` | **Test de fumée de la question v3 préparé (non envoyé)** et **contrat d'alerte** pour l'écran | 5 planches par le vrai chemin hybride, attendus écrits en les regardant ; coût maximal 0,0295 $ (2026) ; essai à blanc : schéma valide 5 sur 5 avec le faux client. ALERT_FORMAT.md : champs produits aujourd'hui, exemple G509, 14 manques listés | `gemini_v3_smoke_cases.json`, ALERT_FORMAT.md |
+| 02/12 | `fb8e1d7` | **Test de fumée de la question v3 préparé (non envoyé)** et **contrat d'alerte** pour l'écran | 5 planches par le vrai chemin hybride, attendus écrits en les regardant ; coût maximal 0,0295 $ (2026) ; essai à blanc : schéma valide 5 sur 5 avec le faux client. ALERT_FORMAT.md : champs produits aujourd'hui, exemple G509, 14 manques listés | `gemini_v3_smoke_cases.json`, ALERT_FORMAT.md |
+| 02/12 | après `fb8e1d7` | **Contrat d'alerte, version 2** : manques comblés côté opérateur, aucun appel | Réponses de Gemini (classe, zoom, phrase, heure) sur chaque incident, intrusions R1 comprises ; état « fermé » distinct d'« acquitté » (`close` : nom, heure, motif) ; identifiant stable `G509-20180311-0001` ; heure murale ; planche à `data/boards/<caméra>/<sha256>.jpg` ; actions de l'opérateur rejouées au redémarrage. Sur les 14 manques : 9 corrigés, 2 en partie (délais cibles affichés mais non signés ; persistance des actions, sans boucle en direct), 3 renvoyés (image « avant » et objet non vérifié à l'étape 2 ; T0 vient de l'annotation) | ALERT_FORMAT.md, `alert_example_G509.json` |
 
 ---
 
@@ -116,7 +117,7 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 
 ## 5. État actuel (2 décembre 2026)
 
-**Construit et testé** (483 tests passent ; suite complète en 18 minutes environ) :
+**Construit et testé** (497 tests passent ; suite complète en 15 à 18 minutes) :
 - `activity_filter.py` : V3, figé, avec signaux par cellule.
 - `stillness.py` : signal d'immobilité de R2.
 - `incidents.py` :
@@ -190,7 +191,10 @@ Par type sur les deux lots : intrusion 8 sur 9, rien à signaler 8 sur 9, chute 
 
 Christian lance l'envoi (`GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini_v3_smoke.py`, puis `send`). Le script vérifie les empreintes des planches et des questions, le schéma de chaque réponse (0 à 3 constats, INTRUSION seulement avec une clause R1, zones présentes), puis enregistre réponses, jetons, coût et délai dans `gemini_v3_smoke.json`.
 
-**Contrat d'alerte :** [ALERT_FORMAT.md](ALERT_FORMAT.md). Manques principaux pour l'écran : image « avant » (étape 2) ; phrase et heure de réponse de Gemini absentes d'une intrusion R1 (seule l'étiquette est notée) ; chemin de planche par jointure seulement ; heure murale et identifiant stable absents ; pas d'état « fermé » (ouvert ou acquitté) ; état de la caméra hors du registre.
+**Contrat d'alerte, version 2 :** [ALERT_FORMAT.md](ALERT_FORMAT.md), exemple réel G509 dans `alert_example_G509.json` (`alert_example.py` : vraie chaîne, faux client, actions de l'opérateur simulées).
+- Ajouté au registre (`incidents.py`, `hybrid.py`) : `answers` (classe, zoom, phrase, résumé et heure de chaque réponse de Gemini, intrusions R1 comprises) ; état `closed` et méthode `close(id, by, at_us, reason)`, distincte d'`acknowledge` (prise en charge) ; `IncidentIds` (identifiant caméra + jour + compteur persistant, stable au redémarrage) ; heure murale (`origin`, champs `*_wall`, `video_us`) ; `board` (chemin fixe par empreinte, `store_boards`) ; `anchor_box_px`, `frame_size`, `deadline_s`, `cls_label` ; `status_json()` (état de la caméra, signalements secondaires) ; `ActionLog` (actions de l'opérateur rejouées à la reconstruction).
+- **Restent ouverts :** image « avant » et objet « non vérifié » (étape 2) ; début observable T0 (vient de l'annotation, pas de la chaîne) ; valeurs des délais cibles (signature métier) ; boucle en direct au lieu d'un rejeu en bloc (étapes 4 et 5).
+- Le fuseau horaire n'est pas fourni par MEVA : l'heure murale est l'heure locale du site.
 
 **Pas construit :** automate objet, écran opérateur, métriques d'incident (I4). Le budget de vérification (I6) est abandonné : il reste un compteur d'appels et un plafond de 12 questions objet par caméra-heure [E].
 
@@ -310,6 +314,7 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, section 13.
 | `gemini_first_calls.py` | Premier lot, 10 planches (envoie après `send`) |
 | `gemini_second_batch.py` | Second lot, 18 planches difficiles (`--prepare`, puis envoi après `send`, empreintes vérifiées) |
 | `hybrid_dry_run.py` | Acceptation de l'étape 1 : chemin hybride sur 20 min de G509 et de G299, faux client, rien n'est envoyé |
+| `alert_example.py` | Exemple réel d'incident G509 au format d'alerte (vraie chaîne, faux client, actions de l'opérateur simulées) |
 | `gemini_v3_smoke.py` | Test de fumée de la question v3 : 5 planches (`--prepare`, `--dry-run` avec faux client, puis envoi après `send`, empreintes et schéma vérifiés) |
 | `chad_*.py` | CHAD : chargeur restreint, inspection, candidats, index du zip distant, téléchargement vérifié, feuille d'étiquetage, identifiants dessinés sur l'image |
 
@@ -338,6 +343,7 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, section 13.
 | `meva_threshold_frozen.json` | Paramètres figés de V3 |
 | `gemini_second_batch_cases.json` | Réponses attendues du lot 2, écrites avant l'envoi |
 | `gemini_v3_smoke_cases.json` | Test de fumée v3 : planches, questions, attendus écrits avant l'envoi |
+| `alert_example_G509.json` | Exemple d'incident au format d'alerte, version 2 |
 
 ---
 
@@ -352,7 +358,7 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, section 13.
 **Environnement :** `uv sync --all-extras`. Sans `--all-extras`, uv retire `langgraph`, dont l'extra `graph` et ses tests ont besoin. Python et outils sont dans `.venv/`.
 
 **Tests :**
-- `.venv/bin/python -m pytest -q` : 483 tests, environ 18 minutes.
+- `.venv/bin/python -m pytest -q` : 497 tests, 15 à 18 minutes.
 - `.venv/bin/python experiments/cv_filter/i1_check.py` : doit afficher « OK » pour G326, G421 et G424.
 
 **Chemin hybride à blanc :** `.venv/bin/python experiments/cv_filter/hybrid_dry_run.py` (environ 25 minutes ; faux client).
@@ -378,6 +384,8 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, section 13.
 | `data/chad/` | `CHAD_Meta.zip`, `meta/`, `videos/` (142), `labels/` (feuille d'étiquetage), `hidden/` (candidats, à ne pas montrer à l'étiqueteur) |
 | `data/raw/`, `data/annotations/` | Clips CAVIAR et leurs XML |
 | `data/gemini_batches/` | Planches des lots Gemini |
+| `data/boards/` | Planches du chemin hybride, à `<caméra>/<sha256>.jpg` : le chemin que portent les incidents |
+| `data/registry/` | Fichiers du registre pour l'écran : identifiants stables, actions de l'opérateur |
 
 **Poids des modèles :** `~/.roboflow/models/` (RF-DETR) et `~/.cache/huggingface/` (ViTPose, Qwen3-VL, SmolVLM, GGUF). llama.cpp est dans `~/.local/share/llama.cpp-b12898/`.
 

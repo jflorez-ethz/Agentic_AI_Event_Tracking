@@ -312,9 +312,10 @@ def test_every_incident_keeps_its_clock_and_the_alert_delay_runs_to_the_display(
     calls = calls_for(STAIRS_WINDOW)
     reg, _ = replay(calls, Scripted({18: answer([f("INTRUSION", "Z1"), f("PERSON_DOWN", "Z2")], latency_ms=4200)}))
     intr, fall = reg.incidents
-    assert intr.clock == {"window_end_us": 190 * US, "local_decision_us": 190 * US, "sent_us": None,
-                          "response_us": None, "incident_us": 190 * US, "displayed_us": None, "card_opened_us": None,
-                          "acknowledged_us": None}
+    # The rule opened the intrusion at 190 s; Gemini's answer fills its sending and answer times.
+    assert intr.clock == {"window_end_us": 190 * US, "local_decision_us": 190 * US, "sent_us": 190 * US,
+                          "response_us": 194_200_000, "incident_us": 190 * US, "displayed_us": None,
+                          "card_opened_us": None, "acknowledged_us": None, "closed_us": None}
     assert (fall.clock["window_end_us"], fall.clock["sent_us"], fall.clock["response_us"], fall.clock["incident_us"]) \
         == (190 * US, 190 * US, 194_200_000, 194_200_000)
     assert alert_delay_us(fall, 183 * US) is None  # not displayed yet: no delay

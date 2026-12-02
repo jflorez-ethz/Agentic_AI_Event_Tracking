@@ -32,12 +32,16 @@ Registry (r2_still_plan_2.json; the first round's merge by neighbouring cells ch
                  two. A signal on the whole scene (full frame) only joins a full-frame incident of its class, and the
                  other way round. Later pieces are kept as evidence and never used for matching: no chain across the
                  grid (r2_still_plan_2.json).
-  acknowledged   (section 5.3) a signal of the same class on the anchor of an acknowledged incident: if its window
-                 ended before the acknowledgement, it is added silently ("late"); if it starts less than 120 s after
-                 the acknowledgement, it is added silently ("persistent"); later, it opens a new incident that `follows`
-                 the old one. An acknowledged incident is never reopened.
-  lock           an incident stays open until a human acknowledges it. Nothing else closes it: neither time, nor the
-                 background absorbing the object, nor a model label ("not_confirmed" is recorded, never a closure).
+  acknowledged   (section 5.3) a signal of the same class on the anchor of an acknowledged or closed incident: if its
+                 window ended before the acknowledgement (or the closing), it is added silently ("late"); if it starts
+                 less than 120 s after, it is added silently ("persistent"); later, it opens a new incident that
+                 `follows` the old one. An acknowledged or closed incident is never reopened.
+  lock           states open -> acknowledged -> closed (or open -> closed), changed only by the operator: acknowledge
+                 (a name and a time) and close (a name, a time and a reason). Nothing else changes them: neither
+                 time, nor the background absorbing the object, nor a model ("not_confirmed" is a label, never a
+                 closure). The operator's actions can be kept in an ActionLog and replayed after a restart.
+  ids            legacy "<camera>-<n>" per registry, or stable "<camera>-<YYYYMMDD>-<n>" from IncidentIds (a counter
+                 per camera and day in a file; the same opening keeps its id across restarts).
   clock          (section 6.2) every incident keeps, on the video's time axis: the end of its first window, the local
                  decision, the request's sending and answer (model findings), its registration, its display, the
                  opening of its card and its acknowledgement; and the list of notifications (pre-alert, alert, update,
@@ -174,7 +178,7 @@ class Incident:
     cells: list
     opened_us: int
     last_end_us: int
-    state: str = "open"  # open -> acknowledged (human only)
+    state: str = "open"  # open -> acknowledged -> closed, or open -> closed; human only (STATES)
     evidence: list = field(default_factory=list)  # [{"window", "rule", "start_us", "end_us"}]
     pre_alert_at_us: int | None = None  # intrusion: sent to the operator when its first window ended, no model
     verification: str | None = None  # "confirmed" / "not_confirmed" / "unverified", label only
@@ -183,13 +187,79 @@ class Incident:
     anchor: list = field(default_factory=list)  # fixed at opening; [] with full_frame
     full_frame: bool = False
     source: str = "rule"  # "rule", "model" (a finding), "failed_judgement" (no valid answer)
-    follows: str | None = None  # the acknowledged incident this one follows (section 5.3)
+    follows: str | None = None  # the acknowledged or closed incident this one follows (section 5.3)
     clock: dict = field(default_factory=dict)  # section 6.2, video time axis, microseconds
     notifications: list = field(default_factory=list)  # [{"kind", "at_us", "key"}]
+    answers: list = field(default_factory=list)  # Gemini's answers about this incident (record_answer)
+    board: dict | None = None  # the first signal's board: {"path", "sha256", "window", "zoom"}
+    closed_by: str | None = None
+    closed_at_us: int | None = None
+    close_reason: str | None = None
+    deadline_s: int | None = None  # proposed alert deadline of the class (DEADLINES_S), not signed off
+    cls_label: str = ""  # display name (CLASS_LABELS_FR)
+    frame_size: list | None = None  # [W, H] of the native frame
+    anchor_box_px: list | None = None  # [x0, y0, x1, y1]: the anchor's cells on the native frame; None: full frame
 
 
 CLOCK_KEYS = ("window_end_us", "local_decision_us", "sent_us", "response_us", "incident_us", "displayed_us",
-              "card_opened_us", "acknowledged_us")
+              "card_opened_us", "acknowledged_us", "closed_us")
+STATES = ("open", "acknowledged", "closed")
+# ARCHITECTURE.md 6.1: proposed deadlines, not signed off by a business owner.
+DEADLINES_S = {INTRUSION: 15, FIGHT: 30, PERSON_DOWN: 60, OBJECT_LEFT: 60}
+CLASS_LABELS_FR = {INTRUSION: "Intrusion en zone interdite", PERSON_DOWN: "Personne au sol", FIGHT: "Bagarre",
+                   OBJECT_LEFT: "Objet abandonné", IMMOBILE: "Immobilité"}
+
+
+def cells_box(cells, frame_size, grid: int = 4) -> list | None:
+    """Bounding box [x0, y0, x1, y1] in native pixels of grid cells (0-15, row-major); None without cells or size."""
+    if not cells or not frame_size:
+        return None
+    W, H = frame_size
+    rows, cols = [c // grid for c in cells], [c % grid for c in cells]
+    return [round(min(cols) * W / grid), round(min(rows) * H / grid), round((max(cols) + 1) * W / grid),
+            round((max(rows) + 1) * H / grid)]
+
+
+class IncidentIds:
+    """Stable incident ids "<camera>-<YYYYMMDD>-<n>" from a counter per camera and day kept in a JSON file. The
+    same opening (session, camera, class, window start, anchor) always gets the same id, so a registry rebuilt after
+    a restart gives its incidents their old ids; a new opening takes the next number, never 1 again."""
+
+    def __init__(self, path=None):
+        self.path = Path(path) if path else None
+        self.counters, self.assigned = {}, {}
+        if self.path and self.path.exists():
+            d = json.loads(self.path.read_text())
+            self.counters, self.assigned = d["counters"], d["assigned"]
+
+    def get(self, camera: str, day: str, opening: str) -> str:
+        if opening not in self.assigned:
+            k = f"{camera}|{day}"
+            self.counters[k] = self.counters.get(k, 0) + 1
+            self.assigned[opening] = f"{camera}-{day}-{self.counters[k]:04d}"
+            if self.path:
+                self.path.parent.mkdir(parents=True, exist_ok=True)
+                tmp = self.path.with_suffix(".tmp")
+                tmp.write_text(json.dumps({"counters": self.counters, "assigned": self.assigned}, indent=1) + "\n")
+                tmp.replace(self.path)
+        return self.assigned[opening]
+
+
+class ActionLog:
+    """The operator's actions (displayed, card_opened, acknowledge, close), appended to a JSON-lines file, so that a
+    registry rebuilt after a restart replays them at their time (hybrid.replay) and loses no acknowledgement."""
+
+    def __init__(self, path=None):
+        self.path, self.actions = (Path(path) if path else None), []
+        if self.path and self.path.exists():
+            self.actions = [json.loads(x) for x in self.path.read_text().splitlines() if x.strip()]
+
+    def append(self, action: dict) -> None:
+        self.actions.append(action)
+        if self.path:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with self.path.open("a") as f:
+                f.write(json.dumps(action, sort_keys=True) + "\n")
 
 
 def adjacent(a: int, b: int, grid: int) -> bool:
@@ -220,13 +290,35 @@ def pieces(cells, grid: int = 4) -> list[list[int]]:
 
 
 class Registry:
-    def __init__(self, grid: int = 4, merge_gap_us: int = 60 * US):
+    def __init__(self, grid: int = 4, merge_gap_us: int = 60 * US, *, origin=None, ids: IncidentIds | None = None,
+                 session: str = "s0", actions: ActionLog | None = None, frame_size=None):
+        """origin: the wall-clock datetime of video time 0 (heure murale = origin + t); ids: stable ids (else the
+        legacy "<camera>-<n>", restarting at 1 per registry); actions: where the operator's actions are kept."""
         self.grid, self.merge_gap_us = grid, merge_gap_us
+        self.origin, self.ids, self.session, self.actions = origin, ids, session, actions
+        self.frame_size = list(frame_size) if frame_size else None
         self.incidents: list[Incident] = []
         self.triage: list[dict] = []  # R2 pieces of a camera in triage mode, for I9 to confirm
         self.rejected: list[dict] = []  # pieces the optional detector check turned down (no incident, no pre-alert)
         self.applied_keys: set[str] = set()  # model answers already applied (hybrid.apply_outcome)
+        self.secondary: list[dict] = []  # model findings that open nothing: intrusion outside a zone, object hints
+        self.camera_status: dict = {"degraded": [], "technical": [], "not_judged": [], "not_shown": []}
 
+    # ----- time -----
+    def wall(self, t_us):
+        """ISO wall-clock time of a video time, or None without origin or time."""
+        if self.origin is None or t_us is None:
+            return None
+        from datetime import timedelta
+        return (self.origin + timedelta(microseconds=int(t_us))).isoformat(timespec="milliseconds")
+
+    def video_us(self, wall_time) -> int:
+        """Video time of a wall-clock datetime (for the screen, which knows wall time)."""
+        if self.origin is None:
+            raise ValueError("no origin: the registry has no wall clock")
+        return round((wall_time - self.origin).total_seconds() * US)
+
+    # ----- matching -----
     @staticmethod
     def _space(inc: Incident, cells, full_frame: bool) -> bool:
         if inc.full_frame or full_frame:
@@ -241,9 +333,10 @@ class Registry:
                 return inc
         return None
 
-    def _acknowledged(self, c: Candidate, full_frame: bool = False) -> Incident | None:
+    def _handled(self, c: Candidate, full_frame: bool = False) -> Incident | None:
+        """The most recent acknowledged or closed incident of the same class on the same anchor."""
         for inc in reversed(self.incidents):
-            if (inc.state == "acknowledged" and inc.camera == c.camera and inc.cls == c.cls
+            if (inc.state != "open" and inc.camera == c.camera and inc.cls == c.cls
                     and self._space(inc, c.cells, full_frame)):
                 return inc
         return None
@@ -257,15 +350,23 @@ class Registry:
         self.triage.append(item)
         return item
 
+    def _new_id(self, c: Candidate, anchor, full_frame: bool) -> str:
+        if self.ids is None:
+            return f"{c.camera}-{len(self.incidents) + 1:04d}"
+        day = self.origin.strftime("%Y%m%d") if self.origin is not None else "00000000"
+        opening = f"{self.session}|{c.camera}|{c.cls}|{c.start_us}|{'full' if full_frame else anchor}"
+        return self.ids.get(c.camera, day, opening)
+
     def add(self, c: Candidate, note: dict | None = None, *, anchor=None, full_frame: bool = False,
             at_us: int | None = None, times: dict | None = None, source: str = "rule",
-            key: str | None = None) -> tuple[str, Incident]:
+            key: str | None = None, board: dict | None = None) -> tuple[str, Incident]:
         """Register one signal (<= MAX_CELLS cells; [] with full_frame). Returns (kind, incident), kind one of
         "opened", "merged", "late", "persistent" (see the module docstring); a new incident that follows an
-        acknowledged one is "opened" with `follows` set. anchor: the anchor if this signal opens an incident (an
-        intrusion's forbidden component), else its own cells. at_us: when the registry receives it (default: the
-        window's end, the local decision). times: the signal's clock (window_end_us, local_decision_us, sent_us,
-        response_us). Only an intrusion opened by the rule carries a pre-alert."""
+        acknowledged or closed one is "opened" with `follows` set. anchor: the anchor if this signal opens an
+        incident (an intrusion's forbidden component), else its own cells. at_us: when the registry receives it
+        (default: the window's end, the local decision). times: the signal's clock (window_end_us,
+        local_decision_us, sent_us, response_us). board: {"path", "sha256", "window", "zoom"} of the signal's board.
+        Only an intrusion opened by the rule carries a pre-alert."""
         if len(c.cells) > MAX_CELLS:
             raise ValueError("split the candidate with pieces() first")
         if full_frame and c.cells:
@@ -278,6 +379,8 @@ class Registry:
             ev["full_frame"] = True
         if key:
             ev["key"] = key
+        if board:
+            ev["board"] = dict(board)
         if note:
             ev["confirmation"] = note
         inc = self._match(c, full_frame)
@@ -286,19 +389,21 @@ class Registry:
             inc.evidence.append(ev)
             inc.notifications.append({"kind": "update", "at_us": at, "key": key})
             return "merged", inc
-        follows = self._acknowledged(c, full_frame)
+        follows = self._handled(c, full_frame)
         if follows is not None:
-            ack = follows.acknowledged_at_us
-            kind = "late" if c.end_us <= ack else "persistent" if c.start_us < ack + FOLLOW_SILENCE_US else None
+            ref = follows.acknowledged_at_us if follows.acknowledged_at_us is not None else follows.closed_at_us
+            kind = "late" if c.end_us <= ref else "persistent" if c.start_us < ref + FOLLOW_SILENCE_US else None
             if kind:
                 follows.evidence.append({**ev, "after_acknowledgement": kind})
                 return kind, follows
         pre = c.cls == INTRUSION and source == "rule"
-        inc = Incident(f"{c.camera}-{len(self.incidents) + 1:04d}", c.cls, c.camera, sorted(set(c.cells)),
+        anc = [] if full_frame else sorted(set(anchor if anchor is not None else c.cells))
+        inc = Incident(self._new_id(c, anc, full_frame), c.cls, c.camera, sorted(set(c.cells)),
                        c.start_us, c.end_us, evidence=[ev], pre_alert_at_us=at if pre else None,
-                       anchor=[] if full_frame else sorted(set(anchor if anchor is not None else c.cells)),
-                       full_frame=full_frame, source=source, follows=follows.id if follows else None,
-                       clock={k: clock.get(k) for k in CLOCK_KEYS})
+                       anchor=anc, full_frame=full_frame, source=source, follows=follows.id if follows else None,
+                       clock={k: clock.get(k) for k in CLOCK_KEYS}, board=dict(board) if board else None,
+                       deadline_s=DEADLINES_S.get(c.cls), cls_label=CLASS_LABELS_FR.get(c.cls, c.cls),
+                       frame_size=self.frame_size, anchor_box_px=cells_box(anc, self.frame_size, self.grid))
         inc.notifications.append({"kind": "pre_alert" if pre else "alert", "at_us": at, "key": key})
         self.incidents.append(inc)
         return "opened", inc
@@ -318,27 +423,70 @@ class Registry:
         inc.notifications.append({"kind": "label", "at_us": at_us, "key": key, "label": verification})
         return inc
 
+    def record_answer(self, incident_id: str, answer: dict) -> Incident:
+        """Keep one of Gemini's answers about this incident: {"key", "window", "verdict" (the finding's class, or
+        None when the answer found nothing here), "region" (Z1-Z3, V or None), "reason" (Gemini's sentence for that
+        finding), "summary" (its sentence about the scene), "sent_us", "response_us", "board"}. The first answer also
+        fills the incident's clock (sent_us, response_us) when the rule opened it. Never changes the state."""
+        inc = self.get(incident_id)
+        inc.answers.append(dict(answer))
+        if inc.clock.get("response_us") is None:
+            inc.clock["sent_us"], inc.clock["response_us"] = answer.get("sent_us"), answer.get("response_us")
+        return inc
+
+    # ----- the operator screen: the only writer of these fields -----
+    def _act(self, action: dict, log: bool) -> Incident:
+        inc = self.get(action["id"])
+        kind, at = action["action"], action["at_us"]
+        if kind == "displayed":
+            if inc.clock.get("displayed_us") is None:
+                inc.clock["displayed_us"] = at
+        elif kind == "card_opened":
+            if inc.clock.get("card_opened_us") is None:
+                inc.clock["card_opened_us"] = at
+        elif kind == "acknowledge":
+            if not action.get("by"):
+                raise ValueError("an acknowledgement needs the operator who made it")
+            if inc.state == "closed":
+                raise ValueError("a closed incident cannot be acknowledged")
+            inc.state, inc.acknowledged_by, inc.acknowledged_at_us = "acknowledged", action["by"], at
+            inc.clock["acknowledged_us"] = at
+        elif kind == "close":
+            if not action.get("by"):
+                raise ValueError("closing needs the operator who closes")
+            if not (action.get("reason") or "").strip():
+                raise ValueError("closing needs a reason")
+            if inc.state == "closed":
+                raise ValueError("already closed")
+            inc.state, inc.closed_by, inc.closed_at_us, inc.close_reason = ("closed", action["by"], at,
+                                                                            action["reason"].strip())
+            inc.clock["closed_us"] = at
+        else:
+            raise ValueError(f"unknown action {kind!r}")
+        if log and self.actions is not None:
+            self.actions.append(action)
+        return inc
+
     def displayed(self, incident_id: str, at_us: int) -> Incident:
         """The operator screen showed the incident (T_aff). The first display is kept."""
-        inc = self.get(incident_id)
-        if inc.clock.get("displayed_us") is None:
-            inc.clock["displayed_us"] = at_us
-        return inc
+        return self._act({"action": "displayed", "id": incident_id, "at_us": at_us}, True)
 
     def card_opened(self, incident_id: str, at_us: int) -> Incident:
-        inc = self.get(incident_id)
-        if inc.clock.get("card_opened_us") is None:
-            inc.clock["card_opened_us"] = at_us
-        return inc
+        return self._act({"action": "card_opened", "id": incident_id, "at_us": at_us}, True)
 
     def acknowledge(self, incident_id: str, by: str, at_us: int) -> Incident:
-        """The only way an incident is closed: a named human, timestamped."""
-        if not by:
-            raise ValueError("an acknowledgement needs the operator who made it")
-        inc = self.get(incident_id)
-        inc.state, inc.acknowledged_by, inc.acknowledged_at_us = "acknowledged", by, at_us
-        inc.clock["acknowledged_us"] = at_us
-        return inc
+        """The operator has seen and taken the incident in hand: it leaves the open queue, new signals on its anchor
+        are silent for 120 s (section 5.3). It is not closed."""
+        return self._act({"action": "acknowledge", "id": incident_id, "at_us": at_us, "by": by}, True)
+
+    def close(self, incident_id: str, by: str, at_us: int, reason: str) -> Incident:
+        """The only way an incident is closed: a named operator, a time and a reason. No model can call it: the
+        model path (hybrid.apply_outcome) only adds signals, answers and labels."""
+        return self._act({"action": "close", "id": incident_id, "at_us": at_us, "by": by, "reason": reason}, True)
+
+    def replay_action(self, action: dict) -> Incident:
+        """Apply an operator action read back from the ActionLog (not logged again)."""
+        return self._act(action, False)
 
     def get(self, incident_id: str) -> Incident:
         return next(i for i in self.incidents if i.id == incident_id)
@@ -347,7 +495,33 @@ class Registry:
         return [i for i in self.incidents if i.state == "open"]
 
     def to_json(self) -> list[dict]:
-        return [asdict(i) for i in self.incidents]
+        """Every incident as a dict, with the wall-clock times (ISO, `*_wall`) beside the video times when the
+        registry has an origin."""
+        out = []
+        for i in self.incidents:
+            d = asdict(i)
+            d["opened_wall"], d["pre_alert_at_wall"] = self.wall(i.opened_us), self.wall(i.pre_alert_at_us)
+            d["acknowledged_at_wall"], d["closed_at_wall"] = self.wall(i.acknowledged_at_us), self.wall(i.closed_at_us)
+            d["clock_wall"] = {k.replace("_us", "_wall"): self.wall(v) for k, v in i.clock.items()}
+            for n in d["notifications"]:
+                n["at_wall"] = self.wall(n["at_us"])
+            for a in d["answers"]:
+                a["response_wall"] = self.wall(a.get("response_us"))
+            out.append(d)
+        return out
+
+    def status_json(self) -> dict:
+        """Camera status for the screen, outside the incidents: degraded periods, technical notices, windows not
+        judged, pieces not shown, and secondary findings; with wall-clock times when known."""
+        def walled(items):
+            return [{**x, **{k.replace("_us", "_wall"): self.wall(v) for k, v in x.items()
+                             if k.endswith("_us") and isinstance(v, int)}} for x in items]
+        return {"degraded": [{"from_us": a, "to_us": b, "from_wall": self.wall(a), "to_wall": self.wall(b)}
+                             for a, b in self.camera_status["degraded"]],
+                "technical": walled(self.camera_status["technical"]),
+                "not_judged": walled(self.camera_status["not_judged"]),
+                "not_shown": walled(self.camera_status["not_shown"]),
+                "secondary": walled(self.secondary)}
 
 
 def alert_delay_us(inc: Incident, event_us: int) -> int | None:

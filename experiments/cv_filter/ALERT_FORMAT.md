@@ -1,194 +1,258 @@
 # Format de l'alerte : contrat entre la chaîne et l'écran opérateur
 
-Date : 2 décembre 2026, au code de l'étape 1 (`3e2eb26`, chemin hybride).
+Version 2, 2 décembre 2026. La version 1 date de `fb8e1d7` (code de l'étape 1, `3e2eb26`).
 Destinataire : Joshua (écran opérateur, étape 4 d'ARCHITECTURE.md).
-Ce document décrit **ce que le code produit aujourd'hui**, champ par champ, puis ce qui manque encore à l'écran. Il ne change aucun code.
+Ce document décrit **ce que le code produit aujourd'hui**, champ par champ. Chaque champ ajouté depuis la version 1 a son test dans `tests/test_alert_contract.py`.
+
+## 0. Changements depuis la version précédente (pour Joshua)
+
+| Changement | Avant (v1) | Maintenant (v2) | Ce que l'écran doit faire |
+|---|---|---|---|
+| **État « fermé »** | `open`, `acknowledged` ; acquitter clôturait | `open` → `acknowledged` → `closed`, ou `open` → `closed`. **Acquitter = prendre en charge** ; **fermer = clore**, avec nom, heure et motif | ajouter le bouton « Fermer » avec un motif obligatoire ; la file des incidents ouverts ne contient que `state = open` |
+| **Méthode `close`** | n'existait pas | `registry.close(id, by, at_us, reason)` ; refusée sans nom, sans motif, ou sur un incident déjà fermé | l'appeler à la fermeture |
+| **Réponses de Gemini sur chaque incident** | la phrase n'existait que dans le journal des appels ; une intrusion R1 n'avait que son étiquette | `answers` : classe (`verdict`), zoom (`region`), phrase (`reason`), résumé (`summary`), heures, planche, **pour toutes les classes, intrusions R1 comprises** | afficher la dernière réponse sur la fiche, l'historique au besoin |
+| **Heure de la réponse sur une intrusion R1** | `clock.sent_us` et `clock.response_us` restaient `null` | remplis par la première réponse | — |
+| **Identifiant** | `G509-0001`, repartait à 1 à chaque registre | `G509-20180311-0001` : caméra, jour, compteur persistant ; la même ouverture garde le même numéro après un redémarrage | utiliser `id` comme clé stable |
+| **Heure murale** | absente | chaque temps a son jumeau ISO : `opened_wall`, `pre_alert_at_wall`, `acknowledged_at_wall`, `closed_at_wall`, `clock_wall.*`, `notifications[].at_wall`, `answers[].response_wall` ; `registry.video_us(datetime)` fait l'inverse | afficher les heures murales ; appeler les méthodes avec `video_us(maintenant)` |
+| **Planche sur l'incident** | nom de fichier, par jointure sur la fenêtre ; dossier variable selon le script | `board` : `{path, sha256, window, zoom}` sur l'incident, sur chaque pièce et sur chaque réponse ; chemin fixe `data/boards/<caméra>/<sha256>.jpg` | ouvrir `board.path` depuis la racine du dépôt |
+| **Zone en pixels** | cellules seulement | `anchor_box_px` `[x0, y0, x1, y1]` sur l'image native, et `frame_size` | dessiner le rectangle sur la vue d'ensemble |
+| **Délai cible et nom affichable** | absents | `deadline_s` (proposé, non signé), `cls_label` en français | afficher le délai comme indicatif |
+| **État de la caméra et signalements secondaires** | dans le journal du rejeu seulement | `registry.status_json()` : périodes dégradées, avis techniques, fenêtres non jugées, morceaux non montrés, signalements secondaires (intrusion hors zone, indice d'objet) | un bandeau par caméra, séparé des incidents ; les signalements secondaires sur la fiche, sans notification |
+| **Persistance des actions de l'opérateur** | perdues au redémarrage | `ActionLog` : affichage, ouverture de fiche, acquittement et fermeture sont rejoués à leur heure lors de la reconstruction | construire le registre avec un `ActionLog` persistant |
+| **`clock.closed_us`** | absent | ajouté (9 horodatages) | — |
+| **`follows`** | après acquittement seulement | après acquittement **ou fermeture** | — |
+
+**Inchangé :** classes, étiquettes et leurs règles (`confirmed` ne redescend jamais), pré-alerte R1 sans modèle, fusion par ancre, notifications `pre_alert`, `alert`, `update`, `label`.
 
 ## 1. D'où vient un incident
 
-- **Producteur.** `security_augmented.hybrid.replay(calls, answer, ...)` rend un `Registry`. La liste des incidents est `registry.to_json()` : une liste de dictionnaires, un par incident (`incidents.Incident`, `dataclasses.asdict`).
-- **Contexte de chaque fenêtre.** Planche, zooms et raisons d'envoi ne sont pas dans l'incident. Ils sont dans le résultat de la chaîne, `chain.run(..., ChainConfig(hybrid=True))`, sous `result["hybrid"]["windows"]`, et dans les appels `hybrid.plan(result)`. La jointure se fait par le numéro de fenêtre (section 5).
-- **Unités.** Tous les temps sont des **entiers en microsecondes sur l'axe de la vidéo** : 0 est le début du clip ou de la session rejouée. Ce ne sont pas des heures murales (section 7).
-- **Écriture par l'écran.** L'écran ne modifie jamais un incident directement. Il appelle trois méthodes du registre :
+- **Producteur.** `hybrid.replay(calls, answer, registry=...)` remplit un `Registry`. `registry.to_json()` rend les incidents ; `registry.status_json()` rend l'état de la caméra.
+- **Construction du registre pour l'écran :**
 
-| Méthode | Ce qu'elle enregistre | Règle |
+```python
+Registry(origin=datetime(2018, 3, 11, 16, 10, 0),         # heure murale du temps vidéo 0
+         ids=IncidentIds("data/registry/ids.json"),        # identifiants stables
+         session="...",                                    # nom de la session
+         actions=ActionLog("data/registry/actions.jsonl")) # actions de l'opérateur, rejouées au redémarrage
+```
+
+- **Planches.** `hybrid.store_boards(result, boards, racine_du_dépôt)` écrit chaque planche à `data/boards/<caméra>/<sha256>.jpg`. Le chemin ne dépend que de la caméra et du contenu, pas du script. Le dossier est ignoré par git (images MEVA et CAVIAR).
+- **Unités.** Les champs `*_us` sont des entiers en microsecondes sur l'axe de la vidéo ; les champs `*_wall` sont l'heure murale ISO à la milliseconde, `null` si le registre n'a pas d'`origin`.
+
+## 2. Ce que l'écran appelle
+
+| Méthode | Effet | Règle |
 |---|---|---|
-| `registry.displayed(id, at_us)` | `clock.displayed_us` (T_aff) | la première valeur est gardée |
-| `registry.card_opened(id, at_us)` | `clock.card_opened_us` | la première valeur est gardée |
-| `registry.acknowledge(id, by, at_us)` | `state = "acknowledged"`, `acknowledged_by`, `acknowledged_at_us`, `clock.acknowledged_us` | `by` obligatoire (nom de l'opérateur) ; **seule façon de clore un incident** |
+| `displayed(id, at_us)` | `clock.displayed_us` (T_aff) | la première valeur est gardée |
+| `card_opened(id, at_us)` | `clock.card_opened_us` | la première valeur est gardée |
+| `acknowledge(id, by, at_us)` | `state = "acknowledged"`, `acknowledged_by`, `acknowledged_at_us`, `clock.acknowledged_us` | nom obligatoire ; refusé sur un incident fermé. **Prise en charge, pas clôture** : l'incident sort de la file ouverte, et les signaux suivants au même endroit restent silencieux pendant 120 s |
+| `close(id, by, at_us, reason)` | `state = "closed"`, `closed_by`, `closed_at_us`, `close_reason`, `clock.closed_us` | nom et motif obligatoires ; une seule fois. **Seule façon de clore** |
+| `video_us(datetime)` | temps vidéo d'une heure murale | exige `origin` |
 
-## 2. Les champs d'un incident
+Chaque appel est ajouté à l'`ActionLog` du registre. **Aucun modèle ne peut fermer ni acquitter** : le chemin du modèle (`hybrid.apply_outcome`) n'ajoute que des signaux, des réponses et des étiquettes. Un test vérifie que `hybrid.py` n'appelle ni `close` ni `acknowledge`.
 
-| Champ | Type | Valeurs aujourd'hui | Sens |
-|---|---|---|---|
-| `id` | texte | `"<caméra>-<n° sur 4 chiffres>"`, par exemple `"G509-0001"` | numéro d'ordre **dans un registre** ; il repart de 1 à chaque nouveau registre (section 8) |
-| `cls` | texte | `intrusion`, `person_down`, `fight`, `object_left` ; `immobile` seulement hors chemin hybride (R2 en mode alerte, jamais utilisé en version 1) | classe de l'incident |
-| `camera` | texte | identifiant de la caméra, par exemple `"G509"` ; pour CAVIAR, le nom du clip | — |
-| `state` | texte | `open`, `acknowledged` | **il n'existe pas d'état « fermé »** : un incident acquitté est clos et n'est jamais rouvert |
-| `verification` | texte ou `null` | `confirmed`, `not_confirmed`, `unverified`, `null` | étiquette du modèle (section 3) ; ne change jamais l'état |
-| `source` | texte | `rule` (R1, sans modèle), `model` (ouvert par un constat de Gemini), `failed_judgement` (morceau R1 écarté par le détecteur puis jamais jugé : ouvert sans réponse valide) | origine de l'ouverture |
-| `pre_alert_at_us` | entier ou `null` | fin de la première fenêtre, pour une intrusion `source = rule` ; `null` sinon | heure de la pré-alerte, émise sans attendre Gemini |
-| `opened_us` | entier | début de la fenêtre du premier signal | début de l'incident sur l'axe vidéo ; **ce n'est pas le début observable T0** |
-| `last_end_us` | entier | fin de la dernière pièce | sert à la fusion (écart inférieur à 60 s) |
-| `anchor` | liste d'entiers | cellules de la grille 4×4 (0 à 15, ligne par ligne, 0 en haut à gauche) ; pour une intrusion, toute la composante de zone interdite ; `[]` si plein cadre | **zone de l'image** où se trouve l'incident ; fixée à l'ouverture, ne grandit jamais |
-| `full_frame` | booléen | `true` si le constat portait sur la vue d'ensemble V ou sur une planche sans zoom | l'incident n'a pas de zone précise |
-| `cells` | liste d'entiers | cellules du premier signal | pour une intrusion, sous-ensemble de `anchor` |
-| `evidence` | liste | une entrée par signal rattaché (section 4) | pièces, fenêtres, détecteur, constat |
-| `notifications` | liste | `{kind, at_us, key}` ; `label` porte aussi `label` (section 6) | ce que l'écran doit annoncer |
-| `clock` | objet | 8 horodatages (section 7) | horloge d'alerte |
-| `follows` | texte ou `null` | `id` d'un incident acquitté au même endroit | un nouvel incident après acquittement (au moins 120 s après) |
-| `acknowledged_by`, `acknowledged_at_us` | texte, entier | écrits par `acknowledge` | — |
+## 3. Les champs d'un incident
 
-## 3. Étiquette
+| Champ | Type | Sens |
+|---|---|---|
+| `id` | texte | `"<caméra>-<AAAAMMJJ>-<n°>"` avec `IncidentIds` (stable) ; `"<caméra>-<n°>"` sans (ancien format, en dehors du chemin de l'écran) |
+| `cls`, `cls_label` | texte | `intrusion`, `person_down`, `fight`, `object_left` ; nom affichable en français |
+| `camera` | texte | identifiant de la caméra |
+| `state` | texte | `open`, `acknowledged`, `closed` |
+| `verification` | texte ou `null` | `confirmed`, `not_confirmed`, `unverified`, `null` (section 4) |
+| `answers` | liste | réponses de Gemini sur cet incident (section 5) |
+| `source` | texte | `rule` (R1, sans modèle), `model` (ouvert par un constat), `failed_judgement` (morceau R1 écarté par le détecteur, jamais jugé) |
+| `pre_alert_at_us`, `pre_alert_at_wall` | entier, texte | pré-alerte d'une intrusion `source = rule` ; `null` sinon |
+| `opened_us`, `opened_wall` | entier, texte | début de la fenêtre du premier signal (pas le début observable T0) |
+| `last_end_us` | entier | fin de la dernière pièce |
+| `anchor`, `full_frame` | liste, booléen | cellules de la grille 4×4 (0 à 15, ligne par ligne) ; intrusion : toute la zone interdite ; `[]` et `true` pour un constat sur la vue d'ensemble |
+| `anchor_box_px`, `frame_size` | listes | rectangle de l'ancre en pixels natifs ; `null` en plein cadre ; taille `[W, H]` de l'image |
+| `cells` | liste | cellules du premier signal |
+| `board` | objet | planche du premier signal : `path`, `sha256`, `window`, `zoom` |
+| `deadline_s` | entier | délai cible **proposé, non signé** : 15 (intrusion), 30 (bagarre), 60 (chute, objet) |
+| `evidence` | liste | pièces (section 6) |
+| `notifications` | liste | `{kind, at_us, at_wall, key}`, plus `label` pour `kind = label` (section 7) |
+| `clock`, `clock_wall` | objets | 9 horodatages (section 8) |
+| `follows` | texte ou `null` | l'incident acquitté ou fermé que celui-ci suit au même endroit (au moins 120 s après) |
+| `acknowledged_by`, `acknowledged_at_us`, `acknowledged_at_wall` | — | écrits par `acknowledge` |
+| `closed_by`, `closed_at_us`, `closed_at_wall`, `close_reason` | — | écrits par `close` |
+
+## 4. Étiquette
 
 | Valeur | Quand |
 |---|---|
-| `null` | aucun jugement valide encore (réponse attendue, tardive, invalide, ou morceau sans zoom) |
-| `confirmed` | Gemini a répondu INTRUSION sur un zoom qui montre le morceau R1 ; ou incident ouvert par un constat du modèle sur un morceau que le détecteur avait écarté |
+| `null` | aucun jugement valide encore |
+| `confirmed` | INTRUSION sur un zoom qui montre le morceau R1 ; ou intrusion ouverte par ce constat sur un morceau que le détecteur avait écarté |
 | `not_confirmed` | une réponse valide sans INTRUSION sur les zooms de l'incident |
 | `unverified` | intrusion ouverte sans aucune réponse valide (`source = failed_judgement`) |
 
-- La première étiquette est gardée, sauf si une réponse suivante la fait passer à `confirmed`. **`confirmed` ne redescend jamais.**
-- **Une étiquette ne retire jamais une pré-alerte et ne ferme jamais un incident.** L'écran doit afficher une intrusion `not_confirmed` comme une intrusion ouverte.
-- Aujourd'hui, seules les intrusions reçoivent une étiquette. Les incidents `person_down`, `fight` et `object_left` naissent d'un constat de Gemini : leur `verification` reste `null`, et leur preuve est dans `evidence[].confirmation.finding`.
+`confirmed` ne redescend jamais. **Une étiquette ne retire jamais une pré-alerte et ne ferme jamais un incident** : une intrusion `not_confirmed` reste dans la file. Seules les intrusions reçoivent une étiquette ; les autres classes naissent d'un constat, visible dans `answers`.
 
-## 4. Les pièces (`evidence`)
+## 5. Réponses de Gemini (`answers`)
+
+Une entrée par appel qui concerne l'incident :
+
+| Champ | Sens |
+|---|---|
+| `verdict` | **classe du constat** (`INTRUSION`, `PERSON_DOWN`, `FIGHT`, `OBJECT_LEFT`) ; `null` si la réponse n'a rien trouvé pour cet incident |
+| `region` | **zoom** du constat : `Z1`, `Z2`, `Z3` ou `V` ; `null` si rien trouvé |
+| `reason` | **phrase de Gemini** pour ce constat ; `null` si rien trouvé |
+| `summary` | phrase de Gemini sur toute la scène, toujours présente |
+| `sent_us`, `response_us`, `response_wall` | départ de la requête et **heure de la réponse** |
+| `board` | planche de l'appel ; `zoom` = zoom du constat, ou zoom qui montrait le morceau quand rien n'a été trouvé |
+| `key`, `window` | clé de l'appel, fenêtre |
+
+## 6. Les pièces (`evidence`)
 
 | Champ | Présent | Sens |
 |---|---|---|
-| `window` | toujours | numéro de la fenêtre de 10 s (début = `window` × 10 s) ; clé de jointure vers la planche |
-| `rule` | toujours | `R1` pour une pièce de la règle, `model` pour un constat de Gemini |
-| `start_us`, `end_us` | toujours | bornes de la fenêtre |
-| `cells` | toujours | cellules de la pièce ; pour un constat, cellules couvertes par le zoom désigné (4 au plus) |
-| `source` | toujours | comme pour l'incident |
-| `clock` | toujours | horloge de cette pièce : `window_end_us`, `local_decision_us`, `incident_us`, et pour un constat `sent_us`, `response_us` |
+| `window`, `start_us`, `end_us` | toujours | fenêtre de 10 s |
+| `rule` | toujours | `R1` ou `model` |
+| `cells`, `source`, `clock` | toujours | cellules ; origine ; horloge de la pièce |
+| `board` | chemin hybride | planche de la fenêtre et zoom de la pièce |
 | `confirmation` | pièce R1 vérifiée par le détecteur | `{person, t_us, confidence, detector, checked_us}` |
-| `confirmation.finding` | constat de Gemini | `{verdict, region, reason}` : `region` est le zoom (`Z1`, `Z2`, `Z3`) ou `V` ; **`reason` est la phrase de Gemini** |
-| `key` | constat de Gemini | clé de l'appel : `"<caméra>|<session>|<début de fenêtre en µs>|v3"` |
-| `full_frame` | constat sur V | `true` |
-| `after_acknowledgement` | signal reçu après acquittement | `late` (fenêtre finie avant l'acquittement) ou `persistent` (moins de 120 s après) : **sans notification** |
+| `confirmation.finding` | constat de Gemini | `{verdict, region, reason}` |
+| `key`, `full_frame`, `after_acknowledgement` | selon le cas | clé d'appel ; constat sur V ; `late` ou `persistent` (sans notification) |
 
-## 5. Planche, zooms et raisons : la jointure
+Zooms, raisons d'envoi et question restent dans la fenêtre (`result["hybrid"]["windows"]`, exemple en section 9) et dans l'appel (`hybrid.plan`).
 
-Pour chaque pièce, `evidence[].window` donne l'entrée de `result["hybrid"]["windows"]` de même `window` :
+## 7. Notifications
 
-| Champ de la fenêtre | Sens |
+| `kind` | Émise quand |
 |---|---|
-| `board` | nom du fichier JPEG de la planche (1440×1080). Les scripts l'écrivent dans `data/meva/chain/<run>/<board>` ; **le chemin complet dépend du script**, il n'est pas dans le résultat |
-| `board_sha256` | empreinte de la planche |
-| `reasons` | raisons d'envoi : `V3`, `R1`, `person`, `object` |
-| `regions` | les zooms : `name` (`Z1`…), `box_source_px` (rectangle `[x0, y0, x1, y1]` en pixels de l'image native), `cell`, `why` (`R1`, `person`, `object`, ou `still_change`, `active`, `peak` pour V3), `cells` couvertes |
-| `pieces` | morceaux de règle de la fenêtre, avec `rejected` (écarté par le détecteur) |
-| `start_us`, `end_us`, `ready_us` | bornes ; instant où la fenêtre est prête à partir |
+| `pre_alert` | ouverture d'une intrusion par R1, à la fin de la fenêtre, sans modèle |
+| `alert` | ouverture par un constat de Gemini, intrusion `failed_judgement`, ou nouvel incident qui `follows` un incident traité |
+| `update` | un signal de plus rejoint un incident ouvert |
+| `label` | l'étiquette change |
 
-La question envoyée, les verdicts permis et le zoom de chaque morceau sont dans l'appel : `hybrid.plan(result)` → `HybridCall` (`question`, `verdicts`, `regions`, `zooms`, `pieces[].zooms`).
-
-## 6. Notifications
-
-| `kind` | Émise quand | `at_us` |
-|---|---|---|
-| `pre_alert` | ouverture d'une intrusion par R1 | fin de la fenêtre (décision locale) |
-| `alert` | ouverture par un constat de Gemini, ou intrusion `failed_judgement`, ou nouvel incident qui `follows` un incident acquitté | heure de la réponse, ou de l'échec |
-| `update` | un signal de plus rejoint un incident ouvert | heure de réception |
-| `label` | l'étiquette change ; porte `label` | heure de la réponse |
-
-`key` vaut la clé de l'appel pour ce qui vient de Gemini, `null` pour ce qui vient de la règle. Les signaux `late` et `persistent` n'émettent rien.
 **L'écran affiche une pré-alerte dès qu'elle existe, sans attendre l'étiquette.**
 
-## 7. Horloge d'alerte (`clock`)
+## 8. Horloge d'alerte
 
-ARCHITECTURE.md section 6 : le délai d'alerte va du **début observable T0** à **l'affichage T_aff** de la bonne classe au bon endroit.
+Le délai d'alerte va du début observable T0 à l'affichage T_aff (ARCHITECTURE.md section 6).
 
-| Clé | Rempli par | Valeur aujourd'hui |
-|---|---|---|
-| `window_end_us` | registre | fin de la fenêtre du premier signal |
-| `local_decision_us` | registre | décision locale (fin de fenêtre ; une fenêtre de pré-tampon est prête une fenêtre plus tard) |
-| `sent_us` | rejeu | départ de la requête, **pour un incident ouvert par Gemini seulement** ; `null` pour une intrusion R1 |
-| `response_us` | rejeu | réponse valide, mêmes conditions |
-| `incident_us` | registre | réception par le registre |
-| `displayed_us` | **écran** | T_aff, via `displayed` |
-| `card_opened_us` | **écran** | via `card_opened` |
-| `acknowledged_us` | **écran** | via `acknowledge` |
+| `clock.*` | Rempli par |
+|---|---|
+| `window_end_us`, `local_decision_us`, `incident_us` | registre |
+| `sent_us`, `response_us` | première réponse de Gemini (intrusions R1 comprises) |
+| `displayed_us`, `card_opened_us`, `acknowledged_us`, `closed_us` | **écran** |
 
-- `incidents.alert_delay_us(incident, t0_us)` = `displayed_us` − T0 ; `null` tant que l'incident n'est pas affiché.
-- **T0 n'est pas produit par la chaîne** : il vient de l'annotation, en évaluation seulement.
-- Attente en file = `card_opened_us` − `displayed_us` ; relecture active = `acknowledged_us` − `card_opened_us` (coût humain, ARCHITECTURE.md 8.3).
-- **Heure murale.** Les scripts connaissent l'heure de début du clip (`ChainConfig.clock_start_s`, en secondes depuis minuit) ; heure murale = `clock_start_s` + `t_us` / 10⁶. Ce décalage **n'est pas recopié dans le résultat** (section 8).
+- Chaque clé a son jumeau dans `clock_wall` (`*_wall`).
+- `incidents.alert_delay_us(incident, t0_us)` = `displayed_us` − T0.
+- Attente en file = `card_opened_us` − `displayed_us` ; relecture active = `acknowledged_us` − `card_opened_us`.
 
-## 8. Exemple réel : l'intrusion de G509
+## 9. Exemple réel : l'intrusion de G509
 
-**Tel qu'enregistré dans `hybrid_dry_run.json`** (acceptation de l'étape 1, faux client à réponses vides, zone de démonstration **non validée**) :
+Produit par `experiments/cv_filter/alert_example.py`, recopié de `alert_example_G509.json`.
 
-```json
-{"id": "G509-0001", "cls": "intrusion", "anchor": [9, 10], "opened_s": 180.0, "pre_alert_at_s": 190.0,
- "verification": "not_confirmed", "windows": [18, 19],
- "notifications": [["pre_alert", 190.0], ["label", 194.0], ["update", 200.0]]}
-```
+- **Réel :** la chaîne hybride sur les 5 premières minutes de G509, avec la zone de démonstration (**non validée**) et RF-DETR Nano sur R1, et le registre avec son heure murale (MEVA : 11 mars 2018, 16:10:00, heure locale du site, fuseau non fourni).
+- **Factice :** les réponses viennent d'un **faux client** (aucun constat, 4 s ; aucun appel Gemini) : `verdict`, `region` et `reason` sont donc `null`. Avec une vraie réponse, ils portent la classe, le zoom et la phrase (exemples dans `tests/test_alert_contract.py`).
 
-**Le même incident, sous sa forme complète** (`registry.to_json()[0]`). Il est reproduit à l'identique en rejouant `data/meva/chain/hybrid_G509_0000-1200/chain.json` avec le même faux client (réponse vide en 4 s) ; aucune vidéo n'est décodée et rien n'est envoyé :
+**L'incident, avant toute action de l'opérateur :**
 
 ```json
 {
- "id": "G509-0001", "cls": "intrusion", "camera": "G509", "cells": [9, 10],
- "opened_us": 180000000, "last_end_us": 200000000, "state": "open",
- "evidence": [
-  {"window": 18, "rule": "R1", "start_us": 180000000, "end_us": 190000000, "cells": [9, 10], "source": "rule",
-   "clock": {"window_end_us": 190000000, "local_decision_us": 190000000, "incident_us": 190000000},
-   "confirmation": {"person": true, "t_us": 189800000, "confidence": 0.841, "detector": "rfdetr_nano_384",
-                    "checked_us": [187200000, 184600000, 189800000]}},
-  {"window": 19, "rule": "R1", "start_us": 190000000, "end_us": 200000000, "cells": [10], "source": "rule",
-   "clock": {"window_end_us": 200000000, "local_decision_us": 200000000, "incident_us": 200000000},
-   "confirmation": {"person": true, "t_us": 190200000, "confidence": 0.958, "detector": "rfdetr_nano_384",
-                    "checked_us": [190200000]}}
- ],
- "pre_alert_at_us": 190000000, "verification": "not_confirmed",
- "acknowledged_by": null, "acknowledged_at_us": null,
- "anchor": [9, 10], "full_frame": false, "source": "rule", "follows": null,
- "clock": {"window_end_us": 190000000, "local_decision_us": 190000000, "sent_us": null, "response_us": null,
-           "incident_us": 190000000, "displayed_us": null, "card_opened_us": null, "acknowledged_us": null},
- "notifications": [
-  {"kind": "pre_alert", "at_us": 190000000, "key": null},
-  {"kind": "label", "at_us": 194000000, "key": "G509|dry-run|180000000|v3", "label": "not_confirmed"},
-  {"kind": "update", "at_us": 200000000, "key": null}
- ]
+ "id": "G509-20180311-0001",
+ "cls": "intrusion",
+ "camera": "G509",
+ "cells": [9, 10],
+ "opened_us": 180000000,
+ "last_end_us": 200000000,
+ "state": "open",
+ "evidence": [{"window": 18, "rule": "R1", "start_us": 180000000, "end_us": 190000000, "cells": [9, 10], "source": "rule", "clock": {"window_end_us": 190000000, "local_decision_us": 190000000, "incident_us": 190000000}, "board": {"path": "data/boards/G509/ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf.jpg", "sha256": "ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf", "window": 18, "zoom": "Z1"}, "confirmation": {"person": true, "t_us": 189800000, "confidence": 0.841, "detector": "rfdetr_nano_384", "checked_us": [187200000, 184600000, 189800000]}}, {"window": 19, "rule": "R1", "start_us": 190000000, "end_us": 200000000, "cells": [10], "source": "rule", "clock": {"window_end_us": 200000000, "local_decision_us": 200000000, "incident_us": 200000000}, "board": {"path": "data/boards/G509/2fe5fbf265626f97101b7d2129ed821e5a514e6e5832497a10b2dc47d29c8826.jpg", "sha256": "2fe5fbf265626f97101b7d2129ed821e5a514e6e5832497a10b2dc47d29c8826", "window": 19, "zoom": "Z1"}, "confirmation": {"person": true, "t_us": 190200000, "confidence": 0.958, "detector": "rfdetr_nano_384", "checked_us": [190200000]}}],
+ "pre_alert_at_us": 190000000,
+ "verification": "not_confirmed",
+ "acknowledged_by": null,
+ "acknowledged_at_us": null,
+ "anchor": [9, 10],
+ "full_frame": false,
+ "source": "rule",
+ "follows": null,
+ "clock": {"window_end_us": 190000000, "local_decision_us": 190000000, "sent_us": 190000000, "response_us": 194000000, "incident_us": 190000000, "displayed_us": null, "card_opened_us": null, "acknowledged_us": null, "closed_us": null},
+ "notifications": [{"kind": "pre_alert", "at_us": 190000000, "key": null, "at_wall": "2018-03-11T16:13:10.000"}, {"kind": "label", "at_us": 194000000, "key": "G509|alert-example|180000000|v3", "label": "not_confirmed", "at_wall": "2018-03-11T16:13:14.000"}, {"kind": "update", "at_us": 200000000, "key": null, "at_wall": "2018-03-11T16:13:20.000"}],
+ "answers": [{"key": "G509|alert-example|180000000|v3", "window": 18, "verdict": null, "region": null, "reason": null, "summary": "FAKE CLIENT: no Gemini call was made.", "sent_us": 190000000, "response_us": 194000000, "board": {"path": "data/boards/G509/ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf.jpg", "sha256": "ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf", "window": 18, "zoom": "Z1"}, "response_wall": "2018-03-11T16:13:14.000"}, {"key": "G509|alert-example|190000000|v3", "window": 19, "verdict": null, "region": null, "reason": null, "summary": "FAKE CLIENT: no Gemini call was made.", "sent_us": 200000000, "response_us": 204000000, "board": {"path": "data/boards/G509/2fe5fbf265626f97101b7d2129ed821e5a514e6e5832497a10b2dc47d29c8826.jpg", "sha256": "2fe5fbf265626f97101b7d2129ed821e5a514e6e5832497a10b2dc47d29c8826", "window": 19, "zoom": "Z1"}, "response_wall": "2018-03-11T16:13:24.000"}],
+ "board": {"path": "data/boards/G509/ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf.jpg", "sha256": "ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf", "window": 18, "zoom": "Z1"},
+ "closed_by": null,
+ "closed_at_us": null,
+ "close_reason": null,
+ "deadline_s": 15,
+ "cls_label": "Intrusion en zone interdite",
+ "frame_size": [1920, 1072],
+ "anchor_box_px": [480, 536, 1440, 804],
+ "opened_wall": "2018-03-11T16:13:00.000",
+ "pre_alert_at_wall": "2018-03-11T16:13:10.000",
+ "acknowledged_at_wall": null,
+ "closed_at_wall": null,
+ "clock_wall": {"window_end_wall": "2018-03-11T16:13:10.000", "local_decision_wall": "2018-03-11T16:13:10.000", "sent_wall": "2018-03-11T16:13:10.000", "response_wall": "2018-03-11T16:13:14.000", "incident_wall": "2018-03-11T16:13:10.000", "displayed_wall": null, "card_opened_wall": null, "acknowledged_wall": null, "closed_wall": null}
 }
 ```
 
-**La fenêtre 18 de ce rejeu** (`result["hybrid"]["windows"]`) :
+**Le même incident après quatre actions SIMULÉES de l'opérateur** : affichage à 191 s, fiche ouverte à 200 s, acquittement à 205 s, fermeture à 240 s.
 
 ```json
-{"window": 18, "start_us": 180000000, "end_us": 190000000, "ready_us": 190000000, "reasons": ["V3", "R1"],
- "board": "6bc2f728c86aa606.jpg",
- "board_sha256": "ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf",
- "regions": [{"name": "Z1", "box_source_px": [986, 605, 1466, 875], "cell": 10, "why": "R1", "cells": [10, 14]},
-             {"name": "Z2", "box_source_px": [660, 631, 1140, 901], "cell": 9, "why": "active", "cells": [9]}]}
+{
+ "id": "G509-20180311-0001",
+ "state": "closed",
+ "acknowledged_by": "operator-demo",
+ "acknowledged_at_us": 205000000,
+ "acknowledged_at_wall": "2018-03-11T16:13:25.000",
+ "closed_by": "operator-demo",
+ "closed_at_us": 240000000,
+ "closed_at_wall": "2018-03-11T16:14:00.000",
+ "close_reason": "Demonstration: walker on the stairs, no action needed",
+ "clock": {"window_end_us": 190000000, "local_decision_us": 190000000, "sent_us": 190000000, "response_us": 194000000, "incident_us": 190000000, "displayed_us": 191000000, "card_opened_us": 200000000, "acknowledged_us": 205000000, "closed_us": 240000000},
+ "clock_wall": {"window_end_wall": "2018-03-11T16:13:10.000", "local_decision_wall": "2018-03-11T16:13:10.000", "sent_wall": "2018-03-11T16:13:10.000", "response_wall": "2018-03-11T16:13:14.000", "incident_wall": "2018-03-11T16:13:10.000", "displayed_wall": "2018-03-11T16:13:11.000", "card_opened_wall": "2018-03-11T16:13:20.000", "acknowledged_wall": "2018-03-11T16:13:25.000", "closed_wall": "2018-03-11T16:14:00.000"}
+}
 ```
 
-Lecture : un homme entre dans l'escalier interdit (cellules 9 et 10) pendant la fenêtre 180–190 s. RF-DETR Nano le voit à 189,8 s (confiance 0,841). La **pré-alerte part à 190 s**, sans modèle. La réponse (vide, faux client) arrive à 194 s et pose l'étiquette `not_confirmed` : l'incident reste ouvert et la pré-alerte reste. La fenêtre 19 s'y ajoute à 200 s (`update`). Les deux zooms Z1 et Z2 montrent le morceau R1 : la question porte donc deux clauses « FORBIDDEN ZONE ».
+**La fenêtre 18** (`result["hybrid"]["windows"]`) :
 
-## 9. Ce qui manque encore pour l'écran
+```json
+{
+ "window": 18,
+ "start_us": 180000000,
+ "end_us": 190000000,
+ "ready_us": 190000000,
+ "reasons": ["V3", "R1"],
+ "board": "6bc2f728c86aa606.jpg",
+ "board_sha256": "ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf",
+ "regions": [{"name": "Z1", "box_source_px": [986, 605, 1466, 875], "cell": 10, "why": "R1", "cells": [10, 14]}, {"name": "Z2", "box_source_px": [660, 631, 1140, 901], "cell": 9, "why": "active", "cells": [9]}]
+}
+```
 
-| Manque | Aujourd'hui | Proposition |
-|---|---|---|
-| **Image « avant »** d'un objet abandonné | n'existe pas : l'automate objet est l'étape 2 | un champ `before_frame_us` par pièce objet, et la ligne du zoom objet de la planche |
-| **Phrase de Gemini pour une intrusion R1** | absente de l'incident : seule l'étiquette est notée. La phrase (`findings[].reason`, `summary`) n'existe que dans le journal des appels (`CallJournal`, par clé) | recopier `reason` et `summary` dans la notification `label` |
-| **Heure de la réponse de Gemini pour une intrusion R1** | `clock.sent_us` et `clock.response_us` restent `null` ; l'heure n'est que dans `notifications[kind=label].at_us` | remplir `clock.response_us` à la première étiquette |
-| **Chemin de la planche** | seulement le nom (`board`), par jointure sur `window` ; le dossier dépend du script ; une pièce R1 ne porte pas de `key` | ajouter `board` et `zoom` à chaque pièce, et un dossier de planches fixé par la session |
-| **Zone en pixels sur l'image entière** | seulement des cellules de grille (`anchor`) ; rectangles des zooms dans `regions` | l'écran dessine les cellules de `anchor` sur la vue d'ensemble |
-| **Début observable T0** | non produit (annotation, évaluation seulement) | rien à faire pour l'exploitation ; l'écran affiche `opened_us` comme « début de la fenêtre » |
-| **Heure murale** | `clock_start_s` absent du résultat | recopier `clock_start_s` et le fuseau dans `result` |
-| **Identifiant stable** | `G509-0001` repart à 1 à chaque registre ; deux sessions peuvent donner le même `id` | préfixer par la session : `"<caméra>-<session>-<n>"` |
-| **État de la caméra** | le mode dégradé (« analyse indisponible »), les fenêtres non jugées et les morceaux non montrés sont dans le journal du rejeu (`log`), pas dans le registre | un canal « état caméra » séparé des incidents |
-| **Signalements secondaires** | INTRUSION hors zone et OBJECT_LEFT hors candidat objet sont dans `log["outside_zone"]` et `log["object_hints"]` ; ARCHITECTURE.md 4.4 veut qu'ils soient visibles à la relecture | les rattacher à la fenêtre, affichés sur la fiche sans notification |
-| **Objet non vérifié après 10 minutes** | codé, mais jamais déclenché (aucun candidat objet avant l'étape 2) | — |
-| **Délai cible par classe** (15, 30, 60, 60 s) | dans ARCHITECTURE.md seulement, non signé | une table de configuration lue par l'écran |
-| **Noms affichables** | classes en anglais (`person_down`…) | traduction côté écran |
-| **Persistance du registre** | le registre est reconstruit à chaque rejeu ; seul le journal des appels est persistant | à décider avec l'étape 4 : l'écran ne doit pas perdre un acquittement au redémarrage |
+**L'état de la caméra** (`registry.status_json()`) sur ces 5 minutes : `{"degraded": [], "technical": [], "not_judged": [], "not_shown": [], "secondary": []}`.
 
-## 10. Règles que l'écran doit respecter
+Lecture :
+- Un homme entre dans l'escalier interdit (cellules 9 et 10, rectangle `[480, 536, 1440, 804]` sur une image `[1920, 1072]`) pendant la fenêtre 180–190 s.
+- RF-DETR Nano le voit à 189,8 s. La **pré-alerte part à 190 s (16:13:10)**, sans modèle.
+- La réponse arrive à 194 s et pose `not_confirmed` : l'incident reste ouvert, la pré-alerte reste.
+- La fenêtre 19 s'y ajoute (`update`, 200 s) avec sa propre réponse.
+- L'opérateur acquitte à 16:13:25 et ferme à 16:14:00 avec un motif.
 
-1. Une pré-alerte s'affiche dès `pre_alert_at_us`, quelle que soit l'étiquette, présente ou à venir.
-2. Seul `acknowledge` clôt un incident, avec le nom de l'opérateur.
+## 10. Les 14 manques de la version 1
+
+| # | Manque | État | Où |
+|---|---|---|---|
+| 1 | Image « avant » d'un objet abandonné | **attend l'étape 2** : il faut d'abord l'automate objet, qui épingle l'image d'avant le dépôt dès la création de la pièce (ARCHITECTURE.md 7.2). Aucun candidat objet n'est produit aujourd'hui | — |
+| 2 | Phrase de Gemini pour une intrusion R1 | **corrigé** : `answers[].reason` et `summary`, toutes classes | section 5 |
+| 3 | Heure de la réponse pour une intrusion R1 | **corrigé** : `clock.sent_us`, `clock.response_us`, `answers[].response_us` | sections 5, 8 |
+| 4 | Chemin de la planche | **corrigé** : `board.path` = `data/boards/<caméra>/<sha256>.jpg` sur l'incident, les pièces et les réponses ; `store_boards` l'écrit (`alert_example.py`, `hybrid_dry_run.py`) | section 1 |
+| 5 | Zone en pixels | **corrigé** : `anchor_box_px`, `frame_size` ; rectangles des zooms dans la fenêtre | section 3 |
+| 6 | Début observable T0 | **ne relève pas de la chaîne** : T0 vient de l'annotation, en évaluation seulement ; l'écran ne peut pas le connaître en exploitation. Les annotations de G509, G299 et des clips CAVIAR pour le lot 3 (Julian, Roy) le fourniront aux mesures de délai de l'étape 5 | — |
+| 7 | Heure murale | **corrigé** : champs `*_wall`, `registry.video_us`. Limite : MEVA ne donne pas de fuseau ; l'heure est locale au site | sections 1, 8 |
+| 8 | Identifiant stable | **corrigé** : `IncidentIds`, compteur persistant par caméra et par jour ; même ouverture, même numéro après redémarrage | section 3 |
+| 9 | État de la caméra | **corrigé** : `registry.status_json()` | section 9 |
+| 10 | Signalements secondaires | **corrigé** : `status_json()["secondary"]`, avec phrase, zoom et planche | — |
+| 11 | Objet « non vérifié » après 10 minutes | **attend l'étape 2** : le code existe et il est testé à blanc, mais aucun candidat objet n'est produit avant l'automate | — |
+| 12 | Délai cible par classe | **corrigé pour l'affichage** : `deadline_s`. **Les valeurs attendent la signature métier** (Julian, ARCHITECTURE.md 13.2) | section 3 |
+| 13 | Noms affichables | **corrigé** : `cls_label` en français | section 3 |
+| 14 | Persistance | **corrigé pour ce qui ne se recalcule pas** : actions de l'opérateur (`ActionLog`), identifiants (`IncidentIds`), réponses (`CallJournal`). Le registre se reconstruit par rejeu. **Reste à l'étape 4/5** : une boucle en direct qui alimente le registre au fil de la vidéo, au lieu d'un rejeu en bloc | section 1 |
+
+## 11. Règles que l'écran doit respecter
+
+1. Une pré-alerte s'affiche dès `pre_alert_at_us`, quelle que soit l'étiquette.
+2. Acquitter n'est pas fermer : seul `close`, avec un nom et un motif, clôt un incident.
 3. `not_confirmed` n'est pas une fermeture : l'incident reste dans la file.
-4. Pré-alerte, alerte, mise à jour, étiquette et acquittement sont des événements distincts à l'écran.
-5. L'écran enregistre `displayed` à l'affichage réel et `card_opened` à l'ouverture de la fiche. Sans ces deux valeurs, ni le délai d'alerte ni le coût humain ne se mesurent.
+4. Pré-alerte, alerte, mise à jour, étiquette, acquittement et fermeture sont des événements distincts à l'écran.
+5. L'écran appelle `displayed` à l'affichage réel et `card_opened` à l'ouverture de la fiche. Sans eux, ni le délai d'alerte ni le coût humain ne se mesurent.
+6. L'état de la caméra (`status_json`) s'affiche à part : un badge « analyse indisponible » ne rétablit aucune couverture.

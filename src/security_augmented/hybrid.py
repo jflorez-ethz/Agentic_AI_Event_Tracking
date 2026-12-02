@@ -38,6 +38,15 @@ Failures and degraded mode (4.5)
   consecutive not-judged windows or when the oldest waiting request is older than 30 s, and ends with a valid answer
   once nothing waits longer than 30 s. R1 pre-alerts never depend on a call.
 
+Boards: each board is kept at a path fixed by its camera and content, BOARD_DIR/<camera>/<sha256>.jpg (relative to
+the repository root; store_boards writes them), whatever script made it. Every signal carries {"path", "sha256",
+"window", "zoom"}, and every incident its first signal's board.
+
+What the operator sees (ALERT_FORMAT.md): each incident keeps Gemini's answers about it (class, zoom, sentence,
+summary, time), the R1 intrusions included; findings that open nothing (intrusion outside a zone, object hints) and
+the camera's status (degraded periods, windows not judged, pieces not shown) are kept in the registry beside the
+incidents. Operator actions kept in the registry's ActionLog are replayed at their time.
+
 Clock (6): every time is on the video's axis. A replay with a fake or archived client delivers each answer at its
 sending time plus its latency (6.3); the registry records window end, local decision, sending, answer and
 registration for each signal.
@@ -54,6 +63,7 @@ from .incidents import (FIGHT, INTRUSION, MAX_CELLS, OBJECT_LEFT, PERSON_DOWN, C
 
 US = 1_000_000
 QUESTION_VERSION = "v3"
+BOARD_DIR = "data/boards"
 ROLES = ("R1", "person", "object")
 PRIORITY = {"R1": 0, "person": 1, "object": 2, "V3": 3}
 REQUEST_TIMEOUT_US = 15 * US
@@ -180,6 +190,8 @@ class HybridCall:
     verdicts: list
     regions: list
     version: str = QUESTION_VERSION
+    board_sha256: str | None = None
+    frame_size: list | None = None
 
     @property
     def priority(self) -> int:
@@ -242,7 +254,8 @@ def plan(result: dict, session: str = "s0") -> list[HybridCall]:
         q, verdicts, regions = compose_question(zooms)
         calls.append(HybridCall(call_key(result["camera"], session, e["start_us"]), result["camera"], session,
                                 e["window"], e["start_us"], e["end_us"], e["ready_us"], list(e["reasons"]),
-                                e.get("board"), zooms, pieces, q, verdicts, regions))
+                                e.get("board"), zooms, pieces, q, verdicts, regions,
+                                board_sha256=e.get("board_sha256"), frame_size=result["hybrid"].get("frame_size")))
     keys = [c.key for c in calls]
     if len(set(keys)) != len(keys):
         raise AssertionError("two calls share a key")
@@ -266,6 +279,38 @@ def parse_answer(text: str, call: HybridCall) -> list[dict]:
             seen.add((f["verdict"], f["region"]))
             out.append(f)
     return out
+
+
+# ---------- boards ----------
+
+def board_path(camera: str, sha256: str) -> str:
+    """Where a board is kept, relative to the repository root: fixed by the camera and the board's content."""
+    return f"{BOARD_DIR}/{camera}/{sha256}.jpg"
+
+
+def board_ref(call: HybridCall, zoom: str | None = None) -> dict:
+    return {"path": board_path(call.camera, call.board_sha256) if call.board_sha256 else None,
+            "sha256": call.board_sha256, "window": call.window, "zoom": zoom}
+
+
+def store_boards(result: dict, boards: dict, root) -> list[Path]:
+    """Write the hybrid windows' boards (chain.run's {name: JPEG}) at root/board_path; returns the paths written.
+    A board already there with the same content is left as it is."""
+    import hashlib
+    written = []
+    for e in result["hybrid"]["windows"]:
+        if not e.get("board") or e["board"] not in boards:
+            continue
+        data = boards[e["board"]]
+        sha = hashlib.sha256(data).hexdigest()
+        if e.get("board_sha256") not in (None, sha):
+            raise ValueError(f"window {e['window']}: board bytes differ from the recorded SHA-256")
+        path = Path(root) / board_path(result["camera"], sha)
+        if not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        written.append(path)
+    return written
 
 
 # ---------- persistence ----------
@@ -403,16 +448,22 @@ def replay(calls: list[HybridCall], answer, *, journal: CallJournal | None = Non
     """Replay a camera's calls against `answer(call) -> {"text", "latency_ms", "usage"?}` (a fake or archived client,
     or HybridGemini.answer_fn for an authorized run), applying, in time order, the R1 pre-alerts at each window's
     end and each final outcome at its time. Returns the registry and the log of counters."""
-    reg = registry or Registry()
+    sizes = [c.frame_size for c in calls if c.frame_size]
+    reg = registry or Registry(frame_size=sizes[0] if sizes else None)
+    if reg.frame_size is None and sizes:
+        reg.frame_size = list(sizes[0])
     journal = journal if journal is not None else CallJournal()
     log = {"calls": len(calls), "attempts": 0, "journal_hits": 0, "not_judged": [], "uncovered_us": [],
            "invalid_answers": [], "degraded": [], "technical": [], "max_wait_us": 0, "outside_zone": [],
-           "object_hints": [], "judged_no_object": [], "not_shown": [], "windows_with_findings": 0, "findings": 0}
+           "object_hints": [], "judged_no_object": [], "not_shown": [], "windows_with_findings": 0, "findings": 0,
+           "actions_unknown": []}
     by_key = {c.key: c for c in calls}
     for c in calls:
         for p in c.pieces:
             if not p["zooms"]:
                 log["not_shown"].append({"window": c.window, "role": p["role"], "cells": p["cells"]})
+                reg.camera_status["not_shown"].append({"window": c.window, "role": p["role"], "cells": p["cells"],
+                                                       "start_us": c.start_us, "end_us": c.end_us})
     events = []
     for c in calls:
         for n, p in enumerate(c.pieces):
@@ -420,14 +471,28 @@ def replay(calls: list[HybridCall], answer, *, journal: CallJournal | None = Non
                 events.append((c.end_us, 0, c.window, ("rule", c.key, n)))
     for o in _schedule(calls, answer, journal, concurrency, log):
         events.append((o["at_us"], 1, by_key[o["key"]].window, ("outcome", o)))
+    for a in (reg.actions.actions if reg.actions is not None else []):
+        events.append((a["at_us"], 2, -1, ("action", a)))
+    reg.camera_status["degraded"].extend(log["degraded"])
+    reg.camera_status["technical"].extend(log["technical"])
+    spans = {c.window: (c.start_us, c.end_us) for c in calls}
+    reg.camera_status["not_judged"].extend({**x, "start_us": spans[x["window"]][0], "end_us": spans[x["window"]][1]}
+                                           for x in log["not_judged"])
     piece_incident: dict[tuple, str] = {}
     for _, _, _, ev in sorted(events, key=lambda e: e[:3]):
         if ev[0] == "rule":
             _, key, n = ev
             c, p = by_key[key], by_key[key].pieces[n]
             _, inc = reg.add(Candidate(INTRUSION, c.camera, p["cells"], c.start_us, c.end_us, "R1", c.window), p["note"],
-                             anchor=p["anchor"], times={"window_end_us": c.end_us, "local_decision_us": c.end_us})
+                             anchor=p["anchor"], times={"window_end_us": c.end_us, "local_decision_us": c.end_us},
+                             board=board_ref(c, p["zooms"][0] if p["zooms"] else None))
             piece_incident[(key, n)] = inc.id
+        elif ev[0] == "action":
+            a = ev[1]
+            if any(i.id == a["id"] for i in reg.incidents):
+                reg.replay_action(a)
+            else:
+                log["actions_unknown"].append(a)
         else:
             apply_outcome(reg, by_key[ev[1]["key"]], ev[1], piece_incident, log)
     log["degraded_s"] = sum(b - a for a, b in log["degraded"]) / US
@@ -447,7 +512,8 @@ def apply_outcome(reg: Registry, call: HybridCall, outcome: dict, piece_incident
             if p["role"] == "object":
                 _, inc = reg.add(Candidate(OBJECT_LEFT, call.camera, p["cells"], call.start_us, call.end_us, "object",
                                            call.window), at_us=outcome["at_us"], source="failed_judgement",
-                                 key=call.key, times={"window_end_us": call.end_us, "local_decision_us": call.ready_us})
+                                 key=call.key, times={"window_end_us": call.end_us, "local_decision_us": call.ready_us},
+                                 board=board_ref(call, p["zooms"][0] if p["zooms"] else None))
                 reg.label(inc.id, "unverified", at_us=outcome["at_us"], key=call.key)
         return
     if call.key in reg.applied_keys:
@@ -456,11 +522,27 @@ def apply_outcome(reg: Registry, call: HybridCall, outcome: dict, piece_incident
     at = outcome["at_us"]
     times = {"window_end_us": call.end_us, "local_decision_us": call.ready_us, "sent_us": outcome.get("sent_us"),
              "response_us": outcome.get("response_us")}
+    zoom_names = {z["name"] for z in call.zooms}
 
-    def open_intrusion(p, source, label):
+    def answer_of(f, shown_on=None):
+        """What the operator sees of one answer: the finding's class, zoom and sentence (None when the answer found
+        nothing for this incident), the summary sentence and the times. The board points at the finding's zoom, or
+        at the zoom that showed the piece (shown_on) when nothing was found."""
+        region = f["region"] if f else None
+        zoom = region if region in zoom_names else shown_on
+        return {"key": call.key, "window": call.window, "verdict": f["verdict"] if f else None, "region": region,
+                "reason": f["reason"] if f else None, "summary": outcome.get("summary"),
+                "sent_us": outcome.get("sent_us"), "response_us": outcome.get("response_us"),
+                "board": board_ref(call, zoom)}
+
+    def open_intrusion(p, source, label, f=None):
+        zoom = f["region"] if f else (p["zooms"][0] if p["zooms"] else None)
         _, inc = reg.add(Candidate(INTRUSION, call.camera, p["cells"], call.start_us, call.end_us, "R1", call.window),
-                         p["note"], anchor=p["anchor"], at_us=at, times=times, source=source, key=call.key)
+                         p["note"], anchor=p["anchor"], at_us=at, times=times, source=source, key=call.key,
+                         board=board_ref(call, zoom))
         reg.label(inc.id, label, at_us=at, key=call.key)
+        if f is not None:
+            reg.record_answer(inc.id, answer_of(f))
 
     if status != "judged":
         for p in call.pieces:
@@ -481,27 +563,33 @@ def apply_outcome(reg: Registry, call: HybridCall, outcome: dict, piece_incident
                 open_intrusion(p, "failed_judgement", "unverified")
             continue
         confirmed = bool(set(p["zooms"]) & hit)
+        found = next((f for f in findings if f["verdict"] == "INTRUSION" and f["region"] in p["zooms"]), None)
         if p["rejected"]:
             if confirmed:
-                open_intrusion(p, "model", "confirmed")
+                open_intrusion(p, "model", "confirmed", found)
         else:
-            reg.label(piece_incident[(call.key, n)], "confirmed" if confirmed else "not_confirmed", at_us=at,
-                      key=call.key)
+            inc_id = piece_incident[(call.key, n)]
+            reg.label(inc_id, "confirmed" if confirmed else "not_confirmed", at_us=at, key=call.key)
+            if not any(a["key"] == call.key for a in reg.get(inc_id).answers):  # one answer per call and incident
+                reg.record_answer(inc_id, answer_of(found, p["zooms"][0]))
     for f in findings:
         z = zooms.get(f["region"])
         if f["verdict"] == "INTRUSION":
             if z is None or "R1" not in z["roles"]:
                 log["outside_zone"].append({"window": call.window, "region": f["region"], "reason": f["reason"]})
+                reg.secondary.append({"kind": "intrusion_outside_zone", **answer_of(f)})
             continue
         full = z is None
         cells = [] if full else z["cells"][:MAX_CELLS]
         if f["verdict"] == "OBJECT_LEFT" and (full or "object" not in z["roles"]):
             log["object_hints"].append({"window": call.window, "region": f["region"], "cells": cells,
                                         "reason": f["reason"]})
+            reg.secondary.append({"kind": "object_hint", "cells": cells, **answer_of(f)})
             continue
-        reg.add(Candidate(VERDICT_CLASS[f["verdict"]], call.camera, cells, call.start_us, call.end_us, "model",
-                          call.window), {"finding": f}, full_frame=full, at_us=at, times=times, source="model",
-                key=call.key)
+        _, inc = reg.add(Candidate(VERDICT_CLASS[f["verdict"]], call.camera, cells, call.start_us, call.end_us,
+                                   "model", call.window), {"finding": f}, full_frame=full, at_us=at, times=times,
+                         source="model", key=call.key, board=board_ref(call, None if full else f["region"]))
+        reg.record_answer(inc.id, answer_of(f))
     objects_hit = {f["region"] for f in findings if f["verdict"] == "OBJECT_LEFT"}
     for p in call.pieces:
         if p["role"] == "object" and p["zooms"] and not set(p["zooms"]) & objects_hit:

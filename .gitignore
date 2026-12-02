@@ -26,3 +26,8 @@ data/chad/
 
 # Boards prepared for Gemini test batches (MEVA and CAVIAR frames; never committed)
 data/gemini_batches/
+
+# Boards of the hybrid path (data/boards/<camera>/<sha256>.jpg: MEVA and CAVIAR frames) and the incident registry's
+# files (stable ids, operator actions); local, never committed
+data/boards/
+data/registry/

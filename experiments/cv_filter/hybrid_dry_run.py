@@ -10,7 +10,8 @@ Checks, per camera:
   - restart: a second replay on the same call journal asks nothing;
   - G509: the first intrusion's pre-alert is at 190 s, before any answer, and stays (open, same time) after an empty,
     a late (over 15 s) and an invalid answer.
-Boards go to data/meva/chain/hybrid_<camera>/ (local, gitignored); the summary, without images, to
+Boards go to data/meva/chain/hybrid_<camera>/ and to data/boards/<camera>/<sha256>.jpg (the path the incidents carry;
+both local, gitignored); the summary, without images, to
 experiments/cv_filter/hybrid_dry_run.json.
 """
 import json
@@ -25,7 +26,7 @@ import arch_chain as ac  # noqa: E402
 
 from security_augmented.activity_filter import US  # noqa: E402
 from security_augmented.chain import ChainConfig, run  # noqa: E402
-from security_augmented.hybrid import CallJournal, plan, replay  # noqa: E402
+from security_augmented.hybrid import CallJournal, plan, replay, store_boards  # noqa: E402
 
 T0, T1 = 0, 1200
 CASES = [("G509", True, 21), ("G299", False, 112)]  # camera, demo zone and R1 check, expected V3 windows
@@ -55,6 +56,7 @@ def main():
         a, boards_a = run(frames, (T1 - T0) * US, frame_at, cfg)
         b, boards_b = run(frames, (T1 - T0) * US, frame_at, cfg)
         ac.save(a, boards_a, f"hybrid_{cam}_{T0:04d}-{T1:04d}")
+        store_boards(a, boards_a, HERE.parents[1])  # data/boards/<camera>/<sha256>.jpg, the path incidents carry
         calls = plan(a, SESSION)
         h = a["hybrid"]
         with tempfile.TemporaryDirectory() as tmp:

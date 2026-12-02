@@ -164,6 +164,7 @@ def test_hybrid_chain_sends_every_v3_window_and_every_rule_window_once_with_z_zo
                                                                 r1_confirm=True, hybrid=True), detector=BrightBlob("car"))
     assert a == b and boards_a == boards_b  # two replays identical
     h = a["hybrid"]
+    assert h["frame_size"] == [W, H] and a["clock_start_s"] == 0.0  # for anchor boxes and wall-clock times
     sent = {x["window"] for x in a["windows_sent"]}
     assert h["v3_windows"] == len(sent) and {e["window"] for e in h["windows"]} >= sent
     # The detector saw a car, not a person: R1 pieces are turned down, yet their windows go, with the R1 role.
