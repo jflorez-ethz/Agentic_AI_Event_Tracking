@@ -1,6 +1,6 @@
 # Journal du projet — filtre de coût, règles et chemin Gemini
 
-Mis à jour le 2 décembre 2026, après l'étape 1 du plan (chemin hybride, à blanc).
+Mis à jour le 2 décembre 2026, après la préparation du test de fumée v3 et le contrat d'alerte.
 
 À lire en premier dans toute nouvelle session : Fable, Opus, Astra ou un coéquipier.
 
@@ -62,7 +62,8 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 | 02/12 | après `9f9900c` | **ARCHITECTURE.md réécrit pour la version 1** (chemin hybride), sans changement de code | Réflexion de Gemini : 216 des 251 jetons de sortie, 44 % du coût d'un appel ; sans elle, G341 passerait de 85 % à 48 % de l'opérateur en 2027 [C]. Le tableau marque cinq étapes indispensables | ARCHITECTURE.md |
 | 02/12 | `e706dd3` | **Revue de la V1** : comptes vérifiés, objets réintégrés, plan pour sept classes, CHAD et nuit | G299/G341 en janvier : marge de 2,28/1,71 relectures par heure à 20 s, avant autres frais. Aucun nouvel appel. | ARCHITECTURE_V1_CRITIQUE.md |
 | 02/12 | `20ae1be` | **ARCHITECTURE.md, seconde rédaction : toute la revue appliquée**, sans changement de code ni appel | Un appel par fenêtre, question composée v3 à 0–3 constats ; fusion par ancre fixe, écart < 60 s ; délai compté du début observable à l'affichage ; automate objet (60 s d'absence, 12 questions/h) ; six étapes indispensables datées du 4 au 11 décembre | ARCHITECTURE.md |
-| 02/12 | après `20ae1be` | **Étape 1 : chemin hybride**, à blanc, faux client, aucun appel | G509 (zone de démo) : 21 fenêtres V3, 0 réclamée par une règle seule, 21 appels. G299 : 112 fenêtres V3, 0 réclamée par une règle seule, 112 appels, dont 31 avec un candidat personne. Clés uniques ; deux exécutions et deux rejeux identiques ; 0 appel après redémarrage. Pré-alerte de G509 à 190 s, intacte après une réponse vide, tardive ou invalide | `hybrid_dry_run.json` |
+| 02/12 | `3e2eb26` | **Étape 1 : chemin hybride**, à blanc, faux client, aucun appel | G509 (zone de démo) : 21 fenêtres V3, 0 réclamée par une règle seule, 21 appels. G299 : 112 fenêtres V3, 0 réclamée par une règle seule, 112 appels, dont 31 avec un candidat personne. Clés uniques ; deux exécutions et deux rejeux identiques ; 0 appel après redémarrage. Pré-alerte de G509 à 190 s, intacte après une réponse vide, tardive ou invalide | `hybrid_dry_run.json` |
+| 02/12 | après `3e2eb26` | **Test de fumée de la question v3 préparé (non envoyé)** et **contrat d'alerte** pour l'écran | 5 planches par le vrai chemin hybride, attendus écrits en les regardant ; coût maximal 0,0295 $ (2026) ; essai à blanc : schéma valide 5 sur 5 avec le faux client. ALERT_FORMAT.md : champs produits aujourd'hui, exemple G509, 14 manques listés | `gemini_v3_smoke_cases.json`, ALERT_FORMAT.md |
 
 ---
 
@@ -176,6 +177,20 @@ Par type sur les deux lots : intrusion 8 sur 9, rien à signaler 8 sur 9, chute 
 **Constaté à blanc :** sur les 20 minutes, aucune fenêtre n'est réclamée par une règle seule : tous les candidats tombent dans des fenêtres que V3 envoie déjà. Sur G299, 2 morceaux personne n'ont pas de zoom (« non montrés ») ; 14 morceaux R2 sans personne attendent l'automate objet (4 sur G509).
 
 **Sortie de `arch_chain_demo_zone_G509_r1_confirm.json` régénérée :** deux planches diffèrent du fichier commité (`553df87`). Le code de `20ae1be` produit exactement la même sortie que le nouveau : l'écart date de `93b4117` (planche pour chaque candidat), pas de l'étape 1. La pré-alerte reste à 190 s.
+
+**Test de fumée v3, prêt, non envoyé** (`gemini_v3_smoke.py`, attendus dans `gemini_v3_smoke_cases.json`, planches dans `data/gemini_batches/v3_smoke/`) :
+
+| Cas | Planche | Attendu, écrit avant l'envoi |
+|---|---|---|
+| V01 intrusion | G509 fenêtre 18, zone de démo, R1 vérifié par RF-DETR ; Z1 et Z2 montrent le morceau R1 | INTRUSION sur Z1 ou Z2 |
+| V02 gymnase | G299 fenêtre 3, candidat personne sur Z1 ; un sac et une veste sur les gradins (comme S04) | aucun constat ; OBJECT_LEFT admis (hors candidat objet, il n'alerte pas) |
+| V03 normale | G301 fenêtre 17, un SUV sur la route | aucun constat |
+| V04 chute | Rest_FallOnFloor fenêtre 2 (20–30 s), au sol à t3 | PERSON_DOWN |
+| V05 bagarre | Fight_OneManDown fenêtre 1 (10–20 s), contact à t1, un homme au sol à t2–t3 | FIGHT ; PERSON_DOWN admis en plus |
+
+Christian lance l'envoi (`GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini_v3_smoke.py`, puis `send`). Le script vérifie les empreintes des planches et des questions, le schéma de chaque réponse (0 à 3 constats, INTRUSION seulement avec une clause R1, zones présentes), puis enregistre réponses, jetons, coût et délai dans `gemini_v3_smoke.json`.
+
+**Contrat d'alerte :** [ALERT_FORMAT.md](ALERT_FORMAT.md). Manques principaux pour l'écran : image « avant » (étape 2) ; phrase et heure de réponse de Gemini absentes d'une intrusion R1 (seule l'étiquette est notée) ; chemin de planche par jointure seulement ; heure murale et identifiant stable absents ; pas d'état « fermé » (ouvert ou acquitté) ; état de la caméra hors du registre.
 
 **Pas construit :** automate objet, écran opérateur, métriques d'incident (I4). Le budget de vérification (I6) est abandonné : il reste un compteur d'appels et un plafond de 12 questions objet par caméra-heure [E].
 
@@ -295,6 +310,7 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, section 13.
 | `gemini_first_calls.py` | Premier lot, 10 planches (envoie après `send`) |
 | `gemini_second_batch.py` | Second lot, 18 planches difficiles (`--prepare`, puis envoi après `send`, empreintes vérifiées) |
 | `hybrid_dry_run.py` | Acceptation de l'étape 1 : chemin hybride sur 20 min de G509 et de G299, faux client, rien n'est envoyé |
+| `gemini_v3_smoke.py` | Test de fumée de la question v3 : 5 planches (`--prepare`, `--dry-run` avec faux client, puis envoi après `send`, empreintes et schéma vérifiés) |
 | `chad_*.py` | CHAD : chargeur restreint, inspection, candidats, index du zip distant, téléchargement vérifié, feuille d'étiquetage, identifiants dessinés sur l'image |
 
 ### Documents (`experiments/cv_filter/`)
@@ -310,6 +326,7 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, section 13.
 | I9_FEASIBILITY.md | Triage local, quantification, chemin Gemini, coûts |
 | GEMINI_TESTS.md | Les deux lots Gemini, la question v2, la portée sur CAVIAR, toutes les fenêtres V3, objets abandonnés |
 | ARCHITECTURE_V1_CRITIQUE.md | Revue du 2 décembre, corrections des chiffres, protocoles par classe et calendrier révisé |
+| ALERT_FORMAT.md | Contrat entre la chaîne et l'écran opérateur : champs d'un incident, horloge, exemple G509, manques |
 | JOURNAL.md | Ce journal |
 
 ### Données de résultats et de configuration
@@ -320,6 +337,7 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, section 13.
 | `zones/*.json` | Zones par caméra ; les `*_demo.json` ne sont pas validées |
 | `meva_threshold_frozen.json` | Paramètres figés de V3 |
 | `gemini_second_batch_cases.json` | Réponses attendues du lot 2, écrites avant l'envoi |
+| `gemini_v3_smoke_cases.json` | Test de fumée v3 : planches, questions, attendus écrits avant l'envoi |
 
 ---
 
@@ -347,7 +365,8 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, section 13.
 **Gemini** (seulement Christian, avec sa clé) :
 - `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini_first_calls.py`
 - `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini_second_batch.py` (refaire d'abord `--prepare` si les planches ont changé)
-- Les deux scripts affichent la liste et le coût maximal, puis attendent `send`.
+- `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini_v3_smoke.py` (question v3, 5 planches ; `--dry-run` sans clé ni envoi)
+- Les trois scripts affichent la liste et le coût maximal, puis attendent `send`.
 
 **Comptage des coûts :** `.venv/bin/python experiments/cv_filter/i9_gemini_calls.py --r2-confirm G509 G301 G299 G341`
 
