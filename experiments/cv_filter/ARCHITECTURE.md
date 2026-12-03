@@ -861,6 +861,22 @@ Pour les fausses alertes et le coût, par strate (caméra calme : G326, G300, G3
 - **Les échecs sont rapportés au même titre que les réussites**, dans l'ordre des classes et non dans l'ordre des résultats. Les résultats MEVA sont donnés à côté, jamais fondus dans la phrase sur les sites jamais vus.
 - Rien de ce qui vient des données contaminées (lots 1 et 2, test de fumée, pilote) n'est présenté comme une preuve de généralité.
 
+### 15.7 bis Résultats (3 décembre, `v1-gel`) [M]
+
+Rapport complet : `general_eval_report.md`. Rien n'a été changé après lecture.
+
+| Mesure | Résultat | Intervalle 95 % | Verdict |
+|---|---|---|---|
+| Personne au sol signalée dans le délai | 58 / 60 (96,7 %), délai médian 6,5 s | 91,7–100 % | **réussite** |
+| Bagarre signalée dans le délai | 43 / 60 (71,7 %), délai médian 12,3 s | 60–83,3 % | **échec** |
+| Objet abandonné | 0 / 1 | — | non évalué (moins de 5 cas) |
+| Intrusion ; incendie | — | — | non évaluée ; non couvert |
+| Fausses alertes, caméras calmes (2,15 h) | 0,93 / h | 0–2,64 | indéterminé |
+| Coût, caméras calmes, 2027, relecture comprise | 0,63 $ / caméra-heure | 0,43–1,01 | **réussite** |
+| Fausses alertes et coût, caméra chargée (G424, 20 min) | 3,0 / h ; 1,41 $ / h | — | indéterminé (une seule caméra) |
+
+Technique : 1 230 appels, 1,91 $, 1 réponse coupée par le plafond de jetons (réflexion), 3 réponses au-delà de 15 s, 0 plantage.
+
 ### 15.8 Coût de l'évaluation et plafond
 
 **La règle de Christian reste : le script ne s'arrête jamais au milieu faute de budget, et refuse de partir au-delà du plafond.**
@@ -914,8 +930,8 @@ Mesures (12 fils, sans carte graphique) : la chaîne complète prend 0,40 fois l
 | 2 | **pilote (lot 3)** : `gemini_pilot.py`, Christian tape `send` ; corrections de bugs seulement | fait le 3 décembre (11.4) |
 | 3 | **gel `v1-gel`** : code, question, paramètres, règle de découpe, vérité terrain (empreintes) | fait dès le pilote clos |
 | 4 | calcul local `general_eval.py --prepare` sur `v1-gel` ; comptage exact ; `general_eval_selection.json` commité | fait le 3 décembre : 1 230 appels, 6,99 $ garantis |
-| 5 | Christian vérifie le coût garanti face au plafond et tape `send`, depuis `git checkout --detach v1-gel` (les commits d'après le gel ne sont pas le commit gelé) | dès le calcul local |
-| 6 | `general_eval.py --score`, depuis `v1-gel` aussi : appariement, bootstrap, verdicts de 15.7 | dès la fin de l'envoi |
+| 5 | Christian vérifie le coût garanti face au plafond et tape `send`, depuis `git checkout --detach v1-gel` (les commits d'après le gel ne sont pas le commit gelé) | fait le 3 décembre |
+| 6 | `general_eval.py --score`, depuis `v1-gel` aussi : appariement, bootstrap, verdicts de 15.7 | fait le 3 décembre (15.7 bis) |
 | 7 | répétition, puis vidéo et rendu (11 décembre au plus tard) | dès les verdicts |
 
 ### 15.10 Scripts : rien ne part sans `send`
