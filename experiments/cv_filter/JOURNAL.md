@@ -1,6 +1,6 @@
 # Journal du projet — filtre de coût, règles et chemin Gemini
 
-Mis à jour le 3 décembre 2026, 21 h 30 : **évaluation générale faite sur `v1-gel`** : personne au sol RÉUSSITE (58/60), bagarre ÉCHEC (43/60), coût calme RÉUSSITE (0,63 $/h en 2027), fausses alertes indéterminées ; objet et intrusion non évalués ; 1,91 $ dépensés.
+Mis à jour le 3 décembre 2026, 22 h : **analyse des échecs de l'évaluation générale** (`GENERAL_EVAL_RESULTS.md`) ; travail intégré à la branche d'équipe `perception-prototype`. Évaluation : personne au sol RÉUSSITE (58/60), bagarre ÉCHEC (43/60), coût calme RÉUSSITE (0,63 $/h en 2027), fausses alertes indéterminées ; 1,91 $ dépensés.
 
 À lire en premier dans toute nouvelle session : Fable, Opus, Astra ou un coéquipier.
 
@@ -77,6 +77,7 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 | 03/12 | `47f020c` | **Contrôle de Christian (9 sur 10), corrections de la vérité ; scripts du pilote et de l'évaluation générale** ; faux client seulement, aucun appel | Fighting035 et Fighting031 réintégrées ; personnes au sol ajoutées dans 6 vidéos UCF (36 hors quota au lieu de 24) ; 1 398 appels, 6,99 $ garantis. Pilote préparé : **152 appels, 1,13 $ garantis** (reprises comprises), plafond 1,20 $ ; essai à blanc complet. Évaluation : essai à blanc sur un échantillon de 8 unités, refus hors `v1-gel` testé | ARCHITECTURE.md 11, 15 ; `gemini_pilot_dryrun_report.md` |
 | 03/12 | `v1-gel` | **Pilote réel, lancé par Christian ; bug d'ancre corrigé ; gel** | 152 appels, 0 hors schéma, 0 au-delà de 15 s (p99 6,5 s), 0 non jugée, **0,23 $** ; règle des 15 s non appliquée. Incidents : G509 6 (9 fenêtres R1, coupures ≥ 60 s, conformes), G299 0, chutes CAVIAR 2/1/1→2/4. Fragmentation zoom + V conforme à 5.1 : limite. Bug : ancre d'un zoom couvrant toute la grille pas en bloc 2×2 (5.1) ; corrigé, Rest_WiggleOnFloor passe de 1 à 2 incidents | ARCHITECTURE.md 11.4, `gemini_pilot_report.md`, `gemini_pilot_incidents.json` |
 | 03/12 | après `7d1738b` | **Évaluation générale, envoyée par Christian, sur `v1-gel`** | Personne au sol **réussite** 58/60 (IC 91,7–100 %) ; bagarre **échec** 43/60 (IC 60–83 %) ; objet non évalué (1 cas) ; calme : 0,93 FA/h (indéterminé), **0,63 $/h 2027 avec relecture (réussite)** ; chargée (G424 seule) : 3,0 FA/h, 1,41 $/h, indéterminé ; 1 230 appels, 1,91 $, 1 hors schéma, 3 au-delà de 15 s | `general_eval_report.md`, `general_eval_results.json` |
+| 03/12 | après `047d548` | **Analyse des échecs, sans correction** ; branche `perception-prototype` | Bagarres ratées (17) : 6 classées PERSON_DOWN (une alerte personne au sol part à temps), 3 reconnues 1,5 à 4 s trop tard, 6 actions brèves entre les 3 instants de la planche, 1 trop sombre, **0 par V3**, 1 erreur de notre découpe (Fighting024). Chutes ratées (2) : 1 annotation Le2i douteuse, 1 personne invisible sur la planche (CHAD). 136 incidents sans événement : 112 doublons zoom/V, 20 sur un vrai événement, 2 à 4 vraies fausses alertes (échantillon de 30 : 29 réels) ; 1,6 fiche par événement, environ 16 s de relecture en plus par événement | `GENERAL_EVAL_RESULTS.md`, `general_eval_analysis.json` |
 
 ---
 
@@ -240,6 +241,12 @@ Pour rejouer : `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini
 - Le plafond ne joue pas : au plus 3 éligibles en 20 minutes.
 - `hybrid_dry_run.json` (acceptation de l'étape 1) date d'avant la branche objet et n'a pas été relancé : ses comptes de fenêtres V3 ne changent pas, mais sur G509 la fenêtre 18 porte maintenant aussi des zooms objet (voir `alert_example_G509.json`).
 - **Conclusion : l'automate est testé, la validation est ouverte.** Il faut des scènes d'abandon réelles, par exemple des scénarios filmés avec consentement (ARCHITECTURE.md 7.4, point 4).
+
+**Analyse des échecs (3 décembre, 22 h)** — `GENERAL_EVAL_RESULTS.md` (document pour l'équipe), `general_eval_analysis.py` → `general_eval_analysis.json` ; aucun appel, aucune correction sur v1 :
+- Bagarres ratées (17) : 6 classées PERSON_DOWN, 3 trop tardives (de 1,5 à 4 s), 6 actions brèves entre les 3 instants de la planche (CHAD jouées de 3 à 7 s, Fighting012), 1 trop sombre (Assault017), 0 perdue par V3, 1 erreur de découpe (Fighting024 : 5 s au lieu de 120 s). Pour information : 43/59 sans cette erreur ; 49/60 en comptant toute alerte partie à temps. Verdict inchangé.
+- Chutes ratées (2) : Le2i Coffee_room_02 video (50), annotation [1, 1], aucune chute visible ; CHAD 2_071_1, personne invisible sur la planche.
+- 136 incidents sans événement : 112 doublons zoom/V, 9 même événement, 11 autre classe ou hors quota, 4 sans annotation ; vraies fausses alertes : 2 à 4 (Fighting040, ABODA video5, paire ambiguë Fighting046). Échantillon de 30 (graine 20261208) : 29 sur un vrai événement. Charge : 1,6 fiche par événement, environ 16 s de relecture en plus par événement.
+- **Branche d'équipe** : `main` local descendait de `group/perception-prototype` (78 commits d'avance, 0 de retard) ; intégré par avance rapide dans `perception-prototype`. `group/main` (README seul) n'a aucun ancêtre commun avec notre historique. Historique vérifié avant envoi : aucun secret, aucune vidéo, aucune image tirée des jeux de données, aucun fichier de plus de 1,2 Mo.
 
 **Résultats de l'évaluation générale (3 décembre, 21 h 25)** — système gelé `v1-gel` (`83f835a`), envoi lancé par Christian ; `general_eval_report.md`, `general_eval_results.json`. Aucun changement du système après lecture (15.3).
 - **Personne au sol : RÉUSSITE.** 58 sur 60 signalées dans le délai (96,7 %, intervalle 91,7–100 %) ; délai médian 6,5 s, pire 12,4 s (délai cible 60 s). Le2i 48 sur 49, CHAD 10 sur 11. Hors quota (UCF) : 28 sur 36.
@@ -591,6 +598,8 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, sections 11, 13 et
 | `truth/ai_annotations.json`, `truth/chad_ai_classes.csv` | Annotations faites par IA (UCF-Crime d'entraînement, ABODA ; classe des segments CHAD), figées |
 | `truth/controle_ia.csv` | 10 vidéos annotées par IA, tirées pour le contrôle à l'œil de Christian |
 | `pilot/`, `gemini_pilot.json`, `gemini_pilot_report.md`, `gemini_pilot_incidents.json` | Pilote réel du 3 décembre : manifeste, réponses et journaux des appels (aucune image), rapport technique, incidents rejoués |
+| `GENERAL_EVAL_RESULTS.md` | **Résultats de l'évaluation générale pour l'équipe** : résumé, verdicts, coût, analyse des échecs, limites, phrases pour la vidéo |
+| `general_eval_analysis.py`, `general_eval_analysis.json` | Analyse des ratés et des incidents sans événement (aucun appel) |
 | `general_eval_results.json`, `general_eval_report.md` | **Résultats de l'évaluation générale** (gelés, `v1-gel`) : rappel par classe et par source, intervalles, verdicts de 15.7, fausses alertes et coût, technique |
 | `general_eval_selection.json` | Copie commitée de la sélection de l'évaluation (comptage exact, coût garanti) ; l'original, lu par l'envoi, est `data/eval/run/selection.json` |
 
