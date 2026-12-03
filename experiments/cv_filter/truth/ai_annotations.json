@@ -1,28 +1,6 @@
 [
  {
   "source": "UCF-Crime Fighting",
-  "video": "Fighting038_x264.mp4",
-  "incidents": [
-   {
-    "class": "fight",
-    "start_s": 8.0,
-    "end_s": 26.0
-   }
-  ],
-  "fixed_camera": true,
-  "single_shot": true,
-  "notes": "restaurant; un homme en blanc agresse, jette une chaise sur un autre (16-24 s)"
- },
- {
-  "source": "UCF-Crime Fighting",
-  "video": "Fighting031_x264.mp4",
-  "incidents": [],
-  "fixed_camera": true,
-  "single_shot": true,
-  "notes": "indecidable: carrefour vu de loin, aucune bagarre lisible; un cycliste au sol vers 32-44 s, personnes qui courent vers 64-72 s"
- },
- {
-  "source": "UCF-Crime Fighting",
   "video": "Fighting015_x264.mp4",
   "incidents": [
    {
@@ -146,33 +124,11 @@
  },
  {
   "source": "UCF-Crime Fighting",
-  "video": "Fighting028_x264.mp4",
-  "incidents": [
-   {
-    "class": "fight",
-    "start_s": 8.0,
-    "end_s": 76.0
-   }
-  ],
-  "fixed_camera": true,
-  "single_shot": true,
-  "notes": "supérette; coups et lutte de 8 à environ 76 s, personnes plaquées au sol à 32-36 s et 52-56 s"
- },
- {
-  "source": "UCF-Crime Fighting",
   "video": "Fighting036_x264.mp4",
   "incidents": [],
   "fixed_camera": false,
   "single_shot": false,
   "notes": "exclu: caméra mobile (pan, zoom x2 à x13 affiché); bagarre de rue avec personnes au sol bien visible"
- },
- {
-  "source": "UCF-Crime Fighting",
-  "video": "Fighting035_x264.mp4",
-  "incidents": [],
-  "fixed_camera": true,
-  "single_shot": true,
-  "notes": "indecidable: intérieur de bus, image floutée et très sombre, rien de lisible"
  },
  {
   "source": "UCF-Crime Fighting",
@@ -363,33 +319,11 @@
  },
  {
   "source": "UCF-Crime Fighting",
-  "video": "Fighting005_x264.mp4",
-  "incidents": [],
-  "fixed_camera": true,
-  "single_shot": true,
-  "notes": "indecidable: hall d'hôtel de nuit, silhouettes petites et sombres près de la porte vers 32-44 s, aucun coup lisible"
- },
- {
-  "source": "UCF-Crime Fighting",
   "video": "Fighting004_x264.mp4",
   "incidents": [],
   "fixed_camera": true,
   "single_shot": false,
   "notes": "exclu: montage, la même scène est rejouée trois fois (l'horloge incrustée repart à 324 s et à 468 s); bousculades autour du billard"
- },
- {
-  "source": "UCF-Crime Fighting",
-  "video": "Fighting040_x264.mp4",
-  "incidents": [
-   {
-    "class": "fight",
-    "start_s": 28.0,
-    "end_s": 48.0
-   }
-  ],
-  "fixed_camera": true,
-  "single_shot": true,
-  "notes": "ruelle de nuit; un homme renversé à 28 s, lutte au corps à corps près de la voiture 32-44 s"
  },
  {
   "source": "UCF-Crime Fighting",
@@ -464,14 +398,6 @@
  },
  {
   "source": "UCF-Crime Assault",
-  "video": "Assault037_x264.mp4",
-  "incidents": [],
-  "fixed_camera": true,
-  "single_shot": true,
-  "notes": "indecidable: comptoir de bar bondé vu de dessus, aucune agression lisible"
- },
- {
-  "source": "UCF-Crime Assault",
   "video": "Assault018_x264.mp4",
   "incidents": [
    {
@@ -507,14 +433,6 @@
   "fixed_camera": true,
   "single_shot": true,
   "notes": "café; rixe à 18-24 s, une personne au sol 22-50 s, lutte au sol et empoignades jusqu'à 78 s"
- },
- {
-  "source": "UCF-Crime Assault",
-  "video": "Assault048_x264.mp4",
-  "incidents": [],
-  "fixed_camera": true,
-  "single_shot": true,
-  "notes": "indecidable: sortie d'école bondée, aucune agression lisible"
  },
  {
   "source": "UCF-Crime Assault",
@@ -640,20 +558,6 @@
  },
  {
   "source": "UCF-Crime Assault",
-  "video": "Assault007_x264.mp4",
-  "incidents": [
-   {
-    "class": "fight",
-    "start_s": 18.0,
-    "end_s": 60.0
-   }
-  ],
-  "fixed_camera": true,
-  "single_shot": true,
-  "notes": "sas de distributeurs; des hommes masqués attaquent avec une hache, le gardien endormi est frappé vers 52-60 s; caméra heurtée à 36 s et 60 s (image déplacée)"
- },
- {
-  "source": "UCF-Crime Assault",
   "video": "Assault030_x264.mp4",
   "incidents": [
    {
@@ -747,34 +651,6 @@
   "fixed_camera": true,
   "single_shot": true,
   "notes": "cour devant un bâtiment; rixe de groupe de 10 s à environ 215 s, une personne au sol dès 12 s et plusieurs personnes allongées de 144 s à la fin (251 s); planche d'ensemble à 12 s, bornes à ±12 s"
- },
- {
-  "source": "UCF-Crime Assault",
-  "video": "Assault038_x264.mp4",
-  "incidents": [
-   {
-    "class": "fight",
-    "start_s": 2.0,
-    "end_s": 4.6
-   }
-  ],
-  "fixed_camera": true,
-  "single_shot": true,
-  "notes": "bar, vidéo de 4,6 s; un homme en frappe un autre à 2-2,5 s, jusqu'à la fin"
- },
- {
-  "source": "UCF-Crime Assault",
-  "video": "Assault033_x264.mp4",
-  "incidents": [
-   {
-    "class": "fight",
-    "start_s": 20.0,
-    "end_s": 40.0
-   }
-  ],
-  "fixed_camera": true,
-  "single_shot": true,
-  "notes": "ascenseur; un homme agresse une jeune femme 20-40 s"
  },
  {
   "source": "UCF-Crime Assault",
@@ -1147,5 +1023,207 @@
   "fixed_camera": true,
   "single_shot": true,
   "notes": "hall vu de haut; agression au bord gauche 12-26 s, une personne au sol à 24 s jusqu'à la fin"
+ },
+ {
+  "source": "UCF-Crime Fighting",
+  "video": "Fighting035_x264.mp4",
+  "incidents": [
+   {
+    "class": "fight",
+    "start_s": 2.0,
+    "end_s": 28.0
+   }
+  ],
+  "fixed_camera": true,
+  "single_shot": true,
+  "notes": "réexamen du 3/12 (critère moins sévère, contrôle de Christian) : intérieur de bus, visages et haut de l'image floutés ; bousculade et coups entre passagers de 2 à 28 s (personne projetée à 4 s, mêlée au sol vers 16 s)"
+ },
+ {
+  "source": "UCF-Crime Fighting",
+  "video": "Fighting031_x264.mp4",
+  "incidents": [
+   {
+    "class": "fight",
+    "start_s": 28.0,
+    "end_s": 48.0
+   },
+   {
+    "class": "person_down",
+    "start_s": 30.0,
+    "end_s": 46.0
+   }
+  ],
+  "fixed_camera": true,
+  "single_shot": true,
+  "notes": "réexamen du 3/12 (critère moins sévère) : carrefour vu de loin ; des personnes en gilet empoignent quelqu'un près d'un vélo à 28-32 s, une personne au sol 30-46 s, nouvelles empoignades vers 88-94 s ; confiance faible"
+ },
+ {
+  "source": "UCF-Crime Fighting",
+  "video": "Fighting005_x264.mp4",
+  "incidents": [],
+  "fixed_camera": true,
+  "single_shot": true,
+  "notes": "indecidable (réexamen du 3/12, maintenu) : hall d'hôtel de nuit, silhouettes sombres derrière la porte vitrée, on ne comprend pas ce qui se passe"
+ },
+ {
+  "source": "UCF-Crime Assault",
+  "video": "Assault037_x264.mp4",
+  "incidents": [],
+  "fixed_camera": true,
+  "single_shot": true,
+  "notes": "indecidable (réexamen du 3/12, maintenu) : comptoir de bar bondé vu de dessus ; gestes brusques vers 20-28 s, mais on ne peut pas dire s'il y a une agression"
+ },
+ {
+  "source": "UCF-Crime Assault",
+  "video": "Assault048_x264.mp4",
+  "incidents": [
+   {
+    "class": "fight",
+    "start_s": 4.0,
+    "end_s": 12.0
+   }
+  ],
+  "fixed_camera": false,
+  "single_shot": true,
+  "notes": "exclu (réexamen du 3/12) : la bagarre se comprend (un homme empoigné et frappé à 4-12 s) mais la caméra change de cadrage vers 12-14 s"
+ },
+ {
+  "source": "UCF-Crime Fighting",
+  "video": "Fighting038_x264.mp4",
+  "incidents": [
+   {
+    "class": "fight",
+    "start_s": 8.0,
+    "end_s": 26.0
+   },
+   {
+    "class": "person_down",
+    "start_s": 10.0,
+    "end_s": 14.0
+   },
+   {
+    "class": "person_down",
+    "start_s": 22.0,
+    "end_s": 26.0
+   }
+  ],
+  "fixed_camera": true,
+  "single_shot": true,
+  "notes": "restaurant; un homme en blanc agresse, jette une chaise sur un autre (16-24 s); repassage du 3/12 : la victime est au sol à 10-14 s (relevé rapide) puis de nouveau à 22-26 s"
+ },
+ {
+  "source": "UCF-Crime Fighting",
+  "video": "Fighting028_x264.mp4",
+  "incidents": [
+   {
+    "class": "fight",
+    "start_s": 4.0,
+    "end_s": 76.0
+   },
+   {
+    "class": "person_down",
+    "start_s": 6.0,
+    "end_s": 10.0
+   },
+   {
+    "class": "person_down",
+    "start_s": 16.0,
+    "end_s": 18.0
+   },
+   {
+    "class": "person_down",
+    "start_s": 26.0,
+    "end_s": 28.0
+   },
+   {
+    "class": "person_down",
+    "start_s": 50.0,
+    "end_s": 58.0
+   }
+  ],
+  "fixed_camera": true,
+  "single_shot": true,
+  "notes": "supérette; coups et lutte de 4 à environ 76 s; repassage du 3/12 : personnes au sol à 6-10 s (projetée), 16-18 s, 26-28 s et 50-58 s (plaquées au sol)"
+ },
+ {
+  "source": "UCF-Crime Fighting",
+  "video": "Fighting040_x264.mp4",
+  "incidents": [
+   {
+    "class": "fight",
+    "start_s": 22.0,
+    "end_s": 48.0
+   },
+   {
+    "class": "person_down",
+    "start_s": 24.0,
+    "end_s": 36.0
+   }
+  ],
+  "fixed_camera": true,
+  "single_shot": true,
+  "notes": "ruelle de nuit; un homme renversé, lutte au corps à corps près de la voiture 22-48 s; repassage du 3/12 : une personne au sol de 24 à 36 s"
+ },
+ {
+  "source": "UCF-Crime Assault",
+  "video": "Assault007_x264.mp4",
+  "incidents": [
+   {
+    "class": "fight",
+    "start_s": 18.0,
+    "end_s": 60.0
+   },
+   {
+    "class": "person_down",
+    "start_s": 0.0,
+    "end_s": 36.0
+   }
+  ],
+  "fixed_camera": true,
+  "single_shot": true,
+  "notes": "sas de distributeurs; des hommes masqués attaquent avec une hache, le gardien est frappé vers 52-60 s; caméra heurtée à 36 s et 60 s (image déplacée); repassage du 3/12 : le gardien est allongé au sol (endormi puis frappé) de 0 à au moins 36 s"
+ },
+ {
+  "source": "UCF-Crime Assault",
+  "video": "Assault033_x264.mp4",
+  "incidents": [
+   {
+    "class": "fight",
+    "start_s": 20.0,
+    "end_s": 40.0
+   },
+   {
+    "class": "person_down",
+    "start_s": 24.0,
+    "end_s": 28.0
+   },
+   {
+    "class": "person_down",
+    "start_s": 38.0,
+    "end_s": 40.0
+   }
+  ],
+  "fixed_camera": true,
+  "single_shot": true,
+  "notes": "ascenseur; un homme agresse une jeune femme 20-40 s; repassage du 3/12 : elle est jetée au sol à 24-28 s, puis tous deux au sol à 38-40 s"
+ },
+ {
+  "source": "UCF-Crime Assault",
+  "video": "Assault038_x264.mp4",
+  "incidents": [
+   {
+    "class": "fight",
+    "start_s": 2.0,
+    "end_s": 4.6
+   },
+   {
+    "class": "person_down",
+    "start_s": 3.2,
+    "end_s": 4.6
+   }
+  ],
+  "fixed_camera": true,
+  "single_shot": true,
+  "notes": "bar, vidéo de 4,6 s; un homme en frappe un autre à 2-2,5 s; contrôle de Christian du 3/12 : la victime tombe après le coup et reste au sol de 3,2 s à la fin"
  }
 ]

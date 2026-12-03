@@ -1,6 +1,6 @@
 # Journal du projet — filtre de coût, règles et chemin Gemini
 
-Mis à jour le 3 décembre 2026, après la correction de Christian : vérité terrain tirée des annotations d'origine et complétée par IA, sans étiquetage manuel ni scènes filmées.
+Mis à jour le 3 décembre 2026 au soir : contrôle de Christian (9 sur 10) et corrections de la vérité terrain ; scripts du pilote et de l'évaluation générale écrits et essayés à blanc ; plus de dates fixes, chaque étape part dès que la précédente est finie.
 
 À lire en premier dans toute nouvelle session : Fable, Opus, Astra ou un coéquipier.
 
@@ -74,6 +74,7 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 | 02/12 | `ffaff04` | **Le2i préparé** (archive déposée à la main par Christian) ; 14 Go de modèles orphelins supprimés par Christian ; aucun appel | Archive de 9 608 701 260 octets (8,95 Gio), CRC vérifiés. 6 archives de scène, 190 vidéos : **99 chutes appariées et découpées** (29 Mo), 31 vidéos annotées sans chute, **60 vidéos sans annotation** (Lecture room, Office). Vidéos de 12 s en moyenne : la part Le2i du tirage coûte au plus 95 appels au lieu de 354, mais la vidéo commence en médiane 6 s avant la chute, pas 60 | `le2i_manifest.json` |
 | 02/12 | après `ffaff04` | **Sources neuves téléchargées et vérifiées ; feuilles d'étiquetage à l'aveugle prêtes** ; aucun appel | ABODA (11 vidéos, `git fsck` et tailles), MEVA G300/G328/G331/G638 (16 fichiers, 80,1 min, tailles), UCF-Crime Fighting 50 (143,9 min) et Assault 50 (72,2 min), CRC-32 vérifiés. **La première vidéo normale tirée dure 60 min** (12 prévues) : décision à prendre. 9 feuilles, identifiants opaques, liens physiques | `fresh_*_manifest.json`, `labeling/INSTRUCTIONS.txt` |
 | 03/12 | après `310e1a6` | **Correction de Christian : pas d'étiquetage manuel ni de scènes filmées. Vérité terrain = annotations d'origine, IA (Claude, jamais Gemini) là où il manque une information ; découpes ; tirage et coût recalculés** ; aucun appel | UCF : annotation temporelle officielle (8 vidéos de test) + 84 vidéos d'entraînement vues par IA ; CHAD : 190 segments classés (12 bagarres, 11 personnes au sol, 167 autres) ; ABODA : aucune vérité fournie, 12 dépôts annotés, **1 seul éligible à la règle des 60 s**. Tirage : bagarres 60 (UCF 24 + 24, CHAD 12), personnes au sol 60 (CHAD 11, Le2i 49). **1 400 appels, 2,93 $ attendus, 7,00 $ garantis** (plafond 12 $). 130 découpes (12 réencodées). 12 vidéos normales UCF (12,8 min). Disque : 6,9 Go pris par `~/pytorch-test` (hors session) | ARCHITECTURE.md 15, `general_eval_truth.json` |
+| 03/12 | après `eaad581` | **Contrôle de Christian (9 sur 10), corrections de la vérité ; scripts du pilote et de l'évaluation générale** ; faux client seulement, aucun appel | Fighting035 et Fighting031 réintégrées ; personnes au sol ajoutées dans 6 vidéos UCF (36 hors quota au lieu de 24) ; 1 398 appels, 6,99 $ garantis. Pilote préparé : **152 appels, 1,13 $ garantis** (reprises comprises), plafond 1,20 $ ; essai à blanc complet. Évaluation : essai à blanc sur un échantillon de 8 unités, refus hors `v1-gel` testé | ARCHITECTURE.md 11, 15 ; `gemini_pilot_dryrun_report.md` |
 
 ---
 
@@ -126,7 +127,7 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 
 ## 5. État actuel (2 décembre 2026)
 
-**Construit et testé** (518 tests passent ; suite complète en 15 minutes environ) :
+**Construit et testé** (526 tests passent ; suite complète en 15 minutes environ) :
 - `activity_filter.py` : V3, figé, avec signaux par cellule.
 - `stillness.py` : signal d'immobilité de R2.
 - `incidents.py` :
@@ -238,6 +239,22 @@ Pour rejouer : `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini
 - `hybrid_dry_run.json` (acceptation de l'étape 1) date d'avant la branche objet et n'a pas été relancé : ses comptes de fenêtres V3 ne changent pas, mais sur G509 la fenêtre 18 porte maintenant aussi des zooms objet (voir `alert_example_G509.json`).
 - **Conclusion : l'automate est testé, la validation est ouverte.** Il faut des scènes d'abandon réelles, par exemple des scénarios filmés avec consentement (ARCHITECTURE.md 7.4, point 4).
 
+**Contrôle et corrections de la vérité, scripts d'envoi (3 décembre au soir)** (aucun appel réel) :
+- **Contrôle à l'œil de Christian** (`truth/controle_ia.csv`, rempli) : **9 sur 10 d'accord**, sous le seuil de 2 erreurs. Ligne 1 (Assault038) : bagarre juste, personne au sol oubliée. Ligne 4 (Fighting035) : pas d'accord, la vidéo avait été écartée à tort comme indécidable. Lignes 5 à 7 : 3_104_1 et 4_112_1 montrent la même scène sous deux angles.
+- **Corrections, sans aucune sortie du système** (planches toutes les 2 s) :
+  - critère d'exclusion moins sévère : **Fighting035 et Fighting031 réintégrées** ; Fighting005 et Assault037 restent indécidables ; Assault048 se comprend mais reste exclue (changement de cadrage) ;
+  - personnes au sol ajoutées dans Assault038, Assault007, Assault033, Fighting038, Fighting028, Fighting040 ;
+  - tirage recalculé : bagarres UCF Fighting 24 (24 vidéos, Fighting051 sort), Assault 24, CHAD 12 ; personnes au sol CHAD 11 + Le2i 49 ; **36 personnes au sol hors quota** dans les vidéos UCF ; 131 découpes (12 réencodées) ; **1 398 appels, 2,93 $ attendus, 6,99 $ garantis**.
+  - Empreintes : `truth/ai_annotations.json` `82cc88f5…dc` ; `truth/controle_ia.csv` (rempli) `d28cc470…b5` ; `general_eval_truth.json` `b5ff337b…00` ; `general_eval_cuts.json` `99445571…f9` ; `truth/chad_ai_classes.csv` inchangé.
+- **Pilote (`gemini_pilot.py`, section 11)** : la chaîne réelle complète sur 20 min de G509 (zone de démo, détecteur sur R1), 20 min de G299 et les 4 clips CAVIAR (Rest_FallOnFloor, Rest_SlumpOnFloor, Rest_WiggleOnFloor, Fight_OneManDown) ; question v3, réflexion LOW, branche objet active.
+  - **Manifeste préparé** (`data/gemini_batches/pilot/`, hors git) : G509 21 appels, G299 112, CAVIAR 19 ; **152 appels, 1,13 $ garantis** (borne par appel, fenêtres à candidat de règle comptées deux fois). Plafond par défaut **1,20 $** (`--ceiling` pour le changer).
+  - Le script affiche fenêtres et coût maximal, attend `send` au terminal, vérifie planches et questions, archive chaque tentative (réponse, jetons, coût, délai, schéma, plus de 15 s), reprend sans repayer, applique le plafond avant chaque tentative sans s'arrêter, et écrit `gemini_pilot.json` et `gemini_pilot_report.md` : plantages, réponses hors schéma, délais (médiane, p95, p99, maximum) et **règle de 11.3 calculée**, relance sur le journal, doublons de fusion, horodatages, pré-alerte avant toute réponse, mode dégradé, coût par appel et par caméra-heure, 20 planches tirées pour l'œil.
+  - **Essai à blanc complet** (faux client : délais de 4 à 9 s, un sur 13 à 16 s, un sur 17 hors schéma) : tout va au bout ; relance 0 appel, mêmes incidents ; 0 doublon ; 0 horodatage manquant ; pré-alerte de G509 avant toute réponse (`gemini_pilot_dryrun_report.md`).
+- **Évaluation générale (`general_eval.py`, section 15)** : `--prepare` (refuse hors `v1-gel` ou arbre modifié ; chaîne réelle sur chaque découpe et chaque vidéo de la base normale, source par source ; comptage exact ; coût garanti ; réduction de la base normale seulement, ou refus), `--send` (mêmes vérifications, `--chad-agreed` exigé pour CHAD, attente de `send`, plafond 12 $ sans arrêt au milieu, reprise sans repayer), `--score` (aucun appel : appariement écrit d'avance, mesures de 15.6, bootstrap par unité, verdicts de 15.7).
+  - **Essai à blanc** sur une unité par source (8 unités, 42 appels fictifs) : parcours complet jusqu'au rapport (`general_eval_dryrun_report.md`) ; le refus hors gel est testé.
+  - Module commun `send_common.py` ; tests `tests/test_pilot_eval.py` (archive et reprise, plafond, règle 11.3, appariement et délais, verdicts, bootstrap, réduction de la base normale, refus hors gel, doublons de fusion, refus sans `send`).
+- **Plus de calendrier fixe** (décision de Christian) : pilote dès maintenant, gel dès le pilote clos, évaluation dès le gel (ARCHITECTURE.md 15.9).
+
 **Vérité terrain de l'évaluation générale, 3 décembre** (ARCHITECTURE.md 15.5 ; `ai_truth.py` ; aucun appel, rien envoyé) :
 - **Décision de Christian :** pas d'étiquetage manuel par l'équipe, pas de scènes filmées. On prend d'abord les annotations d'origine des jeux ; là où il manque une information, une IA annote. L'annotateur n'est jamais Gemini, c'est Claude (Opus 5.5) qui regarde des planches d'images horodatées. Il ne voit jamais de réponse ni de décision du système : le système n'a jamais tourné sur ces vidéos. Les annotations sont figées et commitées avant toute évaluation.
 - **Réserve à dire avec les résultats :** Claude a aidé à concevoir le système ; il n'est pas un tiers. Le contrôle à l'œil de Christian borne ce biais.
@@ -259,7 +276,7 @@ Pour rejouer : `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini
 - **Coût** (borne : un appel par fenêtre de 10 s des découpes ; comptes V3 mesurés pour MEVA) : **1 400 appels, 2,93 $ attendus, 7,00 $ garantis, plafond 12 $ inchangé**. Rappel 122,6 min (797 appels), base normale 149 min (603 appels). Calcul complet estimé à 1 h 15 – 1 h 40.
 - **Critères (15.7)** : bagarre et personne au sol décidables avec 60 cas (réussite à 54, échec à 48 ou moins) ; personne au sol rapportée en deux lignes, car Le2i (49) ne mesure que le jugement de Gemini et CHAD (11) seul la chaîne complète ; objet abandonné et intrusion « non évalués ».
 - **Vidéos normales UCF (décision de Christian)** : ordre figé, plus de 12 min sautées, jusqu'à environ 12 min : **12 vidéos, 12,8 min**, CRC vérifiés (`fresh_data.py ucf_normals`). Normal_Videos_935 (60 min) supprimée avec son lien physique ; elle a été réextraite une fois pour mesurer sa durée, puis jetée (0,9 Go téléchargés pour rien).
-- **Contrôle de l'IA** : 10 vidéos tirées (graine `20261208|controle-ia` ; 4 UCF, 4 CHAD, 2 ABODA) dans `truth/controle_ia.csv`, cases « d'accord / pas d'accord ». **Christian la vérifie (15 min) ; plus de 2 erreurs sur 10 sont à signaler avant l'évaluation.**
+- **Contrôle de l'IA** : 10 vidéos tirées (graine `20261208|controle-ia`) dans `truth/controle_ia.csv` ; **fait par Christian : 9 sur 10** (plus haut).
 - **Empreintes figées :**
 
   | Fichier | SHA-256 |
@@ -439,18 +456,18 @@ Disque : 30,70 Go libres (et non 37), 22,7 Go utilisables ; environ 16 Go gardé
 
 Détail, critères d'acceptation et replis : ARCHITECTURE.md, sections 11, 13 et 15.
 
-| # | Étape | Responsables | Date limite |
+| # | Étape | Responsables | Quand |
 |---|---|---|---|
 | 1 | ~~Chemin hybride~~ **fait à blanc** | Opus | fait |
 | 2 | ~~Branche objet~~ **faite à blanc**, validation ouverte | Opus | fait |
 | 2 bis | ~~Contrôle de lumière~~ **fait** : 0 question objet sur G509 | Opus | fait |
-| P0 | **Scripts du pilote et de l'évaluation générale, scoreur** ; liste, coût maximal, attente de `send` | Opus | ven. 4 déc. |
-| D | ~~Données neuves et vérité terrain~~ **faites le 3 décembre** (annotations d'origine, IA, découpes, tirage). Reste : **contrôle à l'œil de Christian** (`truth/controle_ia.csv`, 15 min) | Christian | avant le gel |
-| 4 | **Écran opérateur minimal**, au contrat ALERT_FORMAT.md | Joshua | sam. 5 déc. |
-| 3 | **Pilote (lot 3)** : environ 160 appels, 0,33 $ en moyenne, 0,94 $ au plus ; bugs seulement | Chris ; Christian tape `send` | manifeste sam. 5 ; envoi lun. 7 matin |
-| G | **Gel `v1-gel`** : code, question, paramètres, scoreur, critères, empreintes de la vérité terrain | Opus ; Christian vérifie | lun. 7 au soir |
-| E | **Évaluation générale réduite et tirée** : calcul local lundi soir après le gel, envoi mardi 9 h ; 1 400 appels, 2,93 $ attendus, 7,00 $ garantis ; **plafond 12 $** | Opus (calcul local) ; Christian tape `send` ; Julian, Ziyi | mar. 8 déc. |
-| 5 | **Répétition de bout en bout** au point d'équipe | Joshua, Julian, équipe | mer. 9 déc. |
+| P0 | ~~Scripts du pilote et de l'évaluation générale, scoreur~~ **faits** ; essais à blanc avec faux client | Opus | fait le 3 déc. |
+| D | ~~Données neuves, vérité terrain, contrôle et corrections~~ **faits** (9 sur 10 au contrôle de Christian) | Opus ; Christian | fait le 3 déc. |
+| 4 | **Écran opérateur minimal**, au contrat ALERT_FORMAT.md | Joshua | en parallèle |
+| 3 | **Pilote (lot 3)** : 152 appels, 1,13 $ garantis, plafond 1,20 $ ; Christian tape `send` ; bugs seulement | Christian ; Chris vérifie les planches ; Opus corrige | **dès maintenant** |
+| G | **Gel `v1-gel`** : code, question, paramètres, scoreur, critères, empreintes de la vérité terrain | Opus ; Christian vérifie | dès que le pilote est clos |
+| E | **Évaluation générale** : `general_eval.py --prepare`, puis `--send --chad-agreed`, puis `--score` ; environ 1 398 appels, 6,99 $ garantis ; **plafond 12 $** | Opus (calcul local) ; Christian tape `send` | dès le gel |
+| 5 | **Répétition de bout en bout** | Joshua, Julian, équipe | après l'évaluation |
 | 6 | **Vidéo de 5 minutes et rendu**, avec les verdicts de l'évaluation, échecs compris | équipe | ven. 11 déc. |
 
 **Si une source n'est pas prête au gel :** l'évaluation part le 8 sur les sources prêtes ; une classe sans source est dite « non évaluée ». Une source en retard peut être évaluée après, sur le système figé, avec une vérité établie selon la règle du 3 décembre.
@@ -537,6 +554,9 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, sections 11, 13 et
 | `le2i_prepare.py` | Le2i : vérifie l'archive téléchargée à la main (archives de scène lues sur place), garde les découpes autour des chutes dans l'ordre de tirage, écrit le manifeste |
 | `le2i_manifest.json` | Manifeste Le2i : 190 vidéos, rang de tirage, chutes, découpes et empreintes ; aucune image |
 | `fresh_data.py` | Téléchargement vérifié des sources neuves (ABODA, MEVA, UCF-Crime ; `ucf_normals` : règle des 12 min du 3 décembre) ; `sheets` (feuilles d'étiquetage) caduc |
+| `gemini_pilot.py` | Pilote (lot 3, section 11) : `--prepare`, `--dry-run` (faux client), envoi réel après `send` ; rapport technique |
+| `general_eval.py` | Évaluation générale (section 15) : `--prepare`, `--send --chad-agreed`, `--score`, `--dry-run` ; refuse hors `v1-gel` |
+| `send_common.py` | Commun au pilote et à l'évaluation : décodage, préparation d'une source, envoi archivé sous plafond, porte `send`, délais |
 | `ai_truth.py` | Vérité terrain de l'évaluation générale : planches pour l'annotateur IA (`sheets`), vérité, tirage et coût (`build`), découpes (`cut`), feuille de contrôle (`control`) |
 | `fresh_aboda_manifest.json`, `fresh_meva_manifest.json`, `fresh_ucf_manifest.json`, `fresh_sheets_manifest.json` | Fichiers téléchargés, vérifications, empreintes, durées ; empreintes des feuilles vides |
 | `general_eval_normal_draw.json` | Ordre figé des vidéos normales de test UCF-Crime pour la base normale |

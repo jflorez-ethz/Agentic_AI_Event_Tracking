@@ -14,12 +14,23 @@
   },
   {
    "source": "UCF-Crime Fighting",
+   "video": "Fighting031_x264.mp4",
+   "cut": 0,
+   "from_s": 0.0,
+   "to_s": 108.0,
+   "whole_video": false,
+   "file": "data/eval/cuts/UCF-Crime_Fighting/Fighting031_x264__0.00-108.00.mp4",
+   "sha256": "1e8b1777f9ca73cd680a6a2531c832e84fcd3dab45510d5c615e9a8f24de0733",
+   "duration_s": 108.0
+  },
+  {
+   "source": "UCF-Crime Fighting",
    "video": "Fighting015_x264.mp4",
    "cut": 0,
    "from_s": 16.0,
    "to_s": 300.0,
    "whole_video": false,
-   "file": "data/eval/cuts/UCF-Crime_Fighting/Fighting015_x264__0.mp4",
+   "file": "data/eval/cuts/UCF-Crime_Fighting/Fighting015_x264__16.00-300.00.mp4",
    "sha256": "dab46f1cd733cfd25f956a74537f33ebe8cb1970e7444a95c3de1661ae454a75",
    "duration_s": 284.0
   },
@@ -85,7 +96,7 @@
    "from_s": 0.0,
    "to_s": 121.0,
    "whole_video": false,
-   "file": "data/eval/cuts/UCF-Crime_Fighting/Fighting047_x264__0.mp4",
+   "file": "data/eval/cuts/UCF-Crime_Fighting/Fighting047_x264__0.00-121.00.mp4",
    "sha256": "702aa9cb0e892a9df1b1b9e5af208f4b54e34bb9067e99c0ccc4d1a4dc7f6be4",
    "duration_s": 121.0
   },
@@ -96,7 +107,7 @@
    "from_s": 550.0,
    "to_s": 1054.76,
    "whole_video": false,
-   "file": "data/eval/cuts/UCF-Crime_Fighting/Fighting041_x264__0.mp4",
+   "file": "data/eval/cuts/UCF-Crime_Fighting/Fighting041_x264__550.00-1054.76.mp4",
    "sha256": "bb04b98191e9122611a6930fe871c68df77fb8443b0f6ae6fb0c16bede66c6c6",
    "duration_s": 504.733
   },
@@ -113,12 +124,23 @@
   },
   {
    "source": "UCF-Crime Fighting",
+   "video": "Fighting035_x264.mp4",
+   "cut": 0,
+   "from_s": 0.0,
+   "to_s": 32.04,
+   "whole_video": true,
+   "file": "data/ucf_crime/Fighting/Fighting035_x264.mp4",
+   "sha256": "b19b6baeae5df44c1056396a6cc2b98e51c6d4672b2c4cc1e7904be6e3bd9225",
+   "duration_s": 32.043
+  },
+  {
+   "source": "UCF-Crime Fighting",
    "video": "Fighting027_x264.mp4",
    "cut": 0,
    "from_s": 12.0,
    "to_s": 128.43,
    "whole_video": false,
-   "file": "data/eval/cuts/UCF-Crime_Fighting/Fighting027_x264__0.mp4",
+   "file": "data/eval/cuts/UCF-Crime_Fighting/Fighting027_x264__12.00-128.43.mp4",
    "sha256": "e2945b4fd41a302ac0169f5ea3f69f74c900e45eb86c3197fa9cf8f3ede6e8b1",
    "duration_s": 116.367
   },
@@ -162,9 +184,9 @@
    "from_s": 0.0,
    "to_s": 120.0,
    "whole_video": false,
-   "file": "data/eval/cuts/UCF-Crime_Fighting/Fighting024_x264__0.mp4",
-   "sha256": "2e67d00726d5501ed2dc5fffff9f82960893fd1dd41a25008e9ef51f8080b491",
-   "duration_s": 120.0
+   "file": "data/eval/cuts/UCF-Crime_Fighting/Fighting024_x264__0.00-120.00.mp4",
+   "sha256": "9f4c29b020feae4687e694b5bdaf1675527d465d70a6c503118d325234724723",
+   "duration_s": 5.067
   },
   {
    "source": "UCF-Crime Fighting",
@@ -244,17 +266,6 @@
    "duration_s": 74.7
   },
   {
-   "source": "UCF-Crime Fighting",
-   "video": "Fighting051_x264.mp4",
-   "cut": 0,
-   "from_s": 0.0,
-   "to_s": 164.0,
-   "whole_video": false,
-   "file": "data/eval/cuts/UCF-Crime_Fighting/Fighting051_x264__0.mp4",
-   "sha256": "1f336222f3b85a5394be41e9ff7897d6aa7daf3ba11099af43bda69ed784e3e5",
-   "duration_s": 164.0
-  },
-  {
    "source": "UCF-Crime Assault",
    "video": "Assault036_x264.mp4",
    "cut": 0,
@@ -316,7 +327,7 @@
    "from_s": 34.0,
    "to_s": 231.64,
    "whole_video": false,
-   "file": "data/eval/cuts/UCF-Crime_Assault/Assault027_x264__0.mp4",
+   "file": "data/eval/cuts/UCF-Crime_Assault/Assault027_x264__34.00-231.64.mp4",
    "sha256": "a52f1e1d17b90baff449631fa003d8cbe7bffce354c7b373f64ceb9933cea0c6",
    "duration_s": 197.633
   },
@@ -393,7 +404,7 @@
    "from_s": 0.0,
    "to_s": 180.0,
    "whole_video": false,
-   "file": "data/eval/cuts/UCF-Crime_Assault/Assault042_x264__0.mp4",
+   "file": "data/eval/cuts/UCF-Crime_Assault/Assault042_x264__0.00-180.00.mp4",
    "sha256": "5f9f011302921e5c1a91d09b2c636ae90886f368fcbc8969b64f3533e9d88634",
    "duration_s": 180.0
   },
@@ -1328,7 +1339,7 @@
    "from_s": 10.0,
    "to_s": 94.03,
    "whole_video": false,
-   "file": "data/eval/cuts/ABODA/video2__0.mp4",
+   "file": "data/eval/cuts/ABODA/video2__10.00-94.03.mp4",
    "sha256": "bcfabf5b79163f52fd6e4822e6e7f2a024041acca6983797f9650c3a3ad45ccf",
    "duration_s": 84.017
   },
@@ -1372,7 +1383,7 @@
    "from_s": 51.0,
    "to_s": 225.03,
    "whole_video": false,
-   "file": "data/eval/cuts/ABODA/video6__0.mp4",
+   "file": "data/eval/cuts/ABODA/video6__51.00-225.03.mp4",
    "sha256": "1a59f5295a012d28c5ea20d7f1660675eb49ca71db9bc01da7b6b821d9a7dc1e",
    "duration_s": 174.041
   },
@@ -1383,7 +1394,7 @@
    "from_s": 63.0,
    "to_s": 160.19,
    "whole_video": false,
-   "file": "data/eval/cuts/ABODA/video7__0.mp4",
+   "file": "data/eval/cuts/ABODA/video7__63.00-160.19.mp4",
    "sha256": "711d58ae82208c03200c42cb05b021040f412dbb79c9863d39b7497cad79902a",
    "duration_s": 97.197
   },
@@ -1394,7 +1405,7 @@
    "from_s": 59.0,
    "to_s": 159.53,
    "whole_video": false,
-   "file": "data/eval/cuts/ABODA/video8__0.mp4",
+   "file": "data/eval/cuts/ABODA/video8__59.00-159.53.mp4",
    "sha256": "9e748932682b24c2165ab10b41e51f0a95c8763877bcd6a83505a87f1548f72d",
    "duration_s": 100.534
   },

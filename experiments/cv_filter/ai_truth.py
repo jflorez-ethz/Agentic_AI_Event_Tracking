@@ -430,7 +430,7 @@ def cut() -> None:
             if whole:
                 dest = src_file
             else:
-                dest = out / r["source"].replace(" ", "_") / f"{Path(r['video']).stem.replace(' ', '_')}__{k}.mp4"
+                dest = out / r["source"].replace(" ", "_") / f"{Path(r['video']).stem.replace(' ', '_')}__{a:.2f}-{b:.2f}.mp4"
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 if not dest.exists():
                     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{a}", "-i", str(src_file),

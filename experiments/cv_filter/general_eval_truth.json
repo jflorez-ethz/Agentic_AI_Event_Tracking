@@ -7,7 +7,7 @@
   "annotations written, frozen and committed before any evaluation"
  ],
  "ai_annotations_file": "experiments/cv_filter/truth/ai_annotations.json",
- "ai_annotations_sha256": "b9a41c30435cc13a96f5c2f23eca1df2ad39eebb166c7c1c0eaad492baf5c814",
+ "ai_annotations_sha256": "82cc88f5cf8817ca7f63569925e379f712e821145bd194c75af7d0be5975fedc",
  "chad_classes_file": "experiments/cv_filter/truth/chad_ai_classes.csv",
  "chad_classes_sha256": "63fe110f9c9f19221da1522eb3f8d9713fd2edb1e1b9785392d8d0fddb8b68ee",
  "draw": {
@@ -22,12 +22,6 @@
   "skipped": [
    {
     "source": "UCF-Crime Fighting",
-    "rank": 1,
-    "video": "Fighting031_x264.mp4",
-    "skipped": "no usable fight (excluded, undecidable or no fight)"
-   },
-   {
-    "source": "UCF-Crime Fighting",
     "rank": 5,
     "video": "Fighting017_x264.mp4",
     "skipped": "no usable fight (excluded, undecidable or no fight)"
@@ -36,12 +30,6 @@
     "source": "UCF-Crime Fighting",
     "rank": 12,
     "video": "Fighting036_x264.mp4",
-    "skipped": "no usable fight (excluded, undecidable or no fight)"
-   },
-   {
-    "source": "UCF-Crime Fighting",
-    "rank": 13,
-    "video": "Fighting035_x264.mp4",
     "skipped": "no usable fight (excluded, undecidable or no fight)"
    },
    {
@@ -191,6 +179,22 @@
   },
   {
    "source": "UCF-Crime Fighting",
+   "rank": 1,
+   "video": "Fighting031_x264.mp4",
+   "quota_class": "fight",
+   "file": "data/ucf_crime/Fighting/Fighting031_x264.mp4",
+   "duration_s": 300.041,
+   "cuts_s": [
+    [
+     0.0,
+     108.0
+    ]
+   ],
+   "cut_s_total": 108.0,
+   "windows": 11
+  },
+  {
+   "source": "UCF-Crime Fighting",
    "rank": 2,
    "video": "Fighting015_x264.mp4",
    "quota_class": "fight",
@@ -332,6 +336,22 @@
    ],
    "cut_s_total": 80.84,
    "windows": 9
+  },
+  {
+   "source": "UCF-Crime Fighting",
+   "rank": 13,
+   "video": "Fighting035_x264.mp4",
+   "quota_class": "fight",
+   "file": "data/ucf_crime/Fighting/Fighting035_x264.mp4",
+   "duration_s": 32.043,
+   "cuts_s": [
+    [
+     0.0,
+     32.04
+    ]
+   ],
+   "cut_s_total": 32.04,
+   "windows": 4
   },
   {
    "source": "UCF-Crime Fighting",
@@ -524,22 +544,6 @@
    ],
    "cut_s_total": 74.7,
    "windows": 8
-  },
-  {
-   "source": "UCF-Crime Fighting",
-   "rank": 35,
-   "video": "Fighting051_x264.mp4",
-   "quota_class": "fight",
-   "file": "data/ucf_crime/Fighting/Fighting051_x264.mp4",
-   "duration_s": 220.267,
-   "cuts_s": [
-    [
-     0.0,
-     164.0
-    ]
-   ],
-   "cut_s_total": 164.0,
-   "windows": 17
   },
   {
    "source": "UCF-Crime Assault",
@@ -2600,11 +2604,11 @@
  "calls": {
   "recall": {
    "UCF-Crime Fighting": {
-    "videos": 23,
-    "minutes": 49.1,
-    "calls": 304,
-    "usd_expected": 0.64,
-    "usd_guaranteed": 1.52
+    "videos": 24,
+    "minutes": 48.7,
+    "calls": 302,
+    "usd_expected": 0.63,
+    "usd_guaranteed": 1.51
    },
    "UCF-Crime Assault": {
     "videos": 24,
@@ -2674,9 +2678,9 @@
   }
  },
  "cost": {
-  "calls": 1400,
+  "calls": 1398,
   "usd_expected": 2.93,
-  "usd_guaranteed": 7.0,
+  "usd_guaranteed": 6.99,
   "ceiling_usd": 12.0,
   "fits": true,
   "how": "recall: one call per 10 s window of every cut (upper bound: V3 and the rules send fewer); normal base: one per window for UCF-Crime and CHAD, the measured V3 counts of general_eval_drawn.json for MEVA; guaranteed = calls x 0.005 USD, expected = calls x 0.002093 USD. The exact count after the freeze replaces it (ARCHITECTURE.md 15.8)."
@@ -2739,7 +2743,7 @@
     "single_shot": true,
     "by": "ai"
    },
-   "notes": "indecidable: hall d'hôtel de nuit, silhouettes petites et sombres près de la porte vers 32-44 s, aucun coup lisible",
+   "notes": "indecidable (réexamen du 3/12, maintenu) : hall d'hôtel de nuit, silhouettes sombres derrière la porte vitrée, on ne comprend pas ce qui se passe",
    "usable": false
   },
   {
@@ -3139,8 +3143,32 @@
    "incidents": [
     {
      "class": "fight",
-     "start_s": 8.0,
+     "start_s": 4.0,
      "end_s": 76.0,
+     "origin": "ai"
+    },
+    {
+     "class": "person_down",
+     "start_s": 6.0,
+     "end_s": 10.0,
+     "origin": "ai"
+    },
+    {
+     "class": "person_down",
+     "start_s": 16.0,
+     "end_s": 18.0,
+     "origin": "ai"
+    },
+    {
+     "class": "person_down",
+     "start_s": 26.0,
+     "end_s": 28.0,
+     "origin": "ai"
+    },
+    {
+     "class": "person_down",
+     "start_s": 50.0,
+     "end_s": 58.0,
      "origin": "ai"
     }
    ],
@@ -3149,7 +3177,7 @@
     "single_shot": true,
     "by": "ai"
    },
-   "notes": "supérette; coups et lutte de 8 à environ 76 s, personnes plaquées au sol à 32-36 s et 52-56 s",
+   "notes": "supérette; coups et lutte de 4 à environ 76 s; repassage du 3/12 : personnes au sol à 6-10 s (projetée), 16-18 s, 26-28 s et 50-58 s (plaquées au sol)",
    "usable": true
   },
   {
@@ -3214,14 +3242,27 @@
    "file": "data/ucf_crime/Fighting/Fighting031_x264.mp4",
    "duration_s": 300.041,
    "origin": "AI annotation (training video: the dataset gives no time)",
-   "incidents": [],
+   "incidents": [
+    {
+     "class": "fight",
+     "start_s": 28.0,
+     "end_s": 48.0,
+     "origin": "ai"
+    },
+    {
+     "class": "person_down",
+     "start_s": 30.0,
+     "end_s": 46.0,
+     "origin": "ai"
+    }
+   ],
    "screen": {
     "fixed_camera": true,
     "single_shot": true,
     "by": "ai"
    },
-   "notes": "indecidable: carrefour vu de loin, aucune bagarre lisible; un cycliste au sol vers 32-44 s, personnes qui courent vers 64-72 s",
-   "usable": false
+   "notes": "réexamen du 3/12 (critère moins sévère) : carrefour vu de loin ; des personnes en gilet empoignent quelqu'un près d'un vélo à 28-32 s, une personne au sol 30-46 s, nouvelles empoignades vers 88-94 s ; confiance faible",
+   "usable": true
   },
   {
    "source": "UCF-Crime Fighting",
@@ -3287,14 +3328,21 @@
    "file": "data/ucf_crime/Fighting/Fighting035_x264.mp4",
    "duration_s": 32.043,
    "origin": "AI annotation (training video: the dataset gives no time)",
-   "incidents": [],
+   "incidents": [
+    {
+     "class": "fight",
+     "start_s": 2.0,
+     "end_s": 28.0,
+     "origin": "ai"
+    }
+   ],
    "screen": {
     "fixed_camera": true,
     "single_shot": true,
     "by": "ai"
    },
-   "notes": "indecidable: intérieur de bus, image floutée et très sombre, rien de lisible",
-   "usable": false
+   "notes": "réexamen du 3/12 (critère moins sévère, contrôle de Christian) : intérieur de bus, visages et haut de l'image floutés ; bousculade et coups entre passagers de 2 à 28 s (personne projetée à 4 s, mêlée au sol vers 16 s)",
+   "usable": true
   },
   {
    "source": "UCF-Crime Fighting",
@@ -3338,6 +3386,18 @@
      "start_s": 8.0,
      "end_s": 26.0,
      "origin": "ai"
+    },
+    {
+     "class": "person_down",
+     "start_s": 10.0,
+     "end_s": 14.0,
+     "origin": "ai"
+    },
+    {
+     "class": "person_down",
+     "start_s": 22.0,
+     "end_s": 26.0,
+     "origin": "ai"
     }
    ],
    "screen": {
@@ -3345,7 +3405,7 @@
     "single_shot": true,
     "by": "ai"
    },
-   "notes": "restaurant; un homme en blanc agresse, jette une chaise sur un autre (16-24 s)",
+   "notes": "restaurant; un homme en blanc agresse, jette une chaise sur un autre (16-24 s); repassage du 3/12 : la victime est au sol à 10-14 s (relevé rapide) puis de nouveau à 22-26 s",
    "usable": true
   },
   {
@@ -3372,8 +3432,14 @@
    "incidents": [
     {
      "class": "fight",
-     "start_s": 28.0,
+     "start_s": 22.0,
      "end_s": 48.0,
+     "origin": "ai"
+    },
+    {
+     "class": "person_down",
+     "start_s": 24.0,
+     "end_s": 36.0,
      "origin": "ai"
     }
    ],
@@ -3382,7 +3448,7 @@
     "single_shot": true,
     "by": "ai"
    },
-   "notes": "ruelle de nuit; un homme renversé à 28 s, lutte au corps à corps près de la voiture 32-44 s",
+   "notes": "ruelle de nuit; un homme renversé, lutte au corps à corps près de la voiture 22-48 s; repassage du 3/12 : une personne au sol de 24 à 36 s",
    "usable": true
   },
   {
@@ -3704,6 +3770,12 @@
      "start_s": 18.0,
      "end_s": 60.0,
      "origin": "ai"
+    },
+    {
+     "class": "person_down",
+     "start_s": 0.0,
+     "end_s": 36.0,
+     "origin": "ai"
     }
    ],
    "screen": {
@@ -3711,7 +3783,7 @@
     "single_shot": true,
     "by": "ai"
    },
-   "notes": "sas de distributeurs; des hommes masqués attaquent avec une hache, le gardien endormi est frappé vers 52-60 s; caméra heurtée à 36 s et 60 s (image déplacée)",
+   "notes": "sas de distributeurs; des hommes masqués attaquent avec une hache, le gardien est frappé vers 52-60 s; caméra heurtée à 36 s et 60 s (image déplacée); repassage du 3/12 : le gardien est allongé au sol (endormi puis frappé) de 0 à au moins 36 s",
    "usable": true
   },
   {
@@ -4175,6 +4247,18 @@
      "start_s": 20.0,
      "end_s": 40.0,
      "origin": "ai"
+    },
+    {
+     "class": "person_down",
+     "start_s": 24.0,
+     "end_s": 28.0,
+     "origin": "ai"
+    },
+    {
+     "class": "person_down",
+     "start_s": 38.0,
+     "end_s": 40.0,
+     "origin": "ai"
     }
    ],
    "screen": {
@@ -4182,7 +4266,7 @@
     "single_shot": true,
     "by": "ai"
    },
-   "notes": "ascenseur; un homme agresse une jeune femme 20-40 s",
+   "notes": "ascenseur; un homme agresse une jeune femme 20-40 s; repassage du 3/12 : elle est jetée au sol à 24-28 s, puis tous deux au sol à 38-40 s",
    "usable": true
   },
   {
@@ -4255,7 +4339,7 @@
     "single_shot": true,
     "by": "ai"
    },
-   "notes": "indecidable: comptoir de bar bondé vu de dessus, aucune agression lisible",
+   "notes": "indecidable (réexamen du 3/12, maintenu) : comptoir de bar bondé vu de dessus ; gestes brusques vers 20-28 s, mais on ne peut pas dire s'il y a une agression",
    "usable": false
   },
   {
@@ -4270,6 +4354,12 @@
      "start_s": 2.0,
      "end_s": 4.6,
      "origin": "ai"
+    },
+    {
+     "class": "person_down",
+     "start_s": 3.2,
+     "end_s": 4.6,
+     "origin": "ai"
     }
    ],
    "screen": {
@@ -4277,7 +4367,7 @@
     "single_shot": true,
     "by": "ai"
    },
-   "notes": "bar, vidéo de 4,6 s; un homme en frappe un autre à 2-2,5 s, jusqu'à la fin",
+   "notes": "bar, vidéo de 4,6 s; un homme en frappe un autre à 2-2,5 s; contrôle de Christian du 3/12 : la victime tombe après le coup et reste au sol de 3,2 s à la fin",
    "usable": true
   },
   {
@@ -4424,13 +4514,20 @@
    "file": "data/ucf_crime/Assault/Assault048_x264.mp4",
    "duration_s": 60.039,
    "origin": "AI annotation (training video: the dataset gives no time)",
-   "incidents": [],
+   "incidents": [
+    {
+     "class": "fight",
+     "start_s": 4.0,
+     "end_s": 12.0,
+     "origin": "ai"
+    }
+   ],
    "screen": {
-    "fixed_camera": true,
+    "fixed_camera": false,
     "single_shot": true,
     "by": "ai"
    },
-   "notes": "indecidable: sortie d'école bondée, aucune agression lisible",
+   "notes": "exclu (réexamen du 3/12) : la bagarre se comprend (un homme empoigné et frappé à 4-12 s) mais la caméra change de cadrage vers 12-14 s",
    "usable": false
   },
   {
