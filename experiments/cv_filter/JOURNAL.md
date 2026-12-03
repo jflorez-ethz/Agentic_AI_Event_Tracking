@@ -1,6 +1,6 @@
 # Journal du projet — filtre de coût, règles et chemin Gemini
 
-Mis à jour le 2 décembre 2026, après le téléchargement des sources neuves et la préparation des feuilles d'étiquetage à l'aveugle.
+Mis à jour le 3 décembre 2026, après la correction de Christian : vérité terrain tirée des annotations d'origine et complétée par IA, sans étiquetage manuel ni scènes filmées.
 
 À lire en premier dans toute nouvelle session : Fable, Opus, Astra ou un coéquipier.
 
@@ -26,7 +26,7 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
     - Développement : G301, G509, G505 (calmes) ; G299, G341, G423 (chargées).
     - Test : G326, G419, G421, G424 ; G339 est comptée à part.
   - CAVIAR : clips joués de 25 à 66 s en 384×288 ; les événements critiques de 16 vidéos du KPI sont connus.
-  - CHAD : téléchargé, étiquetage en attente.
+  - CHAD : téléchargé ; classe de chaque segment anormal annotée par IA le 3 décembre.
 - **Tout tourne sur CPU** : l'Acer Aspire A515-58P n'a qu'une puce Intel Iris Xe (R2_PERSON.md).
 
 ---
@@ -73,6 +73,7 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 | 02/12 | `11239f8` | **Rappel tiré** (au plus 60 bagarres et 60 personnes au sol, stratifiés par source ; tous les objets et intrusions), **plafond 12 $**, nettoyage du disque autorisé par Christian ; aucun appel, rien téléchargé | 2 399 appels, 5,02 $ attendus, 11,995 $ garantis, après la plus petite réduction de la base normale (vidéos normales UCF de 30 à 12 min). Avec 60 cas, un rappel de 90 % donne 79,5 % à 96,2 % : réussite à 54 sur 60 ou plus, échec à 48 ou moins | ARCHITECTURE.md §15.0, §15.4 bis, §15.7, §15.8 ; `general_eval_recall_draw.json`, `general_eval_drawn.json` |
 | 02/12 | `ffaff04` | **Le2i préparé** (archive déposée à la main par Christian) ; 14 Go de modèles orphelins supprimés par Christian ; aucun appel | Archive de 9 608 701 260 octets (8,95 Gio), CRC vérifiés. 6 archives de scène, 190 vidéos : **99 chutes appariées et découpées** (29 Mo), 31 vidéos annotées sans chute, **60 vidéos sans annotation** (Lecture room, Office). Vidéos de 12 s en moyenne : la part Le2i du tirage coûte au plus 95 appels au lieu de 354, mais la vidéo commence en médiane 6 s avant la chute, pas 60 | `le2i_manifest.json` |
 | 02/12 | après `ffaff04` | **Sources neuves téléchargées et vérifiées ; feuilles d'étiquetage à l'aveugle prêtes** ; aucun appel | ABODA (11 vidéos, `git fsck` et tailles), MEVA G300/G328/G331/G638 (16 fichiers, 80,1 min, tailles), UCF-Crime Fighting 50 (143,9 min) et Assault 50 (72,2 min), CRC-32 vérifiés. **La première vidéo normale tirée dure 60 min** (12 prévues) : décision à prendre. 9 feuilles, identifiants opaques, liens physiques | `fresh_*_manifest.json`, `labeling/INSTRUCTIONS.txt` |
+| 03/12 | après `310e1a6` | **Correction de Christian : pas d'étiquetage manuel ni de scènes filmées. Vérité terrain = annotations d'origine, IA (Claude, jamais Gemini) là où il manque une information ; découpes ; tirage et coût recalculés** ; aucun appel | UCF : annotation temporelle officielle (8 vidéos de test) + 84 vidéos d'entraînement vues par IA ; CHAD : 190 segments classés (12 bagarres, 11 personnes au sol, 167 autres) ; ABODA : aucune vérité fournie, 12 dépôts annotés, **1 seul éligible à la règle des 60 s**. Tirage : bagarres 60 (UCF 24 + 24, CHAD 12), personnes au sol 60 (CHAD 11, Le2i 49). **1 400 appels, 2,93 $ attendus, 7,00 $ garantis** (plafond 12 $). 130 découpes (12 réencodées). 12 vidéos normales UCF (12,8 min). Disque : 6,9 Go pris par `~/pytorch-test` (hors session) | ARCHITECTURE.md 15, `general_eval_truth.json` |
 
 ---
 
@@ -125,7 +126,7 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 
 ## 5. État actuel (2 décembre 2026)
 
-**Construit et testé** (515 tests passent ; suite complète en 15 minutes environ) :
+**Construit et testé** (518 tests passent ; suite complète en 15 minutes environ) :
 - `activity_filter.py` : V3, figé, avec signaux par cellule.
 - `stillness.py` : signal d'immobilité de R2.
 - `incidents.py` :
@@ -237,6 +238,41 @@ Pour rejouer : `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini
 - `hybrid_dry_run.json` (acceptation de l'étape 1) date d'avant la branche objet et n'a pas été relancé : ses comptes de fenêtres V3 ne changent pas, mais sur G509 la fenêtre 18 porte maintenant aussi des zooms objet (voir `alert_example_G509.json`).
 - **Conclusion : l'automate est testé, la validation est ouverte.** Il faut des scènes d'abandon réelles, par exemple des scénarios filmés avec consentement (ARCHITECTURE.md 7.4, point 4).
 
+**Vérité terrain de l'évaluation générale, 3 décembre** (ARCHITECTURE.md 15.5 ; `ai_truth.py` ; aucun appel, rien envoyé) :
+- **Décision de Christian :** pas d'étiquetage manuel par l'équipe, pas de scènes filmées. On prend d'abord les annotations d'origine des jeux ; là où il manque une information, une IA annote. L'annotateur n'est jamais Gemini, c'est Claude (Opus 5.5) qui regarde des planches d'images horodatées. Il ne voit jamais de réponse ni de décision du système : le système n'a jamais tourné sur ces vidéos. Les annotations sont figées et commitées avant toute évaluation.
+- **Réserve à dire avec les résultats :** Claude a aidé à concevoir le système ; il n'est pas un tiers. Le contrôle à l'œil de Christian borne ce biais.
+- **Par source :**
+
+  | Source | D'origine | Ajouté par IA |
+  |---|---|---|
+  | Le2i | début et fin de chaque chute | rien |
+  | UCF-Crime, test | annotation temporelle officielle (`Temporal_Anomaly_Annotation_For_Testing_Videos.zip`, site du CRCV, SHA-256 `3b118631…`, hors git) | la règle unique (caméra fixe, un seul plan) |
+  | UCF-Crime, entraînement | la classe de la vidéo | moment de chaque bagarre et personne au sol, règle unique ; planches toutes les 4 s (± 4 s) ; 84 vidéos vues (Fighting jusqu'au rang 35, Assault jusqu'au rang 35) |
+  | CHAD | segments anormaux binaires | classe des 190 segments, sur des images recadrées autour des boîtes de personnes de CHAD : **12 bagarres, 11 personnes au sol, 167 autres** (courses, jeux de balle, vélos) |
+  | ABODA | **aucune vérité** (README seul, historique git vérifié) | dépôt, dernière présence du propriétaire, reprise ou fin, 12 dépôts |
+  | Base normale | MEVA : activités annotées (aucune chute, bagarre ni abandon ; un dépôt sur G331 sans abandon) ; UCF : « Normal » ; CHAD : aucune image anormale | rien |
+
+- **Règle unique sur UCF** : beaucoup de vidéos sont des montages : 13 Fighting et 12 Assault écartées dans l'ordre du tirage (caméra qui bouge ou zoome, plusieurs plans, rejeu, image illisible).
+- **ABODA ne teste presque pas notre règle objet** : dans 11 dépôts sur 12, la vidéo finit (ou l'objet est repris) 18 à 47 s après le départ du propriétaire ; la branche objet attend 60 s. Seul video11 (gare bondée, propriétaire non identifié) est éligible. L'objet abandonné est donc **« non évalué »** ; les 11 autres dépôts sont rapportés à part (une alerte y serait prématurée).
+- **Tirage** (`general_eval_recall_draw.json` appliqué mécaniquement) : **bagarres 60** = UCF Fighting 24 (23 vidéos dont 3 de test), UCF Assault 24 (24 vidéos dont 1 de test), CHAD 12 ; le manque de CHAD (8) est passé un à un à Fighting puis Assault. **Personnes au sol 60** = CHAD 11 + Le2i 49. Hors quota : 24 personnes au sol dans les vidéos UCF. Intrusion : démo sur G509, sans chiffre.
+- **Découpes** (`general_eval_cuts.json`, `data/eval/cuts/`, hors git) : 130, dont 12 réencodées ; les autres sont la vidéo entière.
+- **Coût** (borne : un appel par fenêtre de 10 s des découpes ; comptes V3 mesurés pour MEVA) : **1 400 appels, 2,93 $ attendus, 7,00 $ garantis, plafond 12 $ inchangé**. Rappel 122,6 min (797 appels), base normale 149 min (603 appels). Calcul complet estimé à 1 h 15 – 1 h 40.
+- **Critères (15.7)** : bagarre et personne au sol décidables avec 60 cas (réussite à 54, échec à 48 ou moins) ; personne au sol rapportée en deux lignes, car Le2i (49) ne mesure que le jugement de Gemini et CHAD (11) seul la chaîne complète ; objet abandonné et intrusion « non évalués ».
+- **Vidéos normales UCF (décision de Christian)** : ordre figé, plus de 12 min sautées, jusqu'à environ 12 min : **12 vidéos, 12,8 min**, CRC vérifiés (`fresh_data.py ucf_normals`). Normal_Videos_935 (60 min) supprimée avec son lien physique ; elle a été réextraite une fois pour mesurer sa durée, puis jetée (0,9 Go téléchargés pour rien).
+- **Contrôle de l'IA** : 10 vidéos tirées (graine `20261208|controle-ia` ; 4 UCF, 4 CHAD, 2 ABODA) dans `truth/controle_ia.csv`, cases « d'accord / pas d'accord ». **Christian la vérifie (15 min) ; plus de 2 erreurs sur 10 sont à signaler avant l'évaluation.**
+- **Empreintes figées :**
+
+  | Fichier | SHA-256 |
+  |---|---|
+  | `truth/ai_annotations.json` | `b9a41c30435cc13a96f5c2f23eca1df2ad39eebb166c7c1c0eaad492baf5c814` |
+  | `truth/chad_ai_classes.csv` | `63fe110f9c9f19221da1522eb3f8d9713fd2edb1e1b9785392d8d0fddb8b68ee` |
+  | `truth/controle_ia.csv` (vide de réponses) | `4e1cd2aa4b6a52a7e98581b86329e2ac6c5eae9879be42742da4c695ee4528ab` |
+  | `general_eval_truth.json` | `0f579317845d045ce5f74137595800cf14ba3fb55fb3d4cc35b946212234219e` |
+  | `general_eval_cuts.json` | `acdb81df1dea0ed8f29d5df5431819256781bf3dd247c53ec565c40a47737d12` |
+
+- **Retiré du plan :** feuilles d'étiquetage de Julian et Roy, feuille des scènes filmées, zones MEVA, second lecteur. Les fichiers restent dans `data/eval/labels/`, `data/eval/videos/`, `data/eval/hidden/` (hors git, non supprimés) ; `labeling/INSTRUCTIONS.txt` et `fresh_data.py sheets` sont caducs.
+- **Espace disque : les 4 Go manquants sont expliqués.** Un environnement Python `~/pytorch-test` (torch pour puce Intel XPU, triton, oneccl, sycl) a été créé le 2 décembre entre 23 h 09 et 23 h 20, hors de cette session : **6,9 Go**, en liens physiques avec le cache `~/.cache/uv` (supprimer l'un seul ne libère rien). S'y ajoutent une nouvelle version de Claude Code (0,42 Go, 3 décembre) et trois paquets snap mis à jour le 2 décembre (mesa, gnome-core26, firefox ; environ 1 Go, dont les anciennes versions peuvent encore être gardées par snap). ABODA occupe 0,54 Go au lieu de 0,27 (vidéos et pack git). Les liens de `data/eval/videos/` ne prennent pas de place. Rien n'a été supprimé.
+
 **Données neuves préparées, rien téléchargé** (`general_eval_sources.json`, `meva_general_selection.json`) :
 
 | Source | Fichiers | Taille | Durée | Note |
@@ -266,10 +302,10 @@ Disque : 30,70 Go libres (et non 37), 22,7 Go utilisables ; environ 16 Go gardé
   | MEVA G300, G328, G331, G638 (`data/meva/videos`) | 16 fichiers de 5 min, 80,1 min | tailles identiques au listage du dépôt (l'ETag en plusieurs morceaux ne permet pas de contrôle MD5) ; SHA-256 notés | 46,50 → 44,34 Go |
   | UCF-Crime (`data/ucf_crime`) | Fighting 50 (143,9 min), Assault 50 (72,2 min), 1 vidéo normale | extraction membre par membre ; CRC-32 et taille de chaque vidéo comparés au répertoire de l'archive | 44,34 → 40,06 Go |
 
-  - **Les vidéos d'incident sont gardées entières** : la règle de découpe utilise les temps écrits à l'aveugle par Julian, qui n'existent pas encore. Elles seront découpées après l'étiquetage.
-  - **Ordre des vidéos normales UCF** figé avant tout téléchargement (`general_eval_normal_draw.json`). **La première tirée (`Normal_Videos_935`) dure 60 minutes** : la règle « jusqu'à 12 min, la dernière gardée entière » en garde donc 60, ce qui ajouterait environ 290 appels (1,44 $ garantis) et ferait dépasser le plafond de 12 $. **Décision à prendre par Christian** : soit garder les 12 premières minutes de cette vidéo (vidéo continue, coupée à 12 min), soit sauter les vidéos de plus de 12 min dans l'ordre de tirage. Elle est dans la feuille UCF en attendant ; sa durée de 3 600 s la distingue des autres.
+  - ~~Les vidéos d'incident sont gardées entières en attendant l'étiquetage~~ : découpées le 3 décembre à partir de la vérité terrain (plus haut).
+  - **Ordre des vidéos normales UCF** figé avant tout téléchargement (`general_eval_normal_draw.json`). **La première tirée (`Normal_Videos_935`) dure 60 minutes** : la règle « jusqu'à 12 min, la dernière gardée entière » en garde donc 60, ce qui ajouterait environ 290 appels (1,44 $ garantis) et ferait dépasser le plafond de 12 $. **Décidé le 3 décembre** : les vidéos de plus de 12 min sont sautées (plus haut).
   - Les caches 384 px des 4 caméras MEVA neuves (environ 2 Go) ne sont pas encore construits : ils le seront après le gel, avec le calcul local.
-- **Feuilles d'étiquetage à l'aveugle** (`fresh_data.py sheets` ; `data/eval/labels/`, ignoré par git ; instructions dans `labeling/INSTRUCTIONS.txt`, copiées à côté des feuilles) :
+- **Feuilles d'étiquetage à l'aveugle, caduques depuis le 3 décembre** (`fresh_data.py sheets` ; `data/eval/labels/`, ignoré par git ; instructions dans `labeling/INSTRUCTIONS.txt`, copiées à côté des feuilles) :
   - une feuille par source pour Julian et une feuille de second lecteur (20 %, tirée avec graine) pour Roy. Colonnes : id, chemin, durée, classe (bagarre, personne au sol, objet abandonné, intrusion, rien, indécidable), début, fin, dernière présence du propriétaire (objets seulement), notes, lecteur ;
   - **identifiants opaques et ordre aléatoire** (graine `20261208|sheet|<source>`). Les vidéos sont atteintes par des **liens physiques** dans `data/eval/videos/<source>/` : contrairement à des liens symboliques, ils ne montrent pas le nom d'origine (par exemple `Fighting038_x264.mp4`). La correspondance est dans `data/eval/hidden/`, que les étiqueteurs n'ouvrent pas ;
   - **CHAD : nouvelle feuille.** L'ancienne (`data/chad/labels/chad_label_sheet.csv`, gardée pour le plan de posture) montre l'annotation d'origine (`anomalous_segments_s`) et des noms qui révèlent l'anomalie (suffixe `_1`) : elle enfreint la règle d'aveugle ;
@@ -384,16 +420,18 @@ Disque : 30,70 Go libres (et non 37), 22,7 Go utilisables ; environ 16 Go gardé
 - **Calendrier** : les étapes 1, 4 et 2 tombent les 4, 5 et 6 décembre, week-end compris ; l'étape objet est la plus exposée.
 - **Réflexion de Gemini** : piste d'économie à tester (ARCHITECTURE.md, section 12 : triplets LOW / LOW / MINIMAL sur 27 planches du lot 3, 54 appels) ; Google documente MINIMAL pour ce modèle. Le gain en jetons et la qualité sur la route V3 restent à mesurer (critique V1, §8).
 - **Généralité** : rien n'est encore établi sur des données neuves. L'évaluation générale (ARCHITECTURE.md §15) le mesurera ; ses seuils (90 %, 75 %, 2 fausses alertes par heure, délais métier) sont proposés et attendent la validation de Julian avant le gel.
-- **Sources de l'évaluation générale à sécuriser** : étiquetage CHAD et accord d'envoi de Christian ; PETS 2006 injoignable depuis cette machine le 2 décembre (réessayer d'un autre réseau, sinon ABODA) ; UCF-Crime à extraire vidéo par vidéo d'une archive de 103 Go et à trier (montages, caméras mobiles) ; tournage et consentements.
-- **Gemini a pu voir les jeux publics à l'entraînement** (UCF-Crime, PETS, CAVIAR, Le2i) : seules les scènes filmées par l'équipe sont certainement inconnues du modèle.
+- **Sources de l'évaluation générale** : toutes téléchargées, vérité figée le 3 décembre (15.5). Restent : le contrôle à l'œil de Christian (10 vidéos), la réponse de l'université sur la licence CHAD.
+- **Gemini a pu voir les jeux publics à l'entraînement** (UCF-Crime, CAVIAR, Le2i, ABODA, CHAD) : sans scènes filmées, aucune source n'est certainement inconnue du modèle.
 - **Contrôle de lumière de la branche objet (fait)** : réglé sur les seules caméras de développement et des scènes synthétiques. Il prend un objet peu contrasté (moins de 25 niveaux de gris) pour de la lumière ; à vérifier sur les scènes filmées.
 - **Aucune caméra MEVA chargée neuve** : la strate chargée de l'évaluation générale repose sur G424 (et G339 à part), déjà vues par V3.
-- **Budget de 7 $** : environ un quart des appels possibles ; plusieurs classes risquent d'être « indéterminées » faute de cas (objet abandonné : 6 scènes filmées et ABODA ; chutes : CHAD et une quinzaine de vidéos Le2i).
+- **Coût de l'évaluation** : 7,00 $ garantis estimés pour un plafond de 12 $ ; le comptage exact après le gel (reprises comprises) peut l'augmenter.
 - **Petites personnes (moins de 52 px)** : détection non mesurée, faute de vérité terrain sur les caméras de développement.
 - **Délai d'alerte réel** : non mesuré de bout en bout. Gemini a répondu en 4,0 s en moyenne au lot 1 [M].
 - **Délai de réponse de Gemini avec la question v3** : 8,4 s en moyenne sur 5 appels, 14,8 s au maximum (V02), contre environ 4 s aux lots 1 et 2. À la limite de 15 s, une réponse un peu plus lente devient un échec. **À mesurer au lot 3 (distribution des délais), puis décider : relever la limite, ou passer en réflexion MINIMAL** (ARCHITECTURE.md section 12).
 - **Écran opérateur** : non construit.
 - **Échantillons** : petits et choisis à la main (28 appels Gemini). Ce ne sont pas des taux.
+- **Vérité annotée par IA** (3 décembre) : 44 des 48 bagarres UCF, les classes des 23 incidents CHAD et tout ABODA viennent de Claude, qui a aidé à concevoir le système. Précision des temps UCF d'environ ± 4 s. Le contrôle de Christian (10 vidéos) dira si le taux d'erreur dépasse 2 sur 10.
+- **Objet abandonné non évaluable sur ABODA** : 1 seul dépôt sur 12 reste 60 s sans propriétaire dans la vidéo. Sans scènes filmées, la classe sera « non évaluée ».
 
 ---
 
@@ -407,15 +445,15 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, sections 11, 13 et
 | 2 | ~~Branche objet~~ **faite à blanc**, validation ouverte | Opus | fait |
 | 2 bis | ~~Contrôle de lumière~~ **fait** : 0 question objet sur G509 | Opus | fait |
 | P0 | **Scripts du pilote et de l'évaluation générale, scoreur** ; liste, coût maximal, attente de `send` | Opus | ven. 4 déc. |
-| D | **Données neuves** : téléchargements dans l'ordre Le2i (à la main), UCF-Crime, MEVA (4 caméras), ABODA, 3 clips CAVIAR ; **tournage** des 16 scènes ; zones MEVA dessinées à l'aveugle ; **étiquetage à l'aveugle** (CHAD compris) | Roy, Julian | téléchargements jeu. 3 ; tournage ven. 4 ; étiquetage lun. 7 au soir |
+| D | ~~Données neuves et vérité terrain~~ **faites le 3 décembre** (annotations d'origine, IA, découpes, tirage). Reste : **contrôle à l'œil de Christian** (`truth/controle_ia.csv`, 15 min) | Christian | avant le gel |
 | 4 | **Écran opérateur minimal**, au contrat ALERT_FORMAT.md | Joshua | sam. 5 déc. |
 | 3 | **Pilote (lot 3)** : environ 160 appels, 0,33 $ en moyenne, 0,94 $ au plus ; bugs seulement | Chris ; Christian tape `send` | manifeste sam. 5 ; envoi lun. 7 matin |
-| G | **Gel `v1-gel`** : code, question, paramètres, zones, scoreur, critères, empreintes des feuilles de vérité | Opus ; Christian vérifie | lun. 7 au soir |
-| E | **Évaluation générale réduite et tirée** : calcul local lundi soir après le gel, envoi mardi 9 h ; 2 399 appels, 5,02 $ attendus, 11,995 $ garantis ; **plafond 12 $** | Opus (calcul local) ; Christian tape `send` ; Julian, Ziyi | mar. 8 déc. |
+| G | **Gel `v1-gel`** : code, question, paramètres, scoreur, critères, empreintes de la vérité terrain | Opus ; Christian vérifie | lun. 7 au soir |
+| E | **Évaluation générale réduite et tirée** : calcul local lundi soir après le gel, envoi mardi 9 h ; 1 400 appels, 2,93 $ attendus, 7,00 $ garantis ; **plafond 12 $** | Opus (calcul local) ; Christian tape `send` ; Julian, Ziyi | mar. 8 déc. |
 | 5 | **Répétition de bout en bout** au point d'équipe | Joshua, Julian, équipe | mer. 9 déc. |
 | 6 | **Vidéo de 5 minutes et rendu**, avec les verdicts de l'évaluation, échecs compris | équipe | ven. 11 déc. |
 
-**Si une source n'est pas prête au gel :** l'évaluation part le 8 sur les sources prêtes ; une classe sans source est dite « non évaluée ». Une source en retard peut être évaluée après, sur le système figé, avec sa vérité écrite à l'aveugle.
+**Si une source n'est pas prête au gel :** l'évaluation part le 8 sur les sources prêtes ; une classe sans source est dite « non évaluée ». Une source en retard peut être évaluée après, sur le système figé, avec une vérité établie selon la règle du 3 décembre.
 
 **Démo de repli :** l'intrusion de G509 seule, que la chaîne produit déjà (pré-alerte à 190 s, sans appel).
 
@@ -498,10 +536,15 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, sections 11, 13 et
 | `general_eval_drawn.json` | Plan avec le tirage : appels, coût attendu et garanti, plafond de 12 $, seuils de décision attendus |
 | `le2i_prepare.py` | Le2i : vérifie l'archive téléchargée à la main (archives de scène lues sur place), garde les découpes autour des chutes dans l'ordre de tirage, écrit le manifeste |
 | `le2i_manifest.json` | Manifeste Le2i : 190 vidéos, rang de tirage, chutes, découpes et empreintes ; aucune image |
-| `fresh_data.py` | Téléchargement vérifié des sources neuves (ABODA, MEVA, UCF-Crime) et feuilles d'étiquetage à l'aveugle |
+| `fresh_data.py` | Téléchargement vérifié des sources neuves (ABODA, MEVA, UCF-Crime ; `ucf_normals` : règle des 12 min du 3 décembre) ; `sheets` (feuilles d'étiquetage) caduc |
+| `ai_truth.py` | Vérité terrain de l'évaluation générale : planches pour l'annotateur IA (`sheets`), vérité, tirage et coût (`build`), découpes (`cut`), feuille de contrôle (`control`) |
 | `fresh_aboda_manifest.json`, `fresh_meva_manifest.json`, `fresh_ucf_manifest.json`, `fresh_sheets_manifest.json` | Fichiers téléchargés, vérifications, empreintes, durées ; empreintes des feuilles vides |
 | `general_eval_normal_draw.json` | Ordre figé des vidéos normales de test UCF-Crime pour la base normale |
-| `labeling/INSTRUCTIONS.txt` | Instructions d'étiquetage à l'aveugle (Julian, Roy) |
+| `labeling/INSTRUCTIONS.txt` | Instructions d'étiquetage à l'aveugle (Julian, Roy) — **caduc depuis le 3 décembre** |
+| `general_eval_truth.json` | Vérité terrain par vidéo et son origine (officielle ou IA), tirage appliqué, plan de découpe, base normale, appels et coût |
+| `general_eval_cuts.json` | Les 130 découpes du rappel : intervalles, fichiers, SHA-256 (vidéos hors git) |
+| `truth/ai_annotations.json`, `truth/chad_ai_classes.csv` | Annotations faites par IA (UCF-Crime d'entraînement, ABODA ; classe des segments CHAD), figées |
+| `truth/controle_ia.csv` | 10 vidéos annotées par IA, tirées pour le contrôle à l'œil de Christian |
 
 ---
 

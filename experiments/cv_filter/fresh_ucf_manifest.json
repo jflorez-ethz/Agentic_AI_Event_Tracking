@@ -907,15 +907,132 @@
  "normal_videos": [
   {
    "class": "Testing_Normal_Videos_Anomaly",
-   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_935_x264.mp4",
-   "file": "data/ucf_crime/Normal/Normal_Videos_935_x264.mp4",
-   "bytes": 905743231,
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_876_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_876_x264.mp4",
+   "bytes": 2664246,
    "crc32_ok": true,
-   "sha256": "27b2be27f75e6b0841838d9e60280775dd036f566a920627332b24b2cbb45a5b",
-   "duration_s": 3599.811
+   "sha256": "e6d8739fabc93f0b96ebaab6a5df197be6c67ba4aae672241d15d3f0f89c14dc",
+   "duration_s": 11.749
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_875_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_875_x264.mp4",
+   "bytes": 23321879,
+   "crc32_ok": true,
+   "sha256": "d1a94d2c01bd3a830950e1a8b976ef792959d75228870f82a9b0c4f6e4460c2e",
+   "duration_s": 85.5
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_905_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_905_x264.mp4",
+   "bytes": 7725041,
+   "crc32_ok": true,
+   "sha256": "2689ee443dad9e8040c0306a9f63523e204857e74ef82e6e479aec9cacc6e329",
+   "duration_s": 39.867
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_010_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_010_x264.mp4",
+   "bytes": 4008708,
+   "crc32_ok": true,
+   "sha256": "8e349dd5da09de38f09966f485c1c92c7e8de6bf4a23dedf0ce244c1c506b03e",
+   "duration_s": 35.121
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_042_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_042_x264.mp4",
+   "bytes": 21006990,
+   "crc32_ok": true,
+   "sha256": "604e4769a6e0208088407ee294220f6fcc75d74fedbebdfcabee514e7cc5b36c",
+   "duration_s": 105.185
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_067_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_067_x264.mp4",
+   "bytes": 8652338,
+   "crc32_ok": true,
+   "sha256": "50511595e1b62c45fb727b0ab6abf7156ed895b8438a12c2533b76c6e4776706",
+   "duration_s": 35.6
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_006_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_006_x264.mp4",
+   "bytes": 3357558,
+   "crc32_ok": true,
+   "sha256": "48cf416b3907268a40d633600b4b14a6c841e128282b221f9a9b2e286dec8100",
+   "duration_s": 15.0
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_710_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_710_x264.mp4",
+   "bytes": 15586793,
+   "crc32_ok": true,
+   "sha256": "d2acc7aad6b78bd1a7973d38f489a349d00467b1c960c76685bbb6adab4500de",
+   "duration_s": 59.953
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_891_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_891_x264.mp4",
+   "bytes": 14335311,
+   "crc32_ok": true,
+   "sha256": "386ffd849c01a0604427a63b4e1d21227a6e86722c06d5cd063b02de08e4b020",
+   "duration_s": 60.0
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_868_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_868_x264.mp4",
+   "bytes": 20556104,
+   "crc32_ok": true,
+   "sha256": "b20309f628ad25d1cb9c0b8adf6b7aa65ccca9a56335823ddb4aee650f901fac",
+   "duration_s": 80.062
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_908_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_908_x264.mp4",
+   "bytes": 7483843,
+   "crc32_ok": true,
+   "sha256": "6bc4ba54ae90ea4031a480f475dab9503471be982f1c16bd128267c38954ab6c",
+   "duration_s": 29.633
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_893_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_893_x264.mp4",
+   "bytes": 53357039,
+   "crc32_ok": true,
+   "sha256": "2054db792c66ced8a9d50c64bd620a1c45753b7b7df7066fe8d2fccaf1ea6468",
+   "duration_s": 212.485
   }
  ],
- "normal_minutes": 60.0,
+ "normal_minutes": 12.84,
  "free_gb_before": 44.34,
- "free_gb_after": 40.06
+ "free_gb_after": 40.06,
+ "normal_rule": "Christian, 2026-12-03: frozen order of general_eval_normal_draw.json; videos longer than 12 min skipped; the others kept until the total reaches 12 min (the last one kept whole)",
+ "normal_removed": {
+  "files": [
+   "data/eval/videos/ucf/U015.mp4",
+   "data/ucf_crime/Normal/Normal_Videos_935_x264.mp4"
+  ],
+  "why": "Normal_Videos_935 lasts 60 min; dropped by Christian's decision"
+ },
+ "normal_skipped": [
+  {
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_935_x264.mp4",
+   "duration_s": 3599.811,
+   "bytes": 905743231,
+   "why": "longer than 12 min"
+  }
+ ],
+ "normal_free_gb_before": 32.42,
+ "normal_free_gb_after": 32.74
 }

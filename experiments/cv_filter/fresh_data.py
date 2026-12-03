@@ -217,7 +217,58 @@ def ucf():
     print("UCF", len(files), "incident videos,", len(normal), f"normal videos ({minutes:.1f} min);", f"{free_gb():.2f} GB free after")
 
 
-# ---------- blind labelling sheets ----------
+NORMAL_MAX_S = 12 * 60  # Christian, 3 Dec: skip any normal video longer than 12 min, in the frozen order
+
+
+def ucf_normals():
+    """Normal base, Christian's decision of 3 December: walk the frozen order of general_eval_normal_draw.json, skip
+    every video longer than 12 minutes, keep the others until about 12 minutes in all (several places rather than one
+    long video). Each video is extracted on its own, CRC-checked, measured, then kept or dropped; Normal_Videos_935
+    (60 min, drawn first under the old rule) is deleted with its hard link in data/eval/videos/."""
+    idx = ucf_index()
+    draw = json.loads((HERE / "general_eval_normal_draw.json").read_text())
+    ndir, stage = ROOT / "data/ucf_crime/Normal", ROOT / "data/ucf_crime/.staging"
+    ndir.mkdir(parents=True, exist_ok=True)
+    stage.mkdir(parents=True, exist_ok=True)
+    before = need(0.5, "UCF-Crime test normals, about 12 min")
+    removed = []
+    old = ndir / "Normal_Videos_935_x264.mp4"
+    if old.exists():
+        for link in (ROOT / "data/eval/videos").rglob("*"):
+            if link.is_file() and link != old and link.samefile(old):
+                link.unlink()
+                removed.append(str(link.relative_to(ROOT)))
+        old.unlink()
+        removed.append(str(old.relative_to(ROOT)))
+    kept, skipped, total = [], [], 0.0
+    for n in draw["ucf_normal_order"]:
+        if total >= NORMAL_MAX_S:
+            break
+        tmp = stage / n.split("/")[-1]
+        r = {"class": "Testing_Normal_Videos_Anomaly", **ucf_extract(n, idx[n], tmp)}
+        if (r["duration_s"] or 0) > NORMAL_MAX_S:
+            tmp.unlink()
+            skipped.append({"member": n, "duration_s": r["duration_s"], "bytes": r["bytes"], "why": "longer than 12 min"})
+            print("  skipped", tmp.name, r["duration_s"], flush=True)
+            continue
+        dest = ndir / tmp.name
+        tmp.replace(dest)
+        r["file"] = str(dest.relative_to(ROOT))
+        kept.append(r)
+        total += r["duration_s"]
+        print("  kept", dest.name, r["duration_s"], f"total {total / 60:.1f} min", flush=True)
+    stage.rmdir()
+    m = json.loads((HERE / "fresh_ucf_manifest.json").read_text())
+    m["normal_rule"] = ("Christian, 2026-12-03: frozen order of general_eval_normal_draw.json; videos longer than "
+                        "12 min skipped; the others kept until the total reaches 12 min (the last one kept whole)")
+    m["normal_removed"] = {"files": removed, "why": "Normal_Videos_935 lasts 60 min; dropped by Christian's decision"}
+    m["normal_videos"], m["normal_skipped"], m["normal_minutes"] = kept, skipped, round(total / 60, 2)
+    m["normal_free_gb_before"], m["normal_free_gb_after"] = round(before, 2), round(free_gb(), 2)
+    (HERE / "fresh_ucf_manifest.json").write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n")
+    print(f"UCF normals: {len(kept)} kept ({total / 60:.1f} min), {len(skipped)} skipped; {free_gb():.2f} GB free after")
+
+
+# ---------- blind labelling sheets (abandoned on 3 December: no manual labelling) ----------
 
 COLUMNS = ["id", "chemin", "duree_s", "classe", "debut_s", "fin_s", "t_dernier_proprietaire_s", "notes", "lecteur"]
 
@@ -276,4 +327,4 @@ def sheets():
 
 
 if __name__ == "__main__":
-    {"aboda": aboda, "meva": meva, "ucf": ucf, "sheets": sheets}[sys.argv[1]]()
+    {"aboda": aboda, "meva": meva, "ucf": ucf, "ucf_normals": ucf_normals, "sheets": sheets}[sys.argv[1]]()
