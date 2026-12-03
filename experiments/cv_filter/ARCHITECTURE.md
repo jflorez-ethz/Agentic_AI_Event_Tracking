@@ -886,6 +886,7 @@ Pour les fausses alertes et le coût, par strate (caméra calme : G326, G300, G3
 | Base normale : CHAD normales | 8 | 16,1 | 102 | 0,21 $ | 0,51 $ |
 | **Total** | **147** | **271,2** | **1 398** | **2,93 $** | **6,99 $** |
 
+- **Comptage exact sur `v1-gel` (3 décembre) : 1 230 appels, 6,99 $ garantis**, reprises comprises ; aucune réduction ; `general_eval_selection.json` [M].
 - **Plafond : 12 $, inchangé.** Le coût garanti estimé (6,99 $) laisse 5 $ pour les reprises comptées au comptage exact. Aucune réduction de la base normale n'est nécessaire.
 - Le plan précédent (2 399 appels, 11,995 $) baisse surtout parce que les scènes filmées (288 appels de pièges, 2 vues) et les chutes Le2i longues disparaissent, et parce que les découpes réelles sont plus courtes que les bornes estimées.
 
@@ -912,7 +913,7 @@ Mesures (12 fils, sans carte graphique) : la chaîne complète prend 0,40 fois l
 | 1 | vérité terrain, contrôle de Christian et corrections | fait le 3 décembre |
 | 2 | **pilote (lot 3)** : `gemini_pilot.py`, Christian tape `send` ; corrections de bugs seulement | fait le 3 décembre (11.4) |
 | 3 | **gel `v1-gel`** : code, question, paramètres, règle de découpe, vérité terrain (empreintes) | fait dès le pilote clos |
-| 4 | calcul local `general_eval.py --prepare` sur `v1-gel` ; comptage exact ; `general_eval_selection.json` commité | dès le gel |
+| 4 | calcul local `general_eval.py --prepare` sur `v1-gel` ; comptage exact ; `general_eval_selection.json` commité | fait le 3 décembre : 1 230 appels, 6,99 $ garantis |
 | 5 | Christian vérifie le coût garanti face au plafond et tape `send`, depuis `git checkout --detach v1-gel` (les commits d'après le gel ne sont pas le commit gelé) | dès le calcul local |
 | 6 | `general_eval.py --score`, depuis `v1-gel` aussi : appariement, bootstrap, verdicts de 15.7 | dès la fin de l'envoi |
 | 7 | répétition, puis vidéo et rendu (11 décembre au plus tard) | dès les verdicts |
