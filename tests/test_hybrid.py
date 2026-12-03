@@ -226,6 +226,20 @@ def test_a_finding_on_v_or_on_a_board_without_zooms_is_a_full_frame_incident():
     assert full.full_frame and full.anchor == [] and not local.full_frame and local.anchor == [6]
 
 
+def test_the_anchor_of_a_zoom_covering_more_than_a_block_is_a_2x2_block_around_its_own_cell():
+    """Pilot bug (ARCHITECTURE.md 5.1, 'bloc de 2x2'): on a small frame (CAVIAR 384x288) a zoom covers all 16
+    cells; the anchor took the first four ([10, 4, 5, 6], three columns wide) instead of a 2x2 block. The anchor keeps
+    the zoom's own cell and the most covered cells that stay inside one 2x2 block."""
+    whole = [10, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 0, 1, 2, 3]  # as planche.covered_cells gives it
+    calls = calls_for(entry(0, ["V3"], [], [region("Z1", 10, "active", whole)]))
+    reg, _ = replay(calls, Scripted({0: answer([f("PERSON_DOWN", "Z1")])}))
+    (inc,) = reg.incidents
+    assert inc.anchor == [5, 6, 9, 10]
+    calls = calls_for(entry(0, ["V3"], [], [region("Z1", 9, "active", [9, 13])]))  # within a block: unchanged
+    reg, _ = replay(calls, Scripted({0: answer([f("PERSON_DOWN", "Z1")])}))
+    assert reg.incidents[0].anchor == [9, 13]
+
+
 # ---------- anchor merge (section 5) ----------
 
 def add(reg, cls, cells, k, *, anchor=None, full=False, start=None):

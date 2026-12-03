@@ -1,0 +1,328 @@
+{
+ "written": "2026-12-03T18:09:20",
+ "model": "gemini-3.6-flash",
+ "prices": "2026",
+ "ceiling_usd": 1.2,
+ "guaranteed_max_usd": 1.1318,
+ "fake_client": false,
+ "sources": [
+  {
+   "source": "G509",
+   "calls": 21,
+   "attempts": 21,
+   "answers_archived": 21,
+   "invalid_answers": [],
+   "failures": [],
+   "over_15s": 0,
+   "latency": {
+    "valid_answers": 21,
+    "median_s": 3.5,
+    "p95_s": 5.265,
+    "p99_s": 6.7890000000000015,
+    "max_s": 7.17,
+    "over_15s": 0,
+    "share_over_15s": 0.0,
+    "rule_11_3": "limit stays at 15 s"
+   },
+   "not_judged": [],
+   "degraded_s": 0.0,
+   "max_wait_s": 2.267,
+   "pieces_not_shown": 0,
+   "journal_restart": {
+    "asked": 0,
+    "same_incidents": true
+   },
+   "duplicates": [],
+   "incidents": 6,
+   "incidents_by_class": {
+    "intrusion": 6
+   },
+   "clocks_missing": [],
+   "pre_alert_before_any_answer": true,
+   "real_usd": 0.039653,
+   "usd_per_call": 0.001888,
+   "usd_per_camera_hour": 0.119,
+   "information_only": {
+    "findings": 13,
+    "windows_with_findings": 9,
+    "outside_zone": 0,
+    "object_hints": 0,
+    "notifications": {
+     "pre_alert": 6,
+     "label": 6,
+     "update": 3
+    }
+   },
+   "budget_refusals": 0
+  },
+  {
+   "source": "G299",
+   "calls": 112,
+   "attempts": 112,
+   "answers_archived": 112,
+   "invalid_answers": [],
+   "failures": [],
+   "over_15s": 0,
+   "latency": {
+    "valid_answers": 112,
+    "median_s": 3.2824999999999998,
+    "p95_s": 4.8114,
+    "p99_s": 5.33484,
+    "max_s": 5.545,
+    "over_15s": 0,
+    "share_over_15s": 0.0,
+    "rule_11_3": "limit stays at 15 s"
+   },
+   "not_judged": [],
+   "degraded_s": 0.0,
+   "max_wait_s": 3.448,
+   "pieces_not_shown": 2,
+   "journal_restart": {
+    "asked": 0,
+    "same_incidents": true
+   },
+   "duplicates": [],
+   "incidents": 0,
+   "incidents_by_class": {},
+   "clocks_missing": [],
+   "pre_alert_before_any_answer": null,
+   "real_usd": 0.158904,
+   "usd_per_call": 0.001419,
+   "usd_per_camera_hour": 0.4767,
+   "information_only": {
+    "findings": 12,
+    "windows_with_findings": 12,
+    "outside_zone": 0,
+    "object_hints": 12,
+    "notifications": {}
+   },
+   "budget_refusals": 0
+  },
+  {
+   "source": "Rest_FallOnFloor",
+   "calls": 5,
+   "attempts": 5,
+   "answers_archived": 5,
+   "invalid_answers": [],
+   "failures": [],
+   "over_15s": 0,
+   "latency": {
+    "valid_answers": 5,
+    "median_s": 3.014,
+    "p95_s": 6.2992,
+    "p99_s": 6.74784,
+    "max_s": 6.86,
+    "over_15s": 0,
+    "share_over_15s": 0.0,
+    "rule_11_3": "limit stays at 15 s"
+   },
+   "not_judged": [],
+   "degraded_s": 0.0,
+   "max_wait_s": 3.456,
+   "pieces_not_shown": 0,
+   "journal_restart": {
+    "asked": 0,
+    "same_incidents": true
+   },
+   "duplicates": [],
+   "incidents": 2,
+   "incidents_by_class": {
+    "person_down": 2
+   },
+   "clocks_missing": [],
+   "pre_alert_before_any_answer": null,
+   "real_usd": 0.010039,
+   "usd_per_call": 0.002008,
+   "usd_per_camera_hour": 0.8901,
+   "information_only": {
+    "findings": 6,
+    "windows_with_findings": 4,
+    "outside_zone": 0,
+    "object_hints": 0,
+    "notifications": {
+     "alert": 2,
+     "update": 4
+    }
+   },
+   "budget_refusals": 0
+  },
+  {
+   "source": "Rest_SlumpOnFloor",
+   "calls": 4,
+   "attempts": 4,
+   "answers_archived": 4,
+   "invalid_answers": [],
+   "failures": [],
+   "over_15s": 0,
+   "latency": {
+    "valid_answers": 4,
+    "median_s": 3.04,
+    "p95_s": 3.7157999999999998,
+    "p99_s": 3.73116,
+    "max_s": 3.735,
+    "over_15s": 0,
+    "share_over_15s": 0.0,
+    "rule_11_3": "limit stays at 15 s"
+   },
+   "not_judged": [],
+   "degraded_s": 0.0,
+   "max_wait_s": 0.0,
+   "pieces_not_shown": 0,
+   "journal_restart": {
+    "asked": 0,
+    "same_incidents": true
+   },
+   "duplicates": [],
+   "incidents": 1,
+   "incidents_by_class": {
+    "person_down": 1
+   },
+   "clocks_missing": [],
+   "pre_alert_before_any_answer": null,
+   "real_usd": 0.005624,
+   "usd_per_call": 0.001406,
+   "usd_per_camera_hour": 0.5502,
+   "information_only": {
+    "findings": 1,
+    "windows_with_findings": 1,
+    "outside_zone": 0,
+    "object_hints": 0,
+    "notifications": {
+     "alert": 1
+    }
+   },
+   "budget_refusals": 0
+  },
+  {
+   "source": "Rest_WiggleOnFloor",
+   "calls": 6,
+   "attempts": 6,
+   "answers_archived": 6,
+   "invalid_answers": [],
+   "failures": [],
+   "over_15s": 0,
+   "latency": {
+    "valid_answers": 6,
+    "median_s": 3.3375000000000004,
+    "p95_s": 4.19675,
+    "p99_s": 4.33295,
+    "max_s": 4.367,
+    "over_15s": 0,
+    "share_over_15s": 0.0,
+    "rule_11_3": "limit stays at 15 s"
+   },
+   "not_judged": [],
+   "degraded_s": 0.0,
+   "max_wait_s": 1.686,
+   "pieces_not_shown": 0,
+   "journal_restart": {
+    "asked": 0,
+    "same_incidents": true
+   },
+   "duplicates": [],
+   "incidents": 1,
+   "incidents_by_class": {
+    "person_down": 1
+   },
+   "clocks_missing": [],
+   "pre_alert_before_any_answer": null,
+   "real_usd": 0.009612,
+   "usd_per_call": 0.001602,
+   "usd_per_camera_hour": 0.6654,
+   "information_only": {
+    "findings": 4,
+    "windows_with_findings": 4,
+    "outside_zone": 0,
+    "object_hints": 0,
+    "notifications": {
+     "alert": 1,
+     "update": 3
+    }
+   },
+   "budget_refusals": 0
+  },
+  {
+   "source": "Fight_OneManDown",
+   "calls": 4,
+   "attempts": 4,
+   "answers_archived": 4,
+   "invalid_answers": [],
+   "failures": [],
+   "over_15s": 0,
+   "latency": {
+    "valid_answers": 4,
+    "median_s": 3.7385,
+    "p95_s": 5.9437999999999995,
+    "p99_s": 6.09836,
+    "max_s": 6.137,
+    "over_15s": 0,
+    "share_over_15s": 0.0,
+    "rule_11_3": "limit stays at 15 s"
+   },
+   "not_judged": [],
+   "degraded_s": 0.0,
+   "max_wait_s": 0.0,
+   "pieces_not_shown": 0,
+   "journal_restart": {
+    "asked": 0,
+    "same_incidents": true
+   },
+   "duplicates": [],
+   "incidents": 4,
+   "incidents_by_class": {
+    "fight": 2,
+    "person_down": 2
+   },
+   "clocks_missing": [],
+   "pre_alert_before_any_answer": null,
+   "real_usd": 0.006693,
+   "usd_per_call": 0.001673,
+   "usd_per_camera_hour": 0.6242,
+   "information_only": {
+    "findings": 4,
+    "windows_with_findings": 2,
+    "outside_zone": 0,
+    "object_hints": 0,
+    "notifications": {
+     "alert": 4
+    }
+   },
+   "budget_refusals": 0
+  }
+ ],
+ "latency_all": {
+  "valid_answers": 152,
+  "median_s": 3.3605,
+  "p95_s": 4.969599999999998,
+  "p99_s": 6.491270000000006,
+  "max_s": 7.17,
+  "over_15s": 0,
+  "share_over_15s": 0.0,
+  "rule_11_3": "limit stays at 15 s"
+ },
+ "real_usd_total": 0.230525,
+ "expected_usd_per_call": 0.0021,
+ "boards_to_check_by_eye": [
+  "data/gemini_batches/pilot/G299/02763d676f64918a.jpg",
+  "data/gemini_batches/pilot/G299/085bc61f11b8b1ac.jpg",
+  "data/gemini_batches/pilot/G299/2c59005a2764b3d9.jpg",
+  "data/gemini_batches/pilot/G299/2ed13ba0b9e311d6.jpg",
+  "data/gemini_batches/pilot/G299/3d81f20c419a9773.jpg",
+  "data/gemini_batches/pilot/G299/45be9f005842cd66.jpg",
+  "data/gemini_batches/pilot/G299/62e5680e155784c7.jpg",
+  "data/gemini_batches/pilot/G299/7bc1fc3b1aa32011.jpg",
+  "data/gemini_batches/pilot/G299/95204cc048819c19.jpg",
+  "data/gemini_batches/pilot/G299/a2a6a088dae2b63b.jpg",
+  "data/gemini_batches/pilot/G299/c316a3dd2e91a1af.jpg",
+  "data/gemini_batches/pilot/G299/d01bd2c36d49d666.jpg",
+  "data/gemini_batches/pilot/G299/d3743d710420a9ee.jpg",
+  "data/gemini_batches/pilot/G299/d84738cd4a932fb1.jpg",
+  "data/gemini_batches/pilot/G299/d8de4230514ba8f6.jpg",
+  "data/gemini_batches/pilot/G299/ee1294de76f5af2f.jpg",
+  "data/gemini_batches/pilot/G299/f80c7494e62a1e32.jpg",
+  "data/gemini_batches/pilot/G299/f87d02c98997991b.jpg",
+  "data/gemini_batches/pilot/G509/6bc2f728c86aa606.jpg",
+  "data/gemini_batches/pilot/G509/eb9f21600da69d07.jpg"
+ ],
+ "problems": []
+}

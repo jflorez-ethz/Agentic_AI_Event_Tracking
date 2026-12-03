@@ -139,3 +139,16 @@ def test_pilot_flags_incidents_that_should_have_merged():
 def test_send_refuses_without_typing_send(monkeypatch, capsys):
     monkeypatch.setattr(sys.stdin, "isatty", lambda: False)
     assert sc.confirm_send(3, 0.01, 1.0) is False
+
+
+def test_send_refuses_a_selection_not_prepared_on_the_frozen_commit(tmp_path, monkeypatch):
+    (tmp_path / "manifest.json").write_text(json.dumps({"units": []}))
+    sel = {"refused": False, "kept": [], "freeze": {"ok": True, "head": "old"}}
+    (tmp_path / "selection.json").write_text(json.dumps(sel))
+    monkeypatch.setattr(ge, "freeze_state", lambda: {"head": "new", "ok": True})
+    with pytest.raises(SystemExit, match="prepared on old"):
+        ge.send(tmp_path, tmp_path / "selection.json")
+    sel["freeze"] = {"ok": False, "head": "new"}  # prepared off the freeze (a dry run)
+    (tmp_path / "selection.json").write_text(json.dumps(sel))
+    with pytest.raises(SystemExit, match="Refusal"):
+        ge.send(tmp_path, tmp_path / "selection.json")

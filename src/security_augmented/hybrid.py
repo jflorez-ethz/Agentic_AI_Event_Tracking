@@ -226,6 +226,20 @@ def zoom_plan(entry: dict, regions: list) -> tuple[list, list]:
     return zooms, pieces
 
 
+def zoom_anchor(cells: list, grid: int = 4) -> list:
+    """The cells of a finding on a zoom (5.1: 4 at most, one 2x2 block): the zoom's own cell (first in `cells`, as
+    planche.covered_cells gives them), then the most covered cells that keep the set inside one 2x2 block. A zoom on
+    a small frame covers the whole grid; its first four cells are not a block."""
+    out = []
+    for c in cells:
+        rows, cols = {x // grid for x in out + [c]}, {x % grid for x in out + [c]}
+        if max(rows) - min(rows) <= 1 and max(cols) - min(cols) <= 1:
+            out.append(c)
+        if len(out) == MAX_CELLS:
+            break
+    return out
+
+
 def compose_question(zooms: list) -> tuple[str, list, list]:
     """(question, permitted verdicts, permitted regions) for one call (4.3)."""
     clauses = "".join(CLAUSES[role].format(z=z["name"]) for z in zooms for role in z["roles"])
@@ -585,7 +599,7 @@ def apply_outcome(reg: Registry, call: HybridCall, outcome: dict, piece_incident
                 reg.secondary.append({"kind": "intrusion_outside_zone", **answer_of(f)})
             continue
         full = z is None
-        cells = [] if full else z["cells"][:MAX_CELLS]
+        cells = [] if full else zoom_anchor(z["cells"])
         if f["verdict"] == "OBJECT_LEFT" and (full or "object" not in z["roles"]):
             log["object_hints"].append({"window": call.window, "region": f["region"], "cells": cells,
                                         "reason": f["reason"]})

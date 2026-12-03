@@ -1,0 +1,571 @@
+{
+ "from": "experiments/cv_filter/pilot (answers.jsonl, journal_<source>.jsonl)",
+ "sources": [
+  {
+   "source": "G509",
+   "incidents": [
+    {
+     "id": "G509-0001",
+     "class": "intrusion",
+     "anchor": [
+      9,
+      10
+     ],
+     "full_frame": false,
+     "source": "rule",
+     "opened_s": 180.0,
+     "last_end_s": 200.0,
+     "first_notification_s": 190.0,
+     "first_notification": "pre_alert",
+     "windows": [
+      {
+       "window": 18,
+       "start_s": 180.0,
+       "end_s": 190.0,
+       "cells": [
+        9,
+        10
+       ],
+       "rule": "R1",
+       "full_frame": false,
+       "received_s": 190.0
+      },
+      {
+       "window": 19,
+       "start_s": 190.0,
+       "end_s": 200.0,
+       "cells": [
+        10
+       ],
+       "rule": "R1",
+       "full_frame": false,
+       "received_s": 200.0
+      }
+     ]
+    },
+    {
+     "id": "G509-0002",
+     "class": "intrusion",
+     "anchor": [
+      9,
+      10
+     ],
+     "full_frame": false,
+     "source": "rule",
+     "opened_s": 310.0,
+     "last_end_s": 320.0,
+     "first_notification_s": 320.0,
+     "first_notification": "pre_alert",
+     "windows": [
+      {
+       "window": 31,
+       "start_s": 310.0,
+       "end_s": 320.0,
+       "cells": [
+        9,
+        10
+       ],
+       "rule": "R1",
+       "full_frame": false,
+       "received_s": 320.0
+      }
+     ]
+    },
+    {
+     "id": "G509-0003",
+     "class": "intrusion",
+     "anchor": [
+      9,
+      10
+     ],
+     "full_frame": false,
+     "source": "rule",
+     "opened_s": 380.0,
+     "last_end_s": 390.0,
+     "first_notification_s": 390.0,
+     "first_notification": "pre_alert",
+     "windows": [
+      {
+       "window": 38,
+       "start_s": 380.0,
+       "end_s": 390.0,
+       "cells": [
+        10
+       ],
+       "rule": "R1",
+       "full_frame": false,
+       "received_s": 390.0
+      }
+     ]
+    },
+    {
+     "id": "G509-0004",
+     "class": "intrusion",
+     "anchor": [
+      9,
+      10
+     ],
+     "full_frame": false,
+     "source": "rule",
+     "opened_s": 680.0,
+     "last_end_s": 700.0,
+     "first_notification_s": 690.0,
+     "first_notification": "pre_alert",
+     "windows": [
+      {
+       "window": 68,
+       "start_s": 680.0,
+       "end_s": 690.0,
+       "cells": [
+        9,
+        10
+       ],
+       "rule": "R1",
+       "full_frame": false,
+       "received_s": 690.0
+      },
+      {
+       "window": 69,
+       "start_s": 690.0,
+       "end_s": 700.0,
+       "cells": [
+        9
+       ],
+       "rule": "R1",
+       "full_frame": false,
+       "received_s": 700.0
+      }
+     ]
+    },
+    {
+     "id": "G509-0005",
+     "class": "intrusion",
+     "anchor": [
+      9,
+      10
+     ],
+     "full_frame": false,
+     "source": "rule",
+     "opened_s": 1050.0,
+     "last_end_s": 1070.0,
+     "first_notification_s": 1060.0,
+     "first_notification": "pre_alert",
+     "windows": [
+      {
+       "window": 105,
+       "start_s": 1050.0,
+       "end_s": 1060.0,
+       "cells": [
+        9,
+        10
+       ],
+       "rule": "R1",
+       "full_frame": false,
+       "received_s": 1060.0
+      },
+      {
+       "window": 106,
+       "start_s": 1060.0,
+       "end_s": 1070.0,
+       "cells": [
+        9,
+        10
+       ],
+       "rule": "R1",
+       "full_frame": false,
+       "received_s": 1070.0
+      }
+     ]
+    },
+    {
+     "id": "G509-0006",
+     "class": "intrusion",
+     "anchor": [
+      9,
+      10
+     ],
+     "full_frame": false,
+     "source": "rule",
+     "opened_s": 1190.0,
+     "last_end_s": 1200.0,
+     "first_notification_s": 1200.0,
+     "first_notification": "pre_alert",
+     "windows": [
+      {
+       "window": 119,
+       "start_s": 1190.0,
+       "end_s": 1200.0,
+       "cells": [
+        10
+       ],
+       "rule": "R1",
+       "full_frame": false,
+       "received_s": 1200.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "source": "G299",
+   "incidents": []
+  },
+  {
+   "source": "Rest_FallOnFloor",
+   "incidents": [
+    {
+     "id": "Rest_FallOnFloor-0001",
+     "class": "person_down",
+     "anchor": [
+      5,
+      6,
+      9,
+      10
+     ],
+     "full_frame": false,
+     "source": "model",
+     "opened_s": 0.0,
+     "last_end_s": 40.0,
+     "first_notification_s": 13.014,
+     "first_notification": "alert",
+     "windows": [
+      {
+       "window": 0,
+       "start_s": 0.0,
+       "end_s": 10.0,
+       "cells": [
+        10,
+        5,
+        6,
+        9
+       ],
+       "rule": "model",
+       "full_frame": false,
+       "received_s": 13.014
+      },
+      {
+       "window": 1,
+       "start_s": 10.0,
+       "end_s": 20.0,
+       "cells": [
+        15,
+        10,
+        11,
+        14
+       ],
+       "rule": "model",
+       "full_frame": false,
+       "received_s": 26.86
+      },
+      {
+       "window": 2,
+       "start_s": 20.0,
+       "end_s": 30.0,
+       "cells": [
+        5,
+        0,
+        1,
+        4
+       ],
+       "rule": "model",
+       "full_frame": false,
+       "received_s": 32.908
+      },
+      {
+       "window": 3,
+       "start_s": 30.0,
+       "end_s": 40.0,
+       "cells": [
+        6,
+        1,
+        2,
+        5
+       ],
+       "rule": "model",
+       "full_frame": false,
+       "received_s": 44.056
+      }
+     ]
+    },
+    {
+     "id": "Rest_FallOnFloor-0002",
+     "class": "person_down",
+     "anchor": [],
+     "full_frame": true,
+     "source": "model",
+     "opened_s": 0.0,
+     "last_end_s": 20.0,
+     "first_notification_s": 13.014,
+     "first_notification": "alert",
+     "windows": [
+      {
+       "window": 0,
+       "start_s": 0.0,
+       "end_s": 10.0,
+       "cells": [],
+       "rule": "model",
+       "full_frame": true,
+       "received_s": 13.014
+      },
+      {
+       "window": 1,
+       "start_s": 10.0,
+       "end_s": 20.0,
+       "cells": [],
+       "rule": "model",
+       "full_frame": true,
+       "received_s": 26.86
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "source": "Rest_SlumpOnFloor",
+   "incidents": [
+    {
+     "id": "Rest_SlumpOnFloor-0001",
+     "class": "person_down",
+     "anchor": [
+      1,
+      2,
+      5,
+      6
+     ],
+     "full_frame": false,
+     "source": "model",
+     "opened_s": 20.0,
+     "last_end_s": 30.0,
+     "first_notification_s": 33.607,
+     "first_notification": "alert",
+     "windows": [
+      {
+       "window": 2,
+       "start_s": 20.0,
+       "end_s": 30.0,
+       "cells": [
+        6,
+        1,
+        2,
+        5
+       ],
+       "rule": "model",
+       "full_frame": false,
+       "received_s": 33.607
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "source": "Rest_WiggleOnFloor",
+   "incidents": [
+    {
+     "id": "Rest_WiggleOnFloor-0001",
+     "class": "person_down",
+     "anchor": [
+      9,
+      10,
+      13,
+      14
+     ],
+     "full_frame": false,
+     "source": "model",
+     "opened_s": 0.0,
+     "last_end_s": 50.0,
+     "first_notification_s": 13.193,
+     "first_notification": "alert",
+     "windows": [
+      {
+       "window": 0,
+       "start_s": 0.0,
+       "end_s": 10.0,
+       "cells": [
+        14,
+        9,
+        10,
+        13
+       ],
+       "rule": "model",
+       "full_frame": false,
+       "received_s": 13.193
+      },
+      {
+       "window": 3,
+       "start_s": 30.0,
+       "end_s": 40.0,
+       "cells": [
+        12,
+        8,
+        9,
+        13
+       ],
+       "rule": "model",
+       "full_frame": false,
+       "received_s": 43.482
+      },
+      {
+       "window": 4,
+       "start_s": 40.0,
+       "end_s": 50.0,
+       "cells": [
+        12,
+        8,
+        9,
+        13
+       ],
+       "rule": "model",
+       "full_frame": false,
+       "received_s": 53.686
+      }
+     ]
+    },
+    {
+     "id": "Rest_WiggleOnFloor-0002",
+     "class": "person_down",
+     "anchor": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "full_frame": false,
+     "source": "model",
+     "opened_s": 20.0,
+     "last_end_s": 30.0,
+     "first_notification_s": 34.367,
+     "first_notification": "alert",
+     "windows": [
+      {
+       "window": 2,
+       "start_s": 20.0,
+       "end_s": 30.0,
+       "cells": [
+        5,
+        0,
+        1,
+        4
+       ],
+       "rule": "model",
+       "full_frame": false,
+       "received_s": 34.367
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "source": "Fight_OneManDown",
+   "incidents": [
+    {
+     "id": "Fight_OneManDown-0001",
+     "class": "fight",
+     "anchor": [
+      9,
+      10,
+      13,
+      14
+     ],
+     "full_frame": false,
+     "source": "model",
+     "opened_s": 0.0,
+     "last_end_s": 10.0,
+     "first_notification_s": 16.137,
+     "first_notification": "alert",
+     "windows": [
+      {
+       "window": 0,
+       "start_s": 0.0,
+       "end_s": 10.0,
+       "cells": [
+        14,
+        9,
+        10,
+        13
+       ],
+       "rule": "model",
+       "full_frame": false,
+       "received_s": 16.137
+      }
+     ]
+    },
+    {
+     "id": "Fight_OneManDown-0002",
+     "class": "fight",
+     "anchor": [],
+     "full_frame": true,
+     "source": "model",
+     "opened_s": 0.0,
+     "last_end_s": 10.0,
+     "first_notification_s": 16.137,
+     "first_notification": "alert",
+     "windows": [
+      {
+       "window": 0,
+       "start_s": 0.0,
+       "end_s": 10.0,
+       "cells": [],
+       "rule": "model",
+       "full_frame": true,
+       "received_s": 16.137
+      }
+     ]
+    },
+    {
+     "id": "Fight_OneManDown-0003",
+     "class": "person_down",
+     "anchor": [
+      1,
+      2,
+      5,
+      6
+     ],
+     "full_frame": false,
+     "source": "model",
+     "opened_s": 10.0,
+     "last_end_s": 20.0,
+     "first_notification_s": 22.628,
+     "first_notification": "alert",
+     "windows": [
+      {
+       "window": 1,
+       "start_s": 10.0,
+       "end_s": 20.0,
+       "cells": [
+        6,
+        1,
+        2,
+        5
+       ],
+       "rule": "model",
+       "full_frame": false,
+       "received_s": 22.628
+      }
+     ]
+    },
+    {
+     "id": "Fight_OneManDown-0004",
+     "class": "person_down",
+     "anchor": [],
+     "full_frame": true,
+     "source": "model",
+     "opened_s": 10.0,
+     "last_end_s": 20.0,
+     "first_notification_s": 22.628,
+     "first_notification": "alert",
+     "windows": [
+      {
+       "window": 1,
+       "start_s": 10.0,
+       "end_s": 20.0,
+       "cells": [],
+       "rule": "model",
+       "full_frame": true,
+       "received_s": 22.628
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

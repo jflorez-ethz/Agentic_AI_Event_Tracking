@@ -1,5 +1,6 @@
 # Architecture, version 1 : chemin hybride (V3, règles locales, planche, Gemini)
 
+Mis à jour le 3 décembre 2026 : résultat du pilote (11.4), correction de l'ancre d'un zoom (5.1), procédure d'envoi depuis `v1-gel` (15.8, 15.9).
 Date : 2 décembre 2026, sixième rédaction : rappel tiré au plus 60 incidents par classe pour les bagarres et les personnes au sol (décision de Christian), plafond de 12 $, seuils de décision attendus. Cinquième rédaction : `970fdb3`.
 La première rédaction de la version 1 est dans `113ab57` ; l'architecture du 28 novembre dans `45abc5a`.
 Ce document ne change aucun code. Aucun appel n'a été lancé pour l'écrire.
@@ -202,7 +203,7 @@ Un signalement est un morceau R1 ou un constat de Gemini. Il rejoint un incident
 
 - **L'ancre est l'ensemble des cellules du premier signalement, 4 au plus (bloc de 2×2). Elle est fixée à l'ouverture et ne change plus.**
 - Les cellules des signalements suivants sont gardées comme pièces. **Elles ne servent jamais à la comparaison.**
-- Ancre d'un constat de Gemini : les cellules que couvre le zoom désigné, 4 au plus.
+- Ancre d'un constat de Gemini : les cellules que couvre le zoom désigné, 4 au plus, dans un bloc de 2×2 : la cellule propre du zoom, puis les plus couvertes qui restent dans le même bloc (correction du pilote, 11.4 ; sur une petite image, un zoom couvre toute la grille).
 - **Plein cadre :** un constat sur V, ou sur une planche sans zoom, a une ancre « plein cadre ». Il ne fusionne qu'avec un incident plein cadre de la même classe. Il ne fusionne jamais avec un incident localisé, et inversement.
 
 ### 5.2 Pourquoi cela évite la fusion en chaîne
@@ -503,6 +504,25 @@ Le JSON du lot 1 est daté du 1er décembre ; le journal l'a consigné le 2.
 - **Un seul paramètre peut changer, par une règle écrite d'avance, acceptée telle quelle par Christian le 2 décembre :** la limite de 15 s. Si plus de 5 % des réponses valides du pilote arrivent après 15 s, la limite devient le 99e centile mesuré, arrondi à la seconde supérieure et plafonné à 30 s ; sinon elle reste à 15 s. La péremption (20 s) et le seuil du mode dégradé (30 s) sont alors augmentés du même nombre de secondes. Motif : le test de fumée v3 a mesuré 8,4 s en moyenne et 14,8 s au maximum sur 5 appels.
 - Tout autre défaut de performance vu au pilote est noté comme limite, et le système part tel quel à l'évaluation générale.
 
+### 11.4 Résultat du pilote (3 décembre, lancé par Christian) [M]
+
+**Tous les critères techniques de 11.2 passent.** 152 appels et 152 tentatives ; 0 réponse hors schéma ; 0 au-delà de 15 s (médiane 3,4 s, p99 6,5 s, maximum 7,2 s) ; 0 fenêtre non jugée ; 0 plantage ; relance : 0 appel répété, mêmes incidents ; 0 horloge manquante ; pré-alerte de G509 avant toute réponse ; **0,2305 $** réels (0,0015 $ par appel, maximum garanti 1,13 $). **La règle des 15 s ne s'applique pas : la limite reste à 15 s.** Planches du tirage lisibles (deux vues à l'œil) [B].
+
+Fichiers : `pilot/` (manifeste, réponses, journaux des appels ; aucune image), `gemini_pilot.json`, `gemini_pilot_report.md` ; incidents détaillés, rejoués depuis les journaux sans appel : `gemini_pilot_incidents.json` (`pilot_incidents.py`).
+
+| Source | Fenêtres avec constat | Incidents | Détail |
+|---|---:|---:|---|
+| G509 (zone de démo) | 9 (R1) | 6 intrusions | ancre [9, 10] (la zone) ; 180–200, 310–320, 380–390, 680–700, 1050–1070, 1190–1200 s ; chaque coupure vient d'un écart ≥ 60 s (310 → 380 : 60,0 s pile, F2) ; 6 confirmées par Gemini |
+| G299 | 0 | 0 | 112 appels, aucun constat |
+| Rest_FallOnFloor | 4 | 2 personnes au sol | Z1, 4 fenêtres fusionnées (0–40 s) ; V plein cadre, 2 fenêtres (0–20 s) |
+| Rest_SlumpOnFloor | 1 | 1 personne au sol | Z1, 20–30 s |
+| Rest_WiggleOnFloor | 4 | 1, puis 2 après correction | voir ci-dessous |
+| Fight_OneManDown | 2 | 4 | bagarre Z1 et bagarre V (0–10 s) ; personne au sol Z1 et V (10–20 s) |
+
+**Fragmentation : conforme aux règles écrites, gardée telle quelle.** Une même réponse signale souvent l'événement deux fois, sur le zoom et sur V. La règle 5.1 (plein cadre) interdit de fusionner un constat sur V avec un incident localisé, et F1 interdit de fusionner deux classes. D'où 2 incidents pour une chute et 4 pour une bagarre suivie d'une chute. Changer cela serait un réglage (11.3) : c'est une limite (section 14).
+
+**Bug corrigé : ancre d'un zoom plus grand qu'un bloc.** Sur CAVIAR (384×288), un zoom de 480×270 couvre toute la grille ; l'ancre prenait les 4 premières cellules de la liste (par exemple [4, 5, 6, 10], trois colonnes), ce qui n'est pas un bloc de 2×2 comme l'exige 5.1. Elle garde maintenant la cellule propre du zoom et les plus couvertes du même bloc (`hybrid.zoom_anchor`, test `test_the_anchor_of_a_zoom_covering_more_than_a_block_is_a_2x2_block_around_its_own_cell`). Sur MEVA, où un zoom couvre au plus un bloc, rien ne change. Rejeu du pilote : une seule décision change. Sur Rest_WiggleOnFloor, la fenêtre 20–30 s (ancre [0, 1, 4, 5]) ne touche plus l'ancre [9, 10, 13, 14] : **2 incidents au lieu de 1**. Avant, elle ne fusionnait que grâce à l'ancre trop large.
+
 ## 12. Essai de la réflexion MINIMAL
 
 **Constat [M].** La réflexion fait 216 des 251 jetons de sortie (86 %) et 44 % du coût. Elle va de 59 à 707 jetons ; 24 valeurs sur 28 sont entre 59 et 404, 2 champs sont absents (S02, S07), puis 437 (S10) et 707 (S15).
@@ -618,6 +638,8 @@ Règles pour toutes les étapes : V3 figé ; `i1_check.py` et la suite complète
 | Zones, délais, charge acceptable | proposés, non signés | Julian, avec une personne du métier |
 | Valeurs marquées [E] : 15 s, 20 s, 120 s, cadence de 5 s, 4 pièces, plafond de 12 | choisies ici | réglage sur caméras de développement, puis gel |
 | Limites de débit du fournisseur à 16 caméras | non vérifiées | documentation et essai |
+| **Fragmentation** : un constat sur V et un sur un zoom, pour le même événement, font 2 incidents (5.1, plein cadre) ; une bagarre suivie d'une chute en fait 4 au pilote | conforme aux règles, gardée au gel (11.4) ; gonfle le compte des fausses alertes si elle arrive sur la base normale | version 2 ; l'évaluation publie les trois comptes de 5.4 |
+| Ancre sur petite image (CAVIAR, UCF, Le2i) : un zoom couvre toute la grille, l'ancre est le bloc autour de sa cellule propre, pas forcément l'endroit du constat | limite ; peut couper un incident en deux (Rest_WiggleOnFloor) | version 2 |
 
 ## 15. Évaluation générale
 
@@ -846,7 +868,7 @@ Pour les fausses alertes et le coût, par strate (caméra calme : G326, G300, G3
 1. **Comptage exact, en local, après le gel.** Le script fait tourner toute la chaîne sur les découpes et sur la base normale, et compte deux appels pour chaque fenêtre qui porte un candidat de règle (une reprise est possible).
 2. **Coût garanti = appels × 0,005 $** (borne par appel). Coût attendu à 0,0021 $ par appel, la moyenne mesurée avec la question v3.
 3. **Si le coût garanti dépasse le plafond, le script ne retire jamais un incident.** Il ne peut réduire que la base normale (au moins 10 minutes par caméra ou source), sinon il refuse de partir.
-4. La sélection finale est écrite dans `general_eval_selection.json`, commité avant l'envoi. Une reprise n'est faite que si le budget garanti restant la couvre.
+4. La sélection finale est écrite dans `data/eval/run/selection.json`, que lisent l'envoi et le scoreur, et copiée dans `general_eval_selection.json`, commité avant l'envoi. L'envoi refuse une sélection qui n'a pas été préparée sur `v1-gel`. Une reprise n'est faite que si le budget garanti restant la couvre.
 
 **Estimation du 3 décembre, après les corrections** (`general_eval_truth.json` ; une fenêtre de 10 s = un appel sur les découpes, borne haute puisque V3 et les règles en envoient moins ; comptes V3 mesurés pour MEVA) :
 
@@ -888,11 +910,11 @@ Mesures (12 fils, sans carte graphique) : la chaîne complète prend 0,40 fois l
 | Ordre | Étape | Part quand |
 |---|---|---|
 | 1 | vérité terrain, contrôle de Christian et corrections | fait le 3 décembre |
-| 2 | **pilote (lot 3)** : `gemini_pilot.py`, Christian tape `send` ; corrections de bugs seulement | dès maintenant (script et manifeste prêts) |
-| 3 | **gel `v1-gel`** : code, question, paramètres, règle de découpe, vérité terrain (empreintes) | dès que le pilote est clos |
-| 4 | calcul local `general_eval.py --prepare` (environ 35 min) ; comptage exact ; `general_eval_selection.json` commité | dès le gel |
-| 5 | Christian vérifie le coût garanti face au plafond et tape `send` ; réponses en 25 à 50 min | dès le calcul local |
-| 6 | `general_eval.py --score` : appariement, bootstrap, verdicts de 15.7 | dès la fin de l'envoi |
+| 2 | **pilote (lot 3)** : `gemini_pilot.py`, Christian tape `send` ; corrections de bugs seulement | fait le 3 décembre (11.4) |
+| 3 | **gel `v1-gel`** : code, question, paramètres, règle de découpe, vérité terrain (empreintes) | fait dès le pilote clos |
+| 4 | calcul local `general_eval.py --prepare` sur `v1-gel` ; comptage exact ; `general_eval_selection.json` commité | dès le gel |
+| 5 | Christian vérifie le coût garanti face au plafond et tape `send`, depuis `git checkout --detach v1-gel` (les commits d'après le gel ne sont pas le commit gelé) | dès le calcul local |
+| 6 | `general_eval.py --score`, depuis `v1-gel` aussi : appariement, bootstrap, verdicts de 15.7 | dès la fin de l'envoi |
 | 7 | répétition, puis vidéo et rendu (11 décembre au plus tard) | dès les verdicts |
 
 ### 15.10 Scripts : rien ne part sans `send`

@@ -6,9 +6,12 @@ draw and cuts (general_eval_truth.json, general_eval_cuts.json); measures of 15.
         detector, object branch, boards, question v3) on every recall cut and every normal-base video, one source at
         a time; counts the exact calls; guaranteed cost = calls x 0.005 USD, twice for a window carrying a rule
         candidate; if it exceeds the ceiling (12 USD), drops normal-base videos only (seeded draw, at least 10
-        minutes kept per source), never an incident, or refuses; writes general_eval_selection.json; sends nothing
+        minutes kept per source), never an incident, or refuses; writes data/eval/run/selection.json (read by --send
+        and --score) and a copy, general_eval_selection.json, to commit; sends nothing
     GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/general_eval.py --send --chad-agreed
-        refuses unless on v1-gel; checks every board and question against the preparation; prints the sources, the
+        refuses unless on v1-gel (run it from `git checkout --detach v1-gel`: commits made after the freeze, the
+        journal and the selection copy, are not the frozen commit) and unless the selection was prepared on v1-gel;
+        checks every board and question against the preparation; prints the sources, the
         exact number of calls and the guaranteed maximum; waits for 'send' typed at an interactive terminal; sends
         source by source; the ceiling is checked before each attempt and an attempt past it fails ('budget'): the
         window is 'not judged' and the run goes on to the end. --chad-agreed attests Christian's agreement of
@@ -55,6 +58,7 @@ REVIEW_S, OPERATOR_USD_H, OPERATOR_BASELINE = 20, 25.0, 1.56
 EVIDENCE_SLACK_US = 10 * US
 TRUTH, CUTS = HERE / "general_eval_truth.json", HERE / "general_eval_cuts.json"
 RUN = sc.ROOT / "data/eval/run"
+SELECTION = RUN / "selection.json"  # read by --send and --score; general_eval_selection.json is the committed copy
 NOTIFY = ("pre_alert", "alert")
 MIN_EVENTS = 5
 
@@ -133,7 +137,9 @@ def prepare(run: Path) -> dict:
     """Every unit of the frozen selection through the real chain, one source at a time (units() keeps them
     grouped by source); then the exact count and the selection."""
     run.mkdir(parents=True, exist_ok=True)
-    return prepare_into(run, None, HERE / "general_eval_selection.json", session="eval")
+    sel = prepare_into(run, None, run / SELECTION.name, session="eval")
+    (HERE / "general_eval_selection.json").write_text((run / SELECTION.name).read_text())
+    return sel
 
 
 def unit_bound(u) -> float:
@@ -190,6 +196,9 @@ def send(run: Path, sel_path: Path, ask=None, chad_agreed=False, model=DEFAULT_M
     sel = json.loads(sel_path.read_text())
     if sel["refused"]:
         raise SystemExit(sel["refusal"])
+    if ask is None and not (sel["freeze"]["ok"] and sel["freeze"]["head"] == freeze_state()["head"]):
+        raise SystemExit(f"Refusal: the selection was prepared on {sel['freeze']['head']} "
+                         f"(frozen: {sel['freeze']['ok']}), not on the current frozen commit. Nothing is sent.")
     kept = set(sel["kept"])
     todo = [u for u in m["units"] if u["id"] in kept]
     for u in todo:
@@ -453,9 +462,9 @@ def main(argv=None):
         sel = prepare(RUN)
         print(json.dumps({k: sel[k] for k in ("calls", "guaranteed_usd", "refused")}))
     elif args.send:
-        send(RUN, HERE / "general_eval_selection.json", chad_agreed=args.chad_agreed)
+        send(RUN, SELECTION, chad_agreed=args.chad_agreed)
     else:
-        score(RUN, HERE / "general_eval_selection.json")
+        score(RUN, SELECTION)
 
 
 def prepare_into(run: Path, sample, sel_path: Path, session: str = "eval-dryrun") -> dict:
