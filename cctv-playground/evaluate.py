@@ -224,13 +224,18 @@ def aggregate(runs: list[dict]) -> dict:
     for result in runs:
         for r in result["events"]:
             e = events.setdefault(r["event"], {k: r[k] for k in ("event", "camera", "type", "first_seen", "real")}
-                                  | {"verdicts": [], "correct": 0, "of": 0})
+                                  | {"verdicts": [], "correct": 0, "of": 0, "absorbed": 0})
             e["verdicts"].append(r["verdict"])
-            e["correct"] += bool(r["correct"])
-            e["of"] += 1
+            e["correct"] += r["correct"] is True
+            e["of"] += r["correct"] is not None  # an absorbed look-alike is neither right nor wrong
+            e["absorbed"] += r["correct"] is None
     keys = list(dict.fromkeys(k for result in runs for k in result["summary"]))
     summary = {k: _spread([result["summary"].get(k) for result in runs]) for k in keys}
     return {"repeats": len(runs), "events": list(events.values()), "summary": summary}
+
+
+def _score(e: dict) -> str:
+    return f"{e['correct']}/{e['of']}" + (f" (+{e['absorbed']} absorbed)" if e.get("absorbed") else "")
 
 
 def print_aggregate(agg: dict) -> None:
@@ -239,7 +244,7 @@ def print_aggregate(agg: dict) -> None:
     print(f"{'event':<10} {'type':<20} {'seen':<9} {'real':<6} {'correct':<8} verdicts")
     for e in agg["events"]:
         print(f"{e['event']:<10} {e['type']:<20} {e['first_seen']:<9} {str(e['real']):<6} "
-              f"{e['correct']}/{e['of']:<6} {', '.join(e['verdicts'])}")
+              f"{_score(e):<8} {', '.join(e['verdicts'])}")
     print()
     print(f"{'':<28} {'mean':>10} {'min':>10} {'max':>10}")
     fmt = lambda v: "-" if v is None else f"{v:g}"  # noqa: E731
@@ -270,6 +275,11 @@ def run_dir_for(now: datetime, repeat: int | None = None) -> Path:
     return ROOT / "runs" / "triage" / name
 
 
+def _ok(correct) -> str:
+    """yes / NO, or - for an absorbed look-alike (counted apart from right and wrong)."""
+    return "-" if correct is None else ("yes" if correct else "NO")
+
+
 def print_table(result: dict, run_dir: Path | None = None) -> None:
     rows = result["events"]
     extra = any("cost_usd" in r for r in rows)
@@ -279,7 +289,7 @@ def print_table(result: dict, run_dir: Path | None = None) -> None:
     print(head)
     for r in rows:
         line = (f"{r['event']:<10} {r['type']:<20} {r['first_seen']:<9} {str(r['real']):<6} "
-                f"{r['verdict']:<10} {str(r['reached_a_person']):<10} {'yes' if r['correct'] else 'NO'}")
+                f"{r['verdict']:<10} {str(r['reached_a_person']):<10} {_ok(r['correct'])}")
         if extra and r.get("cost_usd") is not None:
             line = f"{line:<76}{r.get('video') or '-':<10} {r['cost_usd']:>8.4f} " \
                    f"{r.get('triage_s') or 0:>7.1f} {r['requests']:>4} {r['tool_calls']:>5} {r['tool_errors']:>4}  " \

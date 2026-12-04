@@ -7,6 +7,9 @@ attached alert, update and follow-up as it was delivered. Never the final span f
   span widened by 10 s on each side (perception works in 10-second pieces).
 - Time to alert is the moment the guard can see the first such piece, minus the label's start.
 - Cards that match no label are listed apart, to be checked by eye; they are not counted as false alerts.
+- A look-alike with no alert at all says "no alert"; a real event with none is "missed by perception".
+- A look-alike found only through updates of a card the guard already had for another event is "absorbed":
+  shown, but nobody decided on it, so it is counted apart from right and wrong (correct is None).
 
 run_log.jsonl has one line per card, and score() recomputes every KPI from those lines and the labels.
 """
@@ -137,7 +140,7 @@ def score(rows: list[dict], labels: list, tolerance_s: float = TOLERANCE_S) -> d
     events = []
     for label in sorted(labels, key=lambda l: l.start):
         finders = FINDS.get(label.type, {label.type})
-        cards, hits = [], []  # hits: (visible time or None, verdict) of every overlapping entry
+        cards, hits = [], []  # hits: (visible time or None, verdict, row type) of every overlapping entry
         for row in rows:
             if row["camera"] != label.camera_id or not finders & set(row["kinds"]):
                 continue
@@ -145,13 +148,21 @@ def score(rows: list[dict], labels: list, tolerance_s: float = TOLERANCE_S) -> d
             if found:
                 cards.append(row["card"])
                 row["matched_labels"].append(label.id)
-                hits += [(_t(s["visible"]) if s["visible"] else None, s["verdict"]) for s in found]
-        seen = sorted((v, verdict) for v, verdict in hits if v is not None)
+                hits += [(_t(s["visible"]) if s["visible"] else None, s["verdict"], s["row"]) for s in found]
+        seen = sorted((v, verdict, row) for v, verdict, row in hits if v is not None)
         tta = round((seen[0][0] - label.start).total_seconds(), 2) if seen else None
-        verdict = seen[0][1] if seen else (hits[0][1] if hits else "missed by perception")
+        absorbed = bool(seen) and not label.real and all(row == "update" for _, _, row in seen)
+        if absorbed:
+            verdict = "absorbed"
+        elif seen:
+            verdict = seen[0][1]
+        elif hits:
+            verdict = hits[0][1]
+        else:
+            verdict = "missed by perception" if label.real else "no alert"
         events.append({"event": label.id, "camera": label.camera_id, "type": label.type,
                        "first_seen": f"{label.start:%H:%M:%S}", "real": label.real, "verdict": verdict,
-                       "reached_a_person": bool(seen), "correct": bool(seen) == label.real,
+                       "reached_a_person": bool(seen), "correct": None if absorbed else bool(seen) == label.real,
                        "time_to_alert_s": tta, "cards": cards})
 
     triaged = [r for row in rows for r in [row, *row["follow_ups"]]]

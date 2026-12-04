@@ -232,3 +232,68 @@ def test_hint_cards_are_not_perception_alerts(tmp_path):
     assert s["perception_alerts"] == 1
     assert (s["cards_reaching_a_person"], s["cards"], s["candidates"]) == (2, 2, 2)
     assert s["reduction_vs_perception_pct"] == -100.0
+
+
+# --- session 2: "no alert" and "absorbed" ----------------------------------------------------------
+def test_lookalike_with_no_alert_says_no_alert(tmp_path):
+    rows = Run(tmp_path).add(cand("CAM-A-F1", "fight", 12)).rows()
+    e = event(run_log.score(rows, [label("X", "fight", 300, 310, real=False)]), "X")
+    assert (e["verdict"], e["correct"], e["reached_a_person"], e["cards"]) == ("no alert", True, False, [])
+
+
+def test_real_event_with_no_alert_is_missed_by_perception(tmp_path):
+    rows = Run(tmp_path).add(cand("CAM-A-F1", "fight", 12)).rows()
+    e = event(run_log.score(rows, [label("R", "fight", 300, 310)]), "R")
+    assert (e["verdict"], e["correct"], e["reached_a_person"]) == ("missed by perception", False, False)
+
+
+def updated_fight(tmp_path) -> list[dict]:
+    """A fight card escalated at release (piece 0-10 s), then an update at 205 s showing the piece 195-205 s."""
+    run = Run(tmp_path).add(cand("CAM-A-F1", "fight", 12))
+    run.add(update("CAM-A-F1", 205, ((195, 205),)))
+    return run.rows()
+
+
+def test_lookalike_found_only_through_updates_is_absorbed(tmp_path):
+    result = run_log.score(updated_fight(tmp_path), [label("L1", "fight", 0, 10),
+                                                     label("L2", "fight", 200, 205, real=False)])
+    e = event(result, "L2")
+    assert (e["verdict"], e["correct"], e["reached_a_person"], e["cards"]) == ("absorbed", None, True, ["A-001"])
+    assert event(result, "L1")["verdict"] == "escalate" and event(result, "L1")["correct"] is True
+
+
+def test_lookalike_found_by_a_follow_up_is_not_absorbed(tmp_path):
+    run = Run(tmp_path).add(cand("CAM-A-Z1", "after_hours_activity", 30, ((20, 30),)))
+    run.add(cand("CAM-A-Z1#2", "after_hours_person", 200, ((190, 200),), follow_up_of="CAM-A-Z1"))
+    e = event(run_log.score(run.rows(), [label("L", "after_hours_person", 192, 198, real=False)]), "L")
+    assert (e["verdict"], e["correct"], e["reached_a_person"]) == ("escalate", False, True)
+
+
+def test_real_event_found_only_through_updates_is_never_absorbed(tmp_path):
+    result = run_log.score(updated_fight(tmp_path), [label("R", "fight", 200, 205)])
+    e = event(result, "R")
+    assert (e["verdict"], e["correct"], e["reached_a_person"]) == ("escalate", True, True)
+    assert result["summary"]["real_events_kept_pct"] == 100.0
+
+
+def _ev(eid: str, correct, verdict: str = "escalate") -> dict:
+    return {"event": eid, "camera": "CAM-A", "type": "after_hours_vehicle", "first_seen": "13:54:19", "real": False,
+            "verdict": verdict, "reached_a_person": True, "correct": correct, "time_to_alert_s": 5.0}
+
+
+def test_aggregate_counts_absorbed_apart(capsys):
+    import evaluate
+    runs = [{"summary": {}, "events": [_ev("E", c, v)]}
+            for c, v in ((True, "dismiss"), (None, "absorbed"), (False, "escalate"))]
+    agg = evaluate.aggregate(runs)
+    [e] = agg["events"]
+    assert (e["correct"], e["of"], e["absorbed"]) == (1, 2, 1)
+    evaluate.print_aggregate(agg)
+    assert "1/2 (+1 absorbed)" in capsys.readouterr().out
+
+
+def test_print_table_marks_absorbed_with_a_dash(capsys):
+    import evaluate
+    evaluate.print_table({"summary": {}, "events": [_ev("E", None, "absorbed")]})
+    lines = capsys.readouterr().out.splitlines()
+    assert "absorbed" in lines[1] and lines[1].split()[-1] == "-"

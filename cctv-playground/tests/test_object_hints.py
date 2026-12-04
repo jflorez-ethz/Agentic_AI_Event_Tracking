@@ -257,3 +257,10 @@ def test_scripted_agent_cannot_dismiss_a_hint_without_a_second_look(hint_site, t
     assert triage.stats["CAM-H-hint-0033"]["overrides"] == ["hint without second look"]
     [row] = [r for r in run_log.read(tmp_path / "agent" / "run_log.jsonl") if r["card"] == "A-001"]
     assert (row["verdict"], row["priority"]) == ("escalate", "medium")
+
+
+def test_stub_run_lookalike_with_no_hint_says_no_alert(hint_site):
+    import evaluate
+    index, run = hint_site
+    e = next(e for e in evaluate.run_perception(str(index), run)["events"] if e["event"] == "CAM-H-2")
+    assert (e["verdict"], e["correct"], e["reached_a_person"]) == ("no alert", True, False)
