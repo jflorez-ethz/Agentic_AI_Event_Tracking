@@ -173,6 +173,28 @@ File and module names, the exact JSON fields of the update rows and the run log,
 
 The join by Monday 7 December, standing orders on Tuesday, the guard screen on Wednesday, the video on Thursday, submission on Friday 11 December.
 
+## Addendum, 4 December: after the first joined runs
+
+The sections above are the design as approved in the morning. The points below changed or were added the same day. The agent layer was then frozen at the tag `agent-v1`. Results: README, "With the real perception chain".
+
+1. **Object hints (adds to sections 2 and 3).** The chain raised no object alert on the development site: the bag appears only as an object hint in `status.json` (`secondary`, kind `object_hint`). Hints now become candidates.
+   - Hints on one camera whose pieces start at most 60 s apart are one candidate of kind `unattended_object`, on the agent-first route.
+   - It is released 30 s after the first hint's piece ends. A later hint of the group is an update, or a follow-up when it comes 120 s or more after the last candidate.
+   - The agent must call `second_look`, centred on the end of the first hint's piece. A rule in code turns a dismissal without a successful second look on that camera into an escalation.
+   - An object is attended only while the person who put it down or carried it is still with it. The agent dismisses only when the second look shows the object gone or that person back with it.
+   - A hint card never links to another card and never takes one, so a fall next to it is still shown first on its own card.
+   - Hints are not counted as perception alerts: the baseline of "reduction against perception" stays what the chain alone would show the guard.
+2. **The agent reads perception's words (adds to section 6).** Its task explains Z1 to Z3 and V (regions of perception's image, not zones of the site) and names the camera's closed zone from the site profile (`--site-profile`). Procedure 1 is applied as written: a roster entry or a valid badge explains people in a closed zone, with no condition added by the agent.
+3. **Site records (section 7).** The hall's roster entry is an event booking of about 20 people and the hall badge belongs to the organiser, to match the footage.
+4. **Scoring words (adds to section 9).** A look-alike with no alert says "no alert"; a real event with none is "missed by perception". A look-alike found only through updates of a card the guard already had is "absorbed" and is counted apart from right and wrong. `--repeats` works with `--detector perception`.
+5. **Never-seen footage (replaces the plan in section 10).** The second site with its own zones and records was not built. Two things were run after the freeze, once each: the free replay of Member 2's general evaluation through linking and routes, and the agent on the object hints of 11 ABODA videos and 4 MEVA G331 clips (`scripts/never_seen.py`). Camera ids are neutral in that import, because a dataset name would tell the agent what to expect. The closed-zone route has no never-seen test.
+6. **Proposed for the guard screen.** The agent can dismiss a closed-zone alert, which the perception alert contract does not let a model do (its section 11, rules 1 and 3). On the screen a zone pre-alert is therefore shown at once as "checking", and an alert the agent dismissed stays visible in an "explained by records" list.
+7. **Known limits at the freeze.**
+   - Objects: the agent finds them but hardly filters (17 of 18 hint cards reached the guard on never-seen footage), and a new hint at the same place makes a new card.
+   - After the agent dismisses a zone alert, new movement on that alert is hidden until the next re-check, up to 120 s later.
+   - The perception filter kept no piece for 2 real car-park events on the development site.
+   - Standing orders and the guard screen are not built yet. The order in "Order after this design" was overtaken: the join was finished on 4 December.
+
 ## Appendix A: fixtures from the perception pilot
 
 Save as `scripts/dump_pilot_fixtures.py` and run from `cctv-playground`:

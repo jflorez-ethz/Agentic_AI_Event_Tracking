@@ -4,7 +4,84 @@ Test bench for the agent layer of *Security, Augmented*: an agent checks each CC
 
 Member 4 (agent layer). Earlier name: fake-cctv. How the replay kit works: [docs/kit.md](docs/kit.md).
 
-## Best setup so far (22 Nov 2026)
+## With the real perception chain (4 Dec 2026)
+
+Since 4 December the alerts come from Member 2's perception chain (branch `perception-prototype`, frozen tag `v1-gel`), not from the stand-in detector. The two parts share files only: the chain writes its alerts to a folder and this layer reads them, so neither imports the other's code. The agent layer is frozen at tag `agent-v1`. Design: [docs/design/2026-12-04-perception-join-design.md](docs/design/2026-12-04-perception-join-design.md).
+
+```
+perception alerts (files from the chain: one Gemini call per kept 10-second piece)
+ → linking, in code: the alerts of one event become one card
+ → falls and fights: shown to the guard at once; a rule in code stops any model from dismissing them
+ → closed-zone alerts: the agent (Claude Haiku 5.5) reads the roster, badge log and procedures,
+   then escalates or dismisses, and a dismissal must cite the record or the video
+ → object hints: a second look at the video (Claude Sonnet 5.5) before the guard sees them
+ → run log: what the guard was shown, and when
+```
+
+### Development site
+
+7 cameras, 14 minutes each, 17 labelled events (10 real, 7 look-alikes). Three agent runs gave the same verdicts and the same numbers.
+
+| | Perception alone | With this layer |
+|---|---|---|
+| Shown to the guard | 9 alerts | 7 cards |
+| Real events found (of 10) | 7 | 8 |
+| Urgent events found: 3 falls, 1 abandoned bag | 3 | 4 |
+| Median time to alert | not measured to a screen | 11.5 s |
+| Cost per run | $0.18 | $0.05 more |
+
+- The hall look-alike (an event booking of about 20 people) was dismissed in all 3 runs, from the roster entry and the organiser's badge.
+- The abandoned bag exists only as an object hint in the chain's output. The second look found it in all 3 runs, about 46 s after it was put down.
+- The perception filter kept no piece for 2 real car-park events (a small car turning, a person leaving a far car), so nothing downstream could find them.
+- 2 look-alikes are "absorbed": they appear only as updates of a card the guard already had, so nobody decided on them.
+- The agent's wording, the hall records and the object rule were tuned on this site. These are development numbers.
+
+### Never-seen footage
+
+Run after the freeze, once, and reported as it came out.
+
+**1. The chain's general evaluation (175 videos), replayed through linking and routes.** No model call: the chain's answers are recorded, and falls and fights are shown first.
+
+| | Perception alone | With this layer |
+|---|---|---|
+| Fall and fight alerts for the guard | 268 | 133 cards |
+| Falls found (of 60) | 58 | 58, median 6.2 s |
+| Fights found within 30 s (of 60) | 43 | 45 |
+
+Linking halves the cards and loses no fall. The fight count is the chain's result, not a gain: this scoring allows 10 s around the label and the chain's own scoring does not. Fights stay the chain's weak class.
+
+**2. Object hints, checked by the agent: 11 abandoned-object videos (ABODA) and 20 minutes of a quiet bus-station camera (MEVA G331).** 18 hint cards, $0.69.
+
+- ABODA: 10 of 12 labelled objects reach the guard, in 40 to 57 s (median 48 s). The chain alone raised none of them as alerts. 1 had no hint. 1 was dismissed because someone picked the bag up again about 20 s later.
+- G331 has no labels. 6 cards in 20 minutes, all sent to the guard. Checked by eye: 5 are the same bag by a wall, alone in an empty room in 4 of them, and 1 is a backpack whose owner is still in the room.
+- **It finds objects but hardly filters them.** 17 of 18 hint cards reached the guard. In 5 of them the second look said the object was not unattended and the agent escalated anyway, because its rule allows a dismissal only when the object is gone or its owner is back.
+- **It has no memory of an object.** A new hint at the same place makes a new card.
+
+Both points are left as they are: changing them now would be tuning on this footage.
+
+**Not tested on never-seen footage:** the closed-zone route (dismissals from site records). It needs a second site with its own zones, roster and badge log.
+
+### Reproduce
+
+```
+# development site: needs the clips (see "Run it") and perception_runs/dev-01, which is in the repo without its images
+python evaluate.py --index site_real/index.json --detector perception --perception-run perception_runs/dev-01   # free, stand-in triage
+python evaluate.py --index site_real/index.json --detector perception --perception-run perception_runs/dev-01 \
+    --triage agent --site-profile site_profile.real.yaml --repeats 3                                              # paid, about $0.16
+
+# a new perception run: needs the perception branch next to this repo, its own environment and a Gemini key
+<perception python> scripts/run_perception.py --run <name>          # free: what would be sent, and the largest cost
+<perception python> scripts/run_perception.py --run <name> --send   # paid: asks for the word "send"
+
+# never-seen footage: needs data/eval/run of the perception branch; the videos only for the agent run
+python scripts/never_seen.py import <eval run folder> never_seen/all
+python scripts/never_seen.py summary never_seen/all                                                               # free
+python scripts/never_seen.py import <eval run folder> never_seen/objects --videos <videos folder>
+python evaluate.py --index never_seen/objects/index.json --detector perception \
+    --perception-run never_seen/objects/run --triage agent                                                        # paid, about $0.70
+```
+
+## Earlier setup, with the stand-in detector (22 Nov 2026)
 
 ```
 detector alert
@@ -93,7 +170,7 @@ First run on the real model, in run 4: 3 decisions, 2 simulated actions and 2 re
 
 - 18 clips and one 17-alert site: enough for direction, not for final KPI numbers.
 - Daytime footage only; one real abandoned bag, no blocked exit, falls by one person.
-- The detector is a stand-in that knows the labels.
+- From "Earlier setup" down, the detector is a stand-in that knows the labels. The 4 December results above use the real perception chain.
 
 ## Next
 
@@ -105,11 +182,11 @@ First run on the real model, in run 4: 3 decisions, 2 simulated actions and 2 re
 
 ## Run it
 
-Python 3.14 and ffmpeg. The clips aren't in the repo (too large); their file names are in `labels.csv`. Without them, use the placeholder site in [docs/kit.md](docs/kit.md).
+Python 3.14 or later and ffmpeg. The clips aren't in the repo (too large); their file names are in `labels.csv`. Without them, use the placeholder site in [docs/kit.md](docs/kit.md).
 
 ```
 pip install -r requirements.txt -r requirements-agent.txt
-pytest -q                                          # 260 tests, no API key needed
+pytest -q                                          # 427 tests, no API key needed
 python scripts/make_real_site.py                   # needs the clips under clips/
 python scripts/build_site.py site.real.yaml --out site_real
 python evaluate.py --triage agent --index site_real/index.json   # paid, about $0.20; ANTHROPIC_API_KEY in .env
