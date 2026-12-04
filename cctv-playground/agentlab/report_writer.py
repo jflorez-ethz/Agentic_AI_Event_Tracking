@@ -32,6 +32,9 @@ from agentlab.review import decided_line, find_alert, one_line
 from agentlab.triage_agent import evidence_from_trace
 from agentlab.usage import log_call
 from cctv_playground.alerts import AlertStore
+from cctv_playground.wording import (  # noqa: F401  (the filter moved to the kit; names kept here)
+    GENDER_AGE_WORDS, ONE_PERSON, PEOPLE, PERSON_ADJECTIVE, PERSON_NOUN, neutral,
+)
 
 pydantic_ai.BANNER_ENABLED = False  # keep report.py's output clean
 
@@ -40,11 +43,6 @@ TEMPLATE = Path(__file__).resolve().parents[1] / "context" / "report_template.md
 REQUEST_LIMIT = 3  # the first try and two retries
 TOLERANCE_S = 2
 DAY_S = 24 * 3600
-GENDER_AGE_WORDS = (
-    "man", "men", "woman", "women", "male", "males", "female", "females", "boy", "boys", "girl", "girls",
-    "lady", "ladies", "gentleman", "gentlemen", "guy", "guys", "he", "she", "him", "her", "his", "hers",
-    "elderly", "young", "teenager", "teenagers", "child", "children", "kid", "kids",
-)
 FILLER_PHRASES = ("it is worth noting", "it should be noted", "it appears that", "in conclusion", "overall,",
                   "notably", "seamless", "robust", "delve")
 
@@ -55,14 +53,6 @@ AM_PM = re.compile(r"(?<![\w:])\d{1,2}(?:[:.]\d\d){0,2}\s*(?:[ap]m\b|[ap]\.m\.)"
 SITE_TIME = re.compile(r"(?<!\d)(?<!\d:)(\d{1,2}):(\d\d)(?::(\d\d))?(?!\d)(?!:\d)")
 CAMERA_ID = re.compile(r"\bCAM-[A-Z0-9]+", re.I)
 GENDER_AGE = re.compile(rf"\b(?:{'|'.join(GENDER_AGE_WORDS)})\b", re.I)
-
-# What neutral() replaces in the text the writer gets. Pronouns are left to the checker.
-ONE_PERSON = ("man", "woman", "male", "female", "boy", "girl", "lady", "gentleman", "guy", "teenager", "child", "kid")
-PEOPLE = ("men", "women", "males", "females", "boys", "girls", "ladies", "gentlemen", "guys", "teenagers",
-          "children", "kids")
-PERSON_NOUN = re.compile(rf"\b(?:{'|'.join(ONE_PERSON + PEOPLE)})\b", re.I)
-PERSON_ADJECTIVE = re.compile(
-    rf"\b(?:young|elderly|male|female)\s+(?=(?:{'|'.join(ONE_PERSON + PEOPLE)}|person|people)\b)", re.I)
 
 
 # --- facts ----------------------------------------------------------------------------------
@@ -304,16 +294,6 @@ def build_writer(model: str | Model = REPORT_MODEL) -> Agent[None, ReportDraft]:
     # defer_model_check: no key is needed until the first request. No sampling settings:
     # claude-haiku-5-5 rejects them.
     return Agent(model, output_type=ReportDraft, instructions=INSTRUCTIONS, retries=2, defer_model_check=True)
-
-
-def neutral(text: str) -> str:
-    """Gender and age nouns become "person" or "people"."""
-    def replace(found: re.Match) -> str:
-        word = "people" if found[0].lower() in PEOPLE else "person"
-        return word.capitalize() if found[0][0].isupper() else word
-
-    text = re.sub(r"\b([Aa])n (?=elderly\b)", r"\1 ", text)
-    return PERSON_NOUN.sub(replace, PERSON_ADJECTIVE.sub("", text))
 
 
 def writer_input(facts: dict) -> str:
