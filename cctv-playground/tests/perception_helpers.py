@@ -53,8 +53,8 @@ def piece(t: float, start: float | None = None, key: str | None = None) -> dict:
 
 
 def answer(t: float, key: str, reason: str | None = "A person lies on the floor.", verdict: str = "PERSON_DOWN",
-           summary: str = "A room with a table.") -> dict:
-    return {"key": key, "window": 0, "verdict": verdict, "region": "Z1", "reason": reason, "summary": summary,
+           summary: str = "A room with a table.", window: int = 0) -> dict:
+    return {"key": key, "window": window, "verdict": verdict, "region": "Z1", "reason": reason, "summary": summary,
             "sent_us": us(t - 4), "response_us": us(t), "board": dict(BOARD)}
 
 

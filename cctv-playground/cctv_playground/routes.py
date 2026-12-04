@@ -83,7 +83,10 @@ def handle(item: dict, store: AlertStore, triage_fn: Callable, make_tools: Calla
         if card:
             alert = next(a for a in alerts if a["id"] == card)
             kinds = [alert["candidate"]["kind"], *(c["kind"] for c in alert.get("attached", [])), item["kind"]]
-            store.update(card, "attach", {"candidate": item, "title": title(kinds)}, now())
+            fields = {"candidate": item, "title": title(kinds)}
+            if item["route"] == "shown_first":  # a fight on an object card makes the card high
+                fields["priority"] = max(alert["priority"], _floor(item["kind"]), key=lambda p: RANK.get(p, 0))
+            store.update(card, "attach", fields, now())
             return {"action": "attach", "alert_id": card}
 
     tools = make_tools()

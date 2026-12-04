@@ -101,3 +101,12 @@ def test_title_fight_person_on_the_floor():
     assert title(["immobile", "person_down"]) == "Person on the floor, immobile"
     assert list(CARD_TITLES) == ["fight", "person_down", "unattended_object", "after_hours_person",
                                  "after_hours_activity"]
+
+
+def test_find_card_skips_closed_cards():
+    down = cand("CAM-A-1", "person_down")
+    fight = cand("CAM-A-2", "fight", at_s=45, box=(0, 0, 200, 200))
+    for status in ("dismissed by guard", "closed by agent"):
+        assert find_card(fight, [card("A-001", down, status=status)]) is None, status
+    assert find_card(fight, [card("A-001", down, status="approved")]) == "A-001"
+    assert find_card(fight, [card("A-001", down, status="pending")]) == "A-001"

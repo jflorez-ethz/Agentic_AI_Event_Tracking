@@ -182,3 +182,28 @@ def test_sentences_are_neutral():
     field = perception_field(inc, us(16), ORIGIN, Path("/run/CAM-A"), inc["evidence"])
     assert field["sentence"] == "A person pushes a person to the floor."
     assert field["summary"] == "Two people argue."
+
+
+def test_zone_follow_up_waits_for_its_own_answer():
+    """A rule piece has no key; its answer (same window) comes about 4 s later. The follow-up waits for it."""
+    van = answer(194, "k190", reason=None, verdict=None, summary="A white van parks.", window=18)
+    walker = answer(324, "k320", reason=None, verdict=None, summary="A person walks to a red car.", window=31)
+    inc = incident("intrusion", [piece(190), piece(320)], [van, walker], labels=[(194, "not_confirmed")])
+    got = [(d["type"], d["n"], d["at_us"]) for d in deliveries(inc)]
+    assert got == [("release", 1, us(194)), ("follow_up", 2, us(324))]
+    follow = deliveries(inc)[1]
+    assert [e["window"] for e in follow["evidence"]] == [31] and [a["key"] for a in follow["answers"]] == ["k320"]
+    field = perception_field(inc, follow["at_us"], ORIGIN, Path("/run/CAM-C"), follow["evidence"])
+    assert field["summary"] == "A person walks to a red car."
+
+
+def test_zone_follow_up_waits_at_most_15_s():
+    inc = incident("intrusion", [piece(190), piece(320)], [answer(194, "k190", window=18)],
+                   labels=[(194, "not_confirmed")])
+    assert [(d["type"], d["at_us"]) for d in deliveries(inc)] == [("release", us(194)), ("follow_up", us(335))]
+
+
+def test_fall_follow_up_does_not_wait():
+    inc = incident("person_down", [piece(10, key="a"), piece(140, key="b")], [answer(10, "a"), answer(144, "late")])
+    assert [(d["type"], d["at_us"]) for d in deliveries(inc)] == [
+        ("release", us(10)), ("follow_up", us(140)), ("update", us(144))]

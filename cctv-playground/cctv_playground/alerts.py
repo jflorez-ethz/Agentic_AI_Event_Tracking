@@ -86,6 +86,7 @@ class AlertStore:
             elif row["kind"] == "attach":
                 alert.setdefault("attached", []).append(fields["candidate"])
                 alert["title"] = fields.get("title", alert.get("title"))
+                alert["priority"] = fields.get("priority", alert.get("priority"))
             elif row["kind"] == "perception":
                 alert.setdefault("updates", []).append({"site_time": row["site_time"], **fields})
         return alerts

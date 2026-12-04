@@ -205,3 +205,22 @@ def test_stub_checks_the_records_for_movement_in_a_closed_zone(site_dir, tmp_pat
                 "first_seen": "2026-01-10T02:00:10", "detected_at": "2026-01-10T02:00:14"}
     out = stub(activity, tools, [])
     assert out["verdict"] == "dismiss" and "badge B-1" in out["reason"]
+
+
+def test_attaching_an_urgent_alert_raises_the_card_priority(tmp_path):
+    store = AlertStore(tmp_path)
+    run(store, cand("CAM-A-O1", "unattended_object"), FakeTriage("escalate", "medium"))
+    assert store.all()[0]["priority"] == "medium"
+    fight = cand("CAM-A-F1", "fight", at_s=40, whole=True)
+    assert run(store, fight, FakeTriage(), at_s=50) == {"action": "attach", "alert_id": "A-001"}
+    [alert] = store.all()
+    assert alert["title"] == "Fight, unattended object" and alert["priority"] == "high"
+
+
+def test_an_urgent_alert_never_joins_a_card_the_guard_dismissed(tmp_path):
+    store = AlertStore(tmp_path)
+    run(store, cand("CAM-A-D1", "person_down"), FakeTriage())
+    store.decide("A-001", "dismissed by guard", T0 + timedelta(seconds=30))
+    assert run(store, cand("CAM-A-F1", "fight", at_s=45), FakeTriage(), at_s=55) == \
+        {"action": "shown_first", "alert_id": "A-002"}
+    assert [a["id"] for a in store.open_alerts()] == ["A-002"]

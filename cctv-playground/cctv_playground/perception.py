@@ -98,18 +98,37 @@ def deliveries(incident: dict) -> list[dict]:
     out = [delivery("release", 1, release, [i for i in items if i[0] <= release])]
     label, n, last = out[0]["label"], 1, release
     later = [i for i in items if i[0] > release]
-    for at in sorted({t for t, _, _ in later}):
-        d = delivery("update", n, at, [i for i in later if i[0] == at])
+    times = sorted({t for t, _, _ in later})
+    i = 0
+    while i < len(times):
+        at, j = times[i], i + 1
+        d = delivery("update", n, at, [x for x in later if x[0] == at])
+        new_piece = d["evidence"] and at - last >= FOLLOW_UP_S * US
+        if new_piece and incident["cls"] == "intrusion":
+            # Like the release: a zone follow-up waits for perception's answer about its own piece.
+            due = _answer_due_us(incident, d["evidence"], at)
+            while j < len(times) and times[j] <= due:
+                j += 1
+            d = delivery("update", n, due, [x for x in later if at <= x[0] <= due])
         if d["label"] == label:
             d["label"] = None  # not a change
-        confirms = d["label"] == "confirmed"
-        if (d["evidence"] and at - last >= FOLLOW_UP_S * US) or confirms:
-            n, last = n + 1, at
+        if new_piece or d["label"] == "confirmed":
+            n, last = n + 1, d["at_us"]
             d.update(type="follow_up", n=n)
         if d["label"]:
             label = d["label"]
         out.append(d)
+        i = j
     return out
+
+
+def _answer_due_us(incident: dict, pieces: list[dict], at: int) -> int:
+    """When perception's answer about these pieces (same window) arrives, at most ZONE_WAIT_S after `at`."""
+    windows = {e.get("window") for e in pieces}
+    arrivals = [t for a in incident["answers"] if a.get("window") in windows
+                and (t := answer_time_us(a, incident["evidence"])) is not None and t >= at]
+    limit = at + ZONE_WAIT_S * US
+    return min(min(arrivals, default=limit), limit)
 
 
 def _site_time(origin: datetime, t_us: int) -> str:
@@ -150,6 +169,7 @@ class PerceptionDetector:
         self.run_dir = Path(run_dir)
         self.fired: set[str] = set(already_fired or ())
         self.cost_usd = 0.0
+        self.cameras: list[str] = []  # the site cameras that have a folder in this run
         self._items: list[tuple] = []  # (due, camera, perception id, n, item id, item)
         known = {c.id for c in site.cameras}
         for cam_dir in sorted(p for p in self.run_dir.iterdir() if p.is_dir()):
@@ -161,6 +181,7 @@ class PerceptionDetector:
                                  "perception run has not written it.")
             info = json.loads((cam_dir / "run.json").read_text(encoding="utf-8")) \
                 if (cam_dir / "run.json").is_file() else {}
+            self.cameras.append(cam_dir.name)
             self.cost_usd += float(info.get("cost_usd") or 0.0)
             origin = datetime.fromisoformat(info["origin"]) if info.get("origin") else site.camera(cam_dir.name).start
             for inc in json.loads((cam_dir / "incidents.json").read_text(encoding="utf-8")):
@@ -214,7 +235,9 @@ class PerceptionDetector:
         return out
 
     def not_released(self) -> list[str]:
-        return [item_id for *_, item_id, _ in self._items if item_id not in self.fired]
+        """The perception alerts whose first candidate was never given (updates and follow-ups not counted)."""
+        return [item_id for *_, n, item_id, item in self._items
+                if n == 1 and "candidate_id" in item and item_id not in self.fired]
 
 
 def _pieces(origin: datetime, evidence: list[dict]) -> list[list[str]]:

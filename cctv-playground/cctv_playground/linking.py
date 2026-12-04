@@ -14,6 +14,7 @@ from datetime import datetime
 from .perception import URGENT
 
 LINK_WINDOW_S = 60
+OPEN = ("pending", "approved")  # a card the guard still has; a closed card never takes a new alert
 
 # Card titles, in the order they are listed when several kinds share a card.
 CARD_TITLES = {
@@ -47,12 +48,13 @@ def linked(a: dict, b: dict) -> bool:
 
 
 def find_card(candidate: dict, alerts: list[dict]) -> str | None:
-    """The first card (in store order) that this new perception alert belongs to, or None. Follow-ups are
-    never linked here: they already belong to their alert's card."""
+    """The first open card (in store order) that this new perception alert belongs to, or None. Follow-ups are
+    never linked here: they already belong to their alert's card. A card the guard or the agent has closed
+    never takes a new alert: it gets its own card, so nobody misses it."""
     if candidate.get("follow_up_of"):
         return None
     for alert in alerts:
-        if alert.get("follows"):
+        if alert.get("follows") or alert.get("status", "pending") not in OPEN:
             continue
         if any(linked(candidate, c) for c in [alert["candidate"], *alert.get("attached", [])]):
             return alert["id"]

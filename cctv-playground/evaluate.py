@@ -173,6 +173,8 @@ def run_perception(index: str, perception_run: str | Path, triage_fn=None, keep_
     summary["perception_cost_usd"] = round(detector.cost_usd, 6)
     summary["total_cost_usd"] = round(detector.cost_usd + (summary["agent_cost_usd"] or 0.0), 6)
     summary["perception_alerts_not_released"] = len(detector.not_released())
+    # Their labels score as missed: say so, so a partial run is not read as perception missing events.
+    summary["cameras_without_perception_output"] = [c.id for c in site.cameras if c.id not in detector.cameras]
     if keep_dir:
         run_log.write(keep_dir / "run_log.jsonl", rows)
     return {"summary": summary, "events": result["events"], "cards": rows, "unmatched": result["unmatched"]}

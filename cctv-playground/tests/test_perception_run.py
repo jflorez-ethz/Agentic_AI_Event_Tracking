@@ -36,7 +36,8 @@ from test_triage_agent import FakeChecker, scripted  # noqa: E402
 models.ALLOW_MODEL_REQUESTS = False
 
 START = datetime(2026, 1, 10, 2, 0, 0)
-PERCEPTION_KEYS = {"perception_cost_usd", "total_cost_usd", "perception_alerts_not_released"}
+PERCEPTION_KEYS = {"perception_cost_usd", "total_cost_usd", "perception_alerts_not_released",
+                   "cameras_without_perception_output"}
 TASK_8_KEYS = {"perception_alerts", "candidates", "cards", "follow_ups", "updates", "alerts_sent_to_a_person",
                "alerts_reduction_pct", "cards_reaching_a_person", "reduction_vs_perception_pct",
                "real_events_kept_pct", "urgent_events_kept_pct", "missed_urgent_events", "median_time_to_alert_s",
@@ -192,3 +193,10 @@ def test_oracle_default_unchanged(site_dir, tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["evaluate.py", "--index", index, "--json", str(tmp_path / "o.json")])
     evaluate.main()
     assert json.loads((tmp_path / "o.json").read_text())["summary"] == evaluate.run(index)["summary"]
+
+
+def test_site_cameras_without_perception_output_are_named(perception_site, tmp_path):
+    index, _ = perception_site
+    partial = handoff(tmp_path, {"CAM-A": "Fight_OneManDown", "CAM-B": "Rest_FallOnFloor"})
+    s = evaluate.run_perception(str(index), partial)["summary"]
+    assert s["cameras_without_perception_output"] == ["CAM-C"]

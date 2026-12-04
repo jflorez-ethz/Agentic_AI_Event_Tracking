@@ -172,3 +172,13 @@ def test_not_released_and_cost(tmp_path):
     assert len(det.not_released()) == 4
     det.poll(START + timedelta(seconds=17))
     assert sorted(det.not_released()) == ["CAM-A-Fight_OneManDown-0003", "CAM-A-Fight_OneManDown-0004"]
+
+
+def test_not_released_counts_alerts_not_updates(tmp_path):
+    det = PerceptionDetector(memory_site({"CAM-B": 60}), handoff(tmp_path, {"CAM-B": "Rest_FallOnFloor"}))
+    assert sorted(det.not_released()) == ["CAM-B-Rest_FallOnFloor-0001", "CAM-B-Rest_FallOnFloor-0002"]
+
+
+def test_cameras_read_from_the_run(tmp_path):
+    det = PerceptionDetector(memory_site({"CAM-A": 60, "CAM-B": 60}), handoff(tmp_path, {"CAM-B": "G299"}))
+    assert det.cameras == ["CAM-B"]
