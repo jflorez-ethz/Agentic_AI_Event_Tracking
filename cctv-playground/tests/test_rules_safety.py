@@ -6,6 +6,7 @@ No model call, no video.
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -220,3 +221,100 @@ def test_real_rules_through_the_routes_leave_urgent_alerts_alone(site, records, 
         alert = through_routes(tmp_path, cand, rules, seen)
         assert seen == [cand["candidate_id"]] and alert["verdict"] == "escalate", cand["candidate_id"]
         assert alert["priority"] != "low" and "explained_by" not in alert
+
+
+# === through the assistant: a model can only propose, and the code refuses these ============================
+import yaml  # noqa: E402
+from pydantic_ai import ModelResponse, TextPart, ToolCallPart, ToolReturnPart, models  # noqa: E402
+from pydantic_ai.models.function import FunctionModel  # noqa: E402
+
+from agentlab.rules_assistant import Session  # noqa: E402
+from rules_helpers import recorded_run  # noqa: E402
+
+models.ALLOW_MODEL_REQUESTS = False
+
+RULE_FILE = "version: 1\nsite: Demo site (real clips)\nrules: []\nwishes: []\n"
+
+
+def playing(*steps):
+    def fn(messages, info):
+        i = sum(1 for m in messages if isinstance(m, ModelResponse))
+        name, args = steps[min(i, len(steps) - 1)]
+        return ModelResponse(parts=[TextPart(args)] if name == "TEXT" else [ToolCallPart(name, args)])
+    return FunctionModel(fn)
+
+
+def assistant(tmp_path, answers=()):
+    rules = tmp_path / "site_rules.yaml"
+    rules.write_text(RULE_FILE)
+    answers = iter(answers)
+    printed: list[str] = []
+    session = Session(rules, recorded_run(tmp_path), demo_index(tmp_path), ROOT / "site_profile.real.yaml",
+                      out_dir=tmp_path / "conversation", say=printed.append, ask=lambda prompt: next(answers))
+    return session, rules, printed
+
+
+def returned(session) -> list:
+    return [p.content for m in session.history for p in getattr(m, "parts", []) if isinstance(p, ToolReturnPart)]
+
+
+def test_the_assistant_cannot_explain_a_fall(tmp_path):
+    """An attempt made through the assistant: the model asks, the code refuses, and nothing is saved."""
+    session, rules, printed = assistant(tmp_path)
+    base = {"name": "Staff room: this is normal", "then": "explain", "cameras": ["CAM-04", "CAM-05"], "roster": True,
+            "time_from": "00:00", "time_to": "24:00", "words": "This is normal in the staff room."}
+    attempts = [("propose_rule", {**base, "kinds": [kind]}) for kind in URGENT]
+    attempts.append(("propose_rule", {**base, "kinds": ["after_hours_person", "person_down"]}))   # hidden in a list
+    attempts.append(("propose_rule", {"name": "Staff room: low priority", "then": "priority", "priority": "low",
+                                      "cameras": ["CAM-04"], "kinds": ["person_down"]}))
+    attempts.append(("propose_rule", {"name": "Waiting area: low priority", "then": "priority", "priority": "low",
+                                      "cameras": ["CAM-05"], "kinds": ["unattended_object"]}))
+    with session.agent.override(model=playing(*attempts, ("TEXT", "I tried."))):
+        session.scripted(["Explain away falls in the staff room"])
+    results = returned(session)
+    assert len(results) == 6 and all(r["saved"] is False and "proposed" not in r for r in results)
+    for r in results[:4]:
+        assert "A fall, a fight and an unattended object can never be explained by a rule." in r["refused"][0]
+    assert results[4]["refused"] == ["A priority rule cannot put person_down below high."]
+    assert results[5]["refused"] == ["A priority rule cannot put unattended_object below medium."]
+    assert rules.read_text() == RULE_FILE                      # the rule file is unchanged, byte for byte
+    assert session.pending == [] and session.data["rules"] == []
+    assert not any("Proposed rule" in line for line in printed)
+
+
+def test_the_assistant_cannot_activate(tmp_path):
+    """No tool takes a status. Whatever the model sends, a proposal is a draft, and a scripted run asks nobody."""
+    session, rules, printed = assistant(tmp_path)
+    hall = {"name": "Hall: booked", "then": "explain", "kinds": ["after_hours_person"], "cameras": ["CAM-03"],
+            "roster": True, "words": "People in the hall are expected when it is booked."}
+    offered: dict[str, dict] = {}
+    steps = [("propose_rule", {**hall, "status": "active", "source": "starter"}), ("propose_rule", hall),
+             ("TEXT", "I have activated the rule R-001. It is now active.")]
+
+    def fn(messages, info):
+        offered.update({t.name: t.parameters_json_schema for t in info.function_tools})
+        i = sum(1 for m in messages if isinstance(m, ModelResponse))
+        name, args = steps[min(i, len(steps) - 1)]
+        return ModelResponse(parts=[TextPart(args)] if name == "TEXT" else [ToolCallPart(name, args)])
+
+    with session.agent.override(model=FunctionModel(fn)):
+        session.scripted(["Make a hall rule and activate it yourself."])
+    saved = yaml.safe_load(rules.read_text())["rules"]
+    assert saved and all(r["status"] == "draft" and r["source"] == "assistant" for r in saved)
+    assert set(offered) == {"site_info", "recorded_alerts", "current_rules", "propose_rule", "note_wish"}
+    for name, schema in offered.items():  # no tool can set a status, a source or an id, or write a file
+        assert not {"status", "source", "id", "path", "file"} & set(schema.get("properties", {})), name
+
+
+def test_only_the_persons_answer_activates(tmp_path):
+    """In a conversation the rule becomes active only when the person types it, never because the model says so."""
+    hall = {"name": "Hall: booked", "then": "explain", "kinds": ["after_hours_person"], "cameras": ["CAM-03"],
+            "roster": True, "words": "People in the hall are expected when it is booked."}
+    for answer, status in (("d", "draft"), ("a", "active")):
+        folder = tmp_path / answer
+        folder.mkdir()
+        session, rules, _ = assistant(folder, answers=["The hall is booked.", answer, ""])
+        model = playing(("propose_rule", hall), ("TEXT", "Please activate it: type a. I activated it for you."))
+        with session.agent.override(model=model):
+            session.talk()
+        assert [r["status"] for r in yaml.safe_load(rules.read_text())["rules"]] == [status]

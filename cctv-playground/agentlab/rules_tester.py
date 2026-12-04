@@ -54,13 +54,14 @@ def recorded(run_dir: str | Path) -> list[dict]:
                     "camera": cand["camera_id"], "area": cand.get("zone"), "kind": cand["kind"],
                     "first_seen": cand["first_seen"], "detected_at": cand["detected_at"],
                     "verdict": a["verdict"], "linked_to": a.get("linked_to"), "explained_by": by,
+                    "reason": a.get("reason"),
                     "rule_id": a.get("rule_id") if by in ("rule", "rule+agent") else None,
                     "sent_to_the_guard": a["verdict"] == "escalate" or linked_on,
                     "agent_call": by != "rule"})
     return out
 
 
-def _recorded_words(a: dict) -> str:
+def recorded_words(a: dict) -> str:
     """What the recorded run decided, in plain words. It never says an alert was real or false."""
     if a["verdict"] == "dismiss":
         if a["explained_by"] == "rule":
@@ -136,7 +137,7 @@ def try_rules(data: dict, site: Site, alerts: list[dict], records, only: str | N
         matches = []
         for a, evidence in found:
             row = {"alert": a["alert"], "candidate_id": a["candidate_id"], "camera": a["camera"], "area": a["area"],
-                   "first_seen": a["first_seen"], "kind": a["kind"], "recorded": _recorded_words(a),
+                   "first_seen": a["first_seen"], "kind": a["kind"], "recorded": recorded_words(a),
                    "cited": cite(evidence)}
             if labels is not None:
                 row["labels"] = _label_hits(a["candidate"], labels)
