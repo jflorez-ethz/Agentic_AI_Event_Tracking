@@ -70,3 +70,14 @@ def incident(cls: str, evidence: list[dict], answers: list[dict] = (), labels: l
            "board": dict(BOARD), "frame_size": [384, 288], "anchor_box_px": [96, 72, 288, 216], "object": None}
     inc.update(extra)
     return inc
+
+
+# --- object hints (session 2) ----------------------------------------------------------------------
+def hint_files(camera_dir: Path, source: str = "G299") -> None:
+    """status.json (a copy of the fixture's) and calls.json with one 10 s call per hint, as the run script writes."""
+    status = json.loads((FIXTURES / f"status_{source}.json").read_text(encoding="utf-8"))
+    (Path(camera_dir) / "status.json").write_text(json.dumps(status, indent=1), encoding="utf-8")
+    calls = [{"key": h["key"], "window": h["window"], "start_us": h["window"] * 10 * US,
+              "end_us": (h["window"] + 1) * 10 * US, "frame_size": [1920, 1080]}
+             for h in status.get("secondary", []) if h.get("kind") == "object_hint"]
+    (Path(camera_dir) / "calls.json").write_text(json.dumps({"calls": calls}, indent=1), encoding="utf-8")

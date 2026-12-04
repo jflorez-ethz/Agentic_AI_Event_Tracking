@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from .perception import URGENT
+from .perception import URGENT, is_hint
 
 LINK_WINDOW_S = 60
 OPEN = ("pending", "approved")  # a card the guard still has; a closed card never takes a new alert
@@ -50,11 +50,12 @@ def linked(a: dict, b: dict) -> bool:
 def find_card(candidate: dict, alerts: list[dict]) -> str | None:
     """The first open card (in store order) that this new perception alert belongs to, or None. Follow-ups are
     never linked here: they already belong to their alert's card. A card the guard or the agent has closed
-    never takes a new alert: it gets its own card, so nobody misses it."""
-    if candidate.get("follow_up_of"):
+    never takes a new alert: it gets its own card, so nobody misses it. Object hints never link either way: a hint
+    card goes through the agent first, and a fall next to it must still be shown first on its own card."""
+    if candidate.get("follow_up_of") or is_hint(candidate):
         return None
     for alert in alerts:
-        if alert.get("follows") or alert.get("status", "pending") not in OPEN:
+        if alert.get("follows") or alert.get("status", "pending") not in OPEN or is_hint(alert["candidate"]):
             continue
         if any(linked(candidate, c) for c in [alert["candidate"], *alert.get("attached", [])]):
             return alert["id"]
