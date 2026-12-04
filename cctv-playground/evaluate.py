@@ -5,6 +5,7 @@
     python evaluate.py --index site/index.json --json results.json
     python evaluate.py --triage agent          # step 5 agent (paid: Claude API, key in .env)
     python evaluate.py --triage agent --repeats 3   # three runs, then verdicts and numbers across them
+    python evaluate.py --detector perception --perception-run perception_runs/dev-01   # alerts from perception
 
 An in-memory clock jumps straight to each detection time, so a 30-minute site runs in
 seconds. The tools still refuse footage after that moment, so the result is what the
@@ -15,6 +16,11 @@ those pieces arrive.
 
 Agent runs are kept in their run folder (alerts, evidence copies, audit log) for review.py
 and report.py.
+
+With --detector perception the alerts come from the perception chain's files (perception_runs/<run>/):
+falls, fights and objects are shown first, zone alerts go through the triage first, alerts of one event
+share a card, and the labels only score what the guard was shown, when (agentlab/run_log.py). Agent runs
+also keep run_log.jsonl, one line per card.
 """
 from __future__ import annotations
 
@@ -26,10 +32,12 @@ from datetime import datetime
 from pathlib import Path
 from typing import Callable
 
+from cctv_playground import routes
 from cctv_playground.alerts import AlertStore
 from cctv_playground.clock import ReplayClock
 from cctv_playground.context import SiteContext
 from cctv_playground.detector import OracleDetector
+from cctv_playground.perception import PerceptionDetector
 from cctv_playground.recorder import Recorder
 from cctv_playground.site import load_site
 from cctv_playground.tools import AgentTools
@@ -120,6 +128,70 @@ def run(index: str, delay_s: float = 10.0, triage_fn=None, keep_run: bool = Fals
         summary["total_cost_usd"] = round(sum(costs), 6)
         summary["mean_cost_per_alert_usd"] = round(sum(costs) / len(costs), 6) if costs else None
     return {"summary": summary, "events": rows}
+
+
+def run_perception(index: str, perception_run: str | Path, triage_fn=None, keep_run: bool = False) -> dict:
+    """Replay the perception chain's alerts through linking, routes and triage, then score what the guard
+    was shown. Returns {"summary", "events", "cards", "unmatched"}.
+
+    The in-memory clock jumps to each delivery (a release, an update or a follow-up). A delivery due after
+    the site end is never released; it is counted in perception_alerts_not_released."""
+    from agentlab import run_log
+
+    triage_fn = triage_fn or triage
+    stats = getattr(triage_fn, "stats", None)
+    keep_dir = getattr(triage_fn, "run_dir", None) if keep_run else None
+    if keep_dir:
+        from agentlab import audit
+        if (keep_dir / "alerts.jsonl").exists():  # before any model call: ids and open alerts would mix
+            raise SystemExit(f"{keep_dir} already holds a run. Use a new run folder.")
+    site = load_site(index)
+    clock = ReplayClock(site.start, site.end)  # in memory
+    work = Path(tempfile.mkdtemp(prefix="cctv-playground-eval-"))
+    recorder = Recorder(site, clock, work / "clips")
+    context = SiteContext(site, clock)
+    store = AlertStore(keep_dir or work)
+    detector = PerceptionDetector(site, perception_run)
+
+    def keep(cid: str, verdict: dict) -> dict:  # the work folder is temporary: copies in the run folder
+        return {**verdict, "evidence": audit.keep_evidence(keep_dir, cid, verdict["evidence"])}
+
+    for due in detector.due_times():
+        clock.jump(min(due, site.end))
+        for item in detector.poll(clock.now()):
+            out = routes.handle(item, store, triage_fn, lambda: AgentTools(recorder, context), clock.now,
+                                keep=keep if keep_dir else None)
+            if keep_dir and out["action"] in ("shown_first", "agent_first"):
+                alert = next(a for a in store.all() if a["id"] == out["alert_id"])
+                cid = alert["candidate"]["candidate_id"]
+                audit.append(keep_dir, audit.verdict_entry(alert, site.name, (stats or {}).get(cid),
+                                                           getattr(triage_fn, "model_id", None)))
+
+    rows = run_log.card_rows(store.all(), stats)
+    result = run_log.score(rows, site.labels)
+    summary = result["summary"]
+    summary["perception_cost_usd"] = round(detector.cost_usd, 6)
+    summary["total_cost_usd"] = round(detector.cost_usd + (summary["agent_cost_usd"] or 0.0), 6)
+    summary["perception_alerts_not_released"] = len(detector.not_released())
+    if keep_dir:
+        run_log.write(keep_dir / "run_log.jsonl", rows)
+    return {"summary": summary, "events": result["events"], "cards": rows, "unmatched": result["unmatched"]}
+
+
+def print_cards(result: dict) -> None:
+    """One line per card of a perception run, then the cards that match no label (to check by eye)."""
+    hms = lambda iso: iso[11:19] if iso else "-"  # noqa: E731
+    print(f"{'card':<6} {'camera':<7} {'title':<34} {'route':<12} {'verdict':<9} {'priority':<8} "
+          f"{'perception':<10} {'to guard':<9} {'follow-ups':<10} labels")
+    for c in result["cards"]:
+        print(f"{c['card']:<6} {c['camera']:<7} {(c['title'] or c['kind'])[:34]:<34} "
+              f"{(c['route'] or '-').replace('_', ' '):<12} {c['verdict']:<9} {c['priority']:<8} "
+              f"{hms(c['perception_time']):<10} {hms(c['guard_visible']):<9} {len(c['follow_ups']):<10} "
+              f"{', '.join(c['matched_labels']) or '-'}")
+    print()
+    print("Not matched to a label (check by eye):" + ("" if result["unmatched"] else " none"))
+    for u in result["unmatched"]:
+        print(f"  {u['card']} {u['camera']} {u['title']}, {hms(u['perception_time'])}, {u['verdict']}: {u['reason']}")
 
 
 def run_repeats(index: str, n: int, make_triage: Callable[[int], object], delay_s: float = 10.0,
@@ -228,9 +300,26 @@ def main() -> None:
     ap.add_argument("--model", default=AGENT_MODEL, help="the agent's brain, with its provider prefix")
     ap.add_argument("--repeats", type=int, default=1,
                     help="run the whole replay N times (run folders <stamp>-r1..rN), then show the spread")
+    ap.add_argument("--detector", choices=["oracle", "perception"], default="oracle",
+                    help="oracle: the stand-in that reads the labels (tests); perception: the perception chain's files")
+    ap.add_argument("--perception-run", help="a perception_runs/<run> folder, for --detector perception")
     args = ap.parse_args()
     if args.repeats < 1:
         raise SystemExit("--repeats must be 1 or more.")
+
+    if args.detector == "perception":
+        if not args.perception_run:
+            raise SystemExit("--detector perception needs --perception-run <folder>")
+        if args.repeats > 1:
+            raise SystemExit("--repeats works with --detector oracle only for now.")
+        agent = make_agent(args.model) if args.triage == "agent" else None
+        result = run_perception(args.index, args.perception_run, triage_fn=agent, keep_run=args.triage == "agent")
+        print_table(result, agent.run_dir if agent else None)
+        print()
+        print_cards(result)
+        if args.json:
+            Path(args.json).write_text(json.dumps(result, indent=2))
+        return
 
     if args.repeats == 1:
         agent = make_agent(args.model) if args.triage == "agent" else None
