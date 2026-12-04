@@ -45,3 +45,12 @@ def test_kit_procedures_have_rule_7():
 def test_real_procedures_have_rule_7():
     assert RULE_7 in make_real_site.procedures_text().splitlines()
     assert RULE_7 in (ROOT / "context" / "real" / "procedures.md").read_text().splitlines()
+
+
+@pytest.mark.parametrize("kind, text", [
+    ("fight", "Send the nearest guard to Yard now. The guard decides whether to call emergency services."),
+    ("after_hours_activity", GUARD),
+])
+def test_actions_for_fight_and_activity(kind, text):
+    from agentlab.actions import proposed_action
+    assert proposed_action(kind, "Yard") == text

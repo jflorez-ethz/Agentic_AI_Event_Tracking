@@ -11,6 +11,8 @@ ACTIONS = {
     "fire": NEAREST_GUARD,
     "after_hours_person": GUARD_ON_DUTY,
     "after_hours_vehicle": GUARD_ON_DUTY,
+    "after_hours_activity": GUARD_ON_DUTY,
+    "fight": NEAREST_GUARD,
     "unattended_object": "A guard checks the object in {zone} in person. It is not moved before it is checked.",
     "blocked_exit": "The supervisor has the exit in {zone} cleared before the next shift.",
 }

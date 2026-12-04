@@ -13,7 +13,7 @@ from datetime import datetime, timedelta
 
 from .tools import AgentTools
 
-AFTER_HOURS = {"after_hours_person", "after_hours_vehicle"}
+AFTER_HOURS = {"after_hours_person", "after_hours_vehicle", "after_hours_activity"}
 NEVER_DISMISS = {"person_down", "fire"}
 LINK_WINDOW = timedelta(minutes=5)
 
@@ -23,6 +23,8 @@ KIND_LABELS = {
     "person_down": "Person down",
     "fire": "Fire or smoke",
     "blocked_exit": "Blocked exit",
+    "fight": "Fight",
+    "after_hours_activity": "Movement in a closed zone",
 }
 
 
