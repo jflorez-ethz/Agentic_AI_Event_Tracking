@@ -22,7 +22,6 @@ import os
 import threading
 import time
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Callable, Literal
 
@@ -158,9 +157,11 @@ Your verdict:
   this zone in the previous 10 minutes, explains people in a closed zone. Add no conditions of your own
   (for example one badge swipe per person) unless what perception reports clearly contradicts the record.
 - The one exception is an object hint (perception class object_hint): an object perception saw outside its
-  object rule. Call second_look first, at the time the task gives, not ask_video, and ask whether the object
-  is still there with no one attending it. Escalate only if it is; otherwise dismiss, and cite in the reason
-  what the second look showed.
+  object rule. Call second_look first, at the time the task gives, not ask_video, and ask who put the object
+  down or carried it and whether that person is still with it at the end of the clip. An object is attended
+  only while the person who put it down or carried it is still with it. People sitting or standing nearby do
+  not make it attended. Dismiss a hint only when the second look shows the object gone or that person back
+  with it, and cite what it showed; otherwise escalate.
 - linked: only for a zone alert, to an open alert on a neighbouring camera, listed in the task, that
   shows the same event within 5 minutes. Link only when the neighbouring alert's reason describes the
   same kind of vehicle or person (type and colour match) and the timing fits. If the description
@@ -311,11 +312,13 @@ def perception_lines(candidate: dict, zones: list[str] | None = None) -> list[st
         lines.append(f"- Follow-up of {candidate['follow_up_of']}: the same perception alert, still active")
     if is_hint(candidate):
         pieces = p.get("pieces") or [[candidate["first_seen"], candidate["detected_at"]]]
-        around = (datetime.fromisoformat(candidate["detected_at"]) - timedelta(seconds=15)).strftime("%H:%M:%S")
+        # Centred on the end of the first piece: the moment perception flagged, and the 15 s after it.
+        around = _hms(pieces[0][1])
         lines.append(f"- Object hint: perception saw an object that may be left unattended in its piece "
                      f"{_hms(pieces[0][0])}-{_hms(pieces[-1][1])}, outside its object rule. Call second_look on "
-                     f"{candidate['camera_id']} around {around} first, and ask whether the object is still there "
-                     "with no one attending it.")
+                     f"{candidate['camera_id']} around {around} first, and ask who put the object down or carried it "
+                     "and whether that person is still with it at the end of the clip. People sitting or standing "
+                     "nearby do not make it attended.")
     lines.append("- Perception's image: Z1 to Z3 are zooms on the places it flagged, V is the whole scene, t1 to t3 "
                  "three instants of its piece; none of them is a site zone.")
     if candidate["kind"] in ZONE:

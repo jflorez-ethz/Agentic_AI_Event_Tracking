@@ -235,7 +235,8 @@ def aggregate(runs: list[dict]) -> dict:
                                   | {"verdicts": [], "correct": 0, "of": 0, "absorbed": 0,
                                      "times_to_alert_s": []})
             e["verdicts"].append(r["verdict"])
-            e["times_to_alert_s"].append(r.get("time_to_alert_s") if r.get("reached_a_person", True) else None)
+            e["times_to_alert_s"].append(r.get("time_to_alert_s") if r.get("reached_a_person", True)
+                                         and r["verdict"] != "absorbed" else None)
             e["correct"] += r["correct"] is True
             e["of"] += r["correct"] is not None  # an absorbed look-alike is neither right nor wrong
             e["absorbed"] += r["correct"] is None
@@ -288,7 +289,8 @@ def run_dir_for(now: datetime, repeat: int | None = None) -> Path:
 
 def _tta(row: dict) -> str:
     t = row.get("time_to_alert_s")
-    return "-" if t is None or not row.get("reached_a_person") else f"{t:.1f}"
+    absorbed = row.get("verdict") == "absorbed"  # shown only through another event's card: no time of its own
+    return "-" if t is None or absorbed or not row.get("reached_a_person") else f"{t:.1f}"
 
 
 def _ok(correct) -> str:

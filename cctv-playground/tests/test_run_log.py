@@ -297,3 +297,16 @@ def test_print_table_marks_absorbed_with_a_dash(capsys):
     evaluate.print_table({"summary": {}, "events": [_ev("E", None, "absorbed")]})
     lines = capsys.readouterr().out.splitlines()
     assert "absorbed" in lines[1] and lines[1].split()[-1] == "-"
+
+
+def test_absorbed_event_prints_no_time_to_alert(capsys):
+    import evaluate
+    absorbed = _ev("E", None, "absorbed")  # reached a person at 5.0 s, but only through another event's card
+    evaluate.print_table({"summary": {}, "events": [absorbed]})
+    line = capsys.readouterr().out.splitlines()[1]
+    assert "5.0" not in line.split() and line.split()[-2:] == ["-", "-"]
+    agg = evaluate.aggregate([{"summary": {}, "events": [absorbed]},
+                              {"summary": {}, "events": [{**_ev("E", True), "time_to_alert_s": 7.0}]}])
+    assert agg["events"][0]["times_to_alert_s"] == [None, 7.0]
+    evaluate.print_aggregate(agg)
+    assert "-, 7.0" in capsys.readouterr().out

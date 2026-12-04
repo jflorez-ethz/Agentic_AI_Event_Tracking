@@ -695,17 +695,32 @@ HINT_NOTE_TEXT = " [Rule: an object hint is dismissed only after a second look; 
 
 def test_perception_instructions_object_hint():
     from agentlab.triage_agent import PERCEPTION_INSTRUCTIONS
-    assert ("The one exception is an object hint (perception class object_hint): an object perception saw outside "
-            "its object rule. Call second_look first, at the time the task gives, not ask_video, and ask whether the "
-            "object is still there with no one attending it. Escalate only if it is; otherwise dismiss, and cite in "
-            "the reason what the second look showed.") in _flat(PERCEPTION_INSTRUCTIONS)
+    text = _flat(PERCEPTION_INSTRUCTIONS)
+    for sentence in (
+        "The one exception is an object hint (perception class object_hint): an object perception saw outside its "
+        "object rule. Call second_look first, at the time the task gives, not ask_video, and ask who put the object "
+        "down or carried it and whether that person is still with it at the end of the clip.",
+        "An object is attended only while the person who put it down or carried it is still with it. People sitting "
+        "or standing nearby do not make it attended.",
+        "Dismiss a hint only when the second look shows the object gone or that person back with it, and cite what "
+        "it showed; otherwise escalate.",
+    ):
+        assert sentence in text, sentence
+    assert "Escalate only if it is; otherwise dismiss" not in text
 
 
 def test_task_message_for_a_hint(tools):
+    """The second look is centred on the end of the hint's first piece: the moment perception flagged, and 15 s
+    after it (dev-01: piece 13:58:50-13:59:00, around 13:59:00), not release minus 15 s."""
     msg = task_message(HINT, "02:00:40", tools.site.camera("CAM-B"), [])
     assert ("- Object hint: perception saw an object that may be left unattended in its piece 02:00:00-02:00:10, "
-            "outside its object rule. Call second_look on CAM-B around 02:00:25 first, and ask whether the object "
-            "is still there with no one attending it.") in msg.splitlines()
+            "outside its object rule. Call second_look on CAM-B around 02:00:10 first, and ask who put the object "
+            "down or carried it and whether that person is still with it at the end of the clip. People sitting or "
+            "standing nearby do not make it attended.") in msg.splitlines()
+    two = {**HINT, "perception": {**HINT["perception"], "pieces": [["2026-01-10T02:00:00", "2026-01-10T02:00:10"],
+                                                                   ["2026-01-10T02:00:10", "2026-01-10T02:00:20"]]}}
+    assert "piece 02:00:00-02:00:20" in task_message(two, "02:00:40", tools.site.camera("CAM-B"), []) and \
+        "around 02:00:10 first" in task_message(two, "02:00:40", tools.site.camera("CAM-B"), [])
     assert "Object hint" not in task_message(PCAND, "02:00:14", tools.site.camera("CAM-B"), [])
 
 
