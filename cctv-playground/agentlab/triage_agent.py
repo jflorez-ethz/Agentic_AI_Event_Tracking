@@ -22,6 +22,7 @@ import os
 import threading
 import time
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Callable, Literal
 
@@ -33,7 +34,7 @@ from pydantic_ai import (
 
 from agentlab.usage import log_call
 from agentlab.video_check import ACCEPTED_TYPES, VideoChecker
-from cctv_playground.perception import ZONE
+from cctv_playground.perception import ZONE, is_hint
 from cctv_playground.site_profile import closed_zones
 from cctv_playground.tools import AgentTools
 from cctv_playground.triage_stub import NEVER_DISMISS
@@ -49,6 +50,7 @@ SAFETY_NOTE = " [Rule: person-down and fire alerts always go to a person, priori
 SAFETY_NOTES = {"fight": " [Rule: fight alerts always go to a person, priority high.]"}
 BAD_LINK_NOTE = " [Rule: link target is not an open alert on a neighbouring camera; sent to a person.]"
 UNCITED_NOTE = " [Rule: a dismissal must rest on the access log, the roster or the video; sent to a person.]"
+HINT_NOTE = " [Rule: an object hint is dismissed only after a second look; sent to a person.]"
 RECORD_TOOLS = ("access_log", "roster")
 VIDEO_TOOLS = ("ask_video", "second_look")
 
@@ -154,6 +156,10 @@ Your verdict:
 - Apply procedure 1 as written: a roster entry for this zone at this time, or a valid badge at a door of
   this zone in the previous 10 minutes, explains people in a closed zone. Add no conditions of your own
   (for example one badge swipe per person) unless what perception reports clearly contradicts the record.
+- The one exception is an object hint (perception class object_hint): an object perception saw outside its
+  object rule. Call second_look first, at the time the task gives, not ask_video, and ask whether the object
+  is still there with no one attending it. Escalate only if it is; otherwise dismiss, and cite in the reason
+  what the second look showed.
 - linked: only for a zone alert, to an open alert on a neighbouring camera, listed in the task, that
   shows the same event within 5 minutes. Link only when the neighbouring alert's reason describes the
   same kind of vehicle or person (type and colour match) and the timing fits. If the description
@@ -302,6 +308,13 @@ def perception_lines(candidate: dict, zones: list[str] | None = None) -> list[st
     ]
     if candidate.get("follow_up_of"):
         lines.append(f"- Follow-up of {candidate['follow_up_of']}: the same perception alert, still active")
+    if is_hint(candidate):
+        pieces = p.get("pieces") or [[candidate["first_seen"], candidate["detected_at"]]]
+        around = (datetime.fromisoformat(candidate["detected_at"]) - timedelta(seconds=15)).strftime("%H:%M:%S")
+        lines.append(f"- Object hint: perception saw an object that may be left unattended in its piece "
+                     f"{_hms(pieces[0][0])}-{_hms(pieces[-1][1])}, outside its object rule. Call second_look on "
+                     f"{candidate['camera_id']} around {around} first, and ask whether the object is still there "
+                     "with no one attending it.")
     lines.append("- Perception's image: Z1 to Z3 are zooms on the places it flagged, V is the whole scene, t1 to t3 "
                  "three instants of its piece; none of them is a site zone.")
     if candidate["kind"] in ZONE:
@@ -404,6 +417,12 @@ def apply_rules(candidate: dict, out: TriageVerdict | None, failure: str | None,
         verdict, priority = "escalate", "high"
         reason += SAFETY_NOTES.get(candidate["kind"], SAFETY_NOTE)
         overrides.append("safety rule")
+
+    if verdict == "dismiss" and is_hint(candidate) and not any(
+            s["tool"] == "second_look" and s.get("ok") for s in trace):
+        verdict, priority = "escalate", "medium"
+        reason += HINT_NOTE
+        overrides.append("hint without second look")
 
     if verdict == "dismiss" and "perception" in candidate and not cited(trace):
         verdict, priority = "escalate", "medium"

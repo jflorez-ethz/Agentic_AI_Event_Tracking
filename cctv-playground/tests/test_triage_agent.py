@@ -682,3 +682,44 @@ def test_agent_triage_passes_the_profile_zones(tools, tmp_path):
         triage(PCAND, tools, [])
     task = json.loads((tmp_path / f"{PCAND['candidate_id']}.json").read_text())["task"]
     assert "- Closed zone on this camera: Yard, part of the zone" in task
+
+
+# --- session 2: object hints are checked with a second look --------------------------------------
+HINT = {"candidate_id": "CAM-B-hint-0053", "camera_id": "CAM-B", "zone": "Dock", "kind": "unattended_object",
+        "route": "agent_first", "first_seen": "2026-01-10T02:00:00", "detected_at": "2026-01-10T02:00:40",
+        "perception": {**PERCEPTION, "id": "hint-0053", "cls": "object_hint", "verification": None,
+                       "verdict": "OBJECT_LEFT", "sentence": "A bag is left on the floor.", "box_px": None,
+                       "pieces": [["2026-01-10T02:00:00", "2026-01-10T02:00:10"]]}}
+HINT_NOTE_TEXT = " [Rule: an object hint is dismissed only after a second look; sent to a person.]"
+
+
+def test_perception_instructions_object_hint():
+    from agentlab.triage_agent import PERCEPTION_INSTRUCTIONS
+    assert ("The one exception is an object hint (perception class object_hint): an object perception saw outside "
+            "its object rule. Call second_look first, at the time the task gives, not ask_video, and ask whether the "
+            "object is still there with no one attending it. Escalate only if it is; otherwise dismiss, and cite in "
+            "the reason what the second look showed.") in _flat(PERCEPTION_INSTRUCTIONS)
+
+
+def test_task_message_for_a_hint(tools):
+    msg = task_message(HINT, "02:00:40", tools.site.camera("CAM-B"), [])
+    assert ("- Object hint: perception saw an object that may be left unattended in its piece 02:00:00-02:00:10, "
+            "outside its object rule. Call second_look on CAM-B around 02:00:25 first, and ask whether the object "
+            "is still there with no one attending it.") in msg.splitlines()
+    assert "Object hint" not in task_message(PCAND, "02:00:14", tools.site.camera("CAM-B"), [])
+
+
+def test_hint_dismissal_needs_a_second_look():
+    out = TriageVerdict(verdict="dismiss", priority="low", reason="The bag was picked up by its owner.")
+    for trace in ([], [_step("roster"), _step("access_log")], [_step("ask_video"), _step("second_look", ok=False)]):
+        final, overrides = apply_rules(HINT, out, None, [], [], trace)
+        assert (final["verdict"], final["priority"]) == ("escalate", "medium"), trace
+        assert final["reason"].endswith(HINT_NOTE_TEXT) and overrides == ["hint without second look"], trace
+    final, overrides = apply_rules(HINT, out, None, [], [], [_step("second_look")])
+    assert final["verdict"] == "dismiss" and overrides == []
+
+
+def test_hint_escalation_is_kept():
+    out = TriageVerdict(verdict="escalate", priority="medium", reason="The bag is still on the floor, nobody near.")
+    final, overrides = apply_rules(HINT, out, None, [], [], [])
+    assert (final["verdict"], final["priority"], overrides) == ("escalate", "medium", [])

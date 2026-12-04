@@ -220,3 +220,15 @@ def test_write_refuses_an_existing_log(tmp_path):
     with pytest.raises(SystemExit) as err:
         run_log.write(path, [])
     assert str(err.value) == f"{path} already exists."
+
+
+# --- session 2: object hints are not perception alerts ----------------------------------------------
+def test_hint_cards_are_not_perception_alerts(tmp_path):
+    run = Run(tmp_path).add(cand("CAM-A-F1", "person_down", 12))
+    hint = cand("CAM-A-hint-0033", "unattended_object", 370, ((330, 340),), route="agent_first")
+    hint["perception"]["cls"] = "object_hint"
+    run.add(hint)
+    s = run_log.score(run.rows(), [])["summary"]
+    assert s["perception_alerts"] == 1
+    assert (s["cards_reaching_a_person"], s["cards"], s["candidates"]) == (2, 2, 2)
+    assert s["reduction_vs_perception_pct"] == -100.0

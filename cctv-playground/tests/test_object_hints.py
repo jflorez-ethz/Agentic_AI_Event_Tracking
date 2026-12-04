@@ -196,3 +196,64 @@ def test_fall_never_lands_on_a_hint_card(tmp_path):
             "perception": {**hint["perception"], "id": "F-0001", "cls": "person_down", "whole_scene": True}}
     assert find_card(fall, [card("A-001", hint)]) is None
     assert find_card(hint, [card("A-001", fall)]) is None
+
+
+# --- end to end on a built site (session 2, Task 4) ------------------------------------------------------
+@pytest.fixture(scope="module")
+def hint_site(tmp_path_factory):
+    """(site index, perception run folder): one camera CAM-H, 1200 s, with the G299 hints."""
+    import os
+    import subprocess
+    import textwrap
+    d = tmp_path_factory.mktemp("hint_site")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=gray:s=160x90:r=1:d=1200",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", str(d / "h.mp4")], check=True)
+    (d / "access.csv").write_text("time,door,badge,holder,result\n")
+    (d / "roster.csv").write_text("start,end,who,role,zones,note\n")
+    (d / "procedures.md").write_text("Test procedures.\n")
+    (d / "site.yaml").write_text(textwrap.dedent("""
+        site: {name: Hint test site, start: "2026-01-10T02:00:00", duration_s: 1200, fps: 1, size: [160, 90]}
+        context: {access_log: access.csv, roster: roster.csv, procedures: procedures.md}
+        cameras:
+          - id: CAM-H
+            zone: Waiting area
+            source: h.mp4
+            labels:
+              - {type: unattended_object, start: 335, end: 345, real: true, note: LABEL NOTE bag}
+              - {type: unattended_object, start: 600, end: 605, real: false, note: LABEL NOTE look-alike}
+    """))
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "build_site.py"), str(d / "site.yaml")], check=True,
+                   capture_output=True, env={**os.environ, "CCTV_PLAYGROUND_NO_TEXT": "1"})
+    run = handoff(d, {"CAM-H": []})
+    hint_files(run / "CAM-H")
+    return d / "site" / "index.json", run
+
+
+def test_stub_run_scores_a_hint_card(hint_site):
+    import evaluate
+    index, run = hint_site
+    result = evaluate.run_perception(str(index), run)
+    cards = result["cards"]
+    assert len(cards) == 5
+    assert all(c["route"] == "agent_first" and c["verdict"] == "escalate" and c["kind"] == "unattended_object"
+               for c in cards)
+    assert result["summary"]["perception_alerts"] == 0
+    events = {e["event"]: e for e in result["events"]}
+    assert events["CAM-H-1"]["reached_a_person"] and events["CAM-H-1"]["time_to_alert_s"] == 35.0
+
+
+def test_scripted_agent_cannot_dismiss_a_hint_without_a_second_look(hint_site, tmp_path):
+    import evaluate
+    from agentlab import run_log
+    from agentlab.triage_agent import AgentTriage
+    from test_triage_agent import FakeChecker, scripted
+    index, run = hint_site
+    triage = AgentTriage(run_dir=tmp_path / "agent", checker_factory=lambda kind, tag: FakeChecker())
+    out = scripted(("OUTPUT", {"verdict": "dismiss", "priority": "low", "reason": "The bag looks attended to."}))
+    with triage.perception_agent.override(model=out):
+        result = evaluate.run_perception(str(index), run, triage_fn=triage, keep_run=True)
+    first = next(c for c in result["cards"] if c["card"] == "A-001")
+    assert (first["verdict"], first["priority"]) == ("escalate", "medium")
+    assert triage.stats["CAM-H-hint-0033"]["overrides"] == ["hint without second look"]
+    [row] = [r for r in run_log.read(tmp_path / "agent" / "run_log.jsonl") if r["card"] == "A-001"]
+    assert (row["verdict"], row["priority"]) == ("escalate", "medium")

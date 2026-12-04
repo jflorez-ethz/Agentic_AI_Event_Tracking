@@ -16,7 +16,7 @@ import json
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from cctv_playground.perception import URGENT
+from cctv_playground.perception import URGENT, is_hint_id
 
 TOLERANCE_S = 10
 # Label type -> the card kinds that find it. Perception has no vehicle class: zone kinds find both.
@@ -157,7 +157,8 @@ def score(rows: list[dict], labels: list, tolerance_s: float = TOLERANCE_S) -> d
     triaged = [r for row in rows for r in [row, *row["follow_ups"]]]
     sent = sum(1 for r in triaged if r["guard_visible"])
     candidates = sum(len(row["perception_ids"]) + len(row["follow_ups"]) for row in rows)
-    perception_alerts = len({pid for row in rows for pid in row["perception_ids"]})
+    # Object hints are not perception alerts: the baseline is what the perception chain alone would show.
+    perception_alerts = len({pid for row in rows for pid in row["perception_ids"] if not is_hint_id(pid)})
     cards_reaching = sum(1 for row in rows if row["guard_visible"] or any(f["guard_visible"] for f in row["follow_ups"]))
     real = [e for e in events if e["real"]]
     urgent = [e for e in real if e["type"] in URGENT]
