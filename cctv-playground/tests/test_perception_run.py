@@ -200,3 +200,13 @@ def test_site_cameras_without_perception_output_are_named(perception_site, tmp_p
     partial = handoff(tmp_path, {"CAM-A": "Fight_OneManDown", "CAM-B": "Rest_FallOnFloor"})
     s = evaluate.run_perception(str(index), partial)["summary"]
     assert s["cameras_without_perception_output"] == ["CAM-C"]
+
+
+def test_main_site_profile_must_match_the_site(perception_site, monkeypatch):
+    index, run = perception_site
+    monkeypatch.setattr(sys, "argv", ["evaluate.py", "--index", str(index), "--detector", "perception",
+                                      "--perception-run", str(run), "--site-profile",
+                                      str(ROOT / "site_profile.real.yaml")])
+    with pytest.raises(SystemExit) as err:
+        evaluate.main()
+    assert str(err.value).startswith("The site profile names cameras that are not in Perception test site: CAM-01")

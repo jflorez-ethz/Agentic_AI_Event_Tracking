@@ -33,6 +33,8 @@ from pydantic_ai import (
 
 from agentlab.usage import log_call
 from agentlab.video_check import ACCEPTED_TYPES, VideoChecker
+from cctv_playground.perception import ZONE
+from cctv_playground.site_profile import closed_zones
 from cctv_playground.tools import AgentTools
 from cctv_playground.triage_stub import NEVER_DISMISS
 
@@ -111,6 +113,11 @@ The perception chain has already looked at the video. Its answer is in the task:
 not from ask_video. The task gives its class, its person check (confirmed, not_confirmed,
 unverified or none), the model's verdict, its sentence about the event and its summary of the scene.
 
+Z1, Z2 and Z3 in perception's answer are zooms on the places it flagged in its image, and V is the whole
+scene; t1, t2 and t3 are three instants of its 10-second piece. They are regions of perception's image,
+not zones of the site. "Forbidden zone" is perception's name for the camera's closed zone, which the task
+names when the site profile gives it. The closed zone is part of the camera's zone.
+
 The usual route:
 1. Read the perception answer in the task.
 2. Check access_log for the doors of the alert's camera over the 10 minutes before first seen
@@ -144,6 +151,9 @@ Your verdict:
 - dismiss, priority low. Dismiss only a zone alert, and only when the access log, the roster or the
   video explains it. The reason cites it: the door and time of the badge, the roster entry, or what
   the video shows.
+- Apply procedure 1 as written: a roster entry for this zone at this time, or a valid badge at a door of
+  this zone in the previous 10 minutes, explains people in a closed zone. Add no conditions of your own
+  (for example one badge swipe per person) unless what perception reports clearly contradicts the record.
 - linked: only for a zone alert, to an open alert on a neighbouring camera, listed in the task, that
   shows the same event within 5 minutes. Link only when the neighbouring alert's reason describes the
   same kind of vehicle or person (type and colour match) and the timing fits. If the description
@@ -276,8 +286,9 @@ def _reason_start(reason: str) -> str:
     return cut + "..." if len(flat) > NEIGHBOUR_REASON_CHARS else cut
 
 
-def perception_lines(candidate: dict) -> list[str]:
-    """What the perception chain said, for the task. No image path and no box: the agent cannot use them."""
+def perception_lines(candidate: dict, zones: list[str] | None = None) -> list[str]:
+    """What the perception chain said, for the task. No image path and no box: the agent cannot use them.
+    zones: the camera's closed zones from the site profile, [] when it has none, None without a profile."""
     p = candidate["perception"]
     route = ("shown first (already on the guard's screen)" if candidate.get("route") == "shown_first"
              else "agent first (the guard sees it only if you escalate)")
@@ -291,10 +302,21 @@ def perception_lines(candidate: dict) -> list[str]:
     ]
     if candidate.get("follow_up_of"):
         lines.append(f"- Follow-up of {candidate['follow_up_of']}: the same perception alert, still active")
+    lines.append("- Perception's image: Z1 to Z3 are zooms on the places it flagged, V is the whole scene, t1 to t3 "
+                 "three instants of its piece; none of them is a site zone.")
+    if candidate["kind"] in ZONE:
+        if zones:
+            lines.append(f"- Closed zone on this camera: {'; '.join(zones)}, part of the zone {candidate['zone']}. "
+                         'Perception calls it "the forbidden zone".')
+        elif zones is not None:
+            lines.append("- Closed zone on this camera: none in the site profile.")
+        else:
+            lines.append("- Closed zone on this camera: not named (no site profile). Perception's \"forbidden zone\" "
+                         f"is the camera's closed zone, part of the zone {candidate['zone']}.")
     return lines
 
 
-def task_message(candidate: dict, now: str, camera, open_alerts: list[dict]) -> str:
+def task_message(candidate: dict, now: str, camera, open_alerts: list[dict], zones: list[str] | None = None) -> str:
     """The task for one alert, built in code. Never includes labels or ground truth."""
     neighbors = list(camera.neighbors)
     perception = "perception" in candidate
@@ -306,7 +328,7 @@ def task_message(candidate: dict, now: str, camera, open_alerts: list[dict]) -> 
         f"- Event type: {candidate['kind']}",
         f"- First seen: {_hms(candidate['first_seen'])}",
         f"- Detected at: {_hms(candidate['detected_at'])}",
-        *(perception_lines(candidate) if perception else []),
+        *(perception_lines(candidate, zones) if perception else []),
         f"- Site time now: {now}",
         f"- Doors on this camera: {', '.join(camera.doors) or 'none'}",
         f"- Neighbouring cameras: {', '.join(neighbors) or 'none'}",
@@ -406,8 +428,9 @@ class AgentTriage:
     """triage(candidate, tools, open_alerts) -> verdict dict, with per-alert stats and run files."""
 
     def __init__(self, model: str = BRAIN_MODEL, *, run_dir: Path | None = None, request_limit: int = 12,
-                 checker_factory: Callable[[str, str], object] | None = None):
+                 checker_factory: Callable[[str, str], object] | None = None, profile: dict | None = None):
         self.model = model
+        self.profile = profile  # the site profile: names each camera's closed zone in perception tasks
         self.model_id = model.split(":", 1)[1] if ":" in model else model
         self.agent = build_agent(model)
         self.perception_agent = build_agent(model, PERCEPTION_INSTRUCTIONS)  # for candidates with `perception`
@@ -431,7 +454,8 @@ class AgentTriage:
         tools.video_checker = checker
         camera = tools.site.camera(candidate["camera_id"])
         now = tools.recorder.clock.now().strftime("%H:%M:%S")
-        task = task_message(candidate, now, camera, open_alerts)
+        zones = closed_zones(self.profile, candidate["camera_id"]) if self.profile is not None else None
+        task = task_message(candidate, now, camera, open_alerts, zones)
         deps = TriageDeps(tools)
 
         out, failure = None, None

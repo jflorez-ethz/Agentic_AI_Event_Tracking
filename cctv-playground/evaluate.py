@@ -247,7 +247,7 @@ def print_aggregate(agg: dict) -> None:
         print(f"{k.replace('_', ' '):<28} {fmt(v['mean']):>10} {fmt(v['min']):>10} {fmt(v['max']):>10}")
 
 
-def make_agent(model: str, run_dir: Path | None = None):
+def make_agent(model: str, run_dir: Path | None = None, profile: dict | None = None):
     """The step 5 triage agent, with the API key from .env and a run folder for this run."""
     from dotenv import load_dotenv
 
@@ -260,7 +260,7 @@ def make_agent(model: str, run_dir: Path | None = None):
     os.environ["ANTHROPIC_API_KEY"] = key  # stray whitespace in .env breaks the provider
 
     from agentlab.triage_agent import AgentTriage
-    return AgentTriage(model, run_dir=run_dir or run_dir_for(datetime.now()))
+    return AgentTriage(model, run_dir=run_dir or run_dir_for(datetime.now()), profile=profile)
 
 
 def run_dir_for(now: datetime, repeat: int | None = None) -> Path:
@@ -305,16 +305,28 @@ def main() -> None:
     ap.add_argument("--detector", choices=["oracle", "perception"], default="oracle",
                     help="oracle: the stand-in that reads the labels (tests); perception: the perception chain's files")
     ap.add_argument("--perception-run", help="a perception_runs/<run> folder, for --detector perception")
+    ap.add_argument("--site-profile", help="a site profile (site_profile.*.yaml): the agent's task names each "
+                                           "camera's closed zone")
     args = ap.parse_args()
     if args.repeats < 1:
         raise SystemExit("--repeats must be 1 or more.")
+    profile = None
+    if args.site_profile:
+        from cctv_playground.site_profile import check_profile, load_profile
+        profile = load_profile(args.site_profile)
+        check_profile(profile, load_site(args.index))
+
+    def agent_for(run_dir: Path | None):
+        """The agent, given the profile only when there is one (make_agent's older callers pass none)."""
+        extra = {"profile": profile} if profile is not None else {}
+        return make_agent(args.model, run_dir, **extra) if run_dir else make_agent(args.model, **extra)
 
     if args.detector == "perception":
         if not args.perception_run:
             raise SystemExit("--detector perception needs --perception-run <folder>")
         if args.repeats > 1:
             raise SystemExit("--repeats works with --detector oracle only for now.")
-        agent = make_agent(args.model) if args.triage == "agent" else None
+        agent = agent_for(None) if args.triage == "agent" else None
         result = run_perception(args.index, args.perception_run, triage_fn=agent, keep_run=args.triage == "agent")
         print_table(result, agent.run_dir if agent else None)
         print()
@@ -324,7 +336,7 @@ def main() -> None:
         return
 
     if args.repeats == 1:
-        agent = make_agent(args.model) if args.triage == "agent" else None
+        agent = agent_for(None) if args.triage == "agent" else None
         result = run(args.index, args.delay, triage_fn=agent, keep_run=args.triage == "agent")
         print_table(result, agent.run_dir if agent else None)
         if args.json:
@@ -334,7 +346,7 @@ def main() -> None:
     stamp = datetime.now()
 
     def make_triage(i: int):
-        return make_agent(args.model, run_dir_for(stamp, i)) if args.triage == "agent" else None
+        return agent_for(run_dir_for(stamp, i)) if args.triage == "agent" else None
 
     def show(i: int, result: dict, triage_fn) -> None:
         print(f"=== run {i}/{args.repeats} ===")

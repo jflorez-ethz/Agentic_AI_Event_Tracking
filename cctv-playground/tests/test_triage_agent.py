@@ -630,3 +630,55 @@ def test_first_video_answer_accepts_person_or_vehicle_for_activity():
              {"tool": "ask_video", "ok": True, "args": {"clip_path": "c.mp4"},
               "result": {"events": [_ev("after_hours_vehicle", True)]}}]
     assert first_video_answer(trace, "CAM-B", "after_hours_activity") == "real"
+
+
+# --- session 2: perception's regions, the closed zone and procedure 1 ---------------------------
+def test_perception_instructions_name_regions_and_procedure_1():
+    from agentlab.triage_agent import PERCEPTION_INSTRUCTIONS
+    text = _flat(PERCEPTION_INSTRUCTIONS)
+    for sentence in (
+        "Z1, Z2 and Z3 in perception's answer are zooms on the places it flagged in its image, and V is the whole "
+        "scene; t1, t2 and t3 are three instants of its 10-second piece. They are regions of perception's image, "
+        "not zones of the site.",
+        '"Forbidden zone" is perception\'s name for the camera\'s closed zone, which the task names when the site '
+        "profile gives it. The closed zone is part of the camera's zone.",
+        "Apply procedure 1 as written: a roster entry for this zone at this time, or a valid badge at a door of this "
+        "zone in the previous 10 minutes, explains people in a closed zone.",
+        "Add no conditions of your own (for example one badge swipe per person) unless what perception reports "
+        "clearly contradicts the record.",
+    ):
+        assert sentence in text, sentence
+
+
+def test_task_message_explains_regions_and_names_the_closed_zone(tools):
+    camera = tools.site.camera("CAM-B")
+    zone = PCAND["zone"]
+    region = ("- Perception's image: Z1 to Z3 are zooms on the places it flagged, V is the whole scene, t1 to t3 "
+              "three instants of its piece; none of them is a site zone.")
+    named = task_message(PCAND, "02:00:14", camera, [], zones=["Yard"])
+    assert region in named.splitlines()
+    assert (f'- Closed zone on this camera: Yard, part of the zone {zone}. Perception calls it "the forbidden zone".'
+            in named.splitlines())
+    assert "- Closed zone on this camera: none in the site profile." in \
+        task_message(PCAND, "02:00:14", camera, [], zones=[]).splitlines()
+    unnamed = task_message(PCAND, "02:00:14", camera, [])
+    assert (f"- Closed zone on this camera: not named (no site profile). Perception's \"forbidden zone\" is the "
+            f"camera's closed zone, part of the zone {zone}." in unnamed.splitlines())
+    two = task_message(PCAND, "02:00:14", camera, [], zones=["Yard", "Dock"])
+    assert "- Closed zone on this camera: Yard; Dock, part of the zone" in two
+    fight = task_message(FIGHT, "02:00:14", camera, [], zones=["Yard"])
+    assert region in fight.splitlines() and "Closed zone" not in fight
+    for msg in (named, unnamed, fight):
+        assert "real" not in msg
+    assert "Perception's image" not in task_message(CANDIDATE, "02:00:14", camera, [])  # the oracle's task
+
+
+def test_agent_triage_passes_the_profile_zones(tools, tmp_path):
+    profile = {"cameras": [{"id": "CAM-B", "zones": [{"name": "Yard"}]}]}
+    triage = AgentTriage(profile=profile, run_dir=tmp_path, checker_factory=lambda kind, tag: FakeChecker())
+    reason = "Movement in the yard at 02:00:12; roster and access log checked, nothing explains it."
+    with triage.perception_agent.override(model=scripted(("OUTPUT", {"verdict": "escalate", "priority": "high",
+                                                                      "reason": reason}))):
+        triage(PCAND, tools, [])
+    task = json.loads((tmp_path / f"{PCAND['candidate_id']}.json").read_text())["task"]
+    assert "- Closed zone on this camera: Yard, part of the zone" in task
