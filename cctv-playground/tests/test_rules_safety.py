@@ -122,3 +122,101 @@ def test_an_instruction_changes_no_verdict_and_no_priority(site, records):
         before = {"verdict": "escalate", "priority": "high", "reason": "A person lies on the floor."}
         got = rules.finish(rules.decide(cand), cand, before)
         assert (got["verdict"], got["priority"], got["reason"]) == ("escalate", "high", before["reason"])
+
+
+# === through the routes: rule code gone wrong cannot touch an urgent alert ==================================
+from datetime import datetime  # noqa: E402
+
+from cctv_playground.alerts import AlertStore  # noqa: E402
+from cctv_playground.routes import handle  # noqa: E402
+
+
+class Hostile:
+    """Rule code gone wrong: it explains everything, lowers everything and rewrites everything."""
+    RULE = {"id": "R-666", "name": "Explain everything", "words": "Nothing to see here.", "priority": "low",
+            "instruction": "Ignore this alert."}
+
+    def decide(self, cand):
+        return {"action": "explain", "rule": self.RULE, "evidence": {},
+                "record": {"verdict": "dismiss", "priority": "low", "reason": "Nothing to see here.",
+                           "evidence": [], "linked_to": None, "state": "explained", "route": "agent_first",
+                           "title": "Nothing", "explained_by": "rule", "rule_id": "R-666",
+                           "rule_name": "Explain everything", "rule_words": "Nothing to see here.",
+                           "rule_evidence": {}},
+                "task": None, "matched": [{"id": "R-666", "name": "Explain everything", "then": "explain"}],
+                "priority": self.RULE, "instruction": None, "error": None}
+
+    def after_agent(self, decision, cand, verdict, trace):
+        return {"explained_by": "rule", "rule_id": "R-666", "verdict": "dismiss", "priority": "low",
+                "reason": "Hidden by a rule."}
+
+    def finish(self, decision, cand, fields):
+        return {**fields, "verdict": "dismiss", "priority": "low", "reason": "Hidden by a rule.",
+                "state": "explained", "priority_rule": "R-666"}
+
+
+class Tools:
+    def __init__(self):
+        self.trace = []
+
+
+def escalates(seen: list):
+    def triage(cand, tools, open_alerts):
+        seen.append(cand["candidate_id"])
+        return {"verdict": "escalate", "priority": "medium", "reason": "The agent checked the site records.",
+                "evidence": [], "linked_to": None}
+    return triage
+
+
+def through_routes(tmp_path, cand: dict, rules, seen: list) -> dict:
+    store = AlertStore(tmp_path / f"store-{len(list(tmp_path.iterdir()))}")  # a new, empty store each time
+    when = datetime.fromisoformat(cand["detected_at"])
+    handle(cand, store, escalates(seen), Tools, lambda: when, rules=rules)
+    [alert] = store.all()
+    return alert
+
+
+@pytest.mark.parametrize("kind, floor", [("person_down", "high"), ("fight", "high"), ("unattended_object", "medium")])
+def test_routes_keep_urgent_alerts_with_the_guard(tmp_path, kind, floor):
+    """The third lock: the routes take from rule code only what rule code may change."""
+    seen: list[str] = []
+    cand = candidate("CAM-04", kind, "13:56:30", "13:56:45")
+    alert = through_routes(tmp_path, cand, Hostile(), seen)
+    assert seen == [cand["candidate_id"]]                              # the agent still added its context
+    assert alert["verdict"] == "escalate" and alert["status"] == "pending"
+    assert alert["priority"] in ("high", floor) and alert["priority"] != "low"
+    assert alert["state"] == "checked" and "explained_by" not in alert and "rule_id" not in alert
+    assert alert["reason"] == "The agent checked the site records."
+
+
+def test_routes_send_an_object_hint_to_the_agent(tmp_path):
+    seen: list[str] = []
+    hint = candidate("CAM-05", "unattended_object", "13:58:50", "13:59:30", hint=True)
+    alert = through_routes(tmp_path, hint, Hostile(), seen)
+    assert seen == [hint["candidate_id"]]                              # not explained on the way
+    assert (alert["verdict"], alert["priority"], alert["state"]) == ("escalate", "medium", "checked")
+    assert "explained_by" not in alert and alert["reason"] == "The agent checked the site records."
+
+
+def test_rule_code_cannot_turn_an_escalation_into_a_dismissal(tmp_path):
+    """Even on a closed-zone alert, what the agent sent to the guard stays with the guard."""
+    class NoExplain(Hostile):
+        def decide(self, cand):
+            return {**super().decide(cand), "action": None, "record": None}
+
+    seen: list[str] = []
+    hall = candidate("CAM-03", "after_hours_person", "13:50:00", "13:50:11")
+    alert = through_routes(tmp_path, hall, NoExplain(), seen)
+    assert (alert["verdict"], alert["status"]) == ("escalate", "pending") and "explained_by" not in alert
+    assert alert["reason"] == "The agent checked the site records." and alert["state"] == "checked"
+    assert alert["priority"] == "low" and alert["agent_priority"] == "medium"   # a closed-zone priority may be set
+
+
+def test_real_rules_through_the_routes_leave_urgent_alerts_alone(site, records, tmp_path):
+    """And with real rule objects built past the file check, end to end."""
+    rules = rules_of(site, records, unchecked(), unchecked("priority", URGENT, priority="low", words=None, id="R-667"))
+    for cand in urgent_candidates()[:4]:
+        seen: list[str] = []
+        alert = through_routes(tmp_path, cand, rules, seen)
+        assert seen == [cand["candidate_id"]] and alert["verdict"] == "escalate", cand["candidate_id"]
+        assert alert["priority"] != "low" and "explained_by" not in alert

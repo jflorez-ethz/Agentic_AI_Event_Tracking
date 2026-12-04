@@ -333,6 +333,18 @@ def perception_lines(candidate: dict, zones: list[str] | None = None) -> list[st
     return lines
 
 
+def rule_lines(candidate: dict) -> list[str]:
+    """What the task gains when a site rule with a video question matched this alert (routes.handle sets
+    `site_rule`: the rule's id, name, words, question and the records that matched)."""
+    r = candidate["site_rule"]
+    return [
+        f'- Site rule {r["id"]} ("{r["name"]}") matches this alert so far: {r["words"]} {r["cited"]}',
+        f'- The rule asks one question about the video: "{r["look"]}" Cut a clip with get_clip from 20 s before '
+        "first seen to now and ask it with ask_video. If the video answers yes, the rule explains the alert: "
+        "dismiss, and cite the rule and what the video showed. If it answers no, or is not clear, decide as usual.",
+    ]
+
+
 def task_message(candidate: dict, now: str, camera, open_alerts: list[dict], zones: list[str] | None = None) -> str:
     """The task for one alert, built in code. Never includes labels or ground truth."""
     neighbors = list(camera.neighbors)
@@ -346,6 +358,7 @@ def task_message(candidate: dict, now: str, camera, open_alerts: list[dict], zon
         f"- First seen: {_hms(candidate['first_seen'])}",
         f"- Detected at: {_hms(candidate['detected_at'])}",
         *(perception_lines(candidate, zones) if perception else []),
+        *(rule_lines(candidate) if candidate.get("site_rule") else []),
         f"- Site time now: {now}",
         f"- Doors on this camera: {', '.join(camera.doors) or 'none'}",
         f"- Neighbouring cameras: {', '.join(neighbors) or 'none'}",

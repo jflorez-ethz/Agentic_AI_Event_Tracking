@@ -72,3 +72,38 @@ def candidate(camera: str, kind: str, first_seen: str, detected_at: str, n: int 
         c["follow_up_of"] = first_id
     c.update(extra)
     return c
+
+
+# --- rules and records of the demo site ---------------------------------------------------------------------
+HALL_RULE = {"id": "R-001", "name": "Hall: people during a booked event", "status": "active", "then": "explain",
+             "cameras": ["CAM-03"], "kinds": ["after_hours_person", "after_hours_activity"],
+             "evidence": {"roster": True}, "words": "People in the Hall during a booked event are expected.",
+             "source": "user"}
+
+
+def checked(site, **changes) -> dict:
+    """A rule in the loaded form that passed the checks. It starts from the hall rule; pass None to drop a key."""
+    from cctv_playground.site_rules import check_rule, normalise
+    raw = {k: v for k, v in {**HALL_RULE, **changes}.items() if v is not None}
+    assert check_rule(raw, site) == [], check_rule(raw, site)
+    return normalise(raw, site)
+
+
+def other(site, then: str, rid: str, **changes) -> dict:
+    """An always_alert, priority or instruction rule (no evidence, no words unless given)."""
+    return checked(site, **{"id": rid, "then": then, "evidence": None, "words": None, **changes})
+
+
+def demo_records(site):
+    """The demo site's roster and badge log, readable up to the site end."""
+    from cctv_playground.clock import ReplayClock
+    from cctv_playground.context import SiteContext
+    clock = ReplayClock(site.start, site.end)
+    clock.jump(site.end)
+    return SiteContext(site, clock)
+
+
+def rules_for(site, *rules: dict, records=None):
+    from cctv_playground.site_rules import SiteRules
+    return SiteRules({"version": 1, "site": site.name, "rules": list(rules), "wishes": []}, site,
+                     records or demo_records(site))
