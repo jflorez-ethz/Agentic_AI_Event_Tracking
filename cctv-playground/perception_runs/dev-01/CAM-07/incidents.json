@@ -1,0 +1,347 @@
+[
+ {
+  "id": "CAM-07-20180311-0001",
+  "cls": "intrusion",
+  "camera": "CAM-07",
+  "cells": [
+   5
+  ],
+  "opened_us": 740000000,
+  "last_end_us": 760000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 74,
+    "rule": "R1",
+    "start_us": 740000000,
+    "end_us": 750000000,
+    "cells": [
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 750000000,
+     "local_decision_us": 750000000,
+     "incident_us": 750000000
+    },
+    "board": {
+     "path": "data/boards/CAM-07/30933773dbcfbfe3ba86b0e0e11b02c75120fa7c7171b0ad6a1bdc42531dbc97.jpg",
+     "sha256": "30933773dbcfbfe3ba86b0e0e11b02c75120fa7c7171b0ad6a1bdc42531dbc97",
+     "window": 74,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 74,
+    "rule": "R1",
+    "start_us": 740000000,
+    "end_us": 750000000,
+    "cells": [
+     6
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 750000000,
+     "local_decision_us": 750000000,
+     "incident_us": 750000000
+    },
+    "board": {
+     "path": "data/boards/CAM-07/30933773dbcfbfe3ba86b0e0e11b02c75120fa7c7171b0ad6a1bdc42531dbc97.jpg",
+     "sha256": "30933773dbcfbfe3ba86b0e0e11b02c75120fa7c7171b0ad6a1bdc42531dbc97",
+     "window": 74,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 74,
+    "rule": "R1",
+    "start_us": 740000000,
+    "end_us": 750000000,
+    "cells": [
+     9,
+     13
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 750000000,
+     "local_decision_us": 750000000,
+     "incident_us": 750000000
+    },
+    "board": {
+     "path": "data/boards/CAM-07/30933773dbcfbfe3ba86b0e0e11b02c75120fa7c7171b0ad6a1bdc42531dbc97.jpg",
+     "sha256": "30933773dbcfbfe3ba86b0e0e11b02c75120fa7c7171b0ad6a1bdc42531dbc97",
+     "window": 74,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 74,
+    "rule": "R1",
+    "start_us": 740000000,
+    "end_us": 750000000,
+    "cells": [
+     10,
+     14
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 750000000,
+     "local_decision_us": 750000000,
+     "incident_us": 750000000
+    },
+    "board": {
+     "path": "data/boards/CAM-07/30933773dbcfbfe3ba86b0e0e11b02c75120fa7c7171b0ad6a1bdc42531dbc97.jpg",
+     "sha256": "30933773dbcfbfe3ba86b0e0e11b02c75120fa7c7171b0ad6a1bdc42531dbc97",
+     "window": 74,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 75,
+    "rule": "R1",
+    "start_us": 750000000,
+    "end_us": 760000000,
+    "cells": [
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 760000000,
+     "local_decision_us": 760000000,
+     "incident_us": 760000000
+    },
+    "board": {
+     "path": "data/boards/CAM-07/390214732883ccbb80bc8273b5abfddc716731d05137e73eabcd445d48bf8ac5.jpg",
+     "sha256": "390214732883ccbb80bc8273b5abfddc716731d05137e73eabcd445d48bf8ac5",
+     "window": 75,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 75,
+    "rule": "R1",
+    "start_us": 750000000,
+    "end_us": 760000000,
+    "cells": [
+     6
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 760000000,
+     "local_decision_us": 760000000,
+     "incident_us": 760000000
+    },
+    "board": {
+     "path": "data/boards/CAM-07/390214732883ccbb80bc8273b5abfddc716731d05137e73eabcd445d48bf8ac5.jpg",
+     "sha256": "390214732883ccbb80bc8273b5abfddc716731d05137e73eabcd445d48bf8ac5",
+     "window": 75,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 75,
+    "rule": "R1",
+    "start_us": 750000000,
+    "end_us": 760000000,
+    "cells": [
+     9,
+     13
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 760000000,
+     "local_decision_us": 760000000,
+     "incident_us": 760000000
+    },
+    "board": {
+     "path": "data/boards/CAM-07/390214732883ccbb80bc8273b5abfddc716731d05137e73eabcd445d48bf8ac5.jpg",
+     "sha256": "390214732883ccbb80bc8273b5abfddc716731d05137e73eabcd445d48bf8ac5",
+     "window": 75,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 75,
+    "rule": "R1",
+    "start_us": 750000000,
+    "end_us": 760000000,
+    "cells": [
+     10,
+     11,
+     14,
+     15
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 760000000,
+     "local_decision_us": 760000000,
+     "incident_us": 760000000
+    },
+    "board": {
+     "path": "data/boards/CAM-07/390214732883ccbb80bc8273b5abfddc716731d05137e73eabcd445d48bf8ac5.jpg",
+     "sha256": "390214732883ccbb80bc8273b5abfddc716731d05137e73eabcd445d48bf8ac5",
+     "window": 75,
+     "zoom": "Z1"
+    }
+   }
+  ],
+  "pre_alert_at_us": 750000000,
+  "verification": "confirmed",
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   5,
+   6,
+   9,
+   10,
+   11,
+   13,
+   14,
+   15
+  ],
+  "full_frame": false,
+  "source": "rule",
+  "follows": null,
+  "clock": {
+   "window_end_us": 750000000,
+   "local_decision_us": 750000000,
+   "sent_us": 750000000,
+   "response_us": 753030000,
+   "incident_us": 750000000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "pre_alert",
+    "at_us": 750000000,
+    "key": null,
+    "at_wall": "2018-03-11T14:02:30.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 750000000,
+    "key": null,
+    "at_wall": "2018-03-11T14:02:30.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 750000000,
+    "key": null,
+    "at_wall": "2018-03-11T14:02:30.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 750000000,
+    "key": null,
+    "at_wall": "2018-03-11T14:02:30.000"
+   },
+   {
+    "kind": "label",
+    "at_us": 753030000,
+    "key": "CAM-07|dev-01|740000000|v3",
+    "label": "confirmed",
+    "at_wall": "2018-03-11T14:02:33.030"
+   },
+   {
+    "kind": "update",
+    "at_us": 760000000,
+    "key": null,
+    "at_wall": "2018-03-11T14:02:40.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 760000000,
+    "key": null,
+    "at_wall": "2018-03-11T14:02:40.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 760000000,
+    "key": null,
+    "at_wall": "2018-03-11T14:02:40.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 760000000,
+    "key": null,
+    "at_wall": "2018-03-11T14:02:40.000"
+   }
+  ],
+  "answers": [
+   {
+    "key": "CAM-07|dev-01|740000000|v3",
+    "window": 74,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "A person enters the restricted Z1 area visible at t2 and t3.",
+    "summary": "A person is observed entering the restricted stairwell zone Z1.",
+    "sent_us": 750000000,
+    "response_us": 753030000,
+    "board": {
+     "path": "data/boards/CAM-07/30933773dbcfbfe3ba86b0e0e11b02c75120fa7c7171b0ad6a1bdc42531dbc97.jpg",
+     "sha256": "30933773dbcfbfe3ba86b0e0e11b02c75120fa7c7171b0ad6a1bdc42531dbc97",
+     "window": 74,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T14:02:33.030"
+   },
+   {
+    "key": "CAM-07|dev-01|750000000|v3",
+    "window": 75,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "A person wearing a black jacket with a yellow hood is visible inside forbidden zone Z1.",
+    "summary": "An individual is observed passing through forbidden zone Z1 near the exit doorway.",
+    "sent_us": 760000000,
+    "response_us": 767155000,
+    "board": {
+     "path": "data/boards/CAM-07/390214732883ccbb80bc8273b5abfddc716731d05137e73eabcd445d48bf8ac5.jpg",
+     "sha256": "390214732883ccbb80bc8273b5abfddc716731d05137e73eabcd445d48bf8ac5",
+     "window": 75,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T14:02:47.155"
+   }
+  ],
+  "board": {
+   "path": "data/boards/CAM-07/30933773dbcfbfe3ba86b0e0e11b02c75120fa7c7171b0ad6a1bdc42531dbc97.jpg",
+   "sha256": "30933773dbcfbfe3ba86b0e0e11b02c75120fa7c7171b0ad6a1bdc42531dbc97",
+   "window": 74,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 15,
+  "cls_label": "Intrusion en zone interdite",
+  "frame_size": [
+   640,
+   360
+  ],
+  "anchor_box_px": [
+   160,
+   90,
+   640,
+   360
+  ],
+  "object": null,
+  "opened_wall": "2018-03-11T14:02:20.000",
+  "pre_alert_at_wall": "2018-03-11T14:02:30.000",
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": "2018-03-11T14:02:30.000",
+   "local_decision_wall": "2018-03-11T14:02:30.000",
+   "sent_wall": "2018-03-11T14:02:30.000",
+   "response_wall": "2018-03-11T14:02:33.030",
+   "incident_wall": "2018-03-11T14:02:30.000",
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ }
+]

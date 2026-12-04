@@ -1,0 +1,515 @@
+[
+ {
+  "id": "CAM-02-20180311-0001",
+  "cls": "intrusion",
+  "camera": "CAM-02",
+  "cells": [
+   10,
+   15
+  ],
+  "opened_us": 80000000,
+  "last_end_us": 120000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 8,
+    "rule": "R1",
+    "start_us": 80000000,
+    "end_us": 90000000,
+    "cells": [
+     10,
+     15
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 90000000,
+     "local_decision_us": 90000000,
+     "incident_us": 90000000
+    },
+    "board": {
+     "path": "data/boards/CAM-02/1d67dfc81958fd3ce1d2f4dd77ab3683b913aa70bb3bd5ae92af796fb5f1c3b2.jpg",
+     "sha256": "1d67dfc81958fd3ce1d2f4dd77ab3683b913aa70bb3bd5ae92af796fb5f1c3b2",
+     "window": 8,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 9,
+    "rule": "R1",
+    "start_us": 90000000,
+    "end_us": 100000000,
+    "cells": [
+     10,
+     13
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 100000000,
+     "local_decision_us": 100000000,
+     "incident_us": 100000000
+    },
+    "board": {
+     "path": "data/boards/CAM-02/f863d9f381e6cca931a2dd46013c088829caaa95b31488097f5f68311eb0b724.jpg",
+     "sha256": "f863d9f381e6cca931a2dd46013c088829caaa95b31488097f5f68311eb0b724",
+     "window": 9,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 10,
+    "rule": "R1",
+    "start_us": 100000000,
+    "end_us": 110000000,
+    "cells": [
+     13
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 110000000,
+     "local_decision_us": 110000000,
+     "incident_us": 110000000
+    },
+    "board": {
+     "path": "data/boards/CAM-02/ec8c3b0a39df0c3bf426e39efcd6c3cac889317662cbde65be7edd7d65814dd4.jpg",
+     "sha256": "ec8c3b0a39df0c3bf426e39efcd6c3cac889317662cbde65be7edd7d65814dd4",
+     "window": 10,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 11,
+    "rule": "R1",
+    "start_us": 110000000,
+    "end_us": 120000000,
+    "cells": [
+     12,
+     13
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 120000000,
+     "local_decision_us": 120000000,
+     "incident_us": 120000000
+    },
+    "board": {
+     "path": "data/boards/CAM-02/1ecb8d64692cd259134b8a6cb22a8514143e12adabb670d8c3ce191d780c2f04.jpg",
+     "sha256": "1ecb8d64692cd259134b8a6cb22a8514143e12adabb670d8c3ce191d780c2f04",
+     "window": 11,
+     "zoom": "Z1"
+    }
+   }
+  ],
+  "pre_alert_at_us": 90000000,
+  "verification": "not_confirmed",
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   10,
+   12,
+   13,
+   14,
+   15
+  ],
+  "full_frame": false,
+  "source": "rule",
+  "follows": null,
+  "clock": {
+   "window_end_us": 90000000,
+   "local_decision_us": 90000000,
+   "sent_us": 90000000,
+   "response_us": 92364000,
+   "incident_us": 90000000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "pre_alert",
+    "at_us": 90000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:51:30.000"
+   },
+   {
+    "kind": "label",
+    "at_us": 92364000,
+    "key": "CAM-02|dev-01|80000000|v3",
+    "label": "not_confirmed",
+    "at_wall": "2018-03-11T13:51:32.364"
+   },
+   {
+    "kind": "update",
+    "at_us": 100000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:51:40.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 110000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:51:50.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 120000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:00.000"
+   }
+  ],
+  "answers": [
+   {
+    "key": "CAM-02|dev-01|80000000|v3",
+    "window": 8,
+    "verdict": null,
+    "region": null,
+    "reason": null,
+    "summary": " No intruders, fights, fallen individuals, or unattended objects are observed in the area across the three timestamps.",
+    "sent_us": 90000000,
+    "response_us": 92364000,
+    "board": {
+     "path": "data/boards/CAM-02/1d67dfc81958fd3ce1d2f4dd77ab3683b913aa70bb3bd5ae92af796fb5f1c3b2.jpg",
+     "sha256": "1d67dfc81958fd3ce1d2f4dd77ab3683b913aa70bb3bd5ae92af796fb5f1c3b2",
+     "window": 8,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:51:32.364"
+   },
+   {
+    "key": "CAM-02|dev-01|90000000|v3",
+    "window": 9,
+    "verdict": null,
+    "region": null,
+    "reason": null,
+    "summary": "An outdoor parking lot and building campus area is observed with no security incidents detected.",
+    "sent_us": 100000000,
+    "response_us": 102879000,
+    "board": {
+     "path": "data/boards/CAM-02/f863d9f381e6cca931a2dd46013c088829caaa95b31488097f5f68311eb0b724.jpg",
+     "sha256": "f863d9f381e6cca931a2dd46013c088829caaa95b31488097f5f68311eb0b724",
+     "window": 9,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:51:42.879"
+   },
+   {
+    "key": "CAM-02|dev-01|100000000|v3",
+    "window": 10,
+    "verdict": null,
+    "region": null,
+    "reason": null,
+    "summary": "The surveillance video shows a parking lot next to a grassy area and buildings with no suspicious activity detected.",
+    "sent_us": 110000000,
+    "response_us": 113445000,
+    "board": {
+     "path": "data/boards/CAM-02/ec8c3b0a39df0c3bf426e39efcd6c3cac889317662cbde65be7edd7d65814dd4.jpg",
+     "sha256": "ec8c3b0a39df0c3bf426e39efcd6c3cac889317662cbde65be7edd7d65814dd4",
+     "window": 10,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:51:53.445"
+   },
+   {
+    "key": "CAM-02|dev-01|110000000|v3",
+    "window": 11,
+    "verdict": null,
+    "region": null,
+    "reason": null,
+    "summary": " No security violations, fights, collapsed individuals, or unattended items are detected in the monitored scene.",
+    "sent_us": 120000000,
+    "response_us": 124095000,
+    "board": {
+     "path": "data/boards/CAM-02/1ecb8d64692cd259134b8a6cb22a8514143e12adabb670d8c3ce191d780c2f04.jpg",
+     "sha256": "1ecb8d64692cd259134b8a6cb22a8514143e12adabb670d8c3ce191d780c2f04",
+     "window": 11,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:52:04.095"
+   }
+  ],
+  "board": {
+   "path": "data/boards/CAM-02/1d67dfc81958fd3ce1d2f4dd77ab3683b913aa70bb3bd5ae92af796fb5f1c3b2.jpg",
+   "sha256": "1d67dfc81958fd3ce1d2f4dd77ab3683b913aa70bb3bd5ae92af796fb5f1c3b2",
+   "window": 8,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 15,
+  "cls_label": "Intrusion en zone interdite",
+  "frame_size": [
+   640,
+   360
+  ],
+  "anchor_box_px": [
+   0,
+   180,
+   640,
+   360
+  ],
+  "object": null,
+  "opened_wall": "2018-03-11T13:51:20.000",
+  "pre_alert_at_wall": "2018-03-11T13:51:30.000",
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": "2018-03-11T13:51:30.000",
+   "local_decision_wall": "2018-03-11T13:51:30.000",
+   "sent_wall": "2018-03-11T13:51:30.000",
+   "response_wall": "2018-03-11T13:51:32.364",
+   "incident_wall": "2018-03-11T13:51:30.000",
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ },
+ {
+  "id": "CAM-02-20180311-0002",
+  "cls": "intrusion",
+  "camera": "CAM-02",
+  "cells": [
+   10,
+   15
+  ],
+  "opened_us": 270000000,
+  "last_end_us": 300000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 27,
+    "rule": "R1",
+    "start_us": 270000000,
+    "end_us": 280000000,
+    "cells": [
+     10,
+     15
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 280000000,
+     "local_decision_us": 280000000,
+     "incident_us": 280000000
+    },
+    "board": {
+     "path": "data/boards/CAM-02/8e8e53e5f1e6e019b93acd2a0d4eaf3ec190a98c5bab1616f58162b325cf26fe.jpg",
+     "sha256": "8e8e53e5f1e6e019b93acd2a0d4eaf3ec190a98c5bab1616f58162b325cf26fe",
+     "window": 27,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 27,
+    "rule": "R1",
+    "start_us": 270000000,
+    "end_us": 280000000,
+    "cells": [
+     13
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 280000000,
+     "local_decision_us": 280000000,
+     "incident_us": 280000000
+    },
+    "board": {
+     "path": "data/boards/CAM-02/8e8e53e5f1e6e019b93acd2a0d4eaf3ec190a98c5bab1616f58162b325cf26fe.jpg",
+     "sha256": "8e8e53e5f1e6e019b93acd2a0d4eaf3ec190a98c5bab1616f58162b325cf26fe",
+     "window": 27,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 28,
+    "rule": "R1",
+    "start_us": 280000000,
+    "end_us": 290000000,
+    "cells": [
+     13
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 290000000,
+     "local_decision_us": 290000000,
+     "incident_us": 290000000
+    },
+    "board": {
+     "path": "data/boards/CAM-02/1ff97c3ecd7ba880c8bb1efc2603746d9d0a7fe48daf8bc60fb3405962f64b04.jpg",
+     "sha256": "1ff97c3ecd7ba880c8bb1efc2603746d9d0a7fe48daf8bc60fb3405962f64b04",
+     "window": 28,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 29,
+    "rule": "R1",
+    "start_us": 290000000,
+    "end_us": 300000000,
+    "cells": [
+     13
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 300000000,
+     "local_decision_us": 300000000,
+     "incident_us": 300000000
+    },
+    "board": {
+     "path": "data/boards/CAM-02/1a1742f115955588ee81de2b7e030433ed3b0ce0f16bd5f22256a594ed1a7ee2.jpg",
+     "sha256": "1a1742f115955588ee81de2b7e030433ed3b0ce0f16bd5f22256a594ed1a7ee2",
+     "window": 29,
+     "zoom": "Z1"
+    }
+   }
+  ],
+  "pre_alert_at_us": 280000000,
+  "verification": "confirmed",
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   10,
+   12,
+   13,
+   14,
+   15
+  ],
+  "full_frame": false,
+  "source": "rule",
+  "follows": null,
+  "clock": {
+   "window_end_us": 280000000,
+   "local_decision_us": 280000000,
+   "sent_us": 280000000,
+   "response_us": 283235000,
+   "incident_us": 280000000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "pre_alert",
+    "at_us": 280000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:40.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 280000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:40.000"
+   },
+   {
+    "kind": "label",
+    "at_us": 283235000,
+    "key": "CAM-02|dev-01|270000000|v3",
+    "label": "confirmed",
+    "at_wall": "2018-03-11T13:54:43.235"
+   },
+   {
+    "kind": "update",
+    "at_us": 290000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:50.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 300000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:55:00.000"
+   }
+  ],
+  "answers": [
+   {
+    "key": "CAM-02|dev-01|270000000|v3",
+    "window": 27,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "A person is present inside forbidden zone Z1 near the parked vehicles.",
+    "summary": "A person is detected walking in the restricted area of the parking lot.",
+    "sent_us": 280000000,
+    "response_us": 283235000,
+    "board": {
+     "path": "data/boards/CAM-02/8e8e53e5f1e6e019b93acd2a0d4eaf3ec190a98c5bab1616f58162b325cf26fe.jpg",
+     "sha256": "8e8e53e5f1e6e019b93acd2a0d4eaf3ec190a98c5bab1616f58162b325cf26fe",
+     "window": 27,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:54:43.235"
+   },
+   {
+    "key": "CAM-02|dev-01|280000000|v3",
+    "window": 28,
+    "verdict": null,
+    "region": null,
+    "reason": null,
+    "summary": "The scene shows a parking lot and building complex area over three time intervals with normal vehicle movement and no safety or security incidents.",
+    "sent_us": 290000000,
+    "response_us": 292074000,
+    "board": {
+     "path": "data/boards/CAM-02/1ff97c3ecd7ba880c8bb1efc2603746d9d0a7fe48daf8bc60fb3405962f64b04.jpg",
+     "sha256": "1ff97c3ecd7ba880c8bb1efc2603746d9d0a7fe48daf8bc60fb3405962f64b04",
+     "window": 28,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:54:52.074"
+   },
+   {
+    "key": "CAM-02|dev-01|290000000|v3",
+    "window": 29,
+    "verdict": null,
+    "region": null,
+    "reason": null,
+    "summary": "No security violations or abnormal activities are detected in the monitored area.",
+    "sent_us": 300000000,
+    "response_us": 302661000,
+    "board": {
+     "path": "data/boards/CAM-02/1a1742f115955588ee81de2b7e030433ed3b0ce0f16bd5f22256a594ed1a7ee2.jpg",
+     "sha256": "1a1742f115955588ee81de2b7e030433ed3b0ce0f16bd5f22256a594ed1a7ee2",
+     "window": 29,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:55:02.661"
+   }
+  ],
+  "board": {
+   "path": "data/boards/CAM-02/8e8e53e5f1e6e019b93acd2a0d4eaf3ec190a98c5bab1616f58162b325cf26fe.jpg",
+   "sha256": "8e8e53e5f1e6e019b93acd2a0d4eaf3ec190a98c5bab1616f58162b325cf26fe",
+   "window": 27,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 15,
+  "cls_label": "Intrusion en zone interdite",
+  "frame_size": [
+   640,
+   360
+  ],
+  "anchor_box_px": [
+   0,
+   180,
+   640,
+   360
+  ],
+  "object": null,
+  "opened_wall": "2018-03-11T13:54:30.000",
+  "pre_alert_at_wall": "2018-03-11T13:54:40.000",
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": "2018-03-11T13:54:40.000",
+   "local_decision_wall": "2018-03-11T13:54:40.000",
+   "sent_wall": "2018-03-11T13:54:40.000",
+   "response_wall": "2018-03-11T13:54:43.235",
+   "incident_wall": "2018-03-11T13:54:40.000",
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ }
+]

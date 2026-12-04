@@ -1,0 +1,35 @@
+{
+ "degraded": [],
+ "technical": [],
+ "not_judged": [],
+ "not_shown": [],
+ "secondary": [
+  {
+   "kind": "object_hint",
+   "cells": [
+    7,
+    6,
+    10,
+    11
+   ],
+   "t_us": 546555000,
+   "key": "CAM-05|dev-01|530000000|v3",
+   "window": 53,
+   "verdict": "OBJECT_LEFT",
+   "region": "Z1",
+   "reason": "A bag is left unattended on the floor behind the central seating area at t3 as a person walks away.",
+   "summary": "People are sitting and moving around in a waiting room, where a bag is left unattended at t3.",
+   "sent_us": 540000000,
+   "response_us": 546555000,
+   "board": {
+    "path": "data/boards/CAM-05/8eff0abaa062e78771d07aa7a0bd70af83aa27dc2dc200ea8a2dedde7754c39d.jpg",
+    "sha256": "8eff0abaa062e78771d07aa7a0bd70af83aa27dc2dc200ea8a2dedde7754c39d",
+    "window": 53,
+    "zoom": "Z1"
+   },
+   "t_wall": "2018-03-11T13:59:06.555",
+   "sent_wall": "2018-03-11T13:59:00.000",
+   "response_wall": "2018-03-11T13:59:06.555"
+  }
+ ]
+}

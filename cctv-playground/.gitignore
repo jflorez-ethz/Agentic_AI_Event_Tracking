@@ -18,3 +18,6 @@ site_real/
 # perception runs: the images are dataset frames and are never committed (the JSON files next to them are)
 perception_runs/**/*.jpg
 perception_runs/**/object_budget.json
+
+# never-seen replays: imported from the perception evaluation run; the index holds local video paths
+never_seen/
