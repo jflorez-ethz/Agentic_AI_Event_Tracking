@@ -6,6 +6,8 @@
     python evaluate.py --triage agent          # step 5 agent (paid: Claude API, key in .env)
     python evaluate.py --triage agent --repeats 3   # three runs, then verdicts and numbers across them
     python evaluate.py --detector perception --perception-run perception_runs/dev-01   # alerts from perception
+    python evaluate.py --detector perception --perception-run perception_runs/dev-01 --triage agent --repeats 3
+        # the agent three times on the same perception output (perception is not run again)
 
 An in-memory clock jumps straight to each detection time, so a 30-minute site runs in
 seconds. The tools still refuse footage after that moment, so the result is what the
@@ -197,13 +199,19 @@ def print_cards(result: dict) -> None:
 
 
 def run_repeats(index: str, n: int, make_triage: Callable[[int], object], delay_s: float = 10.0,
-                on_run: Callable[[int, dict, object], None] | None = None, keep_run: bool = False) -> dict:
+                on_run: Callable[[int, dict, object], None] | None = None, keep_run: bool = False,
+                perception_run: str | Path | None = None) -> dict:
     """The whole replay n times. make_triage(i) gives run i its own triage function (None: the stub),
-    so per-alert stats never mix. on_run(i, result, triage_fn) is called after each run."""
+    so per-alert stats never mix. on_run(i, result, triage_fn) is called after each run.
+
+    With perception_run, each run reads the same perception output (run_perception): only the triage repeats."""
     runs = []
     for i in range(1, n + 1):
         triage_fn = make_triage(i)
-        result = run(index, delay_s, triage_fn=triage_fn, keep_run=keep_run)
+        if perception_run is not None:
+            result = run_perception(index, perception_run, triage_fn=triage_fn, keep_run=keep_run)
+        else:
+            result = run(index, delay_s, triage_fn=triage_fn, keep_run=keep_run)
         runs.append(result)
         if on_run:
             on_run(i, result, triage_fn)
@@ -224,8 +232,10 @@ def aggregate(runs: list[dict]) -> dict:
     for result in runs:
         for r in result["events"]:
             e = events.setdefault(r["event"], {k: r[k] for k in ("event", "camera", "type", "first_seen", "real")}
-                                  | {"verdicts": [], "correct": 0, "of": 0, "absorbed": 0})
+                                  | {"verdicts": [], "correct": 0, "of": 0, "absorbed": 0,
+                                     "times_to_alert_s": []})
             e["verdicts"].append(r["verdict"])
+            e["times_to_alert_s"].append(r.get("time_to_alert_s") if r.get("reached_a_person", True) else None)
             e["correct"] += r["correct"] is True
             e["of"] += r["correct"] is not None  # an absorbed look-alike is neither right nor wrong
             e["absorbed"] += r["correct"] is None
@@ -241,10 +251,11 @@ def _score(e: dict) -> str:
 def print_aggregate(agg: dict) -> None:
     n = agg["repeats"]
     print(f"Across {n} runs")
-    print(f"{'event':<10} {'type':<20} {'seen':<9} {'real':<6} {'correct':<8} verdicts")
+    print(f"{'event':<10} {'type':<20} {'seen':<9} {'real':<6} {'correct':<8} {'to alert s':<20} verdicts")
     for e in agg["events"]:
+        times = ", ".join("-" if t is None else f"{t:.1f}" for t in e.get("times_to_alert_s", []))
         print(f"{e['event']:<10} {e['type']:<20} {e['first_seen']:<9} {str(e['real']):<6} "
-              f"{_score(e):<8} {', '.join(e['verdicts'])}")
+              f"{_score(e):<8} {times:<20} {', '.join(e['verdicts'])}")
     print()
     print(f"{'':<28} {'mean':>10} {'min':>10} {'max':>10}")
     fmt = lambda v: "-" if v is None else f"{v:g}"  # noqa: E731
@@ -275,6 +286,11 @@ def run_dir_for(now: datetime, repeat: int | None = None) -> Path:
     return ROOT / "runs" / "triage" / name
 
 
+def _tta(row: dict) -> str:
+    t = row.get("time_to_alert_s")
+    return "-" if t is None or not row.get("reached_a_person") else f"{t:.1f}"
+
+
 def _ok(correct) -> str:
     """yes / NO, or - for an absorbed look-alike (counted apart from right and wrong)."""
     return "-" if correct is None else ("yes" if correct else "NO")
@@ -283,15 +299,15 @@ def _ok(correct) -> str:
 def print_table(result: dict, run_dir: Path | None = None) -> None:
     rows = result["events"]
     extra = any("cost_usd" in r for r in rows)
-    head = f"{'event':<10} {'type':<20} {'seen':<9} {'real':<6} {'verdict':<10} {'to person':<10} ok"
+    head = f"{'event':<10} {'type':<20} {'seen':<9} {'real':<6} {'verdict':<10} {'to person':<10} {'to alert s':>10} ok"
     if extra:
         head += f"   {'video':<10} {'cost $':>8} {'agent s':>7} {'req':>4} {'tools':>5} {'err':>4}  overrides"
     print(head)
     for r in rows:
         line = (f"{r['event']:<10} {r['type']:<20} {r['first_seen']:<9} {str(r['real']):<6} "
-                f"{r['verdict']:<10} {str(r['reached_a_person']):<10} {_ok(r['correct'])}")
+                f"{r['verdict']:<10} {str(r['reached_a_person']):<10} {_tta(r):>10} {_ok(r['correct'])}")
         if extra and r.get("cost_usd") is not None:
-            line = f"{line:<76}{r.get('video') or '-':<10} {r['cost_usd']:>8.4f} " \
+            line = f"{line:<87}{r.get('video') or '-':<10} {r['cost_usd']:>8.4f} " \
                    f"{r.get('triage_s') or 0:>7.1f} {r['requests']:>4} {r['tool_calls']:>5} {r['tool_errors']:>4}  " \
                    f"{', '.join(r['overrides']) or '-'}"
         print(line)
@@ -334,8 +350,7 @@ def main() -> None:
     if args.detector == "perception":
         if not args.perception_run:
             raise SystemExit("--detector perception needs --perception-run <folder>")
-        if args.repeats > 1:
-            raise SystemExit("--repeats works with --detector oracle only for now.")
+    if args.detector == "perception" and args.repeats == 1:
         agent = agent_for(None) if args.triage == "agent" else None
         result = run_perception(args.index, args.perception_run, triage_fn=agent, keep_run=args.triage == "agent")
         print_table(result, agent.run_dir if agent else None)
@@ -362,9 +377,13 @@ def main() -> None:
         print(f"=== run {i}/{args.repeats} ===")
         print_table(result, getattr(triage_fn, "run_dir", None))
         print()
+        if perception_run is not None:
+            print_cards(result)
+            print()
 
+    perception_run = args.perception_run if args.detector == "perception" else None
     out = run_repeats(args.index, args.repeats, make_triage, args.delay, on_run=show,
-                      keep_run=args.triage == "agent")
+                      keep_run=args.triage == "agent", perception_run=perception_run)
     print_aggregate(out["aggregate"])
     if args.json:
         Path(args.json).write_text(json.dumps(out, indent=2))

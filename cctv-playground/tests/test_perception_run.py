@@ -147,15 +147,6 @@ def test_main_needs_perception_run(perception_site, monkeypatch):
     assert str(err.value) == "--detector perception needs --perception-run <folder>"
 
 
-def test_repeats_need_oracle(perception_site, monkeypatch):
-    index, run = perception_site
-    monkeypatch.setattr(sys, "argv", ["evaluate.py", "--index", str(index), "--detector", "perception",
-                                      "--perception-run", str(run), "--repeats", "2"])
-    with pytest.raises(SystemExit) as err:
-        evaluate.main()
-    assert str(err.value) == "--repeats works with --detector oracle only for now."
-
-
 def test_main_perception_prints_cards_and_writes_json(perception_site, tmp_path, monkeypatch, capsys):
     index, run = perception_site
     monkeypatch.setattr(sys, "argv", ["evaluate.py", "--index", str(index), "--detector", "perception",
@@ -210,3 +201,82 @@ def test_main_site_profile_must_match_the_site(perception_site, monkeypatch):
     with pytest.raises(SystemExit) as err:
         evaluate.main()
     assert str(err.value).startswith("The site profile names cameras that are not in Perception test site: CAM-01")
+
+
+# --- session 2, item 5: --repeats with perception, time to alert per event ------------------------
+def _hashes(folder: Path) -> dict:
+    import hashlib
+    return {str(p.relative_to(folder)): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(folder.rglob("*")) if p.is_file()}
+
+
+def test_repeats_with_perception_reuse_its_output(perception_site):
+    index, run = perception_site
+    before = _hashes(run)
+    out = evaluate.run_repeats(str(index), 2, lambda i: None, perception_run=run)
+    assert len(out["runs"]) == 2 and out["aggregate"]["repeats"] == 2
+    assert out["runs"][0]["summary"] == out["runs"][1]["summary"]
+    assert set(out["runs"][0]) == {"summary", "events", "cards", "unmatched"}
+    assert _hashes(run) == before
+
+
+class _PerceptionScripted:
+    """An AgentTriage whose perception brain always escalates."""
+
+    def __init__(self, run_dir: Path):
+        self.inner = AgentTriage(run_dir=run_dir, checker_factory=lambda kind, tag: FakeChecker())
+        self.model = scripted(("OUTPUT", {"verdict": "escalate", "priority": "high", "reason": "Checked the records."}))
+        self.stats, self.run_dir, self.model_id = self.inner.stats, run_dir, self.inner.model_id
+
+    def __call__(self, candidate, tools, open_alerts):
+        with self.inner.perception_agent.override(model=self.model):
+            return self.inner(candidate, tools, open_alerts)
+
+
+def test_agent_repeats_with_perception_keep_separate_run_logs(perception_site, tmp_path):
+    index, run = perception_site
+    made = []
+
+    def make_triage(i):
+        made.append(_PerceptionScripted(tmp_path / f"stamp-r{i}"))
+        return made[-1]
+
+    out = evaluate.run_repeats(str(index), 2, make_triage, keep_run=True, perception_run=run)
+    for i, t in enumerate(made, start=1):
+        rows = run_log.read(tmp_path / f"stamp-r{i}" / "run_log.jsonl")
+        assert len(rows) == out["runs"][i - 1]["summary"]["cards"]
+    assert made[0].stats is not made[1].stats and set(made[0].stats) == set(made[1].stats)
+
+
+def test_main_perception_repeats(perception_site, tmp_path, monkeypatch, capsys):
+    index, run = perception_site
+    monkeypatch.setattr(sys, "argv", ["evaluate.py", "--index", str(index), "--detector", "perception",
+                                      "--perception-run", str(run), "--repeats", "2", "--json",
+                                      str(tmp_path / "rep.json")])
+    evaluate.main()
+    printed = capsys.readouterr().out
+    assert set(json.loads((tmp_path / "rep.json").read_text())) == {"runs", "aggregate"}
+    assert "=== run 2/2 ===" in printed and "Across 2 runs" in printed and "Not matched to a label" in printed
+
+
+def test_print_table_shows_time_to_alert(perception_site, capsys):
+    index, run = perception_site
+    result = evaluate.run_perception(str(index), run)
+    evaluate.print_table(result)
+    lines = capsys.readouterr().out.splitlines()
+    assert "to alert s" in lines[0]
+    fight = next(e for e in result["events"] if e["type"] == "fight")
+    line = next(l for l in lines if l.startswith(fight["event"]))
+    assert f"{fight['time_to_alert_s']:.1f}" in line.split()
+
+
+def test_print_aggregate_lists_times(capsys):
+    ev = {"event": "E", "camera": "C", "type": "unattended_object", "first_seen": "13:58:57", "real": True,
+          "verdict": "escalate", "correct": True}
+    runs = [{"summary": {}, "events": [{**ev, "time_to_alert_s": 35.0}]},
+            {"summary": {}, "events": [{**ev, "time_to_alert_s": None, "verdict": "dismiss", "correct": False}]}]
+    agg = evaluate.aggregate(runs)
+    assert agg["events"][0]["times_to_alert_s"] == [35.0, None]
+    evaluate.print_aggregate(agg)
+    out = capsys.readouterr().out
+    assert "to alert s" in out and "35.0, -" in out
