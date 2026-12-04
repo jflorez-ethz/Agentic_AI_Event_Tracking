@@ -333,3 +333,184 @@ def test_describe_is_plain(site):
     always = describe(normalise(rule(then="always_alert", kinds=["after_hours_person", "fight"], evidence=None,
                                      words=None, status="draft"), site))
     assert "Always sends the alert to the guard" in always and "(draft)" in always and "fight" in always
+
+
+# === rules task 2: when a rule matches an alert (design section 3) ==========================================
+from datetime import timedelta  # noqa: E402
+
+from cctv_playground.clock import ReplayClock  # noqa: E402
+from cctv_playground.context import SiteContext  # noqa: E402
+from cctv_playground.site_rules import cite, in_window, match  # noqa: E402
+from rules_helpers import candidate  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def records(site):
+    """The demo site's roster and badge log, readable up to the site end (as a tester reads them)."""
+    clock = ReplayClock(site.start, site.end)
+    clock.jump(site.end)
+    return SiteContext(site, clock)
+
+
+class Records:
+    """Records given by the test. Rows are handed out as the site context hands them out."""
+
+    def __init__(self, site, roster=(), badges=()):
+        self.site, self._roster, self._badges = site, list(roster), list(badges)
+
+    def roster(self, at):
+        return [dict(r) for r in self._roster
+                if self.site.parse_time(r["start"]) <= at <= self.site.parse_time(r["end"])]
+
+    def access_log(self, start, end, door=None):
+        rows = [dict(b) for b in self._badges if start <= self.site.parse_time(b["time"]) <= end]
+        return [b for b in rows if door is None or b["door"].lower() == door.lower()]
+
+
+def full(site, **changes) -> dict:
+    """A normalised rule (every key present), as load_rules gives it."""
+    assert check_rule(rule(**changes), site) == [], check_rule(rule(**changes), site)
+    return normalise(rule(**changes), site)
+
+
+def hall(first_seen: str = "13:50:00", detected_at: str = "13:50:11", **extra) -> dict:
+    return candidate("CAM-03", "after_hours_person", first_seen, detected_at, verification="confirmed", **extra)
+
+
+def at_time(text: str) -> datetime:
+    return datetime.fromisoformat(text)
+
+
+def test_kind_and_place(site, records):
+    assert match(full(site), hall(), site, records) is not None
+    assert match(full(site, kinds=["after_hours_activity"]), hall(), site, records) is None        # another kind
+    assert match(full(site, cameras=["CAM-07"]), hall(), site, records) is None                    # another camera
+    assert match(full(site, cameras=[], areas=["Hall"]), hall(), site, records) is not None       # by its area
+    assert match(full(site, cameras=["CAM-07"], areas=["Hall"]), hall(), site, records) is not None  # either one
+    assert match(full(site, cameras=[], areas=["Lobby"]), hall(), site, records) is None
+
+
+def test_window():
+    sunday = {"days": ["sun"], "from": "13:00", "to": "15:00"}
+    assert in_window(sunday, at_time("2018-03-11T13:00:00"))       # from is inside
+    assert in_window(sunday, at_time("2018-03-11T14:59:59"))
+    assert not in_window(sunday, at_time("2018-03-11T15:00:00"))   # to is outside
+    assert not in_window(sunday, at_time("2018-03-11T12:59:59"))
+    assert not in_window(sunday, at_time("2018-03-12T13:30:00"))   # a Monday
+    assert in_window({"days": [], "from": "13:00", "to": "15:00"}, at_time("2018-03-12T13:30:00"))  # any day
+    whole_day = {"days": ["sun"], "from": "00:00", "to": "24:00"}
+    assert in_window(whole_day, at_time("2018-03-11T23:59:59")) and in_window(whole_day, at_time("2018-03-11T00:00:00"))
+    assert not in_window(whole_day, at_time("2018-03-12T00:00:00"))
+
+
+def test_window_across_midnight_belongs_to_the_day_it_starts():
+    night = {"days": ["sat"], "from": "22:00", "to": "06:00"}
+    assert in_window(night, at_time("2018-03-10T22:00:00"))        # Saturday evening
+    assert in_window(night, at_time("2018-03-11T02:00:00"))        # Sunday 02:00: Saturday's night
+    assert not in_window(night, at_time("2018-03-10T02:00:00"))    # Saturday 02:00: Friday's night
+    assert not in_window(night, at_time("2018-03-11T06:00:00"))    # to is outside
+    assert not in_window(night, at_time("2018-03-11T12:00:00"))
+    assert not in_window(night, at_time("2018-03-11T23:00:00"))    # Sunday evening
+
+
+def test_window_as_a_condition(site, records):
+    sunday = full(site, evidence=None, when={"days": ["sun"], "from": "13:00", "to": "15:00"})
+    found = match(sunday, hall(), site, records)
+    assert found is not None and "Sunday" in found["when"] and "13:50" in found["when"]
+    assert match(full(site, evidence=None, when={"from": "14:00", "to": "15:00"}), hall(), site, records) is None
+    assert match(full(site, evidence=None, when={"days": ["mon"], "from": "13:00", "to": "15:00"}),
+                 hall(), site, records) is None
+
+
+def test_roster(site, records):
+    found = match(full(site), hall(), site, records)
+    assert found["roster"]["who"] == "Hall booking (event of about 20 people)" and found["roster"]["zones"] == "Hall"
+    # the same rule on the stairwell door: the roster has no row for that area
+    stairs = candidate("CAM-07", "after_hours_person", "14:02:20", "14:02:33", verification="confirmed")
+    assert match(full(site, cameras=["CAM-07"]), stairs, site, records) is None
+    # a row that lists several areas covers each of them
+    loop = candidate("CAM-01", "after_hours_person", "13:55:00", "13:55:10")
+    assert match(full(site, cameras=["CAM-01"]), loop, site, records)["roster"]["who"] == "Weekend guard"
+    early = candidate("CAM-01", "after_hours_person", "13:51:10", "13:51:23")
+    assert match(full(site, cameras=["CAM-01"]), early, site, records) is None  # the guard's shift starts at 13:54
+
+
+def test_roster_spelt_another_way_matches_nothing(site):
+    """Review focus 3: roster areas are free text. Another spelling fails silently; the tester warns."""
+    row = {"start": "13:00", "end": "15:00", "who": "Hall booking", "role": "Event booking", "note": ""}
+    for zones, covered in (("Hall", True), (" hall ;Lobby", True), ("Main Hall", False), ("Hallway", False),
+                           ("Halls", False), ("", False)):
+        found = match(full(site), hall(), site, Records(site, roster=[{**row, "zones": zones}]))
+        assert (found is not None) == covered, zones
+
+
+def badge_rule(site, doors=("Hall door",), within_min=10, **changes) -> dict:
+    return full(site, evidence={"badge": {"doors": list(doors), "within_min": within_min}}, **changes)
+
+
+def test_badge(site, records):
+    found = match(badge_rule(site), hall(), site, records)       # badge 13:41:05, first seen 13:50:00
+    assert found["badge"] == {"time": "13:41:05", "door": "Hall door", "badge": "B-1107",
+                              "holder": "Event organiser", "result": "granted"}
+    assert match(badge_rule(site, within_min=5), hall(), site, records) is None
+    assert match(badge_rule(site, within_min=9), hall("13:50:05"), site, records) is not None  # 9 min exactly
+    assert match(badge_rule(site, doors=["Main gate"]), hall(), site, records) is None        # another door
+
+
+def test_badge_must_be_granted_and_the_latest_is_kept(site):
+    def swipe(time: str, result: str = "granted", door: str = "Hall door") -> dict:
+        return {"time": time, "door": door, "badge": f"B-{time[-2:]}", "holder": "Organiser", "result": result}
+
+    denied = Records(site, badges=[swipe("13:45:00", "denied")])
+    assert match(badge_rule(site), hall(), site, denied) is None
+    several = Records(site, badges=[swipe("13:44:01"), swipe("13:48:02"), swipe("13:46:03"),
+                                    swipe("13:49:04", "denied"), swipe("13:49:30", door="Main gate")])
+    assert match(badge_rule(site), hall(), site, several)["badge"]["time"] == "13:48:02"
+    shouted = Records(site, badges=[swipe("13:45:00", " Granted ", door="HALL DOOR")])
+    assert match(badge_rule(site), hall(), site, shouted) is not None
+
+
+def test_badge_after_detection_never_matches(site, records):
+    """Review focus 2: the guard's badge at 13:54:22 cannot explain an alert that was detected at 13:54:21,
+    even when the log is read later (here the clock is at the site end)."""
+    gate = badge_rule(site, doors=["Main gate"], within_min=2, cameras=["CAM-01"])
+    before = candidate("CAM-01", "after_hours_person", "13:54:20", "13:54:21")
+    assert match(gate, before, site, records) is None
+    after = candidate("CAM-01", "after_hours_person", "13:54:20", "13:54:23")
+    assert match(gate, after, site, records)["badge"]["badge"] == "B-0412"
+
+
+def test_person_check(site, records):
+    confirmed = full(site, evidence={"roster": True, "person_check": "confirmed"})
+    assert match(confirmed, hall(), site, records)["person_check"] == "confirmed"
+    unsure = candidate("CAM-03", "after_hours_person", "13:50:00", "13:50:11", verification="not_confirmed")
+    none_yet = candidate("CAM-03", "after_hours_person", "13:50:00", "13:50:11", verification=None)
+    assert match(confirmed, unsure, site, records) is None and match(confirmed, none_yet, site, records) is None
+    assert match(full(site), none_yet, site, records)["person_check"] is None  # not asked for: not checked
+
+
+def test_all_conditions_must_hold_and_the_evidence_is_kept(site, records):
+    everything = full(site, when={"days": ["sun"], "from": "13:00", "to": "15:00"},
+                      evidence={"roster": True, "badge": {"doors": ["Hall door"], "within_min": 10},
+                                "person_check": "confirmed"})
+    found = match(everything, hall(), site, records)
+    assert set(found) == {"when", "roster", "badge", "person_check"} and all(found.values())
+    json.dumps(found)  # plain data: it is stored with the alert
+    text = cite(found)
+    for part in ("Hall booking (event of about 20 people)", "13:00 to 15:00", "B-1107", "Hall door", "13:41:05",
+                 "Sunday", "confirmed"):
+        assert part in text, part
+    assert "{" not in text and "None" not in text
+    # 13:54:20: the badge is now 13 minutes old, so one condition fails and the rule does not match
+    assert match(everything, hall("13:54:20", "13:54:31"), site, records) is None
+
+
+def test_cited_records_lose_gender_words(site):
+    row = {"start": "13:00", "end": "15:00", "who": "Cleaning lady", "role": "Cleaning", "zones": "Hall", "note": ""}
+    found = match(full(site), hall(), site, Records(site, roster=[row]))
+    assert "Cleaning person" in cite(found) and "lady" not in cite(found)
+
+
+def test_a_camera_the_site_does_not_have_matches_nothing(site, records):
+    stray = {**hall(), "camera_id": "CAM-99"}
+    assert match(full(site), stray, site, records) is None

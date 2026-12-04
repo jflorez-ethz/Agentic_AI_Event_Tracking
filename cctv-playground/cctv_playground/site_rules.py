@@ -16,6 +16,7 @@ Nothing in this module calls a model or reads a video.
 from __future__ import annotations
 
 import re
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import yaml
@@ -23,7 +24,7 @@ import yaml
 from .linking import CARD_TITLES
 from .routes import PRIORITY_FLOOR, RANK
 from .site import Site
-from .wording import GENDER_AGE_WORDS
+from .wording import GENDER_AGE_WORDS, neutral
 
 THEN = ("explain", "always_alert", "priority", "instruction")
 STATUS = ("draft", "active", "off")
@@ -396,6 +397,104 @@ def next_id(data: dict) -> str:
     return f"R-{max(numbers, default=0) + 1:03d}"
 
 
+# --- when a rule matches an alert (design section 3) ------------------------------------------------------
+def _minutes(clock: str) -> int:
+    return int(clock[:2]) * 60 + int(clock[3:5])
+
+
+def in_window(when: dict, t: datetime) -> bool:
+    """Whether t is inside the window, on one of its days. `from` is inside, `to` is outside. A window whose
+    end is before its start crosses midnight and belongs to the day it starts on."""
+    start, end = _minutes(when["from"]), _minutes(when["to"])
+    now = t.hour * 60 + t.minute + (t.second + t.microsecond / 1_000_000) / 60
+    day = t
+    if start < end:
+        inside = start <= now < end
+    elif now >= start:
+        inside = True
+    else:
+        inside, day = now < end, t - timedelta(days=1)  # the part after midnight: the window began the day before
+    days = when.get("days") or []
+    return inside and (not days or DAYS[day.weekday()] in days)
+
+
+def _window_words(when: dict) -> str:
+    days = _listed([DAY_WORDS[d] for d in when.get("days") or []])
+    return f"{'on ' + days + ', ' if days else ''}from {when['from']} to {when['to']}"
+
+
+def match(rule: dict, candidate: dict, site: Site, records) -> dict | None:
+    """The records that make this rule match this candidate (a first candidate or a follow-up), or None.
+
+    Every condition of the rule must hold. The rule's status is not looked at: the caller decides which rules
+    count. `records` is the site context: roster(at) and access_log(start, end, door=None).
+    Returns {"when", "roster", "badge", "person_check"}: what matched, None for a condition the rule does not
+    have. The roster row and the badge row are kept, so the card can cite them."""
+    if candidate.get("kind") not in rule["kinds"]:
+        return None
+    try:
+        camera = site.camera(candidate["camera_id"])
+    except (KeyError, ValueError):
+        return None  # a camera the site does not have: no rule can place it
+    cameras = [c.lower() for c in rule["cameras"]]
+    areas = [a.lower() for a in rule["areas"]]
+    if camera.id.lower() not in cameras and camera.zone.lower() not in areas:
+        return None
+
+    first_seen = datetime.fromisoformat(candidate["first_seen"])
+    out = {"when": None, "roster": None, "badge": None, "person_check": None}
+
+    when = rule.get("when")
+    if when:
+        if not in_window(when, first_seen):
+            return None
+        out["when"] = f"first seen {first_seen:%A %H:%M:%S}, inside the window {_window_words(when)}"
+
+    evidence = rule.get("evidence") or {}
+    if evidence.get("roster"):
+        area = camera.zone.strip().lower()
+        rows = [r for r in records.roster(first_seen)
+                if area and area in [z.strip().lower() for z in str(r.get("zones", "")).split(";")]]
+        if not rows:
+            return None
+        out["roster"] = dict(rows[0])
+
+    badge = evidence.get("badge")
+    if badge:
+        detected = datetime.fromisoformat(candidate["detected_at"])
+        doors = [d.lower() for d in badge["doors"]]
+        rows = [r for r in records.access_log(first_seen - timedelta(minutes=badge["within_min"]), detected)
+                if str(r.get("door", "")).strip().lower() in doors
+                and str(r.get("result", "")).strip().lower() == "granted"]
+        if not rows:
+            return None
+        out["badge"] = dict(max(rows, key=lambda r: site.parse_time(r["time"])))
+
+    check = evidence.get("person_check")
+    if check:
+        if (candidate.get("perception") or {}).get("verification") != check:
+            return None
+        out["person_check"] = check
+    return out
+
+
+def cite(evidence: dict) -> str:
+    """The records that matched, in plain words, for the card. Gender words are replaced, as everywhere."""
+    parts = []
+    roster, badge = evidence.get("roster"), evidence.get("badge")
+    if roster:
+        parts.append(f"Roster: {roster.get('who', 'entry')}, {roster.get('role', '')}, {roster.get('start')} to "
+                     f"{roster.get('end')}, for {roster.get('zones')}.")
+    if badge:
+        parts.append(f"Badge: {badge.get('badge')} ({badge.get('holder', 'unknown')}) at {badge.get('door')}, "
+                     f"{badge.get('time')}, {str(badge.get('result', '')).strip().lower()}.")
+    if evidence.get("when"):
+        parts.append(f"Time: {evidence['when']}.")
+    if evidence.get("person_check"):
+        parts.append(f"Perception's person check: {evidence['person_check'].replace('_', ' ')}.")
+    return neutral(" ".join(parts))
+
+
 # --- plain words ----------------------------------------------------------------------------------------
 def _listed(words: list[str]) -> str:
     return ", ".join(words[:-1]) + (" and " if len(words) > 1 else "") + words[-1] if words else ""
@@ -406,8 +505,7 @@ def conditions(rule: dict) -> list[str]:
     out = []
     when, evidence = rule.get("when"), rule.get("evidence") or {}
     if when:
-        days = _listed([DAY_WORDS[d] for d in when.get("days") or []])
-        out.append(f"{'on ' + days + ', ' if days else ''}from {when['from']} to {when['to']}")
+        out.append(_window_words(when))
     if evidence.get("roster"):
         out.append("the roster lists the camera's area at that time")
     badge = evidence.get("badge")
