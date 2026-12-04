@@ -1,111 +1,111 @@
-# Évaluation générale de la version 1 : résultats
+# General evaluation of version 1: results
 
-3 décembre 2026. Système gelé `v1-gel` (commit `83f835a`), envoi lancé par Christian, résultats calculés sur ce même commit (`047d548`). Rien n'a été changé dans le système après lecture des résultats.
-Sources : `general_eval_report.md`, `general_eval_results.json` ; analyse des échecs : `general_eval_analysis.json` (`general_eval_analysis.py`, aucun appel). Critères fixés d'avance : ARCHITECTURE.md 15.6 et 15.7.
+3 December 2026. Frozen system `v1-gel` (commit `83f835a`). Christian ran the send; results were computed on the same commit (`047d548`). Nothing in the system was changed after reading the results.
+Sources: `general_eval_report.md`, `general_eval_results.json`. Failure analysis: `general_eval_analysis.json` (`general_eval_analysis.py`, no model call). Criteria fixed in advance: ARCHITECTURE.md 15.6 and 15.7. French version: `GENERAL_EVAL_RESULTS.fr.md`.
 
-## Résumé
+## Summary
 
-1. **Personne au sol : réussite.** 58 sur 60 signalées dans le délai (96,7 %, intervalle 91,7–100 %), en 6,5 s en médiane, sur des caméras jamais vues.
-2. **Bagarre : échec.** 43 sur 60 (71,7 %, intervalle 60–83 %). Surtout parce que Gemini voit « une personne au sol » au lieu d'une bagarre, ou parce que la bagarre se passe entre les trois instants de la planche.
-3. **Coût sur caméra calme : réussite.** 0,63 $ par caméra-heure en 2027, relecture comprise, contre 1,56 $ pour un opérateur. Fausses alertes : 0,93 par heure, verdict indéterminé (seuil : 2).
-4. **Non évalués :** objet abandonné (1 seul cas) et intrusion (démo seulement). Caméra chargée : une seule (G424), donc indéterminé.
-5. **Technique solide :** 1 230 appels, 1,91 $ dépensés, 0 plantage, 3 réponses sur 1 230 au-delà de 15 s.
+1. **Person down: success.** 58 of 60 flagged within the deadline (96.7 %, interval 91.7–100 %), with a median delay of 6.5 s, on cameras the system had never seen.
+2. **Fight: failure.** 43 of 60 (71.7 %, interval 60–83 %). Mostly because Gemini reports "a person on the ground" instead of a fight, or because the fight happens between the three instants shown on the board.
+3. **Cost on quiet cameras: success.** 0.63 USD per camera-hour at 2027 prices, review included, against 1.56 USD for an operator. False alerts: 0.93 per hour, undetermined (threshold: 2).
+4. **Not evaluated:** abandoned object (only 1 case) and intrusion (demo only). Busy camera: only one (G424), so undetermined.
+5. **Solid technically:** 1,230 calls, 1.91 USD spent, 0 crashes, 3 answers out of 1,230 over 15 s.
 
-## 1. Verdicts par classe et par source
+## 1. Verdicts by class and by source
 
-Rappel = part des événements signalés dans le délai de leur classe (bagarre 30 s, personne au sol 60 s). Le délai est compté du début annoté de l'événement jusqu'à l'arrivée de l'incident dans le registre (réponse de Gemini comprise, affichage non compris).
+Recall = share of events flagged within the deadline of their class (fight 30 s, person down 60 s). The delay runs from the annotated start of the event to the incident reaching the registry (Gemini's answer included, display not included).
 
-| Classe | Source | Événements | Signalés à temps | Part | Intervalle 95 % | Délai médian | Pire délai | Verdict |
+| Class | Source | Events | Flagged in time | Share | 95 % interval | Median delay | Worst delay | Verdict |
 |---|---|---:|---:|---:|---|---:|---:|---|
-| **Personne au sol** | toutes | 60 | 58 | 96,7 % | 91,7–100 % | 6,5 s | 12,4 s | **réussite** |
-| | Le2i | 49 | 48 | 98,0 % | 93,9–100 % | 6,2 s | 11,6 s | |
-| | CHAD | 11 | 10 | 90,9 % | 72,7–100 % | 7,4 s | 12,4 s | |
-| | UCF-Crime (hors quota, à part) | 36 | 28 | 77,8 % | — | — | — | non compté |
-| **Bagarre** | toutes | 60 | 43 | 71,7 % | 60,0–83,3 % | 12,3 s | 28,4 s | **échec** |
-| | UCF-Crime Fighting | 24 | 18 | 75,0 % | 58,3–91,7 % | 9,1 s | 23,3 s | |
-| | UCF-Crime Assault | 24 | 18 | 75,0 % | 58,3–91,7 % | 14,1 s | 28,4 s | |
-| | CHAD | 12 | 7 | 58,3 % | 33,3–83,3 % | 12,5 s | 15,2 s | |
-| Objet abandonné | ABODA | 1 | 0 | — | — | — | — | non évalué (moins de 5 cas) |
-| Intrusion | — | — | — | — | — | — | — | non évaluée (démo G509 seulement) |
-| Incendie | — | — | — | — | — | — | — | non couvert |
+| **Person down** | all | 60 | 58 | 96.7 % | 91.7–100 % | 6.5 s | 12.4 s | **success** |
+| | Le2i | 49 | 48 | 98.0 % | 93.9–100 % | 6.2 s | 11.6 s | |
+| | CHAD | 11 | 10 | 90.9 % | 72.7–100 % | 7.4 s | 12.4 s | |
+| | UCF-Crime (outside quota, reported apart) | 36 | 28 | 77.8 % | — | — | — | not counted |
+| **Fight** | all | 60 | 43 | 71.7 % | 60.0–83.3 % | 12.3 s | 28.4 s | **failure** |
+| | UCF-Crime Fighting | 24 | 18 | 75.0 % | 58.3–91.7 % | 9.1 s | 23.3 s | |
+| | UCF-Crime Assault | 24 | 18 | 75.0 % | 58.3–91.7 % | 14.1 s | 28.4 s | |
+| | CHAD | 12 | 7 | 58.3 % | 33.3–83.3 % | 12.5 s | 15.2 s | |
+| Abandoned object | ABODA | 1 | 0 | — | — | — | — | not evaluated (fewer than 5 cases) |
+| Intrusion | — | — | — | — | — | — | — | not evaluated (G509 demo only) |
+| Fire | — | — | — | — | — | — | — | not covered |
 
-Règle de verdict (15.7) : réussite si la part atteint 90 % et la borne basse 75 % ; échec si la borne haute est sous 90 % ; sinon indéterminé.
+Verdict rule (15.7): success if the share reaches 90 % and the lower bound 75 %; failure if the upper bound is below 90 %; otherwise undetermined.
 
-## 2. Fausses alertes et coût (base normale)
+## 2. False alerts and cost (normal base)
 
-Vidéos sans incident, de bout en bout. Coût : jetons réellement facturés. La relecture compte 20 s d'opérateur par alerte, à 25 $ de l'heure.
+Videos without incidents, end to end. Cost: tokens actually billed. Review counts 20 s of operator time per alert, at 25 USD per hour.
 
-| Strate | Durée | Fausses alertes | Par heure | Verdict (≤ 2/h) | Coût 2026 | Coût 2027 sans relecture | Coût 2027 avec relecture | Verdict (< 1,56 $/h) |
+| Stratum | Duration | False alerts | Per hour | Verdict (≤ 2/h) | Cost 2026 | Cost 2027 without review | Cost 2027 with review | Verdict (< 1.56 USD/h) |
 |---|---:|---:|---:|---|---:|---:|---:|---|
-| Calme : MEVA G300, G328, G331, G638, G326 ; UCF normales ; CHAD normales | 2,15 h | 2 | 0,93 (0–2,64) | indéterminé | 0,25 $/h | 0,50 $/h | **0,63 $/h** (0,43–1,01) | **réussite** |
-| Chargée : MEVA G424 | 0,33 h | 1 | 3,0 | indéterminé (une caméra) | 0,50 $/h | 1,00 $/h | 1,41 $/h | indéterminé |
+| Quiet: MEVA G300, G328, G331, G638, G326; UCF normal videos; CHAD normal videos | 2.15 h | 2 | 0.93 (0–2.64) | undetermined | 0.25 USD/h | 0.50 USD/h | **0.63 USD/h** (0.43–1.01) | **success** |
+| Busy: MEVA G424 | 0.33 h | 1 | 3.0 | undetermined (one camera) | 0.50 USD/h | 1.00 USD/h | 1.41 USD/h | undetermined |
 
-Les 3 fausses alertes : une « bagarre » sur G300 (deux personnes derrière des branches), une « bagarre » sur G424 (deux personnes près d'une voiture) et une « personne au sol » dans une vidéo normale UCF. Elles n'ont pas été revues à l'œil.
+The 3 false alerts: a "fight" on G300 (two people behind branches), a "fight" on G424 (two people near a car) and a "person down" in a normal UCF video. They were not reviewed by eye.
 
-**Dépense réelle :** 1,91 $ pour 1 230 appels (0,0016 $ par appel), pour 6,99 $ garantis et un plafond de 12 $. Le pilote avait coûté 0,23 $.
+**Actual spend:** 1.91 USD for 1,230 calls (0.0016 USD per call), against 6.99 USD guaranteed and a 12 USD ceiling. The pilot cost 0.23 USD.
 
-**Technique :** 1 229 réponses valides. Une réponse est coupée : la réflexion a épuisé le plafond de 1 024 jetons de sortie (G331). 3 réponses sont arrivées au-delà de 15 s (G424, de 15,5 à 26,5 s). 4 fenêtres non jugées, 0 plantage. Délais de réponse : médiane 3,1 s, p99 7,1 s.
+**Technical:** 1,229 valid answers. One answer was cut off: Gemini's reasoning used up the 1,024-token output cap (G331). 3 answers arrived after 15 s (G424, from 15.5 to 26.5 s). 4 windows not judged, 0 crashes. Response time: median 3.1 s, p99 7.1 s.
 
-## 3. Pourquoi 17 bagarres ont été ratées
+## 3. Why 17 fights were missed
 
-Planches et réponses de Gemini vues une par une. Aucune correction n'est faite sur la version 1.
+Boards and Gemini answers were checked one by one. No fix is made to version 1.
 
-| Cause | Nombre | Vidéos | Ce qu'on voit |
+| Cause | Count | Videos | What the board shows |
 |---|---:|---|---|
-| **Classée PERSON_DOWN au lieu de FIGHT** | 6 | Fighting031, Assault028, Assault038 ; Fighting019, Assault007, Assault027 | Gemini décrit la victime au sol, pas les coups. Une alerte « personne au sol » part à temps au bon endroit. Dans les trois derniers cas, FIGHT arrive aussi, mais après 30 s. |
-| **Alerte trop tardive** | 3 | Fighting015 (+4,0 s), Fighting035 (+3,0 s), Assault004 (+1,5 s) | La bagarre est reconnue dans la fenêtre suivante, quelques secondes après la limite de 30 s. Les débuts annotés par IA sont précis à ±4 s environ. |
-| **Visible mais pas reconnue : l'action tombe entre les 3 instants de la planche** | 6 | CHAD 1_083_1, 4_099_1, 2_077_1, 1_081_1, 3_096_1 ; UCF Fighting012 | Les bagarres CHAD sont jouées et durent 3 à 7 s : la planche montre l'avant ou l'après (des gens qui courent, deux personnes proches). Fighting012 est filmée derrière une porte vitrée. |
-| **Trop petite ou trop sombre** | 1 | Assault017 | Nuit, noir et blanc, silhouettes de quelques pixels. |
-| **Hors des fenêtres envoyées par V3** | 0 | — | Le filtre local n'a fermé aucune fenêtre de bagarre. |
-| **Autre : erreur de notre outil de découpe** | 1 | Fighting024 | La découpe dure 5 s au lieu de 120 s (flux vidéo source mal formé) : le système n'a jamais vu la bagarre annotée. |
+| **Classified PERSON_DOWN instead of FIGHT** | 6 | Fighting031, Assault028, Assault038; Fighting019, Assault007, Assault027 | Gemini describes the victim on the ground, not the blows. A "person down" alert is raised in time at the right place. In the last three, FIGHT also comes, but after 30 s. |
+| **Alert too late** | 3 | Fighting015 (+4.0 s), Fighting035 (+3.0 s), Assault004 (+1.5 s) | The fight is recognised in the next window, a few seconds past the 30 s limit. Fight starts annotated by AI are accurate to about ±4 s. |
+| **Visible but not recognised: the action falls between the 3 instants of the board** | 6 | CHAD 1_083_1, 4_099_1, 2_077_1, 1_081_1, 3_096_1; UCF Fighting012 | The CHAD fights are staged and last 3 to 7 s: the board shows the before or the after (people running, two people standing close). Fighting012 is filmed through a glass door. |
+| **Too small or too dark** | 1 | Assault017 | Night, black and white, figures a few pixels tall. |
+| **Outside the windows sent by V3** | 0 | — | The local filter closed no fight window. |
+| **Other: error in our cutting tool** | 1 | Fighting024 | The cut lasts 5 s instead of 120 s (malformed source video stream): the system never saw the annotated fight. |
 
-**À titre d'information (le verdict reste « échec ») :**
-- sans l'erreur de découpe : 43 sur 59 (72,9 %) ;
-- en comptant toute alerte, quelle que soit sa classe, partie dans le délai : 49 sur 60 (81,7 %).
+**For information (the verdict stays "failure"):**
+- without the cutting error: 43 of 59 (72.9 %);
+- counting any alert raised in time, whatever its class: 49 of 60 (81.7 %).
 
-Ces deux chiffres restent sous 90 %.
+Both figures remain below 90 %.
 
-**Les 2 chutes ratées :**
-- **Le2i Coffee_room_02, video (50)** : l'annotation d'origine dit « chute de l'image 1 à l'image 1 », une chute de durée nulle. Sur les planches vues, la personne reste debout, et Gemini l'a décrite debout sur les 6 fenêtres. C'est très probablement une vidéo sans chute mal annotée. La même annotation sur video (52) recouvre une vraie chute, que le système a signalée. Sans ce cas : 58 sur 59.
-- **CHAD 2_071_1** : la personne au sol n'apparaît sur aucune image de la planche. Les zooms suivent une voiture qui passe ; la personne est peut-être cachée derrière les voitures garées. La classe de ce segment vient de l'annotation par IA.
+**The 2 missed falls:**
+- **Le2i Coffee_room_02, video (50)**: the original annotation says "fall from frame 1 to frame 1", a fall of zero length. On the boards checked, the person stays standing, and Gemini described them standing in all 6 windows. Most likely a video without a fall, wrongly annotated. The same annotation on video (52) does cover a real fall, which the system flagged. Without this case: 58 of 59.
+- **CHAD 2_071_1**: the person on the ground does not appear in any image of the board. The zooms follow a passing car; the person may be hidden behind the parked cars. The class of this segment comes from the AI annotation.
 
-## 4. Les 136 incidents sans événement correspondant
+## 4. The 136 incidents that match no event
 
-Sur les découpes du rappel, 136 incidents ne correspondent à aucun événement de la vérité. Ils ne comptent pas dans les fausses alertes, qui se mesurent sur la base normale. Classement automatique des 136, puis contrôle à l'œil d'un échantillon de 30 tiré avec la graine 20261208 :
+On the recall cuts, 136 incidents match no event of the ground truth. They do not count as false alerts, which are measured on the normal base. All 136 were sorted automatically; a sample of 30, drawn with seed 20261208, was checked by eye:
 
-| Catégorie | Les 136 | Échantillon de 30 |
+| Category | All 136 | Sample of 30 |
 |---|---:|---:|
-| Doublon zoom et image entière (V) : le même constat sur les deux | 112 | 22 |
-| Même événement signalé une seconde fois (autre ancre, ou après une pause de 60 s) | 9 | 2 |
-| Vrai événement annoté, mais d'une autre classe ou hors quota (par exemple une chute pendant une bagarre) | 11 | 5 |
-| Aucun événement annoté à cet endroit | 4 | 1 |
+| Zoom and whole-image (V) duplicate: the same finding on both | 112 | 22 |
+| Same event flagged a second time (other anchor, or after a 60 s pause) | 9 | 2 |
+| Real annotated event, but of another class or outside the quota (for example a fall during a fight) | 11 | 5 |
+| No annotated event at this place | 4 | 1 |
 
-Les 6 incidents qui ne recouvrent aucun événement annoté (les 4 ci-dessus et une paire zoom/V), vus à l'œil :
-- 3 sont des événements réels non annotés : une vraie bagarre dans la découpe erronée de Fighting024, et deux personnes encore au sol après la bagarre (Fighting019, Fighting031) ;
-- 2 sont ambigus : une paire zoom/V dans Fighting046, une agitation dans la fumée après l'attaque ;
-- 1 est une vraie fausse alerte : Fighting040.
+The 6 incidents that overlap no annotated event (the 4 above and one zoom/V pair), checked by eye:
+- 3 are real events that were not annotated: a real fight in the faulty Fighting024 cut, and two people still on the ground after the fight (Fighting019, Fighting031);
+- 2 are ambiguous: a zoom/V pair in Fighting046, commotion in the smoke after the attack;
+- 1 is a true false alert: Fighting040.
 
-S'y ajoute un cas de la troisième catégorie : dans ABODA video5, un geste entre deux personnes a été pris pour une bagarre.
+One case from the third category adds to these: in ABODA video5, a gesture between two people was taken for a fight.
 
-**Bilan :** 97 à 98,5 % de ces incidents portent sur une scène réelle. Seuls 2 à 4 sur 136 (1,5 à 3 %) sont de vraies fausses alertes. Dans l'échantillon, 29 sur 30 portent sur un vrai événement.
+**Bottom line:** 97 to 98.5 % of these incidents concern a real scene. Only 2 to 4 of 136 (1.5 to 3 %) are true false alerts. In the sample, 29 of 30 concern a real event.
 
-**Charge pour l'opérateur.** Sur les 2,0 h de découpes, 265 alertes sont parties pour 168 événements annotés, soit 1,6 fiche par événement. Les 136 fiches en trop représentent environ 45 minutes de relecture à 20 s chacune, soit environ 16 s de plus par vrai événement. Les doublons zoom/V en font 82 %. Sur la base normale, aucun doublon n'est apparu : le compte des fausses alertes n'en est pas gonflé.
+**Operator load.** Over the 2.0 h of cuts, 265 alerts were raised for 168 annotated events, i.e. 1.6 cards per event. The 136 extra cards represent about 45 minutes of review at 20 s each, i.e. about 16 s more per real event. Zoom/V duplicates make up 82 % of them. On the normal base, no duplicate appeared: the false alert count is not inflated by them.
 
-## 5. Limites, dites honnêtement
+## 5. Limitations, stated honestly
 
-- **La version 1 ne cherche que 4 types d'incidents** : intrusion, personne au sol, bagarre, objet abandonné. Incendie, vol, vandalisme, arme, accident et les autres ne sont pas couverts. Les ajouter est une version 2, à évaluer sur les catégories UCF-Crime correspondantes, encore jamais utilisées.
-- **Le2i ne mesure que le jugement de Gemini.** Les clips durent environ 12 s, la chute est jouée face à la caméra, et presque toutes les fenêtres sont envoyées. Le filtre local et le réalisme n'y sont pas éprouvés.
-- **Objet abandonné et intrusion ne sont pas évalués** : un seul objet éligible dans ABODA ; l'intrusion n'est montrée qu'en démo, sur G509.
-- **Doublons d'incidents zoom et image entière** : conformes aux règles écrites (ARCHITECTURE.md 5.1), gardés au gel. Ils augmentent la charge de relecture (section 4).
-- **Annotations complétées par Claude**, qui a aussi aidé à concevoir le système. Elles ont été contrôlées par Christian sur 10 vidéos, 9 d'accord. Les débuts de bagarre UCF sont précis à ±4 s environ.
-- **Jeux publics peut-être vus par Gemini à l'entraînement** (UCF-Crime, Le2i, CHAD, ABODA, MEVA) : aucune source n'est certainement inconnue du modèle.
-- **Une seule caméra chargée (G424)** : 20 minutes, une alerte, pas d'intervalle. Le coût et les fausses alertes sur caméra chargée restent indéterminés.
-- **Erreurs de notre côté**, sans effet sur les verdicts : une découpe erronée (Fighting024) et une annotation Le2i douteuse (video 50).
-- **Délai mesuré jusqu'au registre, pas jusqu'à l'écran** : l'écran opérateur n'existe pas encore.
+- **Version 1 only looks for 4 incident types**: intrusion, person down, fight, abandoned object. Fire, theft, vandalism, weapons, accidents and the rest are not covered. Adding them is a version 2, to be evaluated on the matching UCF-Crime categories, never used so far.
+- **Le2i only measures Gemini's judgement.** The clips last about 12 s, the fall is staged in front of the camera, and almost every window is sent. Neither the local filter nor realism is tested there.
+- **Abandoned object and intrusion are not evaluated**: only one eligible object in ABODA; intrusion is shown only in the G509 demo.
+- **Zoom and whole-image duplicate incidents**: they follow the written rules (ARCHITECTURE.md 5.1) and were kept at the freeze. They add to the review load (section 4).
+- **Annotations completed by Claude**, which also helped design the system. Christian checked them on 10 videos and agreed on 9. UCF fight starts are accurate to about ±4 s.
+- **Public datasets possibly seen by Gemini during training** (UCF-Crime, Le2i, CHAD, ABODA, MEVA): no source is certainly unknown to the model.
+- **Only one busy camera (G424)**: 20 minutes, one alert, no interval. Cost and false alerts on busy cameras remain undetermined.
+- **Errors on our side**, with no effect on the verdicts: one faulty cut (Fighting024) and one doubtful Le2i annotation (video 50).
+- **Delay measured to the registry, not to the screen**: the operator screen does not exist yet.
 
-## 6. Phrases prêtes pour la vidéo
+## 6. Lines ready for the video
 
-1. « Sur 60 chutes filmées par des caméras que le système n'avait jamais vues, il en a signalé 58 dans la minute, en 6 secondes en médiane. »
-2. « Sur une caméra calme, il coûterait environ 63 centimes de l'heure en 2027, relecture comprise, contre 1,56 dollar pour un opérateur. »
-3. « Les bagarres, en revanche, échouent : 43 sur 60. Souvent, le modèle voit la victime au sol plutôt que les coups, ou la bagarre se joue entre les trois images qu'il regarde. »
-4. « Nous avons écrit nos critères avant de voir les résultats, et nous publions cet échec comme la réussite. »
+1. "Out of 60 falls filmed by cameras the system had never seen, it flagged 58 within a minute, in 6 seconds at the median."
+2. "On a quiet camera, it would cost about 63 cents an hour in 2027, review included, against 1.56 dollars for a human operator."
+3. "Fights, on the other hand, fail: 43 out of 60. Often the model sees the victim on the ground rather than the blows, or the fight happens between the three frames it looks at."
+4. "We wrote our criteria before seeing the results, and we report this failure just as we report the success."

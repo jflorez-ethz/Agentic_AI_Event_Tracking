@@ -598,7 +598,7 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, sections 11, 13 et
 | `truth/ai_annotations.json`, `truth/chad_ai_classes.csv` | Annotations faites par IA (UCF-Crime d'entraînement, ABODA ; classe des segments CHAD), figées |
 | `truth/controle_ia.csv` | 10 vidéos annotées par IA, tirées pour le contrôle à l'œil de Christian |
 | `pilot/`, `gemini_pilot.json`, `gemini_pilot_report.md`, `gemini_pilot_incidents.json` | Pilote réel du 3 décembre : manifeste, réponses et journaux des appels (aucune image), rapport technique, incidents rejoués |
-| `GENERAL_EVAL_RESULTS.md` | **Résultats de l'évaluation générale pour l'équipe** : résumé, verdicts, coût, analyse des échecs, limites, phrases pour la vidéo |
+| `GENERAL_EVAL_RESULTS.md` (anglais), `GENERAL_EVAL_RESULTS.fr.md` (français) | **Résultats de l'évaluation générale pour l'équipe** : résumé, verdicts, coût, analyse des échecs, limites, phrases pour la vidéo |
 | `general_eval_analysis.py`, `general_eval_analysis.json` | Analyse des ratés et des incidents sans événement (aucun appel) |
 | `general_eval_results.json`, `general_eval_report.md` | **Résultats de l'évaluation générale** (gelés, `v1-gel`) : rappel par classe et par source, intervalles, verdicts de 15.7, fausses alertes et coût, technique |
 | `general_eval_selection.json` | Copie commitée de la sélection de l'évaluation (comptage exact, coût garanti) ; l'original, lu par l'envoi, est `data/eval/run/selection.json` |
