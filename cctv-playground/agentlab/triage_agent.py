@@ -51,6 +51,7 @@ SAFETY_NOTES = {"fight": " [Rule: fight alerts always go to a person, priority h
 BAD_LINK_NOTE = " [Rule: link target is not an open alert on a neighbouring camera; sent to a person.]"
 UNCITED_NOTE = " [Rule: a dismissal must rest on the access log, the roster or the video; sent to a person.]"
 HINT_NOTE = " [Rule: an object hint is dismissed only after a second look; sent to a person.]"
+HINT_LINK_NOTE = " [Rule: an object hint is never linked; sent to a person.]"
 RECORD_TOOLS = ("access_log", "roster")
 VIDEO_TOOLS = ("ask_video", "second_look")
 
@@ -419,7 +420,9 @@ def apply_rules(candidate: dict, out: TriageVerdict | None, failure: str | None,
         overrides.append("safety rule")
 
     if verdict == "dismiss" and is_hint(candidate) and not any(
-            s["tool"] == "second_look" and s.get("ok") for s in trace):
+            s["tool"] == "second_look" and s.get("ok") and (s.get("args") or {}).get("camera_id",
+                                                                                  candidate["camera_id"])
+            == candidate["camera_id"] for s in trace):
         verdict, priority = "escalate", "medium"
         reason += HINT_NOTE
         overrides.append("hint without second look")
@@ -429,8 +432,14 @@ def apply_rules(candidate: dict, out: TriageVerdict | None, failure: str | None,
         reason += UNCITED_NOTE
         overrides.append("uncited dismissal")
 
+    if verdict == "linked" and is_hint(candidate):  # a hint card stays its own card, checked by a second look
+        verdict, priority = "escalate", "medium"
+        reason += HINT_LINK_NOTE
+        overrides.append("hint linked")
+
     if verdict == "linked":
-        valid = {a["id"] for a in open_alerts if a["candidate"]["camera_id"] in neighbors}
+        valid = {a["id"] for a in open_alerts if a["candidate"]["camera_id"] in neighbors
+                 and not is_hint(a["candidate"])}
         if linked_to not in valid:
             verdict = "escalate"
             reason += BAD_LINK_NOTE

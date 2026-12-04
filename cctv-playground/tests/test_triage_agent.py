@@ -723,3 +723,29 @@ def test_hint_escalation_is_kept():
     out = TriageVerdict(verdict="escalate", priority="medium", reason="The bag is still on the floor, nobody near.")
     final, overrides = apply_rules(HINT, out, None, [], [], [])
     assert (final["verdict"], final["priority"], overrides) == ("escalate", "medium", [])
+
+
+# --- final review fixes: a hint never links, and its second look must be on its own camera ---------
+def test_hint_linked_verdict_goes_to_a_person():
+    out = TriageVerdict(verdict="linked", priority="high", reason="Same bag as the neighbouring alert.",
+                        linked_to="A-008")
+    open_alerts = [alert("A-008", "CAM-A")]
+    final, overrides = apply_rules(HINT, out, None, open_alerts, ["CAM-A"], [_step("second_look")])
+    assert (final["verdict"], final["linked_to"]) == ("escalate", None) and "hint linked" in overrides
+
+
+def test_zone_alert_cannot_link_onto_a_hint_card():
+    out = TriageVerdict(verdict="linked", priority="high", reason="Same person as the neighbouring alert.",
+                        linked_to="A-009")
+    hint_card = {**alert("A-009", "CAM-A"), "candidate": {**HINT, "camera_id": "CAM-A"}}
+    final, overrides = apply_rules(PCAND, out, None, [hint_card], ["CAM-A"], [_step("roster")])
+    assert final["verdict"] == "escalate" and overrides == ["bad link"]
+
+
+def test_hint_second_look_must_be_on_its_own_camera():
+    out = TriageVerdict(verdict="dismiss", priority="low", reason="The second look shows the owner took the bag.")
+    other = {**_step("second_look"), "args": {"camera_id": "CAM-A", "around": "02:00:25", "question": "?"}}
+    final, overrides = apply_rules(HINT, out, None, [], [], [other])
+    assert final["verdict"] == "escalate" and overrides == ["hint without second look"]
+    own = {**other, "args": {**other["args"], "camera_id": "CAM-B"}}
+    assert apply_rules(HINT, out, None, [], [], [own])[0]["verdict"] == "dismiss"
