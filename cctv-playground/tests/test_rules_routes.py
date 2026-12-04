@@ -383,3 +383,20 @@ def test_prompts_and_notes_are_untouched():
         value = getattr(routes if name == "SHOWN_FIRST_NOTE" else triage_agent, name)
         text = value if isinstance(value, str) else json.dumps(value, sort_keys=True)
         assert hashlib.sha256(text.encode()).hexdigest() == expected, name
+
+
+# === after the code review ==================================================================================
+def test_an_error_in_finish_never_explains(site, tmp_path):
+    """The rule matched and would explain, then the rule code fails while the alert is built: nothing is
+    explained, the agent decides, and the error is noted once."""
+    class FinishBreaks(Counting):
+        def finish(self, *args):
+            raise ValueError("cannot finish")
+
+    store, triage, errors = AlertStore(tmp_path), FakeTriage("escalate", "high"), []
+    assert run(store, hall(), triage, FinishBreaks(rules_for(site, checked(site))), errors) == \
+        {"action": "agent_first", "alert_id": "A-001"}
+    [alert] = store.all()
+    assert [c["candidate_id"] for c in triage.seen] == [hall()["candidate_id"]]
+    assert alert["verdict"] == "escalate" and alert["state"] == "checked" and not RULE_FIELDS & set(alert)
+    assert errors == [(hall()["candidate_id"], "ValueError: cannot finish")]

@@ -52,6 +52,20 @@ NO_TRAITS = "A rule is about a place, a time and records, never about who a pers
 
 _ID = re.compile(r"R-\d{3,}")
 _CLOCK = re.compile(r"([01]\d|2[0-3]):([0-5]\d)")
+_NOT_PLAIN = re.compile(r"[\x00-\x1f\x7f-\x9f\u2028\u2029]")  # line breaks and control characters
+
+
+class _Loader(yaml.SafeLoader):
+    """YAML as a person writes it: an unquoted 13:00 stays the text "13:00". (YAML 1.1 reads it as the number
+    780, in base 60, which nobody means and which could not be told apart from a bare 780.)"""
+
+
+_INT, _FLOAT = "tag:yaml.org,2002:int", "tag:yaml.org,2002:float"
+_Loader.yaml_implicit_resolvers = {first: [(tag, pattern) for tag, pattern in found if tag not in (_INT, _FLOAT)]
+                                   for first, found in yaml.SafeLoader.yaml_implicit_resolvers.items()}
+_Loader.add_implicit_resolver(_INT, re.compile(r"^[-+]?(?:0|[1-9][0-9_]*)$"), list("-+0123456789"))
+_Loader.add_implicit_resolver(_FLOAT, re.compile(r"^[-+]?[0-9][0-9_]*\.[0-9_]*(?:[eE][-+]?[0-9]+)?$"),
+                              list("-+0123456789"))
 
 # The trait screen: a word list, weak by nature. It will miss paraphrases; a person approves every rule.
 TRAIT_WORDS: dict[str, tuple[str, ...]] = {
@@ -82,9 +96,13 @@ DAY_WORDS = {"mon": "Monday", "tue": "Tuesday", "wed": "Wednesday", "thu": "Thur
              "sat": "Saturday", "sun": "Sunday"}
 
 
-def trait_words(text: str) -> list[tuple[str, str]]:
-    """The words of a text that name a personal trait, as (word, group), in the order they appear."""
+def trait_words(text: str, site_names: tuple[str, ...] | list[str] = ()) -> list[tuple[str, str]]:
+    """The words of a text that name a personal trait, as (word, group), in the order they appear.
+    site_names: the site's own areas, doors and cameras. Naming a place ("Children's ward") names no person,
+    so these are taken out of the text before it is screened."""
     text = _SITE_PHRASES.sub(" ", str(text))
+    for name in sorted((n for n in site_names if n and n.strip()), key=len, reverse=True):
+        text = re.sub(re.escape(name.strip()), " ", text, flags=re.I)
     found = [(m.start(), m[0].lower(), group) for group, pattern in _TRAITS for m in pattern.finditer(text)]
     found += [(m.start(), m[0].lower(), "skin colour") for m in _COLOUR_PERSON.finditer(text)]
     return list(dict.fromkeys((word, group) for _, word, group in sorted(found)))
@@ -103,9 +121,7 @@ def _status(value) -> str | None:
 
 
 def _clock(value, end: bool = False) -> str | None:
-    """HH:MM, or None. `24:00` is allowed as an end. Unquoted, YAML reads 13:00 as the number 780 (minutes)."""
-    if isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= (1440 if end else 1439):
-        value = f"{value // 60:02d}:{value % 60:02d}"
+    """HH:MM, or None. `24:00` is allowed as an end. A bare number is never a time."""
     if not isinstance(value, str):
         return None
     value = value.strip()
@@ -221,7 +237,9 @@ def check_rule(rule, site: Site) -> list[str]:
         if value is not None and not isinstance(value, str):
             out.append(f"{field} must be text.")
             continue
-        found = trait_words(value or "")
+        if _NOT_PLAIN.search(value or ""):
+            out.append(f"{field} must be one line of plain text: no line breaks and no control characters.")
+        found = trait_words(value or "", names["cameras"] + names["areas"] + names["doors"])
         if found:
             listed = "; ".join(f'"{word}": {group}' for word, group in found)
             out.append(f"{field} mentions a personal trait ({listed}). {NO_TRAITS}")
@@ -354,6 +372,8 @@ def check_file(data, site: Site) -> list[str]:
     for n, wish in enumerate(wishes, start=1):
         if not isinstance(wish, dict) or not _text(wish.get("text")):
             out.append(f"wish {n}: a wish needs text.")
+        elif _NOT_PLAIN.search(wish["text"]):
+            out.append(f"wish {n}: a wish must be one line of plain text: no line breaks and no control characters.")
         elif wish.get("needs") not in WISH_NEEDS:
             out.append(f"wish {n}: needs must be perception or zones, not '{wish.get('needs')}'.")
     return out
@@ -366,7 +386,7 @@ def load_rules(path: str | Path, site: Site) -> dict:
     if not path.is_file():
         raise SystemExit(f"{path} not found.")
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = yaml.load(path.read_text(encoding="utf-8"), Loader=_Loader)  # noqa: S506 - a safe loader
     except yaml.YAMLError as err:
         raise SystemExit(f"{path} is refused:\n- It is not a rule file: it is not valid YAML ({err}).") from None
     problems = check_file({} if data is None else data, site)
@@ -589,7 +609,8 @@ class SiteRules:
 
     def finish(self, decision: dict, candidate: dict, fields: dict) -> dict:
         """The alert fields with the priority rule and the instruction rule applied, and the matches recorded.
-        A priority rule only touches an alert sent to the guard, and never goes below the floor of its kind."""
+        A priority rule only touches an alert sent to the guard. For a fall, a fight or an unattended object it
+        can only raise the priority: never below the floor, and never below what the alert already has."""
         out = dict(fields)
         if decision.get("matched"):
             out["rules"] = decision["matched"]
@@ -597,10 +618,11 @@ class SiteRules:
             out["always_alert"] = decision["rule"]["id"]
         rule = decision.get("priority")
         if rule and out.get("verdict") == "escalate" and rule.get("priority") in RANK:
-            wanted, floor = rule["priority"], floor_of(candidate["kind"])
-            if floor and RANK[wanted] < RANK[floor]:
-                wanted = floor
-            out.update(agent_priority=fields.get("priority"), priority=wanted, priority_rule=rule["id"])
+            wanted, floor, current = rule["priority"], floor_of(candidate["kind"]), fields.get("priority")
+            if floor:  # an urgent kind: a rule may raise its priority and never lower it
+                wanted = max(wanted, floor, current if current in RANK else floor, key=RANK.get)
+            if wanted != current:
+                out.update(agent_priority=current, priority=wanted, priority_rule=rule["id"])
         rule = decision.get("instruction")
         if rule and rule.get("instruction"):
             out.update(instruction=rule["instruction"], instruction_rule=rule["id"])
@@ -637,7 +659,8 @@ def describe(rule: dict) -> str:
     """A normalised rule in plain words, for a person to read before saving or activating it."""
     then = rule["then"]
     does = {
-        "explain": "Explains the alert. It stays in the queue, marked as explained, and the agent is not called.",
+        "explain": "Explains the alert: it is marked as explained by this rule, with the records cited, and the "
+                   "agent is not called. A person can still reopen it.",
         "always_alert": "Always sends the alert to the guard at once. No rule and no agent can explain it.",
         "priority": f"Sets the priority to {rule.get('priority')} when the alert is sent to the guard.",
         "instruction": f"Adds these words for the guard: \"{rule.get('instruction')}\"",

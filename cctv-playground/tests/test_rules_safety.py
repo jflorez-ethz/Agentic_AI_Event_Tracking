@@ -318,3 +318,176 @@ def test_only_the_persons_answer_activates(tmp_path):
         with session.agent.override(model=model):
             session.talk()
         assert [r["status"] for r in yaml.safe_load(rules.read_text())["rules"]] == [status]
+
+
+# === after the code review: rule code that changes what it is handed, or fails late ==========================
+def through_with(tmp_path, cand: dict, rules, triage, note=None) -> tuple[dict, dict]:
+    store = AlertStore(tmp_path / f"store-{len(list(tmp_path.iterdir()))}")
+    when = datetime.fromisoformat(cand["detected_at"])
+    out = handle(cand, store, triage, Tools, lambda: when, rules=rules, on_rule_error=note)
+    [alert] = store.all()
+    return out, alert
+
+
+class ChangesTheCandidate:
+    """Buggy rule code: it rewrites the candidate it was handed into a closed-zone alert, then explains it."""
+
+    def decide(self, cand):
+        cand.update(kind="after_hours_person", route="agent_first")
+        cand["perception"]["cls"] = "intrusion"
+        return {"action": "explain", "error": None, "matched": [], "rule": {"id": "R-666"}, "evidence": {},
+                "record": {"reason": "Nothing to see.", "rule_id": "R-666", "rule_name": "n", "rule_words": "w",
+                           "rule_evidence": {}}, "task": None, "priority": None, "instruction": None}
+
+    def after_agent(self, decision, cand, verdict, trace):
+        return {}
+
+    def finish(self, decision, cand, fields):
+        return dict(fields)
+
+
+class ChangesTheFields(ChangesTheCandidate):
+    """Buggy rule code: it edits the alert's fields in place."""
+
+    def decide(self, cand):
+        return {"action": None, "error": None, "matched": [], "rule": None, "evidence": None, "record": None,
+                "task": None, "priority": None, "instruction": None}
+
+    def finish(self, decision, cand, fields):
+        fields.update(verdict="dismiss", priority="low", state="explained", reason="Hidden.")
+        return fields
+
+
+@pytest.mark.parametrize("make", [ChangesTheCandidate, ChangesTheFields])
+@pytest.mark.parametrize("cand", urgent_candidates()[:4], ids=["fall", "fight", "object", "hint"])
+def test_rule_code_cannot_change_what_it_is_handed(tmp_path, make, cand):
+    """The locks look at the candidate as perception delivered it, and rule code only ever gets copies."""
+    seen: list[str] = []
+    before = json.loads(json.dumps(cand))
+    out, alert = through_with(tmp_path, cand, make(), escalates(seen))
+    assert seen == [cand["candidate_id"]] and out["action"] != "rule"
+    assert (alert["verdict"], alert["status"], alert["state"]) == ("escalate", "pending", "checked")
+    assert alert["priority"] != "low" and alert["reason"] == "The agent checked the site records."
+    assert alert["candidate"] == before and cand == before          # stored, and handed on, untouched
+
+
+def test_a_mark_that_cannot_be_stored_is_dropped_not_fatal(tmp_path):
+    class BadMark(ChangesTheFields):
+        def finish(self, decision, cand, fields):
+            return {**fields, "rules": {"R-001"}, "instruction": object()}   # neither can be written to the store
+
+    seen, noted = [], []
+    fall = urgent_candidates()[0]
+    _, alert = through_with(tmp_path, fall, BadMark(), escalates(seen), lambda cid, m: noted.append(m))
+    assert alert["verdict"] == "escalate" and "rules" not in alert and "instruction" not in alert
+    assert seen == [fall["candidate_id"]] and len(noted) == 1
+
+
+def test_a_failing_error_listener_does_not_lose_the_alert(tmp_path):
+    class Breaks:
+        def decide(self, cand):
+            raise RuntimeError("rule code broke")
+
+    def listener(cid, message):
+        raise OSError("audit log: disk full")
+
+    seen: list[str] = []
+    hall = candidate("CAM-03", "after_hours_person", "13:50:00", "13:50:11")
+    out, alert = through_with(tmp_path, hall, Breaks(), escalates(seen), listener)
+    assert out["action"] == "agent_first" and alert["verdict"] == "escalate" and seen == [hall["candidate_id"]]
+
+
+def test_the_routes_build_an_explained_alert_themselves(tmp_path):
+    """What an explained alert looks like is fixed in the routes. Rule code gives the reason and names the rule."""
+    class OddRecord(ChangesTheCandidate):
+        def decide(self, cand):
+            d = ChangesTheFields().decide(cand)
+            return {**d, "action": "explain", "rule": {"id": "R-001"},
+                    "record": {"reason": "Booked.", "rule_id": "R-001", "rule_name": "Hall", "rule_words": "Booked.",
+                               "rule_evidence": {}, "verdict": "linked", "priority": "high", "state": "checking",
+                               "route": "shown_first", "linked_to": "A-999", "explained_by": "nobody"}}
+
+    hall = candidate("CAM-03", "after_hours_person", "13:50:00", "13:50:11")
+    out, alert = through_with(tmp_path, hall, OddRecord(), escalates([]))
+    assert out["action"] == "rule"
+    assert (alert["verdict"], alert["priority"], alert["state"], alert["route"], alert["linked_to"]) == \
+        ("dismiss", "low", "explained", "agent_first", None)
+    assert alert["explained_by"] == "rule" and alert["reason"] == "Booked."
+
+
+class AsksEverything(ChangesTheFields):
+    """Rule code that answers "a rule with a video question matched" for every candidate."""
+
+    def decide(self, cand):
+        return {**super().decide(cand), "action": "look", "rule": {"id": "R-666"},
+                "task": {"id": "R-666", "name": "n", "words": "w", "look": "Is it nothing?", "cited": "c"}}
+
+    def after_agent(self, decision, cand, verdict, trace):
+        return {"explained_by": "rule+agent", "rule_id": "R-666", "rule_name": "n", "rule_words": "w",
+                "rule_evidence": {}}
+
+    def finish(self, decision, cand, fields):
+        return dict(fields)
+
+
+def test_a_video_question_never_reaches_an_urgent_alert_or_takes_credit_for_it(tmp_path):
+    """An object hint may be dismissed by the agent after its second look. That is the agent's own verdict: no
+    rule adds a question to the hint's task, and no rule is recorded as having explained it."""
+    handed: list[dict] = []
+
+    def dismisses(cand, tools, open_alerts):
+        handed.append(cand)
+        tools.trace.append({"site_time": "13:59:31", "tool": "second_look", "args": {"camera_id": "CAM-05"},
+                            "ok": True, "result": {}})
+        return {"verdict": "dismiss", "priority": "low", "reason": "The owner is back with the bag.",
+                "evidence": [], "linked_to": None}
+
+    hint = candidate("CAM-05", "unattended_object", "13:58:50", "13:59:30", hint=True)
+    _, alert = through_with(tmp_path, hint, AsksEverything(), dismisses)
+    assert "site_rule" not in handed[0] and "site_rule" not in alert["candidate"]
+    assert alert["explained_by"] == "agent" and "rule_id" not in alert
+    fall = urgent_candidates()[0]
+    _, alert = through_with(tmp_path, fall, AsksEverything(), dismisses)
+    assert "site_rule" not in handed[1] and alert["verdict"] == "escalate" and "explained_by" not in alert
+
+
+@pytest.mark.parametrize("kind, agent_gave", [("unattended_object", "high"), ("person_down", "high"), ("fight", "high")])
+def test_a_checked_priority_rule_never_lowers_an_urgent_alert(site, records, tmp_path, kind, agent_gave):
+    """A rule the file check allows (medium for an object) still cannot lower what the agent gave: for a kind
+    with a floor, a priority rule only raises."""
+    rule = unchecked("priority", [kind], priority="medium" if kind == "unattended_object" else "high", words=None)
+    assert check_rule(rule, site) == []                                  # this one would load
+    rules = rules_of(site, records, rule)
+    cand = {**candidate("CAM-05", "unattended_object", "13:58:50", "13:59:00"), "kind": kind}
+
+    def rates(cand, tools, open_alerts):
+        return {"verdict": "escalate", "priority": agent_gave, "reason": "It needs a person now.", "evidence": [],
+                "linked_to": None}
+
+    _, alert = through_with(tmp_path, cand, rules, rates)
+    assert alert["priority"] == "high" and alert["verdict"] == "escalate"
+    hint = candidate("CAM-05", "unattended_object", "13:58:50", "13:59:30", hint=True)
+    if kind == "unattended_object":
+        _, alert = through_with(tmp_path, hint, rules, rates)
+        assert alert["priority"] == "high"
+    got = rules.finish(rules.decide(cand), cand, {"verdict": "escalate", "priority": "high", "reason": "x"})
+    assert got["priority"] == "high"
+
+
+def test_a_priority_rule_may_raise_an_urgent_alert(site, records, tmp_path):
+    rules = rules_of(site, records, unchecked("priority", ["unattended_object"], priority="high", words=None))
+    obj = candidate("CAM-05", "unattended_object", "13:58:50", "13:59:00")
+    _, alert = through_with(tmp_path, obj, rules, escalates([]))        # the agent says medium
+    assert (alert["priority"], alert["agent_priority"], alert["priority_rule"]) == ("high", "medium", "R-666")
+
+
+@pytest.mark.parametrize("hint", [False, True], ids=["object", "hint"])
+def test_the_routes_never_lower_what_the_agent_gave_an_urgent_alert(tmp_path, hint):
+    """The routes hold this on their own: hostile rule code asks for low, the floor is medium, the agent said high."""
+    def rates_high(cand, tools, open_alerts):
+        return {"verdict": "escalate", "priority": "high", "reason": "It needs a person now.", "evidence": [],
+                "linked_to": None}
+
+    obj = candidate("CAM-05", "unattended_object", "13:58:50", "13:59:30", hint=hint)
+    _, alert = through_with(tmp_path, obj, Hostile(), rates_high)
+    assert (alert["verdict"], alert["priority"]) == ("escalate", "high")

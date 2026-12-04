@@ -90,7 +90,7 @@ def test_before_and_after(demo):
     assert rep["before"] == {"sent_to_the_guard": 8, "explained": 3, "explained_by_rule": 0,
                              "explained_by_agent": 3}
     assert rep["after"] == {"sent_to_the_guard": 8, "explained": 3, "explained_by_rule": 3,
-                            "explained_by_agent": 0, "agent_calls_saved": 3}
+                            "explained_by_agent": 0, "not_recorded": 0, "agent_calls_saved": 3}
     text = render(rep)
     assert "sent to the guard" in text and "agent calls saved" in text
 
@@ -134,7 +134,7 @@ def test_explain_and_always_alert_on_the_same_alert(demo):
                                 "always_alert wins, so this rule does not explain them."]
     assert always["warnings"] == ["It sends to the guard 3 alerts that the recorded run explained: A-001, A-004, A-006."]
     assert rep["after"] == {"sent_to_the_guard": 11, "explained": 0, "explained_by_rule": 0,
-                            "explained_by_agent": 0, "agent_calls_saved": 0}
+                            "explained_by_agent": 0, "not_recorded": 0, "agent_calls_saved": 0}
 
 
 def test_look_rule_changes_nothing_in_the_numbers(demo):
@@ -145,7 +145,7 @@ def test_look_rule_changes_nothing_in_the_numbers(demo):
     assert len(rule["matches"]) == 3 and rule["agent_calls_saved"] == 0
     assert rule["warnings"] == ["It has a video question. Its other conditions match 3 alerts; the video decides "
                                 "at run time, and the agent is still called."]
-    assert rep["after"] == {**rep["before"], "agent_calls_saved": 0}
+    assert rep["after"] == {**rep["before"], "not_recorded": 0, "agent_calls_saved": 0}
 
 
 def test_drafts_are_tested_and_off_rules_are_not(demo):
@@ -175,7 +175,7 @@ def test_other_kinds_of_rule(demo):
                        kinds=["person_down"]))
     assert [(r["id"], [m["alert"] for m in r["matches"]], r["agent_calls_saved"]) for r in rep["rules"]] == [
         ("R-002", ["A-011"], 0), ("R-003", ["A-008", "A-010"], 0)]
-    assert rep["after"] == {**rep["before"], "agent_calls_saved": 0}
+    assert rep["after"] == {**rep["before"], "not_recorded": 0, "agent_calls_saved": 0}
 
 
 def test_with_labels(demo):
@@ -305,3 +305,37 @@ def test_with_labels_needs_a_site_with_labels(demo, tmp_path):
     bare = demo_index(tmp_path, labels=False)
     out = command("--rules", str(STARTER), "--run", str(run), "--index", str(bare), "--with-labels")
     assert out.returncode != 0 and "holds no labels" in out.stderr
+
+
+# === after the code review: a recorded run that was itself made with rules ====================================
+def made_with_rules(aid: str, fields: dict) -> None:
+    if aid in ("A-001", "A-004", "A-006"):                     # the hall rows: explained by R-001, no agent call
+        fields.update(state="explained", explained_by="rule", rule_id="R-001")
+    if aid == "A-011":                                         # the stairwell row: an always_alert rule showed it
+        fields.update(always_alert="R-009", agent_verdict="dismiss", route="shown_first")
+
+
+def test_rows_the_agent_never_decided_on_are_counted_apart(demo, tmp_path):
+    """Narrow a rule after a run with rules, then test again: the rows the rule no longer explains have no agent
+    verdict in the recorded run. They are not counted as explained, and the report says so."""
+    _, site, _ = demo
+    narrowed = checked(site, when={"days": ["mon"], "from": "08:00", "to": "12:00"})   # no longer a Sunday rule
+    rep = report(demo, narrowed, run=recorded_run(tmp_path, made_with_rules))
+    assert rep["rules"][0]["matches"] == []
+    assert rep["before"] == {"sent_to_the_guard": 8, "explained": 3, "explained_by_rule": 3, "explained_by_agent": 0}
+    assert rep["after"] == {"sent_to_the_guard": 7, "explained": 1, "explained_by_rule": 0, "explained_by_agent": 1,
+                            "not_recorded": 3, "agent_calls_saved": 0}
+    assert rep["warnings"] == [
+        "3 alerts were explained by a rule in the recorded run and are not explained by these rules: A-001, A-004, "
+        "A-006. The agent never decided on them, so what it would do is not recorded.",
+        "1 alert was sent to the guard by an always_alert rule in the recorded run and is not by these rules: "
+        "A-011. It is counted as the agent decided then."]
+    text = render(rep)
+    assert "to the agent, not recorded" in text and "Warning: 3 alerts were explained by a rule" in text
+
+
+def test_the_same_rules_on_their_own_run_change_nothing(demo, tmp_path):
+    _, site, _ = demo
+    always = other(site, "always_alert", "R-009", cameras=["CAM-07"], kinds=["after_hours_person"])
+    rep = report(demo, checked(site), always, run=recorded_run(tmp_path, made_with_rules))
+    assert rep["warnings"] == [] and rep["after"] == {**rep["before"], "not_recorded": 0, "agent_calls_saved": 0}

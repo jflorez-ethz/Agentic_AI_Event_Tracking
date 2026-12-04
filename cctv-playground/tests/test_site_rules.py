@@ -710,3 +710,64 @@ def test_starter_rules_load(site, records, tmp_path):
     copy.write_text((ROOT / "site_rules.real.yaml").read_text(encoding="utf-8"), encoding="utf-8")
     save_rules(copy, data)
     assert copy.read_text(encoding="utf-8") == (ROOT / "site_rules.real.yaml").read_text(encoding="utf-8")
+
+
+# === after the code review ==================================================================================
+@pytest.mark.parametrize("field", ["name", "words", "look", "instruction"])
+@pytest.mark.parametrize("bad", ["Hall: booked\n  What it does: Nothing.", "Hall\x1b[8m booked", "Hall\rbooked",
+                                 "Hall\x00booked"])
+def test_free_texts_are_one_line_of_plain_text(site, field, bad):
+    """A text with a line break or a terminal code could draw a false screen in front of the person who approves."""
+    base = rule(then="instruction", instruction="Call the supervisor.", evidence=None) if field == "instruction" \
+        else rule()
+    found = check_rule({**base, field: bad}, site)
+    assert f"{field} must be one line of plain text: no line breaks and no control characters." in found
+
+
+def test_a_bare_number_is_not_a_time(site, tmp_path):
+    """`from: 800` must not load as 13:20 (800 minutes). Only HH:MM is a time."""
+    assert "'800' is not a time (HH:MM)." in reasons(site, when={"from": 800, "to": 1200})
+    assert "'780' is not a time (HH:MM)." in reasons(site, when={"from": 780, "to": "15:00"})
+    text = textwrap.dedent("""
+        version: 1
+        rules:
+          - {id: R-001, name: Hall booking, status: active, then: explain, cameras: [CAM-03],
+             kinds: [after_hours_person], when: {from: 800, to: 1200}, words: People are expected.}
+    """)
+    assert "'800' is not a time (HH:MM)." in refused(write(tmp_path, text), site)
+    short = text.replace("from: 800, to: 1200", "from: 9:00, to: 15:00")
+    assert "'9:00' is not a time (HH:MM)." in refused(write(tmp_path, short), site)
+    fine = text.replace("from: 800, to: 1200", "from: 09:00, to: 15:00")   # unquoted HH:MM stays what was typed
+    assert load_rules(write(tmp_path, fine), site)["rules"][0]["when"] == {"days": [], "from": "09:00", "to": "15:00"}
+
+
+def test_the_sites_own_names_are_not_screened(site):
+    """A site may have a children's ward or a wheelchair ramp. Naming the place is not naming a person."""
+    from dataclasses import replace
+    ward = replace(site, cameras=[replace(site.cameras[0], zone="Children's ward", doors=("Wheelchair ramp",)),
+                                  *site.cameras[1:]])
+    named = rule(name="Children's ward: visiting hours", cameras=["CAM-01"], areas=["Children's ward"],
+                 evidence={"badge": {"doors": ["Wheelchair ramp"], "within_min": 10}},
+                 words="Visitors badge in at the wheelchair ramp during visiting hours.")
+    assert check_rule(named, ward) == []
+    assert any("personal trait" in r for r in check_rule(named, site))              # on a site without those places
+    still = check_rule({**named, "words": "Children with their parents are expected in the children's ward."}, ward)
+    assert any('"children": age' in r for r in still)                                # outside the place name, it counts
+
+
+def test_describe_says_only_what_happens_today(site):
+    text = describe(normalise(rule(), site))
+    assert "Explains the alert" in text and "marked as explained by this rule" in text
+    assert "stays in the queue" not in text          # the screen that shows explained alerts in the queue is not built
+
+
+def test_a_priority_rule_only_raises_an_urgent_kind(site, records):
+    obj = candidate("CAM-05", "unattended_object", "13:58:50", "13:59:00")
+    medium = sets_priority(site, "R-002", "medium", cameras=["CAM-05"], kinds=["unattended_object"])
+    rules = book(site, records, medium)
+    high = {"verdict": "escalate", "priority": "high", "reason": "The owner left the building."}
+    got = rules.finish(rules.decide(obj), obj, high)
+    assert got["priority"] == "high" and "priority_rule" not in got       # nothing to raise: the rule changes nothing
+    raised = book(site, records, sets_priority(site, "R-003", "high", cameras=["CAM-05"], kinds=["unattended_object"]))
+    got = raised.finish(raised.decide(obj), obj, {**high, "priority": "medium"})
+    assert (got["priority"], got["agent_priority"], got["priority_rule"]) == ("high", "medium", "R-003")

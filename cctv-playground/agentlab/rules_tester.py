@@ -8,6 +8,8 @@ and the site's records, and replays the rules on them in code. No model call, no
   alert matched by both an explain and an always_alert rule (always_alert wins); a rule with a video question
   (the video decides at run time).
 - Before and after: alerts sent to the guard and alerts explained, in the recorded run and with the rules.
+- A recorded run may itself have been made with rules. A row that a rule explained there has no agent verdict.
+  When the tested rules do not explain it, it is counted apart ("to the agent, not recorded"), never as explained.
 - Labels (ground truth) are looked at only when they are passed in. They never reach the assistant.
 
 This module must not import an agent, a model library or anything that reads video.
@@ -57,7 +59,9 @@ def recorded(run_dir: str | Path) -> list[dict]:
                     "reason": a.get("reason"),
                     "rule_id": a.get("rule_id") if by in ("rule", "rule+agent") else None,
                     "sent_to_the_guard": a["verdict"] == "escalate" or linked_on,
-                    "agent_call": by != "rule"})
+                    "agent_call": by != "rule",
+                    # a run made with rules: the always_alert rule that showed it, and what the agent said then
+                    "forced_by": a.get("always_alert"), "agent_verdict": a.get("agent_verdict")})
     return out
 
 
@@ -193,6 +197,7 @@ def try_rules(data: dict, site: Site, alerts: list[dict], records, only: str | N
 
     before = _counts([(a["sent_to_the_guard"], a["explained_by"]) for a in alerts])
     after_rows, saved = [], 0
+    no_verdict, no_longer_forced = [], []  # rows of a run made with rules that these rules leave alone
     for a in alerts:
         action = decisions[a["alert"]]["action"]
         if action == "always_alert":
@@ -200,11 +205,30 @@ def try_rules(data: dict, site: Site, alerts: list[dict], records, only: str | N
         elif action == "explain":
             after_rows.append((False, "rule"))
             saved += a["agent_call"]
+        elif a["explained_by"] == "rule":  # a rule explained it then, with no agent call: nobody knows the verdict
+            no_verdict.append(a["alert"])
+            after_rows.append((False, None))
+        elif a["forced_by"] and a["agent_verdict"] in ("escalate", "dismiss"):  # as the agent decided then
+            no_longer_forced.append(a["alert"])
+            after_rows.append((a["agent_verdict"] == "escalate", "agent" if a["agent_verdict"] == "dismiss" else None))
+        elif a["explained_by"] == "rule+agent" and action != "look":  # the agent did dismiss it
+            after_rows.append((False, "agent"))
         else:  # no rule, or a video question: as the recorded run left it
             after_rows.append((a["sent_to_the_guard"], a["explained_by"]))
+    warnings = []
+    if no_verdict:
+        warnings.append(f"{_n(len(no_verdict))} {'was' if len(no_verdict) == 1 else 'were'} explained by a rule in "
+                        f"the recorded run and {'is' if len(no_verdict) == 1 else 'are'} not explained by these "
+                        f"rules: {', '.join(no_verdict)}. The agent never decided on "
+                        f"{'it' if len(no_verdict) == 1 else 'them'}, so what it would do is not recorded.")
+    if no_longer_forced:
+        warnings.append(f"{_n(len(no_longer_forced))} {'was' if len(no_longer_forced) == 1 else 'were'} sent to the "
+                        f"guard by an always_alert rule in the recorded run and "
+                        f"{'is' if len(no_longer_forced) == 1 else 'are'} not by these rules: "
+                        f"{', '.join(no_longer_forced)}. It is counted as the agent decided then.")
     return {"site": site.name, "alerts": len(alerts), "rules": report_rules, "before": before,
-            "after": {**_counts(after_rows), "agent_calls_saved": saved}, "errors": errors,
-            "with_labels": labels is not None}
+            "after": {**_counts(after_rows), "not_recorded": len(no_verdict), "agent_calls_saved": saved},
+            "warnings": warnings, "errors": errors, "with_labels": labels is not None}
 
 
 def render(report: dict, title: str = "") -> str:
@@ -238,15 +262,17 @@ def render(report: dict, title: str = "") -> str:
         if r["then"] == "explain" and not r.get("look") and r["matches"]:
             lines.append(f"  Would save {_n(r['agent_calls_saved'], 'agent call')}.")
         lines += [f"  Warning: {w}" for w in r["warnings"]]
-    for e in report["errors"]:
+    for e in report["warnings"] + report["errors"]:
         lines += ["", f"Warning: {e}"]
     b, a = report["before"], report["after"]
     lines += ["", f"{'Before and after':<22} {'recorded run':>13} {'with these rules':>17}",
               f"{'sent to the guard':<22} {b['sent_to_the_guard']:>13} {a['sent_to_the_guard']:>17}",
               f"{'explained':<22} {b['explained']:>13} {a['explained']:>17}",
               f"{'  by a rule':<22} {b['explained_by_rule']:>13} {a['explained_by_rule']:>17}",
-              f"{'  by the agent':<22} {b['explained_by_agent']:>13} {a['explained_by_agent']:>17}",
-              f"{'agent calls saved':<22} {'':>13} {a['agent_calls_saved']:>17}"]
+              f"{'  by the agent':<22} {b['explained_by_agent']:>13} {a['explained_by_agent']:>17}"]
+    if a["not_recorded"]:
+        lines.append(f"{'to the agent, not recorded':<27} {'':>8} {a['not_recorded']:>17}")
+    lines.append(f"{'agent calls saved':<22} {'':>13} {a['agent_calls_saved']:>17}")
     if report["with_labels"]:
         lines += ["", "Labels are shown because --with-labels was given. They are for development sites only."]
     return "\n".join(lines)

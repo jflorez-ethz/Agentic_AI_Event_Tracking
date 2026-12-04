@@ -6,7 +6,11 @@ from what the cameras recorded.
 - A model can only propose. Every proposal is checked and tested here, in code, with no labels. The program,
   not the model, then prints the rule in plain words with its test result and asks the person: save as a
   draft, activate, or drop. Only the person's own answer makes a rule active.
-- No tool takes a status, a source or an id, and no tool writes a rule to the file.
+- No tool takes a status, a source or an id, and no tool writes the rule file. A proposed rule and a noted
+  wish wait until the model's turn is over; then the program saves, after asking the person.
+- A save adds to the rule file as it is on disk at that moment. What a person changed in the file while the
+  conversation was open is kept, and a file that can no longer be read is left alone.
+- Text from the model is printed without control characters.
 - The site is loaded without its labels, so nothing here can show them.
 - The opening is built in code: it is free and the same every time.
 - form() asks for the fields of one rule with no model at all.
@@ -17,6 +21,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import threading
 import time
 from collections import Counter
@@ -45,6 +50,7 @@ ASSISTANT_MODEL = "anthropic:claude-haiku-5-5"
 REQUEST_LIMIT = 12  # model requests per turn
 REASON_CHARS = 200  # how much of a recorded reason a tool shows
 CHOICES = {"d": "draft", "draft": "draft", "a": "activate", "activate": "activate", "x": "drop", "drop": "drop"}
+_CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]")  # everything a terminal would act on; \n and \t stay
 
 ASSISTANT_INSTRUCTIONS = """\
 You help the manager of a site write rules for its CCTV alerts. A rule says what is normal on the site, so
@@ -88,6 +94,15 @@ def _n(count: int, word: str = "alert") -> str:
 
 def _hms(iso: str) -> str:
     return iso[11:19] if len(iso) >= 19 else iso
+
+
+_ESCAPES = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(?:\x07|\x1b\\)?|[ -/]*[0-~])")  # terminal sequences
+
+
+def _plain(text: str) -> str:
+    """Model text for the terminal: no escape sequences and no control characters, so it cannot hide or redraw
+    what the program prints."""
+    return _CONTROL.sub("", _ESCAPES.sub("", str(text)))
 
 
 def _csv(path) -> list[dict]:
@@ -151,7 +166,8 @@ def build_assistant(model: str = ASSISTANT_MODEL) -> Agent:
     @tool
     def note_wish(ctx: RunContext[Session], text: str, needs: str) -> dict:
         """Note something that cannot be a rule because it needs the perception chain. needs: "perception" (a
-        new kind of detection) or "zones" (a zone drawn on the image)."""
+        new kind of detection) or "zones" (a zone drawn on the image). The program asks the person before it
+        is written down."""
         with ctx.deps.lock:
             return ctx.deps.note_wish(text, needs)
 
@@ -185,6 +201,7 @@ class Session:
         self.started = datetime.now().isoformat(timespec="seconds")
         self.history: list = []          # the model messages of the whole conversation
         self.pending: list[dict] = []    # proposals of the current turn, waiting for the person
+        self.wishes: list[dict] = []     # wishes of the current turn, waiting for the person
         self.notes: list[str] = []       # what the person did since the last turn, told to the model next
         self.turns: list[dict] = []
         self.saved_rules: list[str] = []
@@ -217,6 +234,11 @@ class Session:
         return out
 
     def current_rules(self) -> dict:
+        if self.rules_path.is_file():
+            try:
+                self.data = load_rules(self.rules_path, self.site)  # as the file is now
+            except SystemExit:
+                pass  # the file was broken since: show the last copy that loaded; a save will refuse
         return {"rules": [{"id": r["id"], "name": r["name"], "status": r["status"], "then": r["then"],
                            "in_plain_words": describe(r)} for r in self.data["rules"]],
                 "wishes": list(self.data["wishes"])}
@@ -266,24 +288,53 @@ class Session:
                         "save as a draft, activate, or drop."}
 
     def note_wish(self, text: str, needs: str) -> dict:
-        text = " ".join(str(text).split())
+        """Check a wish and keep it for the person. Nothing is written here."""
+        text = str(text).strip()
         problems = []
         if not text:
             problems.append("A wish needs text.")
+        if _CONTROL.search(text) or "\n" in text:
+            problems.append("A wish must be one line of plain text: no line breaks and no control characters.")
         if needs not in WISH_NEEDS:
             problems.append(f"needs must be perception or zones, not '{needs}'.")
-        found = trait_words(text)
+        names = site_names(self.site)
+        found = trait_words(text, names["cameras"] + names["areas"] + names["doors"])
         if found:
             listed = "; ".join(f'"{word}": {group}' for word, group in found)
             problems.append(f"The wish mentions a personal trait ({listed}). The system never tells who a person is.")
         if problems:
             return {"saved": False, "refused": problems}
         wish = {"text": text, "needs": needs}
-        if wish not in self.data["wishes"]:
-            self.data["wishes"].append(wish)
-            save_rules(self.rules_path, self.data)
-        self.say(f"Noted as a wish (needs {needs}): {text}")
-        return {"noted": text, "needs": needs}
+        if wish not in self.wishes:
+            self.wishes.append(wish)
+        return {"wish": text, "needs": needs, "saved": False,
+                "note": "Not written down yet. After your answer the program asks the person whether to note it."}
+
+    def _store(self, rule: dict | None = None, wish: dict | None = None) -> tuple[bool, str]:
+        """Add one rule or one wish to the rule file as it is on disk now. So nothing a person changed in the
+        file since this conversation began is undone, and a rule never comes back to a status it had before.
+        Returns (saved, the id the rule got) or (not saved, why)."""
+        try:
+            fresh = load_rules(self.rules_path, self.site) if self.rules_path.is_file() else empty_rules(self.site)
+        except SystemExit as err:
+            return False, f"The rule file can no longer be read, so nothing was saved.\n{err}"
+        if rule is not None:
+            if rule["id"] in {r["id"] for r in fresh["rules"]}:  # the id was taken in the meantime
+                rule = {**rule, "id": next_id(fresh)}
+            fresh["rules"].append(rule)
+        if wish is not None and wish not in fresh["wishes"]:
+            fresh["wishes"].append(wish)
+        save_rules(self.rules_path, fresh)
+        self.data = fresh
+        return True, rule["id"] if rule is not None else ""
+
+    def keep_wish(self, wish: dict) -> bool:
+        """Write a wish down, once the person (or a scripted run) said so."""
+        saved, why = self._store(wish=wish)
+        self.say(f"Noted as a wish (needs {wish['needs']}): {wish['text']}" if saved else why)
+        if saved:
+            self.notes.append(f"[The wish was noted: {wish['text']}]")
+        return saved
 
     def show(self, proposal: dict) -> None:
         """The program, not the model, prints the rule in plain words with its test result."""
@@ -305,31 +356,37 @@ class Session:
         for warning in tested["warnings"]:
             self.say(f"  Warning: {warning}")
 
-    def settle(self, proposal: dict, choice: str) -> None:
-        """What the person chose for a proposal: "draft", "activate" or "drop". Only this saves a rule."""
+    def settle(self, proposal: dict, choice: str) -> bool:
+        """What the person chose for a proposal: "draft", "activate" or "drop". Only this saves a rule.
+        Returns whether the rule is now in the file."""
         rule = dict(proposal["rule"])
         proposal["decision"] = choice
         if choice == "drop":
             self.say("Dropped. Nothing was saved.")
             self.notes.append(f"[The person dropped the proposed rule {rule['id']}.]")
-            return
+            return False
         rule["status"] = "active" if choice == "activate" else "draft"
         problems = check_rule(rule, self.site)  # checked again at the moment it is saved
-        if rule["id"] in {r["id"] for r in self.data["rules"]}:
-            problems.append("This id is used twice.")
         if problems:
             proposal["decision"] = "refused"
             self.say("This rule is refused:\n" + "\n".join(f"- {p}" for p in problems) + "\nNothing was saved.")
-            return
-        self.data["rules"].append(rule)
-        save_rules(self.rules_path, self.data)
-        self.saved_rules.append(rule["id"])
+            return False
+        saved, got = self._store(rule=rule)
+        if not saved:
+            proposal["decision"] = "not saved"
+            self.say(got)
+            return False
+        proposal["saved_as"] = got  # the id may have moved on if the file gained rules in the meantime
+        self.saved_rules.append(got)
         if choice == "activate":
-            self.say(f"{rule['id']} is active. It is in {self.rules_path}.")
-            self.notes.append(f"[The person activated the proposed rule {rule['id']}.]")
+            self.say(f"{got} is active. It is in {self.rules_path}.")
+            self.notes.append(f"[The person activated the proposed rule, as {got}.]" if got != rule["id"]
+                              else f"[The person activated the proposed rule {got}.]")
         else:
-            self.say(f"{rule['id']} is saved as a draft. It is in {self.rules_path}.")
-            self.notes.append(f"[The person saved the proposed rule {rule['id']} as a draft.]")
+            self.say(f"{got} is saved as a draft. It is in {self.rules_path}.")
+            self.notes.append(f"[The proposed rule was saved as a draft, as {got}.]" if got != rule["id"]
+                              else f"[The person saved the proposed rule {got} as a draft.]")
+        return True
 
     def choose(self, proposal: dict) -> str:
         """Ask the person until the answer is one of the three. No answer at all drops the rule."""
@@ -341,6 +398,14 @@ class Session:
             if answer in CHOICES:
                 return CHOICES[answer]
             self.say("Please answer d (draft), a (activate) or x (drop).")
+
+    def agrees(self, wish: dict) -> bool:
+        """Ask the person whether to note a wish. Anything but yes is no."""
+        self.say(f"\nThe assistant asks to note a wish (needs {wish['needs']}): {wish['text']}")
+        try:
+            return self.ask("Note this wish? [y/n] ").strip().lower() in ("y", "yes")
+        except EOFError:
+            return False
 
     # --- the conversation -------------------------------------------------------------------------------
     def opening(self) -> str:
@@ -385,16 +450,16 @@ class Session:
             parts.append("[Scripted run: nobody can answer a question. Propose what the message asks for, or say "
                          "why not.]")
         parts += ["[The person says:]", text]
-        self.notes, self.pending = [], []
+        self.notes, self.pending, self.wishes = [], [], []
         t0, reply = time.perf_counter(), None
         with capture_run_messages() as messages:
             try:
                 result = self.agent.run_sync("\n".join(parts), deps=self, message_history=self.history,
                                              usage_limits=UsageLimits(request_limit=REQUEST_LIMIT))
-                reply = str(result.output)
+                reply = _plain(result.output)
                 self.history = list(result.all_messages())
             except Exception as err:  # noqa: BLE001 - a failed turn saves nothing
-                self.pending = []
+                self.pending, self.wishes = [], []
                 reply = (f"The assistant could not answer ({type(err).__name__}: {err}). "[:300]
                          + "Nothing was saved in this turn.")
         responses = [m for m in messages if isinstance(m, ModelResponse)]
@@ -414,10 +479,12 @@ class Session:
             self.say("")
             self.say(f"> {text}")
             self.say(self.turn(text, scripted=True))
+            for wish in list(self.wishes):
+                self.keep_wish(wish)
             for proposal in list(self.pending):
                 self.show(proposal)
-                self.settle(proposal, "draft")
-                self.say("Saved as a draft. Nobody was asked: this is a scripted run.")
+                if self.settle(proposal, "draft"):
+                    self.say("Saved as a draft. Nobody was asked: this is a scripted run.")
         self.save()
 
     def talk(self) -> None:
@@ -431,6 +498,9 @@ class Session:
             if text.lower() in ("", "q", "quit", "exit"):
                 break
             self.say(self.turn(text))
+            for wish in list(self.wishes):
+                if self.agrees(wish):
+                    self.keep_wish(wish)
             for proposal in list(self.pending):
                 self.show(proposal)
                 self.settle(proposal, self.choose(proposal))
@@ -442,7 +512,7 @@ class Session:
             return
         self.out_dir.mkdir(parents=True, exist_ok=True)
         turns = [{"person": t["person"], "assistant": t["assistant"],
-                  "proposals": [{"id": p["rule"]["id"], "name": p["rule"]["name"],
+                  "proposals": [{"id": p.get("saved_as") or p["rule"]["id"], "name": p["rule"]["name"],
                                  "matches": len(p["report"]["rules"][0]["matches"]),
                                  "decision": p.get("decision")} for p in t["proposals"]]} for t in self.turns]
         record = {"started": self.started, "rules_file": str(self.rules_path), "run": self.run_dir,

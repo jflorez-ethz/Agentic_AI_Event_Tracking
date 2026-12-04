@@ -324,3 +324,24 @@ def test_run_replay_tick_with_rules(replay_site, tmp_path):
     assert all("People on the stairs during the booked repair are expected." in line for line in explained)
     stored = [a for a in store.all() if a.get("explained_by") == "rule"]
     assert len(stored) == 3 and all(a["trace"] == [] for a in stored)
+
+
+# --- the terminal review of a run made with rules -------------------------------------------------------
+def test_review_says_who_explained_an_alert(replay_site, tmp_path):
+    """An explained alert is not hidden: it is in the review's list of closed alerts, and the screen says a rule
+    explained it, not the agent."""
+    from agentlab import review
+    index, run, rules = replay_site
+    evaluate.run_perception(str(index), run, triage_fn=FixedTriage(tmp_path / "kept"), keep_run=True, site_rules=rules)
+    closed = review.closed(tmp_path / "kept")
+    by_rule = [a for a in closed if a.get("explained_by") == "rule"]
+    assert len(by_rule) == 3
+    lines = review.render_alert(by_rule[0], color=False).splitlines()
+    assert lines[1].startswith("Rule R-001: explained, no agent call. People on the stairs during the booked repair")
+    by_agent = next(a for a in closed if a.get("explained_by") == "agent")
+    assert review.render_alert(by_agent, color=False).splitlines()[1].startswith("Agent: dismiss. ")
+    both = {**by_rule[0], "explained_by": "rule+agent"}
+    assert review.render_alert(both, color=False).splitlines()[1].startswith("Rule R-001 and the agent: explained. ")
+    # and a person can still close or reopen it, as any closed alert
+    entry = review.decide(tmp_path / "kept", by_rule[0]["id"], "reopen", "Nobody booked the stairs today.")
+    assert entry["decision"] == "reopen" and entry["agreed"] is False

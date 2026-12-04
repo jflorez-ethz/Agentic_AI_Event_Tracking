@@ -22,6 +22,8 @@ the floor. Any error in the rule code sends the candidate on as if no rule match
 """
 from __future__ import annotations
 
+import copy
+import json
 from datetime import datetime
 from pathlib import Path
 from typing import Callable
@@ -92,13 +94,19 @@ def _rule_floor(kind: str) -> str | None:
 
 
 class _Ruled:
-    """The site rules for one candidate. Every call into the rule code goes through here: an error drops the
-    rules for this candidate and is noted, and only the fields rule code may set are taken from its answers."""
+    """The site rules for one candidate. Every call into the rule code goes through here.
+
+    - The locks look at the candidate as perception delivered it: its kind and route are read once, before
+      the rule code is called, and the rule code only ever gets copies of the candidate and of the fields.
+    - Only the fields rule code may set are taken from its answers, and only if they can be stored.
+    - Any error drops the rules for this candidate ("as if no rule matched") and is noted. A failing note
+      never loses the alert."""
 
     def __init__(self, rules, item: dict, note: Callable[[str, str], None] | None):
         self.rules, self.note, self.cid, self.decision = rules, note, item["candidate_id"], None
+        self.kind, self.explainable = item.get("kind"), may_be_explained(item)
         try:
-            decision = rules.decide(item)
+            decision = rules.decide(copy.deepcopy(item))
             if decision.get("error"):
                 self._drop(decision["error"])
             else:
@@ -110,30 +118,35 @@ class _Ruled:
         """As if no rule matched, from here on."""
         self.decision = None
         if self.note:
-            self.note(self.cid, err if isinstance(err, str) else f"{type(err).__name__}: {err}"[:300])
+            try:
+                self.note(self.cid, err if isinstance(err, str) else f"{type(err).__name__}: {err}"[:300])
+            except Exception:  # noqa: BLE001 - the note is lost; the alert must not be
+                pass
 
     @property
     def action(self) -> str | None:
         return self.decision.get("action") if self.decision else None
 
     def explained(self, item: dict, extra: dict) -> dict | None:
-        """The alert fields of a candidate that a rule explains with no agent call, or None."""
-        if self.action != "explain" or not may_be_explained(item):
+        """The alert fields of a candidate that a rule explains with no agent call, or None. What an explained
+        alert looks like is fixed here: rule code gives only the reason and names the rule."""
+        if self.action != "explain" or not self.explainable:
             return None
         try:
             record = self.decision["record"]
+            named = json.loads(json.dumps({k: record[k] for k in EXPLAINED_KEYS}))
             fields = {"verdict": "dismiss", "priority": "low", "reason": str(record["reason"]), "evidence": [],
                       "linked_to": None, "state": "explained", "route": "agent_first",
-                      "title": title([item["kind"]]), "explained_by": "rule",
-                      **{k: record[k] for k in EXPLAINED_KEYS}, **extra}
+                      "title": title([item["kind"]]), "explained_by": "rule", **named, **extra}
         except Exception as err:  # noqa: BLE001
             self._drop(err)
             return None
-        return self.marks(item, fields)
+        fields = self.marks(item, fields)
+        return fields if self.decision is not None else None  # an error on the way: the agent decides
 
     def task(self, item: dict) -> dict | None:
         """What the agent's task gains when an explain rule with a video question matched."""
-        if self.action != "look" or not may_be_explained(item):
+        if self.action != "look" or not self.explainable:
             return None
         try:
             return {k: str(self.decision["task"][k]) for k in ("id", "name", "words", "look", "cited")}
@@ -148,30 +161,37 @@ class _Ruled:
         out = dict(record)
         if record.get("verdict") == "dismiss":
             try:
-                got = self.rules.after_agent(self.decision, item, record, trace)
+                got = self.rules.after_agent(self.decision, copy.deepcopy(item), copy.deepcopy(record),
+                                             copy.deepcopy(trace))
+                named = None
+                if got.get("explained_by") == "rule+agent" and self.explainable:
+                    named = json.loads(json.dumps({k: got[k] for k in EXPLAINED_KEYS}))
             except Exception as err:  # noqa: BLE001
                 self._drop(err)
                 return record
-            if got.get("explained_by") == "rule+agent" and may_be_explained(item) and \
-                    all(k in got for k in EXPLAINED_KEYS):
-                out.update(explained_by="rule+agent", **{k: got[k] for k in EXPLAINED_KEYS})
+            if named is not None:
+                out.update(explained_by="rule+agent", **named)
             else:
                 out["explained_by"] = "agent"
         return self.marks(item, out)
 
     def marks(self, item: dict, fields: dict) -> dict:
         """The fields with what the priority rule, the instruction rule and the record of matches may add.
-        The verdict, the reason and the state are never taken from rule code."""
+        The verdict, the reason and the state are never taken from rule code. A priority rule only touches an
+        alert sent to the guard; for a kind with a floor it can only raise the priority, never lower it."""
         if self.decision is None:
             return fields
         try:
-            got = self.rules.finish(self.decision, item, fields)
-            out = {**fields, **{k: got[k] for k in RULE_MARKS if k in got}}
+            got = self.rules.finish(self.decision, copy.deepcopy(item), copy.deepcopy(fields))
+            taken = json.loads(json.dumps({k: got[k] for k in RULE_MARKS if k in got}))
+            out = {**fields, **taken}
+            current = fields.get("priority")
             if "priority_rule" in got and fields.get("verdict") == "escalate" and got.get("priority") in RANK:
-                wanted, floor = got["priority"], _rule_floor(item["kind"])
-                if floor and RANK[wanted] < RANK[floor]:
-                    wanted = floor
-                out.update(priority=wanted, agent_priority=fields.get("priority"), priority_rule=got["priority_rule"])
+                wanted, floor = got["priority"], _rule_floor(self.kind)
+                if floor:  # a fall, a fight, an object, or a kind this code does not know
+                    wanted = max(wanted, floor, current if current in RANK else floor, key=RANK.get)
+                if wanted != current:
+                    out.update(priority=wanted, agent_priority=current, priority_rule=str(got["priority_rule"]))
             return out
         except Exception as err:  # noqa: BLE001
             self._drop(err)

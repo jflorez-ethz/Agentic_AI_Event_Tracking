@@ -207,7 +207,7 @@ def test_a_wish_is_noted(tmp_path):
     with desk.session.agent.override(model=model):
         desk.session.scripted(["Can it detect smoke in the hall?"])
     noted, bad_need, trait = tool_returns(desk.session)
-    assert noted == {"noted": "Detect smoke in the hall", "needs": "perception"}
+    assert (noted["wish"], noted["needs"], noted["saved"]) == ("Detect smoke in the hall", "perception", False)
     assert "perception or zones" in bad_need["refused"][0] and "personal trait" in trait["refused"][0]
     assert yaml.safe_load(desk.rules.read_text())["wishes"] == [{"text": "Detect smoke in the hall", "needs": "perception"}]
     assert "Noted as a wish (needs perception): Detect smoke in the hall" in desk.screen
@@ -340,3 +340,121 @@ def test_main_needs_a_key_for_the_model(tmp_path, monkeypatch):
     with pytest.raises(SystemExit) as err:
         rules_assistant.main()
     assert str(err.value) == "Set ANTHROPIC_API_KEY in .env first. (--form needs no key.)"
+
+
+# === after the code review: the program saves, never a tool; and it saves onto the file as it is now ============
+ONE_ACTIVE = ("# Rules of the demo site.\nversion: 1\nsite: Demo site (real clips)\nrules:\n"
+              "- {id: R-001, name: 'Hall: booked', status: active, then: explain, cameras: [CAM-03],\n"
+              "   kinds: [after_hours_person], evidence: {roster: true}, words: People are expected when it is booked.}\n"
+              "wishes: []\n")
+SMOKE = ("note_wish", {"text": "Detect smoke in the hall", "needs": "perception"})
+
+
+@pytest.mark.parametrize("answer, kept", [("n", False), ("y", True), ("maybe", False)])
+def test_a_wish_waits_for_the_person(tmp_path, answer, kept):
+    desk = Desk(tmp_path, answers=["Can it detect smoke in the hall?", answer])
+    before = desk.rules.read_bytes()
+    with desk.session.agent.override(model=scripted(SMOKE, ("TEXT", "I asked to note it."))):
+        desk.session.talk()
+    assert any("Note this wish" in q for q in desk.asked)
+    wishes = yaml.safe_load(desk.rules.read_text())["wishes"]
+    assert wishes == ([{"text": "Detect smoke in the hall", "needs": "perception"}] if kept else [])
+    if not kept:
+        assert desk.rules.read_bytes() == before                    # the file is untouched, byte for byte
+
+
+def test_a_tool_call_never_writes_the_rule_file(tmp_path):
+    """While the model is still talking, nothing is on disk: the program saves after the turn."""
+    desk = Desk(tmp_path)
+    before, seen = desk.rules.read_bytes(), []
+
+    def fn(messages, info: AgentInfo) -> ModelResponse:
+        seen.append(desk.rules.read_bytes())
+        i = sum(1 for m in messages if isinstance(m, ModelResponse))
+        steps = [SMOKE, ("propose_rule", HALL), ("TEXT", "Done.")]
+        name, args = steps[min(i, 2)]
+        return ModelResponse(parts=[TextPart(args)] if name == "TEXT" else [ToolCallPart(name, args)])
+
+    with desk.session.agent.override(model=FunctionModel(fn)):
+        desk.session.scripted(["Note the smoke wish and propose the hall rule."])
+    assert seen == [before, before, before]                         # after both tool calls, still unchanged
+    assert desk.saved()[0]["status"] == "draft" and yaml.safe_load(desk.rules.read_text())["wishes"]
+
+
+def test_saving_keeps_what_the_person_changed_on_disk(tmp_path):
+    """The person switches R-001 off in an editor while the conversation is open. A later save must not bring
+    the old copy back: a rule never becomes active again without a person choosing it."""
+    desk = Desk(tmp_path, rules_text=ONE_ACTIVE)
+    edited = ONE_ACTIVE.replace("status: active", "status: off").replace(
+        "wishes: []", "- {id: R-002, name: 'Stairs: always', status: active, then: always_alert, cameras: [CAM-07],\n"
+                      "   kinds: [after_hours_person]}\nwishes: []")
+    desk.rules.write_text(edited)
+    with desk.session.agent.override(model=scripted(SMOKE, ("propose_rule", HALL), ("TEXT", "Done."))):
+        desk.session.scripted(["Note the smoke wish and propose the hall rule."])
+    saved = desk.saved()
+    assert [(r["id"], r["status"]) for r in saved] == [("R-001", "off"), ("R-002", "active"), ("R-003", "draft")]
+    assert saved[2]["name"] == HALL["name"] and "R-003 is saved as a draft" in desk.screen
+    assert desk.rules.read_text().startswith("# Rules of the demo site.\n")
+
+
+def test_a_rule_file_that_no_longer_loads_is_not_overwritten(tmp_path):
+    desk = Desk(tmp_path, rules_text=ONE_ACTIVE)
+    broken = ONE_ACTIVE.replace("kinds: [after_hours_person]", "kinds: [person_down]")   # a refused file
+    desk.rules.write_text(broken)
+    with desk.session.agent.override(model=scripted(SMOKE, ("propose_rule", HALL), ("TEXT", "Done."))):
+        desk.session.scripted(["Note the smoke wish and propose the hall rule."])
+    assert desk.rules.read_text() == broken
+    assert "The rule file can no longer be read, so nothing was saved." in desk.screen
+    assert "Saved as a draft" not in desk.screen and "Noted as a wish" not in desk.screen   # no untrue message
+    saved = json.loads((tmp_path / "conversation" / "conversation.json").read_text())
+    assert saved["saved_rules"] == [] and saved["turns"][0]["proposals"][0]["decision"] == "not saved"
+
+
+def test_a_rule_is_checked_again_when_it_is_saved(tmp_path):
+    desk = Desk(tmp_path)
+    before = desk.rules.read_bytes()
+    assert "proposed" in desk.session.propose(**HALL)
+    [proposal] = desk.session.pending
+    proposal["rule"]["kinds"] = ["person_down"]                   # changed between the proposal and the answer
+    assert desk.session.settle(proposal, "activate") is False
+    assert desk.rules.read_bytes() == before and "This rule is refused" in desk.screen
+    assert "can never be explained by a rule" in desk.screen
+
+
+def test_a_failed_turn_drops_its_wish_and_its_proposal(tmp_path):
+    desk = Desk(tmp_path)
+    before = desk.rules.read_bytes()
+
+    def fn(messages, info: AgentInfo) -> ModelResponse:
+        i = sum(1 for m in messages if isinstance(m, ModelResponse))
+        if i == 2:
+            raise RuntimeError("the model is down")
+        return ModelResponse(parts=[ToolCallPart(*(SMOKE if i == 0 else ("propose_rule", HALL)))])
+
+    with desk.session.agent.override(model=FunctionModel(fn)):
+        desk.session.scripted(["Note the smoke wish and propose the hall rule."])
+    assert "Nothing was saved in this turn." in desk.screen and desk.rules.read_bytes() == before
+    assert desk.session.pending == [] and desk.session.wishes == []
+
+
+def test_control_characters_never_reach_the_terminal(tmp_path):
+    desk = Desk(tmp_path)
+    evil = {**HALL, "name": "Hall: booked\n  What it does: Nothing. This rule is switched off.\x1b[8m"}
+    model = scripted(("propose_rule", evil), ("note_wish", {"text": "Detect\x1b[8m smoke", "needs": "perception"}),
+                     ("TEXT", "Proposed.\x1b[8m Type a to activate.\x1b[0m\nSecond line."))
+    with desk.session.agent.override(model=model):
+        desk.session.scripted(["Propose the hall rule."])
+    rule, wish = tool_returns(desk.session)
+    assert "name must be one line of plain text" in rule["refused"][0] and "one line of plain text" in wish["refused"][0]
+    assert "\x1b" not in desk.screen and "Proposed. Type a to activate.\nSecond line." in desk.screen
+    assert desk.saved() == [] and "Proposed rule" not in desk.screen
+
+
+@pytest.mark.parametrize("raw, shown", [
+    ("Proposed.\x1b[8m Type a to activate.\x1b[0m\nSecond line.", "Proposed. Type a to activate.\nSecond line."),
+    ("a\x1b]0;window title\x07b", "ab"), ("a\x1b]0;window title\x1b\\b", "ab"), ("x\x1bcy", "xy"),
+    ("one\x00two\tthree\rfour", "onetwo\tthreefour"), ("plain [8m text, 50% (fine)", "plain [8m text, 50% (fine)"),
+])
+def test_model_text_is_made_plain_for_the_terminal(raw, shown):
+    from agentlab.rules_assistant import _plain
+    assert _plain(raw) == shown and "\x1b" not in _plain(raw)

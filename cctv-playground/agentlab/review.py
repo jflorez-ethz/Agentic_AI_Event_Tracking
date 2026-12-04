@@ -108,10 +108,16 @@ def render_alert(alert: dict, color: bool) -> str:
     if color and priority in COLOURS:
         word = f"\033[{COLOURS[priority]}m{word}\033[0m"
     verdict = f"linked to {alert.get('linked_to')}" if alert["verdict"] == "linked" else alert["verdict"]
+    who = f"Agent: {verdict}."
+    if alert["verdict"] == "dismiss" and alert.get("rule_id"):  # a site rule explained it (design 2026-12-04)
+        if alert.get("explained_by") == "rule":
+            who = f"Rule {alert['rule_id']}: explained, no agent call."
+        elif alert.get("explained_by") == "rule+agent":
+            who = f"Rule {alert['rule_id']} and the agent: explained."
     lines = [
         f"{alert['id']}  {word}  {cand['kind']}  {cand['camera_id']} {cand['zone']}  "
         f"first seen {cand['first_seen'][11:19]}",
-        f"Agent: {verdict}. {one_line(alert['reason'])}",
+        f"{who} {one_line(alert['reason'])}",
         f"Evidence: {one_line(', '.join(alert.get('evidence') or [])) or 'evidence clip missing'}",
     ]
     if alert["verdict"] == "escalate":
