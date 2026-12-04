@@ -287,12 +287,12 @@ def _floor_card(thumbs, incident):
     frames = {f["t_us"]: f for f in incident.get("frames", [])}
     picked = [_Frame(frames[t]["display_index"], t) for t in key_times(incident) if t in frames]
     return (f'<section class="card {"review" if closely else "floor"}"><h3>{mmss(start)} · {what} {badge}</h3>'
-            '<h4>Measured facts</h4>' + "".join(f"<p>{html.escape(line)}</p>" for line in facts_lines(incident, "en"))
+            '<h4>Measured facts</h4>' + "".join(f"<p>{html.escape(line)}</p>" for line in facts_lines(incident))
             + "<h4>System's assessment</h4>"
             + (f'<p class="assessment"><i>{html.escape(assessment)}</i> <span class="note">(the system\'s opinion, not '
                f'verified)</span></p>' if assessment else '<p class="empty">No system assessment.</p>')
             + "<h4>Doubt signals</h4>"
-            + ("<ul class=\"signals\">" + "".join(f"<li>{html.escape(signal_text(x, 'en'))}</li>" for x in signals) + "</ul>"
+            + ("<ul class=\"signals\">" + "".join(f"<li>{html.escape(signal_text(x))}</li>" for x in signals) + "</ul>"
                if signals else '<p class="empty">No doubt signal measured. This does not mean it is true.</p>')
             + _posture_strip(incident.get("sequence", [])) + _floor_images(thumbs, picked, incident)
             + "</section>")

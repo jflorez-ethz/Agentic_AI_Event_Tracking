@@ -247,26 +247,26 @@ def check(entry, videos=None):
     meta, path = entry["meta"], entry["path"]
     version = RULES["system_version"]
     if meta is None:
-        return "failed", "pas de meta.json (run non terminé)"
+        return "failed", "no meta.json (run not finished)"
     if meta.get("src_tree") != version["src_tree"]:
-        return "failed", "autre version du système"
+        return "failed", "other system version"
     if meta.get("exit_code") != 0:
         return "failed", f"code de sortie {meta.get('exit_code')}"
     if entry["run"] is None:
-        return "failed", "pas de run/analysis.json"
+        return "failed", "no run/analysis.json"
     an = entry["run"]["analysis"]
     expected = (videos or RULES["videos"]).get(meta["video"], {}).get("video_sha256")
     if an["video"]["sha256"] != expected:
         alt = entry.get("sources", {}).get(meta["video"], {})
         if not (alt.get("frames_identical_to_frozen") and alt.get("sha256") == an["video"]["sha256"]):
-            return "failed", "SHA-256 de la vidéo différent"
+            return "failed", "video SHA-256 differs"
     if an.get("completion", {}).get("investigation") == "failed":
-        return "failed", "Investigation en échec"
+        return "failed", "Investigation failed"
     video, cov = an["video"], an.get("coverage") or {}
     frame_s = video["last_frame_duration_pts"] * video["time_base_num"] / video["time_base_den"]
     if "review" not in an or cov.get("initial_scan") != "completed" \
             or _s(cov.get("initial_scan_end_us", 0)) < video["duration_us"] / 1e6 - frame_s - 1e-6:
-        return "failed", "vidéo pas analysée en entier"
+        return "failed", "video not analysed in full"
     return "complete", ""
 
 
@@ -368,27 +368,27 @@ def main(argv=None):
     (HERE / f"kpi{suffix}.json").write_text(json.dumps({"system_version": RULES["system_version"], "videos": results,
                                                        "failures": failures, "totals": totals(results) if results else None,
                                                        "dev_totals": compare}, indent=1, default=str, sort_keys=True) + "\n")
-    title = "# KPI hors ligne (tâche B7) — vidéos jamais vues" if heldout else "# KPI hors ligne (tâche B7)"
+    title = "# Offline KPI (task B7) — videos never seen" if heldout else "# Offline KPI (task B7)"
     text = render(results, failures, tol, len(entries), title, compare)
     if heldout:
-        text = text.replace("Vérité terrain : XML CAVIAR. Tous ces clips ont servi au développement : aucune conclusion de généralisation.",
-                            "Vérité terrain : [heldout_truth.json](heldout_truth.json), figée avant les runs (XML CAVIAR, plus 2 labels manuels "
-                            "à confiance faible pour LeftBag_BehindChair). Le système n’a jamais vu ces vidéos ; les nombres restent petits.")
-        text = text.replace("| Événements XML |", "| Événements attendus |")
+        text = text.replace("Ground truth: CAVIAR XML. All these clips were used during development: no conclusion about generalisation.",
+                            "Ground truth: [heldout_truth.json](heldout_truth.json), frozen before the runs (CAVIAR XML, plus 2 low-confidence "
+                            "manual labels for LeftBag_BehindChair). The system never saw these videos; the numbers remain small.")
+        text = text.replace("| XML events |", "| Expected events |")
     (HERE / f"KPI{suffix}.md").write_text(text + "\n")
     print((HERE / f"KPI{suffix}.md").read_text())
 
 
-def render(results, failures, tol, listed, title="# KPI hors ligne (tâche B7)", compare=None):
+def render(results, failures, tol, listed, title="# Offline KPI (task B7)", compare=None):
     L = [title, "",
-         f"Version mesurée : arbre src `{RULES['system_version']['src_tree'][:7]}` (commit `{RULES['system_version']['commit'][:7]}`). "
-         f"Règles figées : [rules.json](rules.json). Correspondance stricte, tolérance ±{tol:g} s. "
-         f"Runs complets : {len(results)}/{listed}. Les anciens runs archivés ne sont pas lus. "
-         "Vérité terrain : XML CAVIAR. Tous ces clips ont servi au développement : aucune conclusion de généralisation.", ""]
+         f"Measured version: src tree `{RULES['system_version']['src_tree'][:7]}` (commit `{RULES['system_version']['commit'][:7]}`). "
+         f"Frozen rules: [rules.json](rules.json). Strict matching, tolerance ±{tol:g} s. "
+         f"Complete runs: {len(results)}/{listed}. Older archived runs are not read. "
+         "Ground truth: CAVIAR XML. All these clips were used during development: no conclusion about generalisation.", ""]
     names = sorted(results)
     # 1. Alerts and misses
-    L += ["## Alertes et événements critiques", "",
-          "| Vidéo | Run | Analysé | Événements XML | Retrouvés | Ratés (cause) | Alertes brutes (approx.) | Alertes à un humain | dont vraies | Fausses : confirmées / à vérifier | Fausses / h |",
+    L += ["## Alerts and critical events", "",
+          "| Video | Run | Analysed | XML events | Found | Missed (cause) | Raw alerts (approx.) | Alerts to a human | of which true | False: confirmed / to review | False / h |",
           "|---|---|---:|---:|---:|---|---:|---:|---:|---:|---:|"]
     T = dict(ev=0, found=0, missed=0, raw=0, human=0, real=0, false=0, hours=0.0, un=0, fc=0)
     for n in names:
@@ -397,22 +397,22 @@ def render(results, failures, tol, listed, title="# KPI hors ligne (tâche B7)",
         hu, fa, un = len(r["items"]), len(r["false_items"]), len(r.get("unscorable_items", []))
         fc = sum(1 for i in r["false_items"] if i["kind"] == "supported")
         hours = r["scanned_s"] / 3600
-        causes = ", ".join(f'{m["category"]} {m["t"]:.1f} s{" (label manuel)" if m.get("source") == "manual" else ""} : {m["cause"]}'
+        causes = ", ".join(f'{m["category"]} {m["t"]:.1f} s{" (manual label)" if m.get("source") == "manual" else ""}: {m["cause"]}'
                            for m in r["missed"]) or "—"
         L.append(f'| {n} | {Path(results[n]["run"]).name} | '
                  f'{r["scanned_s"]:.1f}/{r["duration_s"]:.1f} s | {ev} | {fo}/{ev} | {mi} ({causes}) | {r["raw_alerts"]} | '
-                 f'{hu} | {hu - fa - un}/{hu - un}{f" (+{un} non jugeable)" if un else ""} | {fc} / {fa - fc} | {fa / hours:.0f} |')
+                 f'{hu} | {hu - fa - un}/{hu - un}{f" (+{un} not scorable)" if un else ""} | {fc} / {fa - fc} | {fa / hours:.0f} |')
         for k, v in dict(ev=ev, found=fo, missed=mi, raw=r["raw_alerts"], human=hu, real=hu - fa - un, false=fa, hours=hours, un=un, fc=fc).items():
             T[k] += v
     red = f'{1 - T["human"] / T["raw"]:.0%}' if T["raw"] else "—"
     L.append(f'| **Total** | | {T["hours"] * 3600:.1f} s | **{T["ev"]}** | **{T["found"]}/{T["ev"]}** | **{T["missed"]}** | '
-             f'{T["raw"]} | {T["human"]} (réduction {red}) | **{T["real"]}/{T["human"] - T["un"]}** | **{T["fc"]}** / {T["false"] - T["fc"]} | {T["false"] / T["hours"]:.0f} |')
-    L += ["", "Objectif du plan : 0 événement critique raté ; au moins 70 % d’alertes en moins en gardant au moins 95 % des vrais événements. "
-          "« Alertes brutes » est une approximation (observations de sécurité de la perception initiale) tant que le détecteur C1 n’existe pas. "
-          "Une fausse alerte **confirmée** a reçu le verdict « supported » : elle est présentée comme un fait établi, souvent en titre du rapport. "
-          "Une fausse alerte **à vérifier** (needs_review) est présentée comme incertaine et laisse la décision à l’opérateur.", ""]
+             f'{T["raw"]} | {T["human"]} (reduction {red}) | **{T["real"]}/{T["human"] - T["un"]}** | **{T["fc"]}** / {T["false"] - T["fc"]} | {T["false"] / T["hours"]:.0f} |')
+    L += ["", "Plan target: 0 critical event missed; at least 70 % fewer alerts while keeping at least 95 % of the true events. "
+          "\"Raw alerts\" is an approximation (security observations of the initial perception) until the C1 detector exists. "
+          "A **confirmed** false alert received the \"supported\" verdict: it is shown as an established fact, often as the report headline. "
+          "A false alert **to review** (needs_review) is shown as uncertain and leaves the decision to the operator.", ""]
     # 2. Sensitivity
-    L += ["## Sensibilité à la tolérance", "", "| Tolérance | Retrouvés | Alertes vraies | Correspondance large (±2 s) |", "|---|---:|---:|---:|"]
+    L += ["## Sensitivity to the tolerance", "", "| Tolerance | Found | True alerts | Lenient matching (±2 s) |", "|---|---:|---:|---:|"]
     for t in RULES["matching"]["sensitivity_tolerances_s"][:1] + [tol] + RULES["matching"]["sensitivity_tolerances_s"][1:]:
         rs = [results[n]["main"] if t == tol else results[n]["sensitivity"][t] for n in names]
         fo = sum(len(r["found"]) for r in rs); ev = sum(len(r["events"]) for r in rs)
@@ -420,12 +420,12 @@ def render(results, failures, tol, listed, title="# KPI hors ligne (tâche B7)",
         extra = ""
         if t == tol:
             ls = [results[n]["lenient"] for n in names]
-            extra = f'{sum(len(r["found"]) for r in ls)}/{ev} retrouvés, {sum(len(r["items"]) - len(r["false_items"]) for r in ls)}/{hu} vraies'
+            extra = f'{sum(len(r["found"]) for r in ls)}/{ev} found, {sum(len(r["items"]) - len(r["false_items"]) for r in ls)}/{hu} true'
         L.append(f"| ±{t:g} s | {fo}/{ev} | {re_}/{hu} | {extra or '—'} |")
     L.append("")
     # 3. Time and evidence
-    L += ["## Temps d’alerte et preuves", "",
-          "| Vidéo | Événement (XML) | Alerte | Temps tel qu’exécuté | Temps en direct (simulé) | Image citée à ±2 s | Fait principal du rapport |",
+    L += ["## Alert time and evidence", "",
+          "| Video | Event (XML) | Alert | Time as run | Live time (simulated) | Image cited within ±2 s | Main fact of the report |",
           "|---|---|---|---:|---:|---|---|"]
     lives = []
     for n in names:
@@ -433,24 +433,24 @@ def render(results, failures, tol, listed, title="# KPI hors ligne (tâche B7)",
         for f in r["found"]:
             e, i = f["event"], f["item"]
             lives += [f["live_s"]] if f["live_s"] is not None else []
-            s = lambda x: "inconnu" if x is None else f"{x:.0f} s"
-            L.append(f'| {n} | {e["category"]} {e["t"]:.2f} s{" (label manuel)" if e.get("source") == "manual" else ""} | {i["kind"]} {i["start"]:.1f}–{i["end"]:.1f} s | '
-                     f'{s(f["as_run_s"])} | {s(f["live_s"])} | {"oui" if f["on_time"] else "non"} | {r["lead"] or "—"} |')
+            s = lambda x: "unknown" if x is None else f"{x:.0f} s"
+            L.append(f'| {n} | {e["category"]} {e["t"]:.2f} s{" (manual label)" if e.get("source") == "manual" else ""} | {i["kind"]} {i["start"]:.1f}–{i["end"]:.1f} s | '
+                     f'{s(f["as_run_s"])} | {s(f["live_s"])} | {"yes" if f["on_time"] else "no"} | {r["lead"] or "—"} |')
     if lives:
-        L.append(f"| **Total** | | | | médiane {median(lives):.0f} s, max {max(lives):.0f} s (cible ≤ 30 s) | | |")
-    L += ["", "Bornes basses : seuls les `elapsed_ms` des appels sont enregistrés (ni heure réelle, ni décodage, ni inspections ciblées, ni pauses).", "",
-          "| Vidéo | Rapport produit | Alertes avec image citée | Citations valides |", "|---|---|---:|---:|"]
+        L.append(f"| **Total** | | | | median {median(lives):.0f} s, max {max(lives):.0f} s (target ≤ 30 s) | | |")
+    L += ["", "Lower bounds: only the calls' `elapsed_ms` are recorded (no wall-clock time, decoding, targeted inspections or pauses).", "",
+          "| Video | Report produced | Alerts with a cited image | Valid citations |", "|---|---|---:|---:|"]
     C = [0, 0, 0, 0]
     for n in names:
         r = results[n]["main"]; v, t = r["valid_citations"]
-        L.append(f'| {n} | {"oui" if r["report_produced"] else "non"} | {r["cited"]}/{len(r["items"])} | {v}/{t} |')
+        L.append(f'| {n} | {"yes" if r["report_produced"] else "no"} | {r["cited"]}/{len(r["items"])} | {v}/{t} |')
         C = [C[0] + r["cited"], C[1] + len(r["items"]), C[2] + v, C[3] + t]
     L += [f"| **Total** | | {C[0]}/{C[1]} | {C[2]}/{C[3]} |", ""]
     # 4. Cost
-    L += ["## Coût", "",
-          "Tarifs `gemini-3.6-flash` en $ par million de tokens : lancement 0,75 / 3,75 (jusqu’au 31/12/2026), standard 1,50 / 7,50 (dès le 1/1/2027). "
-          "Les tokens de réflexion sont facturés comme sortie, sans remise de cache.", "",
-          "| Vidéo | Tokens entrée / sortie | Run lancement ($) | Run standard ($) | dont agents (lancement) | Perception / caméra / mois, lancement ($) | standard ($) |",
+    L += ["## Cost", "",
+          "`gemini-3.6-flash` prices in USD per million tokens: launch 0.75 / 3.75 (until 31/12/2026), standard 1.50 / 7.50 (from 1/1/2027). "
+          "Thinking tokens are billed as output, with no cache discount.", "",
+          "| Video | Tokens in / out | Run launch (USD) | Run standard (USD) | of which agents (launch) | Perception / camera / month, launch (USD) | standard (USD) |",
           "|---|---:|---:|---:|---:|---:|---:|"]
     S = dict(l=0.0, s=0.0, a=0.0, pl=0.0, ps=0.0, sec=0.0, i=0, o=0)
     for n in names:
@@ -460,49 +460,49 @@ def render(results, failures, tol, listed, title="# KPI hors ligne (tâche B7)",
         ts = (c["standard"]["perception"] or 0) + (c["standard"]["agents"] or 0)
         L.append(f'| {n} | {i:,} / {o:,} | {tl:.3f} | {ts:.3f} | {fmt_usd(c["launch"]["agents"])} | '
                  f'{per_month(c, "launch", r["scanned_s"]):,.0f} | {per_month(c, "standard", r["scanned_s"]):,.0f} |'
-                 + (f' {c["unpriced_calls"]} appel(s) sans tokens' if c["unpriced_calls"] else ""))
+                 + (f' {c["unpriced_calls"]} call(s) without tokens' if c["unpriced_calls"] else ""))
         S = dict(l=S["l"] + tl, s=S["s"] + ts, a=S["a"] + (c["launch"]["agents"] or 0),
                  pl=S["pl"] + (c["launch"]["perception"] or 0), ps=S["ps"] + (c["standard"]["perception"] or 0),
                  sec=S["sec"] + r["scanned_s"], i=S["i"] + i, o=S["o"] + o)
     m = RULES["cost_per_camera_month"]["minutes_per_month"]
     L += [f'| **Total** | {S["i"]:,} / {S["o"]:,} | {S["l"]:.3f} | {S["s"]:.3f} | {S["a"]:.3f} | '
           f'{S["pl"] / (S["sec"] / 60) * m:,.0f} | {S["ps"] / (S["sec"] / 60) * m:,.0f} |', "",
-          "Par mois : coût de la perception par minute analysée × 43 200 minutes (toute la vidéo, 30 jours). "
-          "Les agents ne sont pas extrapolés au mois : leur coût suit le nombre d’événements, pas la durée. "
-          "Avec la conception en deux étapes : non mesurable (pas encore de détecteur C1).", ""]
+          "Per month: perception cost per analysed minute × 43,200 minutes (all video, 30 days). "
+          "Agents are not extrapolated to the month: their cost follows the number of events, not the duration. "
+          "With the two-stage design: not measurable (no C1 detector yet).", ""]
     # 5. Wall time and failures
-    L += ["## Durée réelle des runs", "", "| Vidéo | Durée de la vidéo | Durée du run (horloge) |", "|---|---:|---:|"]
+    L += ["## Actual run duration", "", "| Video | Video duration | Run duration (wall clock) |", "|---|---:|---:|"]
     for n in names:
         L.append(f'| {n} | {results[n]["main"]["duration_s"]:.1f} s | {results[n]["wall_s"]:.0f} s |')
-    L += ["", "Jusqu’à 3 vidéos tournaient en parallèle : les durées incluent l’attente du fournisseur.", ""]
-    L += ["## Runs en échec (hors total)", ""]
-    L += ([f"- {v} (`{d}`) : {why}" for v, d, why in failures] or ["Aucun."])
-    L += ["", f"Taux de réussite : {len(results)}/{listed}.", ""]
+    L += ["", "Up to 3 videos ran in parallel: durations include waiting for the provider.", ""]
+    L += ["## Failed runs (not in the total)", ""]
+    L += ([f"- {v} (`{d}`): {why}" for v, d, why in failures] or ["None."])
+    L += ["", f"Success rate: {len(results)}/{listed}.", ""]
     if compare and results:
         h = totals(results)
         pct = lambda a, b: f"{a}/{b}" + (f" ({a / b:.0%})" if b else "")
         sec = lambda x: "—" if x is None else f"{x:.0f} s"
-        L += ["## Comparaison avec le tableau de développement", "",
-              "Même version du système, mêmes règles. Les vidéos de développement ont servi à construire le système ; celles-ci jamais. "
-              "Petits nombres : une différence d’un ou deux événements ne prouve rien.", "",
-              "| | Développement | Jamais vues |", "|---|---:|---:|",
-              f'| Vidéos | {compare["videos"]} | {h["videos"]} |',
-              f'| Événements critiques amenés à un humain | {pct(compare["found"], compare["events"])} | {pct(h["found"], h["events"])} |',
-              f'| dont confirmés par l’agent | {pct(compare["confirmed"], compare["events"])} | {pct(h["confirmed"], h["events"])} |',
-              f'| Alertes vraies | {pct(compare["real"], compare["human"] - compare["unscorable"])} | {pct(h["real"], h["human"] - h["unscorable"])} |',
-              f'| Fausses alertes confirmées (supported) | {compare.get("false_confirmed", "—")} | {h["false_confirmed"]} |',
-              f'| Fausses alertes à vérifier (needs_review) | {compare.get("false_review", "—")} | {h["false_review"]} |',
-              f'| Fausses alertes par heure analysée | {compare["false_per_h"]:.0f} | {h["false_per_h"]:.0f} |',
-              f'| Temps d’alerte en direct simulé, médiane / max | {sec(compare["live_median"])} / {sec(compare["live_max"])} | {sec(h["live_median"])} / {sec(h["live_max"])} |',
-              f'| Citations valides | {pct(*compare["valid"])} | {pct(*h["valid"])} |',
-              f'| Coût total (lancement) | {compare["usd_launch"]:.2f} $ pour {compare["minutes"]:.1f} min | {h["usd_launch"]:.2f} $ pour {h["minutes"]:.1f} min |',
-              f'| Perception par minute (lancement) | {compare["perception_usd_min"]:.3f} $ | {h["perception_usd_min"]:.3f} $ |', ""]
-    L += ["## Pas encore mesurable", "",
-          "- Temps humain de référence (B5) : recherche manuelle dans la vidéo et rapport écrit à la main, donc ni temps jusqu’à la preuve (B6 manque aussi) ni temps de rapport gagné.",
-          "- Rapports approuvés et taux de correction (B8) : `operator_label` est vide partout.",
-          "- Temps d’alerte réel : aucune heure réelle enregistrée ; seulement des bornes basses.",
-          "- Vraies alertes brutes et coût en deux étapes : détecteur C1 absent.",
-          "- Incendie : absent de CAVIAR."]
+        L += ["## Comparison with the development table", "",
+              "Same system version, same rules. The development videos were used to build the system; these never were. "
+              "Small numbers: a difference of one or two events proves nothing.", "",
+              "| | Development | Never seen |", "|---|---:|---:|",
+              f'| Videos | {compare["videos"]} | {h["videos"]} |',
+              f'| Critical events brought to a human | {pct(compare["found"], compare["events"])} | {pct(h["found"], h["events"])} |',
+              f'| of which confirmed by the agent | {pct(compare["confirmed"], compare["events"])} | {pct(h["confirmed"], h["events"])} |',
+              f'| True alerts | {pct(compare["real"], compare["human"] - compare["unscorable"])} | {pct(h["real"], h["human"] - h["unscorable"])} |',
+              f'| Confirmed false alerts (supported) | {compare.get("false_confirmed", "—")} | {h["false_confirmed"]} |',
+              f'| False alerts to review (needs_review) | {compare.get("false_review", "—")} | {h["false_review"]} |',
+              f'| False alerts per analysed hour | {compare["false_per_h"]:.0f} | {h["false_per_h"]:.0f} |',
+              f'| Simulated live alert time, median / max | {sec(compare["live_median"])} / {sec(compare["live_max"])} | {sec(h["live_median"])} / {sec(h["live_max"])} |',
+              f'| Valid citations | {pct(*compare["valid"])} | {pct(*h["valid"])} |',
+              f'| Total cost (launch) | {compare["usd_launch"]:.2f} USD for {compare["minutes"]:.1f} min | {h["usd_launch"]:.2f} USD for {h["minutes"]:.1f} min |',
+              f'| Perception per minute (launch) | {compare["perception_usd_min"]:.3f} USD | {h["perception_usd_min"]:.3f} USD |', ""]
+    L += ["## Not measurable yet", "",
+          "- Human reference time (B5): manual search through the video and a hand-written report, so neither time to evidence (B6 is missing too) nor report time saved.",
+          "- Approved reports and correction rate (B8): `operator_label` is empty everywhere.",
+          "- Real alert time: no wall-clock time recorded; only lower bounds.",
+          "- True raw alerts and two-stage cost: C1 detector missing.",
+          "- Fire: absent from CAVIAR."]
     return "\n".join(L)
 
 

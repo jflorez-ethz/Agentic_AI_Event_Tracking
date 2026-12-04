@@ -20,23 +20,23 @@ for name, xml in CLIPS:
     for (g, n), k in rawm.items():
         if (g, n) in btm: continue
         conf = det[str(n)][k[1]][4]
-        why['conf<0.4 (jamais activée seule)' if conf < 0.4 else 'conf>=0.4 mais perdue par ByteTrack'] += 1
+        why['conf<0.4 (never activated alone)' if conf < 0.4 else 'conf>=0.4 but lost by ByteTrack'] += 1
     print('raw matched', len(rawm), '-> ByteTrack', len(btm), '-> final', len(finm), '| pertes ByteTrack:', dict(why))
     m, _ = p.evaluate(gt, fin, frames)
     print('final metrics', {k: m[k] for k in ('idf1', 'idtp', 'truth_detections', 'predicted_detections', 'id_switches', 'predicted_tracks')})
     # identity-perfect bound on final boxes: credit every spatial match
     ub = 2 * len(finm) / (m['truth_detections'] + m['predicted_detections'])
-    print(f'borne "identité parfaite" sur les boîtes finales: IDF1 <= {ub:.3f} (vs {m["idf1"]}) -> perte due à l’association seule = {ub-m["idf1"]:.3f}')
+    print(f'bound "perfect identity" on the final boxes: IDF1 <= {ub:.3f} (vs {m["idf1"]}) -> loss due to association alone = {ub-m["idf1"]:.3f}')
     # per GT id: final tracks that cover it, fragments
     for g in sorted(gt, key=int):
         seq = [(n, finm[(g, n)]) for n in frames if (g, n) in finm]
         tr = Counter(t for _, t in seq)
         frag = 1 + sum(1 for a, b in zip(seq, seq[1:]) if a[1] != b[1]) if seq else 0
         nsc = sum(1 for n in frames if n in gt[g])
-        print(f'  X{g}: {nsc} vérités, {len(seq)} appariées en sortie, pistes {dict(tr)}, segments {frag}')
+        print(f'  X{g}: {nsc} truths, {len(seq)} matched in output, tracks {dict(tr)}, segments {frag}')
     # final tracks: purity and false tracks
     for t, b in fin.items():
         hits = Counter(g for (g, n), tt in finm.items() if tt == t)
-        print(f'  T{t}: {len(b)} boîtes, {times[min(b)]:.1f}-{times[max(b)]:.1f}s, appariements {dict(hits)}, non appariées {len(b)-sum(hits.values())}')
+        print(f'  T{t}: {len(b)} boxes, {times[min(b)]:.1f}-{times[max(b)]:.1f}s, matches {dict(hits)}, unmatched {len(b)-sum(hits.values())}')
     OUT[name] = dict(bt=bt, st=st, fin=fin, finm=finm, times=times)
 import pickle; pickle.dump(OUT, open('assoc.pkl', 'wb'))

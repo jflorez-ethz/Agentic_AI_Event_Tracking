@@ -196,7 +196,7 @@ class Incident:
     closed_at_us: int | None = None
     close_reason: str | None = None
     deadline_s: int | None = None  # proposed alert deadline of the class (DEADLINES_S), not signed off
-    cls_label: str = ""  # display name (CLASS_LABELS_FR)
+    cls_label: str = ""  # display name (CLASS_LABELS)
     frame_size: list | None = None  # [W, H] of the native frame
     anchor_box_px: list | None = None  # [x0, y0, x1, y1]: the anchor's cells on the native frame; None: full frame
     object: dict | None = None  # left object (objects.meta): piece, before_us (the "before" image), still_start_us,
@@ -208,8 +208,8 @@ CLOCK_KEYS = ("window_end_us", "local_decision_us", "sent_us", "response_us", "i
 STATES = ("open", "acknowledged", "closed")
 # ARCHITECTURE.md 6.1: proposed deadlines, not signed off by a business owner.
 DEADLINES_S = {INTRUSION: 15, FIGHT: 30, PERSON_DOWN: 60, OBJECT_LEFT: 60}
-CLASS_LABELS_FR = {INTRUSION: "Intrusion en zone interdite", PERSON_DOWN: "Personne au sol", FIGHT: "Bagarre",
-                   OBJECT_LEFT: "Objet abandonné", IMMOBILE: "Immobilité"}
+CLASS_LABELS = {INTRUSION: "Intrusion into a forbidden area", PERSON_DOWN: "Person down", FIGHT: "Fight",
+                OBJECT_LEFT: "Abandoned object", IMMOBILE: "Immobility"}
 
 
 def cells_box(cells, frame_size, grid: int = 4) -> list | None:
@@ -404,7 +404,7 @@ class Registry:
                        c.start_us, c.end_us, evidence=[ev], pre_alert_at_us=at if pre else None,
                        anchor=anc, full_frame=full_frame, source=source, follows=follows.id if follows else None,
                        clock={k: clock.get(k) for k in CLOCK_KEYS}, board=dict(board) if board else None,
-                       deadline_s=DEADLINES_S.get(c.cls), cls_label=CLASS_LABELS_FR.get(c.cls, c.cls),
+                       deadline_s=DEADLINES_S.get(c.cls), cls_label=CLASS_LABELS.get(c.cls, c.cls),
                        frame_size=self.frame_size, anchor_box_px=cells_box(anc, self.frame_size, self.grid))
         inc.notifications.append({"kind": "pre_alert" if pre else "alert", "at_us": at, "key": key})
         self.incidents.append(inc)

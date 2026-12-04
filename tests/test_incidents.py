@@ -202,7 +202,7 @@ def test_demo_zone_files_are_marked_and_unvalidated():
     demos = sorted((ROOT / "experiments/cv_filter/zones").glob("*_demo.json"))
     for path in demos:
         d = json.loads(path.read_text())
-        assert d["demo"] is True and d["validated_by"] is None and "NON VALIDÉ" in d["note"]
+        assert d["demo"] is True and d["validated_by"] is None and "NOT VALIDATED" in d["note"]
         load_zone(path)  # well formed
 
 

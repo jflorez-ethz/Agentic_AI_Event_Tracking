@@ -114,7 +114,7 @@ def test_slump_false_is_look_closely_with_what_was_seen():
     """Held-out Rest_SlumpOnFloor 2.52-3.04 s: nobody is on the floor; the guard sees why to doubt it."""
     incident = run(FIXTURES["slump_false"])
     assert codes(incident) == ["disagreement", "no_floor_seen"] and incident["status"] == "look_closely"
-    assert "debout tout du long" in facts_lines(incident, "fr")[0]
+    assert "standing throughout" in facts_lines(incident)[0]
 
 
 def test_suspicion_with_nobody_on_the_floor_is_marked():
@@ -130,17 +130,16 @@ def test_measured_facts_of_the_real_cases():
     fall = run(FIXTURES["fall_true"])
     assert fall["arrival"]["seconds"] == 1.24 and fall["arrival"]["via"] == ["bending", "kneeling"]
     assert fall["floor_seconds"] >= 8.0 and fall["followup_still_on_floor"]
-    assert "status" not in str(facts_lines(fall, "en")).lower() and fall["doubt_signals"] == []
+    assert "status" not in str(facts_lines(fall)).lower() and fall["doubt_signals"] == []
 
 
 @pytest.mark.parametrize("name", sorted(FIXTURES))
 def test_no_interpretation_words(name):
     incident = run(FIXTURES[name])
-    for lang in ("fr", "en"):
-        for line in facts_lines(incident, lang) + [floor_check.signal_text(x, lang) for x in incident["doubt_signals"]]:
-            assert not INTERPRETATION.search(line), line
+    for line in facts_lines(incident) + [floor_check.signal_text(x) for x in incident["doubt_signals"]]:
+        assert not INTERPRETATION.search(line), line
     assert not INTERPRETATION.search(render_markdown([incident]))
-    assert "vérifi" not in render_markdown([incident]).replace("non vérifié", "")
+    assert "verifi" not in render_markdown([incident]).replace("not verified", "")
 
 
 # ---------- noise injected into the recorded answers ----------
@@ -244,11 +243,11 @@ def test_disagreement_both_ways_and_no_floor_seen():
 def test_kneeling_or_a_seat_after_an_on_the_floor_report_is_look_closely_with_what_was_seen():
     r = signals(seq(["standing"] * 3 + ["kneeling"] * 12))
     assert r["seen"] == "kneeling" and r["status"] == "look_closely"
-    lines = facts_lines(r, "fr")
-    assert "à genoux, personne au sol" in lines[0] and lines[1].startswith("Ce que l'inspection fine a vu : debout")
+    lines = facts_lines(r)
+    assert "kneeling, nobody on the floor" in lines[0] and lines[1].startswith("What the close check saw: standing")
     seat = signals(seq(["standing"] * 3 + ["sitting_on_seat"] * 12))
     assert codes(seat) == ["disagreement", "no_floor_seen", "seat_nearby"]
-    assert "assise sur un siège 00:09.26–00:13.88" in facts_lines(seat, "fr")[1]
+    assert "sitting on a seat 00:09.26–00:13.88" in facts_lines(seat)[1]
 
 
 def test_few_frames_and_short_time_on_the_floor():
@@ -299,7 +298,7 @@ def test_identity_uncertain_in_a_followup():
 
 def test_far_in_time_from_the_report():
     r = signals(seq(FLOOR), anchor=30 * S)
-    assert r["seen"] == "on_floor_not_near_report" and "première image au sol" in facts_lines(r, "fr")[-1]
+    assert r["seen"] == "on_floor_not_near_report" and "first image on the floor" in facts_lines(r)[-1]
 
 
 def test_slow_arrival_is_described_not_refused():
@@ -313,7 +312,7 @@ def test_outcomes():
     end = describe(seq(FLOOR), ANCHOR, aspect=0.75, video_end_us=seq(FLOOR)[-1][0] + 500_000)
     assert end["outcome"]["kind"] == "on_floor_at_end"
     stopped = facts(seq(FLOOR), followup_stopped=True)
-    assert stopped["outcome"]["kind"] == "followup_stopped" and "suivi arrêté" in facts_lines(stopped, "fr")[-1]
+    assert stopped["outcome"]["kind"] == "followup_stopped" and "follow-up stopped" in facts_lines(stopped)[-1]
 
 
 def test_look_closely_cards_come_first():
@@ -321,8 +320,8 @@ def test_look_closely_cards_come_first():
     doubt = {**signals(seq(["lying_on_floor"] * 12)), "anchor_us": 50 * S}
     assert floor_check.order([calm, doubt]) == [doubt, calm]
     text = render_markdown([calm, doubt])
-    assert text.index("à regarder de près") < text.index("aucun signal de doute mesuré")
-    assert "cela ne veut pas dire que c'est vrai" in text
+    assert text.index("look closely") < text.index("no doubt signal measured")
+    assert "this does not mean it is true" in text
 
 
 # ---------- orchestration: follow-ups, linking, merging, budgets, failures ----------
@@ -389,7 +388,7 @@ def test_failed_probe_leaves_an_alert_to_review():
         raise RuntimeError("HTTP 503")
     (i,) = check([("o1", 9 * S)], ask, duration_us=60 * S, aspect=0.75)
     assert (i["status"], i["seen"], codes(i)) == ("look_closely", "probe_failed", ["no_close_check"])
-    assert floor_check.alerting([i]) == [i] and "l'inspection fine a échoué" in floor_check.signal_text(i["doubt_signals"][0], "fr")
+    assert floor_check.alerting([i]) == [i] and "the close check failed" in floor_check.signal_text(i["doubt_signals"][0])
 
 
 # ---------- the two check-in demo runs (real Gemini close-check answers, prompt floor-v1, read on load) ----------

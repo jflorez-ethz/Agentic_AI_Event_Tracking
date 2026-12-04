@@ -42,9 +42,9 @@ for name, xml in CLIPS:
                     used = {j for j, _ in m.values()}
                     for j, b in enumerate(D):
                         if j in used: continue
-                        if any(iou_mat([b[:4]], [s])[0, 0] >= 0.6 for s in stat): k = 'static (meuble/plante/objet)'
-                        elif len(G) and iou_mat([b[:4]], G).max() >= 0.1: k = 'sur une personne (mal localisé/doublon)'
-                        else: k = 'autre'
+                        if any(iou_mat([b[:4]], [s])[0, 0] >= 0.6 for s in stat): k = 'static (furniture/plant/object)'
+                        elif len(G) and iou_mat([b[:4]], G).max() >= 0.1: k = 'on a person (badly located/duplicate)'
+                        else: k = 'other'
                         fps.append((c, k))
         for i, g in enumerate(ids):
             b = G[i]; w, h = b[2] - b[0], b[3] - b[1]
@@ -54,14 +54,14 @@ for name, xml in CLIPS:
             best = iou_mat([b], [d[:4] for d in D01]).max() if D01 else 0.0
             mvt = mv.get((g, n), '')
             rows.append(dict(id=g, n=n, small=np.sqrt(w * h) < 22, edge=min(b[0], b[1], W - b[2], H - b[3]) < 8,
-                             posture='marche' if mvt in ('walking', 'running') else ('active (sur place)' if mvt == 'active' else ('inactive' if mvt == 'inactive' else 'autre')),
+                             posture='walking' if mvt in ('walking', 'running') else ('active (in place)' if mvt == 'active' else ('inactive' if mvt == 'inactive' else 'other')),
                              side=side, furniture=cover >= 0.3, best=best,
                              **{f'{c}_{t}': i in res[(c, t)] for c in ('c01', 'c04') for t in (0.3, 0.5)}))
     R[name] = (rows, fps, stat)
 def pr(rows, fps_n, c, t):
     tp = sum(r[f'{c}_{t}'] for r in rows); return tp
 print('=== Precision / rappel (appariement 1-1 par trame) ===')
-for c, cn in (('c01', 'conf>=0.1 (cache brut)'), ('c04', 'conf>=0.4 (seuil d’activation ByteTrack)')):
+for c, cn in (('c01', 'conf>=0.1 (cache brut)'), ('c04', 'conf>=0.4 (ByteTrack activation threshold)')):
     for t in (0.3, 0.5):
         line = []
         TP = NP = NG = 0
@@ -70,32 +70,32 @@ for c, cn in (('c01', 'conf>=0.1 (cache brut)'), ('c04', 'conf>=0.4 (seuil d’a
             npred = sum(1 for n in det for b in det[n] if b[4] >= (0.1 if c == 'c01' else 0.4))
             tp = sum(r[f'{c}_{t}'] for r in rows); TP += tp; NP += npred; NG += len(rows)
             line.append(f'{name[:12]} P={tp/npred:.3f} R={tp/len(rows):.3f}')
-        print(f'{cn} IoU {t}: ' + ' | '.join(line) + f' || POOL P={TP/NP:.3f} R={TP/NG:.3f} (TP {TP}, préd {NP}, vérité {NG})')
+        print(f'{cn} IoU {t}: ' + ' | '.join(line) + f' || POOL P={TP/NP:.3f} R={TP/NG:.3f} (TP {TP}, pred {NP}, truth {NG})')
 allrows = [r for n in R for r in R[n][0]]
-print('\n=== Personnes XML manquées : nature (conf>=0.1) ===')
+print('\n=== Missed XML people: nature (conf>=0.1) ===')
 for name in list(R) + ['POOL']:
     rows = allrows if name == 'POOL' else R[name][0]
     c = dict(ok=sum(r['c01_0.5'] for r in rows), loc=sum((not r['c01_0.5']) and r['c01_0.3'] for r in rows),
              weak=sum((not r['c01_0.3']) and r['best'] >= 0.1 for r in rows), none=sum(r['best'] < 0.1 for r in rows))
     print(name, len(rows), c)
-print('\n=== Rappel par situation (drapeaux non exclusifs) : n, R@0.5 c0.1, R@0.3 c0.1, R@0.5 c0.4 ===')
+print('\n=== Recall by situation (non-exclusive flags): n, R@0.5 c0.1, R@0.3 c0.1, R@0.5 c0.4 ===')
 def show(lbl, sel):
     s = [r for r in allrows if sel(r)]
     if s: print(f'{lbl:40s} n={len(s):4d}  {np.mean([r["c01_0.5"] for r in s]):.2f}  {np.mean([r["c01_0.3"] for r in s]):.2f}  {np.mean([r["c04_0.5"] for r in s]):.2f}')
-show('toutes', lambda r: True)
-for k, l in (('small', 'petite (sqrt aire<22px)'), ('edge', 'bord image (<8px)'), ('side', 'côte à côte'), ('furniture', 'sur meuble statique')):
-    show(l, lambda r, k=k: r[k]); show('  non ' + l, lambda r, k=k: not r[k])
-for pz in ('marche', 'active (sur place)', 'inactive', 'autre'): show('posture: ' + pz, lambda r, pz=pz: r['posture'] == pz)
-show('aucun drapeau (grande, dégagée, marche)', lambda r: not (r['small'] or r['edge'] or r['side'] or r['furniture']) and r['posture'] == 'marche')
-print('\n=== Par ID XML : n, R@0.5 c0.1, drapeaux dominants ===')
+show('all', lambda r: True)
+for k, l in (('small', 'small (sqrt area<22px)'), ('edge', 'image edge (<8px)'), ('side', 'side by side'), ('furniture', 'on static furniture')):
+    show(l, lambda r, k=k: r[k]); show('  not ' + l, lambda r, k=k: not r[k])
+for pz in ('walking', 'active (in place)', 'inactive', 'other'): show('posture: ' + pz, lambda r, pz=pz: r['posture'] == pz)
+show('no flag (large, clear, walking)', lambda r: not (r['small'] or r['edge'] or r['side'] or r['furniture']) and r['posture'] == 'walking')
+print('\n=== By XML ID: n, R@0.5 c0.1, dominant flags ===')
 for name in R:
     for g in sorted({r['id'] for r in R[name][0]}, key=int):
         s = [r for r in R[name][0] if r['id'] == g]
-        print(f'{name[:12]} X{g}: n={len(s)} R={np.mean([r["c01_0.5"] for r in s]):.2f} small={np.mean([r["small"] for r in s]):.2f} edge={np.mean([r["edge"] for r in s]):.2f} side={np.mean([r["side"] for r in s]):.2f} meuble={np.mean([r["furniture"] for r in s]):.2f} inactive/active={np.mean([r["posture"]!="marche" for r in s]):.2f}')
-print('\n=== Faux positifs IoU 0.5 : type ===')
+        print(f'{name[:12]} X{g}: n={len(s)} R={np.mean([r["c01_0.5"] for r in s]):.2f} small={np.mean([r["small"] for r in s]):.2f} edge={np.mean([r["edge"] for r in s]):.2f} side={np.mean([r["side"] for r in s]):.2f} furniture={np.mean([r["furniture"] for r in s]):.2f} inactive/active={np.mean([r["posture"]!="marche" for r in s]):.2f}')
+print('\n=== False positives IoU 0.5: type ===')
 from collections import Counter
 for c in ('c01', 'c04'):
     C = Counter(k for n in R for cc, k in R[n][1] if cc == c); tot = sum(C.values())
     print(c, tot, {k: f'{v} ({v/tot:.0%})' for k, v in C.items()})
-for name in R: print(name, 'boîtes statiques (non-personnes):', len(R[name][2]))
+for name in R: print(name, 'static boxes (non-people):', len(R[name][2]))
 import pickle; pickle.dump({k: (v[0], v[2]) for k, v in R.items()}, open('detq.pkl', 'wb'))

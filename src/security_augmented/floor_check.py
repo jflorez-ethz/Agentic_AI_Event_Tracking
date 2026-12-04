@@ -422,8 +422,8 @@ def assessment_facts(incident):
     """The only input of the assessment: timed postures of the checked person and the measured facts.
     Never the first look's description, never the doubt signals."""
     segments = seen_segments(incident.get("sequence", []))
-    lines = [f"- {_POSTURE['en'][p]} from {clock(a)} to {clock(b)}" for p, a, b in segments]
-    facts = facts_lines(incident, "en") if floor_seen(incident) else []
+    lines = [f"- {_POSTURE[p]} from {clock(a)} to {clock(b)}" for p, a, b in segments]
+    facts = facts_lines(incident) if floor_seen(incident) else []
     return ("Postures of the person checked:\n" + "\n".join(lines)
             + ("\nMeasured facts:\n" + "\n".join(f"- {f}" for f in facts) if facts else ""))
 
@@ -469,31 +469,16 @@ def assessment_text(incident):
 
 # ---------- plain-language facts (no interpretation words) ----------
 
-_POSTURE = {
-    "fr": {"standing": "debout", "bending": "penchée", "kneeling": "à genoux", "sitting_on_seat": "assise sur un siège",
-           "sitting_on_floor": "assise au sol", "lying_on_floor": "allongée au sol", "not_visible": "hors de vue"},
-    "en": {"standing": "standing", "bending": "bending", "kneeling": "kneeling", "sitting_on_seat": "sitting on a seat",
-           "sitting_on_floor": "sitting on the floor", "lying_on_floor": "lying on the floor", "not_visible": "out of view"},
-}
+_POSTURE = {"standing": "standing", "bending": "bending", "kneeling": "kneeling", "sitting_on_seat": "sitting on a seat",
+            "sitting_on_floor": "sitting on the floor", "lying_on_floor": "lying on the floor", "not_visible": "out of view"}
 _SEEN = {
-    "fr": {
-        "seated": "l'inspection fine montre une personne assise sur un siège, personne au sol",
-        "kneeling": "l'inspection fine montre une personne à genoux, personne au sol",
-        "no_floor": "l'inspection fine ne montre personne au sol",
-        "upright_throughout": "l'inspection fine montre les personnes debout tout du long",
-        "no_person": "l'inspection fine ne montre personne",
-        "probe_failed": "l'inspection fine a échoué",
-        "budget_exhausted": "pas d'inspection fine (budget de la vidéo épuisé)",
-    },
-    "en": {
-        "seated": "the close check shows a person sitting on a seat, nobody on the floor",
-        "kneeling": "the close check shows a person kneeling, nobody on the floor",
-        "no_floor": "the close check shows nobody on the floor",
-        "upright_throughout": "the close check shows the people standing throughout",
-        "no_person": "the close check shows nobody",
-        "probe_failed": "the close check failed",
-        "budget_exhausted": "no close check (the video's check budget was used up)",
-    },
+    "seated": "the close check shows a person sitting on a seat, nobody on the floor",
+    "kneeling": "the close check shows a person kneeling, nobody on the floor",
+    "no_floor": "the close check shows nobody on the floor",
+    "upright_throughout": "the close check shows the people standing throughout",
+    "no_person": "the close check shows nobody",
+    "probe_failed": "the close check failed",
+    "budget_exhausted": "no close check (the video's check budget was used up)",
 }
 
 
@@ -513,15 +498,13 @@ def seen_segments(sequence):
     return out
 
 
-def probe_seen(incident, lang="fr"):
+def probe_seen(incident):
     """What the close check saw for the checked person, as posture segments with times."""
-    P, fr = _POSTURE[lang], lang == "fr"
     segments = seen_segments(incident.get("sequence", []))
     if not segments:
         return None
-    parts = [f"{P[p]} {clock(a)}" + (f"–{clock(b)}" if b != a else "") for p, a, b in segments]
-    head = "Ce que l'inspection fine a vu" if fr else "What the close check saw"
-    return f"{head} : " + " ; ".join(parts) + "." if fr else f"{head}: " + "; ".join(parts) + "."
+    parts = [f"{_POSTURE[p]} {clock(a)}" + (f"–{clock(b)}" if b != a else "") for p, a, b in segments]
+    return "What the close check saw: " + "; ".join(parts) + "."
 
 
 def key_times(incident, limit=4):
@@ -536,87 +519,67 @@ def key_times(incident, limit=4):
     return list(dict.fromkeys(t for t in times if t is not None))[:limit]
 
 
-def facts_lines(incident, lang="fr"):
+def facts_lines(incident):
     """Plain-language lines: only measured facts, no interpretation."""
-    P, fr = _POSTURE[lang], lang == "fr"
+    P = _POSTURE
     if not floor_seen(incident):
-        seen = seen_of(incident)
-        why = _SEEN[lang].get(seen, seen)
-        lines = [(f"Signalé au sol par l'analyse vidéo vers {clock(incident['anchor_us'])} ; {why}." if fr
-                  else f"Reported on the floor by the video analysis at about {clock(incident['anchor_us'])}; {why}.")]
-        shown = probe_seen(incident, lang)
+        why = _SEEN.get(seen_of(incident), seen_of(incident))
+        lines = [f"Reported on the floor by the video analysis at about {clock(incident['anchor_us'])}; {why}."]
+        shown = probe_seen(incident)
         return lines + ([shown] if shown else [])
-    posture = P[incident["floor_postures"][0]["posture"]]
-    lines = [f"Une personne est {posture} à partir de {clock(incident['first_floor_us'])}." if fr
-             else f"A person is {posture} from {clock(incident['first_floor_us'])}."]
+    lines = [f"A person is {P[incident['floor_postures'][0]['posture']]} from {clock(incident['first_floor_us'])}."]
     for seg in incident["floor_postures"][1:]:
-        lines.append(f"Puis {P[seg['posture']]} à {clock(seg['from_us'])}." if fr
-                     else f"Then {P[seg['posture']]} at {clock(seg['from_us'])}.")
+        lines.append(f"Then {P[seg['posture']]} at {clock(seg['from_us'])}.")
     a = incident["arrival"]
     if a["observed"]:
-        via = (", en passant par " + ", ".join(P[v] for v in a["via"]) if fr else ", via " + ", ".join(P[v] for v in a["via"])) if a["via"] else ""
-        lines.append(f"De debout ({clock(a['upright_us'])}) à au sol en {a['seconds']:.1f} s{via}." if fr
-                     else f"From standing ({clock(a['upright_us'])}) to the floor in {a['seconds']:.1f} s{via}.")
+        via = ", via " + ", ".join(P[v] for v in a["via"]) if a["via"] else ""
+        lines.append(f"From standing ({clock(a['upright_us'])}) to the floor in {a['seconds']:.1f} s{via}.")
+    elif a["why"] == "already_on_floor":
+        lines.append("Reaching the floor was not seen: already on the floor when observation began.")
     else:
         before = ", ".join(P[v] for v in a.get("earlier_postures", []))
-        if a["why"] == "already_on_floor":
-            lines.append("Arrivée au sol non observée : déjà au sol au début de l'observation." if fr
-                         else "Reaching the floor was not seen: already on the floor when observation began.")
-        else:
-            lines.append(f"Arrivée au sol non observée (avant : {before} ; pas vue debout)." if fr
-                         else f"Reaching the floor was not seen (before: {before}; not seen standing).")
+        lines.append(f"Reaching the floor was not seen (before: {before}; not seen standing).")
     o, seconds = incident["outcome"], incident["floor_seconds"]
     if o["kind"] == "stood_up":
-        via = (" après " + ", ".join(P[v] for v in o["via"]) if fr else " after " + ", ".join(P[v] for v in o["via"])) if o["via"] else ""
-        lines.append(f"Vue au sol jusqu'à {clock(incident['floor_until_us'])} ({seconds:.1f} s) ; debout à {clock(o['at_us'])}{via}." if fr
-                     else f"Seen on the floor until {clock(incident['floor_until_us'])} ({seconds:.1f} s); standing at {clock(o['at_us'])}{via}.")
+        via = " after " + ", ".join(P[v] for v in o["via"]) if o["via"] else ""
+        lines.append(f"Seen on the floor until {clock(incident['floor_until_us'])} ({seconds:.1f} s); "
+                     f"standing at {clock(o['at_us'])}{via}.")
     elif o["kind"] == "on_floor_at_end":
-        lines.append(f"Toujours au sol à la fin de la vidéo ({clock(o['at_us'])}), au moins {seconds:.1f} s." if fr
-                     else f"Still on the floor at the end of the video ({clock(o['at_us'])}), at least {seconds:.1f} s.")
+        lines.append(f"Still on the floor at the end of the video ({clock(o['at_us'])}), at least {seconds:.1f} s.")
     elif o["kind"] == "last_seen":
-        lines.append(f"Vue au sol jusqu'à {clock(incident['floor_until_us'])} ({seconds:.1f} s) ; à {clock(o['at_us'])} : {P[o['posture']]}." if fr
-                     else f"Seen on the floor until {clock(incident['floor_until_us'])} ({seconds:.1f} s); at {clock(o['at_us'])}: {P[o['posture']]}.")
+        lines.append(f"Seen on the floor until {clock(incident['floor_until_us'])} ({seconds:.1f} s); "
+                     f"at {clock(o['at_us'])}: {P[o['posture']]}.")
     else:
-        lines.append(f"Toujours au sol à {clock(o['at_us'])}, au moins {seconds:.1f} s (suivi arrêté)." if fr
-                     else f"Still on the floor at {clock(o['at_us'])}, at least {seconds:.1f} s (follow-up stopped).")
+        lines.append(f"Still on the floor at {clock(o['at_us'])}, at least {seconds:.1f} s (follow-up stopped).")
     if seen_of(incident) == "on_floor_not_near_report":
-        lines.append(f"Signalé vers {clock(incident['anchor_us'])} ; la première image au sol est à {clock(incident['first_floor_us'])}." if fr
-                     else f"Reported at about {clock(incident['anchor_us'])}; the first image on the floor is at {clock(incident['first_floor_us'])}.")
+        lines.append(f"Reported at about {clock(incident['anchor_us'])}; "
+                     f"the first image on the floor is at {clock(incident['first_floor_us'])}.")
     return lines
 
 
-def signal_text(signal, lang="en"):
+def signal_text(signal):
     """One doubt signal with its measured value, in plain language."""
-    code, v, fr = signal["code"], signal.get("value"), lang == "fr"
+    code, v = signal["code"], signal.get("value")
     number, at = isinstance(v, (int, float)), isinstance(v, int)
     if code == "disagreement":
         if v == "reported_nobody_on_floor":
-            return ("Désaccord : le premier regard la dit au sol, l'inspection fine ne voit personne au sol" if fr
-                    else "Disagreement: the first look reported someone on the floor; the close check shows nobody on the floor")
-        return ("Désaccord : le premier regard avait seulement un doute, l'inspection fine voit quelqu'un au sol" if fr
-                else "Disagreement: the first look only suspected it; the close check shows someone on the floor")
+            return "Disagreement: the first look reported someone on the floor; the close check shows nobody on the floor"
+        return "Disagreement: the first look only suspected it; the close check shows someone on the floor"
     texts = {
-        "no_floor_seen": ("L'inspection fine ne voit personne au sol", "The close check shows nobody on the floor"),
-        "few_floor_frames": (f"Seulement {v} image(s) au sol dans l'inspection fine", f"Only {v} close-check image(s) on the floor"),
-        "short_floor": (f"Au sol {v:.1f} s seulement, puis vue hors du sol" if number else "Au sol peu de temps",
-                        f"On the floor only {v:.1f} s, then seen off the floor" if number else "On the floor briefly"),
-        "arrival_not_seen": ("Arrivée au sol non observée", "Reaching the floor was not seen"),
-        "small_person": (f"Personne petite dans l'image ({v} px de haut)", f"Small in the image ({v} px tall)"),
-        "image_edge": (f"Au bord de l'image ({v} px du bord)", f"At the image edge ({v} px from the border)"),
-        "moving_on_floor": (f"Se déplace de {v:.0%} de la largeur de l'image alors qu'elle est dite au sol" if number else "Se déplace au sol",
-                            f"Moves {v:.0%} of the image width while reported on the floor" if number else "Moves while on the floor"),
-        "seat_nearby": (f"Siège à côté de la personne (vu à {clock(v)})" if at else "Siège à côté de la personne",
-                        f"A seat next to the person (seen at {clock(v)})" if at else "A seat next to the person"),
-        "posture_flicker": (f"Posture changeante : {v}", f"Changing posture: {v}"),
-        "identity_uncertain": (f"Plusieurs personnes près de sa dernière position à {clock(v)} : identité incertaine dans le suivi" if at
-                               else "Identité incertaine dans le suivi",
-                               f"Several people near the last known position at {clock(v)}: identity uncertain in the follow-up" if at
-                               else "Identity uncertain in the follow-up"),
-        "no_close_check": ("Pas d'inspection fine (" + _SEEN["fr"].get(v, str(v)) + ")",
-                           "No close check (" + _SEEN["en"].get(v, str(v)) + ")"),
+        "no_floor_seen": "The close check shows nobody on the floor",
+        "few_floor_frames": f"Only {v} close-check image(s) on the floor",
+        "short_floor": f"On the floor only {v:.1f} s, then seen off the floor" if number else "On the floor briefly",
+        "arrival_not_seen": "Reaching the floor was not seen",
+        "small_person": f"Small in the image ({v} px tall)",
+        "image_edge": f"At the image edge ({v} px from the border)",
+        "moving_on_floor": f"Moves {v:.0%} of the image width while reported on the floor" if number else "Moves while on the floor",
+        "seat_nearby": f"A seat next to the person (seen at {clock(v)})" if at else "A seat next to the person",
+        "posture_flicker": f"Changing posture: {v}",
+        "identity_uncertain": (f"Several people near the last known position at {clock(v)}: identity uncertain in the follow-up"
+                               if at else "Identity uncertain in the follow-up"),
+        "no_close_check": "No close check (" + _SEEN.get(v, str(v)) + ")",
     }
-    fr_text, en_text = texts.get(code, (code, code))
-    return fr_text if fr else en_text
+    return texts.get(code, code)
 
 
 def alerting(incidents):
@@ -627,20 +590,20 @@ def alerting(incidents):
 def render_markdown(incidents):
     shown = order(alerting(incidents))
     closely = sum(look_closely(i) for i in shown)
-    lines = [f"## Personnes au sol, pour le garde ({len(shown)}" + (f", dont {closely} à regarder de près)" if closely else ")"), ""]
+    lines = [f"## People on the floor, for the guard ({len(shown)}" + (f", {closely} to look at closely)" if closely else ")"), ""]
     if not shown:
-        lines += ["Aucune personne au sol signalée.", ""]
+        lines += ["No person on the floor reported.", ""]
     else:
-        lines += ["Faits mesurés par une inspection fine (environ 4 images par seconde) et un suivi (1 image par seconde). "
-                  "Le système ne décide pas : il signale ce qui peut faire douter. Le garde juge.", ""]
+        lines += ["Facts measured by a close check (about 4 images per second) and a follow-up (1 image per second). "
+                  "The system does not decide: it reports what may cast doubt. The guard judges.", ""]
     for n, incident in enumerate(shown, 1):
-        badge = "à regarder de près" if look_closely(incident) else "aucun signal de doute mesuré"
-        lines.append(f"{n}. **Personne au sol — {badge}**")
-        lines += [f"   - {line}" for line in facts_lines(incident, "fr")]
+        badge = "look closely" if look_closely(incident) else "no doubt signal measured"
+        lines.append(f"{n}. **Person on the floor — {badge}**")
+        lines += [f"   - {line}" for line in facts_lines(incident)]
         text = assessment_text(incident)
-        lines.append(f"   - Avis du système (non vérifié, en anglais) : {text}" if text else "   - Avis du système : aucun.")
+        lines.append(f"   - System assessment (not verified): {text}" if text else "   - System assessment: none.")
         signals = incident.get("doubt_signals", [])
-        lines.append("   - Signaux de doute : " + ("; ".join(signal_text(s, "fr") for s in signals) + "." if signals
-                                                  else "aucun signal mesuré (cela ne veut pas dire que c'est vrai)."))
+        lines.append("   - Doubt signals: " + ("; ".join(signal_text(s) for s in signals) + "." if signals
+                                               else "no signal measured (this does not mean it is true)."))
         lines.append("")
     return "\n".join(lines) + "\n"

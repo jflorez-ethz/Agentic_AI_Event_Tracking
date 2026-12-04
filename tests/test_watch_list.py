@@ -68,7 +68,7 @@ def test_unverified_level_1_floor_report_is_always_a_guard_alert():
         floor_check.mark(incident, first_look="reported", aspect=0.75)
         assert (incident["seen"], incident["status"]) == (seen, "look_closely")
         assert floor_check.alerting([incident]) == [incident]
-        assert "à regarder de près" in floor_check.render_markdown([incident])
+        assert "look closely" in floor_check.render_markdown([incident])
 
 
 def test_level_1_person_on_the_floor_is_always_an_alert():
@@ -94,4 +94,4 @@ def test_reports_use_watch_list_wording_never_security(tmp_path):
     page = guard_report.render(json.loads((ROOT / "experiments/leftbox_live.HwKyEx/run/analysis.json").read_text()))
     assert '<span class="tag sec">Watch-list event</span>' in page
     md = render({"alerts": [], "not_alerted": []})
-    assert md.startswith("## À vérifier par le garde (0)") and "sécurité" not in md
+    assert md.startswith("## For the guard to check (0)") and "security" not in md

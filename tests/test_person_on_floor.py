@@ -105,10 +105,10 @@ def test_person_on_floor_facts_reach_report_queue_and_questions_never_as_support
     assert "doubt" not in prompt.lower() and "look closely" not in prompt.lower()
     assert incident["assessment"]["status"] == "ok"
     report = result.report
-    assert report.startswith("## Personnes au sol, pour le garde (1)") and "aucun signal de doute mesuré" in report
-    assert "Avis du système (non vérifié, en anglais) : The postures are consistent with a fall" in report
-    assert "De debout" in report and "allongée au sol" in report and "Toujours au sol à la fin de la vidéo" in report
-    assert "faits vérifiés" not in report
+    assert report.startswith("## People on the floor, for the guard (1)") and "no doubt signal measured" in report
+    assert "System assessment (not verified): The postures are consistent with a fall" in report
+    assert "From standing" in report and "lying on the floor" in report and "Still on the floor at the end of the video" in report
+    assert "verified facts" not in report
     (alert,) = result.review["floor_alerts"]
     assert alert["status"] == "no_doubt_signal" and alert["frames"] and alert["level"] == 1
     assert alert["system_assessment"].startswith("The postures are consistent with")
@@ -123,7 +123,7 @@ def test_assessment_that_states_a_fall_or_an_interpretation_is_not_shown():
         result, _ = run(Provider(lambda t: "standing" if t < 3 else "lying_on_floor", assessment=sentence))
         (incident,) = result.floor_incidents
         assert (incident["assessment"]["status"], incident["assessment"]["why"]) == ("rejected", why)
-        assert sentence not in result.report and "Avis du système : aucun." in result.report
+        assert sentence not in result.report and "System assessment: none." in result.report
         assert incident["status"] == "no_doubt_signal"  # the assessment never changes the status
 
 
@@ -151,7 +151,7 @@ def test_false_report_is_look_closely_and_never_confirmed():
     assert event.verdict == "insufficient"
     (alert,) = result.review["floor_alerts"]
     assert (alert["status"], alert["reason_code"]) == ("look_closely", "disagreement,no_floor_seen")
-    assert "à regarder de près" in result.report and "debout tout du long" in result.report
+    assert "look closely" in result.report and "standing throughout" in result.report
 
 
 def test_probe_failure_is_recorded_and_look_closely():
@@ -168,7 +168,7 @@ def test_kneeling_after_an_on_the_floor_report_goes_to_the_guard():
     (incident,) = result.floor_incidents
     assert (incident["seen"], incident["status"]) == ("kneeling", "look_closely")
     (alert,) = result.review["floor_alerts"]
-    assert alert["status"] == "look_closely" and "à genoux" in result.report
+    assert alert["status"] == "look_closely" and "kneeling" in result.report
 
 
 def test_archived_person_fell_stays_readable():

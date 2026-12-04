@@ -463,27 +463,27 @@ def control() -> None:
             pools["chad"].append(v)
         elif v["source"] == "ABODA":
             pools["aboda"].append(v)
-    rng = random.Random(f"{SEED}|controle-ia")
+    rng = random.Random(f"{SEED}|controle-ia")  # seed string kept as frozen: it fixes the draw
     pick = rng.sample(sorted(pools["ucf"], key=lambda v: v["video"]), 4) + \
         rng.sample(sorted(pools["chad"], key=lambda v: v["video"]), 4) + \
         rng.sample(sorted(pools["aboda"], key=lambda v: v["video"]), 2)
     lines = []
     for n, v in enumerate(pick, 1):
         if v["source"].startswith("UCF") and (v["source"], v["video"]) in skipped:
-            prop = "écartée : " + v.get("notes", "")
+            prop = "excluded: " + v.get("notes", "")
         elif v["incidents"]:
             parts = []
             for i in v["incidents"]:
-                cls = {"fight": "bagarre", "person_down": "personne au sol", "object_left": "objet abandonné",
-                       "other": "autre (ni bagarre ni personne au sol)"}[i["class"]]
-                extra = f", dernière présence du propriétaire {i['last_owner_s']} s" if "last_owner_s" in i else ""
-                parts.append(f"{cls} de {i['start_s']} à {i['end_s']} s{extra}")
-            prop = " ; ".join(parts)
+                cls = {"fight": "fight", "person_down": "person down", "object_left": "abandoned object",
+                       "other": "other (neither fight nor person down)"}[i["class"]]
+                extra = f", owner last seen at {i['last_owner_s']} s" if "last_owner_s" in i else ""
+                parts.append(f"{cls} from {i['start_s']} to {i['end_s']} s{extra}")
+            prop = "; ".join(parts)
         else:
-            prop = "rien"
-        lines.append({"n": n, "source": v["source"], "video": v["video"], "chemin": v["file"],
-                      "proposition_ia": prop, "notes_ia": v.get("notes", ""), "d_accord": "", "pas_d_accord": "",
-                      "commentaire": ""})
+            prop = "nothing"
+        lines.append({"n": n, "source": v["source"], "video": v["video"], "path": v["file"],
+                      "ai_proposal": prop, "ai_notes": v.get("notes", ""), "agree": "", "disagree": "",
+                      "comment": ""})
     f = HERE / "truth/controle_ia.csv"
     with f.open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(lines[0]))

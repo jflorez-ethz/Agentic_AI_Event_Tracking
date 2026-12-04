@@ -183,8 +183,8 @@ def select(prepared, ceiling: float = CEILING, out: Path = HERE / "general_eval_
            "guaranteed_usd": round(total, 4), "dropped_normal_units": dropped, "refused": refused,
            "by_source": rows, "kept": keep}
     if refused:
-        sel["refusal"] = (f"Refus : coût garanti {total:.2f} $ au-delà du plafond de {ceiling:.0f} $ ; aucun incident "
-                          f"n'est retiré ; rien n'est envoyé")
+        sel["refusal"] = (f"Refusal: guaranteed cost {total:.2f} USD above the {ceiling:.0f} USD ceiling; no incident "
+                          f"is removed; nothing is sent")
     out.write_text(json.dumps(sel, indent=1, ensure_ascii=False) + "\n")
     return sel
 
@@ -285,23 +285,23 @@ def bootstrap(units_rows, num, den, n=10_000, seed=SEED):
 
 def verdict_recall(n, x, ci):
     if n < MIN_EVENTS:
-        return "non évalué"
+        return "not evaluated"
     rate = x / n
     if ci and rate >= 0.9 and ci[0] >= 0.75:
-        return "réussite"
+        return "success"
     if ci and ci[1] < 0.9:
-        return "échec"
-    return "indéterminé"
+        return "failure"
+    return "undetermined"
 
 
 def verdict_rate(ci, limit):
     if ci is None:
-        return "indéterminé"
+        return "undetermined"
     if ci[1] <= limit if limit == 2 else ci[1] < limit:
-        return "réussite"
+        return "success"
     if ci[0] > limit:
-        return "échec"
-    return "indéterminé"
+        return "failure"
+    return "undetermined"
 
 
 def score(run: Path, sel_path: Path, archive_name="answers.jsonl", out_name="general_eval") -> dict:
@@ -369,8 +369,8 @@ def score(run: Path, sel_path: Path, archive_name="answers.jsonl", out_name="gen
             ne = [e for u in recall_units for e in u["events"] if e["class"] == cls and not e["eligible"]]
             out["not_eligible"] = {"events": len(ne), "incidents_matched": sum(e["matched"] for e in ne)}
         classes[cls] = out
-    classes["intrusion"] = {"all": {"verdict": "non évaluée", "why": "aucune source annotée ; démo sur G509"}}
-    classes["incendie"] = {"all": {"verdict": "non couvert"}}
+    classes["intrusion"] = {"all": {"verdict": "not evaluated", "why": "no annotated source; demo on G509"}}
+    classes["fire"] = {"all": {"verdict": "not covered"}}
     strata = {}
     for st in ("quiet", "busy"):
         us_ = [u for u in normal_units if u["stratum"] == st]
@@ -408,30 +408,30 @@ def score(run: Path, sel_path: Path, archive_name="answers.jsonl", out_name="gen
 
 
 def markdown(r) -> str:
-    names = {"fight": "Bagarre", "person_down": "Personne au sol", "object_left": "Objet abandonné",
-             "intrusion": "Intrusion", "incendie": "Incendie"}
-    lines = ["# Évaluation générale : résultats", "", f"Écrit le {r['written']} ; commit {r['freeze']['head']} "
-             f"({'gelé v1-gel' if r['freeze']['ok'] else 'NON GELÉ : essai seulement'}).", "",
-             "## Part signalée dans le délai (sites jamais vus), dans l'ordre des classes", "",
-             "| Classe | Groupe | Événements | Signalés à temps | Part | Intervalle 95 % | Délai médian | Pire délai | Verdict |",
+    names = {"fight": "Fight", "person_down": "Person down", "object_left": "Abandoned object",
+             "intrusion": "Intrusion", "fire": "Fire"}
+    lines = ["# General evaluation: results", "", f"Written {r['written']}; commit {r['freeze']['head']} "
+             f"({'frozen v1-gel' if r['freeze']['ok'] else 'NOT FROZEN: trial only'}).", "",
+             "## Share flagged within the deadline (sites never seen), in class order", "",
+             "| Class | Group | Events | Flagged in time | Share | 95 % interval | Median delay | Worst delay | Verdict |",
              "|---|---|---:|---:|---:|---|---:|---:|---|"]
-    for cls in ("fight", "person_down", "object_left", "intrusion", "incendie"):
+    for cls in ("fight", "person_down", "object_left", "intrusion", "fire"):
         for g, v in r["classes"][cls].items():
             if g in ("outside_quota", "not_eligible"):
                 continue
             lines.append(f"| {names[cls]} | {g} | {v.get('events', '')} | {v.get('signalled_in_time', '')} | "
                          f"{v.get('share', '')} | {v.get('ci95', '')} | {v.get('delay_median_s', '')} | "
                          f"{v.get('delay_max_s', '')} | {v.get('verdict', '')} |")
-    lines += ["", "## Base normale : fausses alertes et coût", "",
-              "| Strate | Heures | Fausses alertes / h | Intervalle | Verdict | $/h 2026 | $/h 2027 + relecture | Intervalle | Verdict |",
+    lines += ["", "## Normal base: false alerts and cost", "",
+              "| Stratum | Hours | False alerts / h | Interval | Verdict | USD/h 2026 | USD/h 2027 + review | Interval | Verdict |",
               "|---|---:|---:|---|---|---:|---:|---|---|"]
     for st, v in r["normal_base"].items():
         lines.append(f"| {st} | {v['hours']} | {v['false_alerts_per_hour']} | {v['false_alerts_ci95']} | "
                      f"{v['false_alerts_verdict']} | {v['usd_per_camera_hour_2026']} | "
                      f"{v['usd_per_camera_hour_2027_with_review']} | {v['cost_ci95']} | {v['cost_verdict']} |")
     t = r["technical"]
-    lines += ["", "## Technique", "", f"Fenêtres non jugées {t['not_judged']} ; réponses hors schéma "
-              f"{t['invalid_answers']} ; plantages {len(t['crashes'])} ; dépense réelle {t['real_usd']} $ ; délais : "
+    lines += ["", "## Technical", "", f"Windows not judged {t['not_judged']}; answers off schema "
+              f"{t['invalid_answers']}; crashes {len(t['crashes'])}; actual spend {t['real_usd']} USD; latency: "
               f"{t['latency']}", ""]
     return "\n".join(lines) + "\n"
 

@@ -35,8 +35,8 @@ def test_leftbox_box_is_an_alert_with_short_frame_selection_and_no_routine_alert
     assert result["counts"] == {"needs_review": 1, "supported_security": 0, "unclear": 0,
                                 "not_alerted": {"zone_undefined": 0, "contradicted": 0}}
     text = render(result)
-    assert text.startswith("## À vérifier par le garde (1)")
-    assert "Objet déposé" in text and "6 sur 20 images citées" in text and "Question :" in text
+    assert text.startswith("## For the guard to check (1)")
+    assert "Object placed" in text and "6 of 20 cited images" in text and "Question:" in text
 
 
 def test_alert_is_never_evidence():
@@ -83,7 +83,7 @@ def test_unfinished_and_affirmative_reason_flag():
     assert review((stopped,), analysis.trace, analysis.evidence)["alerts"][0]["reason_code"] == "unfinished"
     odd = replace(box, reason="The cited frames establish the placement of the box.")
     (alert,) = review((odd,), (), analysis.evidence)["alerts"]
-    assert alert["model_reason_affirmative"] and "paraît affirmatif" in render({"alerts": [alert], "not_alerted": []})
+    assert alert["model_reason_affirmative"] and "sounds affirmative" in render({"alerts": [alert], "not_alerted": []})
 
 
 def test_end_to_end_report_starts_with_alerts(tmp_path):
@@ -122,8 +122,8 @@ def test_end_to_end_report_starts_with_alerts(tmp_path):
                            plan=InspectionPlan(window_us=4_000_000, frame_step_us=500_000),
                            budget=Budget(max_initial_windows=2, max_candidates=2, max_inspections=0,
                                          max_agent_calls=6, max_verification_iterations=2))
-    assert result.report.startswith("## À vérifier par le garde (1)")
-    assert result.report.index("## À vérifier par le garde") < result.report.index("# Video investigation")
+    assert result.report.startswith("## For the guard to check (1)")
+    assert result.report.index("## For the guard to check") < result.report.index("# Video investigation")
     (alert,) = result.review["alerts"]
     assert alert["category"] == "object_placed" and alert["reason_code"] == "missing_corroboration"
     assert result.review["counts"]["needs_review"] == 1

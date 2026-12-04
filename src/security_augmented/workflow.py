@@ -860,7 +860,7 @@ def _floor_check(video, evidence, candidates, ask, trace, assess_call=None):
         start = incident.get("first_floor_us", incident["anchor_us"])
         end = max(start, incident.get("floor_until_us", start)) + 1
         events.append(Event(FLOOR_CATEGORY, Interval(start, end), "insufficient",
-                            " ".join(facts_lines(incident, "en")), tuple(incident["observation_ids"]), citations))
+                            " ".join(facts_lines(incident)), tuple(incident["observation_ids"]), citations))
     return incidents, tuple(events)
 
 
@@ -882,8 +882,7 @@ def _floor_alerts(video, incidents, floor_events):
             "interval": {"start_us": start, "end_us": max(start, incident.get("floor_until_us", start)) + 1},
             "reason_code": ",".join(s["code"] for s in signals) or "no_doubt_signal",
             "frames": sorted(frames, key=lambda f: f["source_time_us"]),
-            "facts_fr": facts_lines(incident, "fr"), "facts_en": facts_lines(incident, "en"),
-            "doubt_signals_fr": [signal_text(s, "fr") for s in signals], "doubt_signals_en": [signal_text(s, "en") for s in signals],
+            "facts_en": facts_lines(incident), "doubt_signals_en": [signal_text(s) for s in signals],
             "system_assessment": assessment_text(incident), "operator_label": None,
         })
     return alerts
@@ -905,8 +904,8 @@ def _floor_answer(analysis, interval):
              f"({sum(look_closely(i) for i in shown)} to look at closely). The system does not decide what happened."]
     for incident in shown:
         signals = incident.get("doubt_signals", [])
-        lines.append(f"- {_time(span(incident).start_us)}: " + " ".join(facts_lines(incident, "en"))
-                     + (" Look closely: " + "; ".join(signal_text(x, "en") for x in signals) + "." if signals
+        lines.append(f"- {_time(span(incident).start_us)}: " + " ".join(facts_lines(incident))
+                     + (" Look closely: " + "; ".join(signal_text(x) for x in signals) + "." if signals
                         else " No doubt signal measured (this does not mean it is true)."))
     events = tuple(e for e in analysis.unresolved if e.category == "person_on_floor"
                    and any(_overlaps(e.interval, span(i)) for i in shown))

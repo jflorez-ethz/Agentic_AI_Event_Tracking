@@ -235,18 +235,18 @@ def problems(report) -> list:
 
 
 def markdown(r) -> str:
-    lines = [f"# Pilote (lot 3) : rapport technique{' — FAUX CLIENT, aucun envoi' if r['fake_client'] else ''}", "",
-             f"Écrit le {r['written']}. Modèle {r['model']}, tarifs {r['prices']}, plafond {r['ceiling_usd']} $, "
-             f"maximum garanti {r['guaranteed_max_usd']} $, dépense réelle {r['real_usd_total']} $.", "",
-             "Les résultats du pilote ne sont pas une preuve (ARCHITECTURE.md 15.1). On corrige les bugs ; on ne "
-             "change ni la question ni les seuils (11.3).", "", "## Problèmes techniques", ""]
-    lines += [f"- {p}" for p in r["problems"]] or ["- aucun"]
+    lines = [f"# Pilot (batch 3): technical report{' — FAKE CLIENT, nothing sent' if r['fake_client'] else ''}", "",
+             f"Written {r['written']}. Model {r['model']}, {r['prices']} prices, ceiling {r['ceiling_usd']} USD, "
+             f"guaranteed maximum {r['guaranteed_max_usd']} USD, actual spend {r['real_usd_total']} USD.", "",
+             "The pilot results are not evidence (ARCHITECTURE.md 15.1). Bugs are fixed; neither the question nor the "
+             "thresholds are changed (11.3).", "", "## Technical problems", ""]
+    lines += [f"- {p}" for p in r["problems"]] or ["- none"]
     lat = r["latency_all"]
-    lines += ["", "## Délais (réponses valides)", "",
-              f"médiane {lat['median_s']} s, p95 {lat['p95_s']} s, p99 {lat['p99_s']} s, maximum {lat['max_s']} s ; "
-              f"{lat['over_15s']} au-delà de 15 s ({lat['share_over_15s']:.1%}). Règle 11.3 : {lat['rule_11_3']}.",
+    lines += ["", "## Latency (valid answers)", "",
+              f"median {lat['median_s']} s, p95 {lat['p95_s']} s, p99 {lat['p99_s']} s, maximum {lat['max_s']} s; "
+              f"{lat['over_15s']} over 15 s ({lat['share_over_15s']:.1%}). Rule 11.3: {lat['rule_11_3']}.",
               "", "## Par source", "",
-              "| Source | Appels | Tentatives | Hors schéma | > 15 s | Non jugées | Incidents | Doublons | Coût $ |",
+              "| Source | Calls | Attempts | Off schema | > 15 s | Not judged | Incidents | Duplicates | Cost USD |",
               "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for s in r["sources"]:
         if "crash" in s:
@@ -255,7 +255,7 @@ def markdown(r) -> str:
         lines.append(f"| {s['source']} | {s['calls']} | {s['attempts']} | {len(s['invalid_answers'])} | "
                      f"{s['over_15s']} | {len(s['not_judged'])} | {s['incidents']} | {len(s['duplicates'])} | "
                      f"{s['real_usd']} |")
-    lines += ["", "## Planches à vérifier à l'œil (tirage de 20)", ""] + [f"- `{b}`" for b in r["boards_to_check_by_eye"]]
+    lines += ["", "## Boards to check by eye (draw of 20)", ""] + [f"- `{b}`" for b in r["boards_to_check_by_eye"]]
     return "\n".join(lines) + "\n"
 
 

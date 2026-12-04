@@ -10,7 +10,7 @@ import pytest
 from security_augmented import hybrid
 from security_augmented.activity_filter import US
 from security_augmented.hybrid import board_path, plan, replay, store_boards
-from security_augmented.incidents import (CLASS_LABELS_FR, DEADLINES_S, INTRUSION, PERSON_DOWN, ActionLog, Candidate,
+from security_augmented.incidents import (CLASS_LABELS, DEADLINES_S, INTRUSION, PERSON_DOWN, ActionLog, Candidate,
                                           IncidentIds, Registry, cells_box)
 
 CAM = "G509"
@@ -190,7 +190,7 @@ def test_the_anchor_box_deadline_and_display_name():
                                                                                                          (1920, 1080))
     assert fall.anchor_box_px == [960, 810, 1920, 1080]
     assert (intr.deadline_s, fall.deadline_s) == (DEADLINES_S[INTRUSION], DEADLINES_S[PERSON_DOWN]) == (15, 60)
-    assert intr.cls_label == CLASS_LABELS_FR[INTRUSION] == "Intrusion en zone interdite"
+    assert intr.cls_label == CLASS_LABELS[INTRUSION] == "Intrusion into a forbidden area"
     assert cells_box([], (1920, 1080)) is None and cells_box([5], None) is None
 
 

@@ -9,5 +9,5 @@
  "r2_mode": "triage",
  "demo": true,
  "validated_by": null,
- "note": "DÉMO, NON VALIDÉ PAR LE MÉTIER. Zone interdite fictive pour la démonstration du 11 décembre : les cellules 9 et 10 (l'escalier), armées toute la journée. Des personnes annotées y passent à partir de 180 s et V3 les détecte. Ne jamais charger ce fichier comme configuration de production : arch_chain.py ne le lit qu'avec --demo-zone."
+ "note": "DEMO, NOT VALIDATED BY THE BUSINESS. Fictitious forbidden area for the 11 December demonstration: cells 9 and 10 (the staircase), armed all day. Annotated people pass there from 180 s and V3 detects them. Never load this file as a production configuration: arch_chain.py reads it only with --demo-zone."
 }

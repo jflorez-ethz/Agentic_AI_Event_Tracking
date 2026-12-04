@@ -90,15 +90,15 @@ def test_matching_deadline_one_incident_per_event_and_object_eligibility():
 
 
 def test_verdicts_and_bootstrap():
-    assert ge.verdict_recall(4, 4, None) == "non évalué"
-    assert ge.verdict_recall(60, 58, [0.9, 1.0]) == "réussite"
-    assert ge.verdict_recall(60, 40, [0.55, 0.8]) == "échec"
-    assert ge.verdict_recall(60, 52, [0.78, 0.93]) == "indéterminé"
+    assert ge.verdict_recall(4, 4, None) == "not evaluated"
+    assert ge.verdict_recall(60, 58, [0.9, 1.0]) == "success"
+    assert ge.verdict_recall(60, 40, [0.55, 0.8]) == "failure"
+    assert ge.verdict_recall(60, 52, [0.78, 0.93]) == "undetermined"
     units = [{"x": 1, "n": 1}] * 20
     assert ge.bootstrap(units, lambda u: u["x"], lambda u: u["n"], n=200) == [1.0, 1.0]
     assert ge.bootstrap(units[:3], lambda u: u["x"], lambda u: u["n"]) is None
-    assert ge.verdict_rate([0.5, 1.9], 2) == "réussite" and ge.verdict_rate([2.5, 4.0], 2) == "échec"
-    assert ge.verdict_rate([1.0, 1.4], 1.56) == "réussite" and ge.verdict_rate([1.0, 2.0], 1.56) == "indéterminé"
+    assert ge.verdict_rate([0.5, 1.9], 2) == "success" and ge.verdict_rate([2.5, 4.0], 2) == "failure"
+    assert ge.verdict_rate([1.0, 1.4], 1.56) == "success" and ge.verdict_rate([1.0, 2.0], 1.56) == "undetermined"
 
 
 def _unit(uid, set_, source, minutes, n_calls):
@@ -113,7 +113,7 @@ def test_selection_reduces_the_normal_base_only_keeping_10_minutes_per_source_or
     assert not sel["refused"] and "r" in sel["kept"] and len(sel["dropped_normal_units"]) == 2
     assert sel["guaranteed_usd"] <= 7.0 and sel["by_source"]["MEVA G300"]["minutes"] == 10
     sel = ge.select(prepared, ceiling=5.5, out=tmp_path / "s.json")  # the 10-minute floor cannot go lower
-    assert sel["refused"] and "Refus" in sel["refusal"] and "r" in sel["kept"]
+    assert sel["refused"] and "Refusal" in sel["refusal"] and "r" in sel["kept"]
 
 
 def test_the_evaluation_refuses_off_the_frozen_commit(monkeypatch):

@@ -26,31 +26,31 @@ OWN_SECTION = frozenset({"person_on_floor"})
 MAX_REVIEW_FRAMES = 6
 
 _WHAT = {
-    "object_placed": "Objet déposé", "object_removed": "Objet retiré", "person_fell": "Personne à terre", "person_on_floor": "Personne au sol",
-    "person_enters_area": "Entrée dans une zone", "object_appeared": "Objet apparu",
-    "object_disappeared": "Objet disparu",
+    "object_placed": "Object placed", "object_removed": "Object removed", "person_fell": "Person fell", "person_on_floor": "Person on the floor",
+    "person_enters_area": "Entry into an area", "object_appeared": "Object appeared",
+    "object_disappeared": "Object disappeared",
 }
 _QUESTION = {
-    "object_placed": "Un objet est-il posé puis laissé sur place ?",
-    "object_removed": "Un objet est-il retiré ?",
-    "person_fell": "Une personne est-elle à terre ?",
-    "person_on_floor": "Une personne est-elle au sol ?",
-    "person_enters_area": "Une personne entre-t-elle dans la zone surveillée ?",
-    "object_appeared": "Un objet apparaît-il vraiment, sans être déjà présent avant ?",
-    "object_disappeared": "Un objet disparaît-il vraiment ?",
+    "object_placed": "Is an object put down and left there?",
+    "object_removed": "Is an object taken away?",
+    "person_fell": "Has a person fallen?",
+    "person_on_floor": "Is a person on the floor?",
+    "person_enters_area": "Does a person enter the watched area?",
+    "object_appeared": "Does an object really appear, without being there before?",
+    "object_disappeared": "Does an object really disappear?",
 }
 _WHY = {
-    "not_checked": "Non vérifié : laissé de côté au tri, faute de place de vérification.",
-    "missing_corroboration": "Vérifié mais non confirmé : les images examinées ne suffisent pas à le corroborer.",
-    "inspection_rejected": "La vérification n'a pas pu obtenir de nouvelles images.",
-    "inspection_rejected/no_new_frames": ("La vérification n'a pas pu obtenir de nouvelles images : "
-                                          "celles demandées avaient déjà toutes été examinées."),
-    "invalid_verdict": "La décision de vérification était invalide et a été refusée.",
-    "unfinished": "La vérification s'est arrêtée avant de conclure (limite d'itérations, d'appels ou échec d'outil).",
-    "unclear_observation": ("Possible, non confirmé : l'analyse vidéo soupçonne cet événement sans l'avoir vu "
-                            "clairement."),
-    "contradicted": ("La vérification juge que les images ne le montrent pas. "
-                     "À confirmer quand même : ce type d'événement n'est jamais écarté par l'agent."),
+    "not_checked": "Not checked: set aside at triage, for lack of verification capacity.",
+    "missing_corroboration": "Checked but not confirmed: the images examined are not enough to corroborate it.",
+    "inspection_rejected": "The verification could not obtain new images.",
+    "inspection_rejected/no_new_frames": ("The verification could not obtain new images: "
+                                          "all the requested ones had already been examined."),
+    "invalid_verdict": "The verification decision was invalid and was rejected.",
+    "unfinished": "The verification stopped before concluding (iteration or call limit, or tool failure).",
+    "unclear_observation": ("Possible, not confirmed: the video analysis suspects this event without having seen it "
+                            "clearly."),
+    "contradicted": ("The verification judges that the images do not show it. "
+                     "To be confirmed anyway: this type of event is never dismissed by the agent."),
 }
 _UNFINISHED = frozenset({
     "Verification iteration limit reached.", "Verification ended without a valid supported verdict.",
@@ -203,35 +203,35 @@ def _span(interval):
 def render(result):
     """Plain-language operator section placed before the confirmed findings."""
     alerts = result["alerts"]
-    lines = [f"## À vérifier par le garde ({len(alerts)})", ""]
+    lines = [f"## For the guard to check ({len(alerts)})", ""]
     if not alerts:
-        lines += ["Aucun événement de la watch-list à vérifier.", ""]
+        lines += ["No watch-list event to check.", ""]
     else:
-        lines += ["Événements de la watch-list non confirmés par la vérification automatique. "
-                  "Ils ne comptent pas comme faits vérifiés ; le garde tranche.", ""]
+        lines += ["Watch-list events not confirmed by the automatic verification. "
+                  "They do not count as verified facts; the guard decides.", ""]
     for number, alert in enumerate(alerts, 1):
         why = _WHY.get(alert["reason_code"], _WHY.get(alert["reason_code"].split("/")[0], alert["reason_code"]))
-        model = f" Raison enregistrée : « {alert['model_reason']} »"
+        model = f" Recorded reason: \"{alert['model_reason']}\""
         if alert["model_reason_affirmative"]:
-            model += " (ce texte du modèle paraît affirmatif malgré le verdict non confirmé)"
+            model += " (this model text sounds affirmative despite the unconfirmed verdict)"
         views = ", ".join(f"{f['label'] + ' ' if f['label'] else ''}{_time(f['source_time_us'])} (frame {f['display_index']})"
                           for f in alert["frames"])
         lines += [
-            f"{number}. **{('Possible : ' + _WHAT[alert['category']].lower()) if alert.get('unclear') else _WHAT[alert['category']]}**"
+            f"{number}. **{('Possible: ' + _WHAT[alert['category']].lower()) if alert.get('unclear') else _WHAT[alert['category']]}**"
             f" — {_span(alert['interval'])}",
-            f"   - Pourquoi ce n'est pas confirmé : {why}{model}",
-            f"   - Images à regarder : {views} ({len(alert['frames'])} sur {alert['cited_frame_count']} images citées)",
-            *([f"   - Description de la perception : « {alert['description']} »"] if alert["description"] else []),
-            f"   - Question : {alert['question']}", "",
+            f"   - Why it is not confirmed: {why}{model}",
+            f"   - Images to look at: {views} ({len(alert['frames'])} of {alert['cited_frame_count']} cited images)",
+            *([f"   - Perception description: \"{alert['description']}\""] if alert["description"] else []),
+            f"   - Question: {alert['question']}", "",
         ]
     if result["not_alerted"]:
-        lines += ["### Non retenus comme alertes", ""]
+        lines += ["### Not kept as alerts", ""]
         for item in result["not_alerted"]:
             if item["why"] == "zone_undefined":
-                text = ("aucune zone surveillée n'est configurée, l'entrée dans une zone ne peut pas être vérifiée "
-                        "(ces alertes reviendront avec la configuration des zones).")
+                text = ("no watched area is configured, so an entry into an area cannot be checked "
+                        "(these alerts will come back once areas are configured).")
             else:
-                text = f"écarté par la vérification, les images le contredisent. Raison : « {item['model_reason']} »"
-            lines.append(f"- {_WHAT[item['category']]}, {_span(item['interval'])} : {text}")
+                text = f"dismissed by the verification, the images contradict it. Reason: \"{item['model_reason']}\""
+            lines.append(f"- {_WHAT[item['category']]}, {_span(item['interval'])}: {text}")
         lines.append("")
     return "\n".join(lines) + "\n"

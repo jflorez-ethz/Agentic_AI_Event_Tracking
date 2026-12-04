@@ -23,5 +23,5 @@ for name, video, xml in VIDEOS:
         c, _ = S.detect(str(RAW / video), times, stride=stride, static_s=fz['static_s'], min_area=fz['min_area'], person_boxes=lambda n: new.get(n, []))
         found, false = S.match(c, events)
         h = next(v for v in hist['runs'][f'persons=xml,fps={25 if stride == 1 else 5}']['videos'] if v['video'] == name)
-        print(name, 'fps', 25 if stride == 1 else 5, 'fausses alertes corrigé', len(false), 'historique', len(h['false_alarms']),
+        print(name, 'fps', 25 if stride == 1 else 5, 'false alarms corrected', len(false), 'history', len(h['false_alarms']),
               [(round(x['t'], 1), [round(v) for v in x['xy']]) for x in false], flush=True)
