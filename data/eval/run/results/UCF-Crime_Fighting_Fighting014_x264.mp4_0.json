@@ -1,0 +1,721 @@
+{
+ "id": "UCF-Crime Fighting|Fighting014_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Fighting_Fighting014_x264.mp4_0-0001",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting014_x264.mp4_0",
+   "cells": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "opened_us": 0,
+   "last_end_us": 150000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 13684000,
+      "incident_us": 13684000
+     },
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/4cd852e1677222d6f49bf32e7ee6ff105a064069b423ce86d634c02f89737876.jpg",
+      "sha256": "4cd852e1677222d6f49bf32e7ee6ff105a064069b423ce86d634c02f89737876",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Multiple individuals are engaging in a physical altercation, pushing and grabbing each other."
+      }
+     }
+    },
+    {
+     "window": 6,
+     "rule": "model",
+     "start_us": 60000000,
+     "end_us": 70000000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 70000000,
+      "local_decision_us": 70000000,
+      "sent_us": 70000000,
+      "response_us": 72456000,
+      "incident_us": 72456000
+     },
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|60000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/fbec0729265de6ff655c60470852c9658ff2e9215b07ed1a23eb62e3b8bd02f2.jpg",
+      "sha256": "fbec0729265de6ff655c60470852c9658ff2e9215b07ed1a23eb62e3b8bd02f2",
+      "window": 6,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Multiple individuals are physically altercating, pushing, and striking each other in the room."
+      }
+     }
+    },
+    {
+     "window": 7,
+     "rule": "model",
+     "start_us": 70000000,
+     "end_us": 80000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 80000000,
+      "local_decision_us": 80000000,
+      "sent_us": 80000000,
+      "response_us": 82049000,
+      "incident_us": 82049000
+     },
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|70000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/adeb6d97e8c1d9479d4f33645d90e2f4ffe048fc98beb3ee03b323a5f8127122.jpg",
+      "sha256": "adeb6d97e8c1d9479d4f33645d90e2f4ffe048fc98beb3ee03b323a5f8127122",
+      "window": 7,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Multiple individuals are involved in an altercative physical conflict indoors."
+      }
+     }
+    },
+    {
+     "window": 8,
+     "rule": "model",
+     "start_us": 80000000,
+     "end_us": 90000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 90000000,
+      "local_decision_us": 90000000,
+      "sent_us": 90000000,
+      "response_us": 92048000,
+      "incident_us": 92048000
+     },
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|80000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/2312c861cf04096669545b49046ec9623aaa78ace1d9c249160feed9c284ca21.jpg",
+      "sha256": "2312c861cf04096669545b49046ec9623aaa78ace1d9c249160feed9c284ca21",
+      "window": 8,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "A group of people are involved in a physical altercation, pushing and hitting each other inside an establishment."
+      }
+     }
+    },
+    {
+     "window": 9,
+     "rule": "model",
+     "start_us": 90000000,
+     "end_us": 100000000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 100000000,
+      "local_decision_us": 100000000,
+      "sent_us": 100000000,
+      "response_us": 104370000,
+      "incident_us": 104370000
+     },
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|90000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/65c324349dea27378cba8c1bb39c24233879be3ec325ff41dbab750f36efd8af.jpg",
+      "sha256": "65c324349dea27378cba8c1bb39c24233879be3ec325ff41dbab750f36efd8af",
+      "window": 9,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals appear to be physically grappling and fighting near the lower-left area of the room at t1."
+      }
+     }
+    },
+    {
+     "window": 14,
+     "rule": "model",
+     "start_us": 140000000,
+     "end_us": 150000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 150000000,
+      "local_decision_us": 150000000,
+      "sent_us": 150000000,
+      "response_us": 151837000,
+      "incident_us": 151837000
+     },
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|140000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/8b0ea0f12d940b4e01548e8cf1ccdefb0d2c7948f9479599e393e796c24ff46e.jpg",
+      "sha256": "8b0ea0f12d940b4e01548e8cf1ccdefb0d2c7948f9479599e393e796c24ff46e",
+      "window": 14,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "At t2, individuals are physically confronting and pushing each other in the room."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 13684000,
+    "incident_us": 13684000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 13684000,
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|0|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 72456000,
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|60000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 82049000,
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|70000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 92048000,
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|80000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 104370000,
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|90000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 151837000,
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|140000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|0|v3",
+     "window": 0,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Multiple individuals are engaging in a physical altercation, pushing and grabbing each other.",
+     "summary": "A physical fight breaks out among several people inside an indoor establishment.",
+     "sent_us": 10000000,
+     "response_us": 13684000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/4cd852e1677222d6f49bf32e7ee6ff105a064069b423ce86d634c02f89737876.jpg",
+      "sha256": "4cd852e1677222d6f49bf32e7ee6ff105a064069b423ce86d634c02f89737876",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|60000000|v3",
+     "window": 6,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Multiple individuals are physically altercating, pushing, and striking each other in the room.",
+     "summary": "A violent physical altercation breaks out among a crowd inside a room across the observed timestamps.",
+     "sent_us": 70000000,
+     "response_us": 72456000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/fbec0729265de6ff655c60470852c9658ff2e9215b07ed1a23eb62e3b8bd02f2.jpg",
+      "sha256": "fbec0729265de6ff655c60470852c9658ff2e9215b07ed1a23eb62e3b8bd02f2",
+      "window": 6,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|70000000|v3",
+     "window": 7,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Multiple individuals are involved in an altercative physical conflict indoors.",
+     "summary": "A physical fight breaks out inside a crowded establishment across the observed timestamps.",
+     "sent_us": 80000000,
+     "response_us": 82049000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/adeb6d97e8c1d9479d4f33645d90e2f4ffe048fc98beb3ee03b323a5f8127122.jpg",
+      "sha256": "adeb6d97e8c1d9479d4f33645d90e2f4ffe048fc98beb3ee03b323a5f8127122",
+      "window": 7,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|80000000|v3",
+     "window": 8,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "A group of people are involved in a physical altercation, pushing and hitting each other inside an establishment.",
+     "summary": "A violent fight breaks out among several individuals inside a crowded venue across all three timestamps.",
+     "sent_us": 90000000,
+     "response_us": 92048000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/2312c861cf04096669545b49046ec9623aaa78ace1d9c249160feed9c284ca21.jpg",
+      "sha256": "2312c861cf04096669545b49046ec9623aaa78ace1d9c249160feed9c284ca21",
+      "window": 8,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|90000000|v3",
+     "window": 9,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals appear to be physically grappling and fighting near the lower-left area of the room at t1.",
+     "summary": "A physical altercation is taking place among individuals inside an indoor venue.",
+     "sent_us": 100000000,
+     "response_us": 104370000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/65c324349dea27378cba8c1bb39c24233879be3ec325ff41dbab750f36efd8af.jpg",
+      "sha256": "65c324349dea27378cba8c1bb39c24233879be3ec325ff41dbab750f36efd8af",
+      "window": 9,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|140000000|v3",
+     "window": 14,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "At t2, individuals are physically confronting and pushing each other in the room.",
+     "summary": "People gather indoors where a brief physical fight breaks out at t2 before resolving by t3.",
+     "sent_us": 150000000,
+     "response_us": 151837000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/8b0ea0f12d940b4e01548e8cf1ccdefb0d2c7948f9479599e393e796c24ff46e.jpg",
+      "sha256": "8b0ea0f12d940b4e01548e8cf1ccdefb0d2c7948f9479599e393e796c24ff46e",
+      "window": 14,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/4cd852e1677222d6f49bf32e7ee6ff105a064069b423ce86d634c02f89737876.jpg",
+    "sha256": "4cd852e1677222d6f49bf32e7ee6ff105a064069b423ce86d634c02f89737876",
+    "window": 0,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    60,
+    160,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting014_x264.mp4_0-0002",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting014_x264.mp4_0",
+   "cells": [],
+   "opened_us": 60000000,
+   "last_end_us": 150000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 6,
+     "rule": "model",
+     "start_us": 60000000,
+     "end_us": 70000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 70000000,
+      "local_decision_us": 70000000,
+      "sent_us": 70000000,
+      "response_us": 72456000,
+      "incident_us": 72456000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|60000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/fbec0729265de6ff655c60470852c9658ff2e9215b07ed1a23eb62e3b8bd02f2.jpg",
+      "sha256": "fbec0729265de6ff655c60470852c9658ff2e9215b07ed1a23eb62e3b8bd02f2",
+      "window": 6,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical fight takes place indoors involving several people pushing and throwing punches."
+      }
+     }
+    },
+    {
+     "window": 7,
+     "rule": "model",
+     "start_us": 70000000,
+     "end_us": 80000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 80000000,
+      "local_decision_us": 80000000,
+      "sent_us": 80000000,
+      "response_us": 82049000,
+      "incident_us": 82049000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|70000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/adeb6d97e8c1d9479d4f33645d90e2f4ffe048fc98beb3ee03b323a5f8127122.jpg",
+      "sha256": "adeb6d97e8c1d9479d4f33645d90e2f4ffe048fc98beb3ee03b323a5f8127122",
+      "window": 7,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical altercation is occurring among several people in the venue."
+      }
+     }
+    },
+    {
+     "window": 8,
+     "rule": "model",
+     "start_us": 80000000,
+     "end_us": 90000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 90000000,
+      "local_decision_us": 90000000,
+      "sent_us": 90000000,
+      "response_us": 92048000,
+      "incident_us": 92048000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|80000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/2312c861cf04096669545b49046ec9623aaa78ace1d9c249160feed9c284ca21.jpg",
+      "sha256": "2312c861cf04096669545b49046ec9623aaa78ace1d9c249160feed9c284ca21",
+      "window": 8,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "Multiple individuals are seen fighting and physically confronting each other in the room."
+      }
+     }
+    },
+    {
+     "window": 14,
+     "rule": "model",
+     "start_us": 140000000,
+     "end_us": 150000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 150000000,
+      "local_decision_us": 150000000,
+      "sent_us": 150000000,
+      "response_us": 151837000,
+      "incident_us": 151837000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|140000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/8b0ea0f12d940b4e01548e8cf1ccdefb0d2c7948f9479599e393e796c24ff46e.jpg",
+      "sha256": "8b0ea0f12d940b4e01548e8cf1ccdefb0d2c7948f9479599e393e796c24ff46e",
+      "window": 14,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical altercation between multiple individuals occurs inside the room at t2."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 70000000,
+    "local_decision_us": 70000000,
+    "sent_us": 70000000,
+    "response_us": 72456000,
+    "incident_us": 72456000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 72456000,
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|60000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 82049000,
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|70000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 92048000,
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|80000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 151837000,
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|140000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|60000000|v3",
+     "window": 6,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical fight takes place indoors involving several people pushing and throwing punches.",
+     "summary": "A violent physical altercation breaks out among a crowd inside a room across the observed timestamps.",
+     "sent_us": 70000000,
+     "response_us": 72456000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/fbec0729265de6ff655c60470852c9658ff2e9215b07ed1a23eb62e3b8bd02f2.jpg",
+      "sha256": "fbec0729265de6ff655c60470852c9658ff2e9215b07ed1a23eb62e3b8bd02f2",
+      "window": 6,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|70000000|v3",
+     "window": 7,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical altercation is occurring among several people in the venue.",
+     "summary": "A physical fight breaks out inside a crowded establishment across the observed timestamps.",
+     "sent_us": 80000000,
+     "response_us": 82049000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/adeb6d97e8c1d9479d4f33645d90e2f4ffe048fc98beb3ee03b323a5f8127122.jpg",
+      "sha256": "adeb6d97e8c1d9479d4f33645d90e2f4ffe048fc98beb3ee03b323a5f8127122",
+      "window": 7,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|80000000|v3",
+     "window": 8,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "Multiple individuals are seen fighting and physically confronting each other in the room.",
+     "summary": "A violent fight breaks out among several individuals inside a crowded venue across all three timestamps.",
+     "sent_us": 90000000,
+     "response_us": 92048000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/2312c861cf04096669545b49046ec9623aaa78ace1d9c249160feed9c284ca21.jpg",
+      "sha256": "2312c861cf04096669545b49046ec9623aaa78ace1d9c249160feed9c284ca21",
+      "window": 8,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting014_x264.mp4_0|eval|140000000|v3",
+     "window": 14,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical altercation between multiple individuals occurs inside the room at t2.",
+     "summary": "People gather indoors where a brief physical fight breaks out at t2 before resolving by t3.",
+     "sent_us": 150000000,
+     "response_us": 151837000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/8b0ea0f12d940b4e01548e8cf1ccdefb0d2c7948f9479599e393e796c24ff46e.jpg",
+      "sha256": "8b0ea0f12d940b4e01548e8cf1ccdefb0d2c7948f9479599e393e796c24ff46e",
+      "window": 14,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting014_x264.mp4_0/fbec0729265de6ff655c60470852c9658ff2e9215b07ed1a23eb62e3b8bd02f2.jpg",
+    "sha256": "fbec0729265de6ff655c60470852c9658ff2e9215b07ed1a23eb62e3b8bd02f2",
+    "window": 6,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 16,
+  "attempts": 16,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 10
+ },
+ "budget_refusals": 0
+}

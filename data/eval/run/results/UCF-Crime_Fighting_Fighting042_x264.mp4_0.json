@@ -1,0 +1,419 @@
+{
+ "id": "UCF-Crime Fighting|Fighting042_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Fighting_Fighting042_x264.mp4_0-0001",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting042_x264.mp4_0",
+   "cells": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "opened_us": 10000000,
+   "last_end_us": 40000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 24505000,
+      "incident_us": 24505000
+     },
+     "key": "UCF-Crime_Fighting_Fighting042_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting042_x264.mp4_0/37186faef1378d4ad28a0d97c06537fa9abe25e46facf5dd217febfe67d597f6.jpg",
+      "sha256": "37186faef1378d4ad28a0d97c06537fa9abe25e46facf5dd217febfe67d597f6",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are physically grappling and pushing each other near the glass door entrance."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 34302000,
+      "incident_us": 34302000
+     },
+     "key": "UCF-Crime_Fighting_Fighting042_x264.mp4_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting042_x264.mp4_0/d789346719d96d9f61c94d353ab7b960d7d38424586aed02616ef53848056a80.jpg",
+      "sha256": "d789346719d96d9f61c94d353ab7b960d7d38424586aed02616ef53848056a80",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are grappling and wrestling with each other near the entrance doorway."
+      }
+     }
+    },
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 44095000,
+      "incident_us": 44095000
+     },
+     "key": "UCF-Crime_Fighting_Fighting042_x264.mp4_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting042_x264.mp4_0/de26e6dfb7ffac4eed94613a212575817daf65c600d0a3cff536338e56592815.jpg",
+      "sha256": "de26e6dfb7ffac4eed94613a212575817daf65c600d0a3cff536338e56592815",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two men are grabbing and pushing each other near the glass doors at t2."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 24505000,
+    "incident_us": 24505000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 24505000,
+     "key": "UCF-Crime_Fighting_Fighting042_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 34302000,
+     "key": "UCF-Crime_Fighting_Fighting042_x264.mp4_0|eval|20000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 44095000,
+     "key": "UCF-Crime_Fighting_Fighting042_x264.mp4_0|eval|30000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting042_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are physically grappling and pushing each other near the glass door entrance.",
+     "summary": "Two people are involved in a physical fight near the entrance doorway across all three timeframes.",
+     "sent_us": 20000000,
+     "response_us": 24505000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting042_x264.mp4_0/37186faef1378d4ad28a0d97c06537fa9abe25e46facf5dd217febfe67d597f6.jpg",
+      "sha256": "37186faef1378d4ad28a0d97c06537fa9abe25e46facf5dd217febfe67d597f6",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting042_x264.mp4_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are grappling and wrestling with each other near the entrance doorway.",
+     "summary": "A physical altercation occurs between two individuals near the glass entrance door.",
+     "sent_us": 30000000,
+     "response_us": 34302000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting042_x264.mp4_0/d789346719d96d9f61c94d353ab7b960d7d38424586aed02616ef53848056a80.jpg",
+      "sha256": "d789346719d96d9f61c94d353ab7b960d7d38424586aed02616ef53848056a80",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting042_x264.mp4_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two men are grabbing and pushing each other near the glass doors at t2.",
+     "summary": "A physical altercation takes place between two men near the entrance door.",
+     "sent_us": 40000000,
+     "response_us": 44095000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting042_x264.mp4_0/de26e6dfb7ffac4eed94613a212575817daf65c600d0a3cff536338e56592815.jpg",
+      "sha256": "de26e6dfb7ffac4eed94613a212575817daf65c600d0a3cff536338e56592815",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting042_x264.mp4_0/37186faef1378d4ad28a0d97c06537fa9abe25e46facf5dd217febfe67d597f6.jpg",
+    "sha256": "37186faef1378d4ad28a0d97c06537fa9abe25e46facf5dd217febfe67d597f6",
+    "window": 1,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    0,
+    160,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting042_x264.mp4_0-0002",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting042_x264.mp4_0",
+   "cells": [],
+   "opened_us": 10000000,
+   "last_end_us": 20000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 24505000,
+      "incident_us": 24505000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting042_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting042_x264.mp4_0/37186faef1378d4ad28a0d97c06537fa9abe25e46facf5dd217febfe67d597f6.jpg",
+      "sha256": "37186faef1378d4ad28a0d97c06537fa9abe25e46facf5dd217febfe67d597f6",
+      "window": 1,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical altercation between two people is visible near the doorway in the overview."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 24505000,
+    "incident_us": 24505000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 24505000,
+     "key": "UCF-Crime_Fighting_Fighting042_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting042_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical altercation between two people is visible near the doorway in the overview.",
+     "summary": "Two people are involved in a physical fight near the entrance doorway across all three timeframes.",
+     "sent_us": 20000000,
+     "response_us": 24505000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting042_x264.mp4_0/37186faef1378d4ad28a0d97c06537fa9abe25e46facf5dd217febfe67d597f6.jpg",
+      "sha256": "37186faef1378d4ad28a0d97c06537fa9abe25e46facf5dd217febfe67d597f6",
+      "window": 1,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting042_x264.mp4_0/37186faef1378d4ad28a0d97c06537fa9abe25e46facf5dd217febfe67d597f6.jpg",
+    "sha256": "37186faef1378d4ad28a0d97c06537fa9abe25e46facf5dd217febfe67d597f6",
+    "window": 1,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": [
+   {
+    "kind": "object_hint",
+    "cells": [
+     9,
+     4,
+     5,
+     8
+    ],
+    "t_us": 74980000,
+    "key": "UCF-Crime_Fighting_Fighting042_x264.mp4_0|eval|60000000|v3",
+    "window": 6,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A person leaves a small dark object unattended on a chair near the entrance before walking away.",
+    "summary": "A person places an object on a chair by the glass doors and leaves it unattended.",
+    "sent_us": 70000000,
+    "response_us": 74980000,
+    "board": {
+     "path": "data/boards/UCF-Crime_Fighting_Fighting042_x264.mp4_0/7187c327c302ab533eb972cd22ab45a6658d6af465c31b0cd2b05ffc8e155123.jpg",
+     "sha256": "7187c327c302ab533eb972cd22ab45a6658d6af465c31b0cd2b05ffc8e155123",
+     "window": 6,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   }
+  ]
+ },
+ "log": {
+  "calls": 8,
+  "attempts": 8,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 5
+ },
+ "budget_refusals": 0
+}

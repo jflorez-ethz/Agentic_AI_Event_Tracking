@@ -1,0 +1,1088 @@
+{
+ "id": "UCF-Crime Fighting|Fighting047_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Fighting_Fighting047_x264.mp4_0-0001",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting047_x264.mp4_0",
+   "cells": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "opened_us": 10000000,
+   "last_end_us": 100000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 26152000,
+      "incident_us": 26152000
+     },
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/b077dfd1b2fcb9702378064b81410072c3fdeb385cfa45a4a5a579f30ab5de6d.jpg",
+      "sha256": "b077dfd1b2fcb9702378064b81410072c3fdeb385cfa45a4a5a579f30ab5de6d",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two men are physically fighting and wrestling near the car lift structure."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 33636000,
+      "incident_us": 33636000
+     },
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/0169fd9d86377926ebd51c61dce1d2c38ab836ef5bbd31ee26b55390028774f0.jpg",
+      "sha256": "0169fd9d86377926ebd51c61dce1d2c38ab836ef5bbd31ee26b55390028774f0",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "A physical altercation occurs between multiple individuals near the back wall in Z1 t3."
+      }
+     }
+    },
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [
+      11,
+      6,
+      7,
+      10
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 42599000,
+      "incident_us": 42599000
+     },
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/b0e6c2fd231a5de3df62f923d63b20bc688377e67a1846a7f25b17e544428e0f.jpg",
+      "sha256": "b0e6c2fd231a5de3df62f923d63b20bc688377e67a1846a7f25b17e544428e0f",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Multiple individuals are physically altercating, pushing, and fighting inside the workshop across timestamps."
+      }
+     }
+    },
+    {
+     "window": 4,
+     "rule": "model",
+     "start_us": 40000000,
+     "end_us": 50000000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 50000000,
+      "local_decision_us": 50000000,
+      "sent_us": 50000000,
+      "response_us": 53071000,
+      "incident_us": 53071000
+     },
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|40000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/006b716e86724a2f88ee95f9df351bf936acea06a74628e40c16f7989f5970cd.jpg",
+      "sha256": "006b716e86724a2f88ee95f9df351bf936acea06a74628e40c16f7989f5970cd",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "A group of individuals is engaged in a physical altercation, pushing and fighting inside the garage."
+      }
+     }
+    },
+    {
+     "window": 5,
+     "rule": "model",
+     "start_us": 50000000,
+     "end_us": 60000000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 60000000,
+      "local_decision_us": 60000000,
+      "sent_us": 60000000,
+      "response_us": 64775000,
+      "incident_us": 64775000
+     },
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|50000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/20b4a5fd1738d7606a6c470f17d868bbdece1dbcec3b6f9bff88ad251d5660e7.jpg",
+      "sha256": "20b4a5fd1738d7606a6c470f17d868bbdece1dbcec3b6f9bff88ad251d5660e7",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "At t1 people are fighting and wrestling near the garage lift, and people collapse to the floor."
+      }
+     }
+    },
+    {
+     "window": 6,
+     "rule": "model",
+     "start_us": 60000000,
+     "end_us": 70000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 70000000,
+      "local_decision_us": 70000000,
+      "sent_us": 70000000,
+      "response_us": 74915000,
+      "incident_us": 74915000
+     },
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|60000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/7e1ee1af698fb91bdb8990085f367170cdc7c7b95c6e0919b4837e74711e33f5.jpg",
+      "sha256": "7e1ee1af698fb91bdb8990085f367170cdc7c7b95c6e0919b4837e74711e33f5",
+      "window": 6,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "A group of people are engaged in a physical altercation inside the workshop."
+      }
+     }
+    },
+    {
+     "window": 9,
+     "rule": "model",
+     "start_us": 90000000,
+     "end_us": 100000000,
+     "cells": [
+      11,
+      6,
+      7,
+      10
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 100000000,
+      "local_decision_us": 100000000,
+      "sent_us": 100000000,
+      "response_us": 102260000,
+      "incident_us": 102260000
+     },
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|90000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/b64d28b8e746375a3c7a4827bd2d35e9befcf64c88018916d3584b2e9840261a.jpg",
+      "sha256": "b64d28b8e746375a3c7a4827bd2d35e9befcf64c88018916d3584b2e9840261a",
+      "window": 9,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Multiple individuals are engaged in a physical altercation near the right side of the garage area across t1, t2, and t3."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 26152000,
+    "incident_us": 26152000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 26152000,
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 33636000,
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|20000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 42599000,
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|30000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 53071000,
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|40000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 64775000,
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|50000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 74915000,
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|60000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 102260000,
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|90000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two men are physically fighting and wrestling near the car lift structure.",
+     "summary": "A physical fight breaks out between individuals inside an auto service shop.",
+     "sent_us": 20000000,
+     "response_us": 26152000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/b077dfd1b2fcb9702378064b81410072c3fdeb385cfa45a4a5a579f30ab5de6d.jpg",
+      "sha256": "b077dfd1b2fcb9702378064b81410072c3fdeb385cfa45a4a5a579f30ab5de6d",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "A physical altercation occurs between multiple individuals near the back wall in Z1 t3.",
+     "summary": "A physical altercation breaks out among a group of individuals inside a garage scene.",
+     "sent_us": 30000000,
+     "response_us": 33636000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/0169fd9d86377926ebd51c61dce1d2c38ab836ef5bbd31ee26b55390028774f0.jpg",
+      "sha256": "0169fd9d86377926ebd51c61dce1d2c38ab836ef5bbd31ee26b55390028774f0",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Multiple individuals are physically altercating, pushing, and fighting inside the workshop across timestamps.",
+     "summary": "A fight breaks out among several people inside an auto repair shop area.",
+     "sent_us": 40000000,
+     "response_us": 42599000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/b0e6c2fd231a5de3df62f923d63b20bc688377e67a1846a7f25b17e544428e0f.jpg",
+      "sha256": "b0e6c2fd231a5de3df62f923d63b20bc688377e67a1846a7f25b17e544428e0f",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|40000000|v3",
+     "window": 4,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "A group of individuals is engaged in a physical altercation, pushing and fighting inside the garage.",
+     "summary": "A physical fight involving several people takes place inside a vehicle service workshop.",
+     "sent_us": 50000000,
+     "response_us": 53071000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/006b716e86724a2f88ee95f9df351bf936acea06a74628e40c16f7989f5970cd.jpg",
+      "sha256": "006b716e86724a2f88ee95f9df351bf936acea06a74628e40c16f7989f5970cd",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|50000000|v3",
+     "window": 5,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "At t1 people are fighting and wrestling near the garage lift, and people collapse to the floor.",
+     "summary": "A fight breaks out in an auto repair shop, resulting in a person down on the floor as others intervene.",
+     "sent_us": 60000000,
+     "response_us": 64775000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/20b4a5fd1738d7606a6c470f17d868bbdece1dbcec3b6f9bff88ad251d5660e7.jpg",
+      "sha256": "20b4a5fd1738d7606a6c470f17d868bbdece1dbcec3b6f9bff88ad251d5660e7",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|60000000|v3",
+     "window": 6,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "A group of people are engaged in a physical altercation inside the workshop.",
+     "summary": "A physical fight breaks out among a group of people inside an auto repair shop.",
+     "sent_us": 70000000,
+     "response_us": 74915000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/7e1ee1af698fb91bdb8990085f367170cdc7c7b95c6e0919b4837e74711e33f5.jpg",
+      "sha256": "7e1ee1af698fb91bdb8990085f367170cdc7c7b95c6e0919b4837e74711e33f5",
+      "window": 6,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|90000000|v3",
+     "window": 9,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Multiple individuals are engaged in a physical altercation near the right side of the garage area across t1, t2, and t3.",
+     "summary": "A physical fight takes place between multiple people inside an auto repair workshop.",
+     "sent_us": 100000000,
+     "response_us": 102260000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/b64d28b8e746375a3c7a4827bd2d35e9befcf64c88018916d3584b2e9840261a.jpg",
+      "sha256": "b64d28b8e746375a3c7a4827bd2d35e9befcf64c88018916d3584b2e9840261a",
+      "window": 9,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/b077dfd1b2fcb9702378064b81410072c3fdeb385cfa45a4a5a579f30ab5de6d.jpg",
+    "sha256": "b077dfd1b2fcb9702378064b81410072c3fdeb385cfa45a4a5a579f30ab5de6d",
+    "window": 1,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    80,
+    60,
+    240,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting047_x264.mp4_0-0002",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting047_x264.mp4_0",
+   "cells": [],
+   "opened_us": 10000000,
+   "last_end_us": 100000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 26152000,
+      "incident_us": 26152000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/b077dfd1b2fcb9702378064b81410072c3fdeb385cfa45a4a5a579f30ab5de6d.jpg",
+      "sha256": "b077dfd1b2fcb9702378064b81410072c3fdeb385cfa45a4a5a579f30ab5de6d",
+      "window": 1,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "Multiple men are involved in a physical altercation inside the auto repair shop."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 33636000,
+      "incident_us": 33636000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/0169fd9d86377926ebd51c61dce1d2c38ab836ef5bbd31ee26b55390028774f0.jpg",
+      "sha256": "0169fd9d86377926ebd51c61dce1d2c38ab836ef5bbd31ee26b55390028774f0",
+      "window": 2,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "Multiple people are engaged in a fight in the corner of the garage in V t3."
+      }
+     }
+    },
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 42599000,
+      "incident_us": 42599000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/b0e6c2fd231a5de3df62f923d63b20bc688377e67a1846a7f25b17e544428e0f.jpg",
+      "sha256": "b0e6c2fd231a5de3df62f923d63b20bc688377e67a1846a7f25b17e544428e0f",
+      "window": 3,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical altercation involving multiple people is visible in the main view of the workshop."
+      }
+     }
+    },
+    {
+     "window": 4,
+     "rule": "model",
+     "start_us": 40000000,
+     "end_us": 50000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 50000000,
+      "local_decision_us": 50000000,
+      "sent_us": 50000000,
+      "response_us": 53071000,
+      "incident_us": 53071000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|40000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/006b716e86724a2f88ee95f9df351bf936acea06a74628e40c16f7989f5970cd.jpg",
+      "sha256": "006b716e86724a2f88ee95f9df351bf936acea06a74628e40c16f7989f5970cd",
+      "window": 4,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "Multiple people are visible fighting and physically confronting each other in the center of the workshop."
+      }
+     }
+    },
+    {
+     "window": 9,
+     "rule": "model",
+     "start_us": 90000000,
+     "end_us": 100000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 100000000,
+      "local_decision_us": 100000000,
+      "sent_us": 100000000,
+      "response_us": 102260000,
+      "incident_us": 102260000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|90000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/b64d28b8e746375a3c7a4827bd2d35e9befcf64c88018916d3584b2e9840261a.jpg",
+      "sha256": "b64d28b8e746375a3c7a4827bd2d35e9befcf64c88018916d3584b2e9840261a",
+      "window": 9,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A group of people is seen physically fighting inside the workshop area."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 26152000,
+    "incident_us": 26152000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 26152000,
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 33636000,
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|20000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 42599000,
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|30000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 53071000,
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|40000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 102260000,
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|90000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "Multiple men are involved in a physical altercation inside the auto repair shop.",
+     "summary": "A physical fight breaks out between individuals inside an auto service shop.",
+     "sent_us": 20000000,
+     "response_us": 26152000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/b077dfd1b2fcb9702378064b81410072c3fdeb385cfa45a4a5a579f30ab5de6d.jpg",
+      "sha256": "b077dfd1b2fcb9702378064b81410072c3fdeb385cfa45a4a5a579f30ab5de6d",
+      "window": 1,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "Multiple people are engaged in a fight in the corner of the garage in V t3.",
+     "summary": "A physical altercation breaks out among a group of individuals inside a garage scene.",
+     "sent_us": 30000000,
+     "response_us": 33636000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/0169fd9d86377926ebd51c61dce1d2c38ab836ef5bbd31ee26b55390028774f0.jpg",
+      "sha256": "0169fd9d86377926ebd51c61dce1d2c38ab836ef5bbd31ee26b55390028774f0",
+      "window": 2,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical altercation involving multiple people is visible in the main view of the workshop.",
+     "summary": "A fight breaks out among several people inside an auto repair shop area.",
+     "sent_us": 40000000,
+     "response_us": 42599000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/b0e6c2fd231a5de3df62f923d63b20bc688377e67a1846a7f25b17e544428e0f.jpg",
+      "sha256": "b0e6c2fd231a5de3df62f923d63b20bc688377e67a1846a7f25b17e544428e0f",
+      "window": 3,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|40000000|v3",
+     "window": 4,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "Multiple people are visible fighting and physically confronting each other in the center of the workshop.",
+     "summary": "A physical fight involving several people takes place inside a vehicle service workshop.",
+     "sent_us": 50000000,
+     "response_us": 53071000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/006b716e86724a2f88ee95f9df351bf936acea06a74628e40c16f7989f5970cd.jpg",
+      "sha256": "006b716e86724a2f88ee95f9df351bf936acea06a74628e40c16f7989f5970cd",
+      "window": 4,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|90000000|v3",
+     "window": 9,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A group of people is seen physically fighting inside the workshop area.",
+     "summary": "A physical fight takes place between multiple people inside an auto repair workshop.",
+     "sent_us": 100000000,
+     "response_us": 102260000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/b64d28b8e746375a3c7a4827bd2d35e9befcf64c88018916d3584b2e9840261a.jpg",
+      "sha256": "b64d28b8e746375a3c7a4827bd2d35e9befcf64c88018916d3584b2e9840261a",
+      "window": 9,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/b077dfd1b2fcb9702378064b81410072c3fdeb385cfa45a4a5a579f30ab5de6d.jpg",
+    "sha256": "b077dfd1b2fcb9702378064b81410072c3fdeb385cfa45a4a5a579f30ab5de6d",
+    "window": 1,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting047_x264.mp4_0-0003",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting047_x264.mp4_0",
+   "cells": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "opened_us": 50000000,
+   "last_end_us": 60000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 5,
+     "rule": "model",
+     "start_us": 50000000,
+     "end_us": 60000000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 60000000,
+      "local_decision_us": 60000000,
+      "sent_us": 60000000,
+      "response_us": 64775000,
+      "incident_us": 64775000
+     },
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|50000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/20b4a5fd1738d7606a6c470f17d868bbdece1dbcec3b6f9bff88ad251d5660e7.jpg",
+      "sha256": "20b4a5fd1738d7606a6c470f17d868bbdece1dbcec3b6f9bff88ad251d5660e7",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "At t2 a person is collapsed on the floor while others gather around."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 60000000,
+    "local_decision_us": 60000000,
+    "sent_us": 60000000,
+    "response_us": 64775000,
+    "incident_us": 64775000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 64775000,
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|50000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|50000000|v3",
+     "window": 5,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "At t2 a person is collapsed on the floor while others gather around.",
+     "summary": "A fight breaks out in an auto repair shop, resulting in a person down on the floor as others intervene.",
+     "sent_us": 60000000,
+     "response_us": 64775000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/20b4a5fd1738d7606a6c470f17d868bbdece1dbcec3b6f9bff88ad251d5660e7.jpg",
+      "sha256": "20b4a5fd1738d7606a6c470f17d868bbdece1dbcec3b6f9bff88ad251d5660e7",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/20b4a5fd1738d7606a6c470f17d868bbdece1dbcec3b6f9bff88ad251d5660e7.jpg",
+    "sha256": "20b4a5fd1738d7606a6c470f17d868bbdece1dbcec3b6f9bff88ad251d5660e7",
+    "window": 5,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    80,
+    60,
+    240,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting047_x264.mp4_0-0004",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting047_x264.mp4_0",
+   "cells": [],
+   "opened_us": 50000000,
+   "last_end_us": 60000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 5,
+     "rule": "model",
+     "start_us": 50000000,
+     "end_us": 60000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 60000000,
+      "local_decision_us": 60000000,
+      "sent_us": 60000000,
+      "response_us": 64775000,
+      "incident_us": 64775000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|50000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/20b4a5fd1738d7606a6c470f17d868bbdece1dbcec3b6f9bff88ad251d5660e7.jpg",
+      "sha256": "20b4a5fd1738d7606a6c470f17d868bbdece1dbcec3b6f9bff88ad251d5660e7",
+      "window": 5,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying on the ground during a commotion inside the garage."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 60000000,
+    "local_decision_us": 60000000,
+    "sent_us": 60000000,
+    "response_us": 64775000,
+    "incident_us": 64775000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 64775000,
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|50000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting047_x264.mp4_0|eval|50000000|v3",
+     "window": 5,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying on the ground during a commotion inside the garage.",
+     "summary": "A fight breaks out in an auto repair shop, resulting in a person down on the floor as others intervene.",
+     "sent_us": 60000000,
+     "response_us": 64775000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/20b4a5fd1738d7606a6c470f17d868bbdece1dbcec3b6f9bff88ad251d5660e7.jpg",
+      "sha256": "20b4a5fd1738d7606a6c470f17d868bbdece1dbcec3b6f9bff88ad251d5660e7",
+      "window": 5,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting047_x264.mp4_0/20b4a5fd1738d7606a6c470f17d868bbdece1dbcec3b6f9bff88ad251d5660e7.jpg",
+    "sha256": "20b4a5fd1738d7606a6c470f17d868bbdece1dbcec3b6f9bff88ad251d5660e7",
+    "window": 5,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 13,
+  "attempts": 13,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 14
+ },
+ "budget_refusals": 0
+}

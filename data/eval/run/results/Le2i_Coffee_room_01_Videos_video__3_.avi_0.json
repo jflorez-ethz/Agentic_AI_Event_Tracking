@@ -1,0 +1,387 @@
+{
+ "id": "Le2i|Coffee_room_01/Videos/video (3).avi|0",
+ "incidents": [
+  {
+   "id": "Le2i_Coffee_room_01_Videos_video__3_.avi_0-0001",
+   "cls": "person_down",
+   "camera": "Le2i_Coffee_room_01_Videos_video__3_.avi_0",
+   "cells": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "opened_us": 0,
+   "last_end_us": 12200000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 13682000,
+      "incident_us": 13682000
+     },
+     "key": "Le2i_Coffee_room_01_Videos_video__3_.avi_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/Le2i_Coffee_room_01_Videos_video__3_.avi_0/3d61ffed41963fe21e51e93a638e31aa9867efbdc19d7332882240d79ff6e22b.jpg",
+      "sha256": "3d61ffed41963fe21e51e93a638e31aa9867efbdc19d7332882240d79ff6e22b",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on a mattress on the floor at t3."
+      }
+     }
+    },
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 12200000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 12200000,
+      "local_decision_us": 12200000,
+      "sent_us": 13682000,
+      "response_us": 18187000,
+      "incident_us": 18187000
+     },
+     "key": "Le2i_Coffee_room_01_Videos_video__3_.avi_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/Le2i_Coffee_room_01_Videos_video__3_.avi_0/dc2c1defbb8995e5abe1fdb03b6386966202a19c492ed096bb26bc9c218e1824.jpg",
+      "sha256": "dc2c1defbb8995e5abe1fdb03b6386966202a19c492ed096bb26bc9c218e1824",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying down on a mattress placed on the floor across all time points."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 13682000,
+    "incident_us": 13682000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 13682000,
+     "key": "Le2i_Coffee_room_01_Videos_video__3_.avi_0|eval|0|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 18187000,
+     "key": "Le2i_Coffee_room_01_Videos_video__3_.avi_0|eval|10000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "Le2i_Coffee_room_01_Videos_video__3_.avi_0|eval|0|v3",
+     "window": 0,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on a mattress on the floor at t3.",
+     "summary": "A person walks into the room and lies down on a mattress placed on the floor.",
+     "sent_us": 10000000,
+     "response_us": 13682000,
+     "board": {
+      "path": "data/boards/Le2i_Coffee_room_01_Videos_video__3_.avi_0/3d61ffed41963fe21e51e93a638e31aa9867efbdc19d7332882240d79ff6e22b.jpg",
+      "sha256": "3d61ffed41963fe21e51e93a638e31aa9867efbdc19d7332882240d79ff6e22b",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "Le2i_Coffee_room_01_Videos_video__3_.avi_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying down on a mattress placed on the floor across all time points.",
+     "summary": "A person is seen lying down on a mattress in the middle of a waiting room floor across all three observed timestamps.",
+     "sent_us": 13682000,
+     "response_us": 18187000,
+     "board": {
+      "path": "data/boards/Le2i_Coffee_room_01_Videos_video__3_.avi_0/dc2c1defbb8995e5abe1fdb03b6386966202a19c492ed096bb26bc9c218e1824.jpg",
+      "sha256": "dc2c1defbb8995e5abe1fdb03b6386966202a19c492ed096bb26bc9c218e1824",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/Le2i_Coffee_room_01_Videos_video__3_.avi_0/3d61ffed41963fe21e51e93a638e31aa9867efbdc19d7332882240d79ff6e22b.jpg",
+    "sha256": "3d61ffed41963fe21e51e93a638e31aa9867efbdc19d7332882240d79ff6e22b",
+    "window": 0,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    80,
+    60,
+    240,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "Le2i_Coffee_room_01_Videos_video__3_.avi_0-0002",
+   "cls": "person_down",
+   "camera": "Le2i_Coffee_room_01_Videos_video__3_.avi_0",
+   "cells": [],
+   "opened_us": 0,
+   "last_end_us": 12200000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 13682000,
+      "incident_us": 13682000
+     },
+     "full_frame": true,
+     "key": "Le2i_Coffee_room_01_Videos_video__3_.avi_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/Le2i_Coffee_room_01_Videos_video__3_.avi_0/3d61ffed41963fe21e51e93a638e31aa9867efbdc19d7332882240d79ff6e22b.jpg",
+      "sha256": "3d61ffed41963fe21e51e93a638e31aa9867efbdc19d7332882240d79ff6e22b",
+      "window": 0,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying down on the floor mattress at t3."
+      }
+     }
+    },
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 12200000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 12200000,
+      "local_decision_us": 12200000,
+      "sent_us": 13682000,
+      "response_us": 18187000,
+      "incident_us": 18187000
+     },
+     "full_frame": true,
+     "key": "Le2i_Coffee_room_01_Videos_video__3_.avi_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/Le2i_Coffee_room_01_Videos_video__3_.avi_0/dc2c1defbb8995e5abe1fdb03b6386966202a19c492ed096bb26bc9c218e1824.jpg",
+      "sha256": "dc2c1defbb8995e5abe1fdb03b6386966202a19c492ed096bb26bc9c218e1824",
+      "window": 1,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying on a mattress on the floor in the center of the room."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 13682000,
+    "incident_us": 13682000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 13682000,
+     "key": "Le2i_Coffee_room_01_Videos_video__3_.avi_0|eval|0|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 18187000,
+     "key": "Le2i_Coffee_room_01_Videos_video__3_.avi_0|eval|10000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "Le2i_Coffee_room_01_Videos_video__3_.avi_0|eval|0|v3",
+     "window": 0,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying down on the floor mattress at t3.",
+     "summary": "A person walks into the room and lies down on a mattress placed on the floor.",
+     "sent_us": 10000000,
+     "response_us": 13682000,
+     "board": {
+      "path": "data/boards/Le2i_Coffee_room_01_Videos_video__3_.avi_0/3d61ffed41963fe21e51e93a638e31aa9867efbdc19d7332882240d79ff6e22b.jpg",
+      "sha256": "3d61ffed41963fe21e51e93a638e31aa9867efbdc19d7332882240d79ff6e22b",
+      "window": 0,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "Le2i_Coffee_room_01_Videos_video__3_.avi_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying on a mattress on the floor in the center of the room.",
+     "summary": "A person is seen lying down on a mattress in the middle of a waiting room floor across all three observed timestamps.",
+     "sent_us": 13682000,
+     "response_us": 18187000,
+     "board": {
+      "path": "data/boards/Le2i_Coffee_room_01_Videos_video__3_.avi_0/dc2c1defbb8995e5abe1fdb03b6386966202a19c492ed096bb26bc9c218e1824.jpg",
+      "sha256": "dc2c1defbb8995e5abe1fdb03b6386966202a19c492ed096bb26bc9c218e1824",
+      "window": 1,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/Le2i_Coffee_room_01_Videos_video__3_.avi_0/3d61ffed41963fe21e51e93a638e31aa9867efbdc19d7332882240d79ff6e22b.jpg",
+    "sha256": "3d61ffed41963fe21e51e93a638e31aa9867efbdc19d7332882240d79ff6e22b",
+    "window": 0,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 2,
+  "attempts": 2,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 4
+ },
+ "budget_refusals": 0
+}

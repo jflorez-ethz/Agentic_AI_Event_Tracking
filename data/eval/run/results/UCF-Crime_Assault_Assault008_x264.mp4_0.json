@@ -1,0 +1,3356 @@
+{
+ "id": "UCF-Crime Assault|Assault008_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Assault_Assault008_x264.mp4_0-0001",
+   "cls": "fight",
+   "camera": "UCF-Crime_Assault_Assault008_x264.mp4_0",
+   "cells": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "opened_us": 10000000,
+   "last_end_us": 50000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 23276000,
+      "incident_us": 23276000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/7eacad32885349b436742234f4f357233f83b0e06c5b32dba4b1bc70ca89b704.jpg",
+      "sha256": "7eacad32885349b436742234f4f357233f83b0e06c5b32dba4b1bc70ca89b704",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are engaged in a physical fight/wrestling on the ground at t2."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 32663000,
+      "incident_us": 32663000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/7a4689f0a0c28ef7c0a7424be545a39265837f7b9af6a8dcc03d72543d40012e.jpg",
+      "sha256": "7a4689f0a0c28ef7c0a7424be545a39265837f7b9af6a8dcc03d72543d40012e",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Multiple individuals are physically grappling and fighting each other at t2 and t3."
+      }
+     }
+    },
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 42984000,
+      "incident_us": 42984000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/75b9e51066e94aec9021ad628f295ec3da375278ead5b51bc80aa6faf29c4f10.jpg",
+      "sha256": "75b9e51066e94aec9021ad628f295ec3da375278ead5b51bc80aa6faf29c4f10",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "A group of people is engaged in a physical altercation near the entrance."
+      }
+     }
+    },
+    {
+     "window": 4,
+     "rule": "model",
+     "start_us": 40000000,
+     "end_us": 50000000,
+     "cells": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 50000000,
+      "local_decision_us": 50000000,
+      "sent_us": 50000000,
+      "response_us": 52578000,
+      "incident_us": 52578000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|40000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/c53301b33fbb18bffec70d651900cde1ab114660886acc3cb41a4f85371eba7f.jpg",
+      "sha256": "c53301b33fbb18bffec70d651900cde1ab114660886acc3cb41a4f85371eba7f",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "A group of individuals is involved in a physical altercation, punching and grappling near a building entrance."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 23276000,
+    "incident_us": 23276000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 23276000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 32663000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|20000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 42984000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|30000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 52578000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|40000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are engaged in a physical fight/wrestling on the ground at t2.",
+     "summary": "A physical altercation occurs between individuals outside a building, leaving one person lying on the ground.",
+     "sent_us": 20000000,
+     "response_us": 23276000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/7eacad32885349b436742234f4f357233f83b0e06c5b32dba4b1bc70ca89b704.jpg",
+      "sha256": "7eacad32885349b436742234f4f357233f83b0e06c5b32dba4b1bc70ca89b704",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Multiple individuals are physically grappling and fighting each other at t2 and t3.",
+     "summary": "A fight breaks out outdoors near a fence, with one individual seen lying on the ground initially.",
+     "sent_us": 30000000,
+     "response_us": 32663000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/7a4689f0a0c28ef7c0a7424be545a39265837f7b9af6a8dcc03d72543d40012e.jpg",
+      "sha256": "7a4689f0a0c28ef7c0a7424be545a39265837f7b9af6a8dcc03d72543d40012e",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "A group of people is engaged in a physical altercation near the entrance.",
+     "summary": "A violent physical altercation occurs outdoors near a building entrance, resulting in a person lying on the ground.",
+     "sent_us": 40000000,
+     "response_us": 42984000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/75b9e51066e94aec9021ad628f295ec3da375278ead5b51bc80aa6faf29c4f10.jpg",
+      "sha256": "75b9e51066e94aec9021ad628f295ec3da375278ead5b51bc80aa6faf29c4f10",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|40000000|v3",
+     "window": 4,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "A group of individuals is involved in a physical altercation, punching and grappling near a building entrance.",
+     "summary": "A fight breaks out outside a building entrance, resulting in a person down on the ground before the crowd disperses.",
+     "sent_us": 50000000,
+     "response_us": 52578000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/c53301b33fbb18bffec70d651900cde1ab114660886acc3cb41a4f85371eba7f.jpg",
+      "sha256": "c53301b33fbb18bffec70d651900cde1ab114660886acc3cb41a4f85371eba7f",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/7eacad32885349b436742234f4f357233f83b0e06c5b32dba4b1bc70ca89b704.jpg",
+    "sha256": "7eacad32885349b436742234f4f357233f83b0e06c5b32dba4b1bc70ca89b704",
+    "window": 1,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    0,
+    160,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Assault_Assault008_x264.mp4_0-0002",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Assault_Assault008_x264.mp4_0",
+   "cells": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "opened_us": 10000000,
+   "last_end_us": 251200000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 23276000,
+      "incident_us": 23276000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/7eacad32885349b436742234f4f357233f83b0e06c5b32dba4b1bc70ca89b704.jpg",
+      "sha256": "7eacad32885349b436742234f4f357233f83b0e06c5b32dba4b1bc70ca89b704",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is seen lying down on the ground at t3 after the altercation."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 32663000,
+      "incident_us": 32663000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/7a4689f0a0c28ef7c0a7424be545a39265837f7b9af6a8dcc03d72543d40012e.jpg",
+      "sha256": "7a4689f0a0c28ef7c0a7424be545a39265837f7b9af6a8dcc03d72543d40012e",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying prone on the ground near the fence at t1."
+      }
+     }
+    },
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 42984000,
+      "incident_us": 42984000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/75b9e51066e94aec9021ad628f295ec3da375278ead5b51bc80aa6faf29c4f10.jpg",
+      "sha256": "75b9e51066e94aec9021ad628f295ec3da375278ead5b51bc80aa6faf29c4f10",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the ground during and following the fight."
+      }
+     }
+    },
+    {
+     "window": 4,
+     "rule": "model",
+     "start_us": 40000000,
+     "end_us": 50000000,
+     "cells": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 50000000,
+      "local_decision_us": 50000000,
+      "sent_us": 50000000,
+      "response_us": 52578000,
+      "incident_us": 52578000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|40000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/c53301b33fbb18bffec70d651900cde1ab114660886acc3cb41a4f85371eba7f.jpg",
+      "sha256": "c53301b33fbb18bffec70d651900cde1ab114660886acc3cb41a4f85371eba7f",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the ground during and immediately after the altercation."
+      }
+     }
+    },
+    {
+     "window": 7,
+     "rule": "model",
+     "start_us": 70000000,
+     "end_us": 80000000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 80000000,
+      "local_decision_us": 80000000,
+      "sent_us": 80000000,
+      "response_us": 82084000,
+      "incident_us": 82084000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|70000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/66c85ee78b9ee7e8a20e8325193f001bcdc846eb12042e50c9a0a9581f4ea6a8.jpg",
+      "sha256": "66c85ee78b9ee7e8a20e8325193f001bcdc846eb12042e50c9a0a9581f4ea6a8",
+      "window": 7,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the ground near the door while people gather around."
+      }
+     }
+    },
+    {
+     "window": 8,
+     "rule": "model",
+     "start_us": 80000000,
+     "end_us": 90000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 90000000,
+      "local_decision_us": 90000000,
+      "sent_us": 90000000,
+      "response_us": 93444000,
+      "incident_us": 93444000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|80000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/69637a6d12c29a02d5bede7f97eaab68c04304370bf35e98de7e9ed510aa7c30.jpg",
+      "sha256": "69637a6d12c29a02d5bede7f97eaab68c04304370bf35e98de7e9ed510aa7c30",
+      "window": 8,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the pavement near the wall across all time frames."
+      }
+     }
+    },
+    {
+     "window": 9,
+     "rule": "model",
+     "start_us": 90000000,
+     "end_us": 100000000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 100000000,
+      "local_decision_us": 100000000,
+      "sent_us": 100000000,
+      "response_us": 104283000,
+      "incident_us": 104283000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|90000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/97544b70f16f9cdfbd3070596b3eb6fb485d6fb936f8b5bfedc6a7bf07917fac.jpg",
+      "sha256": "97544b70f16f9cdfbd3070596b3eb6fb485d6fb936f8b5bfedc6a7bf07917fac",
+      "window": 9,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the ground near the background wall/gate while another individual appears to fall or lay on the ground."
+      }
+     }
+    },
+    {
+     "window": 10,
+     "rule": "model",
+     "start_us": 100000000,
+     "end_us": 110000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 110000000,
+      "local_decision_us": 110000000,
+      "sent_us": 110000000,
+      "response_us": 112377000,
+      "incident_us": 112377000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|100000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/5842d1d52fea10949e5a2309542f706c404b762d74421cdae11abcfc85b886c8.jpg",
+      "sha256": "5842d1d52fea10949e5a2309542f706c404b762d74421cdae11abcfc85b886c8",
+      "window": 10,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the ground on the upper-left side of the crowd across t1, t2, and t3."
+      }
+     }
+    },
+    {
+     "window": 11,
+     "rule": "model",
+     "start_us": 110000000,
+     "end_us": 120000000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 120000000,
+      "local_decision_us": 120000000,
+      "sent_us": 120000000,
+      "response_us": 125012000,
+      "incident_us": 125012000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|110000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/a6c7489e5f92ee555b3ddb2c1ba63559a3ca1db4f9fb9e18423f810fed8ce893.jpg",
+      "sha256": "a6c7489e5f92ee555b3ddb2c1ba63559a3ca1db4f9fb9e18423f810fed8ce893",
+      "window": 11,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the ground near the gathering of people."
+      }
+     }
+    },
+    {
+     "window": 13,
+     "rule": "model",
+     "start_us": 130000000,
+     "end_us": 140000000,
+     "cells": [
+      1,
+      0,
+      4,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 140000000,
+      "local_decision_us": 140000000,
+      "sent_us": 140000000,
+      "response_us": 143890000,
+      "incident_us": 143890000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|130000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/fdb0ef4742eb33e7ffcf5bcb15377a645cac4b3614b269806417198595fae429.jpg",
+      "sha256": "fdb0ef4742eb33e7ffcf5bcb15377a645cac4b3614b269806417198595fae429",
+      "window": 13,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the ground during the brawl near the back center in Z1 t3."
+      }
+     }
+    },
+    {
+     "window": 16,
+     "rule": "model",
+     "start_us": 160000000,
+     "end_us": 170000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 170000000,
+      "local_decision_us": 170000000,
+      "sent_us": 170000000,
+      "response_us": 172252000,
+      "incident_us": 172252000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|160000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/43239b090528cf3547418674f1106070121ff13c8ce2a608b260a09722714591.jpg",
+      "sha256": "43239b090528cf3547418674f1106070121ff13c8ce2a608b260a09722714591",
+      "window": 16,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the ground while multiple individuals fight nearby."
+      }
+     }
+    },
+    {
+     "window": 17,
+     "rule": "model",
+     "start_us": 170000000,
+     "end_us": 180000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 180000000,
+      "local_decision_us": 180000000,
+      "sent_us": 180000000,
+      "response_us": 183071000,
+      "incident_us": 183071000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|170000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/8a0ef35248180f3cbc446161d8dbebb12f21a9285d527a2e274b8e35d9226db1.jpg",
+      "sha256": "8a0ef35248180f3cbc446161d8dbebb12f21a9285d527a2e274b8e35d9226db1",
+      "window": 17,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the ground amidst the altercation."
+      }
+     }
+    },
+    {
+     "window": 19,
+     "rule": "model",
+     "start_us": 190000000,
+     "end_us": 200000000,
+     "cells": [
+      1,
+      0,
+      4,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 200000000,
+      "local_decision_us": 200000000,
+      "sent_us": 200000000,
+      "response_us": 202208000,
+      "incident_us": 202208000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|190000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/0d93c65cf57f8373c847777f99b487ce865f506d07a6c5b7d7ce358ee74035ee.jpg",
+      "sha256": "0d93c65cf57f8373c847777f99b487ce865f506d07a6c5b7d7ce358ee74035ee",
+      "window": 19,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the ground during the fight."
+      }
+     }
+    },
+    {
+     "window": 20,
+     "rule": "model",
+     "start_us": 200000000,
+     "end_us": 210000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 210000000,
+      "local_decision_us": 210000000,
+      "sent_us": 210000000,
+      "response_us": 212372000,
+      "incident_us": 212372000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|200000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/50f494d56ea49481722579dac1681fab2b709e1b56eb4fc7b264de136d11c250.jpg",
+      "sha256": "50f494d56ea49481722579dac1681fab2b709e1b56eb4fc7b264de136d11c250",
+      "window": 20,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the ground during the fight in the courtyard."
+      }
+     }
+    },
+    {
+     "window": 21,
+     "rule": "model",
+     "start_us": 210000000,
+     "end_us": 220000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 220000000,
+      "local_decision_us": 220000000,
+      "sent_us": 220000000,
+      "response_us": 224301000,
+      "incident_us": 224301000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|210000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/23f10c08ba597bdfc9feff4f59b4819e387827d706134887e0449669ae16e035.jpg",
+      "sha256": "23f10c08ba597bdfc9feff4f59b4819e387827d706134887e0449669ae16e035",
+      "window": 21,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying prone on the ground while others move away."
+      }
+     }
+    },
+    {
+     "window": 22,
+     "rule": "model",
+     "start_us": 220000000,
+     "end_us": 230000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 230000000,
+      "local_decision_us": 230000000,
+      "sent_us": 230000000,
+      "response_us": 235324000,
+      "incident_us": 235324000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|220000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/b3447dfd6b5cc9c52ef788618609807a2b56afd161dd71c9d6784bd3c29e01a7.jpg",
+      "sha256": "b3447dfd6b5cc9c52ef788618609807a2b56afd161dd71c9d6784bd3c29e01a7",
+      "window": 22,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying face down on the ground."
+      }
+     }
+    },
+    {
+     "window": 23,
+     "rule": "model",
+     "start_us": 230000000,
+     "end_us": 240000000,
+     "cells": [
+      2,
+      1,
+      5,
+      6
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 240000000,
+      "local_decision_us": 240000000,
+      "sent_us": 240000000,
+      "response_us": 244097000,
+      "incident_us": 244097000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|230000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/75c869c9299772b510b2bb10f51dd0a7f4b0edfab65fbf3e7545fb9d50afa9e9.jpg",
+      "sha256": "75c869c9299772b510b2bb10f51dd0a7f4b0edfab65fbf3e7545fb9d50afa9e9",
+      "window": 23,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying face down on the ground in the middle of the courtyard."
+      }
+     }
+    },
+    {
+     "window": 24,
+     "rule": "model",
+     "start_us": 240000000,
+     "end_us": 250000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 250000000,
+      "local_decision_us": 250000000,
+      "sent_us": 250000000,
+      "response_us": 253685000,
+      "incident_us": 253685000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|240000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/629d138b1236f9d102ee093cb3e62ba0db61165786298729bf18023638fe9a99.jpg",
+      "sha256": "629d138b1236f9d102ee093cb3e62ba0db61165786298729bf18023638fe9a99",
+      "window": 24,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is seen lying face down on the ground in the courtyard across all time frames."
+      }
+     }
+    },
+    {
+     "window": 25,
+     "rule": "model",
+     "start_us": 250000000,
+     "end_us": 251200000,
+     "cells": [
+      2,
+      1,
+      5,
+      6
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 251200000,
+      "local_decision_us": 251200000,
+      "sent_us": 253685000,
+      "response_us": 256552000,
+      "incident_us": 256552000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|250000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/01ddc19d42ee606f577297e0390b9d0db6967f95daaafb1c508c4238f1c0ddec.jpg",
+      "sha256": "01ddc19d42ee606f577297e0390b9d0db6967f95daaafb1c508c4238f1c0ddec",
+      "window": 25,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying motionless on the ground throughout the sequence."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 23276000,
+    "incident_us": 23276000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 23276000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 32663000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|20000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 42984000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|30000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 52578000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|40000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 82084000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|70000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 93444000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|80000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 104283000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|90000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 112377000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|100000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 125012000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|110000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 143890000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|130000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 172252000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|160000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 183071000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|170000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 202208000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|190000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 212372000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|200000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 224301000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|210000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 235324000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|220000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 244097000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|230000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 253685000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|240000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 256552000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|250000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is seen lying down on the ground at t3 after the altercation.",
+     "summary": "A physical altercation occurs between individuals outside a building, leaving one person lying on the ground.",
+     "sent_us": 20000000,
+     "response_us": 23276000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/7eacad32885349b436742234f4f357233f83b0e06c5b32dba4b1bc70ca89b704.jpg",
+      "sha256": "7eacad32885349b436742234f4f357233f83b0e06c5b32dba4b1bc70ca89b704",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying prone on the ground near the fence at t1.",
+     "summary": "A fight breaks out outdoors near a fence, with one individual seen lying on the ground initially.",
+     "sent_us": 30000000,
+     "response_us": 32663000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/7a4689f0a0c28ef7c0a7424be545a39265837f7b9af6a8dcc03d72543d40012e.jpg",
+      "sha256": "7a4689f0a0c28ef7c0a7424be545a39265837f7b9af6a8dcc03d72543d40012e",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the ground during and following the fight.",
+     "summary": "A violent physical altercation occurs outdoors near a building entrance, resulting in a person lying on the ground.",
+     "sent_us": 40000000,
+     "response_us": 42984000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/75b9e51066e94aec9021ad628f295ec3da375278ead5b51bc80aa6faf29c4f10.jpg",
+      "sha256": "75b9e51066e94aec9021ad628f295ec3da375278ead5b51bc80aa6faf29c4f10",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|40000000|v3",
+     "window": 4,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the ground during and immediately after the altercation.",
+     "summary": "A fight breaks out outside a building entrance, resulting in a person down on the ground before the crowd disperses.",
+     "sent_us": 50000000,
+     "response_us": 52578000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/c53301b33fbb18bffec70d651900cde1ab114660886acc3cb41a4f85371eba7f.jpg",
+      "sha256": "c53301b33fbb18bffec70d651900cde1ab114660886acc3cb41a4f85371eba7f",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|70000000|v3",
+     "window": 7,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the ground near the door while people gather around.",
+     "summary": "A group of people surrounds an individual who has fallen on the pavement near a doorway.",
+     "sent_us": 80000000,
+     "response_us": 82084000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/66c85ee78b9ee7e8a20e8325193f001bcdc846eb12042e50c9a0a9581f4ea6a8.jpg",
+      "sha256": "66c85ee78b9ee7e8a20e8325193f001bcdc846eb12042e50c9a0a9581f4ea6a8",
+      "window": 7,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|80000000|v3",
+     "window": 8,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the pavement near the wall across all time frames.",
+     "summary": "A person is seen collapsed or lying on the ground outdoors while multiple bystanders gather or walk around.",
+     "sent_us": 90000000,
+     "response_us": 93444000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/69637a6d12c29a02d5bede7f97eaab68c04304370bf35e98de7e9ed510aa7c30.jpg",
+      "sha256": "69637a6d12c29a02d5bede7f97eaab68c04304370bf35e98de7e9ed510aa7c30",
+      "window": 8,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|90000000|v3",
+     "window": 9,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the ground near the background wall/gate while another individual appears to fall or lay on the ground.",
+     "summary": "Surveillance shows a group of people gathered outdoors where at least one person is seen lying or falling onto the ground.",
+     "sent_us": 100000000,
+     "response_us": 104283000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/97544b70f16f9cdfbd3070596b3eb6fb485d6fb936f8b5bfedc6a7bf07917fac.jpg",
+      "sha256": "97544b70f16f9cdfbd3070596b3eb6fb485d6fb936f8b5bfedc6a7bf07917fac",
+      "window": 9,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|100000000|v3",
+     "window": 10,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the ground on the upper-left side of the crowd across t1, t2, and t3.",
+     "summary": "A person is seen lying collapsed on the ground while a group of people gathers nearby.",
+     "sent_us": 110000000,
+     "response_us": 112377000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/5842d1d52fea10949e5a2309542f706c404b762d74421cdae11abcfc85b886c8.jpg",
+      "sha256": "5842d1d52fea10949e5a2309542f706c404b762d74421cdae11abcfc85b886c8",
+      "window": 10,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|110000000|v3",
+     "window": 11,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the ground near the gathering of people.",
+     "summary": "A person is lying on the ground while others gather around outdoors.",
+     "sent_us": 120000000,
+     "response_us": 125012000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/a6c7489e5f92ee555b3ddb2c1ba63559a3ca1db4f9fb9e18423f810fed8ce893.jpg",
+      "sha256": "a6c7489e5f92ee555b3ddb2c1ba63559a3ca1db4f9fb9e18423f810fed8ce893",
+      "window": 11,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|130000000|v3",
+     "window": 13,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the ground during the brawl near the back center in Z1 t3.",
+     "summary": "A physical fight erupts outside a building involving multiple individuals, resulting in a person down on the ground.",
+     "sent_us": 140000000,
+     "response_us": 143890000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/fdb0ef4742eb33e7ffcf5bcb15377a645cac4b3614b269806417198595fae429.jpg",
+      "sha256": "fdb0ef4742eb33e7ffcf5bcb15377a645cac4b3614b269806417198595fae429",
+      "window": 13,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|160000000|v3",
+     "window": 16,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the ground while multiple individuals fight nearby.",
+     "summary": "A violent brawl is taking place outdoors where at least one person has been knocked down to the ground.",
+     "sent_us": 170000000,
+     "response_us": 172252000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/43239b090528cf3547418674f1106070121ff13c8ce2a608b260a09722714591.jpg",
+      "sha256": "43239b090528cf3547418674f1106070121ff13c8ce2a608b260a09722714591",
+      "window": 16,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|170000000|v3",
+     "window": 17,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the ground amidst the altercation.",
+     "summary": "A group of individuals are fighting in an outdoor walkway area, resulting in at least one person collapsed on the ground.",
+     "sent_us": 180000000,
+     "response_us": 183071000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/8a0ef35248180f3cbc446161d8dbebb12f21a9285d527a2e274b8e35d9226db1.jpg",
+      "sha256": "8a0ef35248180f3cbc446161d8dbebb12f21a9285d527a2e274b8e35d9226db1",
+      "window": 17,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|190000000|v3",
+     "window": 19,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the ground during the fight.",
+     "summary": "A physical altercation breaks out among a group of people outdoors, resulting in a person lying on the ground.",
+     "sent_us": 200000000,
+     "response_us": 202208000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/0d93c65cf57f8373c847777f99b487ce865f506d07a6c5b7d7ce358ee74035ee.jpg",
+      "sha256": "0d93c65cf57f8373c847777f99b487ce865f506d07a6c5b7d7ce358ee74035ee",
+      "window": 19,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|200000000|v3",
+     "window": 20,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the ground during the fight in the courtyard.",
+     "summary": "A violent physical fight involving multiple individuals takes place in an outdoor yard, resulting in a person on the ground.",
+     "sent_us": 210000000,
+     "response_us": 212372000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/50f494d56ea49481722579dac1681fab2b709e1b56eb4fc7b264de136d11c250.jpg",
+      "sha256": "50f494d56ea49481722579dac1681fab2b709e1b56eb4fc7b264de136d11c250",
+      "window": 20,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|210000000|v3",
+     "window": 21,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying prone on the ground while others move away.",
+     "summary": "Multiple individuals are gathered outdoors where an altercation occurred, leaving a person lying down on the ground.",
+     "sent_us": 220000000,
+     "response_us": 224301000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/23f10c08ba597bdfc9feff4f59b4819e387827d706134887e0449669ae16e035.jpg",
+      "sha256": "23f10c08ba597bdfc9feff4f59b4819e387827d706134887e0449669ae16e035",
+      "window": 21,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|220000000|v3",
+     "window": 22,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying face down on the ground.",
+     "summary": "A person is lying collapsed on the ground in an outdoor courtyard area.",
+     "sent_us": 230000000,
+     "response_us": 235324000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/b3447dfd6b5cc9c52ef788618609807a2b56afd161dd71c9d6784bd3c29e01a7.jpg",
+      "sha256": "b3447dfd6b5cc9c52ef788618609807a2b56afd161dd71c9d6784bd3c29e01a7",
+      "window": 22,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|230000000|v3",
+     "window": 23,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying face down on the ground in the middle of the courtyard.",
+     "summary": "A person is seen lying face down on the ground in an outdoor courtyard area.",
+     "sent_us": 240000000,
+     "response_us": 244097000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/75c869c9299772b510b2bb10f51dd0a7f4b0edfab65fbf3e7545fb9d50afa9e9.jpg",
+      "sha256": "75c869c9299772b510b2bb10f51dd0a7f4b0edfab65fbf3e7545fb9d50afa9e9",
+      "window": 23,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|240000000|v3",
+     "window": 24,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is seen lying face down on the ground in the courtyard across all time frames.",
+     "summary": "A person is collapsed on the ground in an outdoor courtyard while observers stand nearby.",
+     "sent_us": 250000000,
+     "response_us": 253685000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/629d138b1236f9d102ee093cb3e62ba0db61165786298729bf18023638fe9a99.jpg",
+      "sha256": "629d138b1236f9d102ee093cb3e62ba0db61165786298729bf18023638fe9a99",
+      "window": 24,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|250000000|v3",
+     "window": 25,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying motionless on the ground throughout the sequence.",
+     "summary": "A person is lying collapsed on the ground while a bystander stands nearby.",
+     "sent_us": 253685000,
+     "response_us": 256552000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/01ddc19d42ee606f577297e0390b9d0db6967f95daaafb1c508c4238f1c0ddec.jpg",
+      "sha256": "01ddc19d42ee606f577297e0390b9d0db6967f95daaafb1c508c4238f1c0ddec",
+      "window": 25,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/7eacad32885349b436742234f4f357233f83b0e06c5b32dba4b1bc70ca89b704.jpg",
+    "sha256": "7eacad32885349b436742234f4f357233f83b0e06c5b32dba4b1bc70ca89b704",
+    "window": 1,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    0,
+    160,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Assault_Assault008_x264.mp4_0-0003",
+   "cls": "fight",
+   "camera": "UCF-Crime_Assault_Assault008_x264.mp4_0",
+   "cells": [],
+   "opened_us": 40000000,
+   "last_end_us": 50000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 4,
+     "rule": "model",
+     "start_us": 40000000,
+     "end_us": 50000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 50000000,
+      "local_decision_us": 50000000,
+      "sent_us": 50000000,
+      "response_us": 52578000,
+      "incident_us": 52578000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|40000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/c53301b33fbb18bffec70d651900cde1ab114660886acc3cb41a4f85371eba7f.jpg",
+      "sha256": "c53301b33fbb18bffec70d651900cde1ab114660886acc3cb41a4f85371eba7f",
+      "window": 4,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "Multiple people are seen fighting outdoors near the entrance of a building."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 50000000,
+    "local_decision_us": 50000000,
+    "sent_us": 50000000,
+    "response_us": 52578000,
+    "incident_us": 52578000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 52578000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|40000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|40000000|v3",
+     "window": 4,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "Multiple people are seen fighting outdoors near the entrance of a building.",
+     "summary": "A fight breaks out outside a building entrance, resulting in a person down on the ground before the crowd disperses.",
+     "sent_us": 50000000,
+     "response_us": 52578000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/c53301b33fbb18bffec70d651900cde1ab114660886acc3cb41a4f85371eba7f.jpg",
+      "sha256": "c53301b33fbb18bffec70d651900cde1ab114660886acc3cb41a4f85371eba7f",
+      "window": 4,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/c53301b33fbb18bffec70d651900cde1ab114660886acc3cb41a4f85371eba7f.jpg",
+    "sha256": "c53301b33fbb18bffec70d651900cde1ab114660886acc3cb41a4f85371eba7f",
+    "window": 4,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Assault_Assault008_x264.mp4_0-0004",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Assault_Assault008_x264.mp4_0",
+   "cells": [],
+   "opened_us": 70000000,
+   "last_end_us": 251200000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 7,
+     "rule": "model",
+     "start_us": 70000000,
+     "end_us": 80000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 80000000,
+      "local_decision_us": 80000000,
+      "sent_us": 80000000,
+      "response_us": 82084000,
+      "incident_us": 82084000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|70000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/66c85ee78b9ee7e8a20e8325193f001bcdc846eb12042e50c9a0a9581f4ea6a8.jpg",
+      "sha256": "66c85ee78b9ee7e8a20e8325193f001bcdc846eb12042e50c9a0a9581f4ea6a8",
+      "window": 7,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is seen collapsed on the ground near the doorway."
+      }
+     }
+    },
+    {
+     "window": 8,
+     "rule": "model",
+     "start_us": 80000000,
+     "end_us": 90000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 90000000,
+      "local_decision_us": 90000000,
+      "sent_us": 90000000,
+      "response_us": 93444000,
+      "incident_us": 93444000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|80000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/69637a6d12c29a02d5bede7f97eaab68c04304370bf35e98de7e9ed510aa7c30.jpg",
+      "sha256": "69637a6d12c29a02d5bede7f97eaab68c04304370bf35e98de7e9ed510aa7c30",
+      "window": 8,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is visible lying on the ground near the building entryway."
+      }
+     }
+    },
+    {
+     "window": 9,
+     "rule": "model",
+     "start_us": 90000000,
+     "end_us": 100000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 100000000,
+      "local_decision_us": 100000000,
+      "sent_us": 100000000,
+      "response_us": 104283000,
+      "incident_us": 104283000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|90000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/97544b70f16f9cdfbd3070596b3eb6fb485d6fb936f8b5bfedc6a7bf07917fac.jpg",
+      "sha256": "97544b70f16f9cdfbd3070596b3eb6fb485d6fb936f8b5bfedc6a7bf07917fac",
+      "window": 9,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is collapsed or lying down on the pavement near the fence across multiple timeframes."
+      }
+     }
+    },
+    {
+     "window": 10,
+     "rule": "model",
+     "start_us": 100000000,
+     "end_us": 110000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 110000000,
+      "local_decision_us": 110000000,
+      "sent_us": 110000000,
+      "response_us": 112377000,
+      "incident_us": 112377000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|100000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/5842d1d52fea10949e5a2309542f706c404b762d74421cdae11abcfc85b886c8.jpg",
+      "sha256": "5842d1d52fea10949e5a2309542f706c404b762d74421cdae11abcfc85b886c8",
+      "window": 10,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying down on the pavement next to the group of people."
+      }
+     }
+    },
+    {
+     "window": 11,
+     "rule": "model",
+     "start_us": 110000000,
+     "end_us": 120000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 120000000,
+      "local_decision_us": 120000000,
+      "sent_us": 120000000,
+      "response_us": 125012000,
+      "incident_us": 125012000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|110000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/a6c7489e5f92ee555b3ddb2c1ba63559a3ca1db4f9fb9e18423f810fed8ce893.jpg",
+      "sha256": "a6c7489e5f92ee555b3ddb2c1ba63559a3ca1db4f9fb9e18423f810fed8ce893",
+      "window": 11,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is visible lying prone on the ground near the group."
+      }
+     }
+    },
+    {
+     "window": 15,
+     "rule": "model",
+     "start_us": 150000000,
+     "end_us": 160000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 160000000,
+      "local_decision_us": 160000000,
+      "sent_us": 160000000,
+      "response_us": 162353000,
+      "incident_us": 162353000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|150000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/6e165de72dbe07b79b3eb8b4913116654d32edddddf7ab9dad2cd51e552db98d.jpg",
+      "sha256": "6e165de72dbe07b79b3eb8b4913116654d32edddddf7ab9dad2cd51e552db98d",
+      "window": 15,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying prone on the ground while an altercation takes place nearby."
+      }
+     }
+    },
+    {
+     "window": 16,
+     "rule": "model",
+     "start_us": 160000000,
+     "end_us": 170000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 170000000,
+      "local_decision_us": 170000000,
+      "sent_us": 170000000,
+      "response_us": 172252000,
+      "incident_us": 172252000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|160000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/43239b090528cf3547418674f1106070121ff13c8ce2a608b260a09722714591.jpg",
+      "sha256": "43239b090528cf3547418674f1106070121ff13c8ce2a608b260a09722714591",
+      "window": 16,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying down on the ground during an active physical altercation."
+      }
+     }
+    },
+    {
+     "window": 21,
+     "rule": "model",
+     "start_us": 210000000,
+     "end_us": 220000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 220000000,
+      "local_decision_us": 220000000,
+      "sent_us": 220000000,
+      "response_us": 224301000,
+      "incident_us": 224301000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|210000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/23f10c08ba597bdfc9feff4f59b4819e387827d706134887e0449669ae16e035.jpg",
+      "sha256": "23f10c08ba597bdfc9feff4f59b4819e387827d706134887e0449669ae16e035",
+      "window": 21,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying collapsed on the ground in the middle of the yard."
+      }
+     }
+    },
+    {
+     "window": 22,
+     "rule": "model",
+     "start_us": 220000000,
+     "end_us": 230000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 230000000,
+      "local_decision_us": 230000000,
+      "sent_us": 230000000,
+      "response_us": 235324000,
+      "incident_us": 235324000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|220000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/b3447dfd6b5cc9c52ef788618609807a2b56afd161dd71c9d6784bd3c29e01a7.jpg",
+      "sha256": "b3447dfd6b5cc9c52ef788618609807a2b56afd161dd71c9d6784bd3c29e01a7",
+      "window": 22,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying collapsed on the ground in the courtyard."
+      }
+     }
+    },
+    {
+     "window": 23,
+     "rule": "model",
+     "start_us": 230000000,
+     "end_us": 240000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 240000000,
+      "local_decision_us": 240000000,
+      "sent_us": 240000000,
+      "response_us": 244097000,
+      "incident_us": 244097000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|230000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/75c869c9299772b510b2bb10f51dd0a7f4b0edfab65fbf3e7545fb9d50afa9e9.jpg",
+      "sha256": "75c869c9299772b510b2bb10f51dd0a7f4b0edfab65fbf3e7545fb9d50afa9e9",
+      "window": 23,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is collapsed face down on the ground while bystanders are present."
+      }
+     }
+    },
+    {
+     "window": 25,
+     "rule": "model",
+     "start_us": 250000000,
+     "end_us": 251200000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 251200000,
+      "local_decision_us": 251200000,
+      "sent_us": 253685000,
+      "response_us": 256552000,
+      "incident_us": 256552000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|250000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/01ddc19d42ee606f577297e0390b9d0db6967f95daaafb1c508c4238f1c0ddec.jpg",
+      "sha256": "01ddc19d42ee606f577297e0390b9d0db6967f95daaafb1c508c4238f1c0ddec",
+      "window": 25,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying on the pavement while another person stands nearby."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 80000000,
+    "local_decision_us": 80000000,
+    "sent_us": 80000000,
+    "response_us": 82084000,
+    "incident_us": 82084000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 82084000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|70000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 93444000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|80000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 104283000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|90000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 112377000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|100000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 125012000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|110000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 162353000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|150000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 172252000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|160000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 224301000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|210000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 235324000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|220000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 244097000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|230000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 256552000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|250000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|70000000|v3",
+     "window": 7,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is seen collapsed on the ground near the doorway.",
+     "summary": "A group of people surrounds an individual who has fallen on the pavement near a doorway.",
+     "sent_us": 80000000,
+     "response_us": 82084000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/66c85ee78b9ee7e8a20e8325193f001bcdc846eb12042e50c9a0a9581f4ea6a8.jpg",
+      "sha256": "66c85ee78b9ee7e8a20e8325193f001bcdc846eb12042e50c9a0a9581f4ea6a8",
+      "window": 7,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|80000000|v3",
+     "window": 8,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is visible lying on the ground near the building entryway.",
+     "summary": "A person is seen collapsed or lying on the ground outdoors while multiple bystanders gather or walk around.",
+     "sent_us": 90000000,
+     "response_us": 93444000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/69637a6d12c29a02d5bede7f97eaab68c04304370bf35e98de7e9ed510aa7c30.jpg",
+      "sha256": "69637a6d12c29a02d5bede7f97eaab68c04304370bf35e98de7e9ed510aa7c30",
+      "window": 8,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|90000000|v3",
+     "window": 9,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is collapsed or lying down on the pavement near the fence across multiple timeframes.",
+     "summary": "Surveillance shows a group of people gathered outdoors where at least one person is seen lying or falling onto the ground.",
+     "sent_us": 100000000,
+     "response_us": 104283000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/97544b70f16f9cdfbd3070596b3eb6fb485d6fb936f8b5bfedc6a7bf07917fac.jpg",
+      "sha256": "97544b70f16f9cdfbd3070596b3eb6fb485d6fb936f8b5bfedc6a7bf07917fac",
+      "window": 9,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|100000000|v3",
+     "window": 10,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying down on the pavement next to the group of people.",
+     "summary": "A person is seen lying collapsed on the ground while a group of people gathers nearby.",
+     "sent_us": 110000000,
+     "response_us": 112377000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/5842d1d52fea10949e5a2309542f706c404b762d74421cdae11abcfc85b886c8.jpg",
+      "sha256": "5842d1d52fea10949e5a2309542f706c404b762d74421cdae11abcfc85b886c8",
+      "window": 10,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|110000000|v3",
+     "window": 11,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is visible lying prone on the ground near the group.",
+     "summary": "A person is lying on the ground while others gather around outdoors.",
+     "sent_us": 120000000,
+     "response_us": 125012000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/a6c7489e5f92ee555b3ddb2c1ba63559a3ca1db4f9fb9e18423f810fed8ce893.jpg",
+      "sha256": "a6c7489e5f92ee555b3ddb2c1ba63559a3ca1db4f9fb9e18423f810fed8ce893",
+      "window": 11,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|150000000|v3",
+     "window": 15,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying prone on the ground while an altercation takes place nearby.",
+     "summary": "A violent altercation occurs in an outdoor courtyard where several people are fighting and at least one person is lying injured on the ground.",
+     "sent_us": 160000000,
+     "response_us": 162353000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/6e165de72dbe07b79b3eb8b4913116654d32edddddf7ab9dad2cd51e552db98d.jpg",
+      "sha256": "6e165de72dbe07b79b3eb8b4913116654d32edddddf7ab9dad2cd51e552db98d",
+      "window": 15,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|160000000|v3",
+     "window": 16,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying down on the ground during an active physical altercation.",
+     "summary": "A violent brawl is taking place outdoors where at least one person has been knocked down to the ground.",
+     "sent_us": 170000000,
+     "response_us": 172252000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/43239b090528cf3547418674f1106070121ff13c8ce2a608b260a09722714591.jpg",
+      "sha256": "43239b090528cf3547418674f1106070121ff13c8ce2a608b260a09722714591",
+      "window": 16,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|210000000|v3",
+     "window": 21,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying collapsed on the ground in the middle of the yard.",
+     "summary": "Multiple individuals are gathered outdoors where an altercation occurred, leaving a person lying down on the ground.",
+     "sent_us": 220000000,
+     "response_us": 224301000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/23f10c08ba597bdfc9feff4f59b4819e387827d706134887e0449669ae16e035.jpg",
+      "sha256": "23f10c08ba597bdfc9feff4f59b4819e387827d706134887e0449669ae16e035",
+      "window": 21,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|220000000|v3",
+     "window": 22,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying collapsed on the ground in the courtyard.",
+     "summary": "A person is lying collapsed on the ground in an outdoor courtyard area.",
+     "sent_us": 230000000,
+     "response_us": 235324000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/b3447dfd6b5cc9c52ef788618609807a2b56afd161dd71c9d6784bd3c29e01a7.jpg",
+      "sha256": "b3447dfd6b5cc9c52ef788618609807a2b56afd161dd71c9d6784bd3c29e01a7",
+      "window": 22,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|230000000|v3",
+     "window": 23,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is collapsed face down on the ground while bystanders are present.",
+     "summary": "A person is seen lying face down on the ground in an outdoor courtyard area.",
+     "sent_us": 240000000,
+     "response_us": 244097000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/75c869c9299772b510b2bb10f51dd0a7f4b0edfab65fbf3e7545fb9d50afa9e9.jpg",
+      "sha256": "75c869c9299772b510b2bb10f51dd0a7f4b0edfab65fbf3e7545fb9d50afa9e9",
+      "window": 23,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|250000000|v3",
+     "window": 25,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying on the pavement while another person stands nearby.",
+     "summary": "A person is lying collapsed on the ground while a bystander stands nearby.",
+     "sent_us": 253685000,
+     "response_us": 256552000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/01ddc19d42ee606f577297e0390b9d0db6967f95daaafb1c508c4238f1c0ddec.jpg",
+      "sha256": "01ddc19d42ee606f577297e0390b9d0db6967f95daaafb1c508c4238f1c0ddec",
+      "window": 25,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/66c85ee78b9ee7e8a20e8325193f001bcdc846eb12042e50c9a0a9581f4ea6a8.jpg",
+    "sha256": "66c85ee78b9ee7e8a20e8325193f001bcdc846eb12042e50c9a0a9581f4ea6a8",
+    "window": 7,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Assault_Assault008_x264.mp4_0-0005",
+   "cls": "fight",
+   "camera": "UCF-Crime_Assault_Assault008_x264.mp4_0",
+   "cells": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "opened_us": 130000000,
+   "last_end_us": 210000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 13,
+     "rule": "model",
+     "start_us": 130000000,
+     "end_us": 140000000,
+     "cells": [
+      1,
+      0,
+      4,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 140000000,
+      "local_decision_us": 140000000,
+      "sent_us": 140000000,
+      "response_us": 143890000,
+      "incident_us": 143890000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|130000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/fdb0ef4742eb33e7ffcf5bcb15377a645cac4b3614b269806417198595fae429.jpg",
+      "sha256": "fdb0ef4742eb33e7ffcf5bcb15377a645cac4b3614b269806417198595fae429",
+      "window": 13,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "A group of people are involved in a physical alteration, pushing and hitting each other outdoors."
+      }
+     }
+    },
+    {
+     "window": 16,
+     "rule": "model",
+     "start_us": 160000000,
+     "end_us": 170000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 170000000,
+      "local_decision_us": 170000000,
+      "sent_us": 170000000,
+      "response_us": 172252000,
+      "incident_us": 172252000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|160000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/43239b090528cf3547418674f1106070121ff13c8ce2a608b260a09722714591.jpg",
+      "sha256": "43239b090528cf3547418674f1106070121ff13c8ce2a608b260a09722714591",
+      "window": 16,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "A physical altercation involving multiple people is occurring."
+      }
+     }
+    },
+    {
+     "window": 17,
+     "rule": "model",
+     "start_us": 170000000,
+     "end_us": 180000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 180000000,
+      "local_decision_us": 180000000,
+      "sent_us": 180000000,
+      "response_us": 183071000,
+      "incident_us": 183071000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|170000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/8a0ef35248180f3cbc446161d8dbebb12f21a9285d527a2e274b8e35d9226db1.jpg",
+      "sha256": "8a0ef35248180f3cbc446161d8dbebb12f21a9285d527a2e274b8e35d9226db1",
+      "window": 17,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "A group of people are involved in a violent altercation/brawl, pushing and wrestling on the pavement."
+      }
+     }
+    },
+    {
+     "window": 19,
+     "rule": "model",
+     "start_us": 190000000,
+     "end_us": 200000000,
+     "cells": [
+      1,
+      0,
+      4,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 200000000,
+      "local_decision_us": 200000000,
+      "sent_us": 200000000,
+      "response_us": 202208000,
+      "incident_us": 202208000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|190000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/0d93c65cf57f8373c847777f99b487ce865f506d07a6c5b7d7ce358ee74035ee.jpg",
+      "sha256": "0d93c65cf57f8373c847777f99b487ce865f506d07a6c5b7d7ce358ee74035ee",
+      "window": 19,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "A group of individuals is engaged in a physical altercation."
+      }
+     }
+    },
+    {
+     "window": 20,
+     "rule": "model",
+     "start_us": 200000000,
+     "end_us": 210000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 210000000,
+      "local_decision_us": 210000000,
+      "sent_us": 210000000,
+      "response_us": 212372000,
+      "incident_us": 212372000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|200000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/50f494d56ea49481722579dac1681fab2b709e1b56eb4fc7b264de136d11c250.jpg",
+      "sha256": "50f494d56ea49481722579dac1681fab2b709e1b56eb4fc7b264de136d11c250",
+      "window": 20,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "A group of individuals is engaged in a physical altercation, pushing and hitting each other."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 140000000,
+    "local_decision_us": 140000000,
+    "sent_us": 140000000,
+    "response_us": 143890000,
+    "incident_us": 143890000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 143890000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|130000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 172252000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|160000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 183071000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|170000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 202208000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|190000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 212372000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|200000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|130000000|v3",
+     "window": 13,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "A group of people are involved in a physical alteration, pushing and hitting each other outdoors.",
+     "summary": "A physical fight erupts outside a building involving multiple individuals, resulting in a person down on the ground.",
+     "sent_us": 140000000,
+     "response_us": 143890000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/fdb0ef4742eb33e7ffcf5bcb15377a645cac4b3614b269806417198595fae429.jpg",
+      "sha256": "fdb0ef4742eb33e7ffcf5bcb15377a645cac4b3614b269806417198595fae429",
+      "window": 13,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|160000000|v3",
+     "window": 16,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "A physical altercation involving multiple people is occurring.",
+     "summary": "A violent brawl is taking place outdoors where at least one person has been knocked down to the ground.",
+     "sent_us": 170000000,
+     "response_us": 172252000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/43239b090528cf3547418674f1106070121ff13c8ce2a608b260a09722714591.jpg",
+      "sha256": "43239b090528cf3547418674f1106070121ff13c8ce2a608b260a09722714591",
+      "window": 16,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|170000000|v3",
+     "window": 17,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "A group of people are involved in a violent altercation/brawl, pushing and wrestling on the pavement.",
+     "summary": "A group of individuals are fighting in an outdoor walkway area, resulting in at least one person collapsed on the ground.",
+     "sent_us": 180000000,
+     "response_us": 183071000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/8a0ef35248180f3cbc446161d8dbebb12f21a9285d527a2e274b8e35d9226db1.jpg",
+      "sha256": "8a0ef35248180f3cbc446161d8dbebb12f21a9285d527a2e274b8e35d9226db1",
+      "window": 17,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|190000000|v3",
+     "window": 19,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "A group of individuals is engaged in a physical altercation.",
+     "summary": "A physical altercation breaks out among a group of people outdoors, resulting in a person lying on the ground.",
+     "sent_us": 200000000,
+     "response_us": 202208000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/0d93c65cf57f8373c847777f99b487ce865f506d07a6c5b7d7ce358ee74035ee.jpg",
+      "sha256": "0d93c65cf57f8373c847777f99b487ce865f506d07a6c5b7d7ce358ee74035ee",
+      "window": 19,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|200000000|v3",
+     "window": 20,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "A group of individuals is engaged in a physical altercation, pushing and hitting each other.",
+     "summary": "A violent physical fight involving multiple individuals takes place in an outdoor yard, resulting in a person on the ground.",
+     "sent_us": 210000000,
+     "response_us": 212372000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/50f494d56ea49481722579dac1681fab2b709e1b56eb4fc7b264de136d11c250.jpg",
+      "sha256": "50f494d56ea49481722579dac1681fab2b709e1b56eb4fc7b264de136d11c250",
+      "window": 20,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/fdb0ef4742eb33e7ffcf5bcb15377a645cac4b3614b269806417198595fae429.jpg",
+    "sha256": "fdb0ef4742eb33e7ffcf5bcb15377a645cac4b3614b269806417198595fae429",
+    "window": 13,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    0,
+    160,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Assault_Assault008_x264.mp4_0-0006",
+   "cls": "fight",
+   "camera": "UCF-Crime_Assault_Assault008_x264.mp4_0",
+   "cells": [
+    8,
+    9,
+    12,
+    13
+   ],
+   "opened_us": 140000000,
+   "last_end_us": 190000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 14,
+     "rule": "model",
+     "start_us": 140000000,
+     "end_us": 150000000,
+     "cells": [
+      12,
+      8,
+      9,
+      13
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 150000000,
+      "local_decision_us": 150000000,
+      "sent_us": 150000000,
+      "response_us": 152357000,
+      "incident_us": 152357000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|140000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/747b063cbed4c0c5d67f8574244a175b25926efa1df3c655c50eda40a66a9e9f.jpg",
+      "sha256": "747b063cbed4c0c5d67f8574244a175b25926efa1df3c655c50eda40a66a9e9f",
+      "window": 14,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Multiple individuals are engaged in a physical fight/altercation."
+      }
+     }
+    },
+    {
+     "window": 15,
+     "rule": "model",
+     "start_us": 150000000,
+     "end_us": 160000000,
+     "cells": [
+      8,
+      4,
+      5,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 160000000,
+      "local_decision_us": 160000000,
+      "sent_us": 160000000,
+      "response_us": 162353000,
+      "incident_us": 162353000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|150000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/6e165de72dbe07b79b3eb8b4913116654d32edddddf7ab9dad2cd51e552db98d.jpg",
+      "sha256": "6e165de72dbe07b79b3eb8b4913116654d32edddddf7ab9dad2cd51e552db98d",
+      "window": 15,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Multiple individuals are physically fighting and wrestling in the courtyard area."
+      }
+     }
+    },
+    {
+     "window": 18,
+     "rule": "model",
+     "start_us": 180000000,
+     "end_us": 190000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 190000000,
+      "local_decision_us": 190000000,
+      "sent_us": 190000000,
+      "response_us": 192997000,
+      "incident_us": 192997000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|180000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/7f1ac3d66c0ca3d01befd1e999e12c04c28aed6d5b3f245a06c83aefd296bdf2.jpg",
+      "sha256": "7f1ac3d66c0ca3d01befd1e999e12c04c28aed6d5b3f245a06c83aefd296bdf2",
+      "window": 18,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Multiple individuals are engaged in a physical fight/altercation."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    8,
+    9,
+    12,
+    13
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 150000000,
+    "local_decision_us": 150000000,
+    "sent_us": 150000000,
+    "response_us": 152357000,
+    "incident_us": 152357000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 152357000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|140000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 162353000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|150000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 192997000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|180000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|140000000|v3",
+     "window": 14,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Multiple individuals are engaged in a physical fight/altercation.",
+     "summary": "A physical fight breaks out outside between several individuals, leaving a person lying collapsed on the ground.",
+     "sent_us": 150000000,
+     "response_us": 152357000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/747b063cbed4c0c5d67f8574244a175b25926efa1df3c655c50eda40a66a9e9f.jpg",
+      "sha256": "747b063cbed4c0c5d67f8574244a175b25926efa1df3c655c50eda40a66a9e9f",
+      "window": 14,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|150000000|v3",
+     "window": 15,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Multiple individuals are physically fighting and wrestling in the courtyard area.",
+     "summary": "A violent altercation occurs in an outdoor courtyard where several people are fighting and at least one person is lying injured on the ground.",
+     "sent_us": 160000000,
+     "response_us": 162353000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/6e165de72dbe07b79b3eb8b4913116654d32edddddf7ab9dad2cd51e552db98d.jpg",
+      "sha256": "6e165de72dbe07b79b3eb8b4913116654d32edddddf7ab9dad2cd51e552db98d",
+      "window": 15,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|180000000|v3",
+     "window": 18,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Multiple individuals are engaged in a physical fight/altercation.",
+     "summary": "A group of people are involved in an violent outdoor fight where one person has been knocked to the ground.",
+     "sent_us": 190000000,
+     "response_us": 192997000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/7f1ac3d66c0ca3d01befd1e999e12c04c28aed6d5b3f245a06c83aefd296bdf2.jpg",
+      "sha256": "7f1ac3d66c0ca3d01befd1e999e12c04c28aed6d5b3f245a06c83aefd296bdf2",
+      "window": 18,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/747b063cbed4c0c5d67f8574244a175b25926efa1df3c655c50eda40a66a9e9f.jpg",
+    "sha256": "747b063cbed4c0c5d67f8574244a175b25926efa1df3c655c50eda40a66a9e9f",
+    "window": 14,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    120,
+    160,
+    240
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Assault_Assault008_x264.mp4_0-0007",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Assault_Assault008_x264.mp4_0",
+   "cells": [
+    8,
+    9,
+    12,
+    13
+   ],
+   "opened_us": 140000000,
+   "last_end_us": 190000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 14,
+     "rule": "model",
+     "start_us": 140000000,
+     "end_us": 150000000,
+     "cells": [
+      12,
+      8,
+      9,
+      13
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 150000000,
+      "local_decision_us": 150000000,
+      "sent_us": 150000000,
+      "response_us": 152357000,
+      "incident_us": 152357000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|140000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/747b063cbed4c0c5d67f8574244a175b25926efa1df3c655c50eda40a66a9e9f.jpg",
+      "sha256": "747b063cbed4c0c5d67f8574244a175b25926efa1df3c655c50eda40a66a9e9f",
+      "window": 14,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the ground during and after the fight."
+      }
+     }
+    },
+    {
+     "window": 15,
+     "rule": "model",
+     "start_us": 150000000,
+     "end_us": 160000000,
+     "cells": [
+      8,
+      4,
+      5,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 160000000,
+      "local_decision_us": 160000000,
+      "sent_us": 160000000,
+      "response_us": 162353000,
+      "incident_us": 162353000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|150000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/6e165de72dbe07b79b3eb8b4913116654d32edddddf7ab9dad2cd51e552db98d.jpg",
+      "sha256": "6e165de72dbe07b79b3eb8b4913116654d32edddddf7ab9dad2cd51e552db98d",
+      "window": 15,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "At least one person is lying down on the courtyard pavement."
+      }
+     }
+    },
+    {
+     "window": 18,
+     "rule": "model",
+     "start_us": 180000000,
+     "end_us": 190000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 190000000,
+      "local_decision_us": 190000000,
+      "sent_us": 190000000,
+      "response_us": 192997000,
+      "incident_us": 192997000
+     },
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|180000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/7f1ac3d66c0ca3d01befd1e999e12c04c28aed6d5b3f245a06c83aefd296bdf2.jpg",
+      "sha256": "7f1ac3d66c0ca3d01befd1e999e12c04c28aed6d5b3f245a06c83aefd296bdf2",
+      "window": 18,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the ground during the fight."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    8,
+    9,
+    12,
+    13
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 150000000,
+    "local_decision_us": 150000000,
+    "sent_us": 150000000,
+    "response_us": 152357000,
+    "incident_us": 152357000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 152357000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|140000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 162353000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|150000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 192997000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|180000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|140000000|v3",
+     "window": 14,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the ground during and after the fight.",
+     "summary": "A physical fight breaks out outside between several individuals, leaving a person lying collapsed on the ground.",
+     "sent_us": 150000000,
+     "response_us": 152357000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/747b063cbed4c0c5d67f8574244a175b25926efa1df3c655c50eda40a66a9e9f.jpg",
+      "sha256": "747b063cbed4c0c5d67f8574244a175b25926efa1df3c655c50eda40a66a9e9f",
+      "window": 14,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|150000000|v3",
+     "window": 15,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "At least one person is lying down on the courtyard pavement.",
+     "summary": "A violent altercation occurs in an outdoor courtyard where several people are fighting and at least one person is lying injured on the ground.",
+     "sent_us": 160000000,
+     "response_us": 162353000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/6e165de72dbe07b79b3eb8b4913116654d32edddddf7ab9dad2cd51e552db98d.jpg",
+      "sha256": "6e165de72dbe07b79b3eb8b4913116654d32edddddf7ab9dad2cd51e552db98d",
+      "window": 15,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|180000000|v3",
+     "window": 18,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the ground during the fight.",
+     "summary": "A group of people are involved in an violent outdoor fight where one person has been knocked to the ground.",
+     "sent_us": 190000000,
+     "response_us": 192997000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/7f1ac3d66c0ca3d01befd1e999e12c04c28aed6d5b3f245a06c83aefd296bdf2.jpg",
+      "sha256": "7f1ac3d66c0ca3d01befd1e999e12c04c28aed6d5b3f245a06c83aefd296bdf2",
+      "window": 18,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/747b063cbed4c0c5d67f8574244a175b25926efa1df3c655c50eda40a66a9e9f.jpg",
+    "sha256": "747b063cbed4c0c5d67f8574244a175b25926efa1df3c655c50eda40a66a9e9f",
+    "window": 14,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    120,
+    160,
+    240
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Assault_Assault008_x264.mp4_0-0008",
+   "cls": "fight",
+   "camera": "UCF-Crime_Assault_Assault008_x264.mp4_0",
+   "cells": [],
+   "opened_us": 170000000,
+   "last_end_us": 200000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 17,
+     "rule": "model",
+     "start_us": 170000000,
+     "end_us": 180000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 180000000,
+      "local_decision_us": 180000000,
+      "sent_us": 180000000,
+      "response_us": 183071000,
+      "incident_us": 183071000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|170000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/8a0ef35248180f3cbc446161d8dbebb12f21a9285d527a2e274b8e35d9226db1.jpg",
+      "sha256": "8a0ef35248180f3cbc446161d8dbebb12f21a9285d527a2e274b8e35d9226db1",
+      "window": 17,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical fight involving several individuals is happening outdoors in front of a building."
+      }
+     }
+    },
+    {
+     "window": 18,
+     "rule": "model",
+     "start_us": 180000000,
+     "end_us": 190000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 190000000,
+      "local_decision_us": 190000000,
+      "sent_us": 190000000,
+      "response_us": 192997000,
+      "incident_us": 192997000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|180000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/7f1ac3d66c0ca3d01befd1e999e12c04c28aed6d5b3f245a06c83aefd296bdf2.jpg",
+      "sha256": "7f1ac3d66c0ca3d01befd1e999e12c04c28aed6d5b3f245a06c83aefd296bdf2",
+      "window": 18,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical fight involving several people is visible in the view."
+      }
+     }
+    },
+    {
+     "window": 19,
+     "rule": "model",
+     "start_us": 190000000,
+     "end_us": 200000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 200000000,
+      "local_decision_us": 200000000,
+      "sent_us": 200000000,
+      "response_us": 202208000,
+      "incident_us": 202208000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|190000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/0d93c65cf57f8373c847777f99b487ce865f506d07a6c5b7d7ce358ee74035ee.jpg",
+      "sha256": "0d93c65cf57f8373c847777f99b487ce865f506d07a6c5b7d7ce358ee74035ee",
+      "window": 19,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "Multiple people are fighting in an outdoor alley area."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 180000000,
+    "local_decision_us": 180000000,
+    "sent_us": 180000000,
+    "response_us": 183071000,
+    "incident_us": 183071000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 183071000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|170000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 192997000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|180000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 202208000,
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|190000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|170000000|v3",
+     "window": 17,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical fight involving several individuals is happening outdoors in front of a building.",
+     "summary": "A group of individuals are fighting in an outdoor walkway area, resulting in at least one person collapsed on the ground.",
+     "sent_us": 180000000,
+     "response_us": 183071000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/8a0ef35248180f3cbc446161d8dbebb12f21a9285d527a2e274b8e35d9226db1.jpg",
+      "sha256": "8a0ef35248180f3cbc446161d8dbebb12f21a9285d527a2e274b8e35d9226db1",
+      "window": 17,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|180000000|v3",
+     "window": 18,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical fight involving several people is visible in the view.",
+     "summary": "A group of people are involved in an violent outdoor fight where one person has been knocked to the ground.",
+     "sent_us": 190000000,
+     "response_us": 192997000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/7f1ac3d66c0ca3d01befd1e999e12c04c28aed6d5b3f245a06c83aefd296bdf2.jpg",
+      "sha256": "7f1ac3d66c0ca3d01befd1e999e12c04c28aed6d5b3f245a06c83aefd296bdf2",
+      "window": 18,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault008_x264.mp4_0|eval|190000000|v3",
+     "window": 19,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "Multiple people are fighting in an outdoor alley area.",
+     "summary": "A physical altercation breaks out among a group of people outdoors, resulting in a person lying on the ground.",
+     "sent_us": 200000000,
+     "response_us": 202208000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/0d93c65cf57f8373c847777f99b487ce865f506d07a6c5b7d7ce358ee74035ee.jpg",
+      "sha256": "0d93c65cf57f8373c847777f99b487ce865f506d07a6c5b7d7ce358ee74035ee",
+      "window": 19,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault008_x264.mp4_0/8a0ef35248180f3cbc446161d8dbebb12f21a9285d527a2e274b8e35d9226db1.jpg",
+    "sha256": "8a0ef35248180f3cbc446161d8dbebb12f21a9285d527a2e274b8e35d9226db1",
+    "window": 17,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 26,
+  "attempts": 26,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 49
+ },
+ "budget_refusals": 0
+}

@@ -1,0 +1,158 @@
+{
+ "id": "UCF-Crime Fighting|Fighting012_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Fighting_Fighting012_x264.mp4_0-0001",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting012_x264.mp4_0",
+   "cells": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "opened_us": 10000000,
+   "last_end_us": 20000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      7,
+      2,
+      3,
+      6
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 22457000,
+      "incident_us": 22457000
+     },
+     "key": "UCF-Crime_Fighting_Fighting012_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting012_x264.mp4_0/18aaec6ac2b7b6f8dd3fc586605e9ff44a4c5e52e776c2ef24276ed30379f963.jpg",
+      "sha256": "18aaec6ac2b7b6f8dd3fc586605e9ff44a4c5e52e776c2ef24276ed30379f963",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the ground outside the doorway visible through the glass."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 22457000,
+    "incident_us": 22457000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 22457000,
+     "key": "UCF-Crime_Fighting_Fighting012_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting012_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the ground outside the doorway visible through the glass.",
+     "summary": "A person is collapsed on the ground outside a door while another person inside looks out.",
+     "sent_us": 20000000,
+     "response_us": 22457000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting012_x264.mp4_0/18aaec6ac2b7b6f8dd3fc586605e9ff44a4c5e52e776c2ef24276ed30379f963.jpg",
+      "sha256": "18aaec6ac2b7b6f8dd3fc586605e9ff44a4c5e52e776c2ef24276ed30379f963",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting012_x264.mp4_0/18aaec6ac2b7b6f8dd3fc586605e9ff44a4c5e52e776c2ef24276ed30379f963.jpg",
+    "sha256": "18aaec6ac2b7b6f8dd3fc586605e9ff44a4c5e52e776c2ef24276ed30379f963",
+    "window": 1,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    160,
+    0,
+    320,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 4,
+  "attempts": 4,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 1
+ },
+ "budget_refusals": 0
+}

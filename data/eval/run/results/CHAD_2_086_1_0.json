@@ -1,0 +1,325 @@
+{
+ "id": "CHAD|2_086_1|0",
+ "incidents": [
+  {
+   "id": "CHAD_2_086_1_0-0001",
+   "cls": "fight",
+   "camera": "CHAD_2_086_1_0",
+   "cells": [
+    4,
+    5
+   ],
+   "opened_us": 10000000,
+   "last_end_us": 30000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      5,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 23701000,
+      "incident_us": 23701000
+     },
+     "key": "CHAD_2_086_1_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_2_086_1_0/23c70ffb3fe8ced835fa16e806ee0a1b06e131d12ef2846df615b8787be01ad4.jpg",
+      "sha256": "23c70ffb3fe8ced835fa16e806ee0a1b06e131d12ef2846df615b8787be01ad4",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two men are engaged in a physical altercation in the parking lot."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 32648000,
+      "incident_us": 32648000
+     },
+     "key": "CHAD_2_086_1_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_2_086_1_0/cdd0ac6c15f53ff26b20c5b5cd83e110944e727103db1c8d9500e9bebea45228.jpg",
+      "sha256": "cdd0ac6c15f53ff26b20c5b5cd83e110944e727103db1c8d9500e9bebea45228",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two men are engaged in a physical fight in the parking lot."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    4,
+    5
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 23701000,
+    "incident_us": 23701000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 23701000,
+     "key": "CHAD_2_086_1_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 32648000,
+     "key": "CHAD_2_086_1_0|eval|20000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_2_086_1_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two men are engaged in a physical altercation in the parking lot.",
+     "summary": "Two individuals get into a physical fight in a parking lot.",
+     "sent_us": 20000000,
+     "response_us": 23701000,
+     "board": {
+      "path": "data/boards/CHAD_2_086_1_0/23c70ffb3fe8ced835fa16e806ee0a1b06e131d12ef2846df615b8787be01ad4.jpg",
+      "sha256": "23c70ffb3fe8ced835fa16e806ee0a1b06e131d12ef2846df615b8787be01ad4",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "CHAD_2_086_1_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two men are engaged in a physical fight in the parking lot.",
+     "summary": "A physical altercation between two men occurs in a parking lot area.",
+     "sent_us": 30000000,
+     "response_us": 32648000,
+     "board": {
+      "path": "data/boards/CHAD_2_086_1_0/cdd0ac6c15f53ff26b20c5b5cd83e110944e727103db1c8d9500e9bebea45228.jpg",
+      "sha256": "cdd0ac6c15f53ff26b20c5b5cd83e110944e727103db1c8d9500e9bebea45228",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_2_086_1_0/23c70ffb3fe8ced835fa16e806ee0a1b06e131d12ef2846df615b8787be01ad4.jpg",
+    "sha256": "23c70ffb3fe8ced835fa16e806ee0a1b06e131d12ef2846df615b8787be01ad4",
+    "window": 1,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": [
+    0,
+    270,
+    960,
+    540
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "CHAD_2_086_1_0-0002",
+   "cls": "fight",
+   "camera": "CHAD_2_086_1_0",
+   "cells": [],
+   "opened_us": 10000000,
+   "last_end_us": 20000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 23701000,
+      "incident_us": 23701000
+     },
+     "full_frame": true,
+     "key": "CHAD_2_086_1_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_2_086_1_0/23c70ffb3fe8ced835fa16e806ee0a1b06e131d12ef2846df615b8787be01ad4.jpg",
+      "sha256": "23c70ffb3fe8ced835fa16e806ee0a1b06e131d12ef2846df615b8787be01ad4",
+      "window": 1,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "Two men are seen physically fighting in the parking lot area."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 23701000,
+    "incident_us": 23701000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 23701000,
+     "key": "CHAD_2_086_1_0|eval|10000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_2_086_1_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "Two men are seen physically fighting in the parking lot area.",
+     "summary": "Two individuals get into a physical fight in a parking lot.",
+     "sent_us": 20000000,
+     "response_us": 23701000,
+     "board": {
+      "path": "data/boards/CHAD_2_086_1_0/23c70ffb3fe8ced835fa16e806ee0a1b06e131d12ef2846df615b8787be01ad4.jpg",
+      "sha256": "23c70ffb3fe8ced835fa16e806ee0a1b06e131d12ef2846df615b8787be01ad4",
+      "window": 1,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_2_086_1_0/23c70ffb3fe8ced835fa16e806ee0a1b06e131d12ef2846df615b8787be01ad4.jpg",
+    "sha256": "23c70ffb3fe8ced835fa16e806ee0a1b06e131d12ef2846df615b8787be01ad4",
+    "window": 1,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 5,
+  "attempts": 5,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 3
+ },
+ "budget_refusals": 0
+}

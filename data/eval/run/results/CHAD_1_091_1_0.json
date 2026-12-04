@@ -1,0 +1,992 @@
+{
+ "id": "CHAD|1_091_1|0",
+ "incidents": [
+  {
+   "id": "CHAD_1_091_1_0-0001",
+   "cls": "person_down",
+   "camera": "CHAD_1_091_1_0",
+   "cells": [],
+   "opened_us": 0,
+   "last_end_us": 30000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 13271000,
+      "incident_us": 13271000
+     },
+     "full_frame": true,
+     "key": "CHAD_1_091_1_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_091_1_0/e85815a206ab8e35f20482d4136210f259963e74eb917d78775408775b6d9bf8.jpg",
+      "sha256": "e85815a206ab8e35f20482d4136210f259963e74eb917d78775408775b6d9bf8",
+      "window": 0,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying collapsed on the sidewalk near the parking area at time t3."
+      }
+     }
+    },
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 22457000,
+      "incident_us": 22457000
+     },
+     "full_frame": true,
+     "key": "CHAD_1_091_1_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_091_1_0/a83afd6ce6a0b2541319dbbdd15abe62583dc5c8c93334d3b41976837844a0a0.jpg",
+      "sha256": "a83afd6ce6a0b2541319dbbdd15abe62583dc5c8c93334d3b41976837844a0a0",
+      "window": 1,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is visible lying on the sidewalk next to a parked car."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 33072000,
+      "incident_us": 33072000
+     },
+     "full_frame": true,
+     "key": "CHAD_1_091_1_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_091_1_0/b92da45e3dd3b7646dc65735d7af5aa6f20a88b2051874cc6eae194d03870ae9.jpg",
+      "sha256": "b92da45e3dd3b7646dc65735d7af5aa6f20a88b2051874cc6eae194d03870ae9",
+      "window": 2,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is visible lying on the walkway in the lower left area of the scene across all timestamps."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 13271000,
+    "incident_us": 13271000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 13271000,
+     "key": "CHAD_1_091_1_0|eval|0|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 22457000,
+     "key": "CHAD_1_091_1_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 33072000,
+     "key": "CHAD_1_091_1_0|eval|20000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_1_091_1_0|eval|0|v3",
+     "window": 0,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying collapsed on the sidewalk near the parking area at time t3.",
+     "summary": "A person walking along the sidewalk stumbles or collapses onto the ground in the parking lot area.",
+     "sent_us": 10000000,
+     "response_us": 13271000,
+     "board": {
+      "path": "data/boards/CHAD_1_091_1_0/e85815a206ab8e35f20482d4136210f259963e74eb917d78775408775b6d9bf8.jpg",
+      "sha256": "e85815a206ab8e35f20482d4136210f259963e74eb917d78775408775b6d9bf8",
+      "window": 0,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "CHAD_1_091_1_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is visible lying on the sidewalk next to a parked car.",
+     "summary": "A person is lying prone on the sidewalk next to a curb and a parking area.",
+     "sent_us": 20000000,
+     "response_us": 22457000,
+     "board": {
+      "path": "data/boards/CHAD_1_091_1_0/a83afd6ce6a0b2541319dbbdd15abe62583dc5c8c93334d3b41976837844a0a0.jpg",
+      "sha256": "a83afd6ce6a0b2541319dbbdd15abe62583dc5c8c93334d3b41976837844a0a0",
+      "window": 1,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "CHAD_1_091_1_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is visible lying on the walkway in the lower left area of the scene across all timestamps.",
+     "summary": "A person is lying down on the sidewalk while another individual walks nearby.",
+     "sent_us": 30000000,
+     "response_us": 33072000,
+     "board": {
+      "path": "data/boards/CHAD_1_091_1_0/b92da45e3dd3b7646dc65735d7af5aa6f20a88b2051874cc6eae194d03870ae9.jpg",
+      "sha256": "b92da45e3dd3b7646dc65735d7af5aa6f20a88b2051874cc6eae194d03870ae9",
+      "window": 2,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_1_091_1_0/e85815a206ab8e35f20482d4136210f259963e74eb917d78775408775b6d9bf8.jpg",
+    "sha256": "e85815a206ab8e35f20482d4136210f259963e74eb917d78775408775b6d9bf8",
+    "window": 0,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "CHAD_1_091_1_0-0002",
+   "cls": "person_down",
+   "camera": "CHAD_1_091_1_0",
+   "cells": [
+    9
+   ],
+   "opened_us": 10000000,
+   "last_end_us": 30000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 22457000,
+      "incident_us": 22457000
+     },
+     "key": "CHAD_1_091_1_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_091_1_0/a83afd6ce6a0b2541319dbbdd15abe62583dc5c8c93334d3b41976837844a0a0.jpg",
+      "sha256": "a83afd6ce6a0b2541319dbbdd15abe62583dc5c8c93334d3b41976837844a0a0",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the sidewalk."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [
+      13,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 33072000,
+      "incident_us": 33072000
+     },
+     "key": "CHAD_1_091_1_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_091_1_0/b92da45e3dd3b7646dc65735d7af5aa6f20a88b2051874cc6eae194d03870ae9.jpg",
+      "sha256": "b92da45e3dd3b7646dc65735d7af5aa6f20a88b2051874cc6eae194d03870ae9",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the sidewalk."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    9
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 22457000,
+    "incident_us": 22457000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 22457000,
+     "key": "CHAD_1_091_1_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 33072000,
+     "key": "CHAD_1_091_1_0|eval|20000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_1_091_1_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the sidewalk.",
+     "summary": "A person is lying prone on the sidewalk next to a curb and a parking area.",
+     "sent_us": 20000000,
+     "response_us": 22457000,
+     "board": {
+      "path": "data/boards/CHAD_1_091_1_0/a83afd6ce6a0b2541319dbbdd15abe62583dc5c8c93334d3b41976837844a0a0.jpg",
+      "sha256": "a83afd6ce6a0b2541319dbbdd15abe62583dc5c8c93334d3b41976837844a0a0",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "CHAD_1_091_1_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the sidewalk.",
+     "summary": "A person is lying down on the sidewalk while another individual walks nearby.",
+     "sent_us": 30000000,
+     "response_us": 33072000,
+     "board": {
+      "path": "data/boards/CHAD_1_091_1_0/b92da45e3dd3b7646dc65735d7af5aa6f20a88b2051874cc6eae194d03870ae9.jpg",
+      "sha256": "b92da45e3dd3b7646dc65735d7af5aa6f20a88b2051874cc6eae194d03870ae9",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_1_091_1_0/a83afd6ce6a0b2541319dbbdd15abe62583dc5c8c93334d3b41976837844a0a0.jpg",
+    "sha256": "a83afd6ce6a0b2541319dbbdd15abe62583dc5c8c93334d3b41976837844a0a0",
+    "window": 1,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": [
+    480,
+    540,
+    960,
+    810
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "CHAD_1_091_1_0-0003",
+   "cls": "person_down",
+   "camera": "CHAD_1_091_1_0",
+   "cells": [
+    8,
+    12
+   ],
+   "opened_us": 30000000,
+   "last_end_us": 40000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [
+      12,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 43072000,
+      "incident_us": 43072000
+     },
+     "key": "CHAD_1_091_1_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_091_1_0/bc972457bff19bd2cb758d72a43f702395de6aa71fbb523c5708ea70cabaecbd.jpg",
+      "sha256": "bc972457bff19bd2cb758d72a43f702395de6aa71fbb523c5708ea70cabaecbd",
+      "window": 3,
+      "zoom": "Z2"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z2",
+       "reason": "A person in blue jeans is lying down on the walkway at t1 while another stands beside them."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    8,
+    12
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 40000000,
+    "local_decision_us": 40000000,
+    "sent_us": 40000000,
+    "response_us": 43072000,
+    "incident_us": 43072000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 43072000,
+     "key": "CHAD_1_091_1_0|eval|30000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_1_091_1_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "PERSON_DOWN",
+     "region": "Z2",
+     "reason": "A person in blue jeans is lying down on the walkway at t1 while another stands beside them.",
+     "summary": "A man on the ground is assisted or engaged in a physical struggle with another individual on a walkway in a parking area.",
+     "sent_us": 40000000,
+     "response_us": 43072000,
+     "board": {
+      "path": "data/boards/CHAD_1_091_1_0/bc972457bff19bd2cb758d72a43f702395de6aa71fbb523c5708ea70cabaecbd.jpg",
+      "sha256": "bc972457bff19bd2cb758d72a43f702395de6aa71fbb523c5708ea70cabaecbd",
+      "window": 3,
+      "zoom": "Z2"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_1_091_1_0/bc972457bff19bd2cb758d72a43f702395de6aa71fbb523c5708ea70cabaecbd.jpg",
+    "sha256": "bc972457bff19bd2cb758d72a43f702395de6aa71fbb523c5708ea70cabaecbd",
+    "window": 3,
+    "zoom": "Z2"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": [
+    0,
+    540,
+    480,
+    1080
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "CHAD_1_091_1_0-0004",
+   "cls": "fight",
+   "camera": "CHAD_1_091_1_0",
+   "cells": [
+    9
+   ],
+   "opened_us": 30000000,
+   "last_end_us": 45000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 43072000,
+      "incident_us": 43072000
+     },
+     "key": "CHAD_1_091_1_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_091_1_0/bc972457bff19bd2cb758d72a43f702395de6aa71fbb523c5708ea70cabaecbd.jpg",
+      "sha256": "bc972457bff19bd2cb758d72a43f702395de6aa71fbb523c5708ea70cabaecbd",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two men appear to be wrestling or physically grappling on the walkway at t2 and t3."
+      }
+     }
+    },
+    {
+     "window": 4,
+     "rule": "model",
+     "start_us": 40000000,
+     "end_us": 45000000,
+     "cells": [
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 45000000,
+      "local_decision_us": 45000000,
+      "sent_us": 45000000,
+      "response_us": 48072000,
+      "incident_us": 48072000
+     },
+     "key": "CHAD_1_091_1_0|eval|40000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_091_1_0/c0f9a63d8169c60e2863bac3f8d9c5c08c4e7dee6005aa4bac21fed8a1d7e452.jpg",
+      "sha256": "c0f9a63d8169c60e2863bac3f8d9c5c08c4e7dee6005aa4bac21fed8a1d7e452",
+      "window": 4,
+      "zoom": "Z2"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z2",
+       "reason": "One man grabs and pulls another man down during a fight on the sidewalk."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    9
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 40000000,
+    "local_decision_us": 40000000,
+    "sent_us": 40000000,
+    "response_us": 43072000,
+    "incident_us": 43072000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 43072000,
+     "key": "CHAD_1_091_1_0|eval|30000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 48072000,
+     "key": "CHAD_1_091_1_0|eval|40000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_1_091_1_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two men appear to be wrestling or physically grappling on the walkway at t2 and t3.",
+     "summary": "A man on the ground is assisted or engaged in a physical struggle with another individual on a walkway in a parking area.",
+     "sent_us": 40000000,
+     "response_us": 43072000,
+     "board": {
+      "path": "data/boards/CHAD_1_091_1_0/bc972457bff19bd2cb758d72a43f702395de6aa71fbb523c5708ea70cabaecbd.jpg",
+      "sha256": "bc972457bff19bd2cb758d72a43f702395de6aa71fbb523c5708ea70cabaecbd",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "CHAD_1_091_1_0|eval|40000000|v3",
+     "window": 4,
+     "verdict": "FIGHT",
+     "region": "Z2",
+     "reason": "One man grabs and pulls another man down during a fight on the sidewalk.",
+     "summary": "A physical fight occurs between two men on a sidewalk next to a parking lot area.",
+     "sent_us": 45000000,
+     "response_us": 48072000,
+     "board": {
+      "path": "data/boards/CHAD_1_091_1_0/c0f9a63d8169c60e2863bac3f8d9c5c08c4e7dee6005aa4bac21fed8a1d7e452.jpg",
+      "sha256": "c0f9a63d8169c60e2863bac3f8d9c5c08c4e7dee6005aa4bac21fed8a1d7e452",
+      "window": 4,
+      "zoom": "Z2"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_1_091_1_0/bc972457bff19bd2cb758d72a43f702395de6aa71fbb523c5708ea70cabaecbd.jpg",
+    "sha256": "bc972457bff19bd2cb758d72a43f702395de6aa71fbb523c5708ea70cabaecbd",
+    "window": 3,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": [
+    480,
+    540,
+    960,
+    810
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "CHAD_1_091_1_0-0005",
+   "cls": "fight",
+   "camera": "CHAD_1_091_1_0",
+   "cells": [
+    13
+   ],
+   "opened_us": 40000000,
+   "last_end_us": 45000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 4,
+     "rule": "model",
+     "start_us": 40000000,
+     "end_us": 45000000,
+     "cells": [
+      13
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 45000000,
+      "local_decision_us": 45000000,
+      "sent_us": 45000000,
+      "response_us": 48072000,
+      "incident_us": 48072000
+     },
+     "key": "CHAD_1_091_1_0|eval|40000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_091_1_0/c0f9a63d8169c60e2863bac3f8d9c5c08c4e7dee6005aa4bac21fed8a1d7e452.jpg",
+      "sha256": "c0f9a63d8169c60e2863bac3f8d9c5c08c4e7dee6005aa4bac21fed8a1d7e452",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two men are involved in a physical altercation on the sidewalk."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    13
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 45000000,
+    "local_decision_us": 45000000,
+    "sent_us": 45000000,
+    "response_us": 48072000,
+    "incident_us": 48072000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 48072000,
+     "key": "CHAD_1_091_1_0|eval|40000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_1_091_1_0|eval|40000000|v3",
+     "window": 4,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two men are involved in a physical altercation on the sidewalk.",
+     "summary": "A physical fight occurs between two men on a sidewalk next to a parking lot area.",
+     "sent_us": 45000000,
+     "response_us": 48072000,
+     "board": {
+      "path": "data/boards/CHAD_1_091_1_0/c0f9a63d8169c60e2863bac3f8d9c5c08c4e7dee6005aa4bac21fed8a1d7e452.jpg",
+      "sha256": "c0f9a63d8169c60e2863bac3f8d9c5c08c4e7dee6005aa4bac21fed8a1d7e452",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_1_091_1_0/c0f9a63d8169c60e2863bac3f8d9c5c08c4e7dee6005aa4bac21fed8a1d7e452.jpg",
+    "sha256": "c0f9a63d8169c60e2863bac3f8d9c5c08c4e7dee6005aa4bac21fed8a1d7e452",
+    "window": 4,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": [
+    480,
+    810,
+    960,
+    1080
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "CHAD_1_091_1_0-0006",
+   "cls": "fight",
+   "camera": "CHAD_1_091_1_0",
+   "cells": [],
+   "opened_us": 40000000,
+   "last_end_us": 45000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 4,
+     "rule": "model",
+     "start_us": 40000000,
+     "end_us": 45000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 45000000,
+      "local_decision_us": 45000000,
+      "sent_us": 45000000,
+      "response_us": 48072000,
+      "incident_us": 48072000
+     },
+     "full_frame": true,
+     "key": "CHAD_1_091_1_0|eval|40000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_091_1_0/c0f9a63d8169c60e2863bac3f8d9c5c08c4e7dee6005aa4bac21fed8a1d7e452.jpg",
+      "sha256": "c0f9a63d8169c60e2863bac3f8d9c5c08c4e7dee6005aa4bac21fed8a1d7e452",
+      "window": 4,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical struggle between two individuals is visible near the parking lot entrance."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 45000000,
+    "local_decision_us": 45000000,
+    "sent_us": 45000000,
+    "response_us": 48072000,
+    "incident_us": 48072000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 48072000,
+     "key": "CHAD_1_091_1_0|eval|40000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_1_091_1_0|eval|40000000|v3",
+     "window": 4,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical struggle between two individuals is visible near the parking lot entrance.",
+     "summary": "A physical fight occurs between two men on a sidewalk next to a parking lot area.",
+     "sent_us": 45000000,
+     "response_us": 48072000,
+     "board": {
+      "path": "data/boards/CHAD_1_091_1_0/c0f9a63d8169c60e2863bac3f8d9c5c08c4e7dee6005aa4bac21fed8a1d7e452.jpg",
+      "sha256": "c0f9a63d8169c60e2863bac3f8d9c5c08c4e7dee6005aa4bac21fed8a1d7e452",
+      "window": 4,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_1_091_1_0/c0f9a63d8169c60e2863bac3f8d9c5c08c4e7dee6005aa4bac21fed8a1d7e452.jpg",
+    "sha256": "c0f9a63d8169c60e2863bac3f8d9c5c08c4e7dee6005aa4bac21fed8a1d7e452",
+    "window": 4,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 5,
+  "attempts": 5,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 10
+ },
+ "budget_refusals": 0
+}

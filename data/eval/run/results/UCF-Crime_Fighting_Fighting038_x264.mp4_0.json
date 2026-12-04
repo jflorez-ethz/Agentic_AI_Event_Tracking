@@ -1,0 +1,705 @@
+{
+ "id": "UCF-Crime Fighting|Fighting038_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Fighting_Fighting038_x264.mp4_0-0001",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting038_x264.mp4_0",
+   "cells": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "opened_us": 0,
+   "last_end_us": 26800000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 14307000,
+      "incident_us": 14307000
+     },
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting038_x264.mp4_0/c35c023e0f60bca0a98ca8d6f4068ee8c7bee6793f037121efd728f5f178381b.jpg",
+      "sha256": "c35c023e0f60bca0a98ca8d6f4068ee8c7bee6793f037121efd728f5f178381b",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are seen physically fighting and pushing each other in the room at timestamp t3."
+      }
+     }
+    },
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 24919000,
+      "incident_us": 24919000
+     },
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting038_x264.mp4_0/200ed628107290ece7864fe216021484fefedd6caba886edb02bd91dfd4268ad.jpg",
+      "sha256": "200ed628107290ece7864fe216021484fefedd6caba886edb02bd91dfd4268ad",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Individuals are seen physically confronting and fighting each other."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 26800000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 26800000,
+      "local_decision_us": 26800000,
+      "sent_us": 26800000,
+      "response_us": 30486000,
+      "incident_us": 30486000
+     },
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting038_x264.mp4_0/2f2a5fde6eaaa2c05274791c90c084a26c583dbfeed9b370576def5df6c9e146.jpg",
+      "sha256": "2f2a5fde6eaaa2c05274791c90c084a26c583dbfeed9b370576def5df6c9e146",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are engaged in a physical altercation involving pushing and grabbing a chair."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 14307000,
+    "incident_us": 14307000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 14307000,
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|0|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 24919000,
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 30486000,
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|20000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|0|v3",
+     "window": 0,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are seen physically fighting and pushing each other in the room at timestamp t3.",
+     "summary": "A physical fight breaks out between two individuals in the middle of a commercial room at timestamp t3.",
+     "sent_us": 10000000,
+     "response_us": 14307000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting038_x264.mp4_0/c35c023e0f60bca0a98ca8d6f4068ee8c7bee6793f037121efd728f5f178381b.jpg",
+      "sha256": "c35c023e0f60bca0a98ca8d6f4068ee8c7bee6793f037121efd728f5f178381b",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Individuals are seen physically confronting and fighting each other.",
+     "summary": "A physical altercation breaks out between individuals inside a building, resulting in one person lying on the floor.",
+     "sent_us": 20000000,
+     "response_us": 24919000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting038_x264.mp4_0/200ed628107290ece7864fe216021484fefedd6caba886edb02bd91dfd4268ad.jpg",
+      "sha256": "200ed628107290ece7864fe216021484fefedd6caba886edb02bd91dfd4268ad",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are engaged in a physical altercation involving pushing and grabbing a chair.",
+     "summary": "A physical fight takes place inside an establishment where one person is seen down on the floor.",
+     "sent_us": 26800000,
+     "response_us": 30486000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting038_x264.mp4_0/2f2a5fde6eaaa2c05274791c90c084a26c583dbfeed9b370576def5df6c9e146.jpg",
+      "sha256": "2f2a5fde6eaaa2c05274791c90c084a26c583dbfeed9b370576def5df6c9e146",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting038_x264.mp4_0/c35c023e0f60bca0a98ca8d6f4068ee8c7bee6793f037121efd728f5f178381b.jpg",
+    "sha256": "c35c023e0f60bca0a98ca8d6f4068ee8c7bee6793f037121efd728f5f178381b",
+    "window": 0,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    0,
+    160,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting038_x264.mp4_0-0002",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting038_x264.mp4_0",
+   "cells": [],
+   "opened_us": 0,
+   "last_end_us": 10000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 14307000,
+      "incident_us": 14307000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting038_x264.mp4_0/c35c023e0f60bca0a98ca8d6f4068ee8c7bee6793f037121efd728f5f178381b.jpg",
+      "sha256": "c35c023e0f60bca0a98ca8d6f4068ee8c7bee6793f037121efd728f5f178381b",
+      "window": 0,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical altercation between two people occurs near the center of the scene at t3."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 14307000,
+    "incident_us": 14307000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 14307000,
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|0|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|0|v3",
+     "window": 0,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical altercation between two people occurs near the center of the scene at t3.",
+     "summary": "A physical fight breaks out between two individuals in the middle of a commercial room at timestamp t3.",
+     "sent_us": 10000000,
+     "response_us": 14307000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting038_x264.mp4_0/c35c023e0f60bca0a98ca8d6f4068ee8c7bee6793f037121efd728f5f178381b.jpg",
+      "sha256": "c35c023e0f60bca0a98ca8d6f4068ee8c7bee6793f037121efd728f5f178381b",
+      "window": 0,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting038_x264.mp4_0/c35c023e0f60bca0a98ca8d6f4068ee8c7bee6793f037121efd728f5f178381b.jpg",
+    "sha256": "c35c023e0f60bca0a98ca8d6f4068ee8c7bee6793f037121efd728f5f178381b",
+    "window": 0,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting038_x264.mp4_0-0003",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting038_x264.mp4_0",
+   "cells": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "opened_us": 10000000,
+   "last_end_us": 26800000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 24919000,
+      "incident_us": 24919000
+     },
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting038_x264.mp4_0/200ed628107290ece7864fe216021484fefedd6caba886edb02bd91dfd4268ad.jpg",
+      "sha256": "200ed628107290ece7864fe216021484fefedd6caba886edb02bd91dfd4268ad",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person wearing white is lying collapsed on the floor in t3."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 26800000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 26800000,
+      "local_decision_us": 26800000,
+      "sent_us": 26800000,
+      "response_us": 30486000,
+      "incident_us": 30486000
+     },
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting038_x264.mp4_0/2f2a5fde6eaaa2c05274791c90c084a26c583dbfeed9b370576def5df6c9e146.jpg",
+      "sha256": "2f2a5fde6eaaa2c05274791c90c084a26c583dbfeed9b370576def5df6c9e146",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the floor while others are standing or moving around."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 24919000,
+    "incident_us": 24919000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 24919000,
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 30486000,
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|20000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person wearing white is lying collapsed on the floor in t3.",
+     "summary": "A physical altercation breaks out between individuals inside a building, resulting in one person lying on the floor.",
+     "sent_us": 20000000,
+     "response_us": 24919000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting038_x264.mp4_0/200ed628107290ece7864fe216021484fefedd6caba886edb02bd91dfd4268ad.jpg",
+      "sha256": "200ed628107290ece7864fe216021484fefedd6caba886edb02bd91dfd4268ad",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the floor while others are standing or moving around.",
+     "summary": "A physical fight takes place inside an establishment where one person is seen down on the floor.",
+     "sent_us": 26800000,
+     "response_us": 30486000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting038_x264.mp4_0/2f2a5fde6eaaa2c05274791c90c084a26c583dbfeed9b370576def5df6c9e146.jpg",
+      "sha256": "2f2a5fde6eaaa2c05274791c90c084a26c583dbfeed9b370576def5df6c9e146",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting038_x264.mp4_0/200ed628107290ece7864fe216021484fefedd6caba886edb02bd91dfd4268ad.jpg",
+    "sha256": "200ed628107290ece7864fe216021484fefedd6caba886edb02bd91dfd4268ad",
+    "window": 1,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    60,
+    160,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting038_x264.mp4_0-0004",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting038_x264.mp4_0",
+   "cells": [],
+   "opened_us": 20000000,
+   "last_end_us": 26800000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 26800000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 26800000,
+      "local_decision_us": 26800000,
+      "sent_us": 26800000,
+      "response_us": 30486000,
+      "incident_us": 30486000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting038_x264.mp4_0/2f2a5fde6eaaa2c05274791c90c084a26c583dbfeed9b370576def5df6c9e146.jpg",
+      "sha256": "2f2a5fde6eaaa2c05274791c90c084a26c583dbfeed9b370576def5df6c9e146",
+      "window": 2,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying down on the ground during a physical dispute inside the venue."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 26800000,
+    "local_decision_us": 26800000,
+    "sent_us": 26800000,
+    "response_us": 30486000,
+    "incident_us": 30486000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 30486000,
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|20000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting038_x264.mp4_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying down on the ground during a physical dispute inside the venue.",
+     "summary": "A physical fight takes place inside an establishment where one person is seen down on the floor.",
+     "sent_us": 26800000,
+     "response_us": 30486000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting038_x264.mp4_0/2f2a5fde6eaaa2c05274791c90c084a26c583dbfeed9b370576def5df6c9e146.jpg",
+      "sha256": "2f2a5fde6eaaa2c05274791c90c084a26c583dbfeed9b370576def5df6c9e146",
+      "window": 2,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting038_x264.mp4_0/2f2a5fde6eaaa2c05274791c90c084a26c583dbfeed9b370576def5df6c9e146.jpg",
+    "sha256": "2f2a5fde6eaaa2c05274791c90c084a26c583dbfeed9b370576def5df6c9e146",
+    "window": 2,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 3,
+  "attempts": 3,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 7
+ },
+ "budget_refusals": 0
+}

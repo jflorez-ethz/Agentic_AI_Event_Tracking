@@ -1,0 +1,648 @@
+{
+ "id": "UCF-Crime Fighting|Fighting003_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Fighting_Fighting003_x264.mp4_0-0001",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting003_x264.mp4_0",
+   "cells": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "opened_us": 60000000,
+   "last_end_us": 80000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 6,
+     "rule": "model",
+     "start_us": 60000000,
+     "end_us": 70000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 70000000,
+      "local_decision_us": 70000000,
+      "sent_us": 70000000,
+      "response_us": 73864000,
+      "incident_us": 73864000
+     },
+     "key": "UCF-Crime_Fighting_Fighting003_x264.mp4_0|eval|60000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting003_x264.mp4_0/bc26a5955c744cdd1d24494abcc5cf51b24c0af6b0e0f25979632ee6493131fb.jpg",
+      "sha256": "bc26a5955c744cdd1d24494abcc5cf51b24c0af6b0e0f25979632ee6493131fb",
+      "window": 6,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the floor near the map display in Z1 t3."
+      }
+     }
+    },
+    {
+     "window": 7,
+     "rule": "model",
+     "start_us": 70000000,
+     "end_us": 80000000,
+     "cells": [
+      8,
+      4,
+      5,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 80000000,
+      "local_decision_us": 80000000,
+      "sent_us": 80000000,
+      "response_us": 82435000,
+      "incident_us": 82435000
+     },
+     "key": "UCF-Crime_Fighting_Fighting003_x264.mp4_0|eval|70000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting003_x264.mp4_0/76b0504df2665b27758888cf9635dc59d89a3a3a07acf2801072144bda17a5a0.jpg",
+      "sha256": "76b0504df2665b27758888cf9635dc59d89a3a3a07acf2801072144bda17a5a0",
+      "window": 7,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the ground near the information board at time t1."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 70000000,
+    "local_decision_us": 70000000,
+    "sent_us": 70000000,
+    "response_us": 73864000,
+    "incident_us": 73864000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 73864000,
+     "key": "UCF-Crime_Fighting_Fighting003_x264.mp4_0|eval|60000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 82435000,
+     "key": "UCF-Crime_Fighting_Fighting003_x264.mp4_0|eval|70000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting003_x264.mp4_0|eval|60000000|v3",
+     "window": 6,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the floor near the map display in Z1 t3.",
+     "summary": "A person falls or lies on the subway platform floor near a map display.",
+     "sent_us": 70000000,
+     "response_us": 73864000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting003_x264.mp4_0/bc26a5955c744cdd1d24494abcc5cf51b24c0af6b0e0f25979632ee6493131fb.jpg",
+      "sha256": "bc26a5955c744cdd1d24494abcc5cf51b24c0af6b0e0f25979632ee6493131fb",
+      "window": 6,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting003_x264.mp4_0|eval|70000000|v3",
+     "window": 7,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the ground near the information board at time t1.",
+     "summary": "A altercation occurs on a subway platform where a person falls or is pushed to the ground before the crowd disperses.",
+     "sent_us": 80000000,
+     "response_us": 82435000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting003_x264.mp4_0/76b0504df2665b27758888cf9635dc59d89a3a3a07acf2801072144bda17a5a0.jpg",
+      "sha256": "76b0504df2665b27758888cf9635dc59d89a3a3a07acf2801072144bda17a5a0",
+      "window": 7,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting003_x264.mp4_0/bc26a5955c744cdd1d24494abcc5cf51b24c0af6b0e0f25979632ee6493131fb.jpg",
+    "sha256": "bc26a5955c744cdd1d24494abcc5cf51b24c0af6b0e0f25979632ee6493131fb",
+    "window": 6,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    60,
+    160,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting003_x264.mp4_0-0002",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting003_x264.mp4_0",
+   "cells": [],
+   "opened_us": 60000000,
+   "last_end_us": 70000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 6,
+     "rule": "model",
+     "start_us": 60000000,
+     "end_us": 70000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 70000000,
+      "local_decision_us": 70000000,
+      "sent_us": 70000000,
+      "response_us": 73864000,
+      "incident_us": 73864000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting003_x264.mp4_0|eval|60000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting003_x264.mp4_0/bc26a5955c744cdd1d24494abcc5cf51b24c0af6b0e0f25979632ee6493131fb.jpg",
+      "sha256": "bc26a5955c744cdd1d24494abcc5cf51b24c0af6b0e0f25979632ee6493131fb",
+      "window": 6,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is collapsed on the ground on the subway platform visible at t3."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 70000000,
+    "local_decision_us": 70000000,
+    "sent_us": 70000000,
+    "response_us": 73864000,
+    "incident_us": 73864000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 73864000,
+     "key": "UCF-Crime_Fighting_Fighting003_x264.mp4_0|eval|60000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting003_x264.mp4_0|eval|60000000|v3",
+     "window": 6,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is collapsed on the ground on the subway platform visible at t3.",
+     "summary": "A person falls or lies on the subway platform floor near a map display.",
+     "sent_us": 70000000,
+     "response_us": 73864000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting003_x264.mp4_0/bc26a5955c744cdd1d24494abcc5cf51b24c0af6b0e0f25979632ee6493131fb.jpg",
+      "sha256": "bc26a5955c744cdd1d24494abcc5cf51b24c0af6b0e0f25979632ee6493131fb",
+      "window": 6,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting003_x264.mp4_0/bc26a5955c744cdd1d24494abcc5cf51b24c0af6b0e0f25979632ee6493131fb.jpg",
+    "sha256": "bc26a5955c744cdd1d24494abcc5cf51b24c0af6b0e0f25979632ee6493131fb",
+    "window": 6,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting003_x264.mp4_0-0003",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting003_x264.mp4_0",
+   "cells": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "opened_us": 70000000,
+   "last_end_us": 90000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 7,
+     "rule": "model",
+     "start_us": 70000000,
+     "end_us": 80000000,
+     "cells": [
+      8,
+      4,
+      5,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 80000000,
+      "local_decision_us": 80000000,
+      "sent_us": 80000000,
+      "response_us": 82435000,
+      "incident_us": 82435000
+     },
+     "key": "UCF-Crime_Fighting_Fighting003_x264.mp4_0|eval|70000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting003_x264.mp4_0/76b0504df2665b27758888cf9635dc59d89a3a3a07acf2801072144bda17a5a0.jpg",
+      "sha256": "76b0504df2665b27758888cf9635dc59d89a3a3a07acf2801072144bda17a5a0",
+      "window": 7,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two people appear to be involved in a physical struggle near the collapsed individual at t1."
+      }
+     }
+    },
+    {
+     "window": 8,
+     "rule": "model",
+     "start_us": 80000000,
+     "end_us": 90000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 90000000,
+      "local_decision_us": 90000000,
+      "sent_us": 90000000,
+      "response_us": 93525000,
+      "incident_us": 93525000
+     },
+     "key": "UCF-Crime_Fighting_Fighting003_x264.mp4_0|eval|80000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting003_x264.mp4_0/f11a43b0c158a0267a29b4d5eeff378e2175fbb2879db1e2065bfd3a4649b8ad.jpg",
+      "sha256": "f11a43b0c158a0267a29b4d5eeff378e2175fbb2879db1e2065bfd3a4649b8ad",
+      "window": 8,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two people are physically altercating and pushing each other against a panel at timestamp t2."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 80000000,
+    "local_decision_us": 80000000,
+    "sent_us": 80000000,
+    "response_us": 82435000,
+    "incident_us": 82435000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 82435000,
+     "key": "UCF-Crime_Fighting_Fighting003_x264.mp4_0|eval|70000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 93525000,
+     "key": "UCF-Crime_Fighting_Fighting003_x264.mp4_0|eval|80000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting003_x264.mp4_0|eval|70000000|v3",
+     "window": 7,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two people appear to be involved in a physical struggle near the collapsed individual at t1.",
+     "summary": "A altercation occurs on a subway platform where a person falls or is pushed to the ground before the crowd disperses.",
+     "sent_us": 80000000,
+     "response_us": 82435000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting003_x264.mp4_0/76b0504df2665b27758888cf9635dc59d89a3a3a07acf2801072144bda17a5a0.jpg",
+      "sha256": "76b0504df2665b27758888cf9635dc59d89a3a3a07acf2801072144bda17a5a0",
+      "window": 7,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting003_x264.mp4_0|eval|80000000|v3",
+     "window": 8,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two people are physically altercating and pushing each other against a panel at timestamp t2.",
+     "summary": "A fight breaks out between individuals near a map panel on a subway platform at timestamp t2.",
+     "sent_us": 90000000,
+     "response_us": 93525000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting003_x264.mp4_0/f11a43b0c158a0267a29b4d5eeff378e2175fbb2879db1e2065bfd3a4649b8ad.jpg",
+      "sha256": "f11a43b0c158a0267a29b4d5eeff378e2175fbb2879db1e2065bfd3a4649b8ad",
+      "window": 8,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting003_x264.mp4_0/76b0504df2665b27758888cf9635dc59d89a3a3a07acf2801072144bda17a5a0.jpg",
+    "sha256": "76b0504df2665b27758888cf9635dc59d89a3a3a07acf2801072144bda17a5a0",
+    "window": 7,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    60,
+    160,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting003_x264.mp4_0-0004",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting003_x264.mp4_0",
+   "cells": [],
+   "opened_us": 80000000,
+   "last_end_us": 90000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 8,
+     "rule": "model",
+     "start_us": 80000000,
+     "end_us": 90000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 90000000,
+      "local_decision_us": 90000000,
+      "sent_us": 90000000,
+      "response_us": 93525000,
+      "incident_us": 93525000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting003_x264.mp4_0|eval|80000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting003_x264.mp4_0/f11a43b0c158a0267a29b4d5eeff378e2175fbb2879db1e2065bfd3a4649b8ad.jpg",
+      "sha256": "f11a43b0c158a0267a29b4d5eeff378e2175fbb2879db1e2065bfd3a4649b8ad",
+      "window": 8,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical altercation occurs on the subway platform near the informational panel at timestamp t2."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 90000000,
+    "local_decision_us": 90000000,
+    "sent_us": 90000000,
+    "response_us": 93525000,
+    "incident_us": 93525000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 93525000,
+     "key": "UCF-Crime_Fighting_Fighting003_x264.mp4_0|eval|80000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting003_x264.mp4_0|eval|80000000|v3",
+     "window": 8,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical altercation occurs on the subway platform near the informational panel at timestamp t2.",
+     "summary": "A fight breaks out between individuals near a map panel on a subway platform at timestamp t2.",
+     "sent_us": 90000000,
+     "response_us": 93525000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting003_x264.mp4_0/f11a43b0c158a0267a29b4d5eeff378e2175fbb2879db1e2065bfd3a4649b8ad.jpg",
+      "sha256": "f11a43b0c158a0267a29b4d5eeff378e2175fbb2879db1e2065bfd3a4649b8ad",
+      "window": 8,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting003_x264.mp4_0/f11a43b0c158a0267a29b4d5eeff378e2175fbb2879db1e2065bfd3a4649b8ad.jpg",
+    "sha256": "f11a43b0c158a0267a29b4d5eeff378e2175fbb2879db1e2065bfd3a4649b8ad",
+    "window": 8,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 11,
+  "attempts": 11,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 6
+ },
+ "budget_refusals": 0
+}

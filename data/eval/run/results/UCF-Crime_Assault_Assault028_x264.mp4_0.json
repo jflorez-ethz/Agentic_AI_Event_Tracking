@@ -1,0 +1,334 @@
+{
+ "id": "UCF-Crime Assault|Assault028_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Assault_Assault028_x264.mp4_0-0001",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Assault_Assault028_x264.mp4_0",
+   "cells": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "opened_us": 40000000,
+   "last_end_us": 60000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 4,
+     "rule": "model",
+     "start_us": 40000000,
+     "end_us": 50000000,
+     "cells": [
+      8,
+      4,
+      5,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 50000000,
+      "local_decision_us": 50000000,
+      "sent_us": 50000000,
+      "response_us": 53295000,
+      "incident_us": 53295000
+     },
+     "key": "UCF-Crime_Assault_Assault028_x264.mp4_0|eval|40000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault028_x264.mp4_0/475229243424d96ba7211042089757856491f0bb7e8df518e478ceca334f8ce3.jpg",
+      "sha256": "475229243424d96ba7211042089757856491f0bb7e8df518e478ceca334f8ce3",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the ground near the sidewalk."
+      }
+     }
+    },
+    {
+     "window": 5,
+     "rule": "model",
+     "start_us": 50000000,
+     "end_us": 60000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 60000000,
+      "local_decision_us": 60000000,
+      "sent_us": 60000000,
+      "response_us": 62560000,
+      "incident_us": 62560000
+     },
+     "key": "UCF-Crime_Assault_Assault028_x264.mp4_0|eval|50000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault028_x264.mp4_0/ce228995adfc0b39b3b7ad8a89574a4b3c970f41a9cbea114ddccee4b4a6b027.jpg",
+      "sha256": "ce228995adfc0b39b3b7ad8a89574a4b3c970f41a9cbea114ddccee4b4a6b027",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is crouching or lying on the ground next to another person who is standing nearby at t3."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 50000000,
+    "local_decision_us": 50000000,
+    "sent_us": 50000000,
+    "response_us": 53295000,
+    "incident_us": 53295000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 53295000,
+     "key": "UCF-Crime_Assault_Assault028_x264.mp4_0|eval|40000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 62560000,
+     "key": "UCF-Crime_Assault_Assault028_x264.mp4_0|eval|50000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault028_x264.mp4_0|eval|40000000|v3",
+     "window": 4,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the ground near the sidewalk.",
+     "summary": "A person is lying on the ground near a residential street with a standing individual nearby.",
+     "sent_us": 50000000,
+     "response_us": 53295000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault028_x264.mp4_0/475229243424d96ba7211042089757856491f0bb7e8df518e478ceca334f8ce3.jpg",
+      "sha256": "475229243424d96ba7211042089757856491f0bb7e8df518e478ceca334f8ce3",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault028_x264.mp4_0|eval|50000000|v3",
+     "window": 5,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is crouching or lying on the ground next to another person who is standing nearby at t3.",
+     "summary": "A person is observed down on the sidewalk near a standing individual at t3.",
+     "sent_us": 60000000,
+     "response_us": 62560000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault028_x264.mp4_0/ce228995adfc0b39b3b7ad8a89574a4b3c970f41a9cbea114ddccee4b4a6b027.jpg",
+      "sha256": "ce228995adfc0b39b3b7ad8a89574a4b3c970f41a9cbea114ddccee4b4a6b027",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault028_x264.mp4_0/475229243424d96ba7211042089757856491f0bb7e8df518e478ceca334f8ce3.jpg",
+    "sha256": "475229243424d96ba7211042089757856491f0bb7e8df518e478ceca334f8ce3",
+    "window": 4,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    60,
+    160,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Assault_Assault028_x264.mp4_0-0002",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Assault_Assault028_x264.mp4_0",
+   "cells": [],
+   "opened_us": 50000000,
+   "last_end_us": 60000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 5,
+     "rule": "model",
+     "start_us": 50000000,
+     "end_us": 60000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 60000000,
+      "local_decision_us": 60000000,
+      "sent_us": 60000000,
+      "response_us": 62560000,
+      "incident_us": 62560000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault028_x264.mp4_0|eval|50000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault028_x264.mp4_0/ce228995adfc0b39b3b7ad8a89574a4b3c970f41a9cbea114ddccee4b4a6b027.jpg",
+      "sha256": "ce228995adfc0b39b3b7ad8a89574a4b3c970f41a9cbea114ddccee4b4a6b027",
+      "window": 5,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is seen down on the sidewalk at t3."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 60000000,
+    "local_decision_us": 60000000,
+    "sent_us": 60000000,
+    "response_us": 62560000,
+    "incident_us": 62560000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 62560000,
+     "key": "UCF-Crime_Assault_Assault028_x264.mp4_0|eval|50000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault028_x264.mp4_0|eval|50000000|v3",
+     "window": 5,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is seen down on the sidewalk at t3.",
+     "summary": "A person is observed down on the sidewalk near a standing individual at t3.",
+     "sent_us": 60000000,
+     "response_us": 62560000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault028_x264.mp4_0/ce228995adfc0b39b3b7ad8a89574a4b3c970f41a9cbea114ddccee4b4a6b027.jpg",
+      "sha256": "ce228995adfc0b39b3b7ad8a89574a4b3c970f41a9cbea114ddccee4b4a6b027",
+      "window": 5,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault028_x264.mp4_0/ce228995adfc0b39b3b7ad8a89574a4b3c970f41a9cbea114ddccee4b4a6b027.jpg",
+    "sha256": "ce228995adfc0b39b3b7ad8a89574a4b3c970f41a9cbea114ddccee4b4a6b027",
+    "window": 5,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 9,
+  "attempts": 9,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 3
+ },
+ "budget_refusals": 0
+}

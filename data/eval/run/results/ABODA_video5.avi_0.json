@@ -1,0 +1,458 @@
+{
+ "id": "ABODA|video5.avi|0",
+ "incidents": [
+  {
+   "id": "ABODA_video5.avi_0-0001",
+   "cls": "fight",
+   "camera": "ABODA_video5.avi_0",
+   "cells": [
+    8,
+    9,
+    12,
+    13
+   ],
+   "opened_us": 20000000,
+   "last_end_us": 30000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [
+      13,
+      9,
+      8,
+      12
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 34300000,
+      "incident_us": 34300000
+     },
+     "key": "ABODA_video5.avi_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/ABODA_video5.avi_0/0cfa05c42e661a5159a1a30aa9ced8e280381045964ce5a956523f435ebf6026.jpg",
+      "sha256": "0cfa05c42e661a5159a1a30aa9ced8e280381045964ce5a956523f435ebf6026",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "At t3, one person pushes or strikes another person standing near them."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    8,
+    9,
+    12,
+    13
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 30000000,
+    "local_decision_us": 30000000,
+    "sent_us": 30000000,
+    "response_us": 34300000,
+    "incident_us": 34300000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 34300000,
+     "key": "ABODA_video5.avi_0|eval|20000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "ABODA_video5.avi_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "At t3, one person pushes or strikes another person standing near them.",
+     "summary": "In an indoor lobby area, two individuals interact and one appears to strike or push the other at t3.",
+     "sent_us": 30000000,
+     "response_us": 34300000,
+     "board": {
+      "path": "data/boards/ABODA_video5.avi_0/0cfa05c42e661a5159a1a30aa9ced8e280381045964ce5a956523f435ebf6026.jpg",
+      "sha256": "0cfa05c42e661a5159a1a30aa9ced8e280381045964ce5a956523f435ebf6026",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/ABODA_video5.avi_0/0cfa05c42e661a5159a1a30aa9ced8e280381045964ce5a956523f435ebf6026.jpg",
+    "sha256": "0cfa05c42e661a5159a1a30aa9ced8e280381045964ce5a956523f435ebf6026",
+    "window": 2,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    720,
+    480
+   ],
+   "anchor_box_px": [
+    0,
+    240,
+    360,
+    480
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": [
+   {
+    "kind": "object_hint",
+    "cells": [
+     4,
+     5,
+     0,
+     1
+    ],
+    "t_us": 43276000,
+    "key": "ABODA_video5.avi_0|eval|30000000|v3",
+    "window": 3,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A package or bag has been left unattended on the floor as the person walks away.",
+    "summary": "A person leaves a small package on the floor in an indoor hallway while two other people stand nearby.",
+    "sent_us": 40000000,
+    "response_us": 43276000,
+    "board": {
+     "path": "data/boards/ABODA_video5.avi_0/14aae78b5cca00df91dc8a42940d798fd38947f2d65baca58f59cf17242b946d.jpg",
+     "sha256": "14aae78b5cca00df91dc8a42940d798fd38947f2d65baca58f59cf17242b946d",
+     "window": 3,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     4,
+     5,
+     8,
+     9
+    ],
+    "t_us": 53267000,
+    "key": "ABODA_video5.avi_0|eval|40000000|v3",
+    "window": 4,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A person sets down a package or bag on the ground and walks away from it.",
+    "summary": "A person leaves a package on the steps of an entrance near other standing individuals.",
+    "sent_us": 50000000,
+    "response_us": 53267000,
+    "board": {
+     "path": "data/boards/ABODA_video5.avi_0/04f1031c73a37060b7e875014840cdf61b297d59e8599ce3d1f206b51e778264.jpg",
+     "sha256": "04f1031c73a37060b7e875014840cdf61b297d59e8599ce3d1f206b51e778264",
+     "window": 4,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [],
+    "t_us": 53267000,
+    "key": "ABODA_video5.avi_0|eval|40000000|v3",
+    "window": 4,
+    "verdict": "OBJECT_LEFT",
+    "region": "V",
+    "reason": "An unattended package remains on the steps after a person places it down.",
+    "summary": "A person leaves a package on the steps of an entrance near other standing individuals.",
+    "sent_us": 50000000,
+    "response_us": 53267000,
+    "board": {
+     "path": "data/boards/ABODA_video5.avi_0/04f1031c73a37060b7e875014840cdf61b297d59e8599ce3d1f206b51e778264.jpg",
+     "sha256": "04f1031c73a37060b7e875014840cdf61b297d59e8599ce3d1f206b51e778264",
+     "window": 4,
+     "zoom": null
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     8,
+     9,
+     4,
+     5
+    ],
+    "t_us": 63696000,
+    "key": "ABODA_video5.avi_0|eval|50000000|v3",
+    "window": 5,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A small white box or bag is left unattended on the steps across all frames.",
+    "summary": "Pedestrians walk around a building entrance where a small package or bag has been left unattended on the steps.",
+    "sent_us": 60000000,
+    "response_us": 63696000,
+    "board": {
+     "path": "data/boards/ABODA_video5.avi_0/954974d60b3d7dd4b3c300d116675cc6bfbf340ee0f1f29d28c76a50051b0d24.jpg",
+     "sha256": "954974d60b3d7dd4b3c300d116675cc6bfbf340ee0f1f29d28c76a50051b0d24",
+     "window": 5,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     0,
+     1,
+     4,
+     5
+    ],
+    "t_us": 73276000,
+    "key": "ABODA_video5.avi_0|eval|60000000|v3",
+    "window": 6,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z2",
+    "reason": "A bag/box is left unattended on the floor near the steps while people walk away.",
+    "summary": "A person leaves a small white package/bag on the floor near the entrance stairs and walks away.",
+    "sent_us": 70000000,
+    "response_us": 73276000,
+    "board": {
+     "path": "data/boards/ABODA_video5.avi_0/9404769d10aa3bcc002c7b9c77deb7aea82348a4e0110e942f0c8d1ce534aa18.jpg",
+     "sha256": "9404769d10aa3bcc002c7b9c77deb7aea82348a4e0110e942f0c8d1ce534aa18",
+     "window": 6,
+     "zoom": "Z2"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [],
+    "t_us": 73276000,
+    "key": "ABODA_video5.avi_0|eval|60000000|v3",
+    "window": 6,
+    "verdict": "OBJECT_LEFT",
+    "region": "V",
+    "reason": "An unattended package/bag is lying on the floor in the building entry area.",
+    "summary": "A person leaves a small white package/bag on the floor near the entrance stairs and walks away.",
+    "sent_us": 70000000,
+    "response_us": 73276000,
+    "board": {
+     "path": "data/boards/ABODA_video5.avi_0/9404769d10aa3bcc002c7b9c77deb7aea82348a4e0110e942f0c8d1ce534aa18.jpg",
+     "sha256": "9404769d10aa3bcc002c7b9c77deb7aea82348a4e0110e942f0c8d1ce534aa18",
+     "window": 6,
+     "zoom": null
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     0,
+     1,
+     4,
+     5
+    ],
+    "t_us": 83687000,
+    "key": "ABODA_video5.avi_0|eval|70000000|v3",
+    "window": 7,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A white box or bag is left unattended on the floor while a person leaves the area.",
+    "summary": "A person leaves a white object unattended on the lobby floor before exiting.",
+    "sent_us": 80000000,
+    "response_us": 83687000,
+    "board": {
+     "path": "data/boards/ABODA_video5.avi_0/252d8b0784e3bb23a65536237bf5482860faddb2212f6b40a6de5afd50c42784.jpg",
+     "sha256": "252d8b0784e3bb23a65536237bf5482860faddb2212f6b40a6de5afd50c42784",
+     "window": 7,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [],
+    "t_us": 94426000,
+    "key": "ABODA_video5.avi_0|eval|80000000|v3",
+    "window": 8,
+    "verdict": "OBJECT_LEFT",
+    "region": "V",
+    "reason": "A box is left unattended on the curved steps throughout the sequence.",
+    "summary": "An unattended box is visible on the steps in an empty entrance area.",
+    "sent_us": 90000000,
+    "response_us": 94426000,
+    "board": {
+     "path": "data/boards/ABODA_video5.avi_0/0f09a93062b1c492db7073d449de61f8be139f00ca528cbcdd2339a097dd1225.jpg",
+     "sha256": "0f09a93062b1c492db7073d449de61f8be139f00ca528cbcdd2339a097dd1225",
+     "window": 8,
+     "zoom": null
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     0,
+     1,
+     4,
+     5
+    ],
+    "t_us": 102127000,
+    "key": "ABODA_video5.avi_0|eval|90000000|v3",
+    "window": 9,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A bag or package is left unattended on the floor near the steps.",
+    "summary": "An unattended package or bag remains on the indoor lobby floor near steps across the observed timestamps.",
+    "sent_us": 100000000,
+    "response_us": 102127000,
+    "board": {
+     "path": "data/boards/ABODA_video5.avi_0/ad75abf8cc9ffc9f04e6af55936aee605bb78616ecdca33c11904006ae88e46a.jpg",
+     "sha256": "ad75abf8cc9ffc9f04e6af55936aee605bb78616ecdca33c11904006ae88e46a",
+     "window": 9,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [],
+    "t_us": 102127000,
+    "key": "ABODA_video5.avi_0|eval|90000000|v3",
+    "window": 9,
+    "verdict": "OBJECT_LEFT",
+    "region": "V",
+    "reason": "An unattended bag is visible on the floor in the main scene across all timestamps.",
+    "summary": "An unattended package or bag remains on the indoor lobby floor near steps across the observed timestamps.",
+    "sent_us": 100000000,
+    "response_us": 102127000,
+    "board": {
+     "path": "data/boards/ABODA_video5.avi_0/ad75abf8cc9ffc9f04e6af55936aee605bb78616ecdca33c11904006ae88e46a.jpg",
+     "sha256": "ad75abf8cc9ffc9f04e6af55936aee605bb78616ecdca33c11904006ae88e46a",
+     "window": 9,
+     "zoom": null
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     1,
+     0,
+     4,
+     5
+    ],
+    "t_us": 114095000,
+    "key": "ABODA_video5.avi_0|eval|100000000|v3",
+    "window": 10,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A white bag or box remains unattended on the floor after a person exits through the glass door.",
+    "summary": "A person walks away from an object left unattended on the floor in the building lobby.",
+    "sent_us": 110000000,
+    "response_us": 114095000,
+    "board": {
+     "path": "data/boards/ABODA_video5.avi_0/4e29432d846bb7c7a49e928281f4a13a36fd956132f53b43d06d567ba5908e8b.jpg",
+     "sha256": "4e29432d846bb7c7a49e928281f4a13a36fd956132f53b43d06d567ba5908e8b",
+     "window": 10,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [],
+    "t_us": 114095000,
+    "key": "ABODA_video5.avi_0|eval|100000000|v3",
+    "window": 10,
+    "verdict": "OBJECT_LEFT",
+    "region": "V",
+    "reason": "An unattended object is left lying on the entrance floor as the individual leaves the area.",
+    "summary": "A person walks away from an object left unattended on the floor in the building lobby.",
+    "sent_us": 110000000,
+    "response_us": 114095000,
+    "board": {
+     "path": "data/boards/ABODA_video5.avi_0/4e29432d846bb7c7a49e928281f4a13a36fd956132f53b43d06d567ba5908e8b.jpg",
+     "sha256": "4e29432d846bb7c7a49e928281f4a13a36fd956132f53b43d06d567ba5908e8b",
+     "window": 10,
+     "zoom": null
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   }
+  ]
+ },
+ "log": {
+  "calls": 11,
+  "attempts": 11,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 13
+ },
+ "budget_refusals": 0
+}

@@ -1,0 +1,334 @@
+{
+ "id": "UCF-Crime Assault|Assault011_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Assault_Assault011_x264.mp4_0-0001",
+   "cls": "fight",
+   "camera": "UCF-Crime_Assault_Assault011_x264.mp4_0",
+   "cells": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "opened_us": 20000000,
+   "last_end_us": 40000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [
+      8,
+      4,
+      5,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 33743000,
+      "incident_us": 33743000
+     },
+     "key": "UCF-Crime_Assault_Assault011_x264.mp4_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault011_x264.mp4_0/74da13db413bddd2252054bdc6e4b77b1db4a4054c56c718b7be881de94c6747.jpg",
+      "sha256": "74da13db413bddd2252054bdc6e4b77b1db4a4054c56c718b7be881de94c6747",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Multiple individuals are engaged in a physical fight near the entrance and parked motorcycles."
+      }
+     }
+    },
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 43594000,
+      "incident_us": 43594000
+     },
+     "key": "UCF-Crime_Assault_Assault011_x264.mp4_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault011_x264.mp4_0/9e0e7443a4f7c07e429c60327915f5ddf5dc32939bbb870cbcc2f7ba8fca82ed.jpg",
+      "sha256": "9e0e7443a4f7c07e429c60327915f5ddf5dc32939bbb870cbcc2f7ba8fca82ed",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two men engage in a physical fight where one raises a stick to strike another person near the motorcycles."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 30000000,
+    "local_decision_us": 30000000,
+    "sent_us": 30000000,
+    "response_us": 33743000,
+    "incident_us": 33743000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 33743000,
+     "key": "UCF-Crime_Assault_Assault011_x264.mp4_0|eval|20000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 43594000,
+     "key": "UCF-Crime_Assault_Assault011_x264.mp4_0|eval|30000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault011_x264.mp4_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Multiple individuals are engaged in a physical fight near the entrance and parked motorcycles.",
+     "summary": "A physical fight breaks out among a group of people near parked motorcycles outside a building.",
+     "sent_us": 30000000,
+     "response_us": 33743000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault011_x264.mp4_0/74da13db413bddd2252054bdc6e4b77b1db4a4054c56c718b7be881de94c6747.jpg",
+      "sha256": "74da13db413bddd2252054bdc6e4b77b1db4a4054c56c718b7be881de94c6747",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault011_x264.mp4_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two men engage in a physical fight where one raises a stick to strike another person near the motorcycles.",
+     "summary": "A physical fight breaks out between individuals in a street lined with parked motorcycles.",
+     "sent_us": 40000000,
+     "response_us": 43594000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault011_x264.mp4_0/9e0e7443a4f7c07e429c60327915f5ddf5dc32939bbb870cbcc2f7ba8fca82ed.jpg",
+      "sha256": "9e0e7443a4f7c07e429c60327915f5ddf5dc32939bbb870cbcc2f7ba8fca82ed",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault011_x264.mp4_0/74da13db413bddd2252054bdc6e4b77b1db4a4054c56c718b7be881de94c6747.jpg",
+    "sha256": "74da13db413bddd2252054bdc6e4b77b1db4a4054c56c718b7be881de94c6747",
+    "window": 2,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    60,
+    160,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Assault_Assault011_x264.mp4_0-0002",
+   "cls": "fight",
+   "camera": "UCF-Crime_Assault_Assault011_x264.mp4_0",
+   "cells": [],
+   "opened_us": 30000000,
+   "last_end_us": 40000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 43594000,
+      "incident_us": 43594000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault011_x264.mp4_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault011_x264.mp4_0/9e0e7443a4f7c07e429c60327915f5ddf5dc32939bbb870cbcc2f7ba8fca82ed.jpg",
+      "sha256": "9e0e7443a4f7c07e429c60327915f5ddf5dc32939bbb870cbcc2f7ba8fca82ed",
+      "window": 3,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical altercation occurs between individuals next to parked motorcycles."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 40000000,
+    "local_decision_us": 40000000,
+    "sent_us": 40000000,
+    "response_us": 43594000,
+    "incident_us": 43594000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 43594000,
+     "key": "UCF-Crime_Assault_Assault011_x264.mp4_0|eval|30000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault011_x264.mp4_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical altercation occurs between individuals next to parked motorcycles.",
+     "summary": "A physical fight breaks out between individuals in a street lined with parked motorcycles.",
+     "sent_us": 40000000,
+     "response_us": 43594000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault011_x264.mp4_0/9e0e7443a4f7c07e429c60327915f5ddf5dc32939bbb870cbcc2f7ba8fca82ed.jpg",
+      "sha256": "9e0e7443a4f7c07e429c60327915f5ddf5dc32939bbb870cbcc2f7ba8fca82ed",
+      "window": 3,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault011_x264.mp4_0/9e0e7443a4f7c07e429c60327915f5ddf5dc32939bbb870cbcc2f7ba8fca82ed.jpg",
+    "sha256": "9e0e7443a4f7c07e429c60327915f5ddf5dc32939bbb870cbcc2f7ba8fca82ed",
+    "window": 3,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 8,
+  "attempts": 8,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 3
+ },
+ "budget_refusals": 0
+}

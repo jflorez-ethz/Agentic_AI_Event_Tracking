@@ -1,0 +1,386 @@
+{
+ "id": "CHAD|2_080_1|0",
+ "incidents": [
+  {
+   "id": "CHAD_2_080_1_0-0001",
+   "cls": "person_down",
+   "camera": "CHAD_2_080_1_0",
+   "cells": [
+    0
+   ],
+   "opened_us": 0,
+   "last_end_us": 20000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [
+      0
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 12126000,
+      "incident_us": 12126000
+     },
+     "key": "CHAD_2_080_1_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/CHAD_2_080_1_0/85fff96f68b8a3844d22910a516498affee06023290bc791e42bdd908bfd51bd.jpg",
+      "sha256": "85fff96f68b8a3844d22910a516498affee06023290bc791e42bdd908bfd51bd",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the ground next to a parked car while another person moves away."
+      }
+     }
+    },
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      0
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 25650000,
+      "incident_us": 25650000
+     },
+     "key": "CHAD_2_080_1_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_2_080_1_0/e6e8675cab8591078dc2c625135abd5a357ccc47399fa12a8cf5e0b92f68da68.jpg",
+      "sha256": "e6e8675cab8591078dc2c625135abd5a357ccc47399fa12a8cf5e0b92f68da68",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the ground in the parking lot while another individual approaches to assist."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    0
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 12126000,
+    "incident_us": 12126000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 12126000,
+     "key": "CHAD_2_080_1_0|eval|0|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 25650000,
+     "key": "CHAD_2_080_1_0|eval|10000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_2_080_1_0|eval|0|v3",
+     "window": 0,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the ground next to a parked car while another person moves away.",
+     "summary": "In row Z1 at timestamps t2 and t3, a person is seen lying flat on the pavement of the parking lot while another individual runs away.",
+     "sent_us": 10000000,
+     "response_us": 12126000,
+     "board": {
+      "path": "data/boards/CHAD_2_080_1_0/85fff96f68b8a3844d22910a516498affee06023290bc791e42bdd908bfd51bd.jpg",
+      "sha256": "85fff96f68b8a3844d22910a516498affee06023290bc791e42bdd908bfd51bd",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "CHAD_2_080_1_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the ground in the parking lot while another individual approaches to assist.",
+     "summary": "A person is lying collapsed on the asphalt in a parking lot, while a bystander notices and bends down to assist them.",
+     "sent_us": 20000000,
+     "response_us": 25650000,
+     "board": {
+      "path": "data/boards/CHAD_2_080_1_0/e6e8675cab8591078dc2c625135abd5a357ccc47399fa12a8cf5e0b92f68da68.jpg",
+      "sha256": "e6e8675cab8591078dc2c625135abd5a357ccc47399fa12a8cf5e0b92f68da68",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_2_080_1_0/85fff96f68b8a3844d22910a516498affee06023290bc791e42bdd908bfd51bd.jpg",
+    "sha256": "85fff96f68b8a3844d22910a516498affee06023290bc791e42bdd908bfd51bd",
+    "window": 0,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": [
+    0,
+    0,
+    480,
+    270
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "CHAD_2_080_1_0-0002",
+   "cls": "fight",
+   "camera": "CHAD_2_080_1_0",
+   "cells": [
+    0
+   ],
+   "opened_us": 20000000,
+   "last_end_us": 40000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [
+      0
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 32053000,
+      "incident_us": 32053000
+     },
+     "key": "CHAD_2_080_1_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_2_080_1_0/43056521c7599fdc42483b6cab57ee529f785338d9276dd6602a79c13a2a1767.jpg",
+      "sha256": "43056521c7599fdc42483b6cab57ee529f785338d9276dd6602a79c13a2a1767",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are physically grappling and wrestling next to a parked car in the parking lot."
+      }
+     }
+    },
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [
+      0
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 42520000,
+      "incident_us": 42520000
+     },
+     "key": "CHAD_2_080_1_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_2_080_1_0/783279d6e4ca14d01f7433814cec6a5f8f8f1f1742214d58f8c74e019cd02f0a.jpg",
+      "sha256": "783279d6e4ca14d01f7433814cec6a5f8f8f1f1742214d58f8c74e019cd02f0a",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are engaged in a physical struggle next to a parked black car."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    0
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 30000000,
+    "local_decision_us": 30000000,
+    "sent_us": 30000000,
+    "response_us": 32053000,
+    "incident_us": 32053000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 32053000,
+     "key": "CHAD_2_080_1_0|eval|20000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 42520000,
+     "key": "CHAD_2_080_1_0|eval|30000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_2_080_1_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are physically grappling and wrestling next to a parked car in the parking lot.",
+     "summary": "A physical altercation takes place between two individuals near parked vehicles in a outdoor parking area.",
+     "sent_us": 30000000,
+     "response_us": 32053000,
+     "board": {
+      "path": "data/boards/CHAD_2_080_1_0/43056521c7599fdc42483b6cab57ee529f785338d9276dd6602a79c13a2a1767.jpg",
+      "sha256": "43056521c7599fdc42483b6cab57ee529f785338d9276dd6602a79c13a2a1767",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "CHAD_2_080_1_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are engaged in a physical struggle next to a parked black car.",
+     "summary": "A physical altercation occurs near parked vehicles in a parking lot setting.",
+     "sent_us": 40000000,
+     "response_us": 42520000,
+     "board": {
+      "path": "data/boards/CHAD_2_080_1_0/783279d6e4ca14d01f7433814cec6a5f8f8f1f1742214d58f8c74e019cd02f0a.jpg",
+      "sha256": "783279d6e4ca14d01f7433814cec6a5f8f8f1f1742214d58f8c74e019cd02f0a",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_2_080_1_0/43056521c7599fdc42483b6cab57ee529f785338d9276dd6602a79c13a2a1767.jpg",
+    "sha256": "43056521c7599fdc42483b6cab57ee529f785338d9276dd6602a79c13a2a1767",
+    "window": 2,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": [
+    0,
+    0,
+    480,
+    270
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 6,
+  "attempts": 6,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 4
+ },
+ "budget_refusals": 0
+}

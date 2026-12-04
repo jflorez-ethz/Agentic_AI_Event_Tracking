@@ -1,0 +1,158 @@
+{
+ "id": "Le2i|Coffee_room_01/Videos/video (47).avi|0",
+ "incidents": [
+  {
+   "id": "Le2i_Coffee_room_01_Videos_video__47_.avi_0-0001",
+   "cls": "person_down",
+   "camera": "Le2i_Coffee_room_01_Videos_video__47_.avi_0",
+   "cells": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "opened_us": 20000000,
+   "last_end_us": 29200000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 29200000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 29200000,
+      "local_decision_us": 29200000,
+      "sent_us": 29200000,
+      "response_us": 32653000,
+      "incident_us": 32653000
+     },
+     "key": "Le2i_Coffee_room_01_Videos_video__47_.avi_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/Le2i_Coffee_room_01_Videos_video__47_.avi_0/53963743f476c7253b6fe723f7cf87154328e95eeedf89819744ca9e9682bed4.jpg",
+      "sha256": "53963743f476c7253b6fe723f7cf87154328e95eeedf89819744ca9e9682bed4",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person falls down and lies motionless on a mattress on the floor."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 29200000,
+    "local_decision_us": 29200000,
+    "sent_us": 29200000,
+    "response_us": 32653000,
+    "incident_us": 32653000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 32653000,
+     "key": "Le2i_Coffee_room_01_Videos_video__47_.avi_0|eval|20000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "Le2i_Coffee_room_01_Videos_video__47_.avi_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person falls down and lies motionless on a mattress on the floor.",
+     "summary": "A person walks, falls, and remains lying on a mattress on the floor.",
+     "sent_us": 29200000,
+     "response_us": 32653000,
+     "board": {
+      "path": "data/boards/Le2i_Coffee_room_01_Videos_video__47_.avi_0/53963743f476c7253b6fe723f7cf87154328e95eeedf89819744ca9e9682bed4.jpg",
+      "sha256": "53963743f476c7253b6fe723f7cf87154328e95eeedf89819744ca9e9682bed4",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/Le2i_Coffee_room_01_Videos_video__47_.avi_0/53963743f476c7253b6fe723f7cf87154328e95eeedf89819744ca9e9682bed4.jpg",
+    "sha256": "53963743f476c7253b6fe723f7cf87154328e95eeedf89819744ca9e9682bed4",
+    "window": 2,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    80,
+    60,
+    240,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 3,
+  "attempts": 3,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 1
+ },
+ "budget_refusals": 0
+}

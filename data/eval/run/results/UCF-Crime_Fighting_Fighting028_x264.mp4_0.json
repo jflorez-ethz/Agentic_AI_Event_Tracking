@@ -1,0 +1,1026 @@
+{
+ "id": "UCF-Crime Fighting|Fighting028_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Fighting_Fighting028_x264.mp4_0-0001",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting028_x264.mp4_0",
+   "cells": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "opened_us": 0,
+   "last_end_us": 80000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 14475000,
+      "incident_us": 14475000
+     },
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/72608b9674cc47a422f65856b2b607fbfc5fbf36f410efef60347719ce9f2717.jpg",
+      "sha256": "72608b9674cc47a422f65856b2b607fbfc5fbf36f410efef60347719ce9f2717",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two men are physically struggling and wrestling with each other near the counter area in timestamp t3."
+      }
+     }
+    },
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 23277000,
+      "incident_us": 23277000
+     },
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/c04f22013ab9654bb522184695efc11caa51a21a23a2306b8a3eff20003bd91e.jpg",
+      "sha256": "c04f22013ab9654bb522184695efc11caa51a21a23a2306b8a3eff20003bd91e",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two men are physically fighting inside the store, punching and wrestling each other."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 33108000,
+      "incident_us": 33108000
+     },
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/46ff3834c8190445f2e54135b3986b7100b3e384a4c3b92429decbf2c14c5d34.jpg",
+      "sha256": "46ff3834c8190445f2e54135b3986b7100b3e384a4c3b92429decbf2c14c5d34",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are physically grappling and fighting inside a store aisle."
+      }
+     }
+    },
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 42626000,
+      "incident_us": 42626000
+     },
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/0d7340244753a9b58a65a6261e689e7d64533054c9716bf0a55d6e179b83b15c.jpg",
+      "sha256": "0d7340244753a9b58a65a6261e689e7d64533054c9716bf0a55d6e179b83b15c",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are engaged in a physical fight/altercation inside the store."
+      }
+     }
+    },
+    {
+     "window": 4,
+     "rule": "model",
+     "start_us": 40000000,
+     "end_us": 50000000,
+     "cells": [
+      8,
+      4,
+      5,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 50000000,
+      "local_decision_us": 50000000,
+      "sent_us": 50000000,
+      "response_us": 52253000,
+      "incident_us": 52253000
+     },
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|40000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/ee26effa0bc87d78770f655297acffcc2b55ea6f72955f5cfea20d53faa8e839.jpg",
+      "sha256": "ee26effa0bc87d78770f655297acffcc2b55ea6f72955f5cfea20d53faa8e839",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Multiple individuals are physically fighting inside the store across the time steps."
+      }
+     }
+    },
+    {
+     "window": 5,
+     "rule": "model",
+     "start_us": 50000000,
+     "end_us": 60000000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 60000000,
+      "local_decision_us": 60000000,
+      "sent_us": 60000000,
+      "response_us": 64095000,
+      "incident_us": 64095000
+     },
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|50000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/bec4e02ca9aa54c7c934db99efa2960a4717577eb8379401cc3705823a40d4ef.jpg",
+      "sha256": "bec4e02ca9aa54c7c934db99efa2960a4717577eb8379401cc3705823a40d4ef",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Multiple individuals are involved in a physical fight inside the convenience store."
+      }
+     }
+    },
+    {
+     "window": 6,
+     "rule": "model",
+     "start_us": 60000000,
+     "end_us": 70000000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 70000000,
+      "local_decision_us": 70000000,
+      "sent_us": 70000000,
+      "response_us": 72866000,
+      "incident_us": 72866000
+     },
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|60000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/e33be9321f149f5618eb5975b8beb0114b27f69b556d6e16571c0a8afacf1e95.jpg",
+      "sha256": "e33be9321f149f5618eb5975b8beb0114b27f69b556d6e16571c0a8afacf1e95",
+      "window": 6,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Multiple individuals are physically confronting and hitting each other in the store aisle."
+      }
+     }
+    },
+    {
+     "window": 7,
+     "rule": "model",
+     "start_us": 70000000,
+     "end_us": 80000000,
+     "cells": [
+      2,
+      1,
+      5,
+      6
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 80000000,
+      "local_decision_us": 80000000,
+      "sent_us": 80000000,
+      "response_us": 82603000,
+      "incident_us": 82603000
+     },
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|70000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/2510aafe9f19f56dc8c7543eef92e1964d270d3847c3b435a30f74c7b67d86c7.jpg",
+      "sha256": "2510aafe9f19f56dc8c7543eef92e1964d270d3847c3b435a30f74c7b67d86c7",
+      "window": 7,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "A physical fight breaks out between multiple individuals inside the store, with people pushing and striking each other across the sequence."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 14475000,
+    "incident_us": 14475000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 14475000,
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|0|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 23277000,
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 33108000,
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|20000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 42626000,
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|30000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 52253000,
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|40000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 64095000,
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|50000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 72866000,
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|60000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 82603000,
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|70000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|0|v3",
+     "window": 0,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two men are physically struggling and wrestling with each other near the counter area in timestamp t3.",
+     "summary": "A physical altercation breaks out between two individuals near the store counter.",
+     "sent_us": 10000000,
+     "response_us": 14475000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/72608b9674cc47a422f65856b2b607fbfc5fbf36f410efef60347719ce9f2717.jpg",
+      "sha256": "72608b9674cc47a422f65856b2b607fbfc5fbf36f410efef60347719ce9f2717",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two men are physically fighting inside the store, punching and wrestling each other.",
+     "summary": "A physical altercation/fight between two men occurs inside a convenience store.",
+     "sent_us": 20000000,
+     "response_us": 23277000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/c04f22013ab9654bb522184695efc11caa51a21a23a2306b8a3eff20003bd91e.jpg",
+      "sha256": "c04f22013ab9654bb522184695efc11caa51a21a23a2306b8a3eff20003bd91e",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are physically grappling and fighting inside a store aisle.",
+     "summary": "A physical fight breaks out between two individuals in a store aisle.",
+     "sent_us": 30000000,
+     "response_us": 33108000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/46ff3834c8190445f2e54135b3986b7100b3e384a4c3b92429decbf2c14c5d34.jpg",
+      "sha256": "46ff3834c8190445f2e54135b3986b7100b3e384a4c3b92429decbf2c14c5d34",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are engaged in a physical fight/altercation inside the store.",
+     "summary": "A physical fight breaks out between two individuals inside a convenience store.",
+     "sent_us": 40000000,
+     "response_us": 42626000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/0d7340244753a9b58a65a6261e689e7d64533054c9716bf0a55d6e179b83b15c.jpg",
+      "sha256": "0d7340244753a9b58a65a6261e689e7d64533054c9716bf0a55d6e179b83b15c",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|40000000|v3",
+     "window": 4,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Multiple individuals are physically fighting inside the store across the time steps.",
+     "summary": "A fight breaks out between multiple individuals inside a convenience store.",
+     "sent_us": 50000000,
+     "response_us": 52253000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/ee26effa0bc87d78770f655297acffcc2b55ea6f72955f5cfea20d53faa8e839.jpg",
+      "sha256": "ee26effa0bc87d78770f655297acffcc2b55ea6f72955f5cfea20d53faa8e839",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|50000000|v3",
+     "window": 5,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Multiple individuals are involved in a physical fight inside the convenience store.",
+     "summary": "A physical altercation breaks out inside a store involving multiple people, resulting in individuals on the floor.",
+     "sent_us": 60000000,
+     "response_us": 64095000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/bec4e02ca9aa54c7c934db99efa2960a4717577eb8379401cc3705823a40d4ef.jpg",
+      "sha256": "bec4e02ca9aa54c7c934db99efa2960a4717577eb8379401cc3705823a40d4ef",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|60000000|v3",
+     "window": 6,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Multiple individuals are physically confronting and hitting each other in the store aisle.",
+     "summary": "A physical fight breaks out between several individuals inside a convenience store.",
+     "sent_us": 70000000,
+     "response_us": 72866000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/e33be9321f149f5618eb5975b8beb0114b27f69b556d6e16571c0a8afacf1e95.jpg",
+      "sha256": "e33be9321f149f5618eb5975b8beb0114b27f69b556d6e16571c0a8afacf1e95",
+      "window": 6,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|70000000|v3",
+     "window": 7,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "A physical fight breaks out between multiple individuals inside the store, with people pushing and striking each other across the sequence.",
+     "summary": "A physical fight occurs inside a convenience store involving several individuals.",
+     "sent_us": 80000000,
+     "response_us": 82603000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/2510aafe9f19f56dc8c7543eef92e1964d270d3847c3b435a30f74c7b67d86c7.jpg",
+      "sha256": "2510aafe9f19f56dc8c7543eef92e1964d270d3847c3b435a30f74c7b67d86c7",
+      "window": 7,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/72608b9674cc47a422f65856b2b607fbfc5fbf36f410efef60347719ce9f2717.jpg",
+    "sha256": "72608b9674cc47a422f65856b2b607fbfc5fbf36f410efef60347719ce9f2717",
+    "window": 0,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    60,
+    160,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting028_x264.mp4_0-0002",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting028_x264.mp4_0",
+   "cells": [],
+   "opened_us": 10000000,
+   "last_end_us": 80000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 23277000,
+      "incident_us": 23277000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/c04f22013ab9654bb522184695efc11caa51a21a23a2306b8a3eff20003bd91e.jpg",
+      "sha256": "c04f22013ab9654bb522184695efc11caa51a21a23a2306b8a3eff20003bd91e",
+      "window": 1,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical fight takes place between two individuals inside the convenience store."
+      }
+     }
+    },
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 42626000,
+      "incident_us": 42626000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/0d7340244753a9b58a65a6261e689e7d64533054c9716bf0a55d6e179b83b15c.jpg",
+      "sha256": "0d7340244753a9b58a65a6261e689e7d64533054c9716bf0a55d6e179b83b15c",
+      "window": 3,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical struggle between two people is visible in the store aisle across the sequence."
+      }
+     }
+    },
+    {
+     "window": 4,
+     "rule": "model",
+     "start_us": 40000000,
+     "end_us": 50000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 50000000,
+      "local_decision_us": 50000000,
+      "sent_us": 50000000,
+      "response_us": 52253000,
+      "incident_us": 52253000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|40000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/ee26effa0bc87d78770f655297acffcc2b55ea6f72955f5cfea20d53faa8e839.jpg",
+      "sha256": "ee26effa0bc87d78770f655297acffcc2b55ea6f72955f5cfea20d53faa8e839",
+      "window": 4,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical altercation involving several people takes place in the store aisle."
+      }
+     }
+    },
+    {
+     "window": 6,
+     "rule": "model",
+     "start_us": 60000000,
+     "end_us": 70000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 70000000,
+      "local_decision_us": 70000000,
+      "sent_us": 70000000,
+      "response_us": 72866000,
+      "incident_us": 72866000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|60000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/e33be9321f149f5618eb5975b8beb0114b27f69b556d6e16571c0a8afacf1e95.jpg",
+      "sha256": "e33be9321f149f5618eb5975b8beb0114b27f69b556d6e16571c0a8afacf1e95",
+      "window": 6,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A fight is taking place between several people inside the convenience store."
+      }
+     }
+    },
+    {
+     "window": 7,
+     "rule": "model",
+     "start_us": 70000000,
+     "end_us": 80000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 80000000,
+      "local_decision_us": 80000000,
+      "sent_us": 80000000,
+      "response_us": 82603000,
+      "incident_us": 82603000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|70000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/2510aafe9f19f56dc8c7543eef92e1964d270d3847c3b435a30f74c7b67d86c7.jpg",
+      "sha256": "2510aafe9f19f56dc8c7543eef92e1964d270d3847c3b435a30f74c7b67d86c7",
+      "window": 7,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "In the wide view, individuals are seen engaging in a physical altercation inside the store aisle."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 23277000,
+    "incident_us": 23277000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 23277000,
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 42626000,
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|30000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 52253000,
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|40000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 72866000,
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|60000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 82603000,
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|70000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical fight takes place between two individuals inside the convenience store.",
+     "summary": "A physical altercation/fight between two men occurs inside a convenience store.",
+     "sent_us": 20000000,
+     "response_us": 23277000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/c04f22013ab9654bb522184695efc11caa51a21a23a2306b8a3eff20003bd91e.jpg",
+      "sha256": "c04f22013ab9654bb522184695efc11caa51a21a23a2306b8a3eff20003bd91e",
+      "window": 1,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical struggle between two people is visible in the store aisle across the sequence.",
+     "summary": "A physical fight breaks out between two individuals inside a convenience store.",
+     "sent_us": 40000000,
+     "response_us": 42626000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/0d7340244753a9b58a65a6261e689e7d64533054c9716bf0a55d6e179b83b15c.jpg",
+      "sha256": "0d7340244753a9b58a65a6261e689e7d64533054c9716bf0a55d6e179b83b15c",
+      "window": 3,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|40000000|v3",
+     "window": 4,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical altercation involving several people takes place in the store aisle.",
+     "summary": "A fight breaks out between multiple individuals inside a convenience store.",
+     "sent_us": 50000000,
+     "response_us": 52253000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/ee26effa0bc87d78770f655297acffcc2b55ea6f72955f5cfea20d53faa8e839.jpg",
+      "sha256": "ee26effa0bc87d78770f655297acffcc2b55ea6f72955f5cfea20d53faa8e839",
+      "window": 4,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|60000000|v3",
+     "window": 6,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A fight is taking place between several people inside the convenience store.",
+     "summary": "A physical fight breaks out between several individuals inside a convenience store.",
+     "sent_us": 70000000,
+     "response_us": 72866000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/e33be9321f149f5618eb5975b8beb0114b27f69b556d6e16571c0a8afacf1e95.jpg",
+      "sha256": "e33be9321f149f5618eb5975b8beb0114b27f69b556d6e16571c0a8afacf1e95",
+      "window": 6,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|70000000|v3",
+     "window": 7,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "In the wide view, individuals are seen engaging in a physical altercation inside the store aisle.",
+     "summary": "A physical fight occurs inside a convenience store involving several individuals.",
+     "sent_us": 80000000,
+     "response_us": 82603000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/2510aafe9f19f56dc8c7543eef92e1964d270d3847c3b435a30f74c7b67d86c7.jpg",
+      "sha256": "2510aafe9f19f56dc8c7543eef92e1964d270d3847c3b435a30f74c7b67d86c7",
+      "window": 7,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/c04f22013ab9654bb522184695efc11caa51a21a23a2306b8a3eff20003bd91e.jpg",
+    "sha256": "c04f22013ab9654bb522184695efc11caa51a21a23a2306b8a3eff20003bd91e",
+    "window": 1,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting028_x264.mp4_0-0003",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting028_x264.mp4_0",
+   "cells": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "opened_us": 50000000,
+   "last_end_us": 60000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 5,
+     "rule": "model",
+     "start_us": 50000000,
+     "end_us": 60000000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 60000000,
+      "local_decision_us": 60000000,
+      "sent_us": 60000000,
+      "response_us": 64095000,
+      "incident_us": 64095000
+     },
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|50000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/bec4e02ca9aa54c7c934db99efa2960a4717577eb8379401cc3705823a40d4ef.jpg",
+      "sha256": "bec4e02ca9aa54c7c934db99efa2960a4717577eb8379401cc3705823a40d4ef",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is collapsed or lying on the floor during the commotion."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 60000000,
+    "local_decision_us": 60000000,
+    "sent_us": 60000000,
+    "response_us": 64095000,
+    "incident_us": 64095000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 64095000,
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|50000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting028_x264.mp4_0|eval|50000000|v3",
+     "window": 5,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is collapsed or lying on the floor during the commotion.",
+     "summary": "A physical altercation breaks out inside a store involving multiple people, resulting in individuals on the floor.",
+     "sent_us": 60000000,
+     "response_us": 64095000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/bec4e02ca9aa54c7c934db99efa2960a4717577eb8379401cc3705823a40d4ef.jpg",
+      "sha256": "bec4e02ca9aa54c7c934db99efa2960a4717577eb8379401cc3705823a40d4ef",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting028_x264.mp4_0/bec4e02ca9aa54c7c934db99efa2960a4717577eb8379401cc3705823a40d4ef.jpg",
+    "sha256": "bec4e02ca9aa54c7c934db99efa2960a4717577eb8379401cc3705823a40d4ef",
+    "window": 5,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    80,
+    60,
+    240,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 9,
+  "attempts": 9,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 14
+ },
+ "budget_refusals": 0
+}

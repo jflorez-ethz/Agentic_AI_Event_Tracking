@@ -1,0 +1,1621 @@
+{
+ "id": "UCF-Crime Assault|Assault042_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Assault_Assault042_x264.mp4_0-0001",
+   "cls": "fight",
+   "camera": "UCF-Crime_Assault_Assault042_x264.mp4_0",
+   "cells": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "opened_us": 10000000,
+   "last_end_us": 40000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 24527000,
+      "incident_us": 24527000
+     },
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/b2db56c9d8e967d2d33c2288ad6cb59d2f82364c671d07bedafab8a8087f33a5.jpg",
+      "sha256": "b2db56c9d8e967d2d33c2288ad6cb59d2f82364c671d07bedafab8a8087f33a5",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two people are grappling and fighting with each other on the walkway in t2."
+      }
+     }
+    },
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40873000,
+      "response_us": 45179000,
+      "incident_us": 45179000
+     },
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/b757d260cb60ad14f1409f4964d925ecf03ff2202eeab2c5de1cd48ee6cc81a1.jpg",
+      "sha256": "b757d260cb60ad14f1409f4964d925ecf03ff2202eeab2c5de1cd48ee6cc81a1",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two people are visible wrestling and fighting on the ground."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 24527000,
+    "incident_us": 24527000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 24527000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 45179000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|30000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two people are grappling and fighting with each other on the walkway in t2.",
+     "summary": "A physical altercation occurs between two individuals on a paved walkway.",
+     "sent_us": 20000000,
+     "response_us": 24527000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/b2db56c9d8e967d2d33c2288ad6cb59d2f82364c671d07bedafab8a8087f33a5.jpg",
+      "sha256": "b2db56c9d8e967d2d33c2288ad6cb59d2f82364c671d07bedafab8a8087f33a5",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two people are visible wrestling and fighting on the ground.",
+     "summary": "A physical fight between two individuals is taking place on the paved area.",
+     "sent_us": 40873000,
+     "response_us": 45179000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/b757d260cb60ad14f1409f4964d925ecf03ff2202eeab2c5de1cd48ee6cc81a1.jpg",
+      "sha256": "b757d260cb60ad14f1409f4964d925ecf03ff2202eeab2c5de1cd48ee6cc81a1",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/b2db56c9d8e967d2d33c2288ad6cb59d2f82364c671d07bedafab8a8087f33a5.jpg",
+    "sha256": "b2db56c9d8e967d2d33c2288ad6cb59d2f82364c671d07bedafab8a8087f33a5",
+    "window": 1,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    80,
+    0,
+    240,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Assault_Assault042_x264.mp4_0-0002",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Assault_Assault042_x264.mp4_0",
+   "cells": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "opened_us": 20000000,
+   "last_end_us": 170000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 40873000,
+      "incident_us": 40873000
+     },
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/541afa328a80ca57c3c3bdb3c1371d28f91d03f0c9b80cf3428525c90b394fe7.jpg",
+      "sha256": "541afa328a80ca57c3c3bdb3c1371d28f91d03f0c9b80cf3428525c90b394fe7",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the pavement across timestamps t2 and t3."
+      }
+     }
+    },
+    {
+     "window": 4,
+     "rule": "model",
+     "start_us": 40000000,
+     "end_us": 50000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 50000000,
+      "local_decision_us": 50000000,
+      "sent_us": 50000000,
+      "response_us": 53451000,
+      "incident_us": 53451000
+     },
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|40000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/a070c34c198fceeb12809b54be3a08b045fe4684980c742306dccc3f8268d649.jpg",
+      "sha256": "a070c34c198fceeb12809b54be3a08b045fe4684980c742306dccc3f8268d649",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the pavement in the background walkway at timestamps t2 and t3."
+      }
+     }
+    },
+    {
+     "window": 5,
+     "rule": "model",
+     "start_us": 50000000,
+     "end_us": 60000000,
+     "cells": [
+      8,
+      4,
+      5,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 60000000,
+      "local_decision_us": 60000000,
+      "sent_us": 60000000,
+      "response_us": 63075000,
+      "incident_us": 63075000
+     },
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|50000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/6dc95778932677c69bd9e0f6a874d808333eecdd26033a568c729123b6de607c.jpg",
+      "sha256": "6dc95778932677c69bd9e0f6a874d808333eecdd26033a568c729123b6de607c",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the ground on the sidewalk."
+      }
+     }
+    },
+    {
+     "window": 6,
+     "rule": "model",
+     "start_us": 60000000,
+     "end_us": 70000000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 70000000,
+      "local_decision_us": 70000000,
+      "sent_us": 70000000,
+      "response_us": 72724000,
+      "incident_us": 72724000
+     },
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|60000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/032b6957ac8f406108c1976ef08a3872560c5f2a253c03d584437568633408bd.jpg",
+      "sha256": "032b6957ac8f406108c1976ef08a3872560c5f2a253c03d584437568633408bd",
+      "window": 6,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the ground in the middle of the pavement across t1, t2, and t3."
+      }
+     }
+    },
+    {
+     "window": 7,
+     "rule": "model",
+     "start_us": 70000000,
+     "end_us": 80000000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 80000000,
+      "local_decision_us": 80000000,
+      "sent_us": 80000000,
+      "response_us": 84061000,
+      "incident_us": 84061000
+     },
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|70000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/7b8fb48f83bf033ed5808ff8951b63161fd5fbba975c88e80aa27451f086d6e4.jpg",
+      "sha256": "7b8fb48f83bf033ed5808ff8951b63161fd5fbba975c88e80aa27451f086d6e4",
+      "window": 7,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the ground near the center of the path in frames t2 and t3."
+      }
+     }
+    },
+    {
+     "window": 8,
+     "rule": "model",
+     "start_us": 80000000,
+     "end_us": 90000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 90000000,
+      "local_decision_us": 90000000,
+      "sent_us": 90000000,
+      "response_us": 94300000,
+      "incident_us": 94300000
+     },
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|80000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/c626306118fc45975d018c26d25e0f68ffd7c5a29c0412e7a09ba8c55227edd9.jpg",
+      "sha256": "c626306118fc45975d018c26d25e0f68ffd7c5a29c0412e7a09ba8c55227edd9",
+      "window": 8,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying prone on the pavement near the walkway across all three timestamps."
+      }
+     }
+    },
+    {
+     "window": 9,
+     "rule": "model",
+     "start_us": 90000000,
+     "end_us": 100000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 100000000,
+      "local_decision_us": 100000000,
+      "sent_us": 100000000,
+      "response_us": 104591000,
+      "incident_us": 104591000
+     },
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|90000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/08c658c84b7405625d90ed7b0cecdf1126f4d3d68d1ca758b1e3af1eea7d1f05.jpg",
+      "sha256": "08c658c84b7405625d90ed7b0cecdf1126f4d3d68d1ca758b1e3af1eea7d1f05",
+      "window": 9,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the ground in the middle of the open pavement area."
+      }
+     }
+    },
+    {
+     "window": 10,
+     "rule": "model",
+     "start_us": 100000000,
+     "end_us": 110000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 110000000,
+      "local_decision_us": 110000000,
+      "sent_us": 110000000,
+      "response_us": 113395000,
+      "incident_us": 113395000
+     },
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|100000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/fb39d72fc86578fb7858ae09fc35d4d2b3af1179dadc1a3d7d8820ae740aa71a.jpg",
+      "sha256": "fb39d72fc86578fb7858ae09fc35d4d2b3af1179dadc1a3d7d8820ae740aa71a",
+      "window": 10,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the pavement in the open plaza."
+      }
+     }
+    },
+    {
+     "window": 12,
+     "rule": "model",
+     "start_us": 120000000,
+     "end_us": 130000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 130000000,
+      "local_decision_us": 130000000,
+      "sent_us": 130000000,
+      "response_us": 132662000,
+      "incident_us": 132662000
+     },
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|120000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/3b7484367be4298887064b4e4f5b9411904b31b33cf1d2c407d1c6313486d10a.jpg",
+      "sha256": "3b7484367be4298887064b4e4f5b9411904b31b33cf1d2c407d1c6313486d10a",
+      "window": 12,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying prone on the paved area in front of the building across all time steps."
+      }
+     }
+    },
+    {
+     "window": 13,
+     "rule": "model",
+     "start_us": 130000000,
+     "end_us": 140000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 140000000,
+      "local_decision_us": 140000000,
+      "sent_us": 140000000,
+      "response_us": 142228000,
+      "incident_us": 142228000
+     },
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|130000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/bfede9b6a3b0fb74f05e0b59908489549f8d082add971b22d8a0253eb549e3e6.jpg",
+      "sha256": "bfede9b6a3b0fb74f05e0b59908489549f8d082add971b22d8a0253eb549e3e6",
+      "window": 13,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying motionless on the pavement in the open area."
+      }
+     }
+    },
+    {
+     "window": 14,
+     "rule": "model",
+     "start_us": 140000000,
+     "end_us": 150000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 150000000,
+      "local_decision_us": 150000000,
+      "sent_us": 150000000,
+      "response_us": 153762000,
+      "incident_us": 153762000
+     },
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|140000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/d764bfd46d34052dd43e6dbaf6c66e4b720723c5363c25a23eabd2b21bf21371.jpg",
+      "sha256": "d764bfd46d34052dd43e6dbaf6c66e4b720723c5363c25a23eabd2b21bf21371",
+      "window": 14,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the pavement in the open area."
+      }
+     }
+    },
+    {
+     "window": 15,
+     "rule": "model",
+     "start_us": 150000000,
+     "end_us": 160000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 160000000,
+      "local_decision_us": 160000000,
+      "sent_us": 160000000,
+      "response_us": 162815000,
+      "incident_us": 162815000
+     },
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|150000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/54cb350408f0e46488362db10e0cb267c92fa228615f954d1da5885c66cee2cb.jpg",
+      "sha256": "54cb350408f0e46488362db10e0cb267c92fa228615f954d1da5885c66cee2cb",
+      "window": 15,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying prone on the pavement near the middle of the courtyard."
+      }
+     }
+    },
+    {
+     "window": 16,
+     "rule": "model",
+     "start_us": 160000000,
+     "end_us": 170000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 170000000,
+      "local_decision_us": 170000000,
+      "sent_us": 170000000,
+      "response_us": 174301000,
+      "incident_us": 174301000
+     },
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|160000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/7a2ae2685bfd17520978aa007699d10ae2a34093b3a325e843ebc64493ec18f1.jpg",
+      "sha256": "7a2ae2685bfd17520978aa007699d10ae2a34093b3a325e843ebc64493ec18f1",
+      "window": 16,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the paved ground in the walkway area."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 30000000,
+    "local_decision_us": 30000000,
+    "sent_us": 30000000,
+    "response_us": 40873000,
+    "incident_us": 40873000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 40873000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|20000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 53451000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|40000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 63075000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|50000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 72724000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|60000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 84061000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|70000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 94300000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|80000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 104591000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|90000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 113395000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|100000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 132662000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|120000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 142228000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|130000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 153762000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|140000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 162815000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|150000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 174301000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|160000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the pavement across timestamps t2 and t3.",
+     "summary": "A person is seen lying down on the pavement while pedestrian and vehicle traffic continues nearby.",
+     "sent_us": 30000000,
+     "response_us": 40873000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/541afa328a80ca57c3c3bdb3c1371d28f91d03f0c9b80cf3428525c90b394fe7.jpg",
+      "sha256": "541afa328a80ca57c3c3bdb3c1371d28f91d03f0c9b80cf3428525c90b394fe7",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|40000000|v3",
+     "window": 4,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the pavement in the background walkway at timestamps t2 and t3.",
+     "summary": "A person falls and remains down on the ground on a wide public walkway.",
+     "sent_us": 50000000,
+     "response_us": 53451000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/a070c34c198fceeb12809b54be3a08b045fe4684980c742306dccc3f8268d649.jpg",
+      "sha256": "a070c34c198fceeb12809b54be3a08b045fe4684980c742306dccc3f8268d649",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|50000000|v3",
+     "window": 5,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the ground on the sidewalk.",
+     "summary": "A person is lying down on the sidewalk near a street with cars and pedestrians.",
+     "sent_us": 60000000,
+     "response_us": 63075000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/6dc95778932677c69bd9e0f6a874d808333eecdd26033a568c729123b6de607c.jpg",
+      "sha256": "6dc95778932677c69bd9e0f6a874d808333eecdd26033a568c729123b6de607c",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|60000000|v3",
+     "window": 6,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the ground in the middle of the pavement across t1, t2, and t3.",
+     "summary": "A person is lying prone on the pavement ground in the scene.",
+     "sent_us": 70000000,
+     "response_us": 72724000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/032b6957ac8f406108c1976ef08a3872560c5f2a253c03d584437568633408bd.jpg",
+      "sha256": "032b6957ac8f406108c1976ef08a3872560c5f2a253c03d584437568633408bd",
+      "window": 6,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|70000000|v3",
+     "window": 7,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the ground near the center of the path in frames t2 and t3.",
+     "summary": "A person is collapsed/lying down on the pavement while traffic and pedestrians pass near them.",
+     "sent_us": 80000000,
+     "response_us": 84061000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/7b8fb48f83bf033ed5808ff8951b63161fd5fbba975c88e80aa27451f086d6e4.jpg",
+      "sha256": "7b8fb48f83bf033ed5808ff8951b63161fd5fbba975c88e80aa27451f086d6e4",
+      "window": 7,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|80000000|v3",
+     "window": 8,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying prone on the pavement near the walkway across all three timestamps.",
+     "summary": "A person is lying motionless on the pavement area next to the road.",
+     "sent_us": 90000000,
+     "response_us": 94300000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/c626306118fc45975d018c26d25e0f68ffd7c5a29c0412e7a09ba8c55227edd9.jpg",
+      "sha256": "c626306118fc45975d018c26d25e0f68ffd7c5a29c0412e7a09ba8c55227edd9",
+      "window": 8,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|90000000|v3",
+     "window": 9,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the ground in the middle of the open pavement area.",
+     "summary": "A person is lying collapsed on the ground in an outdoor pavement area.",
+     "sent_us": 100000000,
+     "response_us": 104591000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/08c658c84b7405625d90ed7b0cecdf1126f4d3d68d1ca758b1e3af1eea7d1f05.jpg",
+      "sha256": "08c658c84b7405625d90ed7b0cecdf1126f4d3d68d1ca758b1e3af1eea7d1f05",
+      "window": 9,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|100000000|v3",
+     "window": 10,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the pavement in the open plaza.",
+     "summary": "A person is lying on the ground in an outdoor paved area across the sequence.",
+     "sent_us": 110000000,
+     "response_us": 113395000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/fb39d72fc86578fb7858ae09fc35d4d2b3af1179dadc1a3d7d8820ae740aa71a.jpg",
+      "sha256": "fb39d72fc86578fb7858ae09fc35d4d2b3af1179dadc1a3d7d8820ae740aa71a",
+      "window": 10,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|120000000|v3",
+     "window": 12,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying prone on the paved area in front of the building across all time steps.",
+     "summary": "A person is lying collapsed on the ground in an open outdoor paved area near parked vehicles.",
+     "sent_us": 130000000,
+     "response_us": 132662000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/3b7484367be4298887064b4e4f5b9411904b31b33cf1d2c407d1c6313486d10a.jpg",
+      "sha256": "3b7484367be4298887064b4e4f5b9411904b31b33cf1d2c407d1c6313486d10a",
+      "window": 12,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|130000000|v3",
+     "window": 13,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying motionless on the pavement in the open area.",
+     "summary": "A person is seen lying down on the ground in an outdoor open area across all time frames.",
+     "sent_us": 140000000,
+     "response_us": 142228000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/bfede9b6a3b0fb74f05e0b59908489549f8d082add971b22d8a0253eb549e3e6.jpg",
+      "sha256": "bfede9b6a3b0fb74f05e0b59908489549f8d082add971b22d8a0253eb549e3e6",
+      "window": 13,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|140000000|v3",
+     "window": 14,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the pavement in the open area.",
+     "summary": "A person is lying prone on the ground in an outdoor open area.",
+     "sent_us": 150000000,
+     "response_us": 153762000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/d764bfd46d34052dd43e6dbaf6c66e4b720723c5363c25a23eabd2b21bf21371.jpg",
+      "sha256": "d764bfd46d34052dd43e6dbaf6c66e4b720723c5363c25a23eabd2b21bf21371",
+      "window": 14,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|150000000|v3",
+     "window": 15,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying prone on the pavement near the middle of the courtyard.",
+     "summary": "A person is lying motionlessly on the pavement in an open area while pedestrians walk around.",
+     "sent_us": 160000000,
+     "response_us": 162815000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/54cb350408f0e46488362db10e0cb267c92fa228615f954d1da5885c66cee2cb.jpg",
+      "sha256": "54cb350408f0e46488362db10e0cb267c92fa228615f954d1da5885c66cee2cb",
+      "window": 15,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|160000000|v3",
+     "window": 16,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the paved ground in the walkway area.",
+     "summary": "A person is seen lying down on the ground across all time frames.",
+     "sent_us": 170000000,
+     "response_us": 174301000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/7a2ae2685bfd17520978aa007699d10ae2a34093b3a325e843ebc64493ec18f1.jpg",
+      "sha256": "7a2ae2685bfd17520978aa007699d10ae2a34093b3a325e843ebc64493ec18f1",
+      "window": 16,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/541afa328a80ca57c3c3bdb3c1371d28f91d03f0c9b80cf3428525c90b394fe7.jpg",
+    "sha256": "541afa328a80ca57c3c3bdb3c1371d28f91d03f0c9b80cf3428525c90b394fe7",
+    "window": 2,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    0,
+    160,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Assault_Assault042_x264.mp4_0-0003",
+   "cls": "fight",
+   "camera": "UCF-Crime_Assault_Assault042_x264.mp4_0",
+   "cells": [],
+   "opened_us": 30000000,
+   "last_end_us": 40000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40873000,
+      "response_us": 45179000,
+      "incident_us": 45179000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/b757d260cb60ad14f1409f4964d925ecf03ff2202eeab2c5de1cd48ee6cc81a1.jpg",
+      "sha256": "b757d260cb60ad14f1409f4964d925ecf03ff2202eeab2c5de1cd48ee6cc81a1",
+      "window": 3,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical altercation between two individuals is visible in the courtyard."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 40000000,
+    "local_decision_us": 40000000,
+    "sent_us": 40873000,
+    "response_us": 45179000,
+    "incident_us": 45179000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 45179000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|30000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical altercation between two individuals is visible in the courtyard.",
+     "summary": "A physical fight between two individuals is taking place on the paved area.",
+     "sent_us": 40873000,
+     "response_us": 45179000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/b757d260cb60ad14f1409f4964d925ecf03ff2202eeab2c5de1cd48ee6cc81a1.jpg",
+      "sha256": "b757d260cb60ad14f1409f4964d925ecf03ff2202eeab2c5de1cd48ee6cc81a1",
+      "window": 3,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/b757d260cb60ad14f1409f4964d925ecf03ff2202eeab2c5de1cd48ee6cc81a1.jpg",
+    "sha256": "b757d260cb60ad14f1409f4964d925ecf03ff2202eeab2c5de1cd48ee6cc81a1",
+    "window": 3,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Assault_Assault042_x264.mp4_0-0004",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Assault_Assault042_x264.mp4_0",
+   "cells": [],
+   "opened_us": 50000000,
+   "last_end_us": 160000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 5,
+     "rule": "model",
+     "start_us": 50000000,
+     "end_us": 60000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 60000000,
+      "local_decision_us": 60000000,
+      "sent_us": 60000000,
+      "response_us": 63075000,
+      "incident_us": 63075000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|50000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/6dc95778932677c69bd9e0f6a874d808333eecdd26033a568c729123b6de607c.jpg",
+      "sha256": "6dc95778932677c69bd9e0f6a874d808333eecdd26033a568c729123b6de607c",
+      "window": 5,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is seen collapsed on the sidewalk across all timeframes."
+      }
+     }
+    },
+    {
+     "window": 6,
+     "rule": "model",
+     "start_us": 60000000,
+     "end_us": 70000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 70000000,
+      "local_decision_us": 70000000,
+      "sent_us": 70000000,
+      "response_us": 72724000,
+      "incident_us": 72724000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|60000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/032b6957ac8f406108c1976ef08a3872560c5f2a253c03d584437568633408bd.jpg",
+      "sha256": "032b6957ac8f406108c1976ef08a3872560c5f2a253c03d584437568633408bd",
+      "window": 6,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying on the ground near the center of the outdoor area across all three timestamps."
+      }
+     }
+    },
+    {
+     "window": 7,
+     "rule": "model",
+     "start_us": 70000000,
+     "end_us": 80000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 80000000,
+      "local_decision_us": 80000000,
+      "sent_us": 80000000,
+      "response_us": 84061000,
+      "incident_us": 84061000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|70000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/7b8fb48f83bf033ed5808ff8951b63161fd5fbba975c88e80aa27451f086d6e4.jpg",
+      "sha256": "7b8fb48f83bf033ed5808ff8951b63161fd5fbba975c88e80aa27451f086d6e4",
+      "window": 7,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying on the ground in the middle section of the wide view at t2 and t3."
+      }
+     }
+    },
+    {
+     "window": 8,
+     "rule": "model",
+     "start_us": 80000000,
+     "end_us": 90000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 90000000,
+      "local_decision_us": 90000000,
+      "sent_us": 90000000,
+      "response_us": 94300000,
+      "incident_us": 94300000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|80000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/c626306118fc45975d018c26d25e0f68ffd7c5a29c0412e7a09ba8c55227edd9.jpg",
+      "sha256": "c626306118fc45975d018c26d25e0f68ffd7c5a29c0412e7a09ba8c55227edd9",
+      "window": 8,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is seen lying down on the ground in the middle section of the walkway area."
+      }
+     }
+    },
+    {
+     "window": 12,
+     "rule": "model",
+     "start_us": 120000000,
+     "end_us": 130000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 130000000,
+      "local_decision_us": 130000000,
+      "sent_us": 130000000,
+      "response_us": 132662000,
+      "incident_us": 132662000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|120000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/3b7484367be4298887064b4e4f5b9411904b31b33cf1d2c407d1c6313486d10a.jpg",
+      "sha256": "3b7484367be4298887064b4e4f5b9411904b31b33cf1d2c407d1c6313486d10a",
+      "window": 12,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person lies motionless on the ground near the center of the outdoor area across all three frames."
+      }
+     }
+    },
+    {
+     "window": 13,
+     "rule": "model",
+     "start_us": 130000000,
+     "end_us": 140000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 140000000,
+      "local_decision_us": 140000000,
+      "sent_us": 140000000,
+      "response_us": 142228000,
+      "incident_us": 142228000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|130000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/bfede9b6a3b0fb74f05e0b59908489549f8d082add971b22d8a0253eb549e3e6.jpg",
+      "sha256": "bfede9b6a3b0fb74f05e0b59908489549f8d082add971b22d8a0253eb549e3e6",
+      "window": 13,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying on the ground near the center of the square."
+      }
+     }
+    },
+    {
+     "window": 15,
+     "rule": "model",
+     "start_us": 150000000,
+     "end_us": 160000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 160000000,
+      "local_decision_us": 160000000,
+      "sent_us": 160000000,
+      "response_us": 162815000,
+      "incident_us": 162815000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|150000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/54cb350408f0e46488362db10e0cb267c92fa228615f954d1da5885c66cee2cb.jpg",
+      "sha256": "54cb350408f0e46488362db10e0cb267c92fa228615f954d1da5885c66cee2cb",
+      "window": 15,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying on the ground unattended across all three timeframes."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 60000000,
+    "local_decision_us": 60000000,
+    "sent_us": 60000000,
+    "response_us": 63075000,
+    "incident_us": 63075000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 63075000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|50000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 72724000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|60000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 84061000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|70000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 94300000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|80000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 132662000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|120000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 142228000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|130000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 162815000,
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|150000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|50000000|v3",
+     "window": 5,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is seen collapsed on the sidewalk across all timeframes.",
+     "summary": "A person is lying down on the sidewalk near a street with cars and pedestrians.",
+     "sent_us": 60000000,
+     "response_us": 63075000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/6dc95778932677c69bd9e0f6a874d808333eecdd26033a568c729123b6de607c.jpg",
+      "sha256": "6dc95778932677c69bd9e0f6a874d808333eecdd26033a568c729123b6de607c",
+      "window": 5,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|60000000|v3",
+     "window": 6,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying on the ground near the center of the outdoor area across all three timestamps.",
+     "summary": "A person is lying prone on the pavement ground in the scene.",
+     "sent_us": 70000000,
+     "response_us": 72724000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/032b6957ac8f406108c1976ef08a3872560c5f2a253c03d584437568633408bd.jpg",
+      "sha256": "032b6957ac8f406108c1976ef08a3872560c5f2a253c03d584437568633408bd",
+      "window": 6,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|70000000|v3",
+     "window": 7,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying on the ground in the middle section of the wide view at t2 and t3.",
+     "summary": "A person is collapsed/lying down on the pavement while traffic and pedestrians pass near them.",
+     "sent_us": 80000000,
+     "response_us": 84061000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/7b8fb48f83bf033ed5808ff8951b63161fd5fbba975c88e80aa27451f086d6e4.jpg",
+      "sha256": "7b8fb48f83bf033ed5808ff8951b63161fd5fbba975c88e80aa27451f086d6e4",
+      "window": 7,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|80000000|v3",
+     "window": 8,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is seen lying down on the ground in the middle section of the walkway area.",
+     "summary": "A person is lying motionless on the pavement area next to the road.",
+     "sent_us": 90000000,
+     "response_us": 94300000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/c626306118fc45975d018c26d25e0f68ffd7c5a29c0412e7a09ba8c55227edd9.jpg",
+      "sha256": "c626306118fc45975d018c26d25e0f68ffd7c5a29c0412e7a09ba8c55227edd9",
+      "window": 8,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|120000000|v3",
+     "window": 12,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person lies motionless on the ground near the center of the outdoor area across all three frames.",
+     "summary": "A person is lying collapsed on the ground in an open outdoor paved area near parked vehicles.",
+     "sent_us": 130000000,
+     "response_us": 132662000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/3b7484367be4298887064b4e4f5b9411904b31b33cf1d2c407d1c6313486d10a.jpg",
+      "sha256": "3b7484367be4298887064b4e4f5b9411904b31b33cf1d2c407d1c6313486d10a",
+      "window": 12,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|130000000|v3",
+     "window": 13,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying on the ground near the center of the square.",
+     "summary": "A person is seen lying down on the ground in an outdoor open area across all time frames.",
+     "sent_us": 140000000,
+     "response_us": 142228000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/bfede9b6a3b0fb74f05e0b59908489549f8d082add971b22d8a0253eb549e3e6.jpg",
+      "sha256": "bfede9b6a3b0fb74f05e0b59908489549f8d082add971b22d8a0253eb549e3e6",
+      "window": 13,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|150000000|v3",
+     "window": 15,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying on the ground unattended across all three timeframes.",
+     "summary": "A person is lying motionlessly on the pavement in an open area while pedestrians walk around.",
+     "sent_us": 160000000,
+     "response_us": 162815000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/54cb350408f0e46488362db10e0cb267c92fa228615f954d1da5885c66cee2cb.jpg",
+      "sha256": "54cb350408f0e46488362db10e0cb267c92fa228615f954d1da5885c66cee2cb",
+      "window": 15,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/6dc95778932677c69bd9e0f6a874d808333eecdd26033a568c729123b6de607c.jpg",
+    "sha256": "6dc95778932677c69bd9e0f6a874d808333eecdd26033a568c729123b6de607c",
+    "window": 5,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": [
+   {
+    "kind": "object_hint",
+    "cells": [
+     8,
+     4,
+     5,
+     9
+    ],
+    "t_us": 183686000,
+    "key": "UCF-Crime_Assault_Assault042_x264.mp4_0|eval|170000000|v3",
+    "window": 17,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A dark bag or object sits unattended on the pavement near the center of the area across t1, t2, and t3.",
+    "summary": "An unattended object is left lying on the pavement in an outdoor parking/paved area.",
+    "sent_us": 180000000,
+    "response_us": 183686000,
+    "board": {
+     "path": "data/boards/UCF-Crime_Assault_Assault042_x264.mp4_0/be2057733c9c36285fc258ea9396288c22e4816678f184ba171ff363b55d0bd4.jpg",
+     "sha256": "be2057733c9c36285fc258ea9396288c22e4816678f184ba171ff363b55d0bd4",
+     "window": 17,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   }
+  ]
+ },
+ "log": {
+  "calls": 18,
+  "attempts": 18,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 24
+ },
+ "budget_refusals": 0
+}

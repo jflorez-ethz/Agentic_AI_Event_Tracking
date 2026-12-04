@@ -1,0 +1,407 @@
+{
+ "id": "CHAD|1_072_1|0",
+ "incidents": [
+  {
+   "id": "CHAD_1_072_1_0-0001",
+   "cls": "fight",
+   "camera": "CHAD_1_072_1_0",
+   "cells": [
+    11
+   ],
+   "opened_us": 0,
+   "last_end_us": 10000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [
+      11
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 16140000,
+      "incident_us": 16140000
+     },
+     "key": "CHAD_1_072_1_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_072_1_0/a14e65ee174247213d1e41a9bd693ba705a11a19ae50c41fbb91f64b65b12669.jpg",
+      "sha256": "a14e65ee174247213d1e41a9bd693ba705a11a19ae50c41fbb91f64b65b12669",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are engaged in a physical altercation next to a parked car."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    11
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 16140000,
+    "incident_us": 16140000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 16140000,
+     "key": "CHAD_1_072_1_0|eval|0|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_1_072_1_0|eval|0|v3",
+     "window": 0,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are engaged in a physical altercation next to a parked car.",
+     "summary": "A physical altercation takes place between two people in a parking lot next to parked vehicles.",
+     "sent_us": 10000000,
+     "response_us": 16140000,
+     "board": {
+      "path": "data/boards/CHAD_1_072_1_0/a14e65ee174247213d1e41a9bd693ba705a11a19ae50c41fbb91f64b65b12669.jpg",
+      "sha256": "a14e65ee174247213d1e41a9bd693ba705a11a19ae50c41fbb91f64b65b12669",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_1_072_1_0/a14e65ee174247213d1e41a9bd693ba705a11a19ae50c41fbb91f64b65b12669.jpg",
+    "sha256": "a14e65ee174247213d1e41a9bd693ba705a11a19ae50c41fbb91f64b65b12669",
+    "window": 0,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": [
+    1440,
+    540,
+    1920,
+    810
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "CHAD_1_072_1_0-0002",
+   "cls": "fight",
+   "camera": "CHAD_1_072_1_0",
+   "cells": [
+    9
+   ],
+   "opened_us": 10000000,
+   "last_end_us": 20000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 23500000,
+      "incident_us": 23500000
+     },
+     "key": "CHAD_1_072_1_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_072_1_0/90590dfba030ae7563c88b08f2676d2e591aea5f5c4cef2e1219172e22ff4f9a.jpg",
+      "sha256": "90590dfba030ae7563c88b08f2676d2e591aea5f5c4cef2e1219172e22ff4f9a",
+      "window": 1,
+      "zoom": "Z2"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z2",
+       "reason": "Two men are physically grabbing and struggling with each other."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    9
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 23500000,
+    "incident_us": 23500000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 23500000,
+     "key": "CHAD_1_072_1_0|eval|10000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_1_072_1_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "FIGHT",
+     "region": "Z2",
+     "reason": "Two men are physically grabbing and struggling with each other.",
+     "summary": "A physical fight breaks out between multiple individuals near a sidewalk.",
+     "sent_us": 20000000,
+     "response_us": 23500000,
+     "board": {
+      "path": "data/boards/CHAD_1_072_1_0/90590dfba030ae7563c88b08f2676d2e591aea5f5c4cef2e1219172e22ff4f9a.jpg",
+      "sha256": "90590dfba030ae7563c88b08f2676d2e591aea5f5c4cef2e1219172e22ff4f9a",
+      "window": 1,
+      "zoom": "Z2"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_1_072_1_0/90590dfba030ae7563c88b08f2676d2e591aea5f5c4cef2e1219172e22ff4f9a.jpg",
+    "sha256": "90590dfba030ae7563c88b08f2676d2e591aea5f5c4cef2e1219172e22ff4f9a",
+    "window": 1,
+    "zoom": "Z2"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": [
+    480,
+    540,
+    960,
+    810
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "CHAD_1_072_1_0-0003",
+   "cls": "fight",
+   "camera": "CHAD_1_072_1_0",
+   "cells": [
+    13
+   ],
+   "opened_us": 10000000,
+   "last_end_us": 20000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      13
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 23500000,
+      "incident_us": 23500000
+     },
+     "key": "CHAD_1_072_1_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_072_1_0/90590dfba030ae7563c88b08f2676d2e591aea5f5c4cef2e1219172e22ff4f9a.jpg",
+      "sha256": "90590dfba030ae7563c88b08f2676d2e591aea5f5c4cef2e1219172e22ff4f9a",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two men are engaged in a physical altercation on the sidewalk."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    13
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 23500000,
+    "incident_us": 23500000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 23500000,
+     "key": "CHAD_1_072_1_0|eval|10000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_1_072_1_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two men are engaged in a physical altercation on the sidewalk.",
+     "summary": "A physical fight breaks out between multiple individuals near a sidewalk.",
+     "sent_us": 20000000,
+     "response_us": 23500000,
+     "board": {
+      "path": "data/boards/CHAD_1_072_1_0/90590dfba030ae7563c88b08f2676d2e591aea5f5c4cef2e1219172e22ff4f9a.jpg",
+      "sha256": "90590dfba030ae7563c88b08f2676d2e591aea5f5c4cef2e1219172e22ff4f9a",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_1_072_1_0/90590dfba030ae7563c88b08f2676d2e591aea5f5c4cef2e1219172e22ff4f9a.jpg",
+    "sha256": "90590dfba030ae7563c88b08f2676d2e591aea5f5c4cef2e1219172e22ff4f9a",
+    "window": 1,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": [
+    480,
+    810,
+    960,
+    1080
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 3,
+  "attempts": 3,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 3
+ },
+ "budget_refusals": 0
+}

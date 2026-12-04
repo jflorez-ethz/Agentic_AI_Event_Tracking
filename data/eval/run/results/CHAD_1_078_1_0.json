@@ -1,0 +1,428 @@
+{
+ "id": "CHAD|1_078_1|0",
+ "incidents": [
+  {
+   "id": "CHAD_1_078_1_0-0001",
+   "cls": "person_down",
+   "camera": "CHAD_1_078_1_0",
+   "cells": [
+    6
+   ],
+   "opened_us": 0,
+   "last_end_us": 30000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [
+      6
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 13292000,
+      "incident_us": 13292000
+     },
+     "key": "CHAD_1_078_1_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_078_1_0/b71f7fd53fb5d92aff5553738606a98639a041c0a7146e3b8b434427a968e61e.jpg",
+      "sha256": "b71f7fd53fb5d92aff5553738606a98639a041c0a7146e3b8b434427a968e61e",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person falls to the ground in t2 and lies prone on the asphalt in t3."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [
+      6
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 33137000,
+      "incident_us": 33137000
+     },
+     "key": "CHAD_1_078_1_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_078_1_0/63aa7a5b1e21714a7c16b89c1fb0c32fd80f781a3c259252d326a000e7c82803.jpg",
+      "sha256": "63aa7a5b1e21714a7c16b89c1fb0c32fd80f781a3c259252d326a000e7c82803",
+      "window": 2,
+      "zoom": "Z2"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z2",
+       "reason": "A person is lying on the ground in the parking lot while another bends down next to them at t1."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    6
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 13292000,
+    "incident_us": 13292000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 13292000,
+     "key": "CHAD_1_078_1_0|eval|0|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 33137000,
+     "key": "CHAD_1_078_1_0|eval|20000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_1_078_1_0|eval|0|v3",
+     "window": 0,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person falls to the ground in t2 and lies prone on the asphalt in t3.",
+     "summary": "A person falls down and lies motionless on the pavement in a parking lot.",
+     "sent_us": 10000000,
+     "response_us": 13292000,
+     "board": {
+      "path": "data/boards/CHAD_1_078_1_0/b71f7fd53fb5d92aff5553738606a98639a041c0a7146e3b8b434427a968e61e.jpg",
+      "sha256": "b71f7fd53fb5d92aff5553738606a98639a041c0a7146e3b8b434427a968e61e",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "CHAD_1_078_1_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "PERSON_DOWN",
+     "region": "Z2",
+     "reason": "A person is lying on the ground in the parking lot while another bends down next to them at t1.",
+     "summary": "A person is observed lying down on the asphalt ground of a parking area at t1, after which individuals walk away.",
+     "sent_us": 30000000,
+     "response_us": 33137000,
+     "board": {
+      "path": "data/boards/CHAD_1_078_1_0/63aa7a5b1e21714a7c16b89c1fb0c32fd80f781a3c259252d326a000e7c82803.jpg",
+      "sha256": "63aa7a5b1e21714a7c16b89c1fb0c32fd80f781a3c259252d326a000e7c82803",
+      "window": 2,
+      "zoom": "Z2"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_1_078_1_0/b71f7fd53fb5d92aff5553738606a98639a041c0a7146e3b8b434427a968e61e.jpg",
+    "sha256": "b71f7fd53fb5d92aff5553738606a98639a041c0a7146e3b8b434427a968e61e",
+    "window": 0,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": [
+    960,
+    270,
+    1440,
+    540
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "CHAD_1_078_1_0-0002",
+   "cls": "person_down",
+   "camera": "CHAD_1_078_1_0",
+   "cells": [],
+   "opened_us": 0,
+   "last_end_us": 30000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 13292000,
+      "incident_us": 13292000
+     },
+     "full_frame": true,
+     "key": "CHAD_1_078_1_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_078_1_0/b71f7fd53fb5d92aff5553738606a98639a041c0a7146e3b8b434427a968e61e.jpg",
+      "sha256": "b71f7fd53fb5d92aff5553738606a98639a041c0a7146e3b8b434427a968e61e",
+      "window": 0,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is seen collapsing and lying on the asphalt in the parking lot in views t2 and t3."
+      }
+     }
+    },
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 24542000,
+      "incident_us": 24542000
+     },
+     "full_frame": true,
+     "key": "CHAD_1_078_1_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_078_1_0/10d90d9f31c3993feeee62c75e35611a7824043a8e61da8fc30cf31d0289ea94.jpg",
+      "sha256": "10d90d9f31c3993feeee62c75e35611a7824043a8e61da8fc30cf31d0289ea94",
+      "window": 1,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is seen lying down on the parking lot surface across all three timeframes."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 33137000,
+      "incident_us": 33137000
+     },
+     "full_frame": true,
+     "key": "CHAD_1_078_1_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_078_1_0/63aa7a5b1e21714a7c16b89c1fb0c32fd80f781a3c259252d326a000e7c82803.jpg",
+      "sha256": "63aa7a5b1e21714a7c16b89c1fb0c32fd80f781a3c259252d326a000e7c82803",
+      "window": 2,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is seen collapsed on the pavement in the full view at t1."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 13292000,
+    "incident_us": 13292000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 13292000,
+     "key": "CHAD_1_078_1_0|eval|0|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 24542000,
+     "key": "CHAD_1_078_1_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 33137000,
+     "key": "CHAD_1_078_1_0|eval|20000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_1_078_1_0|eval|0|v3",
+     "window": 0,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is seen collapsing and lying on the asphalt in the parking lot in views t2 and t3.",
+     "summary": "A person falls down and lies motionless on the pavement in a parking lot.",
+     "sent_us": 10000000,
+     "response_us": 13292000,
+     "board": {
+      "path": "data/boards/CHAD_1_078_1_0/b71f7fd53fb5d92aff5553738606a98639a041c0a7146e3b8b434427a968e61e.jpg",
+      "sha256": "b71f7fd53fb5d92aff5553738606a98639a041c0a7146e3b8b434427a968e61e",
+      "window": 0,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "CHAD_1_078_1_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is seen lying down on the parking lot surface across all three timeframes.",
+     "summary": "A person is lying on the ground in a parking lot while another person walks nearby.",
+     "sent_us": 20000000,
+     "response_us": 24542000,
+     "board": {
+      "path": "data/boards/CHAD_1_078_1_0/10d90d9f31c3993feeee62c75e35611a7824043a8e61da8fc30cf31d0289ea94.jpg",
+      "sha256": "10d90d9f31c3993feeee62c75e35611a7824043a8e61da8fc30cf31d0289ea94",
+      "window": 1,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "CHAD_1_078_1_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is seen collapsed on the pavement in the full view at t1.",
+     "summary": "A person is observed lying down on the asphalt ground of a parking area at t1, after which individuals walk away.",
+     "sent_us": 30000000,
+     "response_us": 33137000,
+     "board": {
+      "path": "data/boards/CHAD_1_078_1_0/63aa7a5b1e21714a7c16b89c1fb0c32fd80f781a3c259252d326a000e7c82803.jpg",
+      "sha256": "63aa7a5b1e21714a7c16b89c1fb0c32fd80f781a3c259252d326a000e7c82803",
+      "window": 2,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_1_078_1_0/b71f7fd53fb5d92aff5553738606a98639a041c0a7146e3b8b434427a968e61e.jpg",
+    "sha256": "b71f7fd53fb5d92aff5553738606a98639a041c0a7146e3b8b434427a968e61e",
+    "window": 0,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 4,
+  "attempts": 4,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 5
+ },
+ "budget_refusals": 0
+}

@@ -1,0 +1,1458 @@
+{
+ "id": "UCF-Crime Fighting|Fighting026_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Fighting_Fighting026_x264.mp4_0-0001",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting026_x264.mp4_0",
+   "cells": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "opened_us": 10000000,
+   "last_end_us": 110000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 23071000,
+      "incident_us": 23071000
+     },
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/ea0f03eda0f9d2b57dd1b4c8e6e3bb69af8e431b17749ee45b99a271c6b9de66.jpg",
+      "sha256": "ea0f03eda0f9d2b57dd1b4c8e6e3bb69af8e431b17749ee45b99a271c6b9de66",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "A physical fight breaks out among several people in the restaurant dining area."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [
+      14,
+      9,
+      10,
+      13
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 33071000,
+      "incident_us": 33071000
+     },
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/ed7c8ed4c24430fb4e74fb2f8ae7b7e4ce7501076d9ad439efe0c38dff5870a8.jpg",
+      "sha256": "ed7c8ed4c24430fb4e74fb2f8ae7b7e4ce7501076d9ad439efe0c38dff5870a8",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "A violent physical altercation involving multiple individuals in an indoor restaurant area is taking place across t1 and t2."
+      }
+     }
+    },
+    {
+     "window": 8,
+     "rule": "model",
+     "start_us": 80000000,
+     "end_us": 90000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 90000000,
+      "local_decision_us": 90000000,
+      "sent_us": 90000000,
+      "response_us": 92953000,
+      "incident_us": 92953000
+     },
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|80000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/1f2808eedcd8ae9a95768ef91d4d2055d155e0d553162573e7ab39543174a4b7.jpg",
+      "sha256": "1f2808eedcd8ae9a95768ef91d4d2055d155e0d553162573e7ab39543174a4b7",
+      "window": 8,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Individuals are engaging in a violent altercation near the tables."
+      }
+     }
+    },
+    {
+     "window": 9,
+     "rule": "model",
+     "start_us": 90000000,
+     "end_us": 100000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 100000000,
+      "local_decision_us": 100000000,
+      "sent_us": 100000000,
+      "response_us": 102097000,
+      "incident_us": 102097000
+     },
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|90000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/1f62446fcc75abf97cfefa4c4545dbbba6ff90a93222c0973a029a1b9ad99a8b.jpg",
+      "sha256": "1f62446fcc75abf97cfefa4c4545dbbba6ff90a93222c0973a029a1b9ad99a8b",
+      "window": 9,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Individuals are engaging in a violent altercation, knocking over chairs and pushing each other."
+      }
+     }
+    },
+    {
+     "window": 10,
+     "rule": "model",
+     "start_us": 100000000,
+     "end_us": 110000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 110000000,
+      "local_decision_us": 110000000,
+      "sent_us": 110000000,
+      "response_us": 113605000,
+      "incident_us": 113605000
+     },
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|100000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/a4a8a74c380309e6b1d6410f73a4e695ead4f6defbf7bb81c0b45e29cd7e91f9.jpg",
+      "sha256": "a4a8a74c380309e6b1d6410f73a4e695ead4f6defbf7bb81c0b45e29cd7e91f9",
+      "window": 10,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are physically fighting and throwing chairs around in the restaurant."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 23071000,
+    "incident_us": 23071000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 23071000,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 33071000,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|20000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 92953000,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|80000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 102097000,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|90000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 113605000,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|100000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "A physical fight breaks out among several people in the restaurant dining area.",
+     "summary": "A physical fight erupts between several patrons inside a restaurant dining room.",
+     "sent_us": 20000000,
+     "response_us": 23071000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/ea0f03eda0f9d2b57dd1b4c8e6e3bb69af8e431b17749ee45b99a271c6b9de66.jpg",
+      "sha256": "ea0f03eda0f9d2b57dd1b4c8e6e3bb69af8e431b17749ee45b99a271c6b9de66",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "A violent physical altercation involving multiple individuals in an indoor restaurant area is taking place across t1 and t2.",
+     "summary": "A physical fight occurs inside a restaurant between several individuals before they disperse, leaving the area empty.",
+     "sent_us": 30000000,
+     "response_us": 33071000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/ed7c8ed4c24430fb4e74fb2f8ae7b7e4ce7501076d9ad439efe0c38dff5870a8.jpg",
+      "sha256": "ed7c8ed4c24430fb4e74fb2f8ae7b7e4ce7501076d9ad439efe0c38dff5870a8",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|80000000|v3",
+     "window": 8,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Individuals are engaging in a violent altercation near the tables.",
+     "summary": "A fight breaks out in an eatery causing chairs to fall and a person to end up down on the floor.",
+     "sent_us": 90000000,
+     "response_us": 92953000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/1f2808eedcd8ae9a95768ef91d4d2055d155e0d553162573e7ab39543174a4b7.jpg",
+      "sha256": "1f2808eedcd8ae9a95768ef91d4d2055d155e0d553162573e7ab39543174a4b7",
+      "window": 8,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|90000000|v3",
+     "window": 9,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Individuals are engaging in a violent altercation, knocking over chairs and pushing each other.",
+     "summary": "A fight breaks out in an indoor seating area leaving chairs overturned and a person lying collapsed on the floor.",
+     "sent_us": 100000000,
+     "response_us": 102097000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/1f62446fcc75abf97cfefa4c4545dbbba6ff90a93222c0973a029a1b9ad99a8b.jpg",
+      "sha256": "1f62446fcc75abf97cfefa4c4545dbbba6ff90a93222c0973a029a1b9ad99a8b",
+      "window": 9,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|100000000|v3",
+     "window": 10,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are physically fighting and throwing chairs around in the restaurant.",
+     "summary": "A physical fight breaks out in an indoor dining area, resulting in a person lying collapsed on the floor.",
+     "sent_us": 110000000,
+     "response_us": 113605000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/a4a8a74c380309e6b1d6410f73a4e695ead4f6defbf7bb81c0b45e29cd7e91f9.jpg",
+      "sha256": "a4a8a74c380309e6b1d6410f73a4e695ead4f6defbf7bb81c0b45e29cd7e91f9",
+      "window": 10,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/ea0f03eda0f9d2b57dd1b4c8e6e3bb69af8e431b17749ee45b99a271c6b9de66.jpg",
+    "sha256": "ea0f03eda0f9d2b57dd1b4c8e6e3bb69af8e431b17749ee45b99a271c6b9de66",
+    "window": 1,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    60,
+    160,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting026_x264.mp4_0-0002",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting026_x264.mp4_0",
+   "cells": [],
+   "opened_us": 10000000,
+   "last_end_us": 30000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 23071000,
+      "incident_us": 23071000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/ea0f03eda0f9d2b57dd1b4c8e6e3bb69af8e431b17749ee45b99a271c6b9de66.jpg",
+      "sha256": "ea0f03eda0f9d2b57dd1b4c8e6e3bb69af8e431b17749ee45b99a271c6b9de66",
+      "window": 1,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "Multiple individuals are seen pushing and fighting inside the restaurant area."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 33071000,
+      "incident_us": 33071000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/ed7c8ed4c24430fb4e74fb2f8ae7b7e4ce7501076d9ad439efe0c38dff5870a8.jpg",
+      "sha256": "ed7c8ed4c24430fb4e74fb2f8ae7b7e4ce7501076d9ad439efe0c38dff5870a8",
+      "window": 2,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A fight breaks out among patrons inside the restaurant area during t1 and t2 before dispersing by t3."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 23071000,
+    "incident_us": 23071000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 23071000,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 33071000,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|20000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "Multiple individuals are seen pushing and fighting inside the restaurant area.",
+     "summary": "A physical fight erupts between several patrons inside a restaurant dining room.",
+     "sent_us": 20000000,
+     "response_us": 23071000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/ea0f03eda0f9d2b57dd1b4c8e6e3bb69af8e431b17749ee45b99a271c6b9de66.jpg",
+      "sha256": "ea0f03eda0f9d2b57dd1b4c8e6e3bb69af8e431b17749ee45b99a271c6b9de66",
+      "window": 1,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A fight breaks out among patrons inside the restaurant area during t1 and t2 before dispersing by t3.",
+     "summary": "A physical fight occurs inside a restaurant between several individuals before they disperse, leaving the area empty.",
+     "sent_us": 30000000,
+     "response_us": 33071000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/ed7c8ed4c24430fb4e74fb2f8ae7b7e4ce7501076d9ad439efe0c38dff5870a8.jpg",
+      "sha256": "ed7c8ed4c24430fb4e74fb2f8ae7b7e4ce7501076d9ad439efe0c38dff5870a8",
+      "window": 2,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/ea0f03eda0f9d2b57dd1b4c8e6e3bb69af8e431b17749ee45b99a271c6b9de66.jpg",
+    "sha256": "ea0f03eda0f9d2b57dd1b4c8e6e3bb69af8e431b17749ee45b99a271c6b9de66",
+    "window": 1,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting026_x264.mp4_0-0003",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting026_x264.mp4_0",
+   "cells": [
+    10,
+    11,
+    14,
+    15
+   ],
+   "opened_us": 30000000,
+   "last_end_us": 70000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [
+      15,
+      10,
+      11,
+      14
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 43657000,
+      "incident_us": 43657000
+     },
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/03f85aad3a422672001ed19dbd0159876a15765559d6d2d7f4ce4bb6dd529dc3.jpg",
+      "sha256": "03f85aad3a422672001ed19dbd0159876a15765559d6d2d7f4ce4bb6dd529dc3",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the floor next to the tables across t1, t2, and t3."
+      }
+     }
+    },
+    {
+     "window": 4,
+     "rule": "model",
+     "start_us": 40000000,
+     "end_us": 50000000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 50000000,
+      "local_decision_us": 50000000,
+      "sent_us": 50000000,
+      "response_us": 53031000,
+      "incident_us": 53031000
+     },
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|40000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/bc539e0dc9ac66d8ceb4ae69ad36c3a69750a638a6375a69b30206f8f266fe41.jpg",
+      "sha256": "bc539e0dc9ac66d8ceb4ae69ad36c3a69750a638a6375a69b30206f8f266fe41",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the floor between the tables and chairs."
+      }
+     }
+    },
+    {
+     "window": 6,
+     "rule": "model",
+     "start_us": 60000000,
+     "end_us": 70000000,
+     "cells": [
+      15,
+      10,
+      11,
+      14
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 70000000,
+      "local_decision_us": 70000000,
+      "sent_us": 70000000,
+      "response_us": 74096000,
+      "incident_us": 74096000
+     },
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|60000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/f1a7b8d921670d9e4abdb044f57277662c46f11f2da5da5d4901a7d48cf2d47e.jpg",
+      "sha256": "f1a7b8d921670d9e4abdb044f57277662c46f11f2da5da5d4901a7d48cf2d47e",
+      "window": 6,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the floor near the tables across all time steps."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    10,
+    11,
+    14,
+    15
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 40000000,
+    "local_decision_us": 40000000,
+    "sent_us": 40000000,
+    "response_us": 43657000,
+    "incident_us": 43657000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 43657000,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|30000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 53031000,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|40000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 74096000,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|60000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the floor next to the tables across t1, t2, and t3.",
+     "summary": "A person is lying collapsed on the floor in an indoor dining area across all observed timeframes.",
+     "sent_us": 40000000,
+     "response_us": 43657000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/03f85aad3a422672001ed19dbd0159876a15765559d6d2d7f4ce4bb6dd529dc3.jpg",
+      "sha256": "03f85aad3a422672001ed19dbd0159876a15765559d6d2d7f4ce4bb6dd529dc3",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|40000000|v3",
+     "window": 4,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor between the tables and chairs.",
+     "summary": "A person is seen lying collapsed on the floor inside a restaurant.",
+     "sent_us": 50000000,
+     "response_us": 53031000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/bc539e0dc9ac66d8ceb4ae69ad36c3a69750a638a6375a69b30206f8f266fe41.jpg",
+      "sha256": "bc539e0dc9ac66d8ceb4ae69ad36c3a69750a638a6375a69b30206f8f266fe41",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|60000000|v3",
+     "window": 6,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor near the tables across all time steps.",
+     "summary": "A person is lying collapsed on the floor inside a seating area.",
+     "sent_us": 70000000,
+     "response_us": 74096000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/f1a7b8d921670d9e4abdb044f57277662c46f11f2da5da5d4901a7d48cf2d47e.jpg",
+      "sha256": "f1a7b8d921670d9e4abdb044f57277662c46f11f2da5da5d4901a7d48cf2d47e",
+      "window": 6,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/03f85aad3a422672001ed19dbd0159876a15765559d6d2d7f4ce4bb6dd529dc3.jpg",
+    "sha256": "03f85aad3a422672001ed19dbd0159876a15765559d6d2d7f4ce4bb6dd529dc3",
+    "window": 3,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    160,
+    120,
+    320,
+    240
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting026_x264.mp4_0-0004",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting026_x264.mp4_0",
+   "cells": [],
+   "opened_us": 30000000,
+   "last_end_us": 80000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 43657000,
+      "incident_us": 43657000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/03f85aad3a422672001ed19dbd0159876a15765559d6d2d7f4ce4bb6dd529dc3.jpg",
+      "sha256": "03f85aad3a422672001ed19dbd0159876a15765559d6d2d7f4ce4bb6dd529dc3",
+      "window": 3,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is collapsed on the ground in the lower-left corner of the restaurant."
+      }
+     }
+    },
+    {
+     "window": 5,
+     "rule": "model",
+     "start_us": 50000000,
+     "end_us": 60000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 60000000,
+      "local_decision_us": 60000000,
+      "sent_us": 60000000,
+      "response_us": 63539000,
+      "incident_us": 63539000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|50000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/30e887177911b15a2c98b6699175110a9f7be5671cb0428750ab41d78f2342b4.jpg",
+      "sha256": "30e887177911b15a2c98b6699175110a9f7be5671cb0428750ab41d78f2342b4",
+      "window": 5,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is visible lying on the floor beside tables in the restaurant."
+      }
+     }
+    },
+    {
+     "window": 7,
+     "rule": "model",
+     "start_us": 70000000,
+     "end_us": 80000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 80000000,
+      "local_decision_us": 80000000,
+      "sent_us": 80000000,
+      "response_us": 83141000,
+      "incident_us": 83141000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|70000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/f8875729ce48ad8db76b3e688cb76c3c5cb3b0fc5a3b25436a51b0fb345e1dc7.jpg",
+      "sha256": "f8875729ce48ad8db76b3e688cb76c3c5cb3b0fc5a3b25436a51b0fb345e1dc7",
+      "window": 7,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is collapsed on the floor in the room."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 40000000,
+    "local_decision_us": 40000000,
+    "sent_us": 40000000,
+    "response_us": 43657000,
+    "incident_us": 43657000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 43657000,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|30000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 63539000,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|50000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 83141000,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|70000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is collapsed on the ground in the lower-left corner of the restaurant.",
+     "summary": "A person is lying collapsed on the floor in an indoor dining area across all observed timeframes.",
+     "sent_us": 40000000,
+     "response_us": 43657000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/03f85aad3a422672001ed19dbd0159876a15765559d6d2d7f4ce4bb6dd529dc3.jpg",
+      "sha256": "03f85aad3a422672001ed19dbd0159876a15765559d6d2d7f4ce4bb6dd529dc3",
+      "window": 3,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|50000000|v3",
+     "window": 5,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is visible lying on the floor beside tables in the restaurant.",
+     "summary": "A person is collapsed on the floor inside a restaurant while another person stands nearby.",
+     "sent_us": 60000000,
+     "response_us": 63539000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/30e887177911b15a2c98b6699175110a9f7be5671cb0428750ab41d78f2342b4.jpg",
+      "sha256": "30e887177911b15a2c98b6699175110a9f7be5671cb0428750ab41d78f2342b4",
+      "window": 5,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|70000000|v3",
+     "window": 7,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is collapsed on the floor in the room.",
+     "summary": "A person is lying collapsed on the floor of an indoor establishment across the observed timeframe.",
+     "sent_us": 80000000,
+     "response_us": 83141000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/f8875729ce48ad8db76b3e688cb76c3c5cb3b0fc5a3b25436a51b0fb345e1dc7.jpg",
+      "sha256": "f8875729ce48ad8db76b3e688cb76c3c5cb3b0fc5a3b25436a51b0fb345e1dc7",
+      "window": 7,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/03f85aad3a422672001ed19dbd0159876a15765559d6d2d7f4ce4bb6dd529dc3.jpg",
+    "sha256": "03f85aad3a422672001ed19dbd0159876a15765559d6d2d7f4ce4bb6dd529dc3",
+    "window": 3,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting026_x264.mp4_0-0005",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting026_x264.mp4_0",
+   "cells": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "opened_us": 50000000,
+   "last_end_us": 116800000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 5,
+     "rule": "model",
+     "start_us": 50000000,
+     "end_us": 60000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 60000000,
+      "local_decision_us": 60000000,
+      "sent_us": 60000000,
+      "response_us": 63539000,
+      "incident_us": 63539000
+     },
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|50000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/30e887177911b15a2c98b6699175110a9f7be5671cb0428750ab41d78f2342b4.jpg",
+      "sha256": "30e887177911b15a2c98b6699175110a9f7be5671cb0428750ab41d78f2342b4",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the floor inside the restaurant area."
+      }
+     }
+    },
+    {
+     "window": 7,
+     "rule": "model",
+     "start_us": 70000000,
+     "end_us": 80000000,
+     "cells": [
+      14,
+      9,
+      10,
+      13
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 80000000,
+      "local_decision_us": 80000000,
+      "sent_us": 80000000,
+      "response_us": 83141000,
+      "incident_us": 83141000
+     },
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|70000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/f8875729ce48ad8db76b3e688cb76c3c5cb3b0fc5a3b25436a51b0fb345e1dc7.jpg",
+      "sha256": "f8875729ce48ad8db76b3e688cb76c3c5cb3b0fc5a3b25436a51b0fb345e1dc7",
+      "window": 7,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is seen lying down on the floor near chairs and tables."
+      }
+     }
+    },
+    {
+     "window": 8,
+     "rule": "model",
+     "start_us": 80000000,
+     "end_us": 90000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 90000000,
+      "local_decision_us": 90000000,
+      "sent_us": 90000000,
+      "response_us": 92953000,
+      "incident_us": 92953000
+     },
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|80000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/1f2808eedcd8ae9a95768ef91d4d2055d155e0d553162573e7ab39543174a4b7.jpg",
+      "sha256": "1f2808eedcd8ae9a95768ef91d4d2055d155e0d553162573e7ab39543174a4b7",
+      "window": 8,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the floor inside the restaurant area near tipped chairs."
+      }
+     }
+    },
+    {
+     "window": 9,
+     "rule": "model",
+     "start_us": 90000000,
+     "end_us": 100000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 100000000,
+      "local_decision_us": 100000000,
+      "sent_us": 100000000,
+      "response_us": 102097000,
+      "incident_us": 102097000
+     },
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|90000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/1f62446fcc75abf97cfefa4c4545dbbba6ff90a93222c0973a029a1b9ad99a8b.jpg",
+      "sha256": "1f62446fcc75abf97cfefa4c4545dbbba6ff90a93222c0973a029a1b9ad99a8b",
+      "window": 9,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the floor near the tables across all time instances."
+      }
+     }
+    },
+    {
+     "window": 10,
+     "rule": "model",
+     "start_us": 100000000,
+     "end_us": 110000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 110000000,
+      "local_decision_us": 110000000,
+      "sent_us": 110000000,
+      "response_us": 113605000,
+      "incident_us": 113605000
+     },
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|100000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/a4a8a74c380309e6b1d6410f73a4e695ead4f6defbf7bb81c0b45e29cd7e91f9.jpg",
+      "sha256": "a4a8a74c380309e6b1d6410f73a4e695ead4f6defbf7bb81c0b45e29cd7e91f9",
+      "window": 10,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the floor on the left side of the room at t3."
+      }
+     }
+    },
+    {
+     "window": 11,
+     "rule": "model",
+     "start_us": 110000000,
+     "end_us": 116800000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 116800000,
+      "local_decision_us": 116800000,
+      "sent_us": 116800000,
+      "response_us": 119465000,
+      "incident_us": 119465000
+     },
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|110000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/15905e9b7e1c11093bacfa6a3acccc0aee42af36bd2649883e5bef40234097b4.jpg",
+      "sha256": "15905e9b7e1c11093bacfa6a3acccc0aee42af36bd2649883e5bef40234097b4",
+      "window": 11,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is seen lying collapsed on the floor beside the tables."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 60000000,
+    "local_decision_us": 60000000,
+    "sent_us": 60000000,
+    "response_us": 63539000,
+    "incident_us": 63539000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 63539000,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|50000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 83141000,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|70000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 92953000,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|80000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 102097000,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|90000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 113605000,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|100000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 119465000,
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|110000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|50000000|v3",
+     "window": 5,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor inside the restaurant area.",
+     "summary": "A person is collapsed on the floor inside a restaurant while another person stands nearby.",
+     "sent_us": 60000000,
+     "response_us": 63539000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/30e887177911b15a2c98b6699175110a9f7be5671cb0428750ab41d78f2342b4.jpg",
+      "sha256": "30e887177911b15a2c98b6699175110a9f7be5671cb0428750ab41d78f2342b4",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|70000000|v3",
+     "window": 7,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is seen lying down on the floor near chairs and tables.",
+     "summary": "A person is lying collapsed on the floor of an indoor establishment across the observed timeframe.",
+     "sent_us": 80000000,
+     "response_us": 83141000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/f8875729ce48ad8db76b3e688cb76c3c5cb3b0fc5a3b25436a51b0fb345e1dc7.jpg",
+      "sha256": "f8875729ce48ad8db76b3e688cb76c3c5cb3b0fc5a3b25436a51b0fb345e1dc7",
+      "window": 7,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|80000000|v3",
+     "window": 8,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the floor inside the restaurant area near tipped chairs.",
+     "summary": "A fight breaks out in an eatery causing chairs to fall and a person to end up down on the floor.",
+     "sent_us": 90000000,
+     "response_us": 92953000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/1f2808eedcd8ae9a95768ef91d4d2055d155e0d553162573e7ab39543174a4b7.jpg",
+      "sha256": "1f2808eedcd8ae9a95768ef91d4d2055d155e0d553162573e7ab39543174a4b7",
+      "window": 8,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|90000000|v3",
+     "window": 9,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor near the tables across all time instances.",
+     "summary": "A fight breaks out in an indoor seating area leaving chairs overturned and a person lying collapsed on the floor.",
+     "sent_us": 100000000,
+     "response_us": 102097000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/1f62446fcc75abf97cfefa4c4545dbbba6ff90a93222c0973a029a1b9ad99a8b.jpg",
+      "sha256": "1f62446fcc75abf97cfefa4c4545dbbba6ff90a93222c0973a029a1b9ad99a8b",
+      "window": 9,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|100000000|v3",
+     "window": 10,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor on the left side of the room at t3.",
+     "summary": "A physical fight breaks out in an indoor dining area, resulting in a person lying collapsed on the floor.",
+     "sent_us": 110000000,
+     "response_us": 113605000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/a4a8a74c380309e6b1d6410f73a4e695ead4f6defbf7bb81c0b45e29cd7e91f9.jpg",
+      "sha256": "a4a8a74c380309e6b1d6410f73a4e695ead4f6defbf7bb81c0b45e29cd7e91f9",
+      "window": 10,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting026_x264.mp4_0|eval|110000000|v3",
+     "window": 11,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is seen lying collapsed on the floor beside the tables.",
+     "summary": "A person is lying on the floor inside a restaurant area.",
+     "sent_us": 116800000,
+     "response_us": 119465000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/15905e9b7e1c11093bacfa6a3acccc0aee42af36bd2649883e5bef40234097b4.jpg",
+      "sha256": "15905e9b7e1c11093bacfa6a3acccc0aee42af36bd2649883e5bef40234097b4",
+      "window": 11,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting026_x264.mp4_0/30e887177911b15a2c98b6699175110a9f7be5671cb0428750ab41d78f2342b4.jpg",
+    "sha256": "30e887177911b15a2c98b6699175110a9f7be5671cb0428750ab41d78f2342b4",
+    "window": 5,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    60,
+    160,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 12,
+  "attempts": 12,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 19
+ },
+ "budget_refusals": 0
+}

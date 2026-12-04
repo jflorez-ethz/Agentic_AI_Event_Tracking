@@ -1,0 +1,158 @@
+{
+ "id": "Le2i|Home_01/Videos/video (16).avi|0",
+ "incidents": [
+  {
+   "id": "Le2i_Home_01_Videos_video__16_.avi_0-0001",
+   "cls": "person_down",
+   "camera": "Le2i_Home_01_Videos_video__16_.avi_0",
+   "cells": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "opened_us": 0,
+   "last_end_us": 10000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 13970000,
+      "incident_us": 13970000
+     },
+     "key": "Le2i_Home_01_Videos_video__16_.avi_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/Le2i_Home_01_Videos_video__16_.avi_0/a4460d8ad8222c43e98af4cf16392dfac357b7b127c4f46a0f36b609982db7e7.jpg",
+      "sha256": "a4460d8ad8222c43e98af4cf16392dfac357b7b127c4f46a0f36b609982db7e7",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person sitting at the table collapses onto the floor at t2 and remains lying down on the rug at t3."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 13970000,
+    "incident_us": 13970000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 13970000,
+     "key": "Le2i_Home_01_Videos_video__16_.avi_0|eval|0|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "Le2i_Home_01_Videos_video__16_.avi_0|eval|0|v3",
+     "window": 0,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person sitting at the table collapses onto the floor at t2 and remains lying down on the rug at t3.",
+     "summary": "A person sitting in a room collapses from their seat onto the floor.",
+     "sent_us": 10000000,
+     "response_us": 13970000,
+     "board": {
+      "path": "data/boards/Le2i_Home_01_Videos_video__16_.avi_0/a4460d8ad8222c43e98af4cf16392dfac357b7b127c4f46a0f36b609982db7e7.jpg",
+      "sha256": "a4460d8ad8222c43e98af4cf16392dfac357b7b127c4f46a0f36b609982db7e7",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/Le2i_Home_01_Videos_video__16_.avi_0/a4460d8ad8222c43e98af4cf16392dfac357b7b127c4f46a0f36b609982db7e7.jpg",
+    "sha256": "a4460d8ad8222c43e98af4cf16392dfac357b7b127c4f46a0f36b609982db7e7",
+    "window": 0,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    180
+   ],
+   "anchor_box_px": [
+    0,
+    45,
+    160,
+    135
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 1,
+  "attempts": 1,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 1
+ },
+ "budget_refusals": 0
+}

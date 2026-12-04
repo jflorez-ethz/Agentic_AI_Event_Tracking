@@ -1,0 +1,214 @@
+{
+ "id": "CHAD|4_082_1|0",
+ "incidents": [
+  {
+   "id": "CHAD_4_082_1_0-0001",
+   "cls": "fight",
+   "camera": "CHAD_4_082_1_0",
+   "cells": [
+    6,
+    7,
+    10,
+    11
+   ],
+   "opened_us": 0,
+   "last_end_us": 20000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [
+      11,
+      7,
+      10,
+      6
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 14531000,
+      "incident_us": 14531000
+     },
+     "key": "CHAD_4_082_1_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/CHAD_4_082_1_0/62a984c283d9eeb4ba55748d588d9c241ad849936269e5e8f2176de9ea0a7990.jpg",
+      "sha256": "62a984c283d9eeb4ba55748d588d9c241ad849936269e5e8f2176de9ea0a7990",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are physically engaging and grabbing each other in the parking lot."
+      }
+     }
+    },
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      7,
+      6,
+      11
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 24165000,
+      "incident_us": 24165000
+     },
+     "key": "CHAD_4_082_1_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_4_082_1_0/6810ba88778dd9495ef5c6e85ebe4d3a93850e436770434f2d747159915fd6cc.jpg",
+      "sha256": "6810ba88778dd9495ef5c6e85ebe4d3a93850e436770434f2d747159915fd6cc",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are engaged in a physical confrontation in the parking lot."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    6,
+    7,
+    10,
+    11
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 14531000,
+    "incident_us": 14531000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 14531000,
+     "key": "CHAD_4_082_1_0|eval|0|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 24165000,
+     "key": "CHAD_4_082_1_0|eval|10000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_4_082_1_0|eval|0|v3",
+     "window": 0,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are physically engaging and grabbing each other in the parking lot.",
+     "summary": "A physical altercation between individuals is occurring in a parking lot area.",
+     "sent_us": 10000000,
+     "response_us": 14531000,
+     "board": {
+      "path": "data/boards/CHAD_4_082_1_0/62a984c283d9eeb4ba55748d588d9c241ad849936269e5e8f2176de9ea0a7990.jpg",
+      "sha256": "62a984c283d9eeb4ba55748d588d9c241ad849936269e5e8f2176de9ea0a7990",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "CHAD_4_082_1_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are engaged in a physical confrontation in the parking lot.",
+     "summary": "A physical confrontation occurs between individuals in a parking lot before they disperse.",
+     "sent_us": 20000000,
+     "response_us": 24165000,
+     "board": {
+      "path": "data/boards/CHAD_4_082_1_0/6810ba88778dd9495ef5c6e85ebe4d3a93850e436770434f2d747159915fd6cc.jpg",
+      "sha256": "6810ba88778dd9495ef5c6e85ebe4d3a93850e436770434f2d747159915fd6cc",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_4_082_1_0/62a984c283d9eeb4ba55748d588d9c241ad849936269e5e8f2176de9ea0a7990.jpg",
+    "sha256": "62a984c283d9eeb4ba55748d588d9c241ad849936269e5e8f2176de9ea0a7990",
+    "window": 0,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    1280,
+    720
+   ],
+   "anchor_box_px": [
+    640,
+    180,
+    1280,
+    540
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 4,
+  "attempts": 4,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 2
+ },
+ "budget_refusals": 0
+}

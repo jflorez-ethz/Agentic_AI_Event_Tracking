@@ -1,0 +1,174 @@
+{
+ "id": "MEVA G424|2018-03-13.16-00-02.16-05-02.school.G424.r13.avi",
+ "incidents": [
+  {
+   "id": "MEVA_G424_2018-03-13.16-00-02.16-05-02.school.G424.r13.avi-0001",
+   "cls": "fight",
+   "camera": "MEVA_G424_2018-03-13.16-00-02.16-05-02.school.G424.r13.avi",
+   "cells": [
+    7
+   ],
+   "opened_us": 290000000,
+   "last_end_us": 298400000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 29,
+     "rule": "model",
+     "start_us": 290000000,
+     "end_us": 298400000,
+     "cells": [
+      7
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 298400000,
+      "local_decision_us": 298400000,
+      "sent_us": 298400000,
+      "response_us": 302495000,
+      "incident_us": 302495000
+     },
+     "key": "MEVA_G424_2018-03-13.16-00-02.16-05-02.school.G424.r13.avi|eval|290000000|v3",
+     "board": {
+      "path": "data/boards/MEVA_G424_2018-03-13.16-00-02.16-05-02.school.G424.r13.avi/3a128c14781d77664e6c04d73ebee9ce392f25fbb580b05fc110c4d1cf672230.jpg",
+      "sha256": "3a128c14781d77664e6c04d73ebee9ce392f25fbb580b05fc110c4d1cf672230",
+      "window": 29,
+      "zoom": "Z3"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z3",
+       "reason": "Two individuals are physically grappling and fighting near the parked car."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    7
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 298400000,
+    "local_decision_us": 298400000,
+    "sent_us": 298400000,
+    "response_us": 302495000,
+    "incident_us": 302495000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 302495000,
+     "key": "MEVA_G424_2018-03-13.16-00-02.16-05-02.school.G424.r13.avi|eval|290000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "MEVA_G424_2018-03-13.16-00-02.16-05-02.school.G424.r13.avi|eval|290000000|v3",
+     "window": 29,
+     "verdict": "FIGHT",
+     "region": "Z3",
+     "reason": "Two individuals are physically grappling and fighting near the parked car.",
+     "summary": "A physical fight between two individuals is observed in an outdoor parking lot area.",
+     "sent_us": 298400000,
+     "response_us": 302495000,
+     "board": {
+      "path": "data/boards/MEVA_G424_2018-03-13.16-00-02.16-05-02.school.G424.r13.avi/3a128c14781d77664e6c04d73ebee9ce392f25fbb580b05fc110c4d1cf672230.jpg",
+      "sha256": "3a128c14781d77664e6c04d73ebee9ce392f25fbb580b05fc110c4d1cf672230",
+      "window": 29,
+      "zoom": "Z3"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/MEVA_G424_2018-03-13.16-00-02.16-05-02.school.G424.r13.avi/3a128c14781d77664e6c04d73ebee9ce392f25fbb580b05fc110c4d1cf672230.jpg",
+    "sha256": "3a128c14781d77664e6c04d73ebee9ce392f25fbb580b05fc110c4d1cf672230",
+    "window": 29,
+    "zoom": "Z3"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": [
+    1440,
+    270,
+    1920,
+    540
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": [
+   {
+    "kind": "object_hint",
+    "cells": [
+     9
+    ],
+    "t_us": 144779000,
+    "key": "MEVA_G424_2018-03-13.16-00-02.16-05-02.school.G424.r13.avi|eval|130000000|v3",
+    "window": 13,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A small orange object is left unattended on the pavement after a person walks away.",
+    "summary": "A person walks across a parking area and leaves a small orange object behind.",
+    "sent_us": 140000000,
+    "response_us": 144779000,
+    "board": {
+     "path": "data/boards/MEVA_G424_2018-03-13.16-00-02.16-05-02.school.G424.r13.avi/5438316ec1e05ddc85c610ab2ca368e625ce78437a7cce3450afaa9dbd63a09b.jpg",
+     "sha256": "5438316ec1e05ddc85c610ab2ca368e625ce78437a7cce3450afaa9dbd63a09b",
+     "window": 13,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   }
+  ]
+ },
+ "log": {
+  "calls": 30,
+  "attempts": 30,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 2
+ },
+ "budget_refusals": 0
+}

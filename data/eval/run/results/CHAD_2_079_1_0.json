@@ -1,0 +1,271 @@
+{
+ "id": "CHAD|2_079_1|0",
+ "incidents": [
+  {
+   "id": "CHAD_2_079_1_0-0001",
+   "cls": "fight",
+   "camera": "CHAD_2_079_1_0",
+   "cells": [
+    4,
+    5
+   ],
+   "opened_us": 0,
+   "last_end_us": 10000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [
+      4,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 12863000,
+      "incident_us": 12863000
+     },
+     "key": "CHAD_2_079_1_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/CHAD_2_079_1_0/14a14ebf4e5f76528dc0814ecf2287ea41269d4aa34d9116172014f3ba7c961b.jpg",
+      "sha256": "14a14ebf4e5f76528dc0814ecf2287ea41269d4aa34d9116172014f3ba7c961b",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two men are seen physically confronting, pushing, and fighting each other next to a parked car."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    4,
+    5
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 12863000,
+    "incident_us": 12863000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 12863000,
+     "key": "CHAD_2_079_1_0|eval|0|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_2_079_1_0|eval|0|v3",
+     "window": 0,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two men are seen physically confronting, pushing, and fighting each other next to a parked car.",
+     "summary": "A physical fight breaks out between two men near a car in a parking lot.",
+     "sent_us": 10000000,
+     "response_us": 12863000,
+     "board": {
+      "path": "data/boards/CHAD_2_079_1_0/14a14ebf4e5f76528dc0814ecf2287ea41269d4aa34d9116172014f3ba7c961b.jpg",
+      "sha256": "14a14ebf4e5f76528dc0814ecf2287ea41269d4aa34d9116172014f3ba7c961b",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_2_079_1_0/14a14ebf4e5f76528dc0814ecf2287ea41269d4aa34d9116172014f3ba7c961b.jpg",
+    "sha256": "14a14ebf4e5f76528dc0814ecf2287ea41269d4aa34d9116172014f3ba7c961b",
+    "window": 0,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": [
+    0,
+    270,
+    960,
+    540
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "CHAD_2_079_1_0-0002",
+   "cls": "fight",
+   "camera": "CHAD_2_079_1_0",
+   "cells": [],
+   "opened_us": 0,
+   "last_end_us": 10000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 12863000,
+      "incident_us": 12863000
+     },
+     "full_frame": true,
+     "key": "CHAD_2_079_1_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/CHAD_2_079_1_0/14a14ebf4e5f76528dc0814ecf2287ea41269d4aa34d9116172014f3ba7c961b.jpg",
+      "sha256": "14a14ebf4e5f76528dc0814ecf2287ea41269d4aa34d9116172014f3ba7c961b",
+      "window": 0,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "An altercation between two men is taking place in the parking lot near a grey SUV."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 12863000,
+    "incident_us": 12863000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 12863000,
+     "key": "CHAD_2_079_1_0|eval|0|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_2_079_1_0|eval|0|v3",
+     "window": 0,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "An altercation between two men is taking place in the parking lot near a grey SUV.",
+     "summary": "A physical fight breaks out between two men near a car in a parking lot.",
+     "sent_us": 10000000,
+     "response_us": 12863000,
+     "board": {
+      "path": "data/boards/CHAD_2_079_1_0/14a14ebf4e5f76528dc0814ecf2287ea41269d4aa34d9116172014f3ba7c961b.jpg",
+      "sha256": "14a14ebf4e5f76528dc0814ecf2287ea41269d4aa34d9116172014f3ba7c961b",
+      "window": 0,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_2_079_1_0/14a14ebf4e5f76528dc0814ecf2287ea41269d4aa34d9116172014f3ba7c961b.jpg",
+    "sha256": "14a14ebf4e5f76528dc0814ecf2287ea41269d4aa34d9116172014f3ba7c961b",
+    "window": 0,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 2,
+  "attempts": 2,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 2
+ },
+ "budget_refusals": 0
+}

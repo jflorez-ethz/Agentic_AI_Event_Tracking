@@ -1,0 +1,277 @@
+{
+ "id": "Le2i|Coffee_room_02/Videos/video (52).avi|0",
+ "incidents": [
+  {
+   "id": "Le2i_Coffee_room_02_Videos_video__52_.avi_0-0001",
+   "cls": "person_down",
+   "camera": "Le2i_Coffee_room_02_Videos_video__52_.avi_0",
+   "cells": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "opened_us": 0,
+   "last_end_us": 8600000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 8600000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 8600000,
+      "local_decision_us": 8600000,
+      "sent_us": 8600000,
+      "response_us": 11643000,
+      "incident_us": 11643000
+     },
+     "key": "Le2i_Coffee_room_02_Videos_video__52_.avi_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/Le2i_Coffee_room_02_Videos_video__52_.avi_0/c10e769c6379993d38cf9c61bd46f8f26597e1629a77dfda265d3b2cf0924e5c.jpg",
+      "sha256": "c10e769c6379993d38cf9c61bd46f8f26597e1629a77dfda265d3b2cf0924e5c",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person collapses onto a mattress on the floor across t2 and lies down at t3."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 8600000,
+    "local_decision_us": 8600000,
+    "sent_us": 8600000,
+    "response_us": 11643000,
+    "incident_us": 11643000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 11643000,
+     "key": "Le2i_Coffee_room_02_Videos_video__52_.avi_0|eval|0|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "Le2i_Coffee_room_02_Videos_video__52_.avi_0|eval|0|v3",
+     "window": 0,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person collapses onto a mattress on the floor across t2 and lies down at t3.",
+     "summary": "A person sitting in a waiting area moves to a mattress on the floor, collapses onto it, and lies down.",
+     "sent_us": 8600000,
+     "response_us": 11643000,
+     "board": {
+      "path": "data/boards/Le2i_Coffee_room_02_Videos_video__52_.avi_0/c10e769c6379993d38cf9c61bd46f8f26597e1629a77dfda265d3b2cf0924e5c.jpg",
+      "sha256": "c10e769c6379993d38cf9c61bd46f8f26597e1629a77dfda265d3b2cf0924e5c",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/Le2i_Coffee_room_02_Videos_video__52_.avi_0/c10e769c6379993d38cf9c61bd46f8f26597e1629a77dfda265d3b2cf0924e5c.jpg",
+    "sha256": "c10e769c6379993d38cf9c61bd46f8f26597e1629a77dfda265d3b2cf0924e5c",
+    "window": 0,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    60,
+    160,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "Le2i_Coffee_room_02_Videos_video__52_.avi_0-0002",
+   "cls": "person_down",
+   "camera": "Le2i_Coffee_room_02_Videos_video__52_.avi_0",
+   "cells": [],
+   "opened_us": 0,
+   "last_end_us": 8600000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 8600000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 8600000,
+      "local_decision_us": 8600000,
+      "sent_us": 8600000,
+      "response_us": 11643000,
+      "incident_us": 11643000
+     },
+     "full_frame": true,
+     "key": "Le2i_Coffee_room_02_Videos_video__52_.avi_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/Le2i_Coffee_room_02_Videos_video__52_.avi_0/c10e769c6379993d38cf9c61bd46f8f26597e1629a77dfda265d3b2cf0924e5c.jpg",
+      "sha256": "c10e769c6379993d38cf9c61bd46f8f26597e1629a77dfda265d3b2cf0924e5c",
+      "window": 0,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A man falls and lies prone on a mattress placed on the floor."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 8600000,
+    "local_decision_us": 8600000,
+    "sent_us": 8600000,
+    "response_us": 11643000,
+    "incident_us": 11643000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 11643000,
+     "key": "Le2i_Coffee_room_02_Videos_video__52_.avi_0|eval|0|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "Le2i_Coffee_room_02_Videos_video__52_.avi_0|eval|0|v3",
+     "window": 0,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A man falls and lies prone on a mattress placed on the floor.",
+     "summary": "A person sitting in a waiting area moves to a mattress on the floor, collapses onto it, and lies down.",
+     "sent_us": 8600000,
+     "response_us": 11643000,
+     "board": {
+      "path": "data/boards/Le2i_Coffee_room_02_Videos_video__52_.avi_0/c10e769c6379993d38cf9c61bd46f8f26597e1629a77dfda265d3b2cf0924e5c.jpg",
+      "sha256": "c10e769c6379993d38cf9c61bd46f8f26597e1629a77dfda265d3b2cf0924e5c",
+      "window": 0,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/Le2i_Coffee_room_02_Videos_video__52_.avi_0/c10e769c6379993d38cf9c61bd46f8f26597e1629a77dfda265d3b2cf0924e5c.jpg",
+    "sha256": "c10e769c6379993d38cf9c61bd46f8f26597e1629a77dfda265d3b2cf0924e5c",
+    "window": 0,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 1,
+  "attempts": 1,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 2
+ },
+ "budget_refusals": 0
+}

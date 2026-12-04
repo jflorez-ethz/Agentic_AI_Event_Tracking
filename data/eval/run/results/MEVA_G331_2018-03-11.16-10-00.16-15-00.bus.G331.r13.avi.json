@@ -1,0 +1,44 @@
+{
+ "id": "MEVA G331|2018-03-11.16-10-00.16-15-00.bus.G331.r13.avi",
+ "incidents": [],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": [
+   {
+    "kind": "object_hint",
+    "cells": [
+     7
+    ],
+    "t_us": 215119000,
+    "key": "MEVA_G331_2018-03-11.16-10-00.16-15-00.bus.G331.r13.avi|eval|200000000|v3",
+    "window": 20,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z2",
+    "reason": "A black backpack is left unattended on the floor near the seating area.",
+    "summary": "A black backpack is sitting unattended on the floor in an empty waiting room area.",
+    "sent_us": 210000000,
+    "response_us": 215119000,
+    "board": {
+     "path": "data/boards/MEVA_G331_2018-03-11.16-10-00.16-15-00.bus.G331.r13.avi/7c320419ce361cb5e54d4b27b5912ea42b33c05f78f40024c5188f11307e75a1.jpg",
+     "sha256": "7c320419ce361cb5e54d4b27b5912ea42b33c05f78f40024c5188f11307e75a1",
+     "window": 20,
+     "zoom": "Z2"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   }
+  ]
+ },
+ "log": {
+  "calls": 11,
+  "attempts": 11,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 1
+ },
+ "budget_refusals": 0
+}

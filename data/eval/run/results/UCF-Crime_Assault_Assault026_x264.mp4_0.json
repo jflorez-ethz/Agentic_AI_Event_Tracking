@@ -1,0 +1,158 @@
+{
+ "id": "UCF-Crime Assault|Assault026_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Assault_Assault026_x264.mp4_0-0001",
+   "cls": "fight",
+   "camera": "UCF-Crime_Assault_Assault026_x264.mp4_0",
+   "cells": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "opened_us": 20000000,
+   "last_end_us": 28000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 28000000,
+     "cells": [
+      8,
+      4,
+      5,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 28000000,
+      "local_decision_us": 28000000,
+      "sent_us": 28000000,
+      "response_us": 31891000,
+      "incident_us": 31891000
+     },
+     "key": "UCF-Crime_Assault_Assault026_x264.mp4_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault026_x264.mp4_0/a28ce983ac3922ad43a84ee9d5c988699271bf7d5261e1323dfdf97ff51badf7.jpg",
+      "sha256": "a28ce983ac3922ad43a84ee9d5c988699271bf7d5261e1323dfdf97ff51badf7",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "An altercation occurs on the upper left side where individuals are seen physically fighting and chasing each other."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 28000000,
+    "local_decision_us": 28000000,
+    "sent_us": 28000000,
+    "response_us": 31891000,
+    "incident_us": 31891000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 31891000,
+     "key": "UCF-Crime_Assault_Assault026_x264.mp4_0|eval|20000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault026_x264.mp4_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "An altercation occurs on the upper left side where individuals are seen physically fighting and chasing each other.",
+     "summary": "A physical fight breaks out among individuals inside an indoor lounge environment.",
+     "sent_us": 28000000,
+     "response_us": 31891000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault026_x264.mp4_0/a28ce983ac3922ad43a84ee9d5c988699271bf7d5261e1323dfdf97ff51badf7.jpg",
+      "sha256": "a28ce983ac3922ad43a84ee9d5c988699271bf7d5261e1323dfdf97ff51badf7",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault026_x264.mp4_0/a28ce983ac3922ad43a84ee9d5c988699271bf7d5261e1323dfdf97ff51badf7.jpg",
+    "sha256": "a28ce983ac3922ad43a84ee9d5c988699271bf7d5261e1323dfdf97ff51badf7",
+    "window": 2,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    60,
+    160,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 3,
+  "attempts": 3,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 1
+ },
+ "budget_refusals": 0
+}

@@ -1,0 +1,158 @@
+{
+ "id": "UCF-Crime normal (test)|Normal_Videos_868_x264.mp4",
+ "incidents": [
+  {
+   "id": "UCF-Crime_normal__test__Normal_Videos_868_x264.mp4-0001",
+   "cls": "person_down",
+   "camera": "UCF-Crime_normal__test__Normal_Videos_868_x264.mp4",
+   "cells": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "opened_us": 30000000,
+   "last_end_us": 40000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 45120000,
+      "incident_us": 45120000
+     },
+     "key": "UCF-Crime_normal__test__Normal_Videos_868_x264.mp4|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_normal__test__Normal_Videos_868_x264.mp4/179cb9af2e2679d7445c13558fde319da72ac696bd41a78d89bccb34e87aafaa.jpg",
+      "sha256": "179cb9af2e2679d7445c13558fde319da72ac696bd41a78d89bccb34e87aafaa",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the floor near the parked motorcycle."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 40000000,
+    "local_decision_us": 40000000,
+    "sent_us": 40000000,
+    "response_us": 45120000,
+    "incident_us": 45120000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 45120000,
+     "key": "UCF-Crime_normal__test__Normal_Videos_868_x264.mp4|eval|30000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_normal__test__Normal_Videos_868_x264.mp4|eval|30000000|v3",
+     "window": 3,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the floor near the parked motorcycle.",
+     "summary": "A person walking through an entryway collapses to the ground near parked motorcycles.",
+     "sent_us": 40000000,
+     "response_us": 45120000,
+     "board": {
+      "path": "data/boards/UCF-Crime_normal__test__Normal_Videos_868_x264.mp4/179cb9af2e2679d7445c13558fde319da72ac696bd41a78d89bccb34e87aafaa.jpg",
+      "sha256": "179cb9af2e2679d7445c13558fde319da72ac696bd41a78d89bccb34e87aafaa",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_normal__test__Normal_Videos_868_x264.mp4/179cb9af2e2679d7445c13558fde319da72ac696bd41a78d89bccb34e87aafaa.jpg",
+    "sha256": "179cb9af2e2679d7445c13558fde319da72ac696bd41a78d89bccb34e87aafaa",
+    "window": 3,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    0,
+    160,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 8,
+  "attempts": 8,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 1
+ },
+ "budget_refusals": 0
+}

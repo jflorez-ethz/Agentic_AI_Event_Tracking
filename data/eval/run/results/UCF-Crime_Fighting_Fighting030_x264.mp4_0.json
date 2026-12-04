@@ -1,0 +1,753 @@
+{
+ "id": "UCF-Crime Fighting|Fighting030_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Fighting_Fighting030_x264.mp4_0-0001",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting030_x264.mp4_0",
+   "cells": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "opened_us": 0,
+   "last_end_us": 60000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 12688000,
+      "incident_us": 12688000
+     },
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/b1398ad10b7b7d8cff97048d24fa855c71e8265107944e1050124bd182384729.jpg",
+      "sha256": "b1398ad10b7b7d8cff97048d24fa855c71e8265107944e1050124bd182384729",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are engaged in a physical struggle on the sidewalk."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 33032000,
+      "incident_us": 33032000
+     },
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/625fc2eaa0b539bb204468c3fd530196ead163df8ea6be4ee70ef9f286e60022.jpg",
+      "sha256": "625fc2eaa0b539bb204468c3fd530196ead163df8ea6be4ee70ef9f286e60022",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Multiple individuals are involved in a physical altercation on the sidewalk near the street pole."
+      }
+     }
+    },
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [
+      8,
+      4,
+      5,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 44504000,
+      "incident_us": 44504000
+     },
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/eac3fbf605c1bb92d3186a4482949f12a178c171016fcb34cf0ef6b8f753fd3c.jpg",
+      "sha256": "eac3fbf605c1bb92d3186a4482949f12a178c171016fcb34cf0ef6b8f753fd3c",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are engaged in a physical fight on the sidewalk near the corner."
+      }
+     }
+    },
+    {
+     "window": 4,
+     "rule": "model",
+     "start_us": 40000000,
+     "end_us": 50000000,
+     "cells": [
+      1,
+      0,
+      4,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 50000000,
+      "local_decision_us": 50000000,
+      "sent_us": 50000000,
+      "response_us": 51842000,
+      "incident_us": 51842000
+     },
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|40000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/193bf848670b8986ee05578131207b649c052552e3731ce232d7ded8d60ad6aa.jpg",
+      "sha256": "193bf848670b8986ee05578131207b649c052552e3731ce232d7ded8d60ad6aa",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are physically fighting/confronting each other on the sidewalk."
+      }
+     }
+    },
+    {
+     "window": 5,
+     "rule": "model",
+     "start_us": 50000000,
+     "end_us": 60000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 60000000,
+      "local_decision_us": 60000000,
+      "sent_us": 60000000,
+      "response_us": 64945000,
+      "incident_us": 64945000
+     },
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|50000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/ce2edee5e610e17a490b93cdf1783d5f3ecf1dcace36fd6a768c0c59eb6c33cc.jpg",
+      "sha256": "ce2edee5e610e17a490b93cdf1783d5f3ecf1dcace36fd6a768c0c59eb6c33cc",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two people are physical with each other near the bench at t1 while others watch or flee."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 12688000,
+    "incident_us": 12688000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 12688000,
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|0|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 33032000,
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|20000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 44504000,
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|30000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 51842000,
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|40000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 64945000,
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|50000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|0|v3",
+     "window": 0,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are engaged in a physical struggle on the sidewalk.",
+     "summary": "A fight breaks out between individuals on a sidewalk near a street corner at night.",
+     "sent_us": 10000000,
+     "response_us": 12688000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/b1398ad10b7b7d8cff97048d24fa855c71e8265107944e1050124bd182384729.jpg",
+      "sha256": "b1398ad10b7b7d8cff97048d24fa855c71e8265107944e1050124bd182384729",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Multiple individuals are involved in a physical altercation on the sidewalk near the street pole.",
+     "summary": "A group of people on a city sidewalk engages in a physical scuffle during the observed timeframe.",
+     "sent_us": 30000000,
+     "response_us": 33032000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/625fc2eaa0b539bb204468c3fd530196ead163df8ea6be4ee70ef9f286e60022.jpg",
+      "sha256": "625fc2eaa0b539bb204468c3fd530196ead163df8ea6be4ee70ef9f286e60022",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are engaged in a physical fight on the sidewalk near the corner.",
+     "summary": "A physical confrontation between two people takes place on the sidewalk at time t3.",
+     "sent_us": 40000000,
+     "response_us": 44504000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/eac3fbf605c1bb92d3186a4482949f12a178c171016fcb34cf0ef6b8f753fd3c.jpg",
+      "sha256": "eac3fbf605c1bb92d3186a4482949f12a178c171016fcb34cf0ef6b8f753fd3c",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|40000000|v3",
+     "window": 4,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are physically fighting/confronting each other on the sidewalk.",
+     "summary": "A fight is captured on camera between individuals on a city street corner.",
+     "sent_us": 50000000,
+     "response_us": 51842000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/193bf848670b8986ee05578131207b649c052552e3731ce232d7ded8d60ad6aa.jpg",
+      "sha256": "193bf848670b8986ee05578131207b649c052552e3731ce232d7ded8d60ad6aa",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|50000000|v3",
+     "window": 5,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two people are physical with each other near the bench at t1 while others watch or flee.",
+     "summary": "A physical altercation on the sidewalk results in a person falling and remaining on the ground.",
+     "sent_us": 60000000,
+     "response_us": 64945000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/ce2edee5e610e17a490b93cdf1783d5f3ecf1dcace36fd6a768c0c59eb6c33cc.jpg",
+      "sha256": "ce2edee5e610e17a490b93cdf1783d5f3ecf1dcace36fd6a768c0c59eb6c33cc",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/b1398ad10b7b7d8cff97048d24fa855c71e8265107944e1050124bd182384729.jpg",
+    "sha256": "b1398ad10b7b7d8cff97048d24fa855c71e8265107944e1050124bd182384729",
+    "window": 0,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    80,
+    0,
+    240,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting030_x264.mp4_0-0002",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting030_x264.mp4_0",
+   "cells": [],
+   "opened_us": 0,
+   "last_end_us": 50000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 12688000,
+      "incident_us": 12688000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/b1398ad10b7b7d8cff97048d24fa855c71e8265107944e1050124bd182384729.jpg",
+      "sha256": "b1398ad10b7b7d8cff97048d24fa855c71e8265107944e1050124bd182384729",
+      "window": 0,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical altercation between individuals is visible on the walkway."
+      }
+     }
+    },
+    {
+     "window": 4,
+     "rule": "model",
+     "start_us": 40000000,
+     "end_us": 50000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 50000000,
+      "local_decision_us": 50000000,
+      "sent_us": 50000000,
+      "response_us": 51842000,
+      "incident_us": 51842000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|40000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/193bf848670b8986ee05578131207b649c052552e3731ce232d7ded8d60ad6aa.jpg",
+      "sha256": "193bf848670b8986ee05578131207b649c052552e3731ce232d7ded8d60ad6aa",
+      "window": 4,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical alteraction between individuals is occurring on the sidewalk."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 12688000,
+    "incident_us": 12688000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 12688000,
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|0|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 51842000,
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|40000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|0|v3",
+     "window": 0,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical altercation between individuals is visible on the walkway.",
+     "summary": "A fight breaks out between individuals on a sidewalk near a street corner at night.",
+     "sent_us": 10000000,
+     "response_us": 12688000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/b1398ad10b7b7d8cff97048d24fa855c71e8265107944e1050124bd182384729.jpg",
+      "sha256": "b1398ad10b7b7d8cff97048d24fa855c71e8265107944e1050124bd182384729",
+      "window": 0,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|40000000|v3",
+     "window": 4,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical alteraction between individuals is occurring on the sidewalk.",
+     "summary": "A fight is captured on camera between individuals on a city street corner.",
+     "sent_us": 50000000,
+     "response_us": 51842000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/193bf848670b8986ee05578131207b649c052552e3731ce232d7ded8d60ad6aa.jpg",
+      "sha256": "193bf848670b8986ee05578131207b649c052552e3731ce232d7ded8d60ad6aa",
+      "window": 4,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/b1398ad10b7b7d8cff97048d24fa855c71e8265107944e1050124bd182384729.jpg",
+    "sha256": "b1398ad10b7b7d8cff97048d24fa855c71e8265107944e1050124bd182384729",
+    "window": 0,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting030_x264.mp4_0-0003",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting030_x264.mp4_0",
+   "cells": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "opened_us": 50000000,
+   "last_end_us": 70000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 5,
+     "rule": "model",
+     "start_us": 50000000,
+     "end_us": 60000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 60000000,
+      "local_decision_us": 60000000,
+      "sent_us": 60000000,
+      "response_us": 64945000,
+      "incident_us": 64945000
+     },
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|50000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/ce2edee5e610e17a490b93cdf1783d5f3ecf1dcace36fd6a768c0c59eb6c33cc.jpg",
+      "sha256": "ce2edee5e610e17a490b93cdf1783d5f3ecf1dcace36fd6a768c0c59eb6c33cc",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the ground at t2 and t3 after being knocked down."
+      }
+     }
+    },
+    {
+     "window": 6,
+     "rule": "model",
+     "start_us": 60000000,
+     "end_us": 70000000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 70000000,
+      "local_decision_us": 70000000,
+      "sent_us": 70000000,
+      "response_us": 74885000,
+      "incident_us": 74885000
+     },
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|60000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/1b96536d24731dc4422f1cf7891127d0d7773235aa98f35687f014d114a52772.jpg",
+      "sha256": "1b96536d24731dc4422f1cf7891127d0d7773235aa98f35687f014d114a52772",
+      "window": 6,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the pavement near the bench."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 60000000,
+    "local_decision_us": 60000000,
+    "sent_us": 60000000,
+    "response_us": 64945000,
+    "incident_us": 64945000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 64945000,
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|50000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 74885000,
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|60000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|50000000|v3",
+     "window": 5,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the ground at t2 and t3 after being knocked down.",
+     "summary": "A physical altercation on the sidewalk results in a person falling and remaining on the ground.",
+     "sent_us": 60000000,
+     "response_us": 64945000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/ce2edee5e610e17a490b93cdf1783d5f3ecf1dcace36fd6a768c0c59eb6c33cc.jpg",
+      "sha256": "ce2edee5e610e17a490b93cdf1783d5f3ecf1dcace36fd6a768c0c59eb6c33cc",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting030_x264.mp4_0|eval|60000000|v3",
+     "window": 6,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the pavement near the bench.",
+     "summary": "A person is lying on the sidewalk near a bench at night.",
+     "sent_us": 70000000,
+     "response_us": 74885000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/1b96536d24731dc4422f1cf7891127d0d7773235aa98f35687f014d114a52772.jpg",
+      "sha256": "1b96536d24731dc4422f1cf7891127d0d7773235aa98f35687f014d114a52772",
+      "window": 6,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting030_x264.mp4_0/ce2edee5e610e17a490b93cdf1783d5f3ecf1dcace36fd6a768c0c59eb6c33cc.jpg",
+    "sha256": "ce2edee5e610e17a490b93cdf1783d5f3ecf1dcace36fd6a768c0c59eb6c33cc",
+    "window": 5,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    0,
+    160,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 8,
+  "attempts": 8,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 9
+ },
+ "budget_refusals": 0
+}

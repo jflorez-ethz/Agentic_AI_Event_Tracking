@@ -1,0 +1,118 @@
+{
+ "id": "ABODA|video6.avi|0",
+ "incidents": [],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": [
+   {
+    "kind": "object_hint",
+    "cells": [
+     4,
+     5,
+     8,
+     9
+    ],
+    "t_us": 73071000,
+    "key": "ABODA_video6.avi_0|eval|60000000|v3",
+    "window": 6,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A dark bag or backpack is left on the floor unattended near the mat in t2 and t3 after a person walks away.",
+    "summary": "A person leaves a bag unattended on the floor near the entrance doors.",
+    "sent_us": 70000000,
+    "response_us": 73071000,
+    "board": {
+     "path": "data/boards/ABODA_video6.avi_0/6c50809dff96a1453ebb930c3508c6e42c85f7e4419f8b3ae88f88a251884aff.jpg",
+     "sha256": "6c50809dff96a1453ebb930c3508c6e42c85f7e4419f8b3ae88f88a251884aff",
+     "window": 6,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [],
+    "t_us": 143491000,
+    "key": "ABODA_video6.avi_0|eval|130000000|v3",
+    "window": 13,
+    "verdict": "OBJECT_LEFT",
+    "region": "V",
+    "reason": "An unattended bag or object remains on the floor near the entrance hall while people walk past and leave.",
+    "summary": "People walk through an indoor lobby towards glass doors while an unattended object remains on the floor.",
+    "sent_us": 140000000,
+    "response_us": 143491000,
+    "board": {
+     "path": "data/boards/ABODA_video6.avi_0/56ee430aecdb1c309a42dd31c58dd765feb2092a518bb55bce6264abdb7971da.jpg",
+     "sha256": "56ee430aecdb1c309a42dd31c58dd765feb2092a518bb55bce6264abdb7971da",
+     "window": 13,
+     "zoom": null
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     8,
+     9,
+     4,
+     5
+    ],
+    "t_us": 162767000,
+    "key": "ABODA_video6.avi_0|eval|150000000|v3",
+    "window": 15,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A bag is left unattended on the floor at t1 near the entrance.",
+    "summary": "A bag is left unattended on the floor near an entrance while a person walks away.",
+    "sent_us": 160000000,
+    "response_us": 162767000,
+    "board": {
+     "path": "data/boards/ABODA_video6.avi_0/4fb75d0bf2a425bafb61031dfb1ceebdc08d3a30c32539115e8112a8390cc921.jpg",
+     "sha256": "4fb75d0bf2a425bafb61031dfb1ceebdc08d3a30c32539115e8112a8390cc921",
+     "window": 15,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [],
+    "t_us": 162767000,
+    "key": "ABODA_video6.avi_0|eval|150000000|v3",
+    "window": 15,
+    "verdict": "OBJECT_LEFT",
+    "region": "V",
+    "reason": "An unattended bag is visible on the floor near the entryway at t1.",
+    "summary": "A bag is left unattended on the floor near an entrance while a person walks away.",
+    "sent_us": 160000000,
+    "response_us": 162767000,
+    "board": {
+     "path": "data/boards/ABODA_video6.avi_0/4fb75d0bf2a425bafb61031dfb1ceebdc08d3a30c32539115e8112a8390cc921.jpg",
+     "sha256": "4fb75d0bf2a425bafb61031dfb1ceebdc08d3a30c32539115e8112a8390cc921",
+     "window": 15,
+     "zoom": null
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   }
+  ]
+ },
+ "log": {
+  "calls": 16,
+  "attempts": 16,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 4
+ },
+ "budget_refusals": 0
+}

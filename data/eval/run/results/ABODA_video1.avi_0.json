@@ -1,0 +1,194 @@
+{
+ "id": "ABODA|video1.avi|0",
+ "incidents": [],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": [
+   {
+    "kind": "object_hint",
+    "cells": [
+     9,
+     8,
+     12,
+     13
+    ],
+    "t_us": 52762000,
+    "key": "ABODA_video1.avi_0|eval|40000000|v3",
+    "window": 4,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A backpack has been left unattended on the floor as the people walk away.",
+    "summary": "Two individuals interact in a hallway before leaving behind a backpack unattended on the floor.",
+    "sent_us": 50000000,
+    "response_us": 52762000,
+    "board": {
+     "path": "data/boards/ABODA_video1.avi_0/838eb09b123e8398b6177a5d0397ae478d6d9f5c232c6fd548d63dab498a811c.jpg",
+     "sha256": "838eb09b123e8398b6177a5d0397ae478d6d9f5c232c6fd548d63dab498a811c",
+     "window": 4,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     10,
+     5,
+     6,
+     9
+    ],
+    "t_us": 63413000,
+    "key": "ABODA_video1.avi_0|eval|50000000|v3",
+    "window": 5,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A backpack is left unattended on the floor while people walk past it.",
+    "summary": "A backpack is left unattended on the floor of a lobby while pedestrians walk past.",
+    "sent_us": 60000000,
+    "response_us": 63413000,
+    "board": {
+     "path": "data/boards/ABODA_video1.avi_0/d27fe11c7c48c4a206beab4f680b901eb2328a46d0a248bfd1e7e159de8d9784.jpg",
+     "sha256": "d27fe11c7c48c4a206beab4f680b901eb2328a46d0a248bfd1e7e159de8d9784",
+     "window": 5,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [],
+    "t_us": 63413000,
+    "key": "ABODA_video1.avi_0|eval|50000000|v3",
+    "window": 5,
+    "verdict": "OBJECT_LEFT",
+    "region": "V",
+    "reason": "An unattended backpack remains on the tiled floor of the lobby.",
+    "summary": "A backpack is left unattended on the floor of a lobby while pedestrians walk past.",
+    "sent_us": 60000000,
+    "response_us": 63413000,
+    "board": {
+     "path": "data/boards/ABODA_video1.avi_0/d27fe11c7c48c4a206beab4f680b901eb2328a46d0a248bfd1e7e159de8d9784.jpg",
+     "sha256": "d27fe11c7c48c4a206beab4f680b901eb2328a46d0a248bfd1e7e159de8d9784",
+     "window": 5,
+     "zoom": null
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     11,
+     10,
+     14,
+     15
+    ],
+    "t_us": 72466000,
+    "key": "ABODA_video1.avi_0|eval|60000000|v3",
+    "window": 6,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A dark bag is left unattended on the floor across the sequence.",
+    "summary": "A black bag sits unattended on the floor of an indoor corridor as people walk past.",
+    "sent_us": 70000000,
+    "response_us": 72466000,
+    "board": {
+     "path": "data/boards/ABODA_video1.avi_0/754650425bcee1168d83ace65a24826c682f84160feee23a93897da87797d8b3.jpg",
+     "sha256": "754650425bcee1168d83ace65a24826c682f84160feee23a93897da87797d8b3",
+     "window": 6,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [],
+    "t_us": 72466000,
+    "key": "ABODA_video1.avi_0|eval|60000000|v3",
+    "window": 6,
+    "verdict": "OBJECT_LEFT",
+    "region": "V",
+    "reason": "A black backpack/bag remains unattended on the floor in the hallway area across t1, t2, and t3.",
+    "summary": "A black bag sits unattended on the floor of an indoor corridor as people walk past.",
+    "sent_us": 70000000,
+    "response_us": 72466000,
+    "board": {
+     "path": "data/boards/ABODA_video1.avi_0/754650425bcee1168d83ace65a24826c682f84160feee23a93897da87797d8b3.jpg",
+     "sha256": "754650425bcee1168d83ace65a24826c682f84160feee23a93897da87797d8b3",
+     "window": 6,
+     "zoom": null
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     10,
+     9,
+     13,
+     14
+    ],
+    "t_us": 75653000,
+    "key": "ABODA_video1.avi_0|eval|70000000|v3",
+    "window": 7,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A black bag sits unattended on the floor while a person runs away.",
+    "summary": "A black bag is left unattended on the floor of a hallway while individuals run away.",
+    "sent_us": 73000000,
+    "response_us": 75653000,
+    "board": {
+     "path": "data/boards/ABODA_video1.avi_0/e4317ee46ad9de72a150639ac568300b593d6a1a2b218d631959e6531836c9a7.jpg",
+     "sha256": "e4317ee46ad9de72a150639ac568300b593d6a1a2b218d631959e6531836c9a7",
+     "window": 7,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [],
+    "t_us": 75653000,
+    "key": "ABODA_video1.avi_0|eval|70000000|v3",
+    "window": 7,
+    "verdict": "OBJECT_LEFT",
+    "region": "V",
+    "reason": "A black bag is left on the floor unattended in the indoor hallway as people exit.",
+    "summary": "A black bag is left unattended on the floor of a hallway while individuals run away.",
+    "sent_us": 73000000,
+    "response_us": 75653000,
+    "board": {
+     "path": "data/boards/ABODA_video1.avi_0/e4317ee46ad9de72a150639ac568300b593d6a1a2b218d631959e6531836c9a7.jpg",
+     "sha256": "e4317ee46ad9de72a150639ac568300b593d6a1a2b218d631959e6531836c9a7",
+     "window": 7,
+     "zoom": null
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   }
+  ]
+ },
+ "log": {
+  "calls": 8,
+  "attempts": 8,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 7
+ },
+ "budget_refusals": 0
+}
