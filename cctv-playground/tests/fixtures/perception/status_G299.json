@@ -1,0 +1,324 @@
+{
+ "degraded": [],
+ "technical": [],
+ "not_judged": [],
+ "not_shown": [
+  {
+   "window": 85,
+   "role": "person",
+   "cells": [
+    10,
+    11,
+    15
+   ],
+   "start_us": 850000000,
+   "end_us": 860000000,
+   "start_wall": null,
+   "end_wall": null
+  },
+  {
+   "window": 110,
+   "role": "person",
+   "cells": [
+    11,
+    14,
+    15
+   ],
+   "start_us": 1100000000,
+   "end_us": 1110000000,
+   "start_wall": null,
+   "end_wall": null
+  }
+ ],
+ "secondary": [
+  {
+   "kind": "object_hint",
+   "cells": [
+    5
+   ],
+   "t_us": 342597000,
+   "key": "G299|pilot|330000000|v3",
+   "window": 33,
+   "verdict": "OBJECT_LEFT",
+   "region": "Z2",
+   "reason": "A backpack is left unattended on the bleacher bench as the person walks away.",
+   "summary": "A person leaves a backpack on the bleacher seating area of a gymnasium and walks away.",
+   "sent_us": 340000000,
+   "response_us": 342597000,
+   "board": {
+    "path": "data/boards/G299/74c73cd75331003713105ca1de934b6ecaf923508305ad3a85a0d9856f6564f4.jpg",
+    "sha256": "74c73cd75331003713105ca1de934b6ecaf923508305ad3a85a0d9856f6564f4",
+    "window": 33,
+    "zoom": "Z2"
+   },
+   "t_wall": null,
+   "sent_wall": null,
+   "response_wall": null
+  },
+  {
+   "kind": "object_hint",
+   "cells": [
+    5
+   ],
+   "t_us": 674485000,
+   "key": "G299|pilot|660000000|v3",
+   "window": 66,
+   "verdict": "OBJECT_LEFT",
+   "region": "Z2",
+   "reason": "A bag remains unattended on the bleachers while a nearby person walks away across t1, t2, and t3.",
+   "summary": "An unattended bag is left sitting on the bleachers in a gymnasium while individuals walk past.",
+   "sent_us": 670000000,
+   "response_us": 674485000,
+   "board": {
+    "path": "data/boards/G299/e23ac4089d03b75fde692818e650b6076100f20d285b171d76a0e3d8713d662b.jpg",
+    "sha256": "e23ac4089d03b75fde692818e650b6076100f20d285b171d76a0e3d8713d662b",
+    "window": 66,
+    "zoom": "Z2"
+   },
+   "t_wall": null,
+   "sent_wall": null,
+   "response_wall": null
+  },
+  {
+   "kind": "object_hint",
+   "cells": [
+    9
+   ],
+   "t_us": 854135000,
+   "key": "G299|pilot|840000000|v3",
+   "window": 84,
+   "verdict": "OBJECT_LEFT",
+   "region": "Z2",
+   "reason": "A black bag is left unattended on the floor near a table across t1, t2, and t3.",
+   "summary": "People are walking around inside a gymnasium with tables set up, and a bag is left unattended on the floor near a table.",
+   "sent_us": 850000000,
+   "response_us": 854135000,
+   "board": {
+    "path": "data/boards/G299/c5eb127af6cd76228ca42a284749786413e9b6100390b7bf4dc91c92f98e6328.jpg",
+    "sha256": "c5eb127af6cd76228ca42a284749786413e9b6100390b7bf4dc91c92f98e6328",
+    "window": 84,
+    "zoom": "Z2"
+   },
+   "t_wall": null,
+   "sent_wall": null,
+   "response_wall": null
+  },
+  {
+   "kind": "object_hint",
+   "cells": [
+    9
+   ],
+   "t_us": 893723000,
+   "key": "G299|pilot|880000000|v3",
+   "window": 88,
+   "verdict": "OBJECT_LEFT",
+   "region": "Z1",
+   "reason": "A black bag is sitting unattended under the table while people walk away.",
+   "summary": "A black bag is left unattended on the floor under a table while people move around in a gymnasium.",
+   "sent_us": 890000000,
+   "response_us": 893723000,
+   "board": {
+    "path": "data/boards/G299/ffc48aced2074ce376674366b355b51549b4d4ec498f8f17fc297e400f48ffb4.jpg",
+    "sha256": "ffc48aced2074ce376674366b355b51549b4d4ec498f8f17fc297e400f48ffb4",
+    "window": 88,
+    "zoom": "Z1"
+   },
+   "t_wall": null,
+   "sent_wall": null,
+   "response_wall": null
+  },
+  {
+   "kind": "object_hint",
+   "cells": [
+    9
+   ],
+   "t_us": 963427000,
+   "key": "G299|pilot|950000000|v3",
+   "window": 95,
+   "verdict": "OBJECT_LEFT",
+   "region": "Z1",
+   "reason": "A black bag sits unattended under a table while people move away.",
+   "summary": "A black bag is left unattended under a table in the indoor hall area across time.",
+   "sent_us": 960000000,
+   "response_us": 963427000,
+   "board": {
+    "path": "data/boards/G299/33a6de6357df12e23b5d67c7f0c8db783ad4d2fca5666f01be931a35dded1dce.jpg",
+    "sha256": "33a6de6357df12e23b5d67c7f0c8db783ad4d2fca5666f01be931a35dded1dce",
+    "window": 95,
+    "zoom": "Z1"
+   },
+   "t_wall": null,
+   "sent_wall": null,
+   "response_wall": null
+  },
+  {
+   "kind": "object_hint",
+   "cells": [
+    9
+   ],
+   "t_us": 983465000,
+   "key": "G299|pilot|970000000|v3",
+   "window": 97,
+   "verdict": "OBJECT_LEFT",
+   "region": "Z2",
+   "reason": "A black bag has been left unattended on the floor near the tables across all time steps.",
+   "summary": "A black bag remains unattended on the floor of a gymnasium near foldable tables while people walk around.",
+   "sent_us": 980000000,
+   "response_us": 983465000,
+   "board": {
+    "path": "data/boards/G299/d6ac9dc78bec2bcc5e97aaae6c2a4992854328059420f471f67e4ffc6b2ebc7a.jpg",
+    "sha256": "d6ac9dc78bec2bcc5e97aaae6c2a4992854328059420f471f67e4ffc6b2ebc7a",
+    "window": 97,
+    "zoom": "Z2"
+   },
+   "t_wall": null,
+   "sent_wall": null,
+   "response_wall": null
+  },
+  {
+   "kind": "object_hint",
+   "cells": [
+    9
+   ],
+   "t_us": 1005285000,
+   "key": "G299|pilot|990000000|v3",
+   "window": 99,
+   "verdict": "OBJECT_LEFT",
+   "region": "Z1",
+   "reason": "A black bag is left unattended on the floor under/near the table as the man walks away.",
+   "summary": "A man walks across a gymnasium floor, leaving a black bag unattended near a table setup.",
+   "sent_us": 1000000000,
+   "response_us": 1005285000,
+   "board": {
+    "path": "data/boards/G299/595cf6933c4e4b4285c330557814d8237b48f0c20d72ae48c1b6539a911a581f.jpg",
+    "sha256": "595cf6933c4e4b4285c330557814d8237b48f0c20d72ae48c1b6539a911a581f",
+    "window": 99,
+    "zoom": "Z1"
+   },
+   "t_wall": null,
+   "sent_wall": null,
+   "response_wall": null
+  },
+  {
+   "kind": "object_hint",
+   "cells": [
+    9
+   ],
+   "t_us": 1043369000,
+   "key": "G299|pilot|1030000000|v3",
+   "window": 103,
+   "verdict": "OBJECT_LEFT",
+   "region": "Z3",
+   "reason": "A black bag is left unattended on the floor under a folding table.",
+   "summary": "In an indoor gym venue with people moving about, an unattended bag is left on the floor near a table.",
+   "sent_us": 1040000000,
+   "response_us": 1043369000,
+   "board": {
+    "path": "data/boards/G299/e11146dc8fe36b702c0584d64fdb27d184ca0a4bcc2c818d60a3648eac9b46ab.jpg",
+    "sha256": "e11146dc8fe36b702c0584d64fdb27d184ca0a4bcc2c818d60a3648eac9b46ab",
+    "window": 103,
+    "zoom": "Z3"
+   },
+   "t_wall": null,
+   "sent_wall": null,
+   "response_wall": null
+  },
+  {
+   "kind": "object_hint",
+   "cells": [
+    2,
+    6
+   ],
+   "t_us": 1115341000,
+   "key": "G299|pilot|1100000000|v3",
+   "window": 110,
+   "verdict": "OBJECT_LEFT",
+   "region": "Z2",
+   "reason": "A black bag sits unattended on the top row of bleachers across all three timeframes.",
+   "summary": "An indoor basketball gymnasium with people walking, standing, and conversing, where an unattended bag is left on the bleachers.",
+   "sent_us": 1110000000,
+   "response_us": 1115341000,
+   "board": {
+    "path": "data/boards/G299/3c0b590cc4d845899d06643e5b2ce81c0206779797fb2051eaf97060140b5c4a.jpg",
+    "sha256": "3c0b590cc4d845899d06643e5b2ce81c0206779797fb2051eaf97060140b5c4a",
+    "window": 110,
+    "zoom": "Z2"
+   },
+   "t_wall": null,
+   "sent_wall": null,
+   "response_wall": null
+  },
+  {
+   "kind": "object_hint",
+   "cells": [
+    9
+   ],
+   "t_us": 1122647000,
+   "key": "G299|pilot|1110000000|v3",
+   "window": 111,
+   "verdict": "OBJECT_LEFT",
+   "region": "Z3",
+   "reason": "A black bag is sitting unattended under/near a table across t1, t2, and t3.",
+   "summary": "People walk across a gymnasium floor while an unattended black bag sits on the ground near tables.",
+   "sent_us": 1120000000,
+   "response_us": 1122647000,
+   "board": {
+    "path": "data/boards/G299/09b0c709ae1b844664fedf06a828596a317eae3d23af1bbf1d1d9dfc6264002b.jpg",
+    "sha256": "09b0c709ae1b844664fedf06a828596a317eae3d23af1bbf1d1d9dfc6264002b",
+    "window": 111,
+    "zoom": "Z3"
+   },
+   "t_wall": null,
+   "sent_wall": null,
+   "response_wall": null
+  },
+  {
+   "kind": "object_hint",
+   "cells": [
+    9
+   ],
+   "t_us": 1132458000,
+   "key": "G299|pilot|1120000000|v3",
+   "window": 112,
+   "verdict": "OBJECT_LEFT",
+   "region": "Z1",
+   "reason": "A black bag sits unattended on the gym floor.",
+   "summary": "People walk around an indoor gymnasium while a bag remains unattended on the floor.",
+   "sent_us": 1130000000,
+   "response_us": 1132458000,
+   "board": {
+    "path": "data/boards/G299/a2042e570d641c8a5aa6abd4c5569f24d24ccd5bdf168590c3ba548b2836fbe3.jpg",
+    "sha256": "a2042e570d641c8a5aa6abd4c5569f24d24ccd5bdf168590c3ba548b2836fbe3",
+    "window": 112,
+    "zoom": "Z1"
+   },
+   "t_wall": null,
+   "sent_wall": null,
+   "response_wall": null
+  },
+  {
+   "kind": "object_hint",
+   "cells": [
+    9
+   ],
+   "t_us": 1143184000,
+   "key": "G299|pilot|1130000000|v3",
+   "window": 113,
+   "verdict": "OBJECT_LEFT",
+   "region": "Z1",
+   "reason": "A black bag is left unattended on the floor under the table in Z1.",
+   "summary": "A black bag has been left unattended on the floor near the tables while people walk through the area.",
+   "sent_us": 1140000000,
+   "response_us": 1143184000,
+   "board": {
+    "path": "data/boards/G299/75873e0b85ab9a45ee1d165f4998a02da17fe5a8cb33ce6d549a184665c46f62.jpg",
+    "sha256": "75873e0b85ab9a45ee1d165f4998a02da17fe5a8cb33ce6d549a184665c46f62",
+    "window": 113,
+    "zoom": "Z1"
+   },
+   "t_wall": null,
+   "sent_wall": null,
+   "response_wall": null
+  }
+ ]
+}

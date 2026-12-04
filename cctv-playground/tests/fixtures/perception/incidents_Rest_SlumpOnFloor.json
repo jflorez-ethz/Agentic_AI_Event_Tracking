@@ -1,0 +1,140 @@
+[
+ {
+  "id": "Rest_SlumpOnFloor-0001",
+  "cls": "person_down",
+  "camera": "Rest_SlumpOnFloor",
+  "cells": [
+   1,
+   2,
+   5,
+   6
+  ],
+  "opened_us": 20000000,
+  "last_end_us": 30000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 2,
+    "rule": "model",
+    "start_us": 20000000,
+    "end_us": 30000000,
+    "cells": [
+     6,
+     1,
+     2,
+     5
+    ],
+    "source": "model",
+    "clock": {
+     "window_end_us": 30000000,
+     "local_decision_us": 30000000,
+     "sent_us": 30000000,
+     "response_us": 33607000,
+     "incident_us": 33607000
+    },
+    "key": "Rest_SlumpOnFloor|pilot|20000000|v3",
+    "board": {
+     "path": "data/boards/Rest_SlumpOnFloor/7891ab71aa2709e58f7e187feac8ca1093f69d9fa62e066467754b069f1f608c.jpg",
+     "sha256": "7891ab71aa2709e58f7e187feac8ca1093f69d9fa62e066467754b069f1f608c",
+     "window": 2,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "finding": {
+      "reason": "A person is lying on the floor in the courtyard at timestamp t3.",
+      "region": "Z1",
+      "verdict": "PERSON_DOWN"
+     }
+    }
+   }
+  ],
+  "pre_alert_at_us": null,
+  "verification": null,
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   1,
+   2,
+   5,
+   6
+  ],
+  "full_frame": false,
+  "source": "model",
+  "follows": null,
+  "clock": {
+   "window_end_us": 30000000,
+   "local_decision_us": 30000000,
+   "sent_us": 30000000,
+   "response_us": 33607000,
+   "incident_us": 33607000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "alert",
+    "at_us": 33607000,
+    "key": "Rest_SlumpOnFloor|pilot|20000000|v3",
+    "at_wall": null
+   }
+  ],
+  "answers": [
+   {
+    "key": "Rest_SlumpOnFloor|pilot|20000000|v3",
+    "window": 2,
+    "verdict": "PERSON_DOWN",
+    "region": "Z1",
+    "reason": "A person is lying on the floor in the courtyard at timestamp t3.",
+    "summary": "A person walking through an atrium collapses and lies on the ground.",
+    "sent_us": 30000000,
+    "response_us": 33607000,
+    "board": {
+     "path": "data/boards/Rest_SlumpOnFloor/7891ab71aa2709e58f7e187feac8ca1093f69d9fa62e066467754b069f1f608c.jpg",
+     "sha256": "7891ab71aa2709e58f7e187feac8ca1093f69d9fa62e066467754b069f1f608c",
+     "window": 2,
+     "zoom": "Z1"
+    },
+    "response_wall": null
+   }
+  ],
+  "board": {
+   "path": "data/boards/Rest_SlumpOnFloor/7891ab71aa2709e58f7e187feac8ca1093f69d9fa62e066467754b069f1f608c.jpg",
+   "sha256": "7891ab71aa2709e58f7e187feac8ca1093f69d9fa62e066467754b069f1f608c",
+   "window": 2,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 60,
+  "cls_label": "Personne au sol",
+  "frame_size": [
+   384,
+   288
+  ],
+  "anchor_box_px": [
+   96,
+   0,
+   288,
+   144
+  ],
+  "object": null,
+  "opened_wall": null,
+  "pre_alert_at_wall": null,
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": null,
+   "local_decision_wall": null,
+   "sent_wall": null,
+   "response_wall": null,
+   "incident_wall": null,
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ }
+]
