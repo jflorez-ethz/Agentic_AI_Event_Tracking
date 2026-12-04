@@ -337,3 +337,57 @@ Inputs the design implies but does not spell out. Each has its test in the task 
 
 1. One agent run with the rules, about $0.05.
 2. One scripted assistant conversation on a rule file with no rules, about $0.02.
+
+---
+
+## As built (4 December 2026)
+
+Every task above was built in the order given, one commit each. This section lists the decisions taken while building and the points where the result differs from the plan. It is the record; the tasks above are the plan as written before the build.
+
+### Decisions taken while building
+
+28. **YAML surprises are read as the person meant.** Unquoted, YAML reads `status: off` as false: it is stored as `off`. The rule file is read with a loader that keeps an unquoted `13:00` as the text `13:00` (plain YAML would read it as the number 780). A bare number such as `800` is never a time. A saved file quotes both.
+29. **A third lock, in the routes.** `routes.handle` does not trust the rules object it is given. It explains only a closed-zone alert on the agent-first route, it takes only a fixed list of fields from what the rule code answers (never a verdict, a reason or a state), and it applies the priority floor again. So the locks are in three places: the file check, `SiteRules.decide`, and the routes. A test switches each of the last two off in turn and shows the safety tests then fail.
+30. **`may_be_explained` at run time** needs all three: a closed-zone kind, the agent-first route, and not an object hint. A kind that perception adds later is treated as urgent: never explained, floor high.
+31. **A dismissal with no rule involved** still records `explained_by: agent` on the stored alert when rules are on. When rules are off the store is untouched and the run log works it out from the verdict.
+32. **Audit log.** A run with rules starts with one `site_rules` entry (the file, its SHA-256, the ids of the active rules). The verdict entry of an alert explained by a rule has `run_file: null` and no model or cost, because no agent call was made. A rule error is one `rule_error` entry.
+33. **`rule_errors` in the result.** `evaluate.run_perception` adds `rule_errors` to its result only when rules are on, so the result keeps its shape without them.
+34. **The tester takes a stored candidate back to what perception delivered.** A run made with rules may have stored a candidate with a shown-first route or a rule's question. The tester restores its own route and drops the question before it tests.
+35. **`--rule` tests a rule whatever its status**, also one that is off.
+36. **A wish is saved at once.** It is not a rule and changes no alert, so nobody is asked. A wish that mentions a personal trait is refused.
+37. **A rule file that does not exist yet.** The assistant starts with no rules and creates the file at the first save.
+38. **The person's choice.** The program asks "Save as draft, activate, or drop?" until the answer is one of the three. The end of input counts as drop. The rule is checked again at the moment it is saved.
+39. **A failed model turn** saves nothing and drops the proposals of that turn.
+40. **The form** asks the same questions in the same order for a kind of rule: 12 for `always_alert`, 13 for the others.
+41. **The check of a perception run folder** also reports an answer that cannot be timed (no `response_us` and no piece with its key) and an object hint with no call. The adapter would lose the first and stop on the second.
+42. **`scripts/check_perception_run.py --fields`** prints the table of the doc, and `--index` also checks the folder names.
+43. **The terminal review names the rule.** `review.py --closed` lists an explained alert with the other closed alerts, so a person can confirm or reopen it today. Its line now says "Rule R-001: explained, no agent call" where it said "Agent: dismiss". Alerts without a rule print as before.
+
+### After the code review
+
+A fresh reviewer went through the whole branch. It found no rule file that could explain a fall, a fight, an object or a hint, and confirmed that a replay without rules is unchanged. It found twelve other points. Ten were fixed, each with a test that failed first. Decisions taken on the way:
+
+44. **A priority rule only raises an urgent alert.** The design's floors allow `priority: medium` for an unattended object. The rule that does not bend says no rule may lower one. A medium rule lowered an object that the agent had rated high. The stricter reading was taken: for a fall, a fight, an unattended object or a kind this code does not know, a priority rule gives the highest of its own priority, the floor and what the alert already has. A closed-zone alert can still be set lower. The lock is in `SiteRules.finish` and again in the routes.
+45. **Rule code only gets copies.** The routes read the candidate's kind and route once, before any rule code runs, and hand the rule code copies of the candidate and of the fields. So buggy rule code that edits what it was handed cannot move a lock. A mark that cannot be stored is dropped with a note, and a failing error listener never loses the alert.
+46. **An error after the decision never explains either.** When the rule code fails while an explained alert is being built, the alert goes to the agent.
+47. **Nothing is written while the model talks.** A noted wish waits, like a proposed rule, until the model's turn is over. In a conversation the program asks the person "Note this wish?". In a scripted run it is noted, as drafts are saved.
+48. **A save adds to the file as it is on disk.** The rule file is read again at each save and the new rule or wish is added to that. What a person changed in the file while the conversation was open is kept, so a rule never returns to a status it had before. If the id was taken in the meantime, the rule gets the next one. A file that can no longer be read is left alone, and the program says so.
+49. **Free texts are one line of plain text.** A name, words, a question, an instruction or a wish with a line break or a control character is refused. The model's own text is printed without terminal codes. So a model cannot draw a false screen in front of the person who approves.
+50. **The site's own names are not screened.** An area called "Children's ward" or a door called "Wheelchair ramp" can be named in a rule. The same words outside the place name are still refused.
+51. **The tester on a run that was itself made with rules.** A row that a rule explained there has no agent verdict. When the tested rules do not explain it, it is counted on its own line, "to the agent, not recorded", with a warning. A row that an always_alert rule showed is counted as the agent decided then.
+52. **`describe` says only what happens today.** It no longer says an explained alert "stays in the queue": today's screen lists it with the alerts closed by the agent, with the rule in its reason. The design leaves the new screen to a later slice.
+
+Two small points were left as they are:
+
+- `rule+agent` is recorded when the agent dismissed after any successful video check, as the design says. The code cannot read whether the video answered yes.
+- A rule file with no `site:` line is accepted on any site (decision 6 refuses only a wrong name).
+
+### Where the result differs from the plan
+
+- **Test names and counts.** Some tests were split or renamed while writing them, and more were added than the plan lists. The suite went from 427 to its final count in the README.
+- **Integration task 1.** The plan's `test_run_log_joins_with_dev_01` became `test_every_row_joins_with_the_hand_off_files`, on the snapshot test site, because the demo site's videos are not in git. A second test checks that every microsecond time agrees with its wall-clock string.
+- **Rules task 3.** `decide` leaves a locked `explain` rule out of `matched` as well, so the record never says a rule matched an alert it was not allowed to touch.
+- **Rules task 5.** Printing: `evaluate.py` prints a "Site rules" block after the cards, only when rules are on. The three summary counts are printed in both modes, because the summary holds them in both modes.
+- **Rules task 6.** The module does load OpenCV through the site context (an import, no file is opened). The test proves "no video" by running on a site whose video files do not exist, and "no model" by checking that no model library is loaded.
+- **Rules task 8** was split in two commits: the fixes from the code review, then the README and these notes.
+- **Nothing in the design was left out.**

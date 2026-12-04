@@ -72,6 +72,10 @@ python evaluate.py --index site_real/index.json --detector perception --percepti
 # a new perception run: needs the perception branch next to this repo, its own environment and a Gemini key
 <perception python> scripts/run_perception.py --run <name>          # free: what would be sent, and the largest cost
 <perception python> scripts/run_perception.py --run <name> --send   # paid: asks for the word "send"
+#   a paid run is refused unless the perception code is the frozen tag v1-gel; --frozen-tag TAG names another one
+
+# does a perception run folder hold every field this layer reads? free; the list is docs/perception-fields.md
+python scripts/check_perception_run.py perception_runs/dev-01
 
 # never-seen footage: needs data/eval/run of the perception branch; the videos only for the agent run
 python scripts/never_seen.py import <eval run folder> never_seen/all
@@ -80,6 +84,66 @@ python scripts/never_seen.py import <eval run folder> never_seen/objects --video
 python evaluate.py --index never_seen/objects/index.json --detector perception \
     --perception-run never_seen/objects/run --triage agent                                                        # paid, about $0.70
 ```
+
+**The run log.** An agent run keeps `run_log.jsonl`, one line per card. Since 4 December each card and follow-up row also carries:
+
+- `perception_alert_ids`: the perception chain's own ids, as written in `incidents.json`. A card made from object hints has none and carries `perception_hint_keys`.
+- The video time in microseconds next to each wall-clock time: `perception_time_us`, `guard_visible_us`, and `at_us`, `visible_us`, `spans_us` in `shown`. With the ids, the run log can be joined with the perception registry.
+- `explained_by` (`agent`, `rule`, `rule+agent`, or nothing) and `rule_id`: who explained a dismissed alert, and by which site rule.
+- The summary gains `explained_by_rule`, `explained_by_agent` and `agent_calls_saved`.
+
+These fields are written with and without site rules. Run logs made before 4 December do not have them, and are still scored.
+
+## Site rules (4 Dec 2026)
+
+A site manager knows what is normal on the site. Site rules let them say it, and show what a rule would do before it is switched on. Design: [docs/design/2026-12-04-site-rules-design.md](docs/design/2026-12-04-site-rules-design.md).
+
+- One YAML file per site: `site_rules.real.yaml` for the demo site.
+- A rule is about a place, a time and records that code can check: a roster entry, a granted badge, perception's person check, and an optional yes/no question about the video. It is never about who a person is.
+- A rule does one of four things: explain a closed-zone alert, always send an alert to the guard, set a priority, or add words for the guard.
+- An explained alert is not hidden. It is stored with the rule and the record cited, and a person can confirm or reopen it (`review.py --closed`).
+- Code checks every rule when the file is loaded and when a rule is proposed, and again where a rule is applied. A fall, a fight and an unattended object can never be explained or lowered, by a rule or by a model.
+- A model can only write drafts. Only a person makes a rule active.
+- An error in the rule code never explains an alert: the alert goes on to the agent.
+- Nothing changes without `--site-rules`: no rule code runs, and the results of the frozen tag `agent-v1` stay valid.
+
+```
+# 1. test the rules on a recorded run: free, no model call, no video
+python rules_test.py --rules site_rules.real.yaml --run runs/triage/<run> --index site_real/index.json
+python rules_test.py ... --rule R-001          # one rule alone
+python rules_test.py ... --with-labels         # development sites only: compare with the labelled events
+
+# 2. write rules with the assistant, starting from what the cameras recorded
+python rules_assistant.py --rules site_rules.real.yaml --run runs/triage/<run> \
+    --index site_real/index.json --site-profile site_profile.real.yaml       # paid, about $0.01 a conversation
+python rules_assistant.py ... --form                                         # one rule, field by field, no model, free
+
+# 3. run with the rules
+python evaluate.py --index site_real/index.json --detector perception --perception-run perception_runs/dev-01 \
+    --site-rules site_rules.real.yaml                                         # free, stand-in triage
+python evaluate.py --index site_real/index.json --detector perception --perception-run perception_runs/dev-01 \
+    --triage agent --site-profile site_profile.real.yaml --site-rules site_rules.real.yaml   # paid, about $0.05
+```
+
+What the free checks show on the development site:
+
+- The starter rule for the hall (R-001: the roster lists the hall at that time) matches the 3 hall alerts of the recorded agent run. The agent had explained all 3 by itself, so the rule would save those 3 agent calls.
+- The two other starter rules match no alert of that run. The lobby and the waiting area have no closed zone, and the guard's arrival reached that run as an update, not as an alert.
+- A replay with the rules and the stand-in triage explains the same 3 alerts with no agent call. Every other verdict is as without the rules.
+- The agent run with the rules and the assistant on a real model are paid. They have not been run yet.
+
+Limits:
+
+- The screen for personal traits is a word list. It misses paraphrases. A person approves every rule.
+- A rule with a video question depends on the video model. That model tells a vehicle from a person, sometimes its type and colour, and cannot read plates.
+- Tested on the development site only, where the hall records were corrected the same day.
+- Roster areas are free text. If the roster spells an area another way, the rule matches nothing and says nothing at run time. The tester's "matches no alert" warning is the safeguard.
+- A broad opening-hours rule explains real intrusions during those hours. That is what opening hours mean. The alert is kept, marked as explained, and a person can reopen it.
+- A rule with a video question is credited when the agent dismisses after a video check. The code cannot read whether the video answered yes: that rests on the agent.
+- Rules are not applied to later movement on a card that is already open.
+- There is no screen for rules yet. Today's screen lists an explained alert with the alerts closed by the agent, with the rule in its reason.
+- The tester replays the alerts the recorded run triaged. It does not replay linking, so it cannot show a card that a rule would open or close.
+- The assistant and the form rewrite the rule file when they save. Comment lines at the top are kept; comments further down are lost.
 
 ## Earlier setup, with the stand-in detector (22 Nov 2026)
 
@@ -186,7 +250,7 @@ Python 3.14 or later and ffmpeg. The clips aren't in the repo (too large); their
 
 ```
 pip install -r requirements.txt -r requirements-agent.txt
-pytest -q                                          # 427 tests, no API key needed
+pytest -q                                          # 723 tests, no API key needed
 python scripts/make_real_site.py                   # needs the clips under clips/
 python scripts/build_site.py site.real.yaml --out site_real
 python evaluate.py --triage agent --index site_real/index.json   # paid, about $0.20; ANTHROPIC_API_KEY in .env
@@ -200,5 +264,6 @@ python report.py --run latest --alert CAM-05-1     # paid, $0.01 or less
 - `agentlab/`: video check, triage agent, review, reports, scoring, cost log
 - `scripts/`: site and test-clip builders, model comparison
 - `context/`: badge logs, rosters, procedures
+- `site_rules.real.yaml`, `rules_test.py`, `rules_assistant.py`: the demo site's rules, their tester and their assistant
 - `results/`: test results
 - `docs/`: kit reference, designs, plans, the demo guide
