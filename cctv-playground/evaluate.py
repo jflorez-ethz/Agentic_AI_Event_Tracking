@@ -169,7 +169,7 @@ def run_perception(index: str, perception_run: str | Path, triage_fn=None, keep_
                 audit.append(keep_dir, audit.verdict_entry(alert, site.name, (stats or {}).get(cid),
                                                            getattr(triage_fn, "model_id", None)))
 
-    rows = run_log.card_rows(store.all(), stats)
+    rows = run_log.card_rows(store.all(), stats, join=detector.join_index())
     result = run_log.score(rows, site.labels)
     summary = result["summary"]
     summary["perception_cost_usd"] = round(detector.cost_usd, 6)

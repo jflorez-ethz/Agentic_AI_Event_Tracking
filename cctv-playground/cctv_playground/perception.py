@@ -262,6 +262,7 @@ class PerceptionDetector:
         self.cost_usd = 0.0
         self.cameras: list[str] = []  # the site cameras that have a folder in this run
         self._items: list[tuple] = []  # (due, camera, perception id, n, item id, item)
+        self._join: dict[str, dict] = {}  # item id -> exact video times and the chain's own ids (join_index)
         known = {c.id for c in site.cameras}
         for cam_dir in sorted(p for p in self.run_dir.iterdir() if p.is_dir()):
             if cam_dir.name not in known:
@@ -320,6 +321,9 @@ class PerceptionDetector:
                         "perception": hint_field(pid, d["hints"], origin, cam_dir)}
                 if d["n"] > 1:
                     item["follow_up_of"] = first_id
+            shown = d["hints"] if d["type"] == "update" else sorted(d["hints"], key=lambda h: h["start_us"])
+            self._join[item_id] = {"at_us": d["at_us"], "pieces_us": [[h["start_us"], h["end_us"]] for h in shown],
+                                   "alert_id": None, "hint_keys": [h["key"] for h in d["hints"]]}
             self._items.append((due, camera.id, pid, d["n"], item_id, item))
 
     def _add_incident(self, camera, cam_dir: Path, origin: datetime, inc: dict) -> None:
@@ -336,6 +340,7 @@ class PerceptionDetector:
                                                     "summary": neutral(a["summary"]) if a.get("summary") else None}
                                                    for a in d["answers"]],
                                        "verification": d["label"]}}
+                pieces = d["evidence"]
             else:
                 item_id = first_id if d["n"] == 1 else f"{first_id}#{d['n']}"
                 pieces = d["evidence"]
@@ -351,7 +356,17 @@ class PerceptionDetector:
                         "detected_at": due.isoformat(timespec="seconds"), "perception": field}
                 if d["n"] > 1:
                     item["follow_up_of"] = first_id
+            self._join[item_id] = {"at_us": d["at_us"], "pieces_us": [[e["start_us"], e["end_us"]] for e in pieces],
+                                   "alert_id": inc["id"], "hint_keys": []}
             self._items.append((due, camera.id, inc["id"], d["n"], item_id, item))
+
+    def join_index(self) -> dict[str, dict]:
+        """What joins the run log with the perception registry, per delivery (candidate id or update id):
+        {"at_us": the delivery's exact video time, "pieces_us": its pieces as [start_us, end_us], in the order of
+        the delivery's `pieces`, "alert_id": the incident id as written in incidents.json (None for a hint),
+        "hint_keys": the keys of its hints in status.json}. A copy: the candidates themselves are unchanged,
+        and their wall-clock strings stay cut to the second."""
+        return json.loads(json.dumps(self._join))
 
     def due_times(self) -> list[datetime]:
         return sorted({due for due, *_ in self._items})

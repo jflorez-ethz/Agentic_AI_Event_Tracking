@@ -12,6 +12,13 @@ attached alert, update and follow-up as it was delivered. Never the final span f
   shown, but nobody decided on it, so it is counted apart from right and wrong (correct is None).
 
 run_log.jsonl has one line per card, and score() recomputes every KPI from those lines and the labels.
+
+Joining with the perception registry (site rules design, section 9): each card and follow-up row carries the
+perception chain's incident ids as written (`perception_alert_ids`; a hint card has none and carries the keys of
+its hints in `perception_hint_keys`), and next to each wall-clock time the video time in microseconds
+(`perception_time_us`, `guard_visible_us`, and `at_us`, `visible_us`, `spans_us` in `shown`). The wall-clock
+strings are cut to the second, so the exact times come from the adapter (PerceptionDetector.join_index());
+without it they are None.
 """
 from __future__ import annotations
 
@@ -19,7 +26,7 @@ import json
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from cctv_playground.perception import URGENT, is_hint_id
+from cctv_playground.perception import URGENT, is_hint, is_hint_id
 
 TOLERANCE_S = 10
 # Label type -> the card kinds that find it. Perception has no vehicle class: zone kinds find both.
@@ -54,27 +61,43 @@ def _reached(alert: dict, by_id: dict) -> bool:
     return alert["verdict"] == "linked" and by_id.get(alert.get("linked_to"), {}).get("verdict") == "escalate"
 
 
-def _triaged(alert: dict, by_id: dict, stats: dict | None) -> dict:
+def _alert_ids(candidates: list[dict]) -> list[str]:
+    """The perception chain's incident ids, as written in incidents.json. A hint has none."""
+    return list(dict.fromkeys(c["perception"]["id"] for c in candidates
+                              if (c.get("perception") or {}).get("id") and not is_hint(c)))
+
+
+def _hint_keys(entries: list[dict]) -> list[str]:
+    return list(dict.fromkeys(key for e in entries for key in e.get("hint_keys") or []))
+
+
+def _triaged(alert: dict, by_id: dict, stats: dict | None, join: dict | None = None) -> dict:
     """One triaged row (a card's release or a follow-up) with the time the guard could see it."""
     cid = alert["candidate"]["candidate_id"]
     s = (stats or {}).get(cid) or {}
+    j = (join or {}).get(cid) or {}
     released = _t(alert["candidate"]["detected_at"])
-    visible = None
+    visible, visible_us = None, None
     if _route(alert) == "shown_first":
-        visible = released
+        visible, visible_us = released, j.get("at_us")
     elif _reached(alert, by_id):
         visible = released + timedelta(seconds=s.get("seconds") or 0)
+        visible_us = j["at_us"] + round((s.get("seconds") or 0) * 1_000_000) if j.get("at_us") is not None else None
     return {
         "alert": alert["id"], "candidate_id": cid, "perception_time": alert["candidate"]["detected_at"],
         "guard_visible": _iso(visible), "agent_s": s.get("seconds"), "verdict": alert["verdict"],
         "priority": alert["priority"], "dismissed_by": "agent" if alert["verdict"] == "dismiss" else None,
         "reason": alert.get("reason"), "tools": [step["tool"] for step in alert.get("trace") or []],
         "cost_usd": s.get("cost_usd") if stats is not None else None,
+        "perception_alert_ids": _alert_ids([alert["candidate"]]), "perception_hint_keys": _hint_keys([j]),
+        "perception_time_us": j.get("at_us"), "guard_visible_us": visible_us,
     }
 
 
-def card_rows(alerts: list[dict], stats: dict | None) -> list[dict]:
-    """One row per card (an alert that is not a follow-up), from AlertStore.all()."""
+def card_rows(alerts: list[dict], stats: dict | None, join: dict | None = None) -> list[dict]:
+    """One row per card (an alert that is not a follow-up), from AlertStore.all().
+    join: PerceptionDetector.join_index(), for the exact video times and the hint keys (None: they stay empty)."""
+    join = join or {}
     by_id = {a["id"]: a for a in alerts}
     follow_ups: dict[str, list[dict]] = {}
     for a in alerts:
@@ -84,28 +107,40 @@ def card_rows(alerts: list[dict], stats: dict | None) -> list[dict]:
     for card in alerts:
         if card.get("follows"):
             continue
-        own = _triaged(card, by_id, stats)
-        follows = [_triaged(a, by_id, stats) for a in follow_ups.get(card["id"], [])]
+        own = _triaged(card, by_id, stats, join)
+        follows = [_triaged(a, by_id, stats, join) for a in follow_ups.get(card["id"], [])]
         triaged = [(own, card["candidate"])] + list(zip(follows, (a["candidate"] for a in follow_ups.get(card["id"], []))))
 
-        def latest_visible(u: datetime) -> tuple[datetime | None, str]:
-            """The visible time and verdict of the card's latest triaged row released at or before u."""
+        def latest_row(u: datetime) -> dict:
+            """The card's latest triaged row released at or before u (its visible time and verdict count)."""
             before = [r for r, _ in triaged if _t(r["perception_time"]) <= u]
-            last = max(before, key=lambda r: _t(r["perception_time"])) if before else own
-            return (_t(last["guard_visible"]) if last["guard_visible"] else None), last["verdict"]
+            return max(before, key=lambda r: _t(r["perception_time"])) if before else own
 
+        def pieces_us(item_id: str | None) -> list | None:
+            return (join.get(item_id) or {}).get("pieces_us")
+
+        own_id = card["candidate"]["candidate_id"]
         shown = [{"row": "release", "at": own["perception_time"], "visible": own["guard_visible"],
-                  "verdict": own["verdict"], "spans": card["candidate"].get("perception", {}).get("pieces", [])}]
-        later = [("attach", c["detected_at"], c.get("perception", {}).get("pieces", [])) for c in card.get("attached", [])]
-        later += [("update", u.get("at") or u["site_time"], u.get("perception", {}).get("pieces", []))
+                  "verdict": own["verdict"], "spans": card["candidate"].get("perception", {}).get("pieces", []),
+                  "at_us": own["perception_time_us"], "visible_us": own["guard_visible_us"],
+                  "spans_us": pieces_us(own_id)}]
+        later = [("attach", c["detected_at"], c.get("perception", {}).get("pieces", []), c["candidate_id"])
+                 for c in card.get("attached", [])]
+        later += [("update", u.get("at") or u["site_time"], u.get("perception", {}).get("pieces", []), u.get("update_id"))
                   for u in card.get("updates", [])]
-        for row, at, pieces in later:
-            v, verdict = latest_visible(_t(at))
-            shown.append({"row": row, "at": at, "visible": _iso(max(_t(at), v)) if v else None, "verdict": verdict,
-                          "spans": pieces})
+        for row, at, pieces, item_id in later:
+            last = latest_row(_t(at))
+            v = _t(last["guard_visible"]) if last["guard_visible"] else None
+            at_us, v_us = (join.get(item_id) or {}).get("at_us"), last["guard_visible_us"]
+            shown.append({"row": row, "at": at, "visible": _iso(max(_t(at), v)) if v else None,
+                          "verdict": last["verdict"], "spans": pieces, "at_us": at_us,
+                          "visible_us": max(at_us, v_us) if v and at_us is not None and v_us is not None else None,
+                          "spans_us": pieces_us(item_id)})
         for f, c in triaged[1:]:
             shown.append({"row": "follow_up", "at": f["perception_time"], "visible": f["guard_visible"],
-                          "verdict": f["verdict"], "spans": c.get("perception", {}).get("pieces", [])})
+                          "verdict": f["verdict"], "spans": c.get("perception", {}).get("pieces", []),
+                          "at_us": f["perception_time_us"], "visible_us": f["guard_visible_us"],
+                          "spans_us": pieces_us(c["candidate_id"])})
         shown.sort(key=lambda s: _t(s["at"]))  # stable: the release stays first
 
         candidates = [card["candidate"], *card.get("attached", []), *(a["candidate"] for a in follow_ups.get(card["id"], []))]
@@ -120,6 +155,10 @@ def card_rows(alerts: list[dict], stats: dict | None) -> list[dict]:
             "dismissed_by": own["dismissed_by"], "reason": own["reason"], "tools": own["tools"],
             "cost_usd": round(sum(costs), 6) if stats is not None else None,
             "follow_ups": follows, "shown": shown, "matched_labels": [],
+            "perception_alert_ids": _alert_ids([card["candidate"], *card.get("attached", [])]),
+            "perception_hint_keys": _hint_keys([join.get(own_id) or {}] + [join.get(u.get("update_id")) or {}
+                                                                          for u in card.get("updates", [])]),
+            "perception_time_us": own["perception_time_us"], "guard_visible_us": own["guard_visible_us"],
         })
     return rows
 
