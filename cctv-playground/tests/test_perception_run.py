@@ -41,7 +41,7 @@ PERCEPTION_KEYS = {"perception_cost_usd", "total_cost_usd", "perception_alerts_n
 TASK_8_KEYS = {"perception_alerts", "candidates", "cards", "follow_ups", "updates", "alerts_sent_to_a_person",
                "alerts_reduction_pct", "cards_reaching_a_person", "reduction_vs_perception_pct",
                "real_events_kept_pct", "urgent_events_kept_pct", "missed_urgent_events", "median_time_to_alert_s",
-               "unmatched_cards", "agent_cost_usd"}
+               "unmatched_cards", "agent_cost_usd", "explained_by_rule", "explained_by_agent", "agent_calls_saved"}
 
 
 @pytest.fixture(scope="module")

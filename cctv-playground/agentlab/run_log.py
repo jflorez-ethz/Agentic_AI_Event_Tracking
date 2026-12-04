@@ -19,6 +19,11 @@ its hints in `perception_hint_keys`), and next to each wall-clock time the video
 (`perception_time_us`, `guard_visible_us`, and `at_us`, `visible_us`, `spans_us` in `shown`). The wall-clock
 strings are cut to the second, so the exact times come from the adapter (PerceptionDetector.join_index());
 without it they are None.
+
+Site rules (site rules design, section 5): each card and follow-up row says who explained a dismissed alert
+(`explained_by`: agent, rule, rule+agent, or nothing) and by which rule (`rule_id`). The summary counts them.
+An explained alert keeps the verdict name `dismiss`, so every number above keeps its meaning. The fields are
+written whether or not a run used rules: without rules, a dismissal is explained by the agent.
 """
 from __future__ import annotations
 
@@ -71,9 +76,19 @@ def _hint_keys(entries: list[dict]) -> list[str]:
     return list(dict.fromkeys(key for e in entries for key in e.get("hint_keys") or []))
 
 
+def explained_by(row: dict) -> str | None:
+    """Who explained a dismissed alert or row: "rule" (no agent call), "rule+agent" or "agent". Nothing for an
+    alert that was not dismissed. An alert or a row written before the site rules existed holds no such field:
+    its dismissal was the agent's."""
+    if row.get("verdict") != "dismiss":
+        return None
+    return row.get("explained_by") or "agent"
+
+
 def _triaged(alert: dict, by_id: dict, stats: dict | None, join: dict | None = None) -> dict:
     """One triaged row (a card's release or a follow-up) with the time the guard could see it."""
     cid = alert["candidate"]["candidate_id"]
+    by = explained_by(alert)
     s = (stats or {}).get(cid) or {}
     j = (join or {}).get(cid) or {}
     released = _t(alert["candidate"]["detected_at"])
@@ -86,11 +101,13 @@ def _triaged(alert: dict, by_id: dict, stats: dict | None, join: dict | None = N
     return {
         "alert": alert["id"], "candidate_id": cid, "perception_time": alert["candidate"]["detected_at"],
         "guard_visible": _iso(visible), "agent_s": s.get("seconds"), "verdict": alert["verdict"],
-        "priority": alert["priority"], "dismissed_by": "agent" if alert["verdict"] == "dismiss" else None,
+        "priority": alert["priority"],
+        "dismissed_by": ("rule" if by == "rule" else "agent") if alert["verdict"] == "dismiss" else None,
         "reason": alert.get("reason"), "tools": [step["tool"] for step in alert.get("trace") or []],
         "cost_usd": s.get("cost_usd") if stats is not None else None,
         "perception_alert_ids": _alert_ids([alert["candidate"]]), "perception_hint_keys": _hint_keys([j]),
         "perception_time_us": j.get("at_us"), "guard_visible_us": visible_us,
+        "explained_by": by, "rule_id": alert.get("rule_id") if by in ("rule", "rule+agent") else None,
     }
 
 
@@ -159,6 +176,7 @@ def card_rows(alerts: list[dict], stats: dict | None, join: dict | None = None) 
             "perception_hint_keys": _hint_keys([join.get(own_id) or {}] + [join.get(u.get("update_id")) or {}
                                                                           for u in card.get("updates", [])]),
             "perception_time_us": own["perception_time_us"], "guard_visible_us": own["guard_visible_us"],
+            "explained_by": own["explained_by"], "rule_id": own["rule_id"],
         })
     return rows
 
@@ -233,6 +251,11 @@ def score(rows: list[dict], labels: list, tolerance_s: float = TOLERANCE_S) -> d
         "median_time_to_alert_s": tta[len(tta) // 2] if tta else None,
         "unmatched_cards": len(unmatched),
         "agent_cost_usd": round(sum(costs), 6) if costs else None,
+        # Site rules: rows a rule explained (alone, or with the agent's video check), rows the agent explained
+        # by itself, and rows written with no agent call at all.
+        "explained_by_rule": sum(1 for r in triaged if explained_by(r) in ("rule", "rule+agent")),
+        "explained_by_agent": sum(1 for r in triaged if explained_by(r) == "agent"),
+        "agent_calls_saved": sum(1 for r in triaged if explained_by(r) == "rule"),
     }
     return {"summary": summary, "events": events, "unmatched": unmatched}
 

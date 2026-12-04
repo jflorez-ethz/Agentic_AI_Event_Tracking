@@ -24,10 +24,11 @@ from golden_helpers import GOLDEN, build_site, snapshot  # noqa: E402
 
 # Fields added after the snapshot was taken. Every one of them must be present, and no other.
 JOIN_KEYS = {"perception_alert_ids", "perception_hint_keys", "perception_time_us", "guard_visible_us"}
-NEW_ROW_KEYS: set[str] = set(JOIN_KEYS)
-NEW_FOLLOW_UP_KEYS: set[str] = set(JOIN_KEYS)
+RULE_KEYS = {"explained_by", "rule_id"}
+NEW_ROW_KEYS: set[str] = JOIN_KEYS | RULE_KEYS
+NEW_FOLLOW_UP_KEYS: set[str] = JOIN_KEYS | RULE_KEYS
 NEW_SHOWN_KEYS: set[str] = {"at_us", "visible_us", "spans_us"}
-NEW_SUMMARY_KEYS: set[str] = set()
+NEW_SUMMARY_KEYS: set[str] = {"explained_by_rule", "explained_by_agent", "agent_calls_saved"}
 
 
 @pytest.fixture(scope="module")

@@ -23,6 +23,11 @@ With --detector perception the alerts come from the perception chain's files (pe
 falls, fights and objects are shown first, zone alerts go through the triage first, alerts of one event
 share a card, and the labels only score what the guard was shown, when (agentlab/run_log.py). Agent runs
 also keep run_log.jsonl, one line per card.
+
+With --site-rules FILE (perception alerts only) the site's rules are asked before the agent: a rule can
+explain a closed-zone alert with no agent call, send an alert to the guard at once, set a priority or add
+words for the guard. Test a rule file first, for free: python rules_test.py --help. Without --site-rules no
+rule code runs.
 """
 from __future__ import annotations
 
@@ -132,12 +137,17 @@ def run(index: str, delay_s: float = 10.0, triage_fn=None, keep_run: bool = Fals
     return {"summary": summary, "events": rows}
 
 
-def run_perception(index: str, perception_run: str | Path, triage_fn=None, keep_run: bool = False) -> dict:
+def run_perception(index: str, perception_run: str | Path, triage_fn=None, keep_run: bool = False,
+                   site_rules: str | Path | None = None) -> dict:
     """Replay the perception chain's alerts through linking, routes and triage, then score what the guard
     was shown. Returns {"summary", "events", "cards", "unmatched"}.
 
     The in-memory clock jumps to each delivery (a release, an update or a follow-up). A delivery due after
-    the site end is never released; it is counted in perception_alerts_not_released."""
+    the site end is never released; it is counted in perception_alerts_not_released.
+
+    site_rules: a site rule file. Its active rules are asked for each candidate, before the agent. The result
+    then also holds "rule_errors": the candidates whose rules could not be checked (they went on as if no rule
+    matched). Without it no rule code is loaded or run."""
     from agentlab import run_log
 
     triage_fn = triage_fn or triage
@@ -158,16 +168,39 @@ def run_perception(index: str, perception_run: str | Path, triage_fn=None, keep_
     def keep(cid: str, verdict: dict) -> dict:  # the work folder is temporary: copies in the run folder
         return {**verdict, "evidence": audit.keep_evidence(keep_dir, cid, verdict["evidence"])}
 
+    with_rules: dict = {}  # what routes.handle gets on top: nothing at all without --site-rules
+    rule_errors: list[dict] = []
+    if site_rules is not None:
+        import hashlib
+
+        from cctv_playground.site_rules import SiteRules, load_rules
+        rules = SiteRules(load_rules(site_rules, site), site, context)
+
+        def rule_error(cid: str, message: str) -> None:
+            rule_errors.append({"candidate_id": cid, "error": message})
+            if keep_dir:
+                audit.append(keep_dir, {"type": "rule_error", "candidate_id": cid, "error": message,
+                                        "note": "The site rules could not be checked for this alert. "
+                                                "It went on as if no rule matched."})
+
+        with_rules = {"rules": rules, "on_rule_error": rule_error}
+        if keep_dir:
+            audit.append(keep_dir, {"type": "site_rules", "file": str(site_rules),
+                                    "sha256": hashlib.sha256(Path(site_rules).read_bytes()).hexdigest(),
+                                    "active": [r["id"] for r in rules.rules]})
+
     for due in detector.due_times():
         clock.jump(min(due, site.end))
         for item in detector.poll(clock.now()):
             out = routes.handle(item, store, triage_fn, lambda: AgentTools(recorder, context), clock.now,
-                                keep=keep if keep_dir else None)
-            if keep_dir and out["action"] in ("shown_first", "agent_first"):
+                                keep=keep if keep_dir else None, **with_rules)
+            if keep_dir and out["action"] in ("shown_first", "agent_first", "rule"):
                 alert = next(a for a in store.all() if a["id"] == out["alert_id"])
                 cid = alert["candidate"]["candidate_id"]
-                audit.append(keep_dir, audit.verdict_entry(alert, site.name, (stats or {}).get(cid),
-                                                           getattr(triage_fn, "model_id", None)))
+                by_rule = out["action"] == "rule"  # explained by a rule: no agent call, so no model and no stats
+                audit.append(keep_dir, audit.verdict_entry(
+                    alert, site.name, None if by_rule else (stats or {}).get(cid),
+                    None if by_rule else getattr(triage_fn, "model_id", None)))
 
     rows = run_log.card_rows(store.all(), stats, join=detector.join_index())
     result = run_log.score(rows, site.labels)
@@ -179,7 +212,30 @@ def run_perception(index: str, perception_run: str | Path, triage_fn=None, keep_
     summary["cameras_without_perception_output"] = [c.id for c in site.cameras if c.id not in detector.cameras]
     if keep_dir:
         run_log.write(keep_dir / "run_log.jsonl", rows)
-    return {"summary": summary, "events": result["events"], "cards": rows, "unmatched": result["unmatched"]}
+    out = {"summary": summary, "events": result["events"], "cards": rows, "unmatched": result["unmatched"]}
+    if site_rules is not None:
+        out["rule_errors"] = rule_errors
+    return out
+
+
+def print_rules(result: dict, site_rules: str) -> None:
+    """What the site rules did in a perception run: the rows a rule explained, the counts, and any error."""
+    hms = lambda iso: iso[11:19] if iso else "-"  # noqa: E731
+    print(f"Site rules ({site_rules}):")
+    for card in result["cards"]:
+        for r in [card, *card["follow_ups"]]:
+            if r.get("explained_by") == "rule":
+                print(f"  {r.get('card') or r.get('alert')} {card['camera']} {hms(r['perception_time'])} "
+                      f"explained by rule {r['rule_id']}, no agent call")
+            elif r.get("explained_by") == "rule+agent":
+                print(f"  {r.get('card') or r.get('alert')} {card['camera']} {hms(r['perception_time'])} "
+                      f"explained by rule {r['rule_id']} and the agent's video check")
+    s = result["summary"]
+    print(f"  {s['explained_by_rule']} explained by a rule, {s['explained_by_agent']} by the agent, "
+          f"{s['agent_calls_saved']} agent calls saved.")
+    for e in result.get("rule_errors") or []:
+        print(f"  The rules could not be checked for {e['candidate_id']} ({e['error']}). "
+              "It went on as if no rule matched.")
 
 
 def print_cards(result: dict) -> None:
@@ -200,7 +256,7 @@ def print_cards(result: dict) -> None:
 
 def run_repeats(index: str, n: int, make_triage: Callable[[int], object], delay_s: float = 10.0,
                 on_run: Callable[[int, dict, object], None] | None = None, keep_run: bool = False,
-                perception_run: str | Path | None = None) -> dict:
+                perception_run: str | Path | None = None, site_rules: str | Path | None = None) -> dict:
     """The whole replay n times. make_triage(i) gives run i its own triage function (None: the stub),
     so per-alert stats never mix. on_run(i, result, triage_fn) is called after each run.
 
@@ -209,7 +265,8 @@ def run_repeats(index: str, n: int, make_triage: Callable[[int], object], delay_
     for i in range(1, n + 1):
         triage_fn = make_triage(i)
         if perception_run is not None:
-            result = run_perception(index, perception_run, triage_fn=triage_fn, keep_run=keep_run)
+            rules = {"site_rules": site_rules} if site_rules is not None else {}
+            result = run_perception(index, perception_run, triage_fn=triage_fn, keep_run=keep_run, **rules)
         else:
             result = run(index, delay_s, triage_fn=triage_fn, keep_run=keep_run)
         runs.append(result)
@@ -335,9 +392,18 @@ def main() -> None:
     ap.add_argument("--perception-run", help="a perception_runs/<run> folder, for --detector perception")
     ap.add_argument("--site-profile", help="a site profile (site_profile.*.yaml): the agent's task names each "
                                            "camera's closed zone")
+    ap.add_argument("--site-rules", help="a site rule file (site_rules.*.yaml), with --detector perception: its "
+                                         "active rules are asked before the agent. Test it first with rules_test.py")
     args = ap.parse_args()
     if args.repeats < 1:
         raise SystemExit("--repeats must be 1 or more.")
+    rules = {}  # passed on only with --site-rules: without it no rule code is loaded
+    if args.site_rules:
+        if args.detector != "perception":
+            raise SystemExit("--site-rules works with --detector perception only: the rules are for perception alerts.")
+        from cctv_playground.site_rules import load_rules
+        load_rules(args.site_rules, load_site(args.index))  # a refused file stops here, before any run
+        rules = {"site_rules": args.site_rules}
     profile = None
     if args.site_profile:
         from cctv_playground.site_profile import check_profile, load_profile
@@ -354,10 +420,14 @@ def main() -> None:
             raise SystemExit("--detector perception needs --perception-run <folder>")
     if args.detector == "perception" and args.repeats == 1:
         agent = agent_for(None) if args.triage == "agent" else None
-        result = run_perception(args.index, args.perception_run, triage_fn=agent, keep_run=args.triage == "agent")
+        result = run_perception(args.index, args.perception_run, triage_fn=agent, keep_run=args.triage == "agent",
+                                **rules)
         print_table(result, agent.run_dir if agent else None)
         print()
         print_cards(result)
+        if rules:
+            print()
+            print_rules(result, args.site_rules)
         if args.json:
             Path(args.json).write_text(json.dumps(result, indent=2))
         return
@@ -382,10 +452,13 @@ def main() -> None:
         if perception_run is not None:
             print_cards(result)
             print()
+            if rules:
+                print_rules(result, args.site_rules)
+                print()
 
     perception_run = args.perception_run if args.detector == "perception" else None
     out = run_repeats(args.index, args.repeats, make_triage, args.delay, on_run=show,
-                      keep_run=args.triage == "agent", perception_run=perception_run)
+                      keep_run=args.triage == "agent", perception_run=perception_run, **rules)
     print_aggregate(out["aggregate"])
     if args.json:
         Path(args.json).write_text(json.dumps(out, indent=2))

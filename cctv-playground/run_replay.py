@@ -14,6 +14,8 @@ Play, pause, speed and jumps can be controlled from the screen or from here.
 With --detector perception the alerts come from the perception chain's files: falls, fights and objects
 are shown at once and the triage adds its findings after; zone alerts are triaged first; alerts of one
 event share a card; later pieces arrive as updates and long alerts as follow-ups.
+
+With --site-rules FILE (perception alerts only) the site's rules are asked before the triage: see evaluate.py.
 """
 from __future__ import annotations
 
@@ -39,9 +41,15 @@ ROOT = Path(__file__).resolve().parent
 
 
 def tick(now: datetime, detector, store: AlertStore, make_tools: Callable[[], AgentTools],
-         clock_now: Callable[[], datetime]) -> list[str]:
-    """Everything the detector has by `now` goes to triage and the inbox. Returns the lines to print."""
+         clock_now: Callable[[], datetime], rules=None) -> list[str]:
+    """Everything the detector has by `now` goes to triage and the inbox. Returns the lines to print.
+    rules: the site's rules (--site-rules), asked before the triage; None for no rules at all."""
     lines = []
+    with_rules = {}
+    if rules is not None:
+        with_rules = {"rules": rules, "on_rule_error": lambda cid, message: lines.append(
+            f"[{now:%H:%M:%S}] the site rules could not be checked for {cid} ({message}); "
+            "it went on as if no rule matched")}
     for item in detector.poll(now):
         if not isinstance(detector, PerceptionDetector):
             tools = make_tools()
@@ -50,7 +58,7 @@ def tick(now: datetime, detector, store: AlertStore, make_tools: Callable[[], Ag
             lines.append(f"[{now:%H:%M:%S}] {alert['id']} {item['camera_id']} {item['kind']}: "
                          f"{alert['verdict'].upper()} - {alert['reason']}")
             continue
-        out = routes.handle(item, store, triage, make_tools, clock_now)
+        out = routes.handle(item, store, triage, make_tools, clock_now, **with_rules)
         aid = out["alert_id"]
         if out["action"] == "update":
             lines.append(f"[{now:%H:%M:%S}] {aid} {item['camera_id']}: update {item['update_id']}" if aid else
@@ -60,6 +68,9 @@ def tick(now: datetime, detector, store: AlertStore, make_tools: Callable[[], Ag
         if out["action"] == "attach":
             lines.append(f"[{now:%H:%M:%S}] {aid} {item['camera_id']}: {item['candidate_id']} attached "
                          f"({alert['title']})")
+        elif out["action"] == "rule":
+            lines.append(f"[{now:%H:%M:%S}] {aid} {item['camera_id']} {alert['title']}: "
+                         f"explained by rule {alert['rule_id']}, no agent call - {alert['reason']}")
         else:
             lines.append(f"[{now:%H:%M:%S}] {aid} {item['camera_id']} {alert['title']}: "
                          f"{alert['route'].replace('_', ' ')}, {alert['verdict'].upper()} - {alert['reason']}")
@@ -77,9 +88,13 @@ def main() -> None:
     ap.add_argument("--detector", choices=["oracle", "perception"], default="oracle",
                     help="oracle: the stand-in that reads the labels; perception: the perception chain's files")
     ap.add_argument("--perception-run", help="a perception_runs/<run> folder, for --detector perception")
+    ap.add_argument("--site-rules", help="a site rule file (site_rules.*.yaml), with --detector perception: its "
+                                         "active rules are asked before the triage")
     args = ap.parse_args()
     if args.detector == "perception" and not args.perception_run:
         raise SystemExit("--detector perception needs --perception-run <folder>")
+    if args.site_rules and args.detector != "perception":
+        raise SystemExit("--site-rules works with --detector perception only: the rules are for perception alerts.")
 
     runtime = Path(args.runtime)
     site = load_site(args.index)
@@ -96,6 +111,11 @@ def main() -> None:
 
     recorder = Recorder(site, clock, runtime / "clips")
     context = SiteContext(site, clock)
+    rules = None
+    if args.site_rules:  # without it no rule code is loaded
+        from cctv_playground.site_rules import SiteRules, load_rules
+        rules = SiteRules(load_rules(args.site_rules, site), site, context)
+        print(f"Site rules: {len(rules.rules)} active, from {args.site_rules}.")
     if args.detector == "perception":
         detector = PerceptionDetector(site, args.perception_run, already_fired=store.handled_candidates())
     else:
@@ -108,7 +128,8 @@ def main() -> None:
     try:
         while True:
             now = clock.now()
-            for line in tick(now, detector, store, lambda: AgentTools(recorder, context), clock.now):
+            for line in tick(now, detector, store, lambda: AgentTools(recorder, context), clock.now,
+                             **({"rules": rules} if rules is not None else {})):
                 print(line)
             if time.time() - last_report > 30:
                 state = "paused" if clock.paused else f"{clock.speed:g}x"

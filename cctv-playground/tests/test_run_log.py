@@ -194,11 +194,12 @@ def test_card_row_keys(tmp_path):
     assert set(row) == {"card", "perception_ids", "camera", "kind", "kinds", "title", "route", "perception_time",
                         "guard_visible", "agent_s", "verdict", "priority", "dismissed_by", "reason", "tools",
                         "cost_usd", "follow_ups", "shown", "matched_labels",
-                        "perception_alert_ids", "perception_hint_keys", "perception_time_us", "guard_visible_us"}
+                        "perception_alert_ids", "perception_hint_keys", "perception_time_us", "guard_visible_us",
+                        "explained_by", "rule_id"}
     assert set(row["follow_ups"][0]) == {"alert", "candidate_id", "perception_time", "guard_visible", "agent_s",
                                          "verdict", "priority", "dismissed_by", "reason", "tools", "cost_usd",
                                          "perception_alert_ids", "perception_hint_keys", "perception_time_us",
-                                         "guard_visible_us"}
+                                         "guard_visible_us", "explained_by", "rule_id"}
     assert (row["dismissed_by"], row["guard_visible"], row["tools"], row["cost_usd"]) == ("agent", None, ["roster"], 0.03)
     assert row["follow_ups"][0]["guard_visible"] == "2026-01-10T02:03:30"
     assert run_log.score([row], [])["summary"]["agent_cost_usd"] == 0.03

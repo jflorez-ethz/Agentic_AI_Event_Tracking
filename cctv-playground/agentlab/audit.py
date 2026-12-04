@@ -64,6 +64,11 @@ def verdict_entry(alert: dict, site_name: str, stats: dict | None, model: str | 
         entry["model"] = model
     if stats:
         entry.update({k: stats.get(k) for k in STAT_KEYS})
+    for key in ("explained_by", "rule_id"):  # site rules: who explained a dismissed alert, and by which rule
+        if alert.get(key) is not None:
+            entry[key] = alert[key]
+    if alert.get("explained_by") == "rule":
+        entry["run_file"] = None  # no agent call was made, so there is no run file
     return entry
 
 
