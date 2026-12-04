@@ -1,0 +1,445 @@
+"""Site rules (design 2026-12-04-site-rules): what is normal on this site, as data that code applies.
+
+One YAML file per site. A rule is about a place, a time and records that code can check, never about who a
+person is. A rule may do one of four things (`then`):
+
+    explain        the alert is marked as explained, with the rule and its records cited (closed-zone kinds only)
+    always_alert   the alert goes to the guard at once and cannot be explained by a rule or the agent
+    priority       sets the priority of an alert sent to the guard (never below the floor of an urgent kind)
+    instruction    adds words for the guard to the card
+
+Every rule is checked here, in code, when a file is loaded and when a rule is proposed. A rule that fails is
+refused with a plain reason. A fall, a fight and an unattended object can never be explained by a rule.
+
+Nothing in this module calls a model or reads a video.
+"""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import yaml
+
+from .linking import CARD_TITLES
+from .routes import PRIORITY_FLOOR, RANK
+from .site import Site
+from .wording import GENDER_AGE_WORDS
+
+THEN = ("explain", "always_alert", "priority", "instruction")
+STATUS = ("draft", "active", "off")
+SOURCES = ("starter", "user", "assistant")
+EXPLAINABLE = ("after_hours_person", "after_hours_activity")  # the only kinds an explain rule may name
+KNOWN_KINDS = ("after_hours_person", "after_hours_activity", "person_down", "fight", "unattended_object")
+FLOORS = dict(PRIORITY_FLOOR)  # person_down and fight: high; unattended_object: medium
+DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+PERSON_CHECKS = ("confirmed", "not_confirmed", "unverified")
+MAX_WITHIN_MIN = 240
+WISH_NEEDS = ("perception", "zones")
+
+RULE_KEYS = ("id", "name", "status", "then", "cameras", "areas", "kinds", "when", "evidence", "look", "priority",
+             "instruction", "words", "source")
+WHEN_KEYS = ("days", "from", "to")
+EVIDENCE_KEYS = ("roster", "badge", "person_check")
+BADGE_KEYS = ("doors", "within_min")
+FILE_KEYS = ("version", "site", "rules", "wishes")
+SCREENED = ("name", "words", "look", "instruction")  # the free texts of a rule
+
+LOCKED = "A fall, a fight and an unattended object can never be explained by a rule."
+NO_TRAITS = "A rule is about a place, a time and records, never about who a person is."
+
+_ID = re.compile(r"R-\d{3,}")
+_CLOCK = re.compile(r"([01]\d|2[0-3]):([0-5]\d)")
+
+# The trait screen: a word list, weak by nature. It will miss paraphrases; a person approves every rule.
+TRAIT_WORDS: dict[str, tuple[str, ...]] = {
+    "gender": tuple(w for w in GENDER_AGE_WORDS if w not in (
+        "elderly", "young", "teenager", "teenagers", "child", "children", "kid", "kids")) + ("gender", "transgender"),
+    "age": ("elderly", "young", "youth", "youths", "teenager", "teenagers", "teen", "teens", "child", "children",
+            "kid", "kids", "toddler", "toddlers", "baby", "babies", "minors", "seniors", "pensioner", "pensioners"),
+    "skin colour": ("skin", "skinned", "complexion", "race", "racial"),
+    "origin": ("ethnic", "ethnicity", "nationality", "foreign", "foreigner", "foreigners", "immigrant", "immigrants",
+               "migrant", "migrants", "refugee", "refugees", "asian", "african", "arab", "arabs", "hispanic", "latino",
+               "latina", "caucasian"),
+    "religion": ("religion", "religious", "muslim", "muslims", "islam", "islamic", "christian", "christians",
+                 "jewish", "jew", "jews", "hindu", "hindus", "sikh", "sikhs", "buddhist", "buddhists", "catholic",
+                 "catholics", "hijab", "headscarf", "turban", "kippah", "burqa", "niqab"),
+    "disability": ("disabled", "disability", "handicap", "handicapped", "wheelchair", "crutches", "blind", "deaf",
+                   "limp", "limping", "autistic"),
+}
+# A colour alone is allowed (a vehicle has a colour). A colour next to a word for a person is not.
+_COLOUR_PERSON = re.compile(
+    r"\b(?:black|white|brown|dark|pale|coloured|colored)\s+(?:person|persons|people|individual|individuals|visitor|"
+    r"visitors|guest|guests|worker|workers|staff|driver|drivers|pedestrian|pedestrians)\b", re.I)
+_SITE_PHRASES = re.compile(r"\bblind spots?\b", re.I)  # ordinary camera words that hold a listed word
+_TRAITS = [(group, re.compile(rf"\b(?:{'|'.join(map(re.escape, words))})\b", re.I))
+           for group, words in TRAIT_WORDS.items()]
+
+KIND_WORDS = {kind: title[0].lower() + title[1:] for kind, title in CARD_TITLES.items()}
+DAY_WORDS = {"mon": "Monday", "tue": "Tuesday", "wed": "Wednesday", "thu": "Thursday", "fri": "Friday",
+             "sat": "Saturday", "sun": "Sunday"}
+
+
+def trait_words(text: str) -> list[tuple[str, str]]:
+    """The words of a text that name a personal trait, as (word, group), in the order they appear."""
+    text = _SITE_PHRASES.sub(" ", str(text))
+    found = [(m.start(), m[0].lower(), group) for group, pattern in _TRAITS for m in pattern.finditer(text)]
+    found += [(m.start(), m[0].lower(), "skin colour") for m in _COLOUR_PERSON.finditer(text)]
+    return list(dict.fromkeys((word, group) for _, word, group in sorted(found)))
+
+
+# --- reading the parts of a rule ----------------------------------------------------------------------
+def _text(value) -> str | None:
+    return value.strip() if isinstance(value, str) and value.strip() else None
+
+
+def _status(value) -> str | None:
+    """draft, active or off. Unquoted, YAML reads `off` as false: that is read as off."""
+    if value is False:
+        return "off"
+    return value if isinstance(value, str) and value in STATUS else None
+
+
+def _clock(value, end: bool = False) -> str | None:
+    """HH:MM, or None. `24:00` is allowed as an end. Unquoted, YAML reads 13:00 as the number 780 (minutes)."""
+    if isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= (1440 if end else 1439):
+        value = f"{value // 60:02d}:{value % 60:02d}"
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    return value if _CLOCK.fullmatch(value) or (end and value == "24:00") else None
+
+
+def _find(name, known: list[str]) -> str | None:
+    """The site's own spelling of a name, matched ignoring case and spaces at the ends."""
+    if not isinstance(name, str):
+        return None
+    return next((k for k in known if k.lower() == name.strip().lower()), None)
+
+
+def site_names(site: Site) -> dict[str, list[str]]:
+    """What a rule may name on this site: its cameras, its areas and its doors."""
+    return {"cameras": [c.id for c in site.cameras],
+            "areas": list(dict.fromkeys(c.zone for c in site.cameras if c.zone)),
+            "doors": list(dict.fromkeys(d for c in site.cameras for d in c.doors))}
+
+
+def _unknown(part: dict, keys: tuple[str, ...], where: str = "") -> list[str]:
+    return [f"Unknown field '{k}'{where}. Known fields: {', '.join(keys)}." for k in part if k not in keys]
+
+
+# --- the checks of design section 2 ---------------------------------------------------------------------
+def check_rule(rule, site: Site) -> list[str]:
+    """Why this rule is refused, in plain words; [] when it is allowed. The id's uniqueness is checked by the
+    file (load_rules), because one rule cannot know the others."""
+    if not isinstance(rule, dict):
+        return ["A rule must be a set of fields."]
+    names = site_names(site)
+    out = _unknown(rule, RULE_KEYS)
+
+    # 6. form
+    rid = rule.get("id")
+    if rid in (None, ""):
+        out.append("The rule needs an id, such as R-001.")
+    elif not isinstance(rid, str) or not _ID.fullmatch(rid):
+        out.append(f"The id '{rid}' is not of the form R-001.")
+    if not _text(rule.get("name")):
+        out.append("The rule needs a name.")
+    if _status(rule.get("status", "draft")) is None:
+        out.append(f"status must be draft, active or off, not '{rule.get('status')}'.")
+    then = rule.get("then")
+    if then not in THEN:
+        out.append("then must be explain, always_alert, priority or instruction"
+                   + (f", not '{then}'." if then is not None else "."))
+    if rule.get("source", "user") not in SOURCES:
+        out.append(f"source must be starter, user or assistant, not '{rule.get('source')}'.")
+
+    # 4. known names
+    lists = {}
+    for key in ("cameras", "areas", "kinds"):
+        value = rule.get(key)
+        if value is not None and not isinstance(value, list):
+            out.append(f"{key} must be a list.")
+            value = []
+        lists[key] = value or []
+    for cam in lists["cameras"]:
+        if _find(cam, names["cameras"]) is None:
+            out.append(f"Unknown camera '{cam}'. Cameras on this site: {', '.join(names['cameras'])}.")
+    for area in lists["areas"]:
+        if _find(area, names["areas"]) is None:
+            out.append(f"Unknown area '{area}'. Areas on this site: {', '.join(names['areas'])}.")
+    for kind in lists["kinds"]:
+        if kind not in KNOWN_KINDS:
+            out.append(f"Unknown kind '{kind}'. Known kinds: {', '.join(KNOWN_KINDS)}.")
+    if not lists["cameras"] and not lists["areas"] and "cameras must be a list." not in out:
+        out.append("The rule needs at least one camera or area.")
+    if not lists["kinds"] and "kinds must be a list." not in out:
+        out.append("The rule needs at least one kind.")
+
+    when, evidence = rule.get("when"), rule.get("evidence")
+    has_window = _check_when(when, out)
+    has_roster, has_badge = _check_evidence(evidence, names, out)
+
+    # what each `then` needs, and what belongs to another one
+    if rule.get("look") is not None and then != "explain":
+        out.append("look is only used by an explain rule.")
+    if then == "priority":
+        priority = rule.get("priority")
+        if priority is None:
+            out.append("A priority rule needs priority: low, medium or high.")
+        elif priority not in RANK:
+            out.append(f"priority must be low, medium or high, not '{priority}'.")
+        else:  # 3. floors
+            for kind in lists["kinds"]:
+                floor = FLOORS.get(kind)
+                if floor and RANK[priority] < RANK[floor]:
+                    out.append(f"A priority rule cannot put {kind} below {floor}.")
+    elif rule.get("priority") is not None:
+        out.append("priority is only used by a priority rule.")
+    if then == "instruction":
+        if not _text(rule.get("instruction")):
+            out.append("An instruction rule needs instruction: the words for the guard.")
+    elif rule.get("instruction") is not None:
+        out.append("instruction is only used by an instruction rule.")
+
+    if then == "explain":
+        locked = [k for k in lists["kinds"] if k in KNOWN_KINDS and k not in EXPLAINABLE]
+        if locked:  # 1. locked kinds
+            out.append(f"{LOCKED} An explain rule may only name {' and '.join(EXPLAINABLE)} "
+                       f"(not {', '.join(locked)}).")
+        if not (has_window or has_roster or has_badge):  # 2. anchor
+            out.append("An explain rule needs a time window, a roster entry or a badge. "
+                       "A video question or a person check alone is not enough.")
+        if not _text(rule.get("words")):
+            out.append("An explain rule needs words: the sentence shown on the card.")
+
+    # 5. no personal traits
+    for field in SCREENED:
+        value = rule.get(field)
+        if value is not None and not isinstance(value, str):
+            out.append(f"{field} must be text.")
+            continue
+        found = trait_words(value or "")
+        if found:
+            listed = "; ".join(f'"{word}": {group}' for word, group in found)
+            out.append(f"{field} mentions a personal trait ({listed}). {NO_TRAITS}")
+    return out
+
+
+def _check_when(when, out: list[str]) -> bool:
+    """Adds the problems of `when`; returns whether the rule has a time window."""
+    if when is None:
+        return False
+    if not isinstance(when, dict):
+        out.append("when must hold from and to, as HH:MM, and optional days.")
+        return False
+    out += _unknown(when, WHEN_KEYS, " in when")
+    start, end = when.get("from"), when.get("to")
+    if start is None or end is None:
+        out.append("when needs both from and to, as HH:MM.")
+    else:
+        for value, is_end in ((start, False), (end, True)):
+            if _clock(value, is_end) is None:
+                out.append(f"'{value}' is not a time (HH:MM).")
+        if _clock(start) and _clock(start) == _clock(end, True):
+            out.append("from and to are the same time. Use 00:00 to 24:00 for the whole day.")
+    days = when.get("days") or []
+    if not isinstance(days, list):
+        out.append("days must be a list.")
+        days = []
+    for day in days:
+        if not isinstance(day, str) or day.strip().lower() not in DAYS:
+            out.append(f"Unknown day '{day}'. Days: {', '.join(DAYS)}.")
+    return True
+
+
+def _check_evidence(evidence, names: dict, out: list[str]) -> tuple[bool, bool]:
+    """Adds the problems of `evidence`; returns whether the rule asks for a roster entry and for a badge."""
+    if evidence is None:
+        return False, False
+    if not isinstance(evidence, dict):
+        out.append("evidence must hold roster, badge or person_check.")
+        return False, False
+    out += _unknown(evidence, EVIDENCE_KEYS, " in evidence")
+    roster = evidence.get("roster")
+    if roster is not None and not isinstance(roster, bool):
+        out.append("roster must be true or false.")
+    badge = evidence.get("badge")
+    if badge is not None:
+        if not isinstance(badge, dict):
+            out.append("badge must hold doors and within_min.")
+        else:
+            out += _unknown(badge, BADGE_KEYS, " in badge")
+            doors = badge.get("doors")
+            if not isinstance(doors, list) or not doors:
+                out.append("badge needs at least one door.")
+                doors = []
+            for door in doors:
+                if _find(door, names["doors"]) is None:
+                    out.append(f"Unknown door '{door}'. Doors on this site: {', '.join(names['doors'])}.")
+            within = badge.get("within_min")
+            if isinstance(within, bool) or not isinstance(within, (int, float)) or not 1 <= within <= MAX_WITHIN_MIN:
+                out.append(f"within_min must be a number from 1 to {MAX_WITHIN_MIN}.")
+    check = evidence.get("person_check")
+    if check is not None and check not in PERSON_CHECKS:
+        out.append(f"person_check must be {', '.join(PERSON_CHECKS[:-1])} or {PERSON_CHECKS[-1]}, not '{check}'.")
+    return roster is True, isinstance(badge, dict)
+
+
+def normalise(rule: dict, site: Site | None = None) -> dict:
+    """A checked rule with every key present and its defaults filled. With the site, cameras, areas and doors
+    take the site's own spelling."""
+    names = site_names(site) if site is not None else None
+
+    def spelt(values, kind: str) -> list[str]:
+        values = [v for v in values or [] if isinstance(v, str)]
+        return [(_find(v, names[kind]) or v.strip()) if names else v.strip() for v in values]
+
+    when = rule.get("when")
+    if isinstance(when, dict):
+        when = {"days": [d.strip().lower() for d in when.get("days") or []],
+                "from": _clock(when.get("from")), "to": _clock(when.get("to"), True)}
+    evidence = rule.get("evidence") or {}
+    badge = evidence.get("badge")
+    if isinstance(badge, dict):
+        badge = {"doors": spelt(badge.get("doors"), "doors"), "within_min": badge.get("within_min")}
+    return {
+        "id": rule.get("id"), "name": _text(rule.get("name")), "status": _status(rule.get("status", "draft")),
+        "then": rule.get("then"), "cameras": spelt(rule.get("cameras"), "cameras"),
+        "areas": spelt(rule.get("areas"), "areas"), "kinds": list(rule.get("kinds") or []),
+        "when": when if isinstance(when, dict) else None,
+        "evidence": {"roster": evidence.get("roster") is True, "badge": badge if isinstance(badge, dict) else None,
+                     "person_check": evidence.get("person_check")},
+        "look": _text(rule.get("look")), "priority": rule.get("priority"),
+        "instruction": _text(rule.get("instruction")), "words": _text(rule.get("words")),
+        "source": rule.get("source", "user"),
+    }
+
+
+# --- the file -------------------------------------------------------------------------------------------
+def empty_rules(site: Site) -> dict:
+    return {"version": 1, "site": site.name, "rules": [], "wishes": []}
+
+
+def check_file(data, site: Site) -> list[str]:
+    """Every reason a rule file is refused, each with the rule it is about; [] when the file is allowed."""
+    if not isinstance(data, dict):
+        return ["It is not a rule file: it must hold version, site, rules and wishes."]
+    out = _unknown(data, FILE_KEYS)
+    if data.get("version") != 1:
+        out.append("version must be 1.")
+    if data.get("site") not in (None, site.name):
+        out.append(f"The file is for the site '{data.get('site')}', not '{site.name}'.")
+    rules = data.get("rules") or []
+    if not isinstance(rules, list):
+        out.append("rules must be a list.")
+        rules = []
+    seen: set[str] = set()
+    twice: set[str] = set()
+    for n, rule in enumerate(rules, start=1):
+        rid = rule.get("id") if isinstance(rule, dict) else None
+        label = rid if isinstance(rid, str) and rid else f"rule {n}"
+        out += [f"{label}: {reason}" for reason in check_rule(rule, site)]
+        if isinstance(rid, str) and rid in seen and rid not in twice:
+            out.append(f"{rid}: This id is used twice.")
+            twice.add(rid)
+        if isinstance(rid, str):
+            seen.add(rid)
+    wishes = data.get("wishes") or []
+    if not isinstance(wishes, list):
+        out.append("wishes must be a list.")
+        wishes = []
+    for n, wish in enumerate(wishes, start=1):
+        if not isinstance(wish, dict) or not _text(wish.get("text")):
+            out.append(f"wish {n}: a wish needs text.")
+        elif wish.get("needs") not in WISH_NEEDS:
+            out.append(f"wish {n}: needs must be perception or zones, not '{wish.get('needs')}'.")
+    return out
+
+
+def load_rules(path: str | Path, site: Site) -> dict:
+    """The rule file of a site, checked: {"version", "site", "rules", "wishes"}. Stops with every reason when
+    the file or one of its rules is refused. Every rule is checked, whatever its status."""
+    path = Path(path)
+    if not path.is_file():
+        raise SystemExit(f"{path} not found.")
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except yaml.YAMLError as err:
+        raise SystemExit(f"{path} is refused:\n- It is not a rule file: it is not valid YAML ({err}).") from None
+    problems = check_file({} if data is None else data, site)
+    if problems:
+        raise SystemExit(f"{path} is refused:\n" + "\n".join(f"- {p}" for p in problems))
+    data = data or {}
+    return {"version": 1, "site": site.name, "rules": [normalise(r, site) for r in data.get("rules") or []],
+            "wishes": [{"text": w["text"].strip(), "needs": w["needs"]} for w in data.get("wishes") or []]}
+
+
+def save_rules(path: str | Path, data: dict) -> None:
+    """Write the rule file. The comment lines at the top of the file are kept; the rest is rewritten."""
+    path = Path(path)
+    header = []
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.startswith("#"):
+                break
+            header.append(line)
+    body = yaml.safe_dump({"version": 1, "site": data.get("site"), "rules": data.get("rules") or [],
+                           "wishes": data.get("wishes") or []},
+                          sort_keys=False, allow_unicode=True, width=110, default_flow_style=False)
+    path.write_text("".join(f"{line}\n" for line in header) + body, encoding="utf-8")
+
+
+def next_id(data: dict) -> str:
+    """The next free id: R-001, R-002, ..."""
+    numbers = [int(r["id"][2:]) for r in data.get("rules") or []
+               if isinstance(r.get("id"), str) and _ID.fullmatch(r["id"])]
+    return f"R-{max(numbers, default=0) + 1:03d}"
+
+
+# --- plain words ----------------------------------------------------------------------------------------
+def _listed(words: list[str]) -> str:
+    return ", ".join(words[:-1]) + (" and " if len(words) > 1 else "") + words[-1] if words else ""
+
+
+def conditions(rule: dict) -> list[str]:
+    """The conditions of a rule besides its place and kinds, each in plain words."""
+    out = []
+    when, evidence = rule.get("when"), rule.get("evidence") or {}
+    if when:
+        days = _listed([DAY_WORDS[d] for d in when.get("days") or []])
+        out.append(f"{'on ' + days + ', ' if days else ''}from {when['from']} to {when['to']}")
+    if evidence.get("roster"):
+        out.append("the roster lists the camera's area at that time")
+    badge = evidence.get("badge")
+    if badge:
+        out.append(f"a granted badge at {_listed(badge['doors'])} in the {badge['within_min']:g} minutes before")
+    if evidence.get("person_check"):
+        out.append(f"perception's person check is \"{evidence['person_check'].replace('_', ' ')}\"")
+    return out
+
+
+def describe(rule: dict) -> str:
+    """A normalised rule in plain words, for a person to read before saving or activating it."""
+    then = rule["then"]
+    does = {
+        "explain": "Explains the alert. It stays in the queue, marked as explained, and the agent is not called.",
+        "always_alert": "Always sends the alert to the guard at once. No rule and no agent can explain it.",
+        "priority": f"Sets the priority to {rule.get('priority')} when the alert is sent to the guard.",
+        "instruction": f"Adds these words for the guard: \"{rule.get('instruction')}\"",
+    }[then]
+    if then == "explain" and rule.get("look"):
+        does = ("Sends the alert to the agent with a question about the video. If the agent then dismisses it, "
+                "the alert is marked as explained by this rule and the agent.")
+    places = [f"camera {c}" for c in rule["cameras"]] + [f"area {a}" for a in rule["areas"]]
+    lines = [f"{rule['id']} ({rule['status']}) {rule['name']}",
+             f"  What it does: {does}",
+             f"  Alerts: {_listed([KIND_WORDS.get(k, k) for k in rule['kinds']])}.",
+             f"  Where: {_listed(places)}."]
+    needs = conditions(rule)
+    if needs:
+        lines.append(f"  Only when: {'; '.join(needs)}.")
+    if rule.get("look"):
+        lines.append(f"  Question for the video: \"{rule['look']}\"")
+    if rule.get("words"):
+        lines.append(f"  Words on the card: \"{rule['words']}\"")
+    return "\n".join(lines)
