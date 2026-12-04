@@ -15,47 +15,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from cctv_playground.perception import (  # noqa: E402
-    FOLLOW_UP_S, US, deliveries, kind_of, perception_field, release_us, route_of, state_at,
+    FOLLOW_UP_S, deliveries, kind_of, perception_field, release_us, route_of, state_at,
 )
+from perception_helpers import answer, incident, piece, us  # noqa: E402
 
 FIXTURES = ROOT / "tests" / "fixtures" / "perception"
 SOURCES = ("G509", "G299", "Rest_FallOnFloor", "Rest_SlumpOnFloor", "Rest_WiggleOnFloor", "Fight_OneManDown")
 ORIGIN = datetime(2026, 1, 10, 2, 0, 0)
-BOARD = {"path": "data/boards/X/abc.jpg", "sha256": "abc", "window": 0, "zoom": "Z1"}
-
-
-def us(seconds: float) -> int:
-    return round(seconds * US)
-
-
-def piece(t: float, start: float | None = None, key: str | None = None) -> dict:
-    """An evidence item delivered at t s, for the 10 s window starting at `start` (default t - 10)."""
-    start = t - 10 if start is None else start
-    e = {"window": int(start // 10), "rule": "model", "start_us": us(start), "end_us": us(start + 10), "cells": [],
-         "source": "model", "clock": {"incident_us": us(t)}}
-    if key:
-        e["key"] = key
-    return e
-
-
-def answer(t: float, key: str, reason: str | None = "A person lies on the floor.", verdict: str = "PERSON_DOWN",
-           summary: str = "A room with a table.") -> dict:
-    return {"key": key, "window": 0, "verdict": verdict, "region": "Z1", "reason": reason, "summary": summary,
-            "sent_us": us(t - 4), "response_us": us(t), "board": dict(BOARD)}
-
-
-def incident(cls: str, evidence: list[dict], answers: list[dict] = (), labels: list[tuple] = (),
-             incident_s: float | None = None, **extra) -> dict:
-    t0 = evidence[0]["clock"]["incident_us"] if incident_s is None else us(incident_s)
-    notes = [{"kind": "pre_alert" if cls == "intrusion" else "alert", "at_us": t0, "key": None}]
-    notes += [{"kind": "label", "at_us": us(t), "key": f"k{t}", "label": lab} for t, lab in labels]
-    inc = {"id": "X-0001", "cls": cls, "camera": "X", "cells": [9], "opened_us": evidence[0]["start_us"],
-           "last_end_us": evidence[-1]["end_us"], "state": "open", "evidence": list(evidence),
-           "verification": labels[-1][1] if labels else None, "anchor": [9], "full_frame": False, "source": "rule",
-           "clock": {"window_end_us": t0, "incident_us": t0}, "notifications": notes, "answers": list(answers),
-           "board": dict(BOARD), "frame_size": [384, 288], "anchor_box_px": [96, 72, 288, 216], "object": None}
-    inc.update(extra)
-    return inc
 
 
 def fixture_incidents(source: str) -> list[dict]:

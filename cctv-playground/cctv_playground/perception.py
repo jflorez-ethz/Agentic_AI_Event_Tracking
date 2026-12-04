@@ -14,9 +14,11 @@ No label (ground truth) is read here: labels are for scoring only.
 """
 from __future__ import annotations
 
+import json
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from .site import Site
 from .wording import neutral
 
 US = 1_000_000
@@ -132,5 +134,88 @@ def perception_field(incident: dict, t_us: int, origin: datetime, camera_dir: Pa
         "box_px": incident.get("anchor_box_px"),
         "frame_size": incident.get("frame_size"),
         "whole_scene": bool(incident.get("full_frame")),
-        "pieces": [[_site_time(origin, e["start_us"]), _site_time(origin, e["end_us"])] for e in pieces],
+        "pieces": _pieces(origin, pieces),
     }
+
+
+class PerceptionDetector:
+    """Same interface as OracleDetector: poll(now) gives what is due by `now`, once, in time order.
+
+    Reads perception_runs/<run>/<camera>/incidents.json (and run.json for "origin" and "cost_usd"). It gives
+    candidates (a release, or a follow-up "<id>#n") and updates (later pieces, answers and labels of a
+    released alert). It never reads the site's labels."""
+
+    def __init__(self, site: Site, run_dir: str | Path, already_fired: set[str] | None = None):
+        self.site = site
+        self.run_dir = Path(run_dir)
+        self.fired: set[str] = set(already_fired or ())
+        self.cost_usd = 0.0
+        self._items: list[tuple] = []  # (due, camera, perception id, n, item id, item)
+        known = {c.id for c in site.cameras}
+        for cam_dir in sorted(p for p in self.run_dir.iterdir() if p.is_dir()):
+            if cam_dir.name not in known:
+                raise SystemExit(f"perception_runs folder {cam_dir.name} is not a camera of {site.name}: "
+                                 f"{', '.join(c.id for c in site.cameras)}")
+            if not (cam_dir / "incidents.json").is_file():
+                raise SystemExit(f"{cam_dir.name} has no incidents.json in {self.run_dir}: the paid step of the "
+                                 "perception run has not written it.")
+            info = json.loads((cam_dir / "run.json").read_text(encoding="utf-8")) \
+                if (cam_dir / "run.json").is_file() else {}
+            self.cost_usd += float(info.get("cost_usd") or 0.0)
+            origin = datetime.fromisoformat(info["origin"]) if info.get("origin") else site.camera(cam_dir.name).start
+            for inc in json.loads((cam_dir / "incidents.json").read_text(encoding="utf-8")):
+                self._add_incident(site.camera(cam_dir.name), cam_dir, origin, inc)
+        self._items.sort(key=lambda x: x[:4])
+
+    def _add_incident(self, camera, cam_dir: Path, origin: datetime, inc: dict) -> None:
+        first_id = f"{camera.id}-{inc['id']}"
+        for d in deliveries(inc):
+            due = origin + timedelta(microseconds=d["at_us"])
+            if d["type"] == "update":
+                item_id = f"{first_id}@{d['at_us']}"
+                item = {"update_id": item_id, "update_of": first_id, "camera_id": camera.id,
+                        "at": due.isoformat(timespec="seconds"),
+                        "perception": {"id": inc["id"], "pieces": _pieces(origin, d["evidence"]),
+                                       "answers": [{"verdict": a.get("verdict"), "zoom": a.get("region"),
+                                                    "sentence": neutral(a["reason"]) if a.get("reason") else None,
+                                                    "summary": neutral(a["summary"]) if a.get("summary") else None}
+                                                   for a in d["answers"]],
+                                       "verification": d["label"]}}
+            else:
+                item_id = first_id if d["n"] == 1 else f"{first_id}#{d['n']}"
+                pieces = d["evidence"]
+                if not pieces:  # a follow-up made by a label alone: the latest piece known then
+                    known = state_at(inc, d["at_us"])["evidence"]
+                    pieces = sorted(known, key=lambda e: e["clock"]["incident_us"])[-1:]
+                field = perception_field(inc, d["at_us"], origin, cam_dir, pieces)
+                kind = kind_of(inc["cls"], field["verification"])
+                item = {"candidate_id": item_id, "camera_id": camera.id, "zone": camera.zone, "kind": kind,
+                        "route": route_of(kind),
+                        "first_seen": _site_time(origin, min(e["start_us"] for e in pieces)) if pieces
+                        else due.isoformat(timespec="seconds"),
+                        "detected_at": due.isoformat(timespec="seconds"), "perception": field}
+                if d["n"] > 1:
+                    item["follow_up_of"] = first_id
+            self._items.append((due, camera.id, inc["id"], d["n"], item_id, item))
+
+    def due_times(self) -> list[datetime]:
+        return sorted({due for due, *_ in self._items})
+
+    def poll(self, now: datetime) -> list[dict]:
+        """Candidates and updates due by `now` and not given yet, in time order."""
+        out = []
+        for due, _, _, _, item_id, item in self._items:
+            if due > now:
+                break
+            if item_id in self.fired:
+                continue
+            self.fired.add(item_id)
+            out.append(item)
+        return out
+
+    def not_released(self) -> list[str]:
+        return [item_id for *_, item_id, _ in self._items if item_id not in self.fired]
+
+
+def _pieces(origin: datetime, evidence: list[dict]) -> list[list[str]]:
+    return [[_site_time(origin, e["start_us"]), _site_time(origin, e["end_us"])] for e in evidence]
