@@ -81,3 +81,36 @@ def test_roster_has_the_public_opening():
                                                             "Lobby; Waiting area")
     assert "an unattended object there still needs an alert" in v["note"]
     assert None not in v  # no stray fields from a comma in the note
+
+
+# --- session 2, item 3: the hall's records match its footage ----------------------------------
+def test_hall_is_booked_for_an_event():
+    import make_real_site as m
+    rows = list(csv.DictReader(io.StringIO(m.ROSTER)))
+    assert len(rows) == 3
+    [hall] = [r for r in rows if r["zones"] == "Hall"]
+    assert (hall["start"], hall["end"], hall["zones"]) == ("13:00", "15:00", "Hall")
+    assert "about 20 people" in hall["who"]
+    assert None not in hall
+    assert "Clean" not in m.ROSTER and "Clean" not in m.ACCESS_LOG
+
+
+def test_hall_badge_is_the_event_organiser():
+    import make_real_site as m
+    [row] = [r for r in csv.DictReader(io.StringIO(m.ACCESS_LOG)) if r["time"] == "13:41:05"]
+    assert (row["door"], row["holder"], row["result"]) == ("Hall door", "Event organiser", "granted")
+
+
+def test_hall_lookalike_note_names_the_booking():
+    cfg = site_config([30.0, 80.0, 130.0, 180.0, 230.0, 280.0], [30.0, 132.0])
+    cam03 = next(c for c in cfg["cameras"] if c["id"] == "CAM-03")
+    note = cam03["labels"][0]["note"]
+    assert "event of about 20 people" in note and "organiser" in note
+
+
+def test_committed_real_context_matches_the_script():
+    import make_real_site as m
+    ctx = ROOT / "context" / "real"
+    assert (ctx / "roster.csv").read_text(encoding="utf-8") == m.ROSTER
+    assert (ctx / "access_log.csv").read_text(encoding="utf-8") == m.ACCESS_LOG
+    assert (ctx / "procedures.md").read_text(encoding="utf-8") == m.procedures_text()
