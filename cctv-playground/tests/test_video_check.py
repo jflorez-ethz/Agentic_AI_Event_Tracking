@@ -127,3 +127,11 @@ def test_client_failure_becomes_value_error(tmp_path):
         vc.check(str(_clip(tmp_path)))
     assert str(err.value).startswith("video model unavailable")
     assert "RuntimeError: overloaded" in str(err.value)
+
+
+def test_activity_alert_accepts_person_or_vehicle():
+    car = {"event_type": "after_hours_vehicle", "start_s": 1, "end_s": 9, "real": True, "reason": "a car parks"}
+    walker = {**car, "event_type": "after_hours_person", "reason": "someone walks in"}
+    assert escalation_reason("after_hours_activity", [car]) is None
+    assert escalation_reason("after_hours_activity", [walker]) is None
+    assert escalation_reason("after_hours_activity", []) == "no after_hours_activity event in the answer"

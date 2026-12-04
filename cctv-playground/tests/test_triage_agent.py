@@ -516,3 +516,117 @@ def test_main_repeats_writes_every_run_and_the_aggregate(site_dir, tmp_path, mon
                                       "--delay", "2", "--json", str(one)])
     evaluate.main()
     assert set(json.loads(one.read_text())) == {"summary", "events"}  # --repeats 1: unchanged shape
+
+
+# --- perception candidates (perception join, design section 6) ---------------------------------
+PERCEPTION = {"id": "G509-0001", "cls": "intrusion", "verification": "not_confirmed", "verdict": None, "zoom": "Z1",
+              "sentence": None, "summary": "A person walks down the outdoor stairs.",
+              "image": "/run/CAM-B/data/boards/G509/abc.jpg", "box_px": [480, 536, 1440, 804],
+              "frame_size": [1920, 1072], "whole_scene": False,
+              "pieces": [["2026-01-10T02:00:02", "2026-01-10T02:00:12"]]}
+PCAND = {**CANDIDATE, "candidate_id": "CAM-B-G509-0001", "kind": "after_hours_activity", "route": "agent_first",
+         "perception": PERCEPTION}
+FIGHT = {**CANDIDATE, "candidate_id": "CAM-B-F-0001", "kind": "fight", "route": "shown_first",
+         "perception": {**PERCEPTION, "cls": "fight", "verification": None, "verdict": "FIGHT", "whole_scene": True,
+                        "zoom": None, "sentence": "Two people fight by the door."}}
+
+
+def _step(tool: str, ok: bool = True, rows: int = 1) -> dict:
+    result = {"rows": [{"x": 1}] * rows, "count": rows} if tool in ("access_log", "roster") else {"events": []}
+    return {"site_time": "02:00:14", "tool": tool, "args": {}, "ok": ok, "result": result if ok else "error"}
+
+
+def test_perception_instructions_rules():
+    from agentlab.triage_agent import PERCEPTION_INSTRUCTIONS
+    text = _flat(PERCEPTION_INSTRUCTIONS)
+    for sentence in (
+        "The perception chain has already looked at the video. Its answer is in the task: start from it, not "
+        "from ask_video.",
+        "Use ask_video or second_look only in three cases: a zone alert with no person confirmed (event type "
+        "after_hours_activity), an unattended object alert, or when the perception answer and the site context "
+        "disagree.",
+        "An alert marked shown first is already on the guard's screen. You cannot dismiss or delay it: give "
+        "escalate, with the context you checked (access log, roster, neighbouring alerts), a priority and a reason.",
+        "person_down and fight alerts are always escalated with priority high.",
+        "Dismiss only a zone alert, and only when the access log, the roster or the video explains it. The reason "
+        "cites it: the door and time of the badge, the roster entry, or what the video shows.",
+        'The reason never mentions gender, age or ethnicity, even when the perception answer or ask_video\'s answer '
+        'does; write "a person".',
+    ):
+        assert sentence in text, sentence
+
+
+def test_task_message_with_perception(tools):
+    camera = tools.site.camera("CAM-B")
+    msg = task_message(PCAND, "02:00:14", camera, [])
+    lines = msg.splitlines()
+    assert lines[0] == "The perception chain raised this alert. Check it and give your verdict."
+    i = next(n for n, line in enumerate(lines) if line.startswith("- Detected at:"))
+    assert lines[i + 1:i + 5] == [
+        "- Route: agent first (the guard sees it only if you escalate)",
+        "- Perception: class intrusion, person check not_confirmed, model verdict none yet, zoom Z1",
+        '- Perception sentence: "none yet"',
+        '- Perception scene summary: "A person walks down the outdoor stairs."',
+    ]
+    assert "real" not in msg and "abc.jpg" not in msg and "480" not in msg
+    shown = task_message({**FIGHT, "follow_up_of": "CAM-B-F-0000"}, "02:00:14", camera, [])
+    assert "- Route: shown first (already on the guard's screen)" in shown
+    assert "- Perception: class fight, person check none, model verdict FIGHT, whole scene" in shown
+    assert '- Perception sentence: "Two people fight by the door."' in shown
+    assert "- Follow-up of CAM-B-F-0000: the same perception alert, still active" in shown
+    # the oracle's task is unchanged
+    assert task_message(CANDIDATE, "02:00:14", camera, []).splitlines()[0] == \
+        "A detector raised this alert. Check it and give your verdict."
+
+
+def test_perception_candidate_uses_the_perception_agent(tools):
+    triage = AgentTriage(checker_factory=lambda kind, tag: FakeChecker())
+
+    def never(messages, info):
+        raise AssertionError("the oracle agent was asked about a perception alert")
+
+    reason = "Movement in the yard at 02:00:12; roster and access log checked, nothing explains it."
+    with triage.agent.override(model=FunctionModel(never)), \
+            triage.perception_agent.override(model=scripted(("OUTPUT", {"verdict": "escalate", "priority": "high",
+                                                                         "reason": reason}))):
+        final = triage(PCAND, tools, [])
+    assert final["reason"] == reason and triage.stats["CAM-B-G509-0001"]["overrides"] == []
+
+
+def test_apply_rules_fight_always_high():
+    out = TriageVerdict(verdict="dismiss", priority="low", reason="Two people play-fight, then shake hands.")
+    final, overrides = apply_rules(FIGHT, out, None, [], [], [_step("roster")])
+    assert final["verdict"] == "escalate" and final["priority"] == "high"
+    assert final["reason"].endswith(" [Rule: fight alerts always go to a person, priority high.]")
+    assert overrides == ["safety rule"]
+
+
+def test_uncited_dismissal_of_a_perception_alert_goes_to_a_person():
+    out = TriageVerdict(verdict="dismiss", priority="low", reason="Probably the weekend guard's car.")
+    for trace in ([], [_step("get_clip"), _step("procedures")], [_step("access_log", ok=False)],
+                  [_step("access_log", rows=0), _step("roster", rows=0)]):
+        final, overrides = apply_rules(PCAND, out, None, [], [], trace)
+        assert (final["verdict"], final["priority"]) == ("escalate", "medium"), trace
+        assert final["reason"].endswith(" [Rule: a dismissal must rest on the access log, the roster or the video; "
+                                        "sent to a person.]")
+        assert overrides == ["uncited dismissal"]
+
+
+def test_cited_dismissal_stands():
+    out = TriageVerdict(verdict="dismiss", priority="low", reason="Badge B-1 at Door 1 at 02:00:08 explains it.")
+    for trace in ([_step("access_log")], [_step("roster")], [_step("ask_video")], [_step("second_look")]):
+        final, overrides = apply_rules(PCAND, out, None, [], [], trace)
+        assert final["verdict"] == "dismiss" and overrides == [], trace
+
+
+def test_oracle_dismissal_needs_no_citation():
+    out = TriageVerdict(verdict="dismiss", priority="low", reason="A shadow on the dock, judged a look-alike.")
+    final, overrides = apply_rules(CANDIDATE, out, None, [], [], [])
+    assert final["verdict"] == "dismiss" and overrides == []
+
+
+def test_first_video_answer_accepts_person_or_vehicle_for_activity():
+    trace = [{"tool": "get_clip", "ok": True, "args": {"camera_id": "CAM-B"}, "result": {"path": "c.mp4"}},
+             {"tool": "ask_video", "ok": True, "args": {"clip_path": "c.mp4"},
+              "result": {"events": [_ev("after_hours_vehicle", True)]}}]
+    assert first_video_answer(trace, "CAM-B", "after_hours_activity") == "real"

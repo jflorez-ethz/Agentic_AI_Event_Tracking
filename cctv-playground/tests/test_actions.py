@@ -54,3 +54,12 @@ def test_real_procedures_have_rule_7():
 def test_actions_for_fight_and_activity(kind, text):
     from agentlab.actions import proposed_action
     assert proposed_action(kind, "Yard") == text
+
+
+RULE_8 = "8. Fight: always alert, priority high, whatever the time and whoever it is. Never dismissed automatically."
+
+
+def test_kit_and_real_procedures_have_rule_8():
+    assert RULE_8 in (ROOT / "context" / "procedures.md").read_text().splitlines()
+    assert RULE_8 in make_real_site.procedures_text().splitlines()
+    assert RULE_8 in (ROOT / "context" / "real" / "procedures.md").read_text().splitlines()

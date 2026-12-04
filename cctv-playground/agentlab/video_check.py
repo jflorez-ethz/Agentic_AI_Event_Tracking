@@ -21,13 +21,17 @@ DEFAULT_MODEL = "claude-haiku-5-5"
 STRONG_MODEL = "claude-sonnet-5-5"
 
 
+# Event types that answer an alert of another kind: movement in a closed zone is a person or a vehicle.
+ACCEPTED_TYPES = {"after_hours_activity": ("after_hours_person", "after_hours_vehicle")}
+
+
 def escalation_reason(alert_kind: str, events: list[dict]) -> str | None:
     """Why Haiku's answer goes to Sonnet, or None to keep it."""
     if alert_kind == "unattended_object":
         return "unattended object alert"
     if any(e.get("event_type") == "unattended_object" for e in events):
         return "answer mentions an unattended object"
-    if not any(e.get("event_type") == alert_kind for e in events):
+    if not any(e.get("event_type") in ACCEPTED_TYPES.get(alert_kind, (alert_kind,)) for e in events):
         return f"no {alert_kind} event in the answer"
     return None
 

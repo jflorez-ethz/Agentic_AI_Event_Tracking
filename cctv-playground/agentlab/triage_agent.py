@@ -32,7 +32,7 @@ from pydantic_ai import (
 )
 
 from agentlab.usage import log_call
-from agentlab.video_check import VideoChecker
+from agentlab.video_check import ACCEPTED_TYPES, VideoChecker
 from cctv_playground.tools import AgentTools
 from cctv_playground.triage_stub import NEVER_DISMISS
 
@@ -44,7 +44,11 @@ NEIGHBOUR_REASON_CHARS = 200  # how much of a neighbouring alert's reason the ta
 KEYS = ("verdict", "priority", "reason", "evidence", "linked_to")
 
 SAFETY_NOTE = " [Rule: person-down and fire alerts always go to a person, priority high.]"
+SAFETY_NOTES = {"fight": " [Rule: fight alerts always go to a person, priority high.]"}
 BAD_LINK_NOTE = " [Rule: link target is not an open alert on a neighbouring camera; sent to a person.]"
+UNCITED_NOTE = " [Rule: a dismissal must rest on the access log, the roster or the video; sent to a person.]"
+RECORD_TOOLS = ("access_log", "roster")
+VIDEO_TOOLS = ("ask_video", "second_look")
 
 INSTRUCTIONS = """\
 You are the triage step in the control room of an industrial or logistics site. The site is
@@ -98,6 +102,63 @@ Your verdict:
 """
 
 
+PERCEPTION_INSTRUCTIONS = """\
+You are the triage step in the control room of an industrial or logistics site. The site is
+closed, except for the people and zones the roster lists. The perception chain watches the cameras
+and has raised an alert. Check it the way an experienced operator would, then give your verdict.
+
+The perception chain has already looked at the video. Its answer is in the task: start from it,
+not from ask_video. The task gives its class, its person check (confirmed, not_confirmed,
+unverified or none), the model's verdict, its sentence about the event and its summary of the scene.
+
+The usual route:
+1. Read the perception answer in the task.
+2. Check access_log for the doors of the alert's camera over the 10 minutes before first seen
+   (up to now), and roster at the first-seen time. Read procedures when the case is unclear.
+3. Check whether an open alert on a neighbouring camera (listed in the task with the start of its
+   reason) covers the same event: compare its reason with the perception sentence.
+4. Give your verdict.
+
+Use ask_video or second_look only in three cases: a zone alert with no person confirmed (event type
+after_hours_activity), an unattended object alert, or when the perception answer and the site context
+disagree. For a zone alert with no person confirmed, cut a clip with get_clip from 20 s before first
+seen to now and ask what moves in the zone: a person, a vehicle or nothing.
+
+Using the tools:
+- Times are site clock times such as 02:10:05. Never ask for footage or log entries after the
+  site time now: nothing later has been recorded. If a tool returns an error, read it, correct
+  the request (for example an earlier end time) and carry on.
+- ask_video takes clips of 60 s or less. It gives event times in seconds from the start of the
+  clip, not site times. Add them to the clip's start time to get site times.
+- A neighbouring camera's clip is 60 s or less, centred on the neighbouring alert's first-seen
+  time (with no alert there, on this alert's first-seen time), and never past now.
+- second_look has a stronger video model look again at 15 s either side of a site time. At most
+  2 second looks per alert, and none when ask_video already answered with the stronger model (its
+  "model" field is claude-sonnet-5-5).
+
+Your verdict:
+- An alert marked shown first is already on the guard's screen. You cannot dismiss or delay it:
+  give escalate, with the context you checked (access log, roster, neighbouring alerts), a priority
+  and a reason. Name in the reason any open alert on a neighbouring camera that shows the same event.
+- person_down and fight alerts are always escalated with priority high.
+- dismiss, priority low. Dismiss only a zone alert, and only when the access log, the roster or the
+  video explains it. The reason cites it: the door and time of the badge, the roster entry, or what
+  the video shows.
+- linked: only for a zone alert, to an open alert on a neighbouring camera, listed in the task, that
+  shows the same event within 5 minutes. Link only when the neighbouring alert's reason describes the
+  same kind of vehicle or person (type and colour match) and the timing fits. If the description
+  differs or is unclear, escalate instead of linking. Put that alert's id in linked_to and use its
+  priority.
+- escalate: everything else, and whenever you are unsure. Priority high for a person-down, a fight,
+  or a person or vehicle that nothing explains; medium for an unattended object or an unclear case.
+- reason: one to three sentences saying what was seen, on which camera, when (site time), and
+  which context you checked (access log, roster, neighbouring alerts).
+- Never identify people or describe their face. The reason never mentions gender, age or
+  ethnicity, even when the perception answer or ask_video's answer does; write "a person". For
+  example "a person in a blue jacket", not "a woman in a blue jacket".
+"""
+
+
 class TriageVerdict(BaseModel):
     verdict: Literal["escalate", "dismiss", "linked"]
     priority: Literal["high", "medium", "low"]
@@ -121,10 +182,10 @@ def _doc(method: Callable) -> Callable:
     return deco
 
 
-def build_agent(model: str = BRAIN_MODEL) -> Agent[TriageDeps, TriageVerdict]:
+def build_agent(model: str = BRAIN_MODEL, instructions: str = INSTRUCTIONS) -> Agent[TriageDeps, TriageVerdict]:
     # defer_model_check: the model (and its API key) is resolved at the first run, so tests can
     # build the agent and override the model without a key.
-    agent = Agent(model, deps_type=TriageDeps, output_type=TriageVerdict, instructions=INSTRUCTIONS,
+    agent = Agent(model, deps_type=TriageDeps, output_type=TriageVerdict, instructions=instructions,
                   retries=2, defer_model_check=True)
 
     # Every wrapper holds deps.lock and is marked sequential: Pydantic AI runs sync tools in
@@ -215,16 +276,37 @@ def _reason_start(reason: str) -> str:
     return cut + "..." if len(flat) > NEIGHBOUR_REASON_CHARS else cut
 
 
+def perception_lines(candidate: dict) -> list[str]:
+    """What the perception chain said, for the task. No image path and no box: the agent cannot use them."""
+    p = candidate["perception"]
+    route = ("shown first (already on the guard's screen)" if candidate.get("route") == "shown_first"
+             else "agent first (the guard sees it only if you escalate)")
+    where = "whole scene" if p.get("whole_scene") else f"zoom {p.get('zoom') or 'none'}"
+    lines = [
+        f"- Route: {route}",
+        f"- Perception: class {p['cls']}, person check {p.get('verification') or 'none'}, "
+        f"model verdict {p.get('verdict') or 'none yet'}, {where}",
+        f'- Perception sentence: "{p.get("sentence") or "none yet"}"',
+        f'- Perception scene summary: "{p.get("summary") or "none"}"',
+    ]
+    if candidate.get("follow_up_of"):
+        lines.append(f"- Follow-up of {candidate['follow_up_of']}: the same perception alert, still active")
+    return lines
+
+
 def task_message(candidate: dict, now: str, camera, open_alerts: list[dict]) -> str:
     """The task for one alert, built in code. Never includes labels or ground truth."""
     neighbors = list(camera.neighbors)
+    perception = "perception" in candidate
     lines = [
-        "A detector raised this alert. Check it and give your verdict.",
+        "The perception chain raised this alert. Check it and give your verdict." if perception
+        else "A detector raised this alert. Check it and give your verdict.",
         f"- Alert id: {candidate['candidate_id']}",
         f"- Camera: {candidate['camera_id']}, zone: {candidate['zone']}",
         f"- Event type: {candidate['kind']}",
         f"- First seen: {_hms(candidate['first_seen'])}",
         f"- Detected at: {_hms(candidate['detected_at'])}",
+        *(perception_lines(candidate) if perception else []),
         f"- Site time now: {now}",
         f"- Doors on this camera: {', '.join(camera.doors) or 'none'}",
         f"- Neighbouring cameras: {', '.join(neighbors) or 'none'}",
@@ -265,11 +347,24 @@ def first_video_answer(trace: list[dict], camera_id: str, kind: str) -> str | No
             continue
         if camera_of.get(step["args"].get("clip_path")) != camera_id:
             continue
-        mine = [e for e in step["result"].get("events") or [] if e.get("event_type") == kind]
+        wanted = ACCEPTED_TYPES.get(kind, (kind,))
+        mine = [e for e in step["result"].get("events") or [] if e.get("event_type") in wanted]
         if any(e.get("real") for e in mine):
             return "real"
         return "look-alike" if mine else "none"
     return None
+
+
+def cited(trace: list[dict]) -> bool:
+    """Whether a dismissal can rest on something: access-log or roster rows, or an answer from the video."""
+    for step in trace:
+        if not step.get("ok") or not isinstance(step.get("result"), dict):
+            continue
+        if step["tool"] in VIDEO_TOOLS:
+            return True
+        if step["tool"] in RECORD_TOOLS and (step["result"].get("count") or step["result"].get("rows")):
+            return True
+    return False
 
 
 def apply_rules(candidate: dict, out: TriageVerdict | None, failure: str | None, open_alerts: list[dict],
@@ -285,8 +380,13 @@ def apply_rules(candidate: dict, out: TriageVerdict | None, failure: str | None,
 
     if candidate["kind"] in NEVER_DISMISS and not (verdict == "escalate" and priority == "high"):
         verdict, priority = "escalate", "high"
-        reason += SAFETY_NOTE
+        reason += SAFETY_NOTES.get(candidate["kind"], SAFETY_NOTE)
         overrides.append("safety rule")
+
+    if verdict == "dismiss" and "perception" in candidate and not cited(trace):
+        verdict, priority = "escalate", "medium"
+        reason += UNCITED_NOTE
+        overrides.append("uncited dismissal")
 
     if verdict == "linked":
         valid = {a["id"] for a in open_alerts if a["candidate"]["camera_id"] in neighbors}
@@ -310,6 +410,7 @@ class AgentTriage:
         self.model = model
         self.model_id = model.split(":", 1)[1] if ":" in model else model
         self.agent = build_agent(model)
+        self.perception_agent = build_agent(model, PERCEPTION_INSTRUCTIONS)  # for candidates with `perception`
         self.run_dir = Path(run_dir) if run_dir else None
         self.request_limit = request_limit
         self.checker_factory = checker_factory or self._default_checker
@@ -336,7 +437,8 @@ class AgentTriage:
         out, failure = None, None
         with capture_run_messages() as messages:
             try:
-                result = self.agent.run_sync(task, deps=deps,
+                agent = self.perception_agent if "perception" in candidate else self.agent
+                result = agent.run_sync(task, deps=deps,
                                              usage_limits=UsageLimits(request_limit=self.request_limit))
                 out = result.output
             except Exception as err:  # noqa: BLE001 - any failure sends the alert to a person
