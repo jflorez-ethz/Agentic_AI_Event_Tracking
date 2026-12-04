@@ -107,3 +107,47 @@ def rules_for(site, *rules: dict, records=None):
     from cctv_playground.site_rules import SiteRules
     return SiteRules({"version": 1, "site": site.name, "rules": list(rules), "wishes": []}, site,
                      records or demo_records(site))
+
+
+# --- the candidates of one recorded agent run -----------------------------------------------------------------
+# The 11 alerts of the kept run runs/triage/20261204-121359-r1 on the demo site: camera, kind, first seen,
+# detected, perception's person check, what the run decided, and how the row hangs on its card. Written here by
+# hand, because runs/ is not in git. (alert, camera, kind, first seen, detected, n, follow-up, check, verdict,
+# priority, follows, hint)
+RECORDED = [
+    ("A-001", "CAM-03", "after_hours_person", "13:50:00", "13:50:11", 1, None, "confirmed", "dismiss", "low", None, False),
+    ("A-002", "CAM-01", "after_hours_activity", "13:51:10", "13:51:23", 1, None, "not_confirmed", "escalate", "high", None, False),
+    ("A-003", "CAM-02", "after_hours_activity", "13:51:20", "13:51:32", 1, None, "not_confirmed", "escalate", "high", None, False),
+    ("A-004", "CAM-03", "after_hours_person", "13:52:10", "13:52:24", 1, 2, "confirmed", "dismiss", "low", "A-001", False),
+    ("A-005", "CAM-01", "after_hours_person", "13:52:50", "13:53:03", 1, 2, "confirmed", "escalate", "high", "A-002", False),
+    ("A-006", "CAM-03", "after_hours_person", "13:54:20", "13:54:31", 1, 3, "confirmed", "dismiss", "low", "A-001", False),
+    ("A-007", "CAM-02", "after_hours_person", "13:54:30", "13:54:43", 2, None, "confirmed", "escalate", "high", None, False),
+    ("A-008", "CAM-04", "person_down", "13:56:30", "13:56:45", 1, None, None, "escalate", "high", None, False),
+    ("A-009", "CAM-05", "unattended_object", "13:58:50", "13:59:30", 53, None, None, "escalate", "medium", None, True),
+    ("A-010", "CAM-04", "person_down", "13:59:40", "13:59:53", 3, None, None, "escalate", "high", None, False),
+    ("A-011", "CAM-07", "after_hours_person", "14:02:20", "14:02:33", 1, None, "confirmed", "escalate", "high", None, False),
+]
+
+
+def recorded_run(folder: Path, change=None) -> Path:
+    """A run folder (alerts.jsonl) holding the 11 alerts of the kept run. change(alert id, fields) may edit the
+    stored fields of an alert, for example to make a run that was itself made with rules."""
+    from datetime import datetime
+
+    from cctv_playground.alerts import AlertStore
+    from cctv_playground.linking import title
+    run = Path(folder) / "run"
+    store = AlertStore(run)
+    for aid, camera, kind, first, detected, n, follow, check, verdict, priority, follows, hint in RECORDED:
+        cand = candidate(camera, kind, first, detected, n=n, follow=follow, verification=check, hint=hint)
+        fields = {"verdict": verdict, "priority": priority, "reason": f"Recorded: {verdict}.", "evidence": [],
+                  "linked_to": None, "state": "checked", "route": cand["route"], "title": title([kind])}
+        if follows:
+            fields["follows"] = follows
+        trace = [{"site_time": detected, "tool": "roster", "args": {}, "ok": True, "result": {"rows": []}}]
+        if change:
+            change(aid, fields)
+        alert = store.add(cand, fields, [] if fields.get("explained_by") == "rule" else trace,
+                          datetime.fromisoformat(DAY + detected))
+        assert alert["id"] == aid
+    return run
