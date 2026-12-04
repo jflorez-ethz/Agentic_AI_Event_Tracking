@@ -514,3 +514,199 @@ def test_cited_records_lose_gender_words(site):
 def test_a_camera_the_site_does_not_have_matches_nothing(site, records):
     stray = {**hall(), "camera_id": "CAM-99"}
     assert match(full(site), stray, site, records) is None
+
+
+# === rules task 3: the decision for one candidate (design section 4), and the starter rules ================
+from cctv_playground.site_rules import SiteRules  # noqa: E402
+
+WHOLE_DAY = {"from": "00:00", "to": "24:00"}
+
+
+def book(site, records, *rules: dict) -> SiteRules:
+    return SiteRules({"version": 1, "site": site.name, "rules": list(rules), "wishes": []}, site, records)
+
+
+def plain(site, rid: str, **changes) -> dict:
+    """An explain rule with no video question, matching the hall alerts by the roster."""
+    return full(site, id=rid, **changes)
+
+
+def asks(site, rid: str, **changes) -> dict:
+    return full(site, id=rid, look="Are the people sitting in the stands?", **changes)
+
+
+def always(site, rid: str, **changes) -> dict:
+    return full(site, id=rid, then="always_alert", evidence=None, words=None, **changes)
+
+
+def sets_priority(site, rid: str, priority: str = "medium", **changes) -> dict:
+    return full(site, id=rid, then="priority", priority=priority, evidence=None, words=None, **changes)
+
+
+def instructs(site, rid: str, text: str = "Call the event organiser first.", **changes) -> dict:
+    return full(site, id=rid, then="instruction", instruction=text, evidence=None, words=None, **changes)
+
+
+def test_no_rule_matches(site, records):
+    stairs = candidate("CAM-07", "after_hours_person", "14:02:20", "14:02:33", verification="confirmed")
+    d = book(site, records, plain(site, "R-001")).decide(stairs)
+    assert d == {"action": None, "rule": None, "evidence": None, "record": None, "task": None, "matched": [],
+                 "priority": None, "instruction": None, "error": None}
+
+
+def test_order(site, records):
+    look, explain, alert = asks(site, "R-001"), plain(site, "R-002"), always(site, "R-003")
+    d = book(site, records, look, explain, alert).decide(hall())
+    assert (d["action"], d["rule"]["id"]) == ("always_alert", "R-003")           # always_alert wins
+    assert [m["id"] for m in d["matched"]] == ["R-001", "R-002", "R-003"]        # every match is recorded
+    assert d["matched"][0] == {"id": "R-001", "name": look["name"], "then": "explain"}
+    assert d["record"] is None and d["task"] is None
+    d = book(site, records, look, explain).decide(hall())
+    assert (d["action"], d["rule"]["id"]) == ("explain", "R-002")                # no question beats a question
+    d = book(site, records, plain(site, "R-005", name="Second"), plain(site, "R-004", name="First")).decide(hall())
+    assert d["rule"]["id"] == "R-005"                                            # file order, not id order
+    d = book(site, records, look).decide(hall())
+    assert (d["action"], d["rule"]["id"]) == ("look", "R-001")
+
+
+def test_first_priority_and_first_instruction(site, records):
+    d = book(site, records, sets_priority(site, "R-001", "medium"), sets_priority(site, "R-002", "low"),
+             instructs(site, "R-003", "Call the organiser."), instructs(site, "R-004", "Call the supervisor.")
+             ).decide(hall())
+    assert d["action"] is None and (d["priority"]["id"], d["instruction"]["id"]) == ("R-001", "R-003")
+    assert [m["then"] for m in d["matched"]] == ["priority", "priority", "instruction", "instruction"]
+
+
+def test_draft_and_off_rules_do_nothing(site, records):
+    d = book(site, records, plain(site, "R-001", status="draft"), always(site, "R-002", status="off"),
+             instructs(site, "R-003", status="draft")).decide(hall())
+    assert d["action"] is None and d["matched"] == [] and d["instruction"] is None
+
+
+def test_explain_record(site, records):
+    d = book(site, records, plain(site, "R-001")).decide(hall())
+    record = d["record"]
+    assert (record["verdict"], record["priority"], record["state"], record["route"]) == \
+        ("dismiss", "low", "explained", "agent_first")
+    assert (record["explained_by"], record["rule_id"], record["rule_name"]) == \
+        ("rule", "R-001", "Hall: people during a booked event")
+    assert record["rule_words"] == "People in the Hall during a booked event are expected."
+    assert record["rule_evidence"]["roster"]["who"] == "Hall booking (event of about 20 people)"
+    assert record["title"] == "Person in a closed zone" and record["evidence"] == [] and record["linked_to"] is None
+    assert record["reason"].startswith("People in the Hall during a booked event are expected.")
+    assert "Site rule R-001" in record["reason"] and "Roster: Hall booking" in record["reason"]
+    assert "13:00 to 15:00" in record["reason"]
+    json.dumps(d)  # plain data all the way down
+
+
+def test_follow_ups_are_decided_like_first_candidates(site, records):
+    follow = hall("13:52:10", "13:52:24", follow=2)
+    d = book(site, records, plain(site, "R-001")).decide(follow)
+    assert d["action"] == "explain" and d["record"]["rule_id"] == "R-001"
+
+
+def test_look_task(site, records):
+    d = book(site, records, asks(site, "R-001")).decide(hall())
+    assert d["action"] == "look" and d["record"] is None
+    assert d["task"] == {"id": "R-001", "name": "Hall: people during a booked event",
+                         "words": "People in the Hall during a booked event are expected.",
+                         "look": "Are the people sitting in the stands?", "cited": d["task"]["cited"]}
+    assert d["task"]["cited"].startswith("Roster: Hall booking")
+
+
+def step(tool: str, ok: bool = True) -> dict:
+    return {"site_time": "13:50:12", "tool": tool, "args": {}, "ok": ok, "result": {}}
+
+
+def test_after_agent(site, records):
+    rules = book(site, records, asks(site, "R-001"))
+    look = rules.decide(hall())
+    dismiss = {"verdict": "dismiss", "priority": "low", "reason": "People sit in the stands.", "evidence": [],
+               "linked_to": None}
+    got = rules.after_agent(look, hall(), dismiss, [step("roster"), step("get_clip"), step("ask_video")])
+    assert (got["explained_by"], got["rule_id"], got["rule_name"]) == ("rule+agent", "R-001", look["rule"]["name"])
+    assert got["rule_words"] and got["rule_evidence"]["roster"]
+    assert rules.after_agent(look, hall(), dismiss, [step("second_look")])["explained_by"] == "rule+agent"
+    # no video answer: the agent explained it by itself
+    assert rules.after_agent(look, hall(), dismiss, [step("roster"), step("ask_video", ok=False)]) == \
+        {"explained_by": "agent"}
+    assert rules.after_agent(look, hall(), {**dismiss, "verdict": "escalate"}, [step("ask_video")]) == {}
+    assert rules.after_agent(look, hall(), {**dismiss, "verdict": "linked"}, [step("ask_video")]) == {}
+    # no rule involved: an agent dismissal is still recorded as explained by the agent
+    nothing = book(site, records).decide(hall())
+    assert book(site, records).after_agent(nothing, hall(), dismiss, [step("ask_video")]) == {"explained_by": "agent"}
+
+
+def test_finish(site, records):
+    rules = book(site, records, sets_priority(site, "R-001", "medium"), sets_priority(site, "R-002", "low"),
+                 instructs(site, "R-003", "Call the organiser."), instructs(site, "R-004", "Call the supervisor."))
+    d = rules.decide(hall())
+    escalated = {"verdict": "escalate", "priority": "high", "reason": "Nothing explains it."}
+    got = rules.finish(d, hall(), escalated)
+    assert (got["priority"], got["agent_priority"], got["priority_rule"]) == ("medium", "high", "R-001")
+    assert (got["instruction"], got["instruction_rule"]) == ("Call the organiser.", "R-003")
+    assert [m["id"] for m in got["rules"]] == ["R-001", "R-002", "R-003", "R-004"]
+    assert escalated == {"verdict": "escalate", "priority": "high", "reason": "Nothing explains it."}  # a copy
+    dismissed = rules.finish(d, hall(), {"verdict": "dismiss", "priority": "low", "reason": "Roster."})
+    assert dismissed["priority"] == "low" and "priority_rule" not in dismissed       # only alerts sent to the guard
+    assert dismissed["instruction"] == "Call the organiser."                         # words go on any alert
+    untouched = rules.finish(book(site, records).decide(hall()), hall(), escalated)
+    assert untouched == escalated                                                    # no rule matched: nothing added
+
+
+def test_finish_marks_an_always_alert(site, records):
+    rules = book(site, records, always(site, "R-009"))
+    got = rules.finish(rules.decide(hall()), hall(), {"verdict": "escalate", "priority": "high", "reason": "x"})
+    assert got["always_alert"] == "R-009" and got["rules"] == [
+        {"id": "R-009", "name": "Hall: people during a booked event", "then": "always_alert"}]
+
+
+def test_candidate_the_rules_cannot_place(site, records):
+    """Review focus 4: no rule, and no crash."""
+    rules = book(site, records, plain(site, "R-001"), always(site, "R-002"))
+    stray = rules.decide({**hall(), "camera_id": "CAM-99"})
+    assert stray["action"] is None and stray["matched"] == [] and stray["error"] is None
+    oracle = {"candidate_id": "CAM-03-1", "camera_id": "CAM-03", "zone": "Hall", "kind": "after_hours_person",
+              "first_seen": "2018-03-11T13:50:00", "detected_at": "2018-03-11T13:50:10"}  # no route, no perception
+    assert rules.decide(oracle)["action"] == "always_alert"      # an always_alert rule needs neither
+    assert book(site, records, plain(site, "R-001")).decide(oracle)["action"] is None  # but nothing explains it
+    broken = rules.decide({"candidate_id": "x", "camera_id": "CAM-03", "kind": "after_hours_person",
+                           "route": "agent_first"})                # no times at all
+    assert broken["action"] is None and broken["matched"] == [] and broken["error"].startswith("KeyError")
+
+
+def test_an_error_never_explains(site):
+    class Broken:
+        def roster(self, at):
+            raise RuntimeError("the roster file is gone")
+
+        def access_log(self, start, end, door=None):
+            return []
+
+    rules = SiteRules({"rules": [always(site, "R-001"), instructs(site, "R-002"), sets_priority(site, "R-003"),
+                                 plain(site, "R-004")]}, site, Broken())
+    d = rules.decide(hall())
+    assert d == {"action": None, "rule": None, "evidence": None, "record": None, "task": None, "matched": [],
+                 "priority": None, "instruction": None, "error": "RuntimeError: the roster file is gone"}
+    assert rules.finish(d, hall(), {"verdict": "escalate", "priority": "high"}) == \
+        {"verdict": "escalate", "priority": "high"}
+
+
+def test_starter_rules_load(site, records, tmp_path):
+    data = load_rules(ROOT / "site_rules.real.yaml", site)
+    assert [(r["id"], r["status"], r["then"], r["source"]) for r in data["rules"]] == [
+        ("R-001", "active", "explain", "starter"), ("R-002", "active", "explain", "starter"),
+        ("R-003", "active", "explain", "starter")]
+    r1, r2, r3 = data["rules"]
+    assert r1["cameras"] == ["CAM-03"] and r1["evidence"]["roster"] is True and r1["look"] is None
+    assert r2["areas"] == ["Lobby", "Waiting area"] and r2["when"] == {"days": ["sun"], "from": "13:00", "to": "15:00"}
+    assert r3["cameras"] == ["CAM-01"] and r3["evidence"]["badge"] == {"doors": ["Main gate"], "within_min": 2}
+    assert r3["look"] == "Is the moving object a vehicle?"
+    assert all(set(r["kinds"]) == {"after_hours_person", "after_hours_activity"} for r in data["rules"])
+    rules = SiteRules(data, site, records)
+    assert rules.decide(hall())["record"]["rule_id"] == "R-001"
+    # the file is already in the form save_rules writes, so a later save only changes what was changed
+    copy = tmp_path / "copy.yaml"
+    copy.write_text((ROOT / "site_rules.real.yaml").read_text(encoding="utf-8"), encoding="utf-8")
+    save_rules(copy, data)
+    assert copy.read_text(encoding="utf-8") == (ROOT / "site_rules.real.yaml").read_text(encoding="utf-8")

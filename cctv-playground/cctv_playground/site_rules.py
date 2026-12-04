@@ -15,13 +15,15 @@ Nothing in this module calls a model or reads a video.
 """
 from __future__ import annotations
 
+import json
 import re
 from datetime import datetime, timedelta
 from pathlib import Path
 
 import yaml
 
-from .linking import CARD_TITLES
+from .linking import CARD_TITLES, title
+from .perception import is_hint
 from .routes import PRIORITY_FLOOR, RANK
 from .site import Site
 from .wording import GENDER_AGE_WORDS, neutral
@@ -493,6 +495,121 @@ def cite(evidence: dict) -> str:
     if evidence.get("person_check"):
         parts.append(f"Perception's person check: {evidence['person_check'].replace('_', ' ')}.")
     return neutral(" ".join(parts))
+
+
+# --- at run time: the decision for one candidate (design section 4) -----------------------------------------
+VIDEO_TOOLS = ("ask_video", "second_look")  # a successful one of these is "a video check"
+NO_RULE = {"action": None, "rule": None, "evidence": None, "record": None, "task": None, "matched": [],
+           "priority": None, "instruction": None, "error": None}
+
+
+def may_be_explained(candidate: dict) -> bool:
+    """The lock, where a rule is applied: only a closed-zone alert on the agent-first route can be explained.
+    Never a fall, a fight or an unattended object, never an alert that is shown first, never an object hint,
+    whatever a rule says and however that rule was built."""
+    return candidate.get("kind") in EXPLAINABLE and candidate.get("route") == "agent_first" and not is_hint(candidate)
+
+
+def floor_of(kind: str) -> str | None:
+    """The lowest priority a rule may give an alert of this kind sent to the guard. A closed-zone kind has
+    none. A kind this code does not know is treated as urgent."""
+    if kind in FLOORS:
+        return FLOORS[kind]
+    return None if kind in KNOWN_KINDS else "high"
+
+
+class SiteRules:
+    """The active rules of one site, asked once per candidate (routes.handle), after linking and before the
+    agent. `records` is the site context: roster(at) and access_log(start, end, door=None)."""
+
+    def __init__(self, data: dict, site: Site, records):
+        self.data, self.site, self.records = data, site, records
+        self.rules = [r for r in data.get("rules") or [] if r.get("status") == "active"]
+
+    def decide(self, candidate: dict) -> dict:
+        """What the rules say about one candidate. Never raises: any error gives the answer "no rule matched",
+        with the error noted, so an error in the rule code can never explain an alert.
+
+        {"action": "always_alert" | "explain" | "look" | None, "rule", "evidence", "record" (the alert fields of
+        an explained alert), "task" (what the agent's task gains for a look rule), "matched" (every active rule
+        that matched, in file order), "priority" and "instruction" (the first matching rule of each), "error"}"""
+        try:
+            out = self._decide(candidate)
+            json.dumps(out)  # it is stored with the alert: anything that cannot be stored counts as an error
+            return out
+        except Exception as err:  # noqa: BLE001 - the candidate goes on to the agent
+            return {**NO_RULE, "matched": [], "error": f"{type(err).__name__}: {err}"[:300]}
+
+    def _decide(self, candidate: dict) -> dict:
+        explainable = may_be_explained(candidate)
+        found = []
+        for rule in self.rules:
+            if rule["then"] == "explain" and not explainable:
+                continue
+            evidence = match(rule, candidate, self.site, self.records)
+            if evidence is not None:
+                found.append((rule, evidence))
+
+        def first(then: str, look: bool | None = None):
+            return next(((r, e) for r, e in found if r["then"] == then
+                         and (look is None or bool(r.get("look")) == look)), None)
+
+        out = {**NO_RULE, "matched": [{"id": r["id"], "name": r["name"], "then": r["then"]} for r, _ in found]}
+        priority, instruction = first("priority"), first("instruction")
+        out["priority"] = priority[0] if priority else None
+        out["instruction"] = instruction[0] if instruction else None
+
+        chosen = first("always_alert")
+        if chosen:
+            out.update(action="always_alert", rule=chosen[0], evidence=chosen[1])
+        elif chosen := first("explain", look=False):
+            rule, evidence = chosen
+            out.update(action="explain", rule=rule, evidence=evidence, record={
+                "verdict": "dismiss", "priority": "low", "evidence": [], "linked_to": None, "state": "explained",
+                "route": "agent_first", "title": title([candidate["kind"]]),
+                "reason": f"{rule['words']} [Site rule {rule['id']}: {rule['name']}. No agent call.] {cite(evidence)}",
+                **_explained("rule", rule, evidence)})
+        elif chosen := first("explain", look=True):
+            rule, evidence = chosen
+            out.update(action="look", rule=rule, evidence=evidence,
+                       task={"id": rule["id"], "name": rule["name"], "words": rule["words"], "look": rule["look"],
+                             "cited": cite(evidence)})
+        return out
+
+    def after_agent(self, decision: dict, candidate: dict, verdict: dict, trace: list[dict]) -> dict:
+        """The fields an agent-first alert gains once the agent has decided. A dismissal records who explained
+        the alert: the rule and the agent when a look rule matched and the agent got an answer from the video,
+        the agent alone otherwise."""
+        if verdict.get("verdict") != "dismiss":
+            return {}
+        checked_video = any(s.get("tool") in VIDEO_TOOLS and s.get("ok") for s in trace or [])
+        if decision.get("action") == "look" and checked_video and may_be_explained(candidate):
+            return _explained("rule+agent", decision["rule"], decision["evidence"])
+        return {"explained_by": "agent"}
+
+    def finish(self, decision: dict, candidate: dict, fields: dict) -> dict:
+        """The alert fields with the priority rule and the instruction rule applied, and the matches recorded.
+        A priority rule only touches an alert sent to the guard, and never goes below the floor of its kind."""
+        out = dict(fields)
+        if decision.get("matched"):
+            out["rules"] = decision["matched"]
+        if decision.get("action") == "always_alert":
+            out["always_alert"] = decision["rule"]["id"]
+        rule = decision.get("priority")
+        if rule and out.get("verdict") == "escalate" and rule.get("priority") in RANK:
+            wanted, floor = rule["priority"], floor_of(candidate["kind"])
+            if floor and RANK[wanted] < RANK[floor]:
+                wanted = floor
+            out.update(agent_priority=fields.get("priority"), priority=wanted, priority_rule=rule["id"])
+        rule = decision.get("instruction")
+        if rule and rule.get("instruction"):
+            out.update(instruction=rule["instruction"], instruction_rule=rule["id"])
+        return out
+
+
+def _explained(by: str, rule: dict, evidence: dict) -> dict:
+    return {"explained_by": by, "rule_id": rule["id"], "rule_name": rule["name"], "rule_words": rule["words"],
+            "rule_evidence": evidence}
 
 
 # --- plain words ----------------------------------------------------------------------------------------
