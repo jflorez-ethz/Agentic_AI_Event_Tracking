@@ -16,6 +16,9 @@ Run from cctv-playground, with the PERCEPTION environment's Python:
         Gemini once per kept piece and writes incidents.json, status.json and run.json per camera. An interrupted
         run resumes with the same command: answers already received are read from the archive, never paid twice.
 
+A paid run is refused unless the perception code is the frozen tag with no local change. The tag is v1-gel;
+if the chain is frozen again under another tag, name it with --frozen-tag TAG.
+
 Settings are those of the perception pilot: hybrid path, frozen filter parameters, question version 3, model
 gemini-3.6-flash with thinking LOW, one zone file per camera where a zone exists. Person confirmation on zone
 alerts stays off (the chain's default).
@@ -46,7 +49,7 @@ from datetime import datetime
 from pathlib import Path
 
 PLAYGROUND = Path(__file__).resolve().parents[1]
-FROZEN_TAG = "v1-gel"
+FROZEN_TAG = "v1-gel"  # the default of --frozen-tag
 EXPECTED_USD_PER_CALL = 0.0019  # the perception status note of 3 December 2026
 FAKE_TEXT = json.dumps({"findings": [], "summary": "STEP 1 ONLY: no Gemini call was made."})
 
@@ -63,16 +66,25 @@ def git(repo: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
 
 
-def code_version(repo: Path) -> dict:
+def code_version(repo: Path, tag: str = FROZEN_TAG) -> dict:
     """The perception commit, and whether its src and tests are those of the frozen tag with no local change."""
     head = git(repo, "rev-parse", "HEAD").stdout.strip() or None
-    tag = git(repo, "rev-parse", "--verify", "--quiet", f"{FROZEN_TAG}^{{commit}}")
-    if tag.returncode != 0:
-        return {"commit": head, "tag": FROZEN_TAG, "same_as_tag": None, "clean": None, "frozen": False,
-                "why": f"tag {FROZEN_TAG} not found: run 'git fetch origin --tags' in the perception worktree"}
-    same = git(repo, "diff", "--quiet", FROZEN_TAG, "HEAD", "--", "src", "tests").returncode == 0
+    found = git(repo, "rev-parse", "--verify", "--quiet", f"{tag}^{{commit}}")
+    if found.returncode != 0:
+        return {"commit": head, "tag": tag, "same_as_tag": None, "clean": None, "frozen": False,
+                "why": f"tag {tag} not found: run 'git fetch origin --tags' in the perception worktree, "
+                       "or name the right tag with --frozen-tag"}
+    same = git(repo, "diff", "--quiet", tag, "HEAD", "--", "src", "tests").returncode == 0
     clean = git(repo, "status", "--porcelain", "--", "src", "tests").stdout.strip() == ""
-    return {"commit": head, "tag": FROZEN_TAG, "same_as_tag": same, "clean": clean, "frozen": same and clean}
+    return {"commit": head, "tag": tag, "same_as_tag": same, "clean": clean, "frozen": same and clean}
+
+
+def refusal(version: dict) -> str | None:
+    """Why a paid run is refused for this code version, or None when the code is the frozen tag."""
+    if version["frozen"]:
+        return None
+    return (f"refusing a paid run: the perception code is not the frozen {version['tag']} ({version}). "
+            "If the chain was frozen again under another tag, name it with --frozen-tag TAG.")
 
 
 def load_env_key(env_file: Path) -> None:
@@ -94,7 +106,7 @@ def stub_detector(image):
 stub_detector.name = "stub (test of the script only)"
 
 
-def main() -> None:
+def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", required=True, help="name of the run, e.g. dev-01")
     ap.add_argument("--site", default=str(PLAYGROUND / "site_real" / "index.json"))
@@ -104,8 +116,14 @@ def main() -> None:
     ap.add_argument("--cameras", help="comma-separated camera ids (default: all)")
     ap.add_argument("--ceiling", type=float, default=3.0, help="spending ceiling in USD for the whole run")
     ap.add_argument("--send", action="store_true", help="step 2: ask Gemini (paid, waits for 'send')")
+    ap.add_argument("--frozen-tag", default=FROZEN_TAG,
+                    help=f"the git tag the perception code must match for a paid run (default: {FROZEN_TAG})")
     ap.add_argument("--stub-detector", action="store_true", help=argparse.SUPPRESS)
-    args = ap.parse_args()
+    return ap
+
+
+def main() -> None:
+    args = parser().parse_args()
 
     repo = Path(args.perception).resolve()
     if not (repo / "src" / "security_augmented").is_dir():
@@ -123,9 +141,9 @@ def main() -> None:
     v3 = replace(replace(FilterParams(), **json.loads((cv_dir / "frozen_params.json").read_text())["params"]),
                  **json.loads((cv_dir / "meva_threshold_frozen.json").read_text())["params"])
 
-    version = code_version(repo)
-    if args.send and not version["frozen"]:
-        raise SystemExit(f"refusing a paid run: the perception code is not the frozen {FROZEN_TAG} ({version})")
+    version = code_version(repo, args.frozen_tag)
+    if args.send and refusal(version):
+        raise SystemExit(refusal(version))
     if args.send and args.stub_detector:
         raise SystemExit("refusing a paid run with the stub detector")
 
