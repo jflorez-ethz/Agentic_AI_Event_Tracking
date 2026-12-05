@@ -22,6 +22,7 @@ from cctv_playground.routes import RANK, UNKNOWN_FLOOR, PRIORITY_FLOOR
 from cctv_playground.site_rules import cite, may_be_explained
 
 from . import checks as ck
+from . import media
 from .cleaner import clean_sentence
 from .config import Settings
 from .rules import RuleBook
@@ -161,6 +162,7 @@ def _card(run: RunFiles, book: RuleBook, row: dict, settings: Settings) -> dict:
     number = PROCEDURE.get(first["kind"]) if run.records is not None else None
     source = settings.source_of(camera.id)
     clip = first["video"] or {}
+    found = media.info(run, settings, cid)
     return {
         "id": cid, "camera": camera.id, "area": camera.zone, "group": _group(kinds),
         "appears_at": first["resolved_at"] if first["path"] == "hint" else first["detected_at"],
@@ -168,9 +170,9 @@ def _card(run: RunFiles, book: RuleBook, row: dict, settings: Settings) -> dict:
         "procedure": {"lead": f"Procedure {number}." if number else "What to do.",
                       "text": proposed_action(first["kind"], camera.zone)},
         "alerts": alerts, "attached": attached, "updates": updates,
-        "media": {"still": {"at": first["first_seen"], "ok": False, "reason": "missing"},
+        "media": {"still": {"at": first["first_seen"], **found["still"]},
                   "clip": {"from": clip.get("from") if clip.get("from") is not None else first["first_seen"],
-                           "to": clip.get("to"), "ok": False, "reason": "missing"},
+                           "to": clip.get("to"), **found["clip"]},
                   "credit": source.credit if source else None},
     }
 

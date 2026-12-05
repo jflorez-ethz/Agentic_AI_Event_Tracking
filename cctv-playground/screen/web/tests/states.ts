@@ -37,7 +37,7 @@ function sentencesOf(node: unknown, out: unknown[] = []): unknown[] {
  * The inbox with the longest title and sentence of both runs on every card, and 30 strips in the queue.
  * The copies get new ids and appear at 0, so all of them are on screen at once.
  */
-async function longContent(page: Page): Promise<void> {
+export async function longContent(page: Page): Promise<void> {
   const models = await allModels(page);
   const title = longest(models.flatMap((m) => m.cards.flatMap((c: any) => c.alerts.map((a: any) => a.title))));
   const sentence = longest(models.flatMap((m) => sentencesOf(m)));
@@ -60,23 +60,35 @@ async function longContent(page: Page): Promise<void> {
     }
     // A strip shows the sentence of its card's latest alert, and a strip that says who explained it has no room for it.
     // So the long sentence goes on every alert of every card, and the long title on every card: the worst case on every strip.
+    // `saw` is the same sentence for the panel of the open card.
     for (const card of cards) {
       card.alerts[0].title = longTitle;
-      for (const a of card.alerts) { a.sentence = longSentence; a.person_check = null; }
+      for (const a of card.alerts) { a.sentence = longSentence; a.saw = longSentence; a.person_check = null; }
     }
     await route.fulfill({ response, json: body });
   });
+}
+
+/** The Images switch off, as the browser would have remembered it. A page is new for every test, so this does not leak. */
+async function imagesOff(page: Page): Promise<void> {
+  await page.addInitScript(() => localStorage.setItem("gs.images", "off"));
 }
 
 // Every screen and state that the browser tests walk through. Later steps add to this list.
 export const states: ScreenState[] = [
   { name: "shell", path: "/#/inbox" },
   { name: "inbox-1359", path: "/?t=13:59:55#/inbox" },
-  { name: "inbox-1359-open", path: "/?t=13:59:55&open=A-009#/inbox" },
   { name: "inbox-quiet", path: "/?t=13:50:05#/inbox" },
-  { name: "inbox-1351-being-checked", path: "/?t=13:51:30&open=A-002#/inbox" },
-  { name: "inbox-never-seen-1203", path: "/?run=20261204-141838&t=12:03:30&open=A-015#/inbox" },
   { name: "inbox-long-content", path: "/?t=13:59:55#/inbox", before: longContent },
+  // the alert panel: the four kinds, a hidden image, a run without site records, the longest words
+  { name: "alert-object", path: "/?t=13:59:55&open=A-009#/inbox" },
+  { name: "alert-fall", path: "/?t=14:00:20&open=A-010#/inbox" },
+  { name: "alert-followups", path: "/?t=13:59:55&open=A-002#/inbox" },
+  { name: "alert-explained-rule", path: "/?t=13:59:55&open=A-001#/inbox" },
+  { name: "alert-being-checked", path: "/?t=13:51:30&open=A-002#/inbox" },
+  { name: "alert-images-off", path: "/?t=13:59:55&open=A-009#/inbox", before: imagesOff },
+  { name: "alert-never-seen", path: "/?run=20261204-141838&t=12:03:30&open=A-015#/inbox" },
+  { name: "alert-long-content", path: "/?t=13:59:55&open=A-001#/inbox", before: longContent },
 ];
 
 /** The path of a state with `theme=<theme>` in its query (before the hash). */

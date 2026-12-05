@@ -1,21 +1,13 @@
-import { Fragment, type ReactElement } from "react";
-import type { Check, Mark, SecondPart, Strip as StripData } from "../state/types";
-import { Busy, Cross, Dash, Ring, Tick } from "../ui/Icon";
+import { Fragment } from "react";
+import type { Check, SecondPart, Strip as StripData } from "../state/types";
+import { Busy } from "../ui/Icon";
+import { MARK_ICON, MARK_SR } from "./Marks";
 import { PriorityIcon, cellClass } from "./Priority";
-
-const MARK_ICON: Record<Mark, () => ReactElement> = {
-  found: () => <Tick />, nothing: () => <Cross />, not_checked: () => <Ring />, none: () => <Dash />,
-};
-const MARK_SR: Record<Mark, string> = {
-  found: ", found", nothing: ", checked, nothing found", not_checked: ", not checked", none: ", nothing to check",
-};
+import { RuleText } from "./RuleText";
 
 /** One part of the second line. A rule's name is a link to the rule. */
 function Part({ part }: { part: SecondPart }) {
-  const name = part.rule ? `rule ${part.rule}` : null;
-  const at = name ? part.text.indexOf(name) : -1;
-  if (!part.rule || !name || at < 0) return <>{part.text}</>;
-  return <>{part.text.slice(0, at)}<a href={`#/rules/${part.rule}`}>{name}</a>{part.text.slice(at + name.length)}</>;
+  return <RuleText text={part.text} rule={part.rule} />;
 }
 
 function Rec({ check }: { check: Check }) {

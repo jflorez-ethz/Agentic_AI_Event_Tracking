@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 from fastapi import FastAPI
-from fastapi.responses import JSONResponse, PlainTextResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
+from . import media
 from .config import ROOT, RunConfig, Settings
 from .model import build_model, run_line
 from .rules import starter_events
@@ -68,6 +69,27 @@ def create_app(settings: Settings, *, report_writer=None, assistant_factory=None
         files = run_of(run)
         return {"run": files.config.id, "started": False, "on_shift": None, "front": None, "events": [],
                 "model": build_model(files, starter_events(files), settings)}
+
+    @app.get("/api/media/{camera}")
+    def get_media(camera: str, run: str | None = None, card: str | None = None, kind: str | None = None,
+                  images: str | None = None):
+        """A card's still or clip. When there is no file the answer is 404 with the reason, never a path."""
+        if images == "off":
+            return JSONResponse({"reason": "hidden"}, status_code=404)
+        files = run_of(run)
+        if kind not in media.KINDS:
+            raise Refused("Ask for kind still or kind clip.", 404)
+        if camera not in {c.id for c in files.site.cameras}:
+            raise Refused(f"There is no camera {camera} in this run.", 404)
+        if not card:
+            raise Refused("Say which card the image is for.", 404)
+        if not any(r["card"] == card and r["camera"] == camera for r in files.cards):
+            known = any(r["card"] == card for r in files.cards)
+            raise Refused(f"Card {card} is not on camera {camera}." if known else f"There is no card {card} in this run.", 404)
+        found = media.find(files, settings, card, kind)
+        if isinstance(found, str):
+            return JSONResponse({"reason": found}, status_code=404)
+        return FileResponse(found)
 
     if (DIST / "index.html").is_file():
         app.mount("/", StaticFiles(directory=DIST, html=True), name="front-end")

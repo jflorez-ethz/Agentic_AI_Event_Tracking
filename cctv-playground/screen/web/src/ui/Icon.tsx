@@ -43,8 +43,10 @@ export function Busy({ size = 12 }: Size) {
 }
 
 /** The four marks of a check. */
-export function Tick({ size = 12 }: Size) {
-  return <svg width={size} height={size} viewBox="0 0 12 12" {...hidden}><path d="M2 6.5l2.6 2.6L10 3.4" fill="none" stroke="currentColor" strokeWidth="2" /></svg>;
+export function Tick({ size = 12, label }: Size & { label?: string }) {
+  // with a label the tick is the only thing that says "done", so a screen reader gets it
+  const says = label ? ({ role: "img", "aria-label": label } as const) : hidden;
+  return <svg width={size} height={size} viewBox="0 0 12 12" {...says}><path d="M2 6.5l2.6 2.6L10 3.4" fill="none" stroke="currentColor" strokeWidth="2" /></svg>;
 }
 export function Cross({ size = 12 }: Size) {
   return <svg width={size} height={size} viewBox="0 0 12 12" {...hidden}><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" strokeWidth="2" fill="none" /></svg>;

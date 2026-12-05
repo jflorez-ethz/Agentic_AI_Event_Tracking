@@ -1,6 +1,6 @@
 import { clock } from "../state/time";
 import type { RunModel, ScreenState } from "../state/types";
-import { PriorityIcon, cellClass } from "./Priority";
+import { Panel } from "./Panel";
 import { Queue } from "./Queue";
 
 interface Props {
@@ -8,6 +8,7 @@ interface Props {
   state: ScreenState;
   onOpen: (card: string) => void;
   jumpTo: (s: number) => void;
+  images: boolean;
 }
 
 /** What the right side says while no card is open. */
@@ -29,24 +30,14 @@ function NoneOpen({ model, state, jumpTo }: Pick<Props, "model" | "state" | "jum
   );
 }
 
-export function Inbox({ model, state, onOpen, jumpTo }: Props) {
+export function Inbox({ model, state, onOpen, jumpTo, images }: Props) {
   const panel = state.panel;
   return (
     <main className="stage">
       <h1 className="sr">Inbox</h1>
       <Queue model={model} state={state} onOpen={onOpen} />
       {panel ? (
-        <article className="detail" aria-labelledby="t1">
-          <div className="dhead">
-            <div className="who">
-              <span className={`tag ${cellClass(panel.standing)} sc`}><PriorityIcon standing={panel.standing} tag />{panel.word}</span>
-              <h2 className="atitle" id="t1">{panel.title}</h2>
-              <p style={{ marginTop: 3, fontSize: 16, color: "var(--sub)" }}>
-                <strong style={{ color: "var(--text)" }}>{panel.camera}</strong> {panel.area}, card <span className="num">{panel.card}</span>
-              </p>
-            </div>
-          </div>
-        </article>
+        <Panel panel={panel} run={model.run.id} images={images} nearbyMinutes={Math.round(model.nearby_window_s / 60)} onOpen={onOpen} />
       ) : (
         <NoneOpen model={model} state={state} jumpTo={jumpTo} />
       )}

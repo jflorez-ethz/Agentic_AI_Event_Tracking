@@ -143,3 +143,200 @@ test("the replay stops at the end of the run and the button goes back to Play", 
   await page.waitForTimeout(600);
   await expect(clock(page)).toHaveText("14:04:00");
 });
+
+// ---- the alert panel ------------------------------------------------------------------------------------
+
+const CREDIT = "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0.";
+const MISSING = "No image. The video file of this camera is not on this machine. Everything else on the card is from the run files.";
+const HIDDEN = "Camera images are hidden. Switch Images on in the header to see them.";
+const SOURCE_OFF = "No image. The footage source of this camera is switched off in the settings file.";
+
+const panel = (page: Page) => page.locator("article.detail");
+/** The cell that follows the label of a row of "What was checked". */
+const checkRow = (page: Page, label: string) =>
+  panel(page).locator(".tbl > span > strong", { hasText: new RegExp(`^${label}$`) }).locator("xpath=../following-sibling::span[1]");
+const leads = (page: Page) => panel(page).locator(".rail li strong").allTextContents();
+
+test.describe("the alert panel", () => {
+  test("an object alert (A-009) at 13:59:55", async ({ page }) => {
+    await go(page, "/?t=13:59:55&open=A-009#/inbox");
+    const p = panel(page);
+    await expect(p.locator("h2.atitle")).toHaveText("Unattended object");
+    await expect(p.locator(".tag")).toHaveText("Medium");
+    await expect(p.locator(".who > p")).toHaveText("CAM-05 Waiting area, card A-009");
+    await expect(p.locator(".pill")).toHaveText("Not acknowledged, waiting 13 s");
+    await expect(p.locator(".pills .small")).toHaveText("Target: acknowledge within 60 s");
+    await expect(p.locator("ol.life")).toHaveAttribute("aria-label", "How this alert reached you");
+    await expect(p.locator(".life li strong")).toHaveText(["13:58:50", "13:59:30", "13:59:42"]);
+    await expect(p.locator(".life li")).toContainText(["Camera first saw it", "Sent to the agent, 40 s later", "On your screen, 12.7 s later"]);
+    await expect(p.locator("p.proc").first()).toHaveText("Procedure 7. A guard checks the object in Waiting area in person. It is not moved before it is checked.");
+    await expect(p.getByRole("button", { name: "Acknowledge" })).toBeVisible();
+    await expect(p.getByRole("button", { name: "Close with a reason" })).toBeVisible();
+    await expect(p.getByRole("button", { name: "Acknowledge" })).toHaveClass(/\bmain\b/);
+    await expect(p.locator("ol.steps .n.done svg")).toHaveAttribute("aria-label", "Done");
+    await expect(p.locator("ol.steps .step")).toHaveCount(3);
+    await expect(checkRow(page, "Roster")).toContainText("Not checked");
+    await expect(checkRow(page, "Badge log")).toContainText("No door");
+    await expect(checkRow(page, "Video")).toContainText("Object there");
+    await expect(checkRow(page, "Video").locator(".st .sr")).toHaveText(", found");
+    await expect(p.locator("ul.near li")).toHaveText(["Nothing else on this camera in the last 10 minutes. No camera is next to this one."]);
+    await expect(p.locator("section[aria-labelledby=n1] .fine")).toHaveText("Same camera or the next one, within 10 minutes. Gap and place only: the screen does not say that two alerts are one event.");
+    await expect(p.locator(".rail li strong")).toHaveText(["Camera hint.", "Sent to the agent,", "Alert shown"]);
+    await expect(p.locator(".rail li.todo")).toContainText("Not acknowledged yet. Not closed.");
+    await expect(p.locator("p.fine", { hasText: "Footage:" })).toHaveText(CREDIT);
+    await expect(p.locator(".figs figure")).toHaveCount(2);
+    await expect(p.locator(".figs .ph")).toHaveText([MISSING, MISSING]);
+    await expect(p.locator(".figs figcaption").first()).toContainText("The camera saw (object hint). A bag is left unattended");
+    await expect(p.locator(".figs figcaption").last()).toContainText("Second look at the clip.");
+    await expect(p.locator("section[aria-labelledby=s1], section[aria-labelledby=rb1]")).toHaveCount(0);
+  });
+
+  test("a fall (A-010) at 14:00:20 shows High, the agent's context and the nearby card", async ({ page }) => {
+    await go(page, "/?t=14:00:20&open=A-010#/inbox");
+    const p = panel(page);
+    await expect(p.locator(".tag")).toHaveText("High");
+    await expect(p.locator(".life li").nth(2)).toContainText("13:59:56");
+    await expect(p.locator(".life li").nth(2)).toContainText("Agent added context, 2.8 s later");
+    await expect(p.locator("p.proc").first()).toContainText("Procedure 3.");
+    await expect(p.locator("section[aria-labelledby=c1] p.small.sub")).toHaveText("Shown at once, before any check. The agent added this 2.8 s later. No model can lower or close a fall.");
+    await expect(p.locator("ul.near li").first()).toContainText("3 min 8 s earlier, this camera.");
+    await expect(p.locator("ul.near li").last()).toHaveText("This camera's last report: 14:00:13.");
+    await expect(p.getByRole("heading", { name: "Is this normal here?" })).toHaveCount(0);
+    await p.getByRole("link", { name: "Open A-008" }).click();
+    await expect(p.locator(".who > p")).toHaveText("CAM-04 Staff room, card A-008");
+    expect(page.url()).toContain("open=A-008");
+    await expect(page.locator('section.board button.open[aria-current="true"]')).toHaveCount(1);
+  });
+
+  test("a closed-zone alert with follow-ups (A-002) at 13:59:55", async ({ page }) => {
+    await go(page, "/?t=13:59:55&open=A-002#/inbox");
+    const p = panel(page);
+    await expect(p.locator(".pills .small")).toHaveText("No target for a closed-zone alert");
+    await expect(p.locator(".life li")).toContainText(["Camera first saw it", "Shown to you as a pre-alert, 13 s later", "High after the agent's check, 17.3 s later"]);
+    const log = await leads(page);
+    for (const lead of ["Pre-alert", "Label:", "Alert shown:", "Follow-up pre-alert", "Follow-up shown", "29 camera updates"]) expect(log, lead).toContain(lead);
+    await expect(p.getByRole("heading", { name: "Is this normal here?", level: 3 })).toBeVisible();
+    const suggest = p.getByRole("link", { name: /Suggest a rule from this alert/ });
+    await expect(suggest).toHaveAttribute("href", "#/rules/new/1?from=A-002");
+    await expect(suggest).toHaveClass(/\bbtn\b/);
+    await expect(p.locator("section[aria-labelledby=s1] .fine")).toHaveText("Opens New rule with CAM-01, movement in a closed zone and Sunday 13:51 filled in, and saves it as a draft.");
+  });
+
+  test("an alert explained by a rule (A-001) at 13:59:55", async ({ page }) => {
+    await go(page, "/?t=13:59:55&open=A-001#/inbox");
+    const p = panel(page);
+    await expect(p.locator(".tag")).toContainText("Explained by records");
+    await expect(p.locator(".tag")).toHaveClass(/\bex\b/);
+    await expect(p.locator(".pill")).toHaveText("Waiting for a person to close it, 9 min 44 s");
+    await expect(p.locator("p.proc").first()).toHaveText("Rule R-001 says: People in the Hall during a booked event are expected.");
+    await expect(p.getByRole("button", { name: "Confirm and close" })).toHaveClass(/\bmain\b/);
+    await expect(p.getByRole("button", { name: "Not right, treat as an alert" })).toBeVisible();
+    await expect(p.locator("section.part .fine")).toContainText("Confirm and close records your name and the reason");
+    await expect(p.locator("section.part .fine")).toContainText("Not right asks you for a reason and moves this card up as an alert.");
+    await expect(p.locator("ol.steps a")).toHaveAttribute("href", "#/rules/R-001");
+    await expect(p.locator("section[aria-labelledby=c1] p.small.sub")).toHaveText("By rule R-001, without an agent call. The rule reads the roster only.");
+    const box = p.locator("section[aria-labelledby=rb1]");
+    await expect(box.getByRole("heading", { name: "The rule", level: 3 })).toBeVisible();
+    await expect(box.locator(".words")).toContainText("R-001");
+    await expect(box.locator(".words")).toContainText("Hall: people during a booked event");
+    await expect(box.locator(".status.active")).toContainText("Active");
+    await expect(box.getByRole("link", { name: "Open rule R-001 in Site rules" })).toHaveAttribute("href", "#/rules/R-001");
+    await expect(p.getByRole("heading", { name: "Is this normal here?" })).toHaveCount(0);
+  });
+
+  test("a pre-alert being checked (A-002) at 13:51:30 cannot be closed yet", async ({ page }) => {
+    await go(page, "/?t=13:51:30&open=A-002#/inbox");
+    const p = panel(page);
+    await expect(p.locator(".pill")).toHaveText("Pre-alert, being checked since 13:51:23");
+    await expect(p.getByRole("button", { name: "Close with a reason" })).toHaveAttribute("aria-disabled", "true");
+    await expect(p.getByRole("button", { name: "Close with a reason" })).not.toHaveClass(/\bmain\b/);
+    await expect(p.locator("section.part .fine")).toHaveText("Close is off until the agent's result is in.");
+  });
+
+  test("the Images switch hides both images, asks the server for nothing and is remembered", async ({ page }) => {
+    const asked: string[] = [];
+    page.on("request", (r) => { if (r.url().includes("/api/media")) asked.push(r.url()); });
+    await go(page, "/?t=13:59:55&open=A-009#/inbox");
+    await expect(panel(page).locator(".figs .ph")).toHaveText([MISSING, MISSING]);
+    const images = page.getByRole("switch", { name: /Images/ });
+    await images.click();
+    await expect(images).toHaveAttribute("aria-checked", "false");
+    await expect(panel(page).locator(".figs .ph")).toHaveText([HIDDEN, HIDDEN]);
+    await page.reload();
+    await ready(page);
+    await expect(page.getByRole("switch", { name: /Images/ })).toHaveAttribute("aria-checked", "false");
+    await expect(panel(page).locator(".figs .ph")).toHaveText([HIDDEN, HIDDEN]);
+    await expect(panel(page).locator("img, video")).toHaveCount(0);
+    expect(asked).toEqual([]);
+    await page.getByRole("switch", { name: /Images/ }).click();
+    await expect(panel(page).locator(".figs .ph")).toHaveText([MISSING, MISSING]);
+  });
+
+  test("a footage source that is off says so", async ({ page }) => {
+    await page.route("**/api/session**", async (route) => {
+      const response = await route.fetch();
+      const body = await response.json();
+      const card = body.model.cards.find((c: any) => c.id === "A-009");
+      card.media.still.ok = false; card.media.still.reason = "source_off";
+      card.media.clip.ok = false; card.media.clip.reason = "source_off";
+      await route.fulfill({ response, json: body });
+    });
+    await go(page, "/?t=13:59:55&open=A-009#/inbox");
+    await expect(panel(page).locator(".figs .ph")).toHaveText([SOURCE_OFF, SOURCE_OFF]);
+  });
+
+  test("a file on this machine is drawn from the server, and a picture that fails falls back to the words", async ({ page }) => {
+    const PIXEL = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==", "base64");
+    const asked: string[] = [];
+    await page.route("**/api/session**", async (route) => {
+      const response = await route.fetch();
+      const body = await response.json();
+      const card = body.model.cards.find((c: any) => c.id === "A-009");
+      card.media.still.ok = true; card.media.still.reason = null;
+      card.media.clip.ok = true; card.media.clip.reason = null;
+      await route.fulfill({ response, json: body });
+    });
+    await page.route("**/api/media/**", async (route) => {
+      asked.push(route.request().url());
+      await route.fulfill({ status: 200, contentType: "image/png", body: PIXEL });
+    });
+    await go(page, "/?t=13:59:55&open=A-009#/inbox");
+    const img = panel(page).locator(".figs img");
+    await expect(img).toHaveAttribute("alt", "CAM-05 at 13:58:50, the place the camera flagged");
+    await expect(img).toHaveAttribute("src", /^\/api\/media\/CAM-05\?run=20261204-121359-r1&card=A-009&kind=still$/);
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+    const video = panel(page).locator(".figs video");
+    await expect(video).toHaveAttribute("aria-label", "CAM-05, 13:58:45 to 13:59:15");
+    await expect(video).toHaveAttribute("src", /kind=clip$/);
+    await expect(video).toHaveAttribute("controls", "");
+    await expect(video).toHaveAttribute("preload", "none");
+    await expect(panel(page).locator(".figs .ph")).toHaveCount(0);
+    expect(asked.every((url) => !url.includes("/Users/") && !url.includes("images=off"))).toBe(true);
+
+    await page.unroute("**/api/media/**");
+    await page.route("**/api/media/**", (route) => route.fulfill({ status: 404, json: { reason: "missing" } }));
+    await page.reload();
+    await ready(page);
+    await expect(panel(page).locator(".figs .ph").first()).toHaveText(MISSING);
+  });
+
+  test("the headings and the open strip", async ({ page }) => {
+    await go(page, "/?t=13:59:55&open=A-009#/inbox");
+    await expect(page.locator("h1")).toHaveCount(1);
+    const p = panel(page);
+    await expect(p.locator("h2")).toHaveCount(1);
+    await expect(p.locator("h2")).toHaveText("Unattended object");
+    await expect(p.locator("h3")).toHaveText(["Your part", "What was checked", "Nearby", "Log of this alert"]);
+    await expect(p).toHaveAttribute("aria-labelledby", "t1");
+    await expect(page.locator("#t1")).toHaveText("Unattended object");
+    await expect(strip(page, "A-009").locator("button.open")).toHaveAttribute("aria-current", "true");
+    await expect(page.locator('button.open[aria-current="true"]')).toHaveCount(1);
+  });
+
+  test("the longest words stay inside the panel", async ({ page }) => {
+    await visit(page, states.find((s) => s.name === "alert-long-content")!, "light");
+    await expect(panel(page).locator("h2.atitle")).toContainText(", ");
+    const figure = await panel(page).locator(".figs figcaption").first().innerText();
+    expect(figure.length).toBeGreaterThan(200);
+  });
+});

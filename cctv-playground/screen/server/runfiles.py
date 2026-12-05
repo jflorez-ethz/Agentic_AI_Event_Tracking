@@ -69,7 +69,8 @@ def load_run(config: RunConfig, settings: Settings) -> RunFiles:
     names = ("run_log.jsonl", "alerts.jsonl", "updates.jsonl")
     stamp = tuple((config.folder / n).stat().st_mtime_ns if (config.folder / n).is_file() else 0 for n in names)
     used = tuple(sorted(name for name, source in settings.sources.items() if source.used))
-    key = (str(config.folder), str(config.index), str(config.site_records), stamp, used)
+    key = (str(config.folder), str(config.index), str(config.live_folder), str(config.live_index),
+           str(config.site_records), config.from_sample, stamp, used)
     if key not in _CACHE:
         _CACHE.clear()
         _CACHE[key] = _read(config, settings)

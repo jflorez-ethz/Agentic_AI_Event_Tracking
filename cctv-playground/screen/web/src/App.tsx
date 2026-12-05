@@ -96,7 +96,7 @@ export function App() {
             onTheme={(t) => { remember("gs.theme", t); setTheme(t); }}
           />
           {view === "inbox" ? (
-            <Inbox model={model} state={state} onOpen={openCard} jumpTo={replay.jumpTo} />
+            <Inbox model={model} state={state} onOpen={openCard} jumpTo={replay.jumpTo} images={images} />
           ) : (
             <main className="stage"><h1 className="sr">{STAGE_TITLE[view]}</h1></main>
           )}

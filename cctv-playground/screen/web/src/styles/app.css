@@ -2,3 +2,7 @@
 .gs .site-name{display:block;font-size:16px}
 .gs .views{display:flex;flex-wrap:wrap;gap:6px}
 .gs .grow{flex:1 1 auto}
+/* camera pictures and clips: a box that keeps 16 by 9 whatever the file is */
+.gs .shot{aspect-ratio:16/9;background:var(--ph-bg);border:1px solid var(--ph-edge)}
+.gs .shot img,.gs .shot video{display:block;width:100%;height:100%;object-fit:contain}
+.gs .fine.flush{margin-top:0!important}
