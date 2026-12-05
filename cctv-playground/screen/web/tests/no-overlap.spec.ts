@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { checkOverlap } from "./overlap";
-import { ready, states, withTheme } from "./states";
+import { states, visit } from "./states";
 
 const list = (name: string, fallback: string) => (process.env[name] ?? fallback).split(",").map((x) => Number(x.trim()));
 const WIDTHS = list("WIDTHS", "360,768,1280,1920");
@@ -14,9 +14,7 @@ for (const state of states) {
       for (const height of HEIGHTS) {
         for (const width of WIDTHS) {
           await page.setViewportSize({ width, height });
-          await page.goto(withTheme(state.path, theme));
-          await ready(page);
-          if (state.setup) await state.setup(page);
+          await visit(page, state, theme);
           await page.evaluate(() => document.fonts.ready);
           const res = await checkOverlap(page);
           const where = `${state.name} ${theme} ${width}x${height}`;

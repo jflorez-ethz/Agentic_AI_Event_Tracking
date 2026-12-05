@@ -1,4 +1,4 @@
-import type { RunSummary } from "../api";
+import type { RunModel } from "../state/types";
 
 export type View = "inbox" | "log" | "rules";
 
@@ -9,7 +9,8 @@ const VIEWS: { view: View; label: string }[] = [
 ];
 
 interface Props {
-  run: RunSummary;
+  run: RunModel["run"];
+  count: number;
   runCount: number;
   view: View;
   clock: string;
@@ -21,7 +22,7 @@ interface Props {
   onTheme: (theme: "light" | "dark") => void;
 }
 
-export function Header({ run, runCount, view, clock, images, sound, theme, onImages, onSound, onTheme }: Props) {
+export function Header({ run, count, runCount, view, clock, images, sound, theme, onImages, onSound, onTheme }: Props) {
   return (
     <header className="frame head1">
       <div>
@@ -33,7 +34,7 @@ export function Header({ run, runCount, view, clock, images, sound, theme, onIma
           <a key={v} className="fbtn" href={`#/${v}`} aria-current={v === view ? "page" : undefined}>
             {label}
             {v === "inbox" && (
-              <span className="cnt num">0<span className="sr"> not acknowledged</span></span>
+              <span className="cnt num">{count}<span className="sr"> not acknowledged</span></span>
             )}
           </a>
         ))}

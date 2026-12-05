@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ready, states, withTheme } from "./states";
+import { states, visit } from "./states";
 
 test("the screen asks no other host for anything", async ({ page }) => {
   const outside: string[] = [];
@@ -13,9 +13,7 @@ test("the screen asks no other host for anything", async ({ page }) => {
   });
   for (const state of states) {
     for (const theme of ["light", "dark"]) {
-      await page.goto(withTheme(state.path, theme));
-      await ready(page);
-      if (state.setup) await state.setup(page);
+      await visit(page, state, theme);
     }
   }
   expect(outside).toEqual([]);

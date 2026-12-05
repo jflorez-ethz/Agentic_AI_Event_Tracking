@@ -1,9 +1,13 @@
-import { useCallback, useEffect, useState } from "react";
-import { getSettings, type SettingsAnswer } from "./api";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { getSession, getSettings, type SessionAnswer, type SettingsAnswer } from "./api";
+import { readAddress } from "./address";
 import { Header, type View } from "./frame/Header";
-import { siteClock } from "./frame/clock";
 import { ReplayBar } from "./frame/ReplayBar";
+import { Inbox } from "./inbox/Inbox";
+import { useReplay } from "./replay/useReplay";
 import { recall, remember } from "./settings";
+import { stateAt } from "./state/stateAt";
+import { clock } from "./state/time";
 
 type Theme = "light" | "dark";
 
@@ -13,24 +17,31 @@ function viewOfHash(hash: string): View {
   return "inbox";
 }
 
-function firstTheme(): Theme {
-  const asked = new URLSearchParams(window.location.search).get("theme");
-  if (asked === "light" || asked === "dark") return asked;   // the address wins over the remembered value
-  return recall("gs.theme", "light") === "dark" ? "dark" : "light";
-}
+const STAGE_TITLE: Record<View, string> = { inbox: "Inbox", log: "Shift log", rules: "Site rules" };
 
 export function App() {
+  // The address is read once, at load.
+  const [address] = useState(() => readAddress(window.location.search));
   const [settings, setSettings] = useState<SettingsAnswer | null>(null);
+  const [session, setSession] = useState<SessionAnswer | null>(null);
   const [failed, setFailed] = useState(false);
   const [view, setView] = useState<View>(() => viewOfHash(window.location.hash));
-  const [theme, setTheme] = useState<Theme>(firstTheme);
+  // the address wins over the remembered value
+  const [theme, setTheme] = useState<Theme>(() => address.theme ?? (recall("gs.theme", "light") === "dark" ? "dark" : "light"));
   const [images, setImages] = useState(() => recall("gs.images", "on") === "on");
   const [sound, setSound] = useState(() => recall("gs.sound", "on") === "on");
+  const [open, setOpen] = useState<string | null>(address.open);
 
   const load = useCallback(() => {
     setFailed(false);
-    getSettings().then(setSettings).catch(() => setFailed(true));
-  }, []);
+    getSettings()
+      .then(async (found) => {
+        const run = address.run ?? (found.runs.find((r) => r.default) ?? found.runs[0])?.id;
+        setSettings(found);
+        setSession(await getSession(run));
+      })
+      .catch(() => setFailed(true));
+  }, [address.run]);
 
   useEffect(load, [load]);
   useEffect(() => {
@@ -39,7 +50,26 @@ export function App() {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
-  const run = settings ? (settings.runs.find((r) => r.default) ?? settings.runs[0]) : undefined;
+  const model = session?.model ?? null;
+  const start = useMemo(() => ({ t: model ? (readAddress(window.location.search, model).t ?? undefined) : undefined }), [model]);
+  const replay = useReplay(model, start);
+
+  const events = session?.events;
+  const state = useMemo(
+    () => (model && events ? stateAt(model, events, replay.now, open ?? undefined, replay.front) : null),
+    [model, events, replay.now, replay.front, open],
+  );
+  const atFront = useMemo(
+    () => (model && events && replay.view !== null ? stateAt(model, events, replay.front, open ?? undefined, replay.front) : state),
+    [model, events, replay.view, replay.front, open, state],
+  );
+
+  const openCard = useCallback((card: string) => {
+    setOpen(card);
+    const url = new URL(window.location.href);
+    url.searchParams.set("open", card);
+    window.history.replaceState(null, "", url);
+  }, []);
 
   return (
     <div className={`gs ${theme} fit`}>
@@ -50,13 +80,14 @@ export function App() {
           <div className="acts"><button className="bbtn" onClick={load}>Try again</button></div>
         </div>
       )}
-      {settings && run && (
+      {settings && model && state && atFront && (
         <>
           <Header
-            run={run}
+            run={model.run}
+            count={state.count}
             runCount={settings.runs.length}
             view={view}
-            clock={siteClock(run.start, 0, true)}
+            clock={clock(model, replay.now)}
             images={images}
             sound={sound}
             theme={theme}
@@ -64,10 +95,12 @@ export function App() {
             onSound={() => { remember("gs.sound", sound ? "off" : "on"); setSound(!sound); }}
             onTheme={(t) => { remember("gs.theme", t); setTheme(t); }}
           />
-          <main className="stage">
-            <h1 className="sr">Inbox</h1>
-          </main>
-          <ReplayBar run={run} />
+          {view === "inbox" ? (
+            <Inbox model={model} state={state} onOpen={openCard} jumpTo={replay.jumpTo} />
+          ) : (
+            <main className="stage"><h1 className="sr">{STAGE_TITLE[view]}</h1></main>
+          )}
+          <ReplayBar model={model} state={state} atFront={atFront} replay={replay} />
         </>
       )}
     </div>
