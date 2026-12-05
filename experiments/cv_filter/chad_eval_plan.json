@@ -1,0 +1,45 @@
+{
+ "protocol": "Falls and sleeping people on CHAD: does RF-DETR Nano find the person, and does ViTPose plus a posture rule call it lying, frame by frame? A better posture rule (box aspect, body angle) is tuned on half of the confirmed falls and tested once on the other half, split by video (by event group when the same event is seen by several cameras). Offline, CPU, nothing sent: no CHAD frame goes to any external service without the project owner's explicit agreement (CHAD_CHECK.md).",
+ "written": "2026-11-30, before any label exists and before any detector or pose model has run on a CHAD video. Frozen: corrections go in a new file, never here.",
+ "gate": "No measurement runs until data/chad/labels/chad_label_sheet.csv has an anomaly_type on every row. The evaluation script refuses to run otherwise.",
+ "data": {
+  "videos": "the 134 CHAD videos with anomalous frames and 8 normal clips (1_008_0, 1_018_0, 2_043_0, 2_045_0, 3_012_0, 3_039_0, 4_022_0, 4_040_0), extracted locally to data/chad/videos/ (chad_download.py, CRC-checked)",
+  "annotations": "CHAD's own person boxes (XYWH, source pixels) and ids, read with the restricted unpickler; CHAD's keypoints are not used for truth (they are stored as (y, x, conf); they only produced the hidden candidate list)",
+  "conditions": "research use for a non-commercial ETH course project, no redistribution, nothing from CHAD in git (data/chad/ is gitignored)"
+ },
+ "labels": {
+  "sheet": "data/chad/labels/chad_label_sheet.csv, one row per anomalous video in random order (random.Random(20261130)), extra rows for extra events; columns anomaly_type (chute, sommeil, bagarre, autre), start_s, on_ground_s, person_id (CHAD id read on chad_overlay.py), same_event (tag for the same event seen by several cameras), notes",
+  "blind": "the labeller is not shown which videos the keypoint heuristic flagged; those files are moved to data/chad/hidden/",
+  "agreement": "if a second labeller is available: a random 20 % of the videos (random.Random(20261130), drawn after the first labelling), labelled blind to the first; report Cohen's kappa on anomaly_type and the median absolute difference of start_s and on_ground_s. Not a gate.",
+  "confirmed": "a fall = a row with anomaly_type chute, an on_ground_s and a person_id present in CHAD's annotations within 1 s of on_ground_s; same for sleeping"
+ },
+ "split": {
+  "unit": "event group: rows sharing a same_event tag form one group, otherwise each video is its own group; a group's videos all go to the same half",
+  "rule": "confirmed falls: groups sorted by id, shuffled with random.Random(20261130), the first half (rounded down) to tune, the rest to test. Sleeping, separately, the same way. Normal clips: cameras 1 and 2 to tune, 3 and 4 to test.",
+  "minimum": "if fewer than 10 confirmed falls exist in all, no rule is tuned: the frozen baseline rule is reported on all of them, descriptively, and the plan says so"
+ },
+ "frames": {
+  "positives": "for each confirmed fall: every 0.5 s from on_ground_s for 10 s (or to the end of its anomalous segment, or of CHAD's track of person_id, whichever is first); for sleeping: the same for up to 30 s. Only frames where CHAD has a box for person_id.",
+  "negatives": "upright: the same person every 0.5 s in [start_s - 5 s, start_s - 1 s]; normal clips: every CHAD-annotated person every 10 s",
+  "crop": "the 4 x 4 grid cells covered by the CHAD box, expanded by half a cell (person_check.crop_rect), at native resolution"
+ },
+ "models": {
+  "detector": "RF-DETR Nano (rfdetr 1.12.1, Apache-2.0), default 384 px input, threshold 0.3; the person is found when a person box has IoU >= 0.3 with CHAD's box",
+  "pose": "ViTPose-base simple (Apache-2.0) on the detector's matching box; when the detector misses, on CHAD's box (reported separately as 'given box')"
+ },
+ "rules": {
+  "baseline": "person_check.posture as committed (torso >= 60 degrees from vertical, or no torso and box w >= 1.3 h)",
+  "family": "lying if any active condition holds: (1) torso angle >= T; (2) no torso and box aspect w/h >= A1; (3) box aspect w/h >= A2 whatever the keypoints; (4) body angle >= B, the body being mid-shoulder to mid-ankle (mid-knee when the ankles are not seen). Keypoints count when their score >= 0.3. Box = the detector's box (CHAD's when given).",
+  "grid": {"T": [35, 40, 45, 50, 55, 60, 65, 70, 75], "A1": [0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.6], "A2": [1.2, 1.4, 1.6, 1.8, 2.0, 2.5, "off"], "B": [45, 50, 55, 60, 65, 70, 75, "off"]},
+  "tuning": "on the tune half only: the highest frame-level lying rate on positives with a false-lying rate <= 2 % on the tune negatives (upright frames and normal clips 1-2 pooled); ties: fewest active conditions, then the largest T, A1, A2 and B (the most conservative)",
+  "frozen_after_tuning": "the chosen rule is written to chad_posture_rule.json and committed before the test half is scored"
+ },
+ "measures": {
+  "per_frame": "detection rate of the person (Nano), lying rate on positives, false-lying rate on negatives, for the baseline and the tuned rule; by person height in source pixels (< 34, 34-52, 52-100, >= 100), by camera, and for falls and sleeping separately",
+  "per_event": "a fall or sleeping person counts as recalled when at least half of its sampled positive frames are called lying (and found by the detector, for the 'with detection' figure)",
+  "intervals": "95 % cluster bootstrap over event groups (B = 2000, seed 20261130) for every rate",
+  "speed": "CPU milliseconds per crop (Nano) and per person (ViTPose), median and p95"
+ },
+ "success": "on the test half, with the tuned rule and the detector: event recall >= 90 % for falls and false-lying rate <= 2 % on upright frames and on normal clips. If either fails, posture is not used to raise alerts; it stays an input to the triage stage (I9). The baseline is reported beside it in every case.",
+ "outputs": "experiments/cv_filter/chad_eval.py, chad_posture_rule.json, chad_eval.json, CHAD_EVAL.md; local frames and crops stay in data/chad/"
+}

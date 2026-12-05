@@ -1,0 +1,3884 @@
+{
+ "id": "UCF-Crime Fighting|Fighting041_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Fighting_Fighting041_x264.mp4_0-0001",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting041_x264.mp4_0",
+   "cells": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "opened_us": 30000000,
+   "last_end_us": 120000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 44717000,
+      "incident_us": 44717000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/6830caae7ea7e5782f3fef6d7566e249766199ecfeafeba46ee0c3ad98d290a6.jpg",
+      "sha256": "6830caae7ea7e5782f3fef6d7566e249766199ecfeafeba46ee0c3ad98d290a6",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two men are involved in a physical altercation near the aisle, grabbing each other by the clothing."
+      }
+     }
+    },
+    {
+     "window": 6,
+     "rule": "model",
+     "start_us": 60000000,
+     "end_us": 70000000,
+     "cells": [
+      8,
+      4,
+      5,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 70000000,
+      "local_decision_us": 70000000,
+      "sent_us": 70000000,
+      "response_us": 74864000,
+      "incident_us": 74864000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|60000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/4f7573cc2741694ad24dd9015dd4afcf5f314757f8e9c100b7eba50efb5f1e38.jpg",
+      "sha256": "4f7573cc2741694ad24dd9015dd4afcf5f314757f8e9c100b7eba50efb5f1e38",
+      "window": 6,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Multiple men are involved in a physical altercation, pushing and grabbing each other inside the store."
+      }
+     }
+    },
+    {
+     "window": 7,
+     "rule": "model",
+     "start_us": 70000000,
+     "end_us": 80000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 80000000,
+      "local_decision_us": 80000000,
+      "sent_us": 80000000,
+      "response_us": 84006000,
+      "incident_us": 84006000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|70000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/d8f35f7ec557432fba27cce4fbec87109a2be50bcda625c6556cde9b0bcd7533.jpg",
+      "sha256": "d8f35f7ec557432fba27cce4fbec87109a2be50bcda625c6556cde9b0bcd7533",
+      "window": 7,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "A group of people are pushing and physically engaging each other near the checkout counter."
+      }
+     }
+    },
+    {
+     "window": 11,
+     "rule": "model",
+     "start_us": 110000000,
+     "end_us": 120000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 120000000,
+      "local_decision_us": 120000000,
+      "sent_us": 120000000,
+      "response_us": 124300000,
+      "incident_us": 124300000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|110000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/f04e7c6292f44837d3de5e9a3124e5b24c85c7d5bd694710b9fd4784f51aadbc.jpg",
+      "sha256": "f04e7c6292f44837d3de5e9a3124e5b24c85c7d5bd694710b9fd4784f51aadbc",
+      "window": 11,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two people are wrestling and fighting on the floor near the store aisle."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 40000000,
+    "local_decision_us": 40000000,
+    "sent_us": 40000000,
+    "response_us": 44717000,
+    "incident_us": 44717000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 44717000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|30000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 74864000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|60000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 84006000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|70000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 124300000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|110000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two men are involved in a physical altercation near the aisle, grabbing each other by the clothing.",
+     "summary": "A physical confrontation occurs between two customers inside a convenience store.",
+     "sent_us": 40000000,
+     "response_us": 44717000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/6830caae7ea7e5782f3fef6d7566e249766199ecfeafeba46ee0c3ad98d290a6.jpg",
+      "sha256": "6830caae7ea7e5782f3fef6d7566e249766199ecfeafeba46ee0c3ad98d290a6",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|60000000|v3",
+     "window": 6,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Multiple men are involved in a physical altercation, pushing and grabbing each other inside the store.",
+     "summary": "A physical altercation breaks out among several men inside a convenience store.",
+     "sent_us": 70000000,
+     "response_us": 74864000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/4f7573cc2741694ad24dd9015dd4afcf5f314757f8e9c100b7eba50efb5f1e38.jpg",
+      "sha256": "4f7573cc2741694ad24dd9015dd4afcf5f314757f8e9c100b7eba50efb5f1e38",
+      "window": 6,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|70000000|v3",
+     "window": 7,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "A group of people are pushing and physically engaging each other near the checkout counter.",
+     "summary": "A fight breaks out among a group of people inside a convenience store near the counter area.",
+     "sent_us": 80000000,
+     "response_us": 84006000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/d8f35f7ec557432fba27cce4fbec87109a2be50bcda625c6556cde9b0bcd7533.jpg",
+      "sha256": "d8f35f7ec557432fba27cce4fbec87109a2be50bcda625c6556cde9b0bcd7533",
+      "window": 7,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|110000000|v3",
+     "window": 11,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two people are wrestling and fighting on the floor near the store aisle.",
+     "summary": "A physical alteraction takes place in a store aisle involving a person down on the floor and two people fighting.",
+     "sent_us": 120000000,
+     "response_us": 124300000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/f04e7c6292f44837d3de5e9a3124e5b24c85c7d5bd694710b9fd4784f51aadbc.jpg",
+      "sha256": "f04e7c6292f44837d3de5e9a3124e5b24c85c7d5bd694710b9fd4784f51aadbc",
+      "window": 11,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/6830caae7ea7e5782f3fef6d7566e249766199ecfeafeba46ee0c3ad98d290a6.jpg",
+    "sha256": "6830caae7ea7e5782f3fef6d7566e249766199ecfeafeba46ee0c3ad98d290a6",
+    "window": 3,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    60,
+    160,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting041_x264.mp4_0-0002",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting041_x264.mp4_0",
+   "cells": [],
+   "opened_us": 60000000,
+   "last_end_us": 80000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 6,
+     "rule": "model",
+     "start_us": 60000000,
+     "end_us": 70000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 70000000,
+      "local_decision_us": 70000000,
+      "sent_us": 70000000,
+      "response_us": 74864000,
+      "incident_us": 74864000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|60000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/4f7573cc2741694ad24dd9015dd4afcf5f314757f8e9c100b7eba50efb5f1e38.jpg",
+      "sha256": "4f7573cc2741694ad24dd9015dd4afcf5f314757f8e9c100b7eba50efb5f1e38",
+      "window": 6,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical confrontation and grabbing between individuals is visible inside the store across the timeframe."
+      }
+     }
+    },
+    {
+     "window": 7,
+     "rule": "model",
+     "start_us": 70000000,
+     "end_us": 80000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 80000000,
+      "local_decision_us": 80000000,
+      "sent_us": 80000000,
+      "response_us": 84006000,
+      "incident_us": 84006000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|70000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/d8f35f7ec557432fba27cce4fbec87109a2be50bcda625c6556cde9b0bcd7533.jpg",
+      "sha256": "d8f35f7ec557432fba27cce4fbec87109a2be50bcda625c6556cde9b0bcd7533",
+      "window": 7,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "Multiple individuals are involved in a physical altercation inside the store aisle near the counter."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 70000000,
+    "local_decision_us": 70000000,
+    "sent_us": 70000000,
+    "response_us": 74864000,
+    "incident_us": 74864000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 74864000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|60000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 84006000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|70000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|60000000|v3",
+     "window": 6,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical confrontation and grabbing between individuals is visible inside the store across the timeframe.",
+     "summary": "A physical altercation breaks out among several men inside a convenience store.",
+     "sent_us": 70000000,
+     "response_us": 74864000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/4f7573cc2741694ad24dd9015dd4afcf5f314757f8e9c100b7eba50efb5f1e38.jpg",
+      "sha256": "4f7573cc2741694ad24dd9015dd4afcf5f314757f8e9c100b7eba50efb5f1e38",
+      "window": 6,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|70000000|v3",
+     "window": 7,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "Multiple individuals are involved in a physical altercation inside the store aisle near the counter.",
+     "summary": "A fight breaks out among a group of people inside a convenience store near the counter area.",
+     "sent_us": 80000000,
+     "response_us": 84006000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/d8f35f7ec557432fba27cce4fbec87109a2be50bcda625c6556cde9b0bcd7533.jpg",
+      "sha256": "d8f35f7ec557432fba27cce4fbec87109a2be50bcda625c6556cde9b0bcd7533",
+      "window": 7,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/4f7573cc2741694ad24dd9015dd4afcf5f314757f8e9c100b7eba50efb5f1e38.jpg",
+    "sha256": "4f7573cc2741694ad24dd9015dd4afcf5f314757f8e9c100b7eba50efb5f1e38",
+    "window": 6,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting041_x264.mp4_0-0003",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting041_x264.mp4_0",
+   "cells": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "opened_us": 100000000,
+   "last_end_us": 230000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 10,
+     "rule": "model",
+     "start_us": 100000000,
+     "end_us": 110000000,
+     "cells": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 110000000,
+      "local_decision_us": 110000000,
+      "sent_us": 110000000,
+      "response_us": 114096000,
+      "incident_us": 114096000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|100000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/2b8cc4adbd36a750cf8b40bcb4d6d1ca2db63aa50d3b49f4be7d7cf66ddd31b5.jpg",
+      "sha256": "2b8cc4adbd36a750cf8b40bcb4d6d1ca2db63aa50d3b49f4be7d7cf66ddd31b5",
+      "window": 10,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the floor inside the store aisle at t3."
+      }
+     }
+    },
+    {
+     "window": 11,
+     "rule": "model",
+     "start_us": 110000000,
+     "end_us": 120000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 120000000,
+      "local_decision_us": 120000000,
+      "sent_us": 120000000,
+      "response_us": 124300000,
+      "incident_us": 124300000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|110000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/f04e7c6292f44837d3de5e9a3124e5b24c85c7d5bd694710b9fd4784f51aadbc.jpg",
+      "sha256": "f04e7c6292f44837d3de5e9a3124e5b24c85c7d5bd694710b9fd4784f51aadbc",
+      "window": 11,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the floor in the aisle near the shelves."
+      }
+     }
+    },
+    {
+     "window": 12,
+     "rule": "model",
+     "start_us": 120000000,
+     "end_us": 130000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 130000000,
+      "local_decision_us": 130000000,
+      "sent_us": 130000000,
+      "response_us": 133912000,
+      "incident_us": 133912000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|120000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/9c6c47a910c5a1a15e7192d2e205f9389f7972c850dcd1212262eaedbf398f0f.jpg",
+      "sha256": "9c6c47a910c5a1a15e7192d2e205f9389f7972c850dcd1212262eaedbf398f0f",
+      "window": 12,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the floor in the aisle of the store."
+      }
+     }
+    },
+    {
+     "window": 14,
+     "rule": "model",
+     "start_us": 140000000,
+     "end_us": 150000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 150000000,
+      "local_decision_us": 150000000,
+      "sent_us": 150000000,
+      "response_us": 154339000,
+      "incident_us": 154339000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|140000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/7d808491b9b20c2ba38976c987ddf9eeb91ad74ee589a92debc708a471fc0ee2.jpg",
+      "sha256": "7d808491b9b20c2ba38976c987ddf9eeb91ad74ee589a92debc708a471fc0ee2",
+      "window": 14,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the floor in the store aisle."
+      }
+     }
+    },
+    {
+     "window": 16,
+     "rule": "model",
+     "start_us": 160000000,
+     "end_us": 170000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 170000000,
+      "local_decision_us": 170000000,
+      "sent_us": 170000000,
+      "response_us": 172729000,
+      "incident_us": 172729000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|160000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/d52a589df7e73b2c316740d4baeda57c1630dae36156e952aa6152dac6b477e0.jpg",
+      "sha256": "d52a589df7e73b2c316740d4baeda57c1630dae36156e952aa6152dac6b477e0",
+      "window": 16,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person wearing dark clothing is lying on the floor between store aisles across all timestamps."
+      }
+     }
+    },
+    {
+     "window": 22,
+     "rule": "model",
+     "start_us": 220000000,
+     "end_us": 230000000,
+     "cells": [
+      1,
+      0,
+      4,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 230000000,
+      "local_decision_us": 230000000,
+      "sent_us": 230000000,
+      "response_us": 234079000,
+      "incident_us": 234079000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|220000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/9b86d3b488dfa3bf52427024d879cf15a5e2f75d285a4762727bc44cffee26da.jpg",
+      "sha256": "9b86d3b488dfa3bf52427024d879cf15a5e2f75d285a4762727bc44cffee26da",
+      "window": 22,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person in dark clothing is lying on the floor in the aisle."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 110000000,
+    "local_decision_us": 110000000,
+    "sent_us": 110000000,
+    "response_us": 114096000,
+    "incident_us": 114096000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 114096000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|100000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 124300000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|110000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 133912000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|120000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 154339000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|140000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 172729000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|160000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 234079000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|220000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|100000000|v3",
+     "window": 10,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor inside the store aisle at t3.",
+     "summary": "A person is seen lying down on the floor of the store at t3.",
+     "sent_us": 110000000,
+     "response_us": 114096000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/2b8cc4adbd36a750cf8b40bcb4d6d1ca2db63aa50d3b49f4be7d7cf66ddd31b5.jpg",
+      "sha256": "2b8cc4adbd36a750cf8b40bcb4d6d1ca2db63aa50d3b49f4be7d7cf66ddd31b5",
+      "window": 10,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|110000000|v3",
+     "window": 11,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the floor in the aisle near the shelves.",
+     "summary": "A physical alteraction takes place in a store aisle involving a person down on the floor and two people fighting.",
+     "sent_us": 120000000,
+     "response_us": 124300000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/f04e7c6292f44837d3de5e9a3124e5b24c85c7d5bd694710b9fd4784f51aadbc.jpg",
+      "sha256": "f04e7c6292f44837d3de5e9a3124e5b24c85c7d5bd694710b9fd4784f51aadbc",
+      "window": 11,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|120000000|v3",
+     "window": 12,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the floor in the aisle of the store.",
+     "summary": "A person is seen collapsed on the floor inside a convenience store aisle.",
+     "sent_us": 130000000,
+     "response_us": 133912000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/9c6c47a910c5a1a15e7192d2e205f9389f7972c850dcd1212262eaedbf398f0f.jpg",
+      "sha256": "9c6c47a910c5a1a15e7192d2e205f9389f7972c850dcd1212262eaedbf398f0f",
+      "window": 12,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|140000000|v3",
+     "window": 14,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor in the store aisle.",
+     "summary": "A person is lying on the floor in a store while other shoppers move around.",
+     "sent_us": 150000000,
+     "response_us": 154339000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/7d808491b9b20c2ba38976c987ddf9eeb91ad74ee589a92debc708a471fc0ee2.jpg",
+      "sha256": "7d808491b9b20c2ba38976c987ddf9eeb91ad74ee589a92debc708a471fc0ee2",
+      "window": 14,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|160000000|v3",
+     "window": 16,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person wearing dark clothing is lying on the floor between store aisles across all timestamps.",
+     "summary": "A person is lying on the floor inside the store across all three timestamps.",
+     "sent_us": 170000000,
+     "response_us": 172729000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/d52a589df7e73b2c316740d4baeda57c1630dae36156e952aa6152dac6b477e0.jpg",
+      "sha256": "d52a589df7e73b2c316740d4baeda57c1630dae36156e952aa6152dac6b477e0",
+      "window": 16,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|220000000|v3",
+     "window": 22,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person in dark clothing is lying on the floor in the aisle.",
+     "summary": "A person is seen lying collapsed on the floor inside the store.",
+     "sent_us": 230000000,
+     "response_us": 234079000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/9b86d3b488dfa3bf52427024d879cf15a5e2f75d285a4762727bc44cffee26da.jpg",
+      "sha256": "9b86d3b488dfa3bf52427024d879cf15a5e2f75d285a4762727bc44cffee26da",
+      "window": 22,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/2b8cc4adbd36a750cf8b40bcb4d6d1ca2db63aa50d3b49f4be7d7cf66ddd31b5.jpg",
+    "sha256": "2b8cc4adbd36a750cf8b40bcb4d6d1ca2db63aa50d3b49f4be7d7cf66ddd31b5",
+    "window": 10,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    0,
+    160,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting041_x264.mp4_0-0004",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting041_x264.mp4_0",
+   "cells": [
+    10,
+    11,
+    14,
+    15
+   ],
+   "opened_us": 130000000,
+   "last_end_us": 250000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 13,
+     "rule": "model",
+     "start_us": 130000000,
+     "end_us": 140000000,
+     "cells": [
+      15,
+      10,
+      11,
+      14
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 140000000,
+      "local_decision_us": 140000000,
+      "sent_us": 140000000,
+      "response_us": 143050000,
+      "incident_us": 143050000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|130000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/658929fbd656a058eccc3bf04ace96c17773a4f25d24b12139541473e84e4547.jpg",
+      "sha256": "658929fbd656a058eccc3bf04ace96c17773a4f25d24b12139541473e84e4547",
+      "window": 13,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is collapsed/lying on the floor between store aisles in Z1 across the time frames."
+      }
+     }
+    },
+    {
+     "window": 15,
+     "rule": "model",
+     "start_us": 150000000,
+     "end_us": 160000000,
+     "cells": [
+      15,
+      10,
+      11,
+      14
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 160000000,
+      "local_decision_us": 160000000,
+      "sent_us": 160000000,
+      "response_us": 162443000,
+      "incident_us": 162443000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|150000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/7da3ce4e24b0f4c376bb87f6f6cef3609a5a2d3a9c1a42a35b0dbab0445e2012.jpg",
+      "sha256": "7da3ce4e24b0f4c376bb87f6f6cef3609a5a2d3a9c1a42a35b0dbab0445e2012",
+      "window": 15,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the floor in the store aisle."
+      }
+     }
+    },
+    {
+     "window": 17,
+     "rule": "model",
+     "start_us": 170000000,
+     "end_us": 180000000,
+     "cells": [
+      15,
+      10,
+      11,
+      14
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 180000000,
+      "local_decision_us": 180000000,
+      "sent_us": 180000000,
+      "response_us": 183596000,
+      "incident_us": 183596000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|170000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/c88e566b27b7d27052c80e038acd30a31c074285f8153370266d1bb08235d283.jpg",
+      "sha256": "c88e566b27b7d27052c80e038acd30a31c074285f8153370266d1bb08235d283",
+      "window": 17,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person in dark clothing is lying on the floor between the store shelves."
+      }
+     }
+    },
+    {
+     "window": 19,
+     "rule": "model",
+     "start_us": 190000000,
+     "end_us": 200000000,
+     "cells": [
+      15,
+      10,
+      11,
+      14
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 200000000,
+      "local_decision_us": 200000000,
+      "sent_us": 200000000,
+      "response_us": 204107000,
+      "incident_us": 204107000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|190000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/18eca061ded359f7639ec5684f55adcdfef6d7a4096ea8a79dc4cd17bc32809b.jpg",
+      "sha256": "18eca061ded359f7639ec5684f55adcdfef6d7a4096ea8a79dc4cd17bc32809b",
+      "window": 19,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person wearing dark clothing is lying collapsed on the store floor in the aisle."
+      }
+     }
+    },
+    {
+     "window": 23,
+     "rule": "model",
+     "start_us": 230000000,
+     "end_us": 240000000,
+     "cells": [
+      15,
+      10,
+      11,
+      14
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 240000000,
+      "local_decision_us": 240000000,
+      "sent_us": 240000000,
+      "response_us": 242358000,
+      "incident_us": 242358000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|230000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/92babff26f1d72a41e1addb23977b50352adf3e8d3d9edce16ae28de4a72c365.jpg",
+      "sha256": "92babff26f1d72a41e1addb23977b50352adf3e8d3d9edce16ae28de4a72c365",
+      "window": 23,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the floor inside the store near the aisles."
+      }
+     }
+    },
+    {
+     "window": 24,
+     "rule": "model",
+     "start_us": 240000000,
+     "end_us": 250000000,
+     "cells": [
+      15,
+      10,
+      11,
+      14
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 250000000,
+      "local_decision_us": 250000000,
+      "sent_us": 250000000,
+      "response_us": 253469000,
+      "incident_us": 253469000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|240000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/2523c04434ff2ecb8e41dc8e6f665a91c99f45ed78789cad602fafa39259ae0f.jpg",
+      "sha256": "2523c04434ff2ecb8e41dc8e6f665a91c99f45ed78789cad602fafa39259ae0f",
+      "window": 24,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the floor near the checkout counter while police officers are present."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    10,
+    11,
+    14,
+    15
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 140000000,
+    "local_decision_us": 140000000,
+    "sent_us": 140000000,
+    "response_us": 143050000,
+    "incident_us": 143050000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 143050000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|130000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 162443000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|150000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 183596000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|170000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 204107000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|190000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 242358000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|230000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 253469000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|240000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|130000000|v3",
+     "window": 13,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is collapsed/lying on the floor between store aisles in Z1 across the time frames.",
+     "summary": "A person is lying down on the floor inside a convenience store.",
+     "sent_us": 140000000,
+     "response_us": 143050000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/658929fbd656a058eccc3bf04ace96c17773a4f25d24b12139541473e84e4547.jpg",
+      "sha256": "658929fbd656a058eccc3bf04ace96c17773a4f25d24b12139541473e84e4547",
+      "window": 13,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|150000000|v3",
+     "window": 15,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor in the store aisle.",
+     "summary": "A person is lying collapsed on the floor inside a retail store.",
+     "sent_us": 160000000,
+     "response_us": 162443000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/7da3ce4e24b0f4c376bb87f6f6cef3609a5a2d3a9c1a42a35b0dbab0445e2012.jpg",
+      "sha256": "7da3ce4e24b0f4c376bb87f6f6cef3609a5a2d3a9c1a42a35b0dbab0445e2012",
+      "window": 15,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|170000000|v3",
+     "window": 17,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person in dark clothing is lying on the floor between the store shelves.",
+     "summary": "A person is lying on the ground inside a convenience store.",
+     "sent_us": 180000000,
+     "response_us": 183596000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/c88e566b27b7d27052c80e038acd30a31c074285f8153370266d1bb08235d283.jpg",
+      "sha256": "c88e566b27b7d27052c80e038acd30a31c074285f8153370266d1bb08235d283",
+      "window": 17,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|190000000|v3",
+     "window": 19,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person wearing dark clothing is lying collapsed on the store floor in the aisle.",
+     "summary": "A person is lying motionless on the floor inside a convenience store.",
+     "sent_us": 200000000,
+     "response_us": 204107000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/18eca061ded359f7639ec5684f55adcdfef6d7a4096ea8a79dc4cd17bc32809b.jpg",
+      "sha256": "18eca061ded359f7639ec5684f55adcdfef6d7a4096ea8a79dc4cd17bc32809b",
+      "window": 19,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|230000000|v3",
+     "window": 23,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor inside the store near the aisles.",
+     "summary": "A person is collapsed on the floor inside a store while others walk around and attend to them.",
+     "sent_us": 240000000,
+     "response_us": 242358000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/92babff26f1d72a41e1addb23977b50352adf3e8d3d9edce16ae28de4a72c365.jpg",
+      "sha256": "92babff26f1d72a41e1addb23977b50352adf3e8d3d9edce16ae28de4a72c365",
+      "window": 23,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|240000000|v3",
+     "window": 24,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor near the checkout counter while police officers are present.",
+     "summary": "A person is lying on the store floor as police officers attend the scene.",
+     "sent_us": 250000000,
+     "response_us": 253469000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/2523c04434ff2ecb8e41dc8e6f665a91c99f45ed78789cad602fafa39259ae0f.jpg",
+      "sha256": "2523c04434ff2ecb8e41dc8e6f665a91c99f45ed78789cad602fafa39259ae0f",
+      "window": 24,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/658929fbd656a058eccc3bf04ace96c17773a4f25d24b12139541473e84e4547.jpg",
+    "sha256": "658929fbd656a058eccc3bf04ace96c17773a4f25d24b12139541473e84e4547",
+    "window": 13,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    160,
+    120,
+    320,
+    240
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting041_x264.mp4_0-0005",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting041_x264.mp4_0",
+   "cells": [],
+   "opened_us": 130000000,
+   "last_end_us": 240000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 13,
+     "rule": "model",
+     "start_us": 130000000,
+     "end_us": 140000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 140000000,
+      "local_decision_us": 140000000,
+      "sent_us": 140000000,
+      "response_us": 143050000,
+      "incident_us": 143050000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|130000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/658929fbd656a058eccc3bf04ace96c17773a4f25d24b12139541473e84e4547.jpg",
+      "sha256": "658929fbd656a058eccc3bf04ace96c17773a4f25d24b12139541473e84e4547",
+      "window": 13,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying on the ground inside the store near the shelves."
+      }
+     }
+    },
+    {
+     "window": 15,
+     "rule": "model",
+     "start_us": 150000000,
+     "end_us": 160000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 160000000,
+      "local_decision_us": 160000000,
+      "sent_us": 160000000,
+      "response_us": 162443000,
+      "incident_us": 162443000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|150000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/7da3ce4e24b0f4c376bb87f6f6cef3609a5a2d3a9c1a42a35b0dbab0445e2012.jpg",
+      "sha256": "7da3ce4e24b0f4c376bb87f6f6cef3609a5a2d3a9c1a42a35b0dbab0445e2012",
+      "window": 15,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying on the store floor."
+      }
+     }
+    },
+    {
+     "window": 18,
+     "rule": "model",
+     "start_us": 180000000,
+     "end_us": 190000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 190000000,
+      "local_decision_us": 190000000,
+      "sent_us": 190000000,
+      "response_us": 193814000,
+      "incident_us": 193814000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|180000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/29b74c2cb7901d278e2b1658a75411881f9d61a971b3be44f5d88ffa1ffa80f1.jpg",
+      "sha256": "29b74c2cb7901d278e2b1658a75411881f9d61a971b3be44f5d88ffa1ffa80f1",
+      "window": 18,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying on the floor inside the store throughout the sequence."
+      }
+     }
+    },
+    {
+     "window": 21,
+     "rule": "model",
+     "start_us": 210000000,
+     "end_us": 220000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 220000000,
+      "local_decision_us": 220000000,
+      "sent_us": 220000000,
+      "response_us": 222625000,
+      "incident_us": 222625000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|210000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/2ecaf889e38bbdc2a5d700ba287fd1d91532760427647db6a9386183f73bd9a9.jpg",
+      "sha256": "2ecaf889e38bbdc2a5d700ba287fd1d91532760427647db6a9386183f73bd9a9",
+      "window": 21,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying on the floor inside the store near the shelves."
+      }
+     }
+    },
+    {
+     "window": 23,
+     "rule": "model",
+     "start_us": 230000000,
+     "end_us": 240000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 240000000,
+      "local_decision_us": 240000000,
+      "sent_us": 240000000,
+      "response_us": 242358000,
+      "incident_us": 242358000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|230000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/92babff26f1d72a41e1addb23977b50352adf3e8d3d9edce16ae28de4a72c365.jpg",
+      "sha256": "92babff26f1d72a41e1addb23977b50352adf3e8d3d9edce16ae28de4a72c365",
+      "window": 23,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is seen collapsed on the floor near the shelves across all time frames."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 140000000,
+    "local_decision_us": 140000000,
+    "sent_us": 140000000,
+    "response_us": 143050000,
+    "incident_us": 143050000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 143050000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|130000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 162443000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|150000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 193814000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|180000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 222625000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|210000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 242358000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|230000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|130000000|v3",
+     "window": 13,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying on the ground inside the store near the shelves.",
+     "summary": "A person is lying down on the floor inside a convenience store.",
+     "sent_us": 140000000,
+     "response_us": 143050000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/658929fbd656a058eccc3bf04ace96c17773a4f25d24b12139541473e84e4547.jpg",
+      "sha256": "658929fbd656a058eccc3bf04ace96c17773a4f25d24b12139541473e84e4547",
+      "window": 13,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|150000000|v3",
+     "window": 15,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying on the store floor.",
+     "summary": "A person is lying collapsed on the floor inside a retail store.",
+     "sent_us": 160000000,
+     "response_us": 162443000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/7da3ce4e24b0f4c376bb87f6f6cef3609a5a2d3a9c1a42a35b0dbab0445e2012.jpg",
+      "sha256": "7da3ce4e24b0f4c376bb87f6f6cef3609a5a2d3a9c1a42a35b0dbab0445e2012",
+      "window": 15,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|180000000|v3",
+     "window": 18,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying on the floor inside the store throughout the sequence.",
+     "summary": "A person is seen lying motionless on the floor inside a convenience store.",
+     "sent_us": 190000000,
+     "response_us": 193814000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/29b74c2cb7901d278e2b1658a75411881f9d61a971b3be44f5d88ffa1ffa80f1.jpg",
+      "sha256": "29b74c2cb7901d278e2b1658a75411881f9d61a971b3be44f5d88ffa1ffa80f1",
+      "window": 18,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|210000000|v3",
+     "window": 21,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying on the floor inside the store near the shelves.",
+     "summary": "A person is lying motionless on the floor inside a convenience store.",
+     "sent_us": 220000000,
+     "response_us": 222625000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/2ecaf889e38bbdc2a5d700ba287fd1d91532760427647db6a9386183f73bd9a9.jpg",
+      "sha256": "2ecaf889e38bbdc2a5d700ba287fd1d91532760427647db6a9386183f73bd9a9",
+      "window": 21,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|230000000|v3",
+     "window": 23,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is seen collapsed on the floor near the shelves across all time frames.",
+     "summary": "A person is collapsed on the floor inside a store while others walk around and attend to them.",
+     "sent_us": 240000000,
+     "response_us": 242358000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/92babff26f1d72a41e1addb23977b50352adf3e8d3d9edce16ae28de4a72c365.jpg",
+      "sha256": "92babff26f1d72a41e1addb23977b50352adf3e8d3d9edce16ae28de4a72c365",
+      "window": 23,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/658929fbd656a058eccc3bf04ace96c17773a4f25d24b12139541473e84e4547.jpg",
+    "sha256": "658929fbd656a058eccc3bf04ace96c17773a4f25d24b12139541473e84e4547",
+    "window": 13,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting041_x264.mp4_0-0006",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting041_x264.mp4_0",
+   "cells": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "opened_us": 180000000,
+   "last_end_us": 190000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 18,
+     "rule": "model",
+     "start_us": 180000000,
+     "end_us": 190000000,
+     "cells": [
+      3,
+      2,
+      6,
+      7
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 190000000,
+      "local_decision_us": 190000000,
+      "sent_us": 190000000,
+      "response_us": 193814000,
+      "incident_us": 193814000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|180000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/29b74c2cb7901d278e2b1658a75411881f9d61a971b3be44f5d88ffa1ffa80f1.jpg",
+      "sha256": "29b74c2cb7901d278e2b1658a75411881f9d61a971b3be44f5d88ffa1ffa80f1",
+      "window": 18,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person in dark clothing is lying collapsed on the floor in an aisle."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 190000000,
+    "local_decision_us": 190000000,
+    "sent_us": 190000000,
+    "response_us": 193814000,
+    "incident_us": 193814000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 193814000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|180000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|180000000|v3",
+     "window": 18,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person in dark clothing is lying collapsed on the floor in an aisle.",
+     "summary": "A person is seen lying motionless on the floor inside a convenience store.",
+     "sent_us": 190000000,
+     "response_us": 193814000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/29b74c2cb7901d278e2b1658a75411881f9d61a971b3be44f5d88ffa1ffa80f1.jpg",
+      "sha256": "29b74c2cb7901d278e2b1658a75411881f9d61a971b3be44f5d88ffa1ffa80f1",
+      "window": 18,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/29b74c2cb7901d278e2b1658a75411881f9d61a971b3be44f5d88ffa1ffa80f1.jpg",
+    "sha256": "29b74c2cb7901d278e2b1658a75411881f9d61a971b3be44f5d88ffa1ffa80f1",
+    "window": 18,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    160,
+    0,
+    320,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting041_x264.mp4_0-0007",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting041_x264.mp4_0",
+   "cells": [
+    8,
+    9,
+    12,
+    13
+   ],
+   "opened_us": 200000000,
+   "last_end_us": 220000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 20,
+     "rule": "model",
+     "start_us": 200000000,
+     "end_us": 210000000,
+     "cells": [
+      13,
+      8,
+      9,
+      12
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 210000000,
+      "local_decision_us": 210000000,
+      "sent_us": 210000000,
+      "response_us": 215595000,
+      "incident_us": 215595000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|200000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/d2e5d5c3952f3ec0628da6df65e203f476e278e6cfd9d3565df9e5180a5c60b8.jpg",
+      "sha256": "d2e5d5c3952f3ec0628da6df65e203f476e278e6cfd9d3565df9e5180a5c60b8",
+      "window": 20,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person in dark clothing is lying on the floor in a store aisle."
+      }
+     }
+    },
+    {
+     "window": 21,
+     "rule": "model",
+     "start_us": 210000000,
+     "end_us": 220000000,
+     "cells": [
+      13,
+      8,
+      9,
+      12
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 220000000,
+      "local_decision_us": 220000000,
+      "sent_us": 220000000,
+      "response_us": 222625000,
+      "incident_us": 222625000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|210000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/2ecaf889e38bbdc2a5d700ba287fd1d91532760427647db6a9386183f73bd9a9.jpg",
+      "sha256": "2ecaf889e38bbdc2a5d700ba287fd1d91532760427647db6a9386183f73bd9a9",
+      "window": 21,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying prone on the floor in the store aisle."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    8,
+    9,
+    12,
+    13
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 210000000,
+    "local_decision_us": 210000000,
+    "sent_us": 210000000,
+    "response_us": 215595000,
+    "incident_us": 215595000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 215595000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|200000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 222625000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|210000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|200000000|v3",
+     "window": 20,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person in dark clothing is lying on the floor in a store aisle.",
+     "summary": "A person is seen collapsed on the floor in a store aisle while hooded individuals move around the store.",
+     "sent_us": 210000000,
+     "response_us": 215595000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/d2e5d5c3952f3ec0628da6df65e203f476e278e6cfd9d3565df9e5180a5c60b8.jpg",
+      "sha256": "d2e5d5c3952f3ec0628da6df65e203f476e278e6cfd9d3565df9e5180a5c60b8",
+      "window": 20,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|210000000|v3",
+     "window": 21,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying prone on the floor in the store aisle.",
+     "summary": "A person is lying motionless on the floor inside a convenience store.",
+     "sent_us": 220000000,
+     "response_us": 222625000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/2ecaf889e38bbdc2a5d700ba287fd1d91532760427647db6a9386183f73bd9a9.jpg",
+      "sha256": "2ecaf889e38bbdc2a5d700ba287fd1d91532760427647db6a9386183f73bd9a9",
+      "window": 21,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/d2e5d5c3952f3ec0628da6df65e203f476e278e6cfd9d3565df9e5180a5c60b8.jpg",
+    "sha256": "d2e5d5c3952f3ec0628da6df65e203f476e278e6cfd9d3565df9e5180a5c60b8",
+    "window": 20,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    120,
+    160,
+    240
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting041_x264.mp4_0-0008",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting041_x264.mp4_0",
+   "cells": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "opened_us": 310000000,
+   "last_end_us": 320000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 31,
+     "rule": "model",
+     "start_us": 310000000,
+     "end_us": 320000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 320000000,
+      "local_decision_us": 320000000,
+      "sent_us": 320000000,
+      "response_us": 326611000,
+      "incident_us": 326611000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|310000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/86f98889158e381e8a1350f36661ce16cc661bdc2ad1a9f8650f50da1ef519c4.jpg",
+      "sha256": "86f98889158e381e8a1350f36661ce16cc661bdc2ad1a9f8650f50da1ef519c4",
+      "window": 31,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are physically struggling and fighting on the aisle floor."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 320000000,
+    "local_decision_us": 320000000,
+    "sent_us": 320000000,
+    "response_us": 326611000,
+    "incident_us": 326611000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 326611000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|310000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|310000000|v3",
+     "window": 31,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are physically struggling and fighting on the aisle floor.",
+     "summary": "A physical altercation takes place inside a store aisle, leaving one person lying on the ground.",
+     "sent_us": 320000000,
+     "response_us": 326611000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/86f98889158e381e8a1350f36661ce16cc661bdc2ad1a9f8650f50da1ef519c4.jpg",
+      "sha256": "86f98889158e381e8a1350f36661ce16cc661bdc2ad1a9f8650f50da1ef519c4",
+      "window": 31,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/86f98889158e381e8a1350f36661ce16cc661bdc2ad1a9f8650f50da1ef519c4.jpg",
+    "sha256": "86f98889158e381e8a1350f36661ce16cc661bdc2ad1a9f8650f50da1ef519c4",
+    "window": 31,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    0,
+    160,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting041_x264.mp4_0-0009",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting041_x264.mp4_0",
+   "cells": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "opened_us": 310000000,
+   "last_end_us": 360000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 31,
+     "rule": "model",
+     "start_us": 310000000,
+     "end_us": 320000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 320000000,
+      "local_decision_us": 320000000,
+      "sent_us": 320000000,
+      "response_us": 326611000,
+      "incident_us": 326611000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|310000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/86f98889158e381e8a1350f36661ce16cc661bdc2ad1a9f8650f50da1ef519c4.jpg",
+      "sha256": "86f98889158e381e8a1350f36661ce16cc661bdc2ad1a9f8650f50da1ef519c4",
+      "window": 31,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the floor while another person stands nearby."
+      }
+     }
+    },
+    {
+     "window": 35,
+     "rule": "model",
+     "start_us": 350000000,
+     "end_us": 360000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 360000000,
+      "local_decision_us": 360000000,
+      "sent_us": 360000000,
+      "response_us": 362188000,
+      "incident_us": 362188000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|350000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/9af8e8dc380a5a8c558755aa2ca2133c1835ed3887cc09a8bdcb22603d0461c9.jpg",
+      "sha256": "9af8e8dc380a5a8c558755aa2ca2133c1835ed3887cc09a8bdcb22603d0461c9",
+      "window": 35,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the floor in the store aisle while first responders attend to them across all timestamps."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 320000000,
+    "local_decision_us": 320000000,
+    "sent_us": 320000000,
+    "response_us": 326611000,
+    "incident_us": 326611000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 326611000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|310000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 362188000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|350000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|310000000|v3",
+     "window": 31,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor while another person stands nearby.",
+     "summary": "A physical altercation takes place inside a store aisle, leaving one person lying on the ground.",
+     "sent_us": 320000000,
+     "response_us": 326611000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/86f98889158e381e8a1350f36661ce16cc661bdc2ad1a9f8650f50da1ef519c4.jpg",
+      "sha256": "86f98889158e381e8a1350f36661ce16cc661bdc2ad1a9f8650f50da1ef519c4",
+      "window": 31,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|350000000|v3",
+     "window": 35,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the floor in the store aisle while first responders attend to them across all timestamps.",
+     "summary": "Emergency responders are attending to an injured or collapsed person lying on the floor inside a convenience store.",
+     "sent_us": 360000000,
+     "response_us": 362188000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/9af8e8dc380a5a8c558755aa2ca2133c1835ed3887cc09a8bdcb22603d0461c9.jpg",
+      "sha256": "9af8e8dc380a5a8c558755aa2ca2133c1835ed3887cc09a8bdcb22603d0461c9",
+      "window": 35,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/86f98889158e381e8a1350f36661ce16cc661bdc2ad1a9f8650f50da1ef519c4.jpg",
+    "sha256": "86f98889158e381e8a1350f36661ce16cc661bdc2ad1a9f8650f50da1ef519c4",
+    "window": 31,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    0,
+    160,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting041_x264.mp4_0-0010",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting041_x264.mp4_0",
+   "cells": [
+    10,
+    11,
+    14,
+    15
+   ],
+   "opened_us": 320000000,
+   "last_end_us": 450000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 32,
+     "rule": "model",
+     "start_us": 320000000,
+     "end_us": 330000000,
+     "cells": [
+      15,
+      10,
+      11,
+      14
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 330000000,
+      "local_decision_us": 330000000,
+      "sent_us": 330000000,
+      "response_us": 332139000,
+      "incident_us": 332139000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|320000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/7b782f6f4b1ed3c935a96241ac2855eb8572b12ec7fa14a264c70b413e9d4201.jpg",
+      "sha256": "7b782f6f4b1ed3c935a96241ac2855eb8572b12ec7fa14a264c70b413e9d4201",
+      "window": 32,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the floor in the store aisle with officers nearby."
+      }
+     }
+    },
+    {
+     "window": 34,
+     "rule": "model",
+     "start_us": 340000000,
+     "end_us": 350000000,
+     "cells": [
+      15,
+      10,
+      11,
+      14
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 350000000,
+      "local_decision_us": 350000000,
+      "sent_us": 350000000,
+      "response_us": 353957000,
+      "incident_us": 353957000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|340000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/cfb678e003d21616f11efded786918d214f54ce0ad7a76851a49b4a51c99a204.jpg",
+      "sha256": "cfb678e003d21616f11efded786918d214f54ce0ad7a76851a49b4a51c99a204",
+      "window": 34,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is collapsed on the floor inside the store while emergency responders attend to them."
+      }
+     }
+    },
+    {
+     "window": 37,
+     "rule": "model",
+     "start_us": 370000000,
+     "end_us": 380000000,
+     "cells": [
+      15,
+      10,
+      11,
+      14
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 380000000,
+      "local_decision_us": 380000000,
+      "sent_us": 380000000,
+      "response_us": 384806000,
+      "incident_us": 384806000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|370000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/cc02b869290fc60e7ec67e932d24931a8576a71fe4c6ebd4c7bb4af5d88794b8.jpg",
+      "sha256": "cc02b869290fc60e7ec67e932d24931a8576a71fe4c6ebd4c7bb4af5d88794b8",
+      "window": 37,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the floor inside the store while emergency responders assist them."
+      }
+     }
+    },
+    {
+     "window": 38,
+     "rule": "model",
+     "start_us": 380000000,
+     "end_us": 390000000,
+     "cells": [
+      15,
+      10,
+      11,
+      14
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 390000000,
+      "local_decision_us": 390000000,
+      "sent_us": 390000000,
+      "response_us": 393861000,
+      "incident_us": 393861000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|380000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/df5d1a086576b702b6dbeb240322bdce9ae04a06c4b10b3df0c7cbd2fbaf54a2.jpg",
+      "sha256": "df5d1a086576b702b6dbeb240322bdce9ae04a06c4b10b3df0c7cbd2fbaf54a2",
+      "window": 38,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the store floor while first responders attend to them."
+      }
+     }
+    },
+    {
+     "window": 42,
+     "rule": "model",
+     "start_us": 420000000,
+     "end_us": 430000000,
+     "cells": [
+      14,
+      9,
+      10,
+      13
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 430000000,
+      "local_decision_us": 430000000,
+      "sent_us": 430000000,
+      "response_us": 431969000,
+      "incident_us": 431969000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|420000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/bb88a2327fe2b31105e0d95ab5ace8467f8ae5a78798b41deb8d4bed1b4ba78e.jpg",
+      "sha256": "bb88a2327fe2b31105e0d95ab5ace8467f8ae5a78798b41deb8d4bed1b4ba78e",
+      "window": 42,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "Emergency personnel are attending to an individual lying on the floor."
+      }
+     }
+    },
+    {
+     "window": 43,
+     "rule": "model",
+     "start_us": 430000000,
+     "end_us": 440000000,
+     "cells": [
+      14,
+      9,
+      10,
+      13
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 440000000,
+      "local_decision_us": 440000000,
+      "sent_us": 440000000,
+      "response_us": 444626000,
+      "incident_us": 444626000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|430000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/b22a653b7ecff755acf54d2b7cc1bef635635e0dcc40a1f85915c48c45a4f681.jpg",
+      "sha256": "b22a653b7ecff755acf54d2b7cc1bef635635e0dcc40a1f85915c48c45a4f681",
+      "window": 43,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the floor inside the store while emergency responders attend to them."
+      }
+     }
+    },
+    {
+     "window": 44,
+     "rule": "model",
+     "start_us": 440000000,
+     "end_us": 450000000,
+     "cells": [
+      14,
+      9,
+      10,
+      13
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 450000000,
+      "local_decision_us": 450000000,
+      "sent_us": 450000000,
+      "response_us": 454676000,
+      "incident_us": 454676000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|440000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/5968478c6cd5a4721df0b68a7385919b48cbde90bd6e376b4eb543f74d246928.jpg",
+      "sha256": "5968478c6cd5a4721df0b68a7385919b48cbde90bd6e376b4eb543f74d246928",
+      "window": 44,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "Emergency responders are attending to a person lying collapsed on the floor in the store aisle."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    10,
+    11,
+    14,
+    15
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 330000000,
+    "local_decision_us": 330000000,
+    "sent_us": 330000000,
+    "response_us": 332139000,
+    "incident_us": 332139000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 332139000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|320000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 353957000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|340000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 384806000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|370000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 393861000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|380000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 431969000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|420000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 444626000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|430000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 454676000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|440000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|320000000|v3",
+     "window": 32,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the floor in the store aisle with officers nearby.",
+     "summary": "In a convenience store setting, a person is lying collapsed on the floor while law enforcement personnel are attending to the scene.",
+     "sent_us": 330000000,
+     "response_us": 332139000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/7b782f6f4b1ed3c935a96241ac2855eb8572b12ec7fa14a264c70b413e9d4201.jpg",
+      "sha256": "7b782f6f4b1ed3c935a96241ac2855eb8572b12ec7fa14a264c70b413e9d4201",
+      "window": 32,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|340000000|v3",
+     "window": 34,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is collapsed on the floor inside the store while emergency responders attend to them.",
+     "summary": "Emergency personnel are responding to a medical situation involving a person down inside a retail store.",
+     "sent_us": 350000000,
+     "response_us": 353957000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/cfb678e003d21616f11efded786918d214f54ce0ad7a76851a49b4a51c99a204.jpg",
+      "sha256": "cfb678e003d21616f11efded786918d214f54ce0ad7a76851a49b4a51c99a204",
+      "window": 34,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|370000000|v3",
+     "window": 37,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the floor inside the store while emergency responders assist them.",
+     "summary": "Emergency personnel are responding to an individual collapsed on the floor inside a retail shop.",
+     "sent_us": 380000000,
+     "response_us": 384806000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/cc02b869290fc60e7ec67e932d24931a8576a71fe4c6ebd4c7bb4af5d88794b8.jpg",
+      "sha256": "cc02b869290fc60e7ec67e932d24931a8576a71fe4c6ebd4c7bb4af5d88794b8",
+      "window": 37,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|380000000|v3",
+     "window": 38,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the store floor while first responders attend to them.",
+     "summary": "Emergency responders and police officers are present inside a convenience store assisting a collapsed individual on the floor.",
+     "sent_us": 390000000,
+     "response_us": 393861000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/df5d1a086576b702b6dbeb240322bdce9ae04a06c4b10b3df0c7cbd2fbaf54a2.jpg",
+      "sha256": "df5d1a086576b702b6dbeb240322bdce9ae04a06c4b10b3df0c7cbd2fbaf54a2",
+      "window": 38,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|420000000|v3",
+     "window": 42,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "Emergency personnel are attending to an individual lying on the floor.",
+     "summary": "Emergency responders are assisting a collapsed individual on the floor inside a convenience store.",
+     "sent_us": 430000000,
+     "response_us": 431969000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/bb88a2327fe2b31105e0d95ab5ace8467f8ae5a78798b41deb8d4bed1b4ba78e.jpg",
+      "sha256": "bb88a2327fe2b31105e0d95ab5ace8467f8ae5a78798b41deb8d4bed1b4ba78e",
+      "window": 42,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|430000000|v3",
+     "window": 43,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor inside the store while emergency responders attend to them.",
+     "summary": "Emergency responders are assisting a person who is down on the floor inside a store.",
+     "sent_us": 440000000,
+     "response_us": 444626000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/b22a653b7ecff755acf54d2b7cc1bef635635e0dcc40a1f85915c48c45a4f681.jpg",
+      "sha256": "b22a653b7ecff755acf54d2b7cc1bef635635e0dcc40a1f85915c48c45a4f681",
+      "window": 43,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|440000000|v3",
+     "window": 44,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "Emergency responders are attending to a person lying collapsed on the floor in the store aisle.",
+     "summary": "First responders with a gurney assist a person down on the floor of a retail shop.",
+     "sent_us": 450000000,
+     "response_us": 454676000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/5968478c6cd5a4721df0b68a7385919b48cbde90bd6e376b4eb543f74d246928.jpg",
+      "sha256": "5968478c6cd5a4721df0b68a7385919b48cbde90bd6e376b4eb543f74d246928",
+      "window": 44,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/7b782f6f4b1ed3c935a96241ac2855eb8572b12ec7fa14a264c70b413e9d4201.jpg",
+    "sha256": "7b782f6f4b1ed3c935a96241ac2855eb8572b12ec7fa14a264c70b413e9d4201",
+    "window": 32,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    160,
+    120,
+    320,
+    240
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting041_x264.mp4_0-0011",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting041_x264.mp4_0",
+   "cells": [],
+   "opened_us": 320000000,
+   "last_end_us": 360000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 32,
+     "rule": "model",
+     "start_us": 320000000,
+     "end_us": 330000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 330000000,
+      "local_decision_us": 330000000,
+      "sent_us": 330000000,
+      "response_us": 332139000,
+      "incident_us": 332139000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|320000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/7b782f6f4b1ed3c935a96241ac2855eb8572b12ec7fa14a264c70b413e9d4201.jpg",
+      "sha256": "7b782f6f4b1ed3c935a96241ac2855eb8572b12ec7fa14a264c70b413e9d4201",
+      "window": 32,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is visible collapsed/lying on the ground between store shelves."
+      }
+     }
+    },
+    {
+     "window": 34,
+     "rule": "model",
+     "start_us": 340000000,
+     "end_us": 350000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 350000000,
+      "local_decision_us": 350000000,
+      "sent_us": 350000000,
+      "response_us": 353957000,
+      "incident_us": 353957000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|340000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/cfb678e003d21616f11efded786918d214f54ce0ad7a76851a49b4a51c99a204.jpg",
+      "sha256": "cfb678e003d21616f11efded786918d214f54ce0ad7a76851a49b4a51c99a204",
+      "window": 34,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying on the ground surrounded by paramedics and emergency personnel."
+      }
+     }
+    },
+    {
+     "window": 35,
+     "rule": "model",
+     "start_us": 350000000,
+     "end_us": 360000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 360000000,
+      "local_decision_us": 360000000,
+      "sent_us": 360000000,
+      "response_us": 362188000,
+      "incident_us": 362188000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|350000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/9af8e8dc380a5a8c558755aa2ca2133c1835ed3887cc09a8bdcb22603d0461c9.jpg",
+      "sha256": "9af8e8dc380a5a8c558755aa2ca2133c1835ed3887cc09a8bdcb22603d0461c9",
+      "window": 35,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is visible lying down on the ground being assisted by emergency personnel across t1, t2, and t3."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 330000000,
+    "local_decision_us": 330000000,
+    "sent_us": 330000000,
+    "response_us": 332139000,
+    "incident_us": 332139000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 332139000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|320000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 353957000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|340000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 362188000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|350000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|320000000|v3",
+     "window": 32,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is visible collapsed/lying on the ground between store shelves.",
+     "summary": "In a convenience store setting, a person is lying collapsed on the floor while law enforcement personnel are attending to the scene.",
+     "sent_us": 330000000,
+     "response_us": 332139000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/7b782f6f4b1ed3c935a96241ac2855eb8572b12ec7fa14a264c70b413e9d4201.jpg",
+      "sha256": "7b782f6f4b1ed3c935a96241ac2855eb8572b12ec7fa14a264c70b413e9d4201",
+      "window": 32,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|340000000|v3",
+     "window": 34,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying on the ground surrounded by paramedics and emergency personnel.",
+     "summary": "Emergency personnel are responding to a medical situation involving a person down inside a retail store.",
+     "sent_us": 350000000,
+     "response_us": 353957000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/cfb678e003d21616f11efded786918d214f54ce0ad7a76851a49b4a51c99a204.jpg",
+      "sha256": "cfb678e003d21616f11efded786918d214f54ce0ad7a76851a49b4a51c99a204",
+      "window": 34,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|350000000|v3",
+     "window": 35,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is visible lying down on the ground being assisted by emergency personnel across t1, t2, and t3.",
+     "summary": "Emergency responders are attending to an injured or collapsed person lying on the floor inside a convenience store.",
+     "sent_us": 360000000,
+     "response_us": 362188000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/9af8e8dc380a5a8c558755aa2ca2133c1835ed3887cc09a8bdcb22603d0461c9.jpg",
+      "sha256": "9af8e8dc380a5a8c558755aa2ca2133c1835ed3887cc09a8bdcb22603d0461c9",
+      "window": 35,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/7b782f6f4b1ed3c935a96241ac2855eb8572b12ec7fa14a264c70b413e9d4201.jpg",
+    "sha256": "7b782f6f4b1ed3c935a96241ac2855eb8572b12ec7fa14a264c70b413e9d4201",
+    "window": 32,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting041_x264.mp4_0-0012",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting041_x264.mp4_0",
+   "cells": [],
+   "opened_us": 420000000,
+   "last_end_us": 504800000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 42,
+     "rule": "model",
+     "start_us": 420000000,
+     "end_us": 430000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 430000000,
+      "local_decision_us": 430000000,
+      "sent_us": 430000000,
+      "response_us": 431969000,
+      "incident_us": 431969000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|420000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/bb88a2327fe2b31105e0d95ab5ace8467f8ae5a78798b41deb8d4bed1b4ba78e.jpg",
+      "sha256": "bb88a2327fe2b31105e0d95ab5ace8467f8ae5a78798b41deb8d4bed1b4ba78e",
+      "window": 42,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying on the ground inside the store while responders attend to them."
+      }
+     }
+    },
+    {
+     "window": 45,
+     "rule": "model",
+     "start_us": 450000000,
+     "end_us": 460000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 460000000,
+      "local_decision_us": 460000000,
+      "sent_us": 460000000,
+      "response_us": 462490000,
+      "incident_us": 462490000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|450000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/7d6a0caa179bae33f66de8da06d7aa31bcf2c0ce9923ac7e714099f1f75d4135.jpg",
+      "sha256": "7d6a0caa179bae33f66de8da06d7aa31bcf2c0ce9923ac7e714099f1f75d4135",
+      "window": 45,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying on the ground surrounded by first responders."
+      }
+     }
+    },
+    {
+     "window": 48,
+     "rule": "model",
+     "start_us": 480000000,
+     "end_us": 490000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 490000000,
+      "local_decision_us": 490000000,
+      "sent_us": 490000000,
+      "response_us": 493750000,
+      "incident_us": 493750000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|480000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/f351b5e031653a7bdc06b5606db9d0368dc71cef9ab1d2bca5bcabb6096ffa51.jpg",
+      "sha256": "f351b5e031653a7bdc06b5606db9d0368dc71cef9ab1d2bca5bcabb6096ffa51",
+      "window": 48,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying on the floor inside the shop while emergency responders assist them."
+      }
+     }
+    },
+    {
+     "window": 49,
+     "rule": "model",
+     "start_us": 490000000,
+     "end_us": 500000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 500000000,
+      "local_decision_us": 500000000,
+      "sent_us": 500000000,
+      "response_us": 502260000,
+      "incident_us": 502260000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|490000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/5de97d256bff7734c1dbd0ab806b6d1477f814b19b83090d515ec1ae3c37b847.jpg",
+      "sha256": "5de97d256bff7734c1dbd0ab806b6d1477f814b19b83090d515ec1ae3c37b847",
+      "window": 49,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is visible lying on the floor surrounded by responders in the store aisle."
+      }
+     }
+    },
+    {
+     "window": 50,
+     "rule": "model",
+     "start_us": 500000000,
+     "end_us": 504800000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 504800000,
+      "local_decision_us": 504800000,
+      "sent_us": 504800000,
+      "response_us": 507269000,
+      "incident_us": 507269000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|500000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/49ff74c05b2b8d429f8afcf050bb89a86c3c0c7b312f181c9c9be45a3d1e7f81.jpg",
+      "sha256": "49ff74c05b2b8d429f8afcf050bb89a86c3c0c7b312f181c9c9be45a3d1e7f81",
+      "window": 50,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is visible collapsed/lying on the ground in the retail aisle being attended to."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 430000000,
+    "local_decision_us": 430000000,
+    "sent_us": 430000000,
+    "response_us": 431969000,
+    "incident_us": 431969000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 431969000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|420000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 462490000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|450000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 493750000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|480000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 502260000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|490000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 507269000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|500000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|420000000|v3",
+     "window": 42,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying on the ground inside the store while responders attend to them.",
+     "summary": "Emergency responders are assisting a collapsed individual on the floor inside a convenience store.",
+     "sent_us": 430000000,
+     "response_us": 431969000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/bb88a2327fe2b31105e0d95ab5ace8467f8ae5a78798b41deb8d4bed1b4ba78e.jpg",
+      "sha256": "bb88a2327fe2b31105e0d95ab5ace8467f8ae5a78798b41deb8d4bed1b4ba78e",
+      "window": 42,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|450000000|v3",
+     "window": 45,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying on the ground surrounded by first responders.",
+     "summary": "First responders and emergency personnel are assisting an incapacitated person lying on the floor of a convenience store.",
+     "sent_us": 460000000,
+     "response_us": 462490000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/7d6a0caa179bae33f66de8da06d7aa31bcf2c0ce9923ac7e714099f1f75d4135.jpg",
+      "sha256": "7d6a0caa179bae33f66de8da06d7aa31bcf2c0ce9923ac7e714099f1f75d4135",
+      "window": 45,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|480000000|v3",
+     "window": 48,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying on the floor inside the shop while emergency responders assist them.",
+     "summary": "First responders are providing medical assistance to an individual lying down inside a retail store.",
+     "sent_us": 490000000,
+     "response_us": 493750000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/f351b5e031653a7bdc06b5606db9d0368dc71cef9ab1d2bca5bcabb6096ffa51.jpg",
+      "sha256": "f351b5e031653a7bdc06b5606db9d0368dc71cef9ab1d2bca5bcabb6096ffa51",
+      "window": 48,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|490000000|v3",
+     "window": 49,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is visible lying on the floor surrounded by responders in the store aisle.",
+     "summary": "Emergency responders are assisting an injured or collapsed person lying on the floor of a store next to a stretcher.",
+     "sent_us": 500000000,
+     "response_us": 502260000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/5de97d256bff7734c1dbd0ab806b6d1477f814b19b83090d515ec1ae3c37b847.jpg",
+      "sha256": "5de97d256bff7734c1dbd0ab806b6d1477f814b19b83090d515ec1ae3c37b847",
+      "window": 49,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|500000000|v3",
+     "window": 50,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is visible collapsed/lying on the ground in the retail aisle being attended to.",
+     "summary": "Emergency medical personnel are responding to a collapsed person lying on the floor inside a convenience store.",
+     "sent_us": 504800000,
+     "response_us": 507269000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/49ff74c05b2b8d429f8afcf050bb89a86c3c0c7b312f181c9c9be45a3d1e7f81.jpg",
+      "sha256": "49ff74c05b2b8d429f8afcf050bb89a86c3c0c7b312f181c9c9be45a3d1e7f81",
+      "window": 50,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/bb88a2327fe2b31105e0d95ab5ace8467f8ae5a78798b41deb8d4bed1b4ba78e.jpg",
+    "sha256": "bb88a2327fe2b31105e0d95ab5ace8467f8ae5a78798b41deb8d4bed1b4ba78e",
+    "window": 42,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting041_x264.mp4_0-0013",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting041_x264.mp4_0",
+   "cells": [
+    8,
+    9,
+    12,
+    13
+   ],
+   "opened_us": 450000000,
+   "last_end_us": 480000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 45,
+     "rule": "model",
+     "start_us": 450000000,
+     "end_us": 460000000,
+     "cells": [
+      13,
+      8,
+      9,
+      12
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 460000000,
+      "local_decision_us": 460000000,
+      "sent_us": 460000000,
+      "response_us": 462490000,
+      "incident_us": 462490000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|450000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/7d6a0caa179bae33f66de8da06d7aa31bcf2c0ce9923ac7e714099f1f75d4135.jpg",
+      "sha256": "7d6a0caa179bae33f66de8da06d7aa31bcf2c0ce9923ac7e714099f1f75d4135",
+      "window": 45,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "Emergency personnel are attending to an individual lying down on the floor inside the store."
+      }
+     }
+    },
+    {
+     "window": 46,
+     "rule": "model",
+     "start_us": 460000000,
+     "end_us": 470000000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 470000000,
+      "local_decision_us": 470000000,
+      "sent_us": 470000000,
+      "response_us": 476805000,
+      "incident_us": 476805000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|460000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/84360f478a967859129ae4cb3ef807a345aaa8b1cea5e8c0f664b2ec23a3fa8e.jpg",
+      "sha256": "84360f478a967859129ae4cb3ef807a345aaa8b1cea5e8c0f664b2ec23a3fa8e",
+      "window": 46,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the floor while emergency responders attend to them."
+      }
+     }
+    },
+    {
+     "window": 47,
+     "rule": "model",
+     "start_us": 470000000,
+     "end_us": 480000000,
+     "cells": [
+      9,
+      4,
+      5,
+      8
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 480000000,
+      "local_decision_us": 480000000,
+      "sent_us": 480000000,
+      "response_us": 483985000,
+      "incident_us": 483985000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|470000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/7fa92a225665f89117103ae6dcf31861475b8c9a12a89ce340889af086b41793.jpg",
+      "sha256": "7fa92a225665f89117103ae6dcf31861475b8c9a12a89ce340889af086b41793",
+      "window": 47,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the floor inside the store being attended to by emergency personnel next to a medical stretcher."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    8,
+    9,
+    12,
+    13
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 460000000,
+    "local_decision_us": 460000000,
+    "sent_us": 460000000,
+    "response_us": 462490000,
+    "incident_us": 462490000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 462490000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|450000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 476805000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|460000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 483985000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|470000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|450000000|v3",
+     "window": 45,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "Emergency personnel are attending to an individual lying down on the floor inside the store.",
+     "summary": "First responders and emergency personnel are assisting an incapacitated person lying on the floor of a convenience store.",
+     "sent_us": 460000000,
+     "response_us": 462490000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/7d6a0caa179bae33f66de8da06d7aa31bcf2c0ce9923ac7e714099f1f75d4135.jpg",
+      "sha256": "7d6a0caa179bae33f66de8da06d7aa31bcf2c0ce9923ac7e714099f1f75d4135",
+      "window": 45,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|460000000|v3",
+     "window": 46,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor while emergency responders attend to them.",
+     "summary": "Emergency responders are assisting an injured or ill person lying on the floor of a store.",
+     "sent_us": 470000000,
+     "response_us": 476805000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/84360f478a967859129ae4cb3ef807a345aaa8b1cea5e8c0f664b2ec23a3fa8e.jpg",
+      "sha256": "84360f478a967859129ae4cb3ef807a345aaa8b1cea5e8c0f664b2ec23a3fa8e",
+      "window": 46,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|470000000|v3",
+     "window": 47,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the floor inside the store being attended to by emergency personnel next to a medical stretcher.",
+     "summary": "Emergency responders with a stretcher are attending to a collapsed person on the floor inside a retail shop.",
+     "sent_us": 480000000,
+     "response_us": 483985000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/7fa92a225665f89117103ae6dcf31861475b8c9a12a89ce340889af086b41793.jpg",
+      "sha256": "7fa92a225665f89117103ae6dcf31861475b8c9a12a89ce340889af086b41793",
+      "window": 47,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/7d6a0caa179bae33f66de8da06d7aa31bcf2c0ce9923ac7e714099f1f75d4135.jpg",
+    "sha256": "7d6a0caa179bae33f66de8da06d7aa31bcf2c0ce9923ac7e714099f1f75d4135",
+    "window": 45,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    120,
+    160,
+    240
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting041_x264.mp4_0-0014",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting041_x264.mp4_0",
+   "cells": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "opened_us": 480000000,
+   "last_end_us": 504800000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 48,
+     "rule": "model",
+     "start_us": 480000000,
+     "end_us": 490000000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 490000000,
+      "local_decision_us": 490000000,
+      "sent_us": 490000000,
+      "response_us": 493750000,
+      "incident_us": 493750000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|480000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/f351b5e031653a7bdc06b5606db9d0368dc71cef9ab1d2bca5bcabb6096ffa51.jpg",
+      "sha256": "f351b5e031653a7bdc06b5606db9d0368dc71cef9ab1d2bca5bcabb6096ffa51",
+      "window": 48,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "First responders are attending to a person collapsed on the floor in a store aisle."
+      }
+     }
+    },
+    {
+     "window": 49,
+     "rule": "model",
+     "start_us": 490000000,
+     "end_us": 500000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 500000000,
+      "local_decision_us": 500000000,
+      "sent_us": 500000000,
+      "response_us": 502260000,
+      "incident_us": 502260000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|490000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/5de97d256bff7734c1dbd0ab806b6d1477f814b19b83090d515ec1ae3c37b847.jpg",
+      "sha256": "5de97d256bff7734c1dbd0ab806b6d1477f814b19b83090d515ec1ae3c37b847",
+      "window": 49,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the floor while responders attend to them inside the shop."
+      }
+     }
+    },
+    {
+     "window": 50,
+     "rule": "model",
+     "start_us": 500000000,
+     "end_us": 504800000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 504800000,
+      "local_decision_us": 504800000,
+      "sent_us": 504800000,
+      "response_us": 507269000,
+      "incident_us": 507269000
+     },
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|500000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/49ff74c05b2b8d429f8afcf050bb89a86c3c0c7b312f181c9c9be45a3d1e7f81.jpg",
+      "sha256": "49ff74c05b2b8d429f8afcf050bb89a86c3c0c7b312f181c9c9be45a3d1e7f81",
+      "window": 50,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the floor in a store while emergency responders assist them."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 490000000,
+    "local_decision_us": 490000000,
+    "sent_us": 490000000,
+    "response_us": 493750000,
+    "incident_us": 493750000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 493750000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|480000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 502260000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|490000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 507269000,
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|500000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|480000000|v3",
+     "window": 48,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "First responders are attending to a person collapsed on the floor in a store aisle.",
+     "summary": "First responders are providing medical assistance to an individual lying down inside a retail store.",
+     "sent_us": 490000000,
+     "response_us": 493750000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/f351b5e031653a7bdc06b5606db9d0368dc71cef9ab1d2bca5bcabb6096ffa51.jpg",
+      "sha256": "f351b5e031653a7bdc06b5606db9d0368dc71cef9ab1d2bca5bcabb6096ffa51",
+      "window": 48,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|490000000|v3",
+     "window": 49,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the floor while responders attend to them inside the shop.",
+     "summary": "Emergency responders are assisting an injured or collapsed person lying on the floor of a store next to a stretcher.",
+     "sent_us": 500000000,
+     "response_us": 502260000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/5de97d256bff7734c1dbd0ab806b6d1477f814b19b83090d515ec1ae3c37b847.jpg",
+      "sha256": "5de97d256bff7734c1dbd0ab806b6d1477f814b19b83090d515ec1ae3c37b847",
+      "window": 49,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting041_x264.mp4_0|eval|500000000|v3",
+     "window": 50,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the floor in a store while emergency responders assist them.",
+     "summary": "Emergency medical personnel are responding to a collapsed person lying on the floor inside a convenience store.",
+     "sent_us": 504800000,
+     "response_us": 507269000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/49ff74c05b2b8d429f8afcf050bb89a86c3c0c7b312f181c9c9be45a3d1e7f81.jpg",
+      "sha256": "49ff74c05b2b8d429f8afcf050bb89a86c3c0c7b312f181c9c9be45a3d1e7f81",
+      "window": 50,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting041_x264.mp4_0/f351b5e031653a7bdc06b5606db9d0368dc71cef9ab1d2bca5bcabb6096ffa51.jpg",
+    "sha256": "f351b5e031653a7bdc06b5606db9d0368dc71cef9ab1d2bca5bcabb6096ffa51",
+    "window": 48,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    80,
+    0,
+    240,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 51,
+  "attempts": 51,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 50
+ },
+ "budget_refusals": 0
+}

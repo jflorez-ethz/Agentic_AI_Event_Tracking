@@ -1,0 +1,267 @@
+{
+ "step": "ARCHITECTURE.md I8, reduced (no budget, no model, no metrics)",
+ "zones": "zones/<camera>_demo.json where it exists (DEMO, NOT VALIDATED)",
+ "clips": [
+  {
+   "camera": "G509",
+   "stratum": "quiet",
+   "from_s": 0,
+   "to_s": 300,
+   "two_runs_identical": true,
+   "configured": {
+    "r2_mode": "triage",
+    "windows": 30,
+    "windows_sent": [
+     {
+      "window": 12,
+      "start_s": 120.0,
+      "reasons": [
+       "still_change"
+      ],
+      "active_cells": [],
+      "board_sha256": "8006e6270970a24158d4275a373f2928bdae869e769aa26ee1ea42b36e26d937",
+      "fallback_peak_cells": false,
+      "regions": [
+       12,
+       9,
+       5
+      ]
+     },
+     {
+      "window": 15,
+      "start_s": 150.0,
+      "reasons": [
+       "pre_buffer"
+      ],
+      "active_cells": [],
+      "board_sha256": "a6b6e66d7f39c48ec62982cb13d20d0857c11ac71e0f4da420bc21b70b8ecf9c",
+      "fallback_peak_cells": false,
+      "regions": [
+       5,
+       9,
+       12
+      ]
+     },
+     {
+      "window": 16,
+      "start_s": 160.0,
+      "reasons": [
+       "activity"
+      ],
+      "active_cells": [
+       0
+      ],
+      "board_sha256": "15b60b20c3a643909d65052b9813d393ada13584d426c6b24568ffcdc5fb3982",
+      "fallback_peak_cells": false,
+      "regions": [
+       0
+      ]
+     },
+     {
+      "window": 18,
+      "start_s": 180.0,
+      "reasons": [
+       "activity"
+      ],
+      "active_cells": [
+       9,
+       10,
+       14
+      ],
+      "board_sha256": "b0ccbbd5153f0197f7d352f5f36cdc57c6f3626fe150ccf3de1a85e30ca1858e",
+      "fallback_peak_cells": false,
+      "regions": [
+       9,
+       10
+      ]
+     },
+     {
+      "window": 19,
+      "start_s": 190.0,
+      "reasons": [
+       "activity"
+      ],
+      "active_cells": [
+       10
+      ],
+      "board_sha256": "d072ec79b1b405a5ba5f03e234ad23b2b97be5ae90280d67cac5454a7c1963ca",
+      "fallback_peak_cells": false,
+      "regions": [
+       10
+      ]
+     }
+    ],
+    "incidents": [
+     {
+      "id": "G509-0001",
+      "cls": "intrusion",
+      "rules": [
+       "R1"
+      ],
+      "cells": [
+       9,
+       10
+      ],
+      "opened_s": 180.0,
+      "windows": [
+       18,
+       19
+      ],
+      "pre_alert_at_s": 190.0,
+      "confirmations": [
+       {
+        "person": true,
+        "t_us": 189800000,
+        "confidence": 0.841,
+        "detector": "rfdetr_nano_384",
+        "checked_us": [
+         187200000,
+         184600000,
+         189800000
+        ]
+       },
+       {
+        "person": true,
+        "t_us": 190200000,
+        "confidence": 0.958,
+        "detector": "rfdetr_nano_384",
+        "checked_us": [
+         190200000
+        ]
+       }
+      ],
+      "annotated_in_zone": {
+       "person": 1
+      }
+     }
+    ],
+    "triage": [
+     {
+      "window": 15,
+      "cells": [
+       5
+      ],
+      "rule": "R2"
+     },
+     {
+      "window": 15,
+      "cells": [
+       9,
+       12,
+       13
+      ],
+      "rule": "R2"
+     },
+     {
+      "window": 15,
+      "cells": [
+       11,
+       15
+      ],
+      "rule": "R2"
+     }
+    ],
+    "r1_confirm": true,
+    "r1_rejected": []
+   },
+   "r2_alert_demo": {
+    "note": "R2 forced to alert: demonstration only, R2 does not beat chance",
+    "incidents": [
+     {
+      "id": "G509-0001",
+      "cls": "immobile",
+      "rules": [
+       "R2"
+      ],
+      "cells": [
+       5
+      ],
+      "opened_s": 150.0,
+      "windows": [
+       15
+      ],
+      "pre_alert_at_s": null,
+      "confirmations": []
+     },
+     {
+      "id": "G509-0002",
+      "cls": "immobile",
+      "rules": [
+       "R2"
+      ],
+      "cells": [
+       9,
+       12,
+       13
+      ],
+      "opened_s": 150.0,
+      "windows": [
+       15
+      ],
+      "pre_alert_at_s": null,
+      "confirmations": []
+     },
+     {
+      "id": "G509-0003",
+      "cls": "immobile",
+      "rules": [
+       "R2"
+      ],
+      "cells": [
+       11,
+       15
+      ],
+      "opened_s": 150.0,
+      "windows": [
+       15
+      ],
+      "pre_alert_at_s": null,
+      "confirmations": []
+     },
+     {
+      "id": "G509-0004",
+      "cls": "intrusion",
+      "rules": [
+       "R1"
+      ],
+      "cells": [
+       9,
+       10
+      ],
+      "opened_s": 180.0,
+      "windows": [
+       18,
+       19
+      ],
+      "pre_alert_at_s": 190.0,
+      "confirmations": [
+       {
+        "person": true,
+        "t_us": 189800000,
+        "confidence": 0.841,
+        "detector": "rfdetr_nano_384",
+        "checked_us": [
+         187200000,
+         184600000,
+         189800000
+        ]
+       },
+       {
+        "person": true,
+        "t_us": 190200000,
+        "confidence": 0.958,
+        "detector": "rfdetr_nano_384",
+        "checked_us": [
+         190200000
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "filter": "V3 frozen (meva_threshold_frozen.json)",
+ "boards": "data/meva/chain/ (local)",
+ "r1_confirm": "RF-DETR Nano, person in the forbidden cells"
+}

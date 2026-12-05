@@ -1,0 +1,389 @@
+{
+ "step": "ARCHITECTURE.md I8, reduced (no budget, no model, no metrics)",
+ "zones": "zones/<camera>_demo.json where it exists (DEMO, NOT VALIDATED)",
+ "clips": [
+  {
+   "camera": "G301",
+   "stratum": "quiet",
+   "from_s": 0,
+   "to_s": 300,
+   "two_runs_identical": true,
+   "configured": {
+    "r2_mode": "triage",
+    "windows": 30,
+    "windows_sent": [
+     {
+      "window": 6,
+      "start_s": 60.0,
+      "reasons": [
+       "still_change"
+      ],
+      "active_cells": [],
+      "board_sha256": "4a1e51f5ca2be27805672b2b6246bdb99163de43496cd8aee921c65bf34fdede",
+      "fallback_peak_cells": false,
+      "regions": [
+       6
+      ]
+     },
+     {
+      "window": 8,
+      "start_s": 80.0,
+      "reasons": [
+       "activity"
+      ],
+      "active_cells": [
+       6
+      ],
+      "board_sha256": "efd4830a92bd27f1d1081a2ce895d53d36ccd058a5b3bb1e7bb8ecf1e2f7b1ad",
+      "fallback_peak_cells": false,
+      "regions": [
+       6
+      ]
+     },
+     {
+      "window": 9,
+      "start_s": 90.0,
+      "reasons": [
+       "activity"
+      ],
+      "active_cells": [
+       6
+      ],
+      "board_sha256": "88fd490defd823ac9acc9f9f0334390567fc7497ebe74eb8460f904d805670dd",
+      "fallback_peak_cells": false,
+      "regions": [
+       6
+      ]
+     },
+     {
+      "window": 10,
+      "start_s": 100.0,
+      "reasons": [
+       "activity"
+      ],
+      "active_cells": [
+       6
+      ],
+      "board_sha256": "2061299d40b35132712574fffb9d6cc3860372d7e527a9105b601b59be82b27c",
+      "fallback_peak_cells": false,
+      "regions": [
+       6
+      ]
+     },
+     {
+      "window": 11,
+      "start_s": 110.0,
+      "reasons": [
+       "activity"
+      ],
+      "active_cells": [
+       5,
+       6,
+       9,
+       10
+      ],
+      "board_sha256": "fd67aff425f6787397b727050e9cd98fa0e91b4a25cc4c4a1ead161271f4daab",
+      "fallback_peak_cells": false,
+      "regions": [
+       6
+      ]
+     },
+     {
+      "window": 12,
+      "start_s": 120.0,
+      "reasons": [
+       "activity"
+      ],
+      "active_cells": [
+       5,
+       6,
+       8,
+       9,
+       10,
+       12
+      ],
+      "board_sha256": "12b99ba6819a5c547644f5a9608f59498a880f38937c9373946a8963088d3b62",
+      "fallback_peak_cells": false,
+      "regions": [
+       8,
+       9,
+       6
+      ]
+     },
+     {
+      "window": 13,
+      "start_s": 130.0,
+      "reasons": [
+       "activity"
+      ],
+      "active_cells": [
+       6
+      ],
+      "board_sha256": "738caa58a0e180ae90bae01c383f4e7d2a9e9cae410cc35a6d597164fa4dd768",
+      "fallback_peak_cells": false,
+      "regions": [
+       6
+      ]
+     },
+     {
+      "window": 14,
+      "start_s": 140.0,
+      "reasons": [
+       "activity"
+      ],
+      "active_cells": [
+       6
+      ],
+      "board_sha256": "8658203bcc539e09f4b4df797aba22157f747bbfd916ad77eb21bf8dd1cb81a2",
+      "fallback_peak_cells": false,
+      "regions": [
+       6
+      ]
+     },
+     {
+      "window": 17,
+      "start_s": 170.0,
+      "reasons": [
+       "activity"
+      ],
+      "active_cells": [
+       8,
+       9,
+       12,
+       13,
+       14
+      ],
+      "board_sha256": "a3ee14a542d4c0c27fdb9263100e0fbe0e7c39132f81c069b5d417f5fa117a3d",
+      "fallback_peak_cells": false,
+      "regions": [
+       13,
+       8
+      ]
+     },
+     {
+      "window": 18,
+      "start_s": 180.0,
+      "reasons": [
+       "activity"
+      ],
+      "active_cells": [
+       14,
+       15
+      ],
+      "board_sha256": "e912348af14b5fe75428c38e52e16a22af7570beac899e1c2f13d7af21974ba6",
+      "fallback_peak_cells": false,
+      "regions": [
+       14
+      ]
+     },
+     {
+      "window": 24,
+      "start_s": 240.0,
+      "reasons": [
+       "activity"
+      ],
+      "active_cells": [
+       8,
+       9,
+       12,
+       13,
+       14,
+       15
+      ],
+      "board_sha256": "c3cd9cc5c2ae37bc3678f992b58216b2dca95889287465dddd676acd48e48978",
+      "fallback_peak_cells": false,
+      "regions": [
+       13,
+       12,
+       15
+      ]
+     },
+     {
+      "window": 28,
+      "start_s": 280.0,
+      "reasons": [
+       "activity"
+      ],
+      "active_cells": [
+       8,
+       9,
+       12,
+       13,
+       14,
+       15
+      ],
+      "board_sha256": "c8ce4a7c31ba021e133e665a9a60d551704d7baacf40eec24baa13c4b6e6ea79",
+      "fallback_peak_cells": false,
+      "regions": [
+       13,
+       14,
+       15
+      ]
+     },
+     {
+      "window": 29,
+      "start_s": 290.0,
+      "reasons": [
+       "activity"
+      ],
+      "active_cells": [
+       15
+      ],
+      "board_sha256": "a5c7a67778db15c240036fd17cd96a5b0adea343102d4adcd8286e361016c9f1",
+      "fallback_peak_cells": false,
+      "regions": [
+       15
+      ]
+     }
+    ],
+    "incidents": [],
+    "triage": [
+     {
+      "window": 9,
+      "cells": [
+       6
+      ],
+      "rule": "R2"
+     },
+     {
+      "window": 11,
+      "cells": [
+       5,
+       10
+      ],
+      "rule": "R2"
+     },
+     {
+      "window": 15,
+      "cells": [
+       6
+      ],
+      "rule": "R2"
+     }
+    ],
+    "r1_confirm": true,
+    "r1_rejected": [
+     {
+      "window": 8,
+      "cells": [
+       6
+      ],
+      "checked_s": [
+       86.8,
+       83.6,
+       89.8
+      ]
+     },
+     {
+      "window": 9,
+      "cells": [
+       6
+      ],
+      "checked_s": [
+       98.4,
+       90.0,
+       99.8
+      ]
+     },
+     {
+      "window": 10,
+      "cells": [
+       6
+      ],
+      "checked_s": [
+       100.0,
+       100.0,
+       109.8
+      ]
+     },
+     {
+      "window": 11,
+      "cells": [
+       6
+      ],
+      "checked_s": [
+       117.8,
+       113.2,
+       119.8
+      ]
+     },
+     {
+      "window": 12,
+      "cells": [
+       6
+      ],
+      "checked_s": [
+       126.8,
+       120.0,
+       129.8
+      ]
+     },
+     {
+      "window": 13,
+      "cells": [
+       6
+      ],
+      "checked_s": [
+       130.0,
+       130.0,
+       139.8
+      ]
+     },
+     {
+      "window": 14,
+      "cells": [
+       6
+      ],
+      "checked_s": [
+       145.2,
+       140.6,
+       149.8
+      ]
+     }
+    ]
+   },
+   "r2_alert_demo": {
+    "note": "R2 forced to alert: demonstration only, R2 does not beat chance",
+    "incidents": [
+     {
+      "id": "G301-0001",
+      "cls": "immobile",
+      "rules": [
+       "R2"
+      ],
+      "cells": [
+       6
+      ],
+      "opened_s": 90.0,
+      "windows": [
+       9,
+       15
+      ],
+      "pre_alert_at_s": null,
+      "confirmations": []
+     },
+     {
+      "id": "G301-0002",
+      "cls": "immobile",
+      "rules": [
+       "R2"
+      ],
+      "cells": [
+       5,
+       10
+      ],
+      "opened_s": 110.0,
+      "windows": [
+       11
+      ],
+      "pre_alert_at_s": null,
+      "confirmations": []
+     }
+    ]
+   }
+  }
+ ],
+ "filter": "V3 frozen (meva_threshold_frozen.json)",
+ "boards": "data/meva/chain/ (local)",
+ "r1_confirm": "RF-DETR Nano, person in the forbidden cells"
+}

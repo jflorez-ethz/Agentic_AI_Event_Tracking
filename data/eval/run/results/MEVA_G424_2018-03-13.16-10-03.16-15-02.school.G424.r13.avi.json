@@ -1,0 +1,44 @@
+{
+ "id": "MEVA G424|2018-03-13.16-10-03.16-15-02.school.G424.r13.avi",
+ "incidents": [],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [
+   {
+    "window": 19,
+    "reason": "timeout",
+    "start_us": 190000000,
+    "end_us": 200000000,
+    "start_wall": null,
+    "end_wall": null
+   },
+   {
+    "window": 22,
+    "reason": "timeout",
+    "start_us": 220000000,
+    "end_us": 230000000,
+    "start_wall": null,
+    "end_wall": null
+   },
+   {
+    "window": 28,
+    "reason": "timeout",
+    "start_us": 280000000,
+    "end_us": 290000000,
+    "start_wall": null,
+    "end_wall": null
+   }
+  ],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 26,
+  "attempts": 26,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 0
+ },
+ "budget_refusals": 0
+}

@@ -1,0 +1,3084 @@
+[
+ {
+  "id": "CAM-03-20180311-0001",
+  "cls": "intrusion",
+  "camera": "CAM-03",
+  "cells": [
+   4,
+   5
+  ],
+  "opened_us": 0,
+  "last_end_us": 310000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 0,
+    "rule": "R1",
+    "start_us": 0,
+    "end_us": 10000000,
+    "cells": [
+     4,
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 10000000,
+     "local_decision_us": 10000000,
+     "incident_us": 10000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/d59f4b35ffd2dd61aac0b7119109daec804b4ace524e87b8bbcf5604afc050cd.jpg",
+     "sha256": "d59f4b35ffd2dd61aac0b7119109daec804b4ace524e87b8bbcf5604afc050cd",
+     "window": 0,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 0,
+    "rule": "R1",
+    "start_us": 0,
+    "end_us": 10000000,
+    "cells": [
+     8,
+     9,
+     13
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 10000000,
+     "local_decision_us": 10000000,
+     "incident_us": 10000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/d59f4b35ffd2dd61aac0b7119109daec804b4ace524e87b8bbcf5604afc050cd.jpg",
+     "sha256": "d59f4b35ffd2dd61aac0b7119109daec804b4ace524e87b8bbcf5604afc050cd",
+     "window": 0,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 1,
+    "rule": "R1",
+    "start_us": 10000000,
+    "end_us": 20000000,
+    "cells": [
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 20000000,
+     "local_decision_us": 20000000,
+     "incident_us": 20000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/41352ac2d4bfe2523db29a4bd6c85f4dc837e2c0939be59132855f8b14160079.jpg",
+     "sha256": "41352ac2d4bfe2523db29a4bd6c85f4dc837e2c0939be59132855f8b14160079",
+     "window": 1,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 1,
+    "rule": "R1",
+    "start_us": 10000000,
+    "end_us": 20000000,
+    "cells": [
+     8,
+     9,
+     13
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 20000000,
+     "local_decision_us": 20000000,
+     "incident_us": 20000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/41352ac2d4bfe2523db29a4bd6c85f4dc837e2c0939be59132855f8b14160079.jpg",
+     "sha256": "41352ac2d4bfe2523db29a4bd6c85f4dc837e2c0939be59132855f8b14160079",
+     "window": 1,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 2,
+    "rule": "R1",
+    "start_us": 20000000,
+    "end_us": 30000000,
+    "cells": [
+     4,
+     5,
+     8,
+     9
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 30000000,
+     "local_decision_us": 30000000,
+     "incident_us": 30000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/5fe97b1d9e162dc2aaa77aebc8d825bfd5fcdd3fea809a906da1dcad841f8a77.jpg",
+     "sha256": "5fe97b1d9e162dc2aaa77aebc8d825bfd5fcdd3fea809a906da1dcad841f8a77",
+     "window": 2,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 3,
+    "rule": "R1",
+    "start_us": 30000000,
+    "end_us": 40000000,
+    "cells": [
+     4,
+     5,
+     8
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 40000000,
+     "local_decision_us": 40000000,
+     "incident_us": 40000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/dd151094e7fe0e70f832f570ac5ee6401812668c33a707701d5a9af5ed8da1ea.jpg",
+     "sha256": "dd151094e7fe0e70f832f570ac5ee6401812668c33a707701d5a9af5ed8da1ea",
+     "window": 3,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 4,
+    "rule": "R1",
+    "start_us": 40000000,
+    "end_us": 50000000,
+    "cells": [
+     5,
+     6
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 50000000,
+     "local_decision_us": 50000000,
+     "incident_us": 50000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/3638d8f31f983da60603fe99f1e70092f275af3032b0085d6d5677fc633a02ae.jpg",
+     "sha256": "3638d8f31f983da60603fe99f1e70092f275af3032b0085d6d5677fc633a02ae",
+     "window": 4,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 5,
+    "rule": "R1",
+    "start_us": 50000000,
+    "end_us": 60000000,
+    "cells": [
+     5,
+     6
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 60000000,
+     "local_decision_us": 60000000,
+     "incident_us": 60000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/1b2635bb4befe07c99c8e7aec3b2d05754c501736183d0cdafeaa825d8c035e8.jpg",
+     "sha256": "1b2635bb4befe07c99c8e7aec3b2d05754c501736183d0cdafeaa825d8c035e8",
+     "window": 5,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 6,
+    "rule": "R1",
+    "start_us": 60000000,
+    "end_us": 70000000,
+    "cells": [
+     4,
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 70000000,
+     "local_decision_us": 70000000,
+     "incident_us": 70000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/a8fd26e709b149283d711597e9ff46a33054a56264fbecd507e7d93c50b8c4d2.jpg",
+     "sha256": "a8fd26e709b149283d711597e9ff46a33054a56264fbecd507e7d93c50b8c4d2",
+     "window": 6,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 6,
+    "rule": "R1",
+    "start_us": 60000000,
+    "end_us": 70000000,
+    "cells": [
+     6,
+     7
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 70000000,
+     "local_decision_us": 70000000,
+     "incident_us": 70000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/a8fd26e709b149283d711597e9ff46a33054a56264fbecd507e7d93c50b8c4d2.jpg",
+     "sha256": "a8fd26e709b149283d711597e9ff46a33054a56264fbecd507e7d93c50b8c4d2",
+     "window": 6,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 6,
+    "rule": "R1",
+    "start_us": 60000000,
+    "end_us": 70000000,
+    "cells": [
+     11
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 70000000,
+     "local_decision_us": 70000000,
+     "incident_us": 70000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/a8fd26e709b149283d711597e9ff46a33054a56264fbecd507e7d93c50b8c4d2.jpg",
+     "sha256": "a8fd26e709b149283d711597e9ff46a33054a56264fbecd507e7d93c50b8c4d2",
+     "window": 6,
+     "zoom": null
+    }
+   },
+   {
+    "window": 7,
+    "rule": "R1",
+    "start_us": 70000000,
+    "end_us": 80000000,
+    "cells": [
+     4,
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 80000000,
+     "local_decision_us": 80000000,
+     "incident_us": 80000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/68e28eec7fe08fca1e5c3c199b02fd8bbb5fe606d149a783e060908ba3d74878.jpg",
+     "sha256": "68e28eec7fe08fca1e5c3c199b02fd8bbb5fe606d149a783e060908ba3d74878",
+     "window": 7,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 7,
+    "rule": "R1",
+    "start_us": 70000000,
+    "end_us": 80000000,
+    "cells": [
+     6,
+     7
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 80000000,
+     "local_decision_us": 80000000,
+     "incident_us": 80000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/68e28eec7fe08fca1e5c3c199b02fd8bbb5fe606d149a783e060908ba3d74878.jpg",
+     "sha256": "68e28eec7fe08fca1e5c3c199b02fd8bbb5fe606d149a783e060908ba3d74878",
+     "window": 7,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 8,
+    "rule": "R1",
+    "start_us": 80000000,
+    "end_us": 90000000,
+    "cells": [
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 90000000,
+     "local_decision_us": 90000000,
+     "incident_us": 90000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/36489a1178121443354f2f6b5d3a96967a161046b82be9976ecabdbb94de74df.jpg",
+     "sha256": "36489a1178121443354f2f6b5d3a96967a161046b82be9976ecabdbb94de74df",
+     "window": 8,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 8,
+    "rule": "R1",
+    "start_us": 80000000,
+    "end_us": 90000000,
+    "cells": [
+     6,
+     7
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 90000000,
+     "local_decision_us": 90000000,
+     "incident_us": 90000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/36489a1178121443354f2f6b5d3a96967a161046b82be9976ecabdbb94de74df.jpg",
+     "sha256": "36489a1178121443354f2f6b5d3a96967a161046b82be9976ecabdbb94de74df",
+     "window": 8,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 8,
+    "rule": "R1",
+    "start_us": 80000000,
+    "end_us": 90000000,
+    "cells": [
+     11
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 90000000,
+     "local_decision_us": 90000000,
+     "incident_us": 90000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/36489a1178121443354f2f6b5d3a96967a161046b82be9976ecabdbb94de74df.jpg",
+     "sha256": "36489a1178121443354f2f6b5d3a96967a161046b82be9976ecabdbb94de74df",
+     "window": 8,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 9,
+    "rule": "R1",
+    "start_us": 90000000,
+    "end_us": 100000000,
+    "cells": [
+     6,
+     7,
+     11
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 100000000,
+     "local_decision_us": 100000000,
+     "incident_us": 100000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/97098fddda9437ff2f6acdf4acb72c4736e1bfef7fe8f6b728fde5a1dc92e931.jpg",
+     "sha256": "97098fddda9437ff2f6acdf4acb72c4736e1bfef7fe8f6b728fde5a1dc92e931",
+     "window": 9,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 10,
+    "rule": "R1",
+    "start_us": 100000000,
+    "end_us": 110000000,
+    "cells": [
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 110000000,
+     "local_decision_us": 110000000,
+     "incident_us": 110000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/785ff6a1a4c44a0647074b9af19c546267d939783ab77af919dff8d26d0068e0.jpg",
+     "sha256": "785ff6a1a4c44a0647074b9af19c546267d939783ab77af919dff8d26d0068e0",
+     "window": 10,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 10,
+    "rule": "R1",
+    "start_us": 100000000,
+    "end_us": 110000000,
+    "cells": [
+     6,
+     7
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 110000000,
+     "local_decision_us": 110000000,
+     "incident_us": 110000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/785ff6a1a4c44a0647074b9af19c546267d939783ab77af919dff8d26d0068e0.jpg",
+     "sha256": "785ff6a1a4c44a0647074b9af19c546267d939783ab77af919dff8d26d0068e0",
+     "window": 10,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 10,
+    "rule": "R1",
+    "start_us": 100000000,
+    "end_us": 110000000,
+    "cells": [
+     9
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 110000000,
+     "local_decision_us": 110000000,
+     "incident_us": 110000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/785ff6a1a4c44a0647074b9af19c546267d939783ab77af919dff8d26d0068e0.jpg",
+     "sha256": "785ff6a1a4c44a0647074b9af19c546267d939783ab77af919dff8d26d0068e0",
+     "window": 10,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 10,
+    "rule": "R1",
+    "start_us": 100000000,
+    "end_us": 110000000,
+    "cells": [
+     11
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 110000000,
+     "local_decision_us": 110000000,
+     "incident_us": 110000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/785ff6a1a4c44a0647074b9af19c546267d939783ab77af919dff8d26d0068e0.jpg",
+     "sha256": "785ff6a1a4c44a0647074b9af19c546267d939783ab77af919dff8d26d0068e0",
+     "window": 10,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 11,
+    "rule": "R1",
+    "start_us": 110000000,
+    "end_us": 120000000,
+    "cells": [
+     4,
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 120000000,
+     "local_decision_us": 120000000,
+     "incident_us": 120000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/62b42675f3fa1ce2510b767ae53999532ed4ffd455b517ff78bc96af7a45623f.jpg",
+     "sha256": "62b42675f3fa1ce2510b767ae53999532ed4ffd455b517ff78bc96af7a45623f",
+     "window": 11,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 11,
+    "rule": "R1",
+    "start_us": 110000000,
+    "end_us": 120000000,
+    "cells": [
+     6,
+     7
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 120000000,
+     "local_decision_us": 120000000,
+     "incident_us": 120000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/62b42675f3fa1ce2510b767ae53999532ed4ffd455b517ff78bc96af7a45623f.jpg",
+     "sha256": "62b42675f3fa1ce2510b767ae53999532ed4ffd455b517ff78bc96af7a45623f",
+     "window": 11,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 11,
+    "rule": "R1",
+    "start_us": 110000000,
+    "end_us": 120000000,
+    "cells": [
+     9
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 120000000,
+     "local_decision_us": 120000000,
+     "incident_us": 120000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/62b42675f3fa1ce2510b767ae53999532ed4ffd455b517ff78bc96af7a45623f.jpg",
+     "sha256": "62b42675f3fa1ce2510b767ae53999532ed4ffd455b517ff78bc96af7a45623f",
+     "window": 11,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 11,
+    "rule": "R1",
+    "start_us": 110000000,
+    "end_us": 120000000,
+    "cells": [
+     11
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 120000000,
+     "local_decision_us": 120000000,
+     "incident_us": 120000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/62b42675f3fa1ce2510b767ae53999532ed4ffd455b517ff78bc96af7a45623f.jpg",
+     "sha256": "62b42675f3fa1ce2510b767ae53999532ed4ffd455b517ff78bc96af7a45623f",
+     "window": 11,
+     "zoom": null
+    }
+   },
+   {
+    "window": 12,
+    "rule": "R1",
+    "start_us": 120000000,
+    "end_us": 130000000,
+    "cells": [
+     4,
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 130000000,
+     "local_decision_us": 130000000,
+     "incident_us": 130000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/6a4cde9615f3a7a04e9dd732d183dce45fc593e9e995198f2d659fa4e6f7f001.jpg",
+     "sha256": "6a4cde9615f3a7a04e9dd732d183dce45fc593e9e995198f2d659fa4e6f7f001",
+     "window": 12,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 12,
+    "rule": "R1",
+    "start_us": 120000000,
+    "end_us": 130000000,
+    "cells": [
+     6,
+     7
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 130000000,
+     "local_decision_us": 130000000,
+     "incident_us": 130000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/6a4cde9615f3a7a04e9dd732d183dce45fc593e9e995198f2d659fa4e6f7f001.jpg",
+     "sha256": "6a4cde9615f3a7a04e9dd732d183dce45fc593e9e995198f2d659fa4e6f7f001",
+     "window": 12,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 12,
+    "rule": "R1",
+    "start_us": 120000000,
+    "end_us": 130000000,
+    "cells": [
+     9
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 130000000,
+     "local_decision_us": 130000000,
+     "incident_us": 130000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/6a4cde9615f3a7a04e9dd732d183dce45fc593e9e995198f2d659fa4e6f7f001.jpg",
+     "sha256": "6a4cde9615f3a7a04e9dd732d183dce45fc593e9e995198f2d659fa4e6f7f001",
+     "window": 12,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 12,
+    "rule": "R1",
+    "start_us": 120000000,
+    "end_us": 130000000,
+    "cells": [
+     10,
+     11
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 130000000,
+     "local_decision_us": 130000000,
+     "incident_us": 130000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/6a4cde9615f3a7a04e9dd732d183dce45fc593e9e995198f2d659fa4e6f7f001.jpg",
+     "sha256": "6a4cde9615f3a7a04e9dd732d183dce45fc593e9e995198f2d659fa4e6f7f001",
+     "window": 12,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 13,
+    "rule": "R1",
+    "start_us": 130000000,
+    "end_us": 140000000,
+    "cells": [
+     4,
+     5,
+     9
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 140000000,
+     "local_decision_us": 140000000,
+     "incident_us": 140000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/d1b661ff36cbb0160af44fe2337b7916913d083f4df14b54dfd990b1d64309a6.jpg",
+     "sha256": "d1b661ff36cbb0160af44fe2337b7916913d083f4df14b54dfd990b1d64309a6",
+     "window": 13,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 13,
+    "rule": "R1",
+    "start_us": 130000000,
+    "end_us": 140000000,
+    "cells": [
+     11,
+     15
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 140000000,
+     "local_decision_us": 140000000,
+     "incident_us": 140000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/d1b661ff36cbb0160af44fe2337b7916913d083f4df14b54dfd990b1d64309a6.jpg",
+     "sha256": "d1b661ff36cbb0160af44fe2337b7916913d083f4df14b54dfd990b1d64309a6",
+     "window": 13,
+     "zoom": null
+    }
+   },
+   {
+    "window": 14,
+    "rule": "R1",
+    "start_us": 140000000,
+    "end_us": 150000000,
+    "cells": [
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 150000000,
+     "local_decision_us": 150000000,
+     "incident_us": 150000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/f196a3cc4949be9fa0a3b7b7f4f56b4c8b470bf8ba7b124660c792d74f6ca295.jpg",
+     "sha256": "f196a3cc4949be9fa0a3b7b7f4f56b4c8b470bf8ba7b124660c792d74f6ca295",
+     "window": 14,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 14,
+    "rule": "R1",
+    "start_us": 140000000,
+    "end_us": 150000000,
+    "cells": [
+     6
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 150000000,
+     "local_decision_us": 150000000,
+     "incident_us": 150000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/f196a3cc4949be9fa0a3b7b7f4f56b4c8b470bf8ba7b124660c792d74f6ca295.jpg",
+     "sha256": "f196a3cc4949be9fa0a3b7b7f4f56b4c8b470bf8ba7b124660c792d74f6ca295",
+     "window": 14,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 14,
+    "rule": "R1",
+    "start_us": 140000000,
+    "end_us": 150000000,
+    "cells": [
+     9
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 150000000,
+     "local_decision_us": 150000000,
+     "incident_us": 150000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/f196a3cc4949be9fa0a3b7b7f4f56b4c8b470bf8ba7b124660c792d74f6ca295.jpg",
+     "sha256": "f196a3cc4949be9fa0a3b7b7f4f56b4c8b470bf8ba7b124660c792d74f6ca295",
+     "window": 14,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 14,
+    "rule": "R1",
+    "start_us": 140000000,
+    "end_us": 150000000,
+    "cells": [
+     10,
+     11,
+     14,
+     15
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 150000000,
+     "local_decision_us": 150000000,
+     "incident_us": 150000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/f196a3cc4949be9fa0a3b7b7f4f56b4c8b470bf8ba7b124660c792d74f6ca295.jpg",
+     "sha256": "f196a3cc4949be9fa0a3b7b7f4f56b4c8b470bf8ba7b124660c792d74f6ca295",
+     "window": 14,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 15,
+    "rule": "R1",
+    "start_us": 150000000,
+    "end_us": 160000000,
+    "cells": [
+     4,
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 160000000,
+     "local_decision_us": 160000000,
+     "incident_us": 160000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/c591f3d5da0e6e4f854ed1778802aa2f43c0956832e738938533cce2a1190b6d.jpg",
+     "sha256": "c591f3d5da0e6e4f854ed1778802aa2f43c0956832e738938533cce2a1190b6d",
+     "window": 15,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 15,
+    "rule": "R1",
+    "start_us": 150000000,
+    "end_us": 160000000,
+    "cells": [
+     6
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 160000000,
+     "local_decision_us": 160000000,
+     "incident_us": 160000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/c591f3d5da0e6e4f854ed1778802aa2f43c0956832e738938533cce2a1190b6d.jpg",
+     "sha256": "c591f3d5da0e6e4f854ed1778802aa2f43c0956832e738938533cce2a1190b6d",
+     "window": 15,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 15,
+    "rule": "R1",
+    "start_us": 150000000,
+    "end_us": 160000000,
+    "cells": [
+     10
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 160000000,
+     "local_decision_us": 160000000,
+     "incident_us": 160000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/c591f3d5da0e6e4f854ed1778802aa2f43c0956832e738938533cce2a1190b6d.jpg",
+     "sha256": "c591f3d5da0e6e4f854ed1778802aa2f43c0956832e738938533cce2a1190b6d",
+     "window": 15,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 16,
+    "rule": "R1",
+    "start_us": 160000000,
+    "end_us": 170000000,
+    "cells": [
+     4,
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 170000000,
+     "local_decision_us": 170000000,
+     "incident_us": 170000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/9896afb16f0d1259c50295fb1daa3c76de4f9417a590c63d624175b99dce6bee.jpg",
+     "sha256": "9896afb16f0d1259c50295fb1daa3c76de4f9417a590c63d624175b99dce6bee",
+     "window": 16,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 16,
+    "rule": "R1",
+    "start_us": 160000000,
+    "end_us": 170000000,
+    "cells": [
+     6
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 170000000,
+     "local_decision_us": 170000000,
+     "incident_us": 170000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/9896afb16f0d1259c50295fb1daa3c76de4f9417a590c63d624175b99dce6bee.jpg",
+     "sha256": "9896afb16f0d1259c50295fb1daa3c76de4f9417a590c63d624175b99dce6bee",
+     "window": 16,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 16,
+    "rule": "R1",
+    "start_us": 160000000,
+    "end_us": 170000000,
+    "cells": [
+     9
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 170000000,
+     "local_decision_us": 170000000,
+     "incident_us": 170000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/9896afb16f0d1259c50295fb1daa3c76de4f9417a590c63d624175b99dce6bee.jpg",
+     "sha256": "9896afb16f0d1259c50295fb1daa3c76de4f9417a590c63d624175b99dce6bee",
+     "window": 16,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 16,
+    "rule": "R1",
+    "start_us": 160000000,
+    "end_us": 170000000,
+    "cells": [
+     10,
+     11,
+     14,
+     15
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 170000000,
+     "local_decision_us": 170000000,
+     "incident_us": 170000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/9896afb16f0d1259c50295fb1daa3c76de4f9417a590c63d624175b99dce6bee.jpg",
+     "sha256": "9896afb16f0d1259c50295fb1daa3c76de4f9417a590c63d624175b99dce6bee",
+     "window": 16,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 17,
+    "rule": "R1",
+    "start_us": 170000000,
+    "end_us": 180000000,
+    "cells": [
+     4,
+     5,
+     8,
+     9
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 180000000,
+     "local_decision_us": 180000000,
+     "incident_us": 180000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/62f905da7b547f50ebab91eb111cb1e06f2d26af9193902c1deb96c55c67f7e9.jpg",
+     "sha256": "62f905da7b547f50ebab91eb111cb1e06f2d26af9193902c1deb96c55c67f7e9",
+     "window": 17,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 17,
+    "rule": "R1",
+    "start_us": 170000000,
+    "end_us": 180000000,
+    "cells": [
+     11,
+     15
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 180000000,
+     "local_decision_us": 180000000,
+     "incident_us": 180000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/62f905da7b547f50ebab91eb111cb1e06f2d26af9193902c1deb96c55c67f7e9.jpg",
+     "sha256": "62f905da7b547f50ebab91eb111cb1e06f2d26af9193902c1deb96c55c67f7e9",
+     "window": 17,
+     "zoom": null
+    }
+   },
+   {
+    "window": 18,
+    "rule": "R1",
+    "start_us": 180000000,
+    "end_us": 190000000,
+    "cells": [
+     5,
+     6,
+     10
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 190000000,
+     "local_decision_us": 190000000,
+     "incident_us": 190000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/c5fb8c46283c207bb2153cf5329c40bbefd29ec881a9221ff85c6d7342c4d3d7.jpg",
+     "sha256": "c5fb8c46283c207bb2153cf5329c40bbefd29ec881a9221ff85c6d7342c4d3d7",
+     "window": 18,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 19,
+    "rule": "R1",
+    "start_us": 190000000,
+    "end_us": 200000000,
+    "cells": [
+     5,
+     6,
+     9,
+     10
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 200000000,
+     "local_decision_us": 200000000,
+     "incident_us": 200000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/8c53ad844b1acd059bc2cc4fd69dbb9775e37554234bbe159a2063ebd863fc84.jpg",
+     "sha256": "8c53ad844b1acd059bc2cc4fd69dbb9775e37554234bbe159a2063ebd863fc84",
+     "window": 19,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 20,
+    "rule": "R1",
+    "start_us": 200000000,
+    "end_us": 210000000,
+    "cells": [
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 210000000,
+     "local_decision_us": 210000000,
+     "incident_us": 210000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/08f335471a2253078608e0be427f179565e296078d5a9efd707cacfcf470eda2.jpg",
+     "sha256": "08f335471a2253078608e0be427f179565e296078d5a9efd707cacfcf470eda2",
+     "window": 20,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 20,
+    "rule": "R1",
+    "start_us": 200000000,
+    "end_us": 210000000,
+    "cells": [
+     6,
+     7
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 210000000,
+     "local_decision_us": 210000000,
+     "incident_us": 210000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/08f335471a2253078608e0be427f179565e296078d5a9efd707cacfcf470eda2.jpg",
+     "sha256": "08f335471a2253078608e0be427f179565e296078d5a9efd707cacfcf470eda2",
+     "window": 20,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 20,
+    "rule": "R1",
+    "start_us": 200000000,
+    "end_us": 210000000,
+    "cells": [
+     9
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 210000000,
+     "local_decision_us": 210000000,
+     "incident_us": 210000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/08f335471a2253078608e0be427f179565e296078d5a9efd707cacfcf470eda2.jpg",
+     "sha256": "08f335471a2253078608e0be427f179565e296078d5a9efd707cacfcf470eda2",
+     "window": 20,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 20,
+    "rule": "R1",
+    "start_us": 200000000,
+    "end_us": 210000000,
+    "cells": [
+     11
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 210000000,
+     "local_decision_us": 210000000,
+     "incident_us": 210000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/08f335471a2253078608e0be427f179565e296078d5a9efd707cacfcf470eda2.jpg",
+     "sha256": "08f335471a2253078608e0be427f179565e296078d5a9efd707cacfcf470eda2",
+     "window": 20,
+     "zoom": null
+    }
+   },
+   {
+    "window": 21,
+    "rule": "R1",
+    "start_us": 210000000,
+    "end_us": 220000000,
+    "cells": [
+     4,
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 220000000,
+     "local_decision_us": 220000000,
+     "incident_us": 220000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/96e42cd8007fdc57f1f67ac9dd7a6472f59416fe945a3d14399888e808e2ac54.jpg",
+     "sha256": "96e42cd8007fdc57f1f67ac9dd7a6472f59416fe945a3d14399888e808e2ac54",
+     "window": 21,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 21,
+    "rule": "R1",
+    "start_us": 210000000,
+    "end_us": 220000000,
+    "cells": [
+     6
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 220000000,
+     "local_decision_us": 220000000,
+     "incident_us": 220000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/96e42cd8007fdc57f1f67ac9dd7a6472f59416fe945a3d14399888e808e2ac54.jpg",
+     "sha256": "96e42cd8007fdc57f1f67ac9dd7a6472f59416fe945a3d14399888e808e2ac54",
+     "window": 21,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 21,
+    "rule": "R1",
+    "start_us": 210000000,
+    "end_us": 220000000,
+    "cells": [
+     9
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 220000000,
+     "local_decision_us": 220000000,
+     "incident_us": 220000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/96e42cd8007fdc57f1f67ac9dd7a6472f59416fe945a3d14399888e808e2ac54.jpg",
+     "sha256": "96e42cd8007fdc57f1f67ac9dd7a6472f59416fe945a3d14399888e808e2ac54",
+     "window": 21,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 22,
+    "rule": "R1",
+    "start_us": 220000000,
+    "end_us": 230000000,
+    "cells": [
+     4
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 230000000,
+     "local_decision_us": 230000000,
+     "incident_us": 230000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/144b9ac5850fd28e5cdabaeeac414f7add2b41be29139933d3e642b3fec4b402.jpg",
+     "sha256": "144b9ac5850fd28e5cdabaeeac414f7add2b41be29139933d3e642b3fec4b402",
+     "window": 22,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 22,
+    "rule": "R1",
+    "start_us": 220000000,
+    "end_us": 230000000,
+    "cells": [
+     6
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 230000000,
+     "local_decision_us": 230000000,
+     "incident_us": 230000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/144b9ac5850fd28e5cdabaeeac414f7add2b41be29139933d3e642b3fec4b402.jpg",
+     "sha256": "144b9ac5850fd28e5cdabaeeac414f7add2b41be29139933d3e642b3fec4b402",
+     "window": 22,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 22,
+    "rule": "R1",
+    "start_us": 220000000,
+    "end_us": 230000000,
+    "cells": [
+     10,
+     11,
+     14,
+     15
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 230000000,
+     "local_decision_us": 230000000,
+     "incident_us": 230000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/144b9ac5850fd28e5cdabaeeac414f7add2b41be29139933d3e642b3fec4b402.jpg",
+     "sha256": "144b9ac5850fd28e5cdabaeeac414f7add2b41be29139933d3e642b3fec4b402",
+     "window": 22,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 23,
+    "rule": "R1",
+    "start_us": 230000000,
+    "end_us": 240000000,
+    "cells": [
+     4,
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 240000000,
+     "local_decision_us": 240000000,
+     "incident_us": 240000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/3ea11ae7cfe61be5fbc01bbef4e80688db50d0a28b5be26aafe3e21476fc5040.jpg",
+     "sha256": "3ea11ae7cfe61be5fbc01bbef4e80688db50d0a28b5be26aafe3e21476fc5040",
+     "window": 23,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 23,
+    "rule": "R1",
+    "start_us": 230000000,
+    "end_us": 240000000,
+    "cells": [
+     6
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 240000000,
+     "local_decision_us": 240000000,
+     "incident_us": 240000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/3ea11ae7cfe61be5fbc01bbef4e80688db50d0a28b5be26aafe3e21476fc5040.jpg",
+     "sha256": "3ea11ae7cfe61be5fbc01bbef4e80688db50d0a28b5be26aafe3e21476fc5040",
+     "window": 23,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 23,
+    "rule": "R1",
+    "start_us": 230000000,
+    "end_us": 240000000,
+    "cells": [
+     9,
+     13
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 240000000,
+     "local_decision_us": 240000000,
+     "incident_us": 240000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/3ea11ae7cfe61be5fbc01bbef4e80688db50d0a28b5be26aafe3e21476fc5040.jpg",
+     "sha256": "3ea11ae7cfe61be5fbc01bbef4e80688db50d0a28b5be26aafe3e21476fc5040",
+     "window": 23,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 23,
+    "rule": "R1",
+    "start_us": 230000000,
+    "end_us": 240000000,
+    "cells": [
+     10,
+     11,
+     14,
+     15
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 240000000,
+     "local_decision_us": 240000000,
+     "incident_us": 240000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/3ea11ae7cfe61be5fbc01bbef4e80688db50d0a28b5be26aafe3e21476fc5040.jpg",
+     "sha256": "3ea11ae7cfe61be5fbc01bbef4e80688db50d0a28b5be26aafe3e21476fc5040",
+     "window": 23,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 24,
+    "rule": "R1",
+    "start_us": 240000000,
+    "end_us": 250000000,
+    "cells": [
+     4,
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 250000000,
+     "local_decision_us": 250000000,
+     "incident_us": 250000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/08e53949c892334f667543985d1f220c25b9f6bba7f73067eae36ac68e222909.jpg",
+     "sha256": "08e53949c892334f667543985d1f220c25b9f6bba7f73067eae36ac68e222909",
+     "window": 24,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 24,
+    "rule": "R1",
+    "start_us": 240000000,
+    "end_us": 250000000,
+    "cells": [
+     6,
+     7
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 250000000,
+     "local_decision_us": 250000000,
+     "incident_us": 250000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/08e53949c892334f667543985d1f220c25b9f6bba7f73067eae36ac68e222909.jpg",
+     "sha256": "08e53949c892334f667543985d1f220c25b9f6bba7f73067eae36ac68e222909",
+     "window": 24,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 24,
+    "rule": "R1",
+    "start_us": 240000000,
+    "end_us": 250000000,
+    "cells": [
+     8,
+     9
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 250000000,
+     "local_decision_us": 250000000,
+     "incident_us": 250000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/08e53949c892334f667543985d1f220c25b9f6bba7f73067eae36ac68e222909.jpg",
+     "sha256": "08e53949c892334f667543985d1f220c25b9f6bba7f73067eae36ac68e222909",
+     "window": 24,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 24,
+    "rule": "R1",
+    "start_us": 240000000,
+    "end_us": 250000000,
+    "cells": [
+     10,
+     11
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 250000000,
+     "local_decision_us": 250000000,
+     "incident_us": 250000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/08e53949c892334f667543985d1f220c25b9f6bba7f73067eae36ac68e222909.jpg",
+     "sha256": "08e53949c892334f667543985d1f220c25b9f6bba7f73067eae36ac68e222909",
+     "window": 24,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 25,
+    "rule": "R1",
+    "start_us": 250000000,
+    "end_us": 260000000,
+    "cells": [
+     4,
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 260000000,
+     "local_decision_us": 260000000,
+     "incident_us": 260000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/8da6b5413e25b3cd4c97c54955be30cf5c742a88eb178ba3cdb0a4c5f11a6cf3.jpg",
+     "sha256": "8da6b5413e25b3cd4c97c54955be30cf5c742a88eb178ba3cdb0a4c5f11a6cf3",
+     "window": 25,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 25,
+    "rule": "R1",
+    "start_us": 250000000,
+    "end_us": 260000000,
+    "cells": [
+     6,
+     7
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 260000000,
+     "local_decision_us": 260000000,
+     "incident_us": 260000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/8da6b5413e25b3cd4c97c54955be30cf5c742a88eb178ba3cdb0a4c5f11a6cf3.jpg",
+     "sha256": "8da6b5413e25b3cd4c97c54955be30cf5c742a88eb178ba3cdb0a4c5f11a6cf3",
+     "window": 25,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 25,
+    "rule": "R1",
+    "start_us": 250000000,
+    "end_us": 260000000,
+    "cells": [
+     9,
+     13
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 260000000,
+     "local_decision_us": 260000000,
+     "incident_us": 260000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/8da6b5413e25b3cd4c97c54955be30cf5c742a88eb178ba3cdb0a4c5f11a6cf3.jpg",
+     "sha256": "8da6b5413e25b3cd4c97c54955be30cf5c742a88eb178ba3cdb0a4c5f11a6cf3",
+     "window": 25,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 25,
+    "rule": "R1",
+    "start_us": 250000000,
+    "end_us": 260000000,
+    "cells": [
+     10,
+     11,
+     14,
+     15
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 260000000,
+     "local_decision_us": 260000000,
+     "incident_us": 260000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/8da6b5413e25b3cd4c97c54955be30cf5c742a88eb178ba3cdb0a4c5f11a6cf3.jpg",
+     "sha256": "8da6b5413e25b3cd4c97c54955be30cf5c742a88eb178ba3cdb0a4c5f11a6cf3",
+     "window": 25,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 26,
+    "rule": "R1",
+    "start_us": 260000000,
+    "end_us": 270000000,
+    "cells": [
+     4,
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 270000000,
+     "local_decision_us": 270000000,
+     "incident_us": 270000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/961b34526f90e5141e86c6f5521e56f23a5e08a3c2aed4013949e263ff9e3cbf.jpg",
+     "sha256": "961b34526f90e5141e86c6f5521e56f23a5e08a3c2aed4013949e263ff9e3cbf",
+     "window": 26,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 26,
+    "rule": "R1",
+    "start_us": 260000000,
+    "end_us": 270000000,
+    "cells": [
+     6,
+     7
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 270000000,
+     "local_decision_us": 270000000,
+     "incident_us": 270000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/961b34526f90e5141e86c6f5521e56f23a5e08a3c2aed4013949e263ff9e3cbf.jpg",
+     "sha256": "961b34526f90e5141e86c6f5521e56f23a5e08a3c2aed4013949e263ff9e3cbf",
+     "window": 26,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 26,
+    "rule": "R1",
+    "start_us": 260000000,
+    "end_us": 270000000,
+    "cells": [
+     9,
+     13
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 270000000,
+     "local_decision_us": 270000000,
+     "incident_us": 270000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/961b34526f90e5141e86c6f5521e56f23a5e08a3c2aed4013949e263ff9e3cbf.jpg",
+     "sha256": "961b34526f90e5141e86c6f5521e56f23a5e08a3c2aed4013949e263ff9e3cbf",
+     "window": 26,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 26,
+    "rule": "R1",
+    "start_us": 260000000,
+    "end_us": 270000000,
+    "cells": [
+     10,
+     11,
+     14,
+     15
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 270000000,
+     "local_decision_us": 270000000,
+     "incident_us": 270000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/961b34526f90e5141e86c6f5521e56f23a5e08a3c2aed4013949e263ff9e3cbf.jpg",
+     "sha256": "961b34526f90e5141e86c6f5521e56f23a5e08a3c2aed4013949e263ff9e3cbf",
+     "window": 26,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 27,
+    "rule": "R1",
+    "start_us": 270000000,
+    "end_us": 280000000,
+    "cells": [
+     4,
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 280000000,
+     "local_decision_us": 280000000,
+     "incident_us": 280000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/5152c7b472141ae10550f654d849ce280bfd32034ebe11c78637213e72c1b8d5.jpg",
+     "sha256": "5152c7b472141ae10550f654d849ce280bfd32034ebe11c78637213e72c1b8d5",
+     "window": 27,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 27,
+    "rule": "R1",
+    "start_us": 270000000,
+    "end_us": 280000000,
+    "cells": [
+     6
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 280000000,
+     "local_decision_us": 280000000,
+     "incident_us": 280000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/5152c7b472141ae10550f654d849ce280bfd32034ebe11c78637213e72c1b8d5.jpg",
+     "sha256": "5152c7b472141ae10550f654d849ce280bfd32034ebe11c78637213e72c1b8d5",
+     "window": 27,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 27,
+    "rule": "R1",
+    "start_us": 270000000,
+    "end_us": 280000000,
+    "cells": [
+     8,
+     9,
+     13
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 280000000,
+     "local_decision_us": 280000000,
+     "incident_us": 280000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/5152c7b472141ae10550f654d849ce280bfd32034ebe11c78637213e72c1b8d5.jpg",
+     "sha256": "5152c7b472141ae10550f654d849ce280bfd32034ebe11c78637213e72c1b8d5",
+     "window": 27,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 27,
+    "rule": "R1",
+    "start_us": 270000000,
+    "end_us": 280000000,
+    "cells": [
+     10,
+     14
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 280000000,
+     "local_decision_us": 280000000,
+     "incident_us": 280000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/5152c7b472141ae10550f654d849ce280bfd32034ebe11c78637213e72c1b8d5.jpg",
+     "sha256": "5152c7b472141ae10550f654d849ce280bfd32034ebe11c78637213e72c1b8d5",
+     "window": 27,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 28,
+    "rule": "R1",
+    "start_us": 280000000,
+    "end_us": 290000000,
+    "cells": [
+     4,
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 290000000,
+     "local_decision_us": 290000000,
+     "incident_us": 290000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/08ab2fb43b52c4270456ae9c237d08b538af2a145973bba973862e0baa87c5a3.jpg",
+     "sha256": "08ab2fb43b52c4270456ae9c237d08b538af2a145973bba973862e0baa87c5a3",
+     "window": 28,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 28,
+    "rule": "R1",
+    "start_us": 280000000,
+    "end_us": 290000000,
+    "cells": [
+     6
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 290000000,
+     "local_decision_us": 290000000,
+     "incident_us": 290000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/08ab2fb43b52c4270456ae9c237d08b538af2a145973bba973862e0baa87c5a3.jpg",
+     "sha256": "08ab2fb43b52c4270456ae9c237d08b538af2a145973bba973862e0baa87c5a3",
+     "window": 28,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 28,
+    "rule": "R1",
+    "start_us": 280000000,
+    "end_us": 290000000,
+    "cells": [
+     8,
+     9,
+     13
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 290000000,
+     "local_decision_us": 290000000,
+     "incident_us": 290000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/08ab2fb43b52c4270456ae9c237d08b538af2a145973bba973862e0baa87c5a3.jpg",
+     "sha256": "08ab2fb43b52c4270456ae9c237d08b538af2a145973bba973862e0baa87c5a3",
+     "window": 28,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 28,
+    "rule": "R1",
+    "start_us": 280000000,
+    "end_us": 290000000,
+    "cells": [
+     10,
+     14
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 290000000,
+     "local_decision_us": 290000000,
+     "incident_us": 290000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/08ab2fb43b52c4270456ae9c237d08b538af2a145973bba973862e0baa87c5a3.jpg",
+     "sha256": "08ab2fb43b52c4270456ae9c237d08b538af2a145973bba973862e0baa87c5a3",
+     "window": 28,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 29,
+    "rule": "R1",
+    "start_us": 290000000,
+    "end_us": 300000000,
+    "cells": [
+     4,
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 300000000,
+     "local_decision_us": 300000000,
+     "incident_us": 300000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/bb2d9f48f77ec1bf3d872cd3705565ac4a93f79b0aeb6a6ed1e60ef12915a24c.jpg",
+     "sha256": "bb2d9f48f77ec1bf3d872cd3705565ac4a93f79b0aeb6a6ed1e60ef12915a24c",
+     "window": 29,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 29,
+    "rule": "R1",
+    "start_us": 290000000,
+    "end_us": 300000000,
+    "cells": [
+     6
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 300000000,
+     "local_decision_us": 300000000,
+     "incident_us": 300000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/bb2d9f48f77ec1bf3d872cd3705565ac4a93f79b0aeb6a6ed1e60ef12915a24c.jpg",
+     "sha256": "bb2d9f48f77ec1bf3d872cd3705565ac4a93f79b0aeb6a6ed1e60ef12915a24c",
+     "window": 29,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 29,
+    "rule": "R1",
+    "start_us": 290000000,
+    "end_us": 300000000,
+    "cells": [
+     8,
+     9,
+     13
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 300000000,
+     "local_decision_us": 300000000,
+     "incident_us": 300000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/bb2d9f48f77ec1bf3d872cd3705565ac4a93f79b0aeb6a6ed1e60ef12915a24c.jpg",
+     "sha256": "bb2d9f48f77ec1bf3d872cd3705565ac4a93f79b0aeb6a6ed1e60ef12915a24c",
+     "window": 29,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 29,
+    "rule": "R1",
+    "start_us": 290000000,
+    "end_us": 300000000,
+    "cells": [
+     11,
+     15
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 300000000,
+     "local_decision_us": 300000000,
+     "incident_us": 300000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/bb2d9f48f77ec1bf3d872cd3705565ac4a93f79b0aeb6a6ed1e60ef12915a24c.jpg",
+     "sha256": "bb2d9f48f77ec1bf3d872cd3705565ac4a93f79b0aeb6a6ed1e60ef12915a24c",
+     "window": 29,
+     "zoom": null
+    }
+   },
+   {
+    "window": 30,
+    "rule": "R1",
+    "start_us": 300000000,
+    "end_us": 310000000,
+    "cells": [
+     4,
+     5
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 310000000,
+     "local_decision_us": 310000000,
+     "incident_us": 310000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/33c000add69b3e5cdaa5299feb6cb33612c936d1f6b1b4de7e5b613517ccc3b2.jpg",
+     "sha256": "33c000add69b3e5cdaa5299feb6cb33612c936d1f6b1b4de7e5b613517ccc3b2",
+     "window": 30,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 30,
+    "rule": "R1",
+    "start_us": 300000000,
+    "end_us": 310000000,
+    "cells": [
+     6
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 310000000,
+     "local_decision_us": 310000000,
+     "incident_us": 310000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/33c000add69b3e5cdaa5299feb6cb33612c936d1f6b1b4de7e5b613517ccc3b2.jpg",
+     "sha256": "33c000add69b3e5cdaa5299feb6cb33612c936d1f6b1b4de7e5b613517ccc3b2",
+     "window": 30,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 30,
+    "rule": "R1",
+    "start_us": 300000000,
+    "end_us": 310000000,
+    "cells": [
+     9
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 310000000,
+     "local_decision_us": 310000000,
+     "incident_us": 310000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/33c000add69b3e5cdaa5299feb6cb33612c936d1f6b1b4de7e5b613517ccc3b2.jpg",
+     "sha256": "33c000add69b3e5cdaa5299feb6cb33612c936d1f6b1b4de7e5b613517ccc3b2",
+     "window": 30,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 30,
+    "rule": "R1",
+    "start_us": 300000000,
+    "end_us": 310000000,
+    "cells": [
+     11,
+     15
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 310000000,
+     "local_decision_us": 310000000,
+     "incident_us": 310000000
+    },
+    "board": {
+     "path": "data/boards/CAM-03/33c000add69b3e5cdaa5299feb6cb33612c936d1f6b1b4de7e5b613517ccc3b2.jpg",
+     "sha256": "33c000add69b3e5cdaa5299feb6cb33612c936d1f6b1b4de7e5b613517ccc3b2",
+     "window": 30,
+     "zoom": null
+    }
+   }
+  ],
+  "pre_alert_at_us": 10000000,
+  "verification": "confirmed",
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "full_frame": false,
+  "source": "rule",
+  "follows": null,
+  "clock": {
+   "window_end_us": 10000000,
+   "local_decision_us": 10000000,
+   "sent_us": 10000000,
+   "response_us": 11817000,
+   "incident_us": 10000000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "pre_alert",
+    "at_us": 10000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:50:10.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 10000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:50:10.000"
+   },
+   {
+    "kind": "label",
+    "at_us": 11817000,
+    "key": "CAM-03|dev-01|0|v3",
+    "label": "confirmed",
+    "at_wall": "2018-03-11T13:50:11.817"
+   },
+   {
+    "kind": "update",
+    "at_us": 20000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:50:20.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 20000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:50:20.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 30000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:50:30.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 40000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:50:40.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 50000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:50:50.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 60000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:51:00.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 70000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:51:10.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 70000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:51:10.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 70000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:51:10.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 80000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:51:20.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 80000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:51:20.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 90000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:51:30.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 90000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:51:30.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 90000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:51:30.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 100000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:51:40.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 110000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:51:50.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 110000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:51:50.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 110000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:51:50.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 110000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:51:50.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 120000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:00.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 120000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:00.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 120000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:00.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 120000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:00.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 130000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:10.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 130000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:10.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 130000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:10.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 130000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:10.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 140000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:20.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 140000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:20.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 150000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:30.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 150000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:30.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 150000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:30.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 150000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:30.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 160000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:40.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 160000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:40.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 160000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:40.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 170000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:50.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 170000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:50.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 170000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:50.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 170000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:52:50.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 180000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:53:00.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 180000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:53:00.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 190000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:53:10.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 200000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:53:20.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 210000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:53:30.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 210000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:53:30.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 210000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:53:30.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 210000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:53:30.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 220000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:53:40.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 220000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:53:40.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 220000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:53:40.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 230000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:53:50.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 230000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:53:50.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 230000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:53:50.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 240000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:00.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 240000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:00.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 240000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:00.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 240000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:00.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 250000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:10.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 250000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:10.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 250000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:10.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 250000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:10.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 260000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:20.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 260000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:20.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 260000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:20.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 260000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:20.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 270000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:30.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 270000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:30.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 270000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:30.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 270000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:30.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 280000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:40.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 280000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:40.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 280000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:40.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 280000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:40.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 290000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:50.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 290000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:50.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 290000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:50.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 290000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:54:50.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 300000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:55:00.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 300000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:55:00.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 300000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:55:00.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 300000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:55:00.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 310000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:55:10.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 310000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:55:10.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 310000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:55:10.000"
+   },
+   {
+    "kind": "update",
+    "at_us": 310000000,
+    "key": null,
+    "at_wall": "2018-03-11T13:55:10.000"
+   }
+  ],
+  "answers": [
+   {
+    "key": "CAM-03|dev-01|0|v3",
+    "window": 0,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are present inside the forbidden zone Z1.",
+    "summary": "In an indoor gym area, people are observed moving around near the bleachers in forbidden zone Z1.",
+    "sent_us": 10000000,
+    "response_us": 11817000,
+    "board": {
+     "path": "data/boards/CAM-03/d59f4b35ffd2dd61aac0b7119109daec804b4ace524e87b8bbcf5604afc050cd.jpg",
+     "sha256": "d59f4b35ffd2dd61aac0b7119109daec804b4ace524e87b8bbcf5604afc050cd",
+     "window": 0,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:50:11.817"
+   },
+   {
+    "key": "CAM-03|dev-01|10000000|v3",
+    "window": 1,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are present inside the restricted Z1 area across the timestamps.",
+    "summary": "People are observed walking and standing inside the gymnasium floor marked as restricted zone Z1.",
+    "sent_us": 20000000,
+    "response_us": 22211000,
+    "board": {
+     "path": "data/boards/CAM-03/41352ac2d4bfe2523db29a4bd6c85f4dc837e2c0939be59132855f8b14160079.jpg",
+     "sha256": "41352ac2d4bfe2523db29a4bd6c85f4dc837e2c0939be59132855f8b14160079",
+     "window": 1,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:50:22.211"
+   },
+   {
+    "key": "CAM-03|dev-01|20000000|v3",
+    "window": 2,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "A person is visible inside the forbidden zone Z1.",
+    "summary": "An intrusion is detected in Z1 where individuals are present inside the gymnasium area.",
+    "sent_us": 30000000,
+    "response_us": 31965000,
+    "board": {
+     "path": "data/boards/CAM-03/5fe97b1d9e162dc2aaa77aebc8d825bfd5fcdd3fea809a906da1dcad841f8a77.jpg",
+     "sha256": "5fe97b1d9e162dc2aaa77aebc8d825bfd5fcdd3fea809a906da1dcad841f8a77",
+     "window": 2,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:50:31.965"
+   },
+   {
+    "key": "CAM-03|dev-01|30000000|v3",
+    "window": 3,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are present inside forbidden zone Z1 across timestamps t1, t2, and t3.",
+    "summary": "Intrusions are detected in the gymnasium zone Z1.",
+    "sent_us": 40000000,
+    "response_us": 42471000,
+    "board": {
+     "path": "data/boards/CAM-03/dd151094e7fe0e70f832f570ac5ee6401812668c33a707701d5a9af5ed8da1ea.jpg",
+     "sha256": "dd151094e7fe0e70f832f570ac5ee6401812668c33a707701d5a9af5ed8da1ea",
+     "window": 3,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:50:42.471"
+   },
+   {
+    "key": "CAM-03|dev-01|40000000|v3",
+    "window": 4,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are present inside forbidden zone Z1 across all three time steps.",
+    "summary": "Individuals are observed moving through forbidden zone Z1 in a gymnasium setting.",
+    "sent_us": 50000000,
+    "response_us": 53043000,
+    "board": {
+     "path": "data/boards/CAM-03/3638d8f31f983da60603fe99f1e70092f275af3032b0085d6d5677fc633a02ae.jpg",
+     "sha256": "3638d8f31f983da60603fe99f1e70092f275af3032b0085d6d5677fc633a02ae",
+     "window": 4,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:50:53.043"
+   },
+   {
+    "key": "CAM-03|dev-01|50000000|v3",
+    "window": 5,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are visible inside zone Z1 at all timestamps.",
+    "summary": "Multiple individuals are seen standing and walking around the gymnasium floor across all timestamps.",
+    "sent_us": 60000000,
+    "response_us": 63546000,
+    "board": {
+     "path": "data/boards/CAM-03/1b2635bb4befe07c99c8e7aec3b2d05754c501736183d0cdafeaa825d8c035e8.jpg",
+     "sha256": "1b2635bb4befe07c99c8e7aec3b2d05754c501736183d0cdafeaa825d8c035e8",
+     "window": 5,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:51:03.546"
+   },
+   {
+    "key": "CAM-03|dev-01|60000000|v3",
+    "window": 6,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are visible walking inside the forbidden zone Z1.",
+    "summary": "People are present inside a forbidden gymnasium area, triggering an intrusion alert.",
+    "sent_us": 70000000,
+    "response_us": 72626000,
+    "board": {
+     "path": "data/boards/CAM-03/a8fd26e709b149283d711597e9ff46a33054a56264fbecd507e7d93c50b8c4d2.jpg",
+     "sha256": "a8fd26e709b149283d711597e9ff46a33054a56264fbecd507e7d93c50b8c4d2",
+     "window": 6,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:51:12.626"
+   },
+   {
+    "key": "CAM-03|dev-01|70000000|v3",
+    "window": 7,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are visible walking inside the forbidden zone Z1 across timestamps t1, t2, and t3.",
+    "summary": "Individuals are seen moving around inside the gymnasium in zone Z1, triggering an intrusion alert.",
+    "sent_us": 80000000,
+    "response_us": 83757000,
+    "board": {
+     "path": "data/boards/CAM-03/68e28eec7fe08fca1e5c3c199b02fd8bbb5fe606d149a783e060908ba3d74878.jpg",
+     "sha256": "68e28eec7fe08fca1e5c3c199b02fd8bbb5fe606d149a783e060908ba3d74878",
+     "window": 7,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:51:23.757"
+   },
+   {
+    "key": "CAM-03|dev-01|80000000|v3",
+    "window": 8,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "Multiple individuals are present inside the gymnasium area designated as zone Z1.",
+    "summary": "People are moving around and gathering inside a gymnasium.",
+    "sent_us": 90000000,
+    "response_us": 93008000,
+    "board": {
+     "path": "data/boards/CAM-03/36489a1178121443354f2f6b5d3a96967a161046b82be9976ecabdbb94de74df.jpg",
+     "sha256": "36489a1178121443354f2f6b5d3a96967a161046b82be9976ecabdbb94de74df",
+     "window": 8,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:51:33.008"
+   },
+   {
+    "key": "CAM-03|dev-01|90000000|v3",
+    "window": 9,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are present inside the restricted Z1 region across the observed timestamps.",
+    "summary": "Multiple individuals are seen walking and gathered inside the restricted gymnasium zone.",
+    "sent_us": 100000000,
+    "response_us": 102756000,
+    "board": {
+     "path": "data/boards/CAM-03/97098fddda9437ff2f6acdf4acb72c4736e1bfef7fe8f6b728fde5a1dc92e931.jpg",
+     "sha256": "97098fddda9437ff2f6acdf4acb72c4736e1bfef7fe8f6b728fde5a1dc92e931",
+     "window": 9,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:51:42.756"
+   },
+   {
+    "key": "CAM-03|dev-01|100000000|v3",
+    "window": 10,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are present in the restricted Z1 area across all timeframes.",
+    "summary": "Multiple individuals are observed walking inside the gymnasium space, triggering an intrusion alert for Z1.",
+    "sent_us": 110000000,
+    "response_us": 113627000,
+    "board": {
+     "path": "data/boards/CAM-03/785ff6a1a4c44a0647074b9af19c546267d939783ab77af919dff8d26d0068e0.jpg",
+     "sha256": "785ff6a1a4c44a0647074b9af19c546267d939783ab77af919dff8d26d0068e0",
+     "window": 10,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:51:53.627"
+   },
+   {
+    "key": "CAM-03|dev-01|110000000|v3",
+    "window": 11,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are visible inside the designated forbidden zone Z1.",
+    "summary": "An intrusion is detected in the forbidden zone Z1 as individuals move across the hall.",
+    "sent_us": 120000000,
+    "response_us": 124125000,
+    "board": {
+     "path": "data/boards/CAM-03/62b42675f3fa1ce2510b767ae53999532ed4ffd455b517ff78bc96af7a45623f.jpg",
+     "sha256": "62b42675f3fa1ce2510b767ae53999532ed4ffd455b517ff78bc96af7a45623f",
+     "window": 11,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:52:04.125"
+   },
+   {
+    "key": "CAM-03|dev-01|120000000|v3",
+    "window": 12,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are visible inside the forbidden zone Z1 across all three timeframes.",
+    "summary": "Multiple individuals are present and moving around the gymnasium floor shown in zone Z1.",
+    "sent_us": 130000000,
+    "response_us": 131670000,
+    "board": {
+     "path": "data/boards/CAM-03/6a4cde9615f3a7a04e9dd732d183dce45fc593e9e995198f2d659fa4e6f7f001.jpg",
+     "sha256": "6a4cde9615f3a7a04e9dd732d183dce45fc593e9e995198f2d659fa4e6f7f001",
+     "window": 12,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:52:11.670"
+   },
+   {
+    "key": "CAM-03|dev-01|130000000|v3",
+    "window": 13,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "Individuals are visible inside the forbidden zone Z1.",
+    "summary": "People are present inside a gymnasium court across the recorded timestamps.",
+    "sent_us": 140000000,
+    "response_us": 144194000,
+    "board": {
+     "path": "data/boards/CAM-03/d1b661ff36cbb0160af44fe2337b7916913d083f4df14b54dfd990b1d64309a6.jpg",
+     "sha256": "d1b661ff36cbb0160af44fe2337b7916913d083f4df14b54dfd990b1d64309a6",
+     "window": 13,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:52:24.194"
+   },
+   {
+    "key": "CAM-03|dev-01|140000000|v3",
+    "window": 14,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are present inside the forbidden zone Z1 across the three timestamps.",
+    "summary": "People are observed walking and standing in an indoor gymnasium hall.",
+    "sent_us": 150000000,
+    "response_us": 152035000,
+    "board": {
+     "path": "data/boards/CAM-03/f196a3cc4949be9fa0a3b7b7f4f56b4c8b470bf8ba7b124660c792d74f6ca295.jpg",
+     "sha256": "f196a3cc4949be9fa0a3b7b7f4f56b4c8b470bf8ba7b124660c792d74f6ca295",
+     "window": 14,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:52:32.035"
+   },
+   {
+    "key": "CAM-03|dev-01|150000000|v3",
+    "window": 15,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are present inside forbidden zone Z1 across the three timeframes.",
+    "summary": "Multiple individuals are observed standing and moving within the forbidden auditorium hall zone Z1.",
+    "sent_us": 160000000,
+    "response_us": 162160000,
+    "board": {
+     "path": "data/boards/CAM-03/c591f3d5da0e6e4f854ed1778802aa2f43c0956832e738938533cce2a1190b6d.jpg",
+     "sha256": "c591f3d5da0e6e4f854ed1778802aa2f43c0956832e738938533cce2a1190b6d",
+     "window": 15,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:52:42.160"
+   },
+   {
+    "key": "CAM-03|dev-01|160000000|v3",
+    "window": 16,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are present inside the designated restricted area Z1.",
+    "summary": "Individuals are observed walking and standing inside the monitored gymnasium area across all three timestamps.",
+    "sent_us": 170000000,
+    "response_us": 173239000,
+    "board": {
+     "path": "data/boards/CAM-03/9896afb16f0d1259c50295fb1daa3c76de4f9417a590c63d624175b99dce6bee.jpg",
+     "sha256": "9896afb16f0d1259c50295fb1daa3c76de4f9417a590c63d624175b99dce6bee",
+     "window": 16,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:52:53.239"
+   },
+   {
+    "key": "CAM-03|dev-01|170000000|v3",
+    "window": 17,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are present inside the forbidden zone Z1.",
+    "summary": "People are moving around normally inside the gymnasium, triggering an intrusion alert in Z1.",
+    "sent_us": 180000000,
+    "response_us": 183751000,
+    "board": {
+     "path": "data/boards/CAM-03/62f905da7b547f50ebab91eb111cb1e06f2d26af9193902c1deb96c55c67f7e9.jpg",
+     "sha256": "62f905da7b547f50ebab91eb111cb1e06f2d26af9193902c1deb96c55c67f7e9",
+     "window": 17,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:53:03.751"
+   },
+   {
+    "key": "CAM-03|dev-01|180000000|v3",
+    "window": 18,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are present inside forbidden zone Z1 across all three timestamps.",
+    "summary": "Multiple individuals are observed walking inside forbidden zone Z1 in a gymnasium area.",
+    "sent_us": 190000000,
+    "response_us": 192528000,
+    "board": {
+     "path": "data/boards/CAM-03/c5fb8c46283c207bb2153cf5329c40bbefd29ec881a9221ff85c6d7342c4d3d7.jpg",
+     "sha256": "c5fb8c46283c207bb2153cf5329c40bbefd29ec881a9221ff85c6d7342c4d3d7",
+     "window": 18,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:53:12.528"
+   },
+   {
+    "key": "CAM-03|dev-01|190000000|v3",
+    "window": 19,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are present inside the designated Z1 zone at t1, t2, and t3.",
+    "summary": "Multiple individuals are observed inside the forbidden Z1 gymnasium area across the three timestamps.",
+    "sent_us": 200000000,
+    "response_us": 201793000,
+    "board": {
+     "path": "data/boards/CAM-03/8c53ad844b1acd059bc2cc4fd69dbb9775e37554234bbe159a2063ebd863fc84.jpg",
+     "sha256": "8c53ad844b1acd059bc2cc4fd69dbb9775e37554234bbe159a2063ebd863fc84",
+     "window": 19,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:53:21.793"
+   },
+   {
+    "key": "CAM-03|dev-01|200000000|v3",
+    "window": 20,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are present inside the designated Z1 area.",
+    "summary": "Multiple individuals are observed moving inside a gymnasium.",
+    "sent_us": 210000000,
+    "response_us": 211583000,
+    "board": {
+     "path": "data/boards/CAM-03/08f335471a2253078608e0be427f179565e296078d5a9efd707cacfcf470eda2.jpg",
+     "sha256": "08f335471a2253078608e0be427f179565e296078d5a9efd707cacfcf470eda2",
+     "window": 20,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:53:31.583"
+   },
+   {
+    "key": "CAM-03|dev-01|210000000|v3",
+    "window": 21,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "A person is visible inside the forbidden zone Z1.",
+    "summary": "An intrusion is detected in forbidden zone Z1 as people move across the gymnasium floor.",
+    "sent_us": 220000000,
+    "response_us": 222864000,
+    "board": {
+     "path": "data/boards/CAM-03/96e42cd8007fdc57f1f67ac9dd7a6472f59416fe945a3d14399888e808e2ac54.jpg",
+     "sha256": "96e42cd8007fdc57f1f67ac9dd7a6472f59416fe945a3d14399888e808e2ac54",
+     "window": 21,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:53:42.864"
+   },
+   {
+    "key": "CAM-03|dev-01|220000000|v3",
+    "window": 22,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are present inside forbidden zone Z1.",
+    "summary": "Individuals are present in forbidden zone Z1 during the captured instants.",
+    "sent_us": 230000000,
+    "response_us": 231870000,
+    "board": {
+     "path": "data/boards/CAM-03/144b9ac5850fd28e5cdabaeeac414f7add2b41be29139933d3e642b3fec4b402.jpg",
+     "sha256": "144b9ac5850fd28e5cdabaeeac414f7add2b41be29139933d3e642b3fec4b402",
+     "window": 22,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:53:51.870"
+   },
+   {
+    "key": "CAM-03|dev-01|230000000|v3",
+    "window": 23,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are present inside forbidden zone Z1 across the observed time sequence.",
+    "summary": "People are walking inside the gymnasium, triggering an intrusion detection in zone Z1.",
+    "sent_us": 240000000,
+    "response_us": 243045000,
+    "board": {
+     "path": "data/boards/CAM-03/3ea11ae7cfe61be5fbc01bbef4e80688db50d0a28b5be26aafe3e21476fc5040.jpg",
+     "sha256": "3ea11ae7cfe61be5fbc01bbef4e80688db50d0a28b5be26aafe3e21476fc5040",
+     "window": 23,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:54:03.045"
+   },
+   {
+    "key": "CAM-03|dev-01|240000000|v3",
+    "window": 24,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are present inside forbidden zone Z1 at all timestamps.",
+    "summary": "Multiple individuals are seen walking around inside the restricted gymnasium area.",
+    "sent_us": 250000000,
+    "response_us": 252282000,
+    "board": {
+     "path": "data/boards/CAM-03/08e53949c892334f667543985d1f220c25b9f6bba7f73067eae36ac68e222909.jpg",
+     "sha256": "08e53949c892334f667543985d1f220c25b9f6bba7f73067eae36ac68e222909",
+     "window": 24,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:54:12.282"
+   },
+   {
+    "key": "CAM-03|dev-01|250000000|v3",
+    "window": 25,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "Multiple individuals are present inside forbidden zone Z1 across all time steps.",
+    "summary": "Multiple people are walking around and standing inside a gymnasium setting, including within the forbidden zone Z1.",
+    "sent_us": 260000000,
+    "response_us": 262476000,
+    "board": {
+     "path": "data/boards/CAM-03/8da6b5413e25b3cd4c97c54955be30cf5c742a88eb178ba3cdb0a4c5f11a6cf3.jpg",
+     "sha256": "8da6b5413e25b3cd4c97c54955be30cf5c742a88eb178ba3cdb0a4c5f11a6cf3",
+     "window": 25,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:54:22.476"
+   },
+   {
+    "key": "CAM-03|dev-01|260000000|v3",
+    "window": 26,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "Multiple people are present inside forbidden zone Z1 across t1, t2, and t3.",
+    "summary": "Multiple individuals are observed present inside the designated forbidden zone Z1 during all three time points.",
+    "sent_us": 270000000,
+    "response_us": 271792000,
+    "board": {
+     "path": "data/boards/CAM-03/961b34526f90e5141e86c6f5521e56f23a5e08a3c2aed4013949e263ff9e3cbf.jpg",
+     "sha256": "961b34526f90e5141e86c6f5521e56f23a5e08a3c2aed4013949e263ff9e3cbf",
+     "window": 26,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:54:31.792"
+   },
+   {
+    "key": "CAM-03|dev-01|270000000|v3",
+    "window": 27,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are present inside the forbidden zone Z1 across all three timeframes.",
+    "summary": "People are present in a gymnasium setting, triggering an intrusion alert in Z1.",
+    "sent_us": 280000000,
+    "response_us": 284035000,
+    "board": {
+     "path": "data/boards/CAM-03/5152c7b472141ae10550f654d849ce280bfd32034ebe11c78637213e72c1b8d5.jpg",
+     "sha256": "5152c7b472141ae10550f654d849ce280bfd32034ebe11c78637213e72c1b8d5",
+     "window": 27,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:54:44.035"
+   },
+   {
+    "key": "CAM-03|dev-01|280000000|v3",
+    "window": 28,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are present inside forbidden zone Z1.",
+    "summary": "Multiple people are visible walking and standing inside forbidden zone Z1 in a gymnasium.",
+    "sent_us": 290000000,
+    "response_us": 291903000,
+    "board": {
+     "path": "data/boards/CAM-03/08ab2fb43b52c4270456ae9c237d08b538af2a145973bba973862e0baa87c5a3.jpg",
+     "sha256": "08ab2fb43b52c4270456ae9c237d08b538af2a145973bba973862e0baa87c5a3",
+     "window": 28,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:54:51.903"
+   },
+   {
+    "key": "CAM-03|dev-01|290000000|v3",
+    "window": 29,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "Multiple people are present in Z1, which is a designated forbidden zone.",
+    "summary": "People are gathering and walking around inside a gymnasium hall with seating bleachers.",
+    "sent_us": 300000000,
+    "response_us": 302048000,
+    "board": {
+     "path": "data/boards/CAM-03/bb2d9f48f77ec1bf3d872cd3705565ac4a93f79b0aeb6a6ed1e60ef12915a24c.jpg",
+     "sha256": "bb2d9f48f77ec1bf3d872cd3705565ac4a93f79b0aeb6a6ed1e60ef12915a24c",
+     "window": 29,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:55:02.048"
+   },
+   {
+    "key": "CAM-03|dev-01|300000000|v3",
+    "window": 30,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "People are present inside the designated Z1 zone at all three time instants.",
+    "summary": "Multiple individuals are gathered inside an gymnasium hall, causing an intrusion finding in region Z1.",
+    "sent_us": 310000000,
+    "response_us": 312429000,
+    "board": {
+     "path": "data/boards/CAM-03/33c000add69b3e5cdaa5299feb6cb33612c936d1f6b1b4de7e5b613517ccc3b2.jpg",
+     "sha256": "33c000add69b3e5cdaa5299feb6cb33612c936d1f6b1b4de7e5b613517ccc3b2",
+     "window": 30,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:55:12.429"
+   }
+  ],
+  "board": {
+   "path": "data/boards/CAM-03/d59f4b35ffd2dd61aac0b7119109daec804b4ace524e87b8bbcf5604afc050cd.jpg",
+   "sha256": "d59f4b35ffd2dd61aac0b7119109daec804b4ace524e87b8bbcf5604afc050cd",
+   "window": 0,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 15,
+  "cls_label": "Intrusion en zone interdite",
+  "frame_size": [
+   640,
+   360
+  ],
+  "anchor_box_px": [
+   0,
+   90,
+   640,
+   360
+  ],
+  "object": null,
+  "opened_wall": "2018-03-11T13:50:00.000",
+  "pre_alert_at_wall": "2018-03-11T13:50:10.000",
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": "2018-03-11T13:50:10.000",
+   "local_decision_wall": "2018-03-11T13:50:10.000",
+   "sent_wall": "2018-03-11T13:50:10.000",
+   "response_wall": "2018-03-11T13:50:11.817",
+   "incident_wall": "2018-03-11T13:50:10.000",
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ }
+]

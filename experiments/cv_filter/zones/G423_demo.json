@@ -1,0 +1,32 @@
+{
+ "camera": "G423",
+ "grid": 4,
+ "forbidden_cells": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  true,
+  true,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "forbidden_hours": [
+  [
+   "00:00",
+   "24:00"
+  ]
+ ],
+ "r2_mode": "triage",
+ "demo": true,
+ "validated_by": null,
+ "note": "DEMO, NOT VALIDATED BY THE BUSINESS. Fictitious forbidden area for the second Gemini test batch (intrusions by several or distant people): cells 5 and 6 (the far end of the corridor), where distant people often pass, armed all day. Never load this file as a production configuration: the scripts read it only with their demo option."
+}

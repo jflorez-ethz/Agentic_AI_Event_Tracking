@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:security-augmented:trace-schema:1",
+  "title": "Security, Augmented: per-call trace (brief step 0), schema version 1",
+  "description": "One document per run, produced offline by `python -m security_augmented.call_trace RUN_DIR` from run/analysis.json. Each call lists which of its fields are measured (recorded by the run), derived (computed from measured fields, e.g. dollars = tokens x the prices in experiments/kpi/rules.json, never a provider invoice) or not_recorded. Since 2026-11-27 the live CLI also records wall-clock send/receive times and request sizes per HTTP request, the role call start time, the host and the alert emission time; older runs have null there.",
+  "type": "object",
+  "required": ["schema_version", "run_id", "host", "run_started_unix_ms", "alerts", "calls", "not_recorded"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "run_id": {"type": ["string", "null"]},
+    "host": {
+      "description": "Machine that ran the pipeline (measured). Null for runs before the instrumentation.",
+      "type": ["object", "null"],
+      "properties": {
+        "cpu": {"type": ["string", "null"]}, "logical_cpus": {"type": ["integer", "null"]},
+        "ram_gib": {"type": ["integer", "null"]}, "os": {"type": "string"}, "python": {"type": "string"},
+        "gpu": {"type": ["string", "null"]}
+      }
+    },
+    "run_started_unix_ms": {"type": ["integer", "null"]},
+    "alerts": {
+      "description": "Every item sent to the operator (floor alerts and needs_review alerts). In batch mode all are emitted when the analysis returns.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["category", "status", "video_interval_us", "emitted_unix_ms"],
+        "properties": {
+          "category": {"type": ["string", "null"]}, "status": {"type": ["string", "null"]},
+          "video_interval_us": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
+          "emitted_unix_ms": {"type": ["integer", "null"]}
+        }
+      }
+    },
+    "calls": {"type": "array", "items": {"$ref": "#/$defs/call"}},
+    "not_recorded": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "call": {
+      "type": "object",
+      "required": ["run_id", "call_index", "kind", "model", "generation", "input", "usage", "cost_usd", "timing",
+                   "transport", "status", "provenance"],
+      "properties": {
+        "run_id": {"type": ["string", "null"]},
+        "call_index": {"type": "integer", "minimum": 0},
+        "kind": {"enum": ["perception_initial", "perception_targeted", "perception_floor_probe", "role_investigation",
+                          "role_verification", "role_reporting", "floor_assessment"]},
+        "model": {
+          "type": "object", "required": ["requested", "returned_version"],
+          "properties": {"requested": {"type": ["string", "null"]}, "returned_version": {"type": ["string", "null"]}}
+        },
+        "prompt_version": {"type": ["string", "null"]},
+        "generation": {
+          "description": "temperature, top_p, top_k and media_resolution are never set by the code: provider defaults apply and are not reported back (null, listed as not_recorded).",
+          "type": "object",
+          "required": ["thinking_level", "max_output_tokens", "temperature", "top_p", "top_k", "media_resolution"],
+          "properties": {
+            "thinking_level": {"type": ["string", "null"]}, "max_output_tokens": {"type": ["integer", "null"]},
+            "temperature": {"type": ["number", "null"]}, "top_p": {"type": ["number", "null"]},
+            "top_k": {"type": ["integer", "null"]}, "media_resolution": {"type": ["string", "null"]}
+          }
+        },
+        "input": {
+          "type": "object",
+          "required": ["interval_us", "image_count", "image_size", "images", "visual_history", "request_bytes"],
+          "properties": {
+            "interval_us": {"type": ["array", "null"], "items": {"type": "integer"}},
+            "image_count": {"type": "integer", "minimum": 0},
+            "image_size": {"type": ["array", "null"]},
+            "images": {
+              "description": "Images actually sent, with provenance to the source PTS.",
+              "type": "array",
+              "items": {
+                "type": "object", "required": ["frame_id", "display_index", "pts", "source_time_us", "rgb24_sha256"],
+                "properties": {"frame_id": {"type": "string"}, "display_index": {"type": "integer"},
+                               "pts": {"type": "integer"}, "source_time_us": {"type": "integer"},
+                               "rgb24_sha256": {"type": "string"}}
+              }
+            },
+            "visual_history": {"description": "What earlier visual content the request carries. Checked in the code: none for every call kind.", "type": "string"},
+            "request_bytes": {"type": ["integer", "null"]}
+          }
+        },
+        "usage": {
+          "type": ["object", "null"],
+          "properties": {"prompt": {"type": ["integer", "null"]}, "candidates": {"type": ["integer", "null"]},
+                         "thoughts": {"type": ["integer", "null"]}, "total": {"type": ["integer", "null"]}}
+        },
+        "cost_usd": {
+          "type": ["object", "null"],
+          "properties": {"launch": {"type": "number"}, "standard": {"type": "number"}}
+        },
+        "timing": {
+          "type": "object", "required": ["elapsed_ms", "sent_unix_ms", "received_unix_ms"],
+          "properties": {"elapsed_ms": {"type": ["integer", "null"]}, "sent_unix_ms": {"type": ["integer", "null"]},
+                         "received_unix_ms": {"type": ["integer", "null"]}}
+        },
+        "transport": {
+          "type": "object", "required": ["attempts", "http_status", "retries"],
+          "properties": {"attempts": {"type": ["integer", "null"]},
+                         "http_status": {"type": ["array", "null"], "items": {"type": ["integer", "null"]}},
+                         "retries": {"type": ["integer", "null"]}}
+        },
+        "status": {"type": ["string", "null"]},
+        "provenance": {
+          "type": "object", "required": ["measured", "derived", "not_recorded"],
+          "properties": {"measured": {"type": "array", "items": {"type": "string"}},
+                         "derived": {"type": "array", "items": {"type": "string"}},
+                         "not_recorded": {"type": "array", "items": {"type": "string"}}}
+        }
+      }
+    }
+  }
+}

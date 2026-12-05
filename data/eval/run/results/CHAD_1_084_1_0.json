@@ -1,0 +1,505 @@
+{
+ "id": "CHAD|1_084_1|0",
+ "incidents": [
+  {
+   "id": "CHAD_1_084_1_0-0001",
+   "cls": "person_down",
+   "camera": "CHAD_1_084_1_0",
+   "cells": [
+    7
+   ],
+   "opened_us": 0,
+   "last_end_us": 30000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [
+      7
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 14103000,
+      "incident_us": 14103000
+     },
+     "key": "CHAD_1_084_1_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_084_1_0/3d292c2acc4986081d686326ddd19145489ebbf70c0015df541860fbf0ce8c76.jpg",
+      "sha256": "3d292c2acc4986081d686326ddd19145489ebbf70c0015df541860fbf0ce8c76",
+      "window": 0,
+      "zoom": "Z2"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z2",
+       "reason": "A person is lying prone on the asphalt near a parked car in t2 and t3."
+      }
+     }
+    },
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      7
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 23060000,
+      "incident_us": 23060000
+     },
+     "key": "CHAD_1_084_1_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_084_1_0/3529159ce820516c4c2682d4b962ac7d53aa31756e09efe71924122689a188bd.jpg",
+      "sha256": "3529159ce820516c4c2682d4b962ac7d53aa31756e09efe71924122689a188bd",
+      "window": 1,
+      "zoom": "Z2"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z2",
+       "reason": "A man is lying motionless on his back on the asphalt in the parking lot."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [
+      7
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 32662000,
+      "incident_us": 32662000
+     },
+     "key": "CHAD_1_084_1_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_084_1_0/f63e29f658a27107be335c1497f11a4e4dd037fd8fd339e75db11c3eeaadb28a.jpg",
+      "sha256": "f63e29f658a27107be335c1497f11a4e4dd037fd8fd339e75db11c3eeaadb28a",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying prone on the asphalt in front of a parked car while another person kneels over them at t1."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    7
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 14103000,
+    "incident_us": 14103000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 14103000,
+     "key": "CHAD_1_084_1_0|eval|0|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 23060000,
+     "key": "CHAD_1_084_1_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 32662000,
+     "key": "CHAD_1_084_1_0|eval|20000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_1_084_1_0|eval|0|v3",
+     "window": 0,
+     "verdict": "PERSON_DOWN",
+     "region": "Z2",
+     "reason": "A person is lying prone on the asphalt near a parked car in t2 and t3.",
+     "summary": "A man is seen running through a parking lot while another person lies motionlessly on the ground near a vehicle.",
+     "sent_us": 10000000,
+     "response_us": 14103000,
+     "board": {
+      "path": "data/boards/CHAD_1_084_1_0/3d292c2acc4986081d686326ddd19145489ebbf70c0015df541860fbf0ce8c76.jpg",
+      "sha256": "3d292c2acc4986081d686326ddd19145489ebbf70c0015df541860fbf0ce8c76",
+      "window": 0,
+      "zoom": "Z2"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "CHAD_1_084_1_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "PERSON_DOWN",
+     "region": "Z2",
+     "reason": "A man is lying motionless on his back on the asphalt in the parking lot.",
+     "summary": "A man is seen lying prone on the ground in a parking lot while another person runs towards him and attends to him.",
+     "sent_us": 20000000,
+     "response_us": 23060000,
+     "board": {
+      "path": "data/boards/CHAD_1_084_1_0/3529159ce820516c4c2682d4b962ac7d53aa31756e09efe71924122689a188bd.jpg",
+      "sha256": "3529159ce820516c4c2682d4b962ac7d53aa31756e09efe71924122689a188bd",
+      "window": 1,
+      "zoom": "Z2"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "CHAD_1_084_1_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying prone on the asphalt in front of a parked car while another person kneels over them at t1.",
+     "summary": "A person is seen collapsed on the ground next to a parked vehicle before getting into a physical fight with another individual.",
+     "sent_us": 30000000,
+     "response_us": 32662000,
+     "board": {
+      "path": "data/boards/CHAD_1_084_1_0/f63e29f658a27107be335c1497f11a4e4dd037fd8fd339e75db11c3eeaadb28a.jpg",
+      "sha256": "f63e29f658a27107be335c1497f11a4e4dd037fd8fd339e75db11c3eeaadb28a",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_1_084_1_0/3d292c2acc4986081d686326ddd19145489ebbf70c0015df541860fbf0ce8c76.jpg",
+    "sha256": "3d292c2acc4986081d686326ddd19145489ebbf70c0015df541860fbf0ce8c76",
+    "window": 0,
+    "zoom": "Z2"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": [
+    1440,
+    270,
+    1920,
+    540
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "CHAD_1_084_1_0-0002",
+   "cls": "person_down",
+   "camera": "CHAD_1_084_1_0",
+   "cells": [],
+   "opened_us": 10000000,
+   "last_end_us": 20000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 23060000,
+      "incident_us": 23060000
+     },
+     "full_frame": true,
+     "key": "CHAD_1_084_1_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_084_1_0/3529159ce820516c4c2682d4b962ac7d53aa31756e09efe71924122689a188bd.jpg",
+      "sha256": "3529159ce820516c4c2682d4b962ac7d53aa31756e09efe71924122689a188bd",
+      "window": 1,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying collapsed on the parking lot ground."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 23060000,
+    "incident_us": 23060000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 23060000,
+     "key": "CHAD_1_084_1_0|eval|10000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_1_084_1_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying collapsed on the parking lot ground.",
+     "summary": "A man is seen lying prone on the ground in a parking lot while another person runs towards him and attends to him.",
+     "sent_us": 20000000,
+     "response_us": 23060000,
+     "board": {
+      "path": "data/boards/CHAD_1_084_1_0/3529159ce820516c4c2682d4b962ac7d53aa31756e09efe71924122689a188bd.jpg",
+      "sha256": "3529159ce820516c4c2682d4b962ac7d53aa31756e09efe71924122689a188bd",
+      "window": 1,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_1_084_1_0/3529159ce820516c4c2682d4b962ac7d53aa31756e09efe71924122689a188bd.jpg",
+    "sha256": "3529159ce820516c4c2682d4b962ac7d53aa31756e09efe71924122689a188bd",
+    "window": 1,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "CHAD_1_084_1_0-0003",
+   "cls": "fight",
+   "camera": "CHAD_1_084_1_0",
+   "cells": [
+    7
+   ],
+   "opened_us": 20000000,
+   "last_end_us": 30000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [
+      7
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 32662000,
+      "incident_us": 32662000
+     },
+     "key": "CHAD_1_084_1_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_1_084_1_0/f63e29f658a27107be335c1497f11a4e4dd037fd8fd339e75db11c3eeaadb28a.jpg",
+      "sha256": "f63e29f658a27107be335c1497f11a4e4dd037fd8fd339e75db11c3eeaadb28a",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are engaging in a physical altercation, grabbing and pushing each other at t2 and t3."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    7
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 30000000,
+    "local_decision_us": 30000000,
+    "sent_us": 30000000,
+    "response_us": 32662000,
+    "incident_us": 32662000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 32662000,
+     "key": "CHAD_1_084_1_0|eval|20000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_1_084_1_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are engaging in a physical altercation, grabbing and pushing each other at t2 and t3.",
+     "summary": "A person is seen collapsed on the ground next to a parked vehicle before getting into a physical fight with another individual.",
+     "sent_us": 30000000,
+     "response_us": 32662000,
+     "board": {
+      "path": "data/boards/CHAD_1_084_1_0/f63e29f658a27107be335c1497f11a4e4dd037fd8fd339e75db11c3eeaadb28a.jpg",
+      "sha256": "f63e29f658a27107be335c1497f11a4e4dd037fd8fd339e75db11c3eeaadb28a",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_1_084_1_0/f63e29f658a27107be335c1497f11a4e4dd037fd8fd339e75db11c3eeaadb28a.jpg",
+    "sha256": "f63e29f658a27107be335c1497f11a4e4dd037fd8fd339e75db11c3eeaadb28a",
+    "window": 2,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": [
+    1440,
+    270,
+    1920,
+    540
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 4,
+  "attempts": 4,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 5
+ },
+ "budget_refusals": 0
+}

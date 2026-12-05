@@ -1,0 +1,233 @@
+{
+ "written": "2026-12-02; estimates [E] until the blind labels give the exact incidents, and the local run the exact calls",
+ "usd_per_call": {
+  "expected": 0.002093,
+  "guaranteed": 0.005
+ },
+ "cpu_model": {
+  "busy_factor": 0.4,
+  "quiet_factor": 0.11,
+  "decode_factor": 0.06,
+  "processes": 4,
+  "gemini_latency_s": 8.4,
+  "gemini_parallel": 8
+ },
+ "sources": [
+  {
+   "source": "UCF-Crime Fighting, 50 videos",
+   "set": "recall",
+   "minutes": 137.5,
+   "calls": 850,
+   "usd_expected": 1.78,
+   "usd_guaranteed": 4.25,
+   "cpu_wall_min": 15.8,
+   "incidents": {
+    "fight": "50 or more"
+   },
+   "note": "cut 60 s before and after each fight; mean video 179 s [E, from size]; fight 45 s [E]",
+   "counts_exact": false
+  },
+  {
+   "source": "UCF-Crime Assault, 50 videos",
+   "set": "recall",
+   "minutes": 72.5,
+   "calls": 450,
+   "usd_expected": 0.94,
+   "usd_guaranteed": 2.25,
+   "cpu_wall_min": 8.3,
+   "incidents": {
+    "fight": "50 or more"
+   },
+   "note": "videos of 87 s on average [E]: kept whole",
+   "counts_exact": false
+  },
+  {
+   "source": "CHAD, clips labelled fight or person down",
+   "set": "recall",
+   "minutes": 21.9,
+   "calls": 144,
+   "usd_expected": 0.3,
+   "usd_guaranteed": 0.72,
+   "cpu_wall_min": 2.5,
+   "incidents": {
+    "fight": "about 25 [E]",
+    "person_down": "6 to 11 (probable falls)"
+   },
+   "note": "36 clips [E] of 36.5 s; the other anomalies are not in the classes",
+   "counts_exact": false
+  },
+  {
+   "source": "Le2i, every fall",
+   "set": "recall",
+   "minutes": 143.0,
+   "calls": 858,
+   "usd_expected": 1.8,
+   "usd_guaranteed": 4.29,
+   "cpu_wall_min": 16.4,
+   "incidents": {
+    "person_down": 143
+   },
+   "note": "143 staged falls (published count); videos of about 60 s [E], kept whole (shorter than the 130 s cut)",
+   "counts_exact": false
+  },
+  {
+   "source": "ABODA, 11 videos",
+   "set": "recall",
+   "minutes": 20.9,
+   "calls": 130,
+   "usd_expected": 0.27,
+   "usd_guaranteed": 0.65,
+   "cpu_wall_min": 2.4,
+   "incidents": {
+    "object_left": "about 11 [E]"
+   },
+   "note": "kept whole; several too short for 60 s of absence",
+   "counts_exact": false
+  },
+  {
+   "source": "Filmed scenes, positives (P1-P6, I1, F1), 2 views",
+   "set": "recall",
+   "minutes": 52.7,
+   "calls": 316,
+   "usd_expected": 0.66,
+   "usd_guaranteed": 1.58,
+   "cpu_wall_min": 6.1,
+   "incidents": {
+    "object_left": 6,
+    "intrusion": 1,
+    "person_down": 1
+   },
+   "note": "object cut: 60 s before the deposit to 150 s after the owner leaves",
+   "counts_exact": false
+  },
+  {
+   "source": "Filmed scenes, traps (N1-N6), 2 views",
+   "set": "traps",
+   "minutes": 48,
+   "calls": 288,
+   "usd_expected": 0.6,
+   "usd_guaranteed": 1.44,
+   "cpu_wall_min": 5.5,
+   "incidents": {},
+   "note": "kept whole; object false alerts on hard cases, reported apart",
+   "counts_exact": false
+  },
+  {
+   "source": "CAVIAR, 3 unseen fight clips",
+   "set": "recall (seen site)",
+   "minutes": 1.5,
+   "calls": 12,
+   "usd_expected": 0.03,
+   "usd_guaranteed": 0.06,
+   "cpu_wall_min": 0.2,
+   "incidents": {
+    "fight": 3
+   },
+   "note": "reported apart: site already seen",
+   "counts_exact": false
+  },
+  {
+   "source": "MEVA, 4 never-used cameras",
+   "set": "normal",
+   "minutes": 80,
+   "calls": 288,
+   "usd_expected": 0.6,
+   "usd_guaranteed": 1.44,
+   "cpu_wall_min": 8.0,
+   "incidents": {
+    "intrusion": "entries into zones drawn blind [E]"
+   },
+   "note": "continuous 20 min each; V3 share 0.6 assumed; caches already exist? no: 384 px caches to build (0.5 GB each)",
+   "counts_exact": false
+  },
+  {
+   "source": "MEVA G424 (test, busy)",
+   "set": "normal",
+   "minutes": 20,
+   "calls": 115,
+   "usd_expected": 0.24,
+   "usd_guaranteed": 0.58,
+   "cpu_wall_min": 2.0,
+   "incidents": {
+    "intrusion": "zone drawn blind [E]"
+   },
+   "note": "V3 windows known",
+   "counts_exact": true
+  },
+  {
+   "source": "MEVA G326 (test, quiet)",
+   "set": "normal",
+   "minutes": 20,
+   "calls": 16,
+   "usd_expected": 0.03,
+   "usd_guaranteed": 0.08,
+   "cpu_wall_min": 0.6,
+   "incidents": {
+    "intrusion": "zone drawn blind [E]"
+   },
+   "note": "V3 windows known",
+   "counts_exact": true
+  },
+  {
+   "source": "CHAD, 8 normal clips",
+   "set": "normal",
+   "minutes": 24,
+   "calls": 144,
+   "usd_expected": 0.3,
+   "usd_guaranteed": 0.72,
+   "cpu_wall_min": 2.8,
+   "incidents": {},
+   "note": "8 clips of about 180 s (one measured)",
+   "counts_exact": false
+  },
+  {
+   "source": "UCF-Crime, normal videos drawn with seed 20261208 up to 30 min",
+   "set": "normal",
+   "minutes": 30,
+   "calls": 180,
+   "usd_expected": 0.38,
+   "usd_guaranteed": 0.9,
+   "cpu_wall_min": 3.5,
+   "incidents": {},
+   "note": "test normals",
+   "counts_exact": false
+  }
+ ],
+ "summary": {
+  "recall": {
+   "minutes": 450.0,
+   "calls": 2760,
+   "usd_expected": 5.78,
+   "usd_guaranteed": 13.8,
+   "cpu_wall_min": 51.7
+  },
+  "traps": {
+   "minutes": 48,
+   "calls": 288,
+   "usd_expected": 0.6,
+   "usd_guaranteed": 1.44,
+   "cpu_wall_min": 5.5
+  },
+  "normal": {
+   "minutes": 174,
+   "calls": 743,
+   "usd_expected": 1.55,
+   "usd_guaranteed": 3.72,
+   "cpu_wall_min": 16.9
+  },
+  "all": {
+   "minutes": 672.0,
+   "calls": 3791,
+   "usd_expected": 7.93,
+   "usd_guaranteed": 18.96,
+   "cpu_wall_min": 74.1,
+   "gemini_wall_min": 66.3,
+   "gemini_wall_min_if_4_parallel": 132.7
+  }
+ },
+ "excluded": {
+  "UCF-Crime Arson and Explosion (100 videos)": "fire is not covered by version 1: reported 'non couvert'",
+  "UCF-Crime training normal videos": "not needed",
+  "CHAD anomalies outside the classes": "not in the recall set"
+ }
+}

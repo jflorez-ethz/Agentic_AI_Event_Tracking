@@ -1,0 +1,236 @@
+{
+ "plan": "r2_still_plan_2.json (eye_check)",
+ "variant": {
+  "memory_s": 60,
+  "cell_threshold": 0.016,
+  "dwell_s": 30
+ },
+ "drawn": "20 of the 24 unexplained incidents (alert mode), random.Random(20261130)",
+ "frames": "data/meva/audit/r2b/F01-F20.jpg (local, gitignored): cached 384 px frame at report - dwell_s and at the report, cells drawn",
+ "labels": {
+  "F01": {
+   "camera": "G299",
+   "incident": "G299-0012",
+   "cells": [
+    8,
+    9,
+    12,
+    13
+   ],
+   "label": "ghost",
+   "false_alert": true,
+   "note": "a person on the stairs at the dwell start, gone at the report"
+  },
+  "F02": {
+   "camera": "G505",
+   "incident": "G505-0001",
+   "cells": [
+    0
+   ],
+   "label": "nothing visible",
+   "false_alert": true,
+   "note": "distant background"
+  },
+  "F03": {
+   "camera": "G299",
+   "incident": "G299-0007",
+   "cells": [
+    0
+   ],
+   "label": "nothing visible",
+   "false_alert": true,
+   "note": "wall, top left"
+  },
+  "F04": {
+   "camera": "G341",
+   "incident": "G341-0006",
+   "cells": [
+    4,
+    8
+   ],
+   "label": "nothing visible",
+   "false_alert": true,
+   "note": "grass and parking area"
+  },
+  "F05": {
+   "camera": "G341",
+   "incident": "G341-0009",
+   "cells": [
+    9
+   ],
+   "label": "nothing visible",
+   "false_alert": true,
+   "note": "pavement in front of the shelter"
+  },
+  "F06": {
+   "camera": "G341",
+   "incident": "G341-0004",
+   "cells": [
+    9
+   ],
+   "label": "nothing visible",
+   "false_alert": true,
+   "note": "pavement; a person stood at the pillar just above the cell 30 s before (possible ghost)"
+  },
+  "F07": {
+   "camera": "G299",
+   "incident": "G299-0008",
+   "cells": [
+    5,
+    9
+   ],
+   "label": "still person",
+   "false_alert": false,
+   "note": "two people standing at the table in both frames"
+  },
+  "F08": {
+   "camera": "G299",
+   "incident": "G299-0013",
+   "cells": [
+    11,
+    14,
+    15
+   ],
+   "label": "nothing visible",
+   "false_alert": true,
+   "note": "empty floor and bench"
+  },
+  "F09": {
+   "camera": "G509",
+   "incident": "G509-0003",
+   "cells": [
+    11,
+    15
+   ],
+   "label": "nothing visible",
+   "false_alert": true,
+   "note": "grass and railing"
+  },
+  "F10": {
+   "camera": "G341",
+   "incident": "G341-0014",
+   "cells": [
+    0
+   ],
+   "label": "nothing visible",
+   "false_alert": true,
+   "note": "trees, top left"
+  },
+  "F11": {
+   "camera": "G299",
+   "incident": "G299-0006",
+   "cells": [
+    14,
+    15
+   ],
+   "label": "nothing visible",
+   "false_alert": true,
+   "note": "empty floor and bench"
+  },
+  "F12": {
+   "camera": "G509",
+   "incident": "G509-0001",
+   "cells": [
+    5
+   ],
+   "label": "nothing visible",
+   "false_alert": true,
+   "note": "tunnel wall"
+  },
+  "F13": {
+   "camera": "G299",
+   "incident": "G299-0010",
+   "cells": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "label": "ghost",
+   "false_alert": true,
+   "note": "probable: four people walked through at the dwell start; the cells are almost empty at the report"
+  },
+  "F14": {
+   "camera": "G509",
+   "incident": "G509-0002",
+   "cells": [
+    9,
+    12,
+    13
+   ],
+   "label": "nothing visible",
+   "false_alert": true,
+   "note": "stairs and railing"
+  },
+  "F15": {
+   "camera": "G505",
+   "incident": "G505-0002",
+   "cells": [
+    2
+   ],
+   "label": "nothing visible",
+   "false_alert": true,
+   "note": "distant background"
+  },
+  "F16": {
+   "camera": "G341",
+   "incident": "G341-0017",
+   "cells": [
+    3
+   ],
+   "label": "parked or stopped vehicle",
+   "false_alert": false,
+   "note": "uncertain: a car stops at the edge of the cell"
+  },
+  "F17": {
+   "camera": "G299",
+   "incident": "G299-0014",
+   "cells": [
+    10
+   ],
+   "label": "ghost",
+   "false_alert": true,
+   "note": "people walking in the cell at the dwell start, empty floor at the report"
+  },
+  "F18": {
+   "camera": "G341",
+   "incident": "G341-0019",
+   "cells": [
+    1,
+    2
+   ],
+   "label": "parked or stopped vehicle",
+   "false_alert": false,
+   "note": "a car parked on the distant road"
+  },
+  "F19": {
+   "camera": "G341",
+   "incident": "G341-0012",
+   "cells": [
+    4
+   ],
+   "label": "nothing visible",
+   "false_alert": true,
+   "note": "parking area; the car is outside the cell"
+  },
+  "F20": {
+   "camera": "G509",
+   "incident": "G509-0004",
+   "cells": [
+    11,
+    15
+   ],
+   "label": "nothing visible",
+   "false_alert": true,
+   "note": "grass and railing"
+  }
+ },
+ "summary": {
+  "still person": 1,
+  "parked or stopped vehicle": 2,
+  "ghost": 3,
+  "nothing visible": 14,
+  "false alerts": 17
+ },
+ "by": "Claude (Opus 5.5), one look per item, not blind"
+}

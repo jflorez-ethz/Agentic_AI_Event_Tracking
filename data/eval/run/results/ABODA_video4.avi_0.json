@@ -1,0 +1,74 @@
+{
+ "id": "ABODA|video4.avi|0",
+ "incidents": [],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": [
+   {
+    "kind": "object_hint",
+    "cells": [
+     10,
+     9,
+     13,
+     14
+    ],
+    "t_us": 22876000,
+    "key": "ABODA_video4.avi_0|eval|10000000|v3",
+    "window": 1,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A dark bag is left unattended beside the blue structure while the individual walks away.",
+    "summary": "A pedestrian walks by a blue utility box and leaves a black bag behind unattended.",
+    "sent_us": 20000000,
+    "response_us": 22876000,
+    "board": {
+     "path": "data/boards/ABODA_video4.avi_0/b5dea69381459f3331d3d68dc105480570a190012b7ba3664c6182936b804024.jpg",
+     "sha256": "b5dea69381459f3331d3d68dc105480570a190012b7ba3664c6182936b804024",
+     "window": 1,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     9,
+     10,
+     13,
+     14
+    ],
+    "t_us": 44744000,
+    "key": "ABODA_video4.avi_0|eval|30000000|v3",
+    "window": 3,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A black bag remains unattended on the ledge near the blue structure after the pedestrian walks away.",
+    "summary": "A pedestrian walks past a blue structure on the paved walkway, leaving a black bag unattended.",
+    "sent_us": 39000000,
+    "response_us": 44744000,
+    "board": {
+     "path": "data/boards/ABODA_video4.avi_0/defba41cdf96fae980ed64e3f0b0bd5d42471cc986476520606f9da32299d1e5.jpg",
+     "sha256": "defba41cdf96fae980ed64e3f0b0bd5d42471cc986476520606f9da32299d1e5",
+     "window": 3,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   }
+  ]
+ },
+ "log": {
+  "calls": 4,
+  "attempts": 4,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 2
+ },
+ "budget_refusals": 0
+}

@@ -1,0 +1,334 @@
+{
+ "id": "UCF-Crime Fighting|Fighting023_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Fighting_Fighting023_x264.mp4_0-0001",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting023_x264.mp4_0",
+   "cells": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "opened_us": 10000000,
+   "last_end_us": 30000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 23683000,
+      "incident_us": 23683000
+     },
+     "key": "UCF-Crime_Fighting_Fighting023_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting023_x264.mp4_0/03dc7c6d141f12f3bab0681d5e94cf9a1de72ba7216e760ec4ddee812f5c0ed7.jpg",
+      "sha256": "03dc7c6d141f12f3bab0681d5e94cf9a1de72ba7216e760ec4ddee812f5c0ed7",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two men engage in a physical altercation, grabbing and punching each other near the doorway."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [
+      8,
+      4,
+      5,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 32926000,
+      "incident_us": 32926000
+     },
+     "key": "UCF-Crime_Fighting_Fighting023_x264.mp4_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting023_x264.mp4_0/9eec785be8d9a11aa9ec2486e211fe2617d4de90f7d0fff0573f934927711540.jpg",
+      "sha256": "9eec785be8d9a11aa9ec2486e211fe2617d4de90f7d0fff0573f934927711540",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are engaged in a physical fight near the doorway at t1."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 23683000,
+    "incident_us": 23683000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 23683000,
+     "key": "UCF-Crime_Fighting_Fighting023_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 32926000,
+     "key": "UCF-Crime_Fighting_Fighting023_x264.mp4_0|eval|20000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting023_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two men engage in a physical altercation, grabbing and punching each other near the doorway.",
+     "summary": "A physical fight breaks out between two men near the glass doors of an entrance.",
+     "sent_us": 20000000,
+     "response_us": 23683000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting023_x264.mp4_0/03dc7c6d141f12f3bab0681d5e94cf9a1de72ba7216e760ec4ddee812f5c0ed7.jpg",
+      "sha256": "03dc7c6d141f12f3bab0681d5e94cf9a1de72ba7216e760ec4ddee812f5c0ed7",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting023_x264.mp4_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are engaged in a physical fight near the doorway at t1.",
+     "summary": "A fight breaks out between two people near the doorway entrance.",
+     "sent_us": 30000000,
+     "response_us": 32926000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting023_x264.mp4_0/9eec785be8d9a11aa9ec2486e211fe2617d4de90f7d0fff0573f934927711540.jpg",
+      "sha256": "9eec785be8d9a11aa9ec2486e211fe2617d4de90f7d0fff0573f934927711540",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting023_x264.mp4_0/03dc7c6d141f12f3bab0681d5e94cf9a1de72ba7216e760ec4ddee812f5c0ed7.jpg",
+    "sha256": "03dc7c6d141f12f3bab0681d5e94cf9a1de72ba7216e760ec4ddee812f5c0ed7",
+    "window": 1,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    80,
+    60,
+    240,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting023_x264.mp4_0-0002",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting023_x264.mp4_0",
+   "cells": [],
+   "opened_us": 20000000,
+   "last_end_us": 30000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 32926000,
+      "incident_us": 32926000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting023_x264.mp4_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting023_x264.mp4_0/9eec785be8d9a11aa9ec2486e211fe2617d4de90f7d0fff0573f934927711540.jpg",
+      "sha256": "9eec785be8d9a11aa9ec2486e211fe2617d4de90f7d0fff0573f934927711540",
+      "window": 2,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical altercation occurs between two people near the entrance."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 30000000,
+    "local_decision_us": 30000000,
+    "sent_us": 30000000,
+    "response_us": 32926000,
+    "incident_us": 32926000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 32926000,
+     "key": "UCF-Crime_Fighting_Fighting023_x264.mp4_0|eval|20000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting023_x264.mp4_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical altercation occurs between two people near the entrance.",
+     "summary": "A fight breaks out between two people near the doorway entrance.",
+     "sent_us": 30000000,
+     "response_us": 32926000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting023_x264.mp4_0/9eec785be8d9a11aa9ec2486e211fe2617d4de90f7d0fff0573f934927711540.jpg",
+      "sha256": "9eec785be8d9a11aa9ec2486e211fe2617d4de90f7d0fff0573f934927711540",
+      "window": 2,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting023_x264.mp4_0/9eec785be8d9a11aa9ec2486e211fe2617d4de90f7d0fff0573f934927711540.jpg",
+    "sha256": "9eec785be8d9a11aa9ec2486e211fe2617d4de90f7d0fff0573f934927711540",
+    "window": 2,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 4,
+  "attempts": 4,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 3
+ },
+ "budget_refusals": 0
+}

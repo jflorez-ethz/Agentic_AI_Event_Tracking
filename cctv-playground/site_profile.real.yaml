@@ -1,0 +1,71 @@
+# Site profile, version 1: the demo site built from real clips (site.real.yaml).
+# Read by the agent layer, and exported to the perception chain's zone files by:
+#     .venv/bin/python scripts/export_zones.py site_profile.real.yaml zones/real
+# Design: docs/design/2026-12-04-perception-join-design.md, section 7.
+#
+# Zones use the perception chain's 4x4 grid: cells 0 to 15, row by row from the top left.
+# The cells were drawn on one frame per camera with the grid overlaid and approved by Member 4
+# on 4 December 2026, before any perception run on this site.
+
+site:
+  name: Demo site (real clips)
+  index: site_real/index.json
+  # Sunday 11 March 2018: the site is closed all day. Lobby and waiting area open to visitors 13:00-15:00.
+  closed: [["00:00", "24:00"]]
+
+cameras:
+  - id: CAM-01
+    area: Drop-off loop
+    doors: [Main gate]
+    neighbors: [CAM-02]
+    zones:
+      - name: Loop and access road
+        cells: [4, 5, 8, 9, 10, 11, 12, 13, 14, 15]
+        armed: [["00:00", "24:00"]]
+        left_out: The far road and the grass (cells 0 to 3, 6 and 7).
+  - id: CAM-02
+    area: Car park
+    neighbors: [CAM-01, CAM-03]
+    zones:
+      - name: Parking row and junction
+        cells: [10, 12, 13, 14, 15]
+        armed: [["00:00", "24:00"]]
+        left_out: The far path where walkers pass (cells 8 and 9) and the far road (cell 11).
+  - id: CAM-03
+    area: Hall
+    doors: [Hall door]
+    neighbors: [CAM-02]
+    zones:
+      - name: Hall floor and stands
+        cells: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        armed: [["00:00", "24:00"]]
+        left_out: The ceiling (cells 0 to 3).
+  - id: CAM-04
+    area: Staff room
+    zones: []   # no closed zone: falls, fights and objects only
+  - id: CAM-05
+    area: Waiting area
+    zones: []   # open to visitors during the public opening
+  - id: CAM-06
+    area: Lobby
+    zones: []   # open to visitors during the public opening
+  - id: CAM-07
+    area: Stairwell door
+    doors: [Stairwell door]
+    zones:
+      - name: Door and landing
+        cells: [5, 6, 9, 10, 11, 13, 14, 15]
+        armed: [["00:00", "24:00"]]
+        left_out: The walls (cells 0 to 4, 7, 8 and 12).
+
+# What the guard is told about, and how.
+watch_list:
+  person_down: urgent      # shown at once, never dismissed by the agent
+  fight: urgent
+  object_left: urgent
+  zone: context            # the agent checks the records first and may dismiss with a cited reason
+
+records:
+  access_log: context/real/access_log.csv
+  roster: context/real/roster.csv
+  procedures: context/real/procedures.md

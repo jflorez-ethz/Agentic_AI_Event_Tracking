@@ -1,0 +1,47 @@
+{
+ "id": "ABODA|video9.avi|0",
+ "incidents": [],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": [
+   {
+    "kind": "object_hint",
+    "cells": [
+     4,
+     5,
+     8,
+     9
+    ],
+    "t_us": 43071000,
+    "key": "ABODA_video9.avi_0|eval|30000000|v3",
+    "window": 3,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A purple bag is left unattended on a desk as the person walks away.",
+    "summary": "A person leaves a purple bag unattended on a classroom desk before walking out.",
+    "sent_us": 40000000,
+    "response_us": 43071000,
+    "board": {
+     "path": "data/boards/ABODA_video9.avi_0/2675e49b9f99201a687c7de982edd63de5af4d5f34d8c1f369c880a7b6aac5d8.jpg",
+     "sha256": "2675e49b9f99201a687c7de982edd63de5af4d5f34d8c1f369c880a7b6aac5d8",
+     "window": 3,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   }
+  ]
+ },
+ "log": {
+  "calls": 5,
+  "attempts": 5,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 1
+ },
+ "budget_refusals": 0
+}

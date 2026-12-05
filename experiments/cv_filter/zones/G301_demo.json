@@ -1,0 +1,13 @@
+{
+ "camera": "G301",
+ "grid": 4,
+ "forbidden_cells": [false, false, false, false,
+                     false, false, true, false,
+                     false, false, false, false,
+                     false, false, false, false],
+ "forbidden_hours": [["00:00", "24:00"]],
+ "r2_mode": "triage",
+ "demo": true,
+ "validated_by": null,
+ "note": "DEMO, NOT VALIDATED BY THE BUSINESS. Fictitious forbidden area for the 11 December demonstration: cell 6 (right garage door), armed all day. On G301, V3 detects no walking person in 20 minutes (the two people at the door, 0-72 s, produce no active window); this area therefore fires on the van leaving the garage (80-150 s), not on a person. Never load this file as a production configuration: arch_chain.py reads it only with --demo-zone."
+}

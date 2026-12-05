@@ -1,0 +1,459 @@
+{
+ "written": "2026-12-03T17:29:43",
+ "model": "gemini-3.6-flash",
+ "prices": "2026",
+ "ceiling_usd": 1.0,
+ "guaranteed_max_usd": 1.1318,
+ "fake_client": true,
+ "sources": [
+  {
+   "source": "G509",
+   "calls": 21,
+   "attempts": 23,
+   "answers_archived": 23,
+   "invalid_answers": [
+    {
+     "window": 12,
+     "attempt": 1,
+     "error": "Expecting value: line 1 column 15 (char 14)",
+     "text": "{\"findings\": ["
+    },
+    {
+     "window": 68,
+     "attempt": 1,
+     "error": "Expecting value: line 1 column 15 (char 14)",
+     "text": "{\"findings\": ["
+    },
+    {
+     "window": 68,
+     "attempt": 2,
+     "error": "Expecting value: line 1 column 15 (char 14)",
+     "text": "{\"findings\": ["
+    }
+   ],
+   "failures": [],
+   "over_15s": 2,
+   "latency": {
+    "valid_answers": 20,
+    "median_s": 6.912,
+    "p95_s": 16.0,
+    "p99_s": 16.0,
+    "max_s": 16.0,
+    "over_15s": 2,
+    "share_over_15s": 0.1,
+    "rule_11_3": "limit becomes 16 s (p99, capped at 30 s); staleness and degraded thresholds move by the same number of seconds (ARCHITECTURE.md 11.3)"
+   },
+   "not_judged": [
+    {
+     "window": 12,
+     "reason": "invalid"
+    },
+    {
+     "window": 68,
+     "reason": "invalid"
+    },
+    {
+     "window": 119,
+     "reason": "timeout"
+    }
+   ],
+   "degraded_s": 0.0,
+   "max_wait_s": 15.0,
+   "pieces_not_shown": 0,
+   "journal_restart": {
+    "asked": 0,
+    "same_incidents": true
+   },
+   "duplicates": [],
+   "incidents": 7,
+   "incidents_by_class": {
+    "intrusion": 6,
+    "person_down": 1
+   },
+   "clocks_missing": [],
+   "pre_alert_before_any_answer": true,
+   "real_usd": 0.04485,
+   "usd_per_call": 0.00195,
+   "usd_per_camera_hour": 0.1346,
+   "information_only": {
+    "findings": 1,
+    "windows_with_findings": 1,
+    "outside_zone": 0,
+    "object_hints": 0,
+    "notifications": {
+     "pre_alert": 6,
+     "label": 5,
+     "update": 3,
+     "alert": 1
+    }
+   },
+   "budget_refusals": 0
+  },
+  {
+   "source": "G299",
+   "calls": 112,
+   "attempts": 112,
+   "answers_archived": 112,
+   "invalid_answers": [
+    {
+     "window": 0,
+     "attempt": 1,
+     "error": "Expecting value: line 1 column 15 (char 14)",
+     "text": "{\"findings\": ["
+    },
+    {
+     "window": 1,
+     "attempt": 1,
+     "error": "Expecting value: line 1 column 15 (char 14)",
+     "text": "{\"findings\": ["
+    },
+    {
+     "window": 72,
+     "attempt": 1,
+     "error": "Expecting value: line 1 column 15 (char 14)",
+     "text": "{\"findings\": ["
+    },
+    {
+     "window": 93,
+     "attempt": 1,
+     "error": "Expecting value: line 1 column 15 (char 14)",
+     "text": "{\"findings\": ["
+    },
+    {
+     "window": 111,
+     "attempt": 1,
+     "error": "Expecting value: line 1 column 15 (char 14)",
+     "text": "{\"findings\": ["
+    },
+    {
+     "window": 118,
+     "attempt": 1,
+     "error": "Expecting value: line 1 column 15 (char 14)",
+     "text": "{\"findings\": ["
+    }
+   ],
+   "failures": [],
+   "over_15s": 8,
+   "latency": {
+    "valid_answers": 106,
+    "median_s": 6.8415,
+    "p95_s": 16.0,
+    "p99_s": 16.0,
+    "max_s": 16.0,
+    "over_15s": 8,
+    "share_over_15s": 0.0755,
+    "rule_11_3": "limit becomes 16 s (p99, capped at 30 s); staleness and degraded thresholds move by the same number of seconds (ARCHITECTURE.md 11.3)"
+   },
+   "not_judged": [
+    {
+     "window": 0,
+     "reason": "invalid"
+    },
+    {
+     "window": 1,
+     "reason": "invalid"
+    },
+    {
+     "window": 22,
+     "reason": "timeout"
+    },
+    {
+     "window": 43,
+     "reason": "timeout"
+    },
+    {
+     "window": 65,
+     "reason": "timeout"
+    },
+    {
+     "window": 72,
+     "reason": "invalid"
+    },
+    {
+     "window": 78,
+     "reason": "timeout"
+    },
+    {
+     "window": 93,
+     "reason": "invalid"
+    },
+    {
+     "window": 96,
+     "reason": "timeout"
+    },
+    {
+     "window": 97,
+     "reason": "stale"
+    },
+    {
+     "window": 98,
+     "reason": "stale"
+    },
+    {
+     "window": 100,
+     "reason": "stale"
+    },
+    {
+     "window": 111,
+     "reason": "invalid"
+    },
+    {
+     "window": 118,
+     "reason": "invalid"
+    }
+   ],
+   "degraded_s": 8.125,
+   "max_wait_s": 35.0,
+   "pieces_not_shown": 2,
+   "journal_restart": {
+    "asked": 0,
+    "same_incidents": true
+   },
+   "duplicates": [],
+   "incidents": 10,
+   "incidents_by_class": {
+    "person_down": 10
+   },
+   "clocks_missing": [],
+   "pre_alert_before_any_answer": null,
+   "real_usd": 0.2184,
+   "usd_per_call": 0.00195,
+   "usd_per_camera_hour": 0.6552,
+   "information_only": {
+    "findings": 10,
+    "windows_with_findings": 10,
+    "outside_zone": 0,
+    "object_hints": 0,
+    "notifications": {
+     "alert": 10
+    }
+   },
+   "budget_refusals": 0
+  },
+  {
+   "source": "Rest_FallOnFloor",
+   "calls": 5,
+   "attempts": 5,
+   "answers_archived": 5,
+   "invalid_answers": [],
+   "failures": [],
+   "over_15s": 1,
+   "latency": {
+    "valid_answers": 5,
+    "median_s": 6.156,
+    "p95_s": 14.334399999999999,
+    "p99_s": 15.666879999999999,
+    "max_s": 16.0,
+    "over_15s": 1,
+    "share_over_15s": 0.2,
+    "rule_11_3": "limit becomes 16 s (p99, capped at 30 s); staleness and degraded thresholds move by the same number of seconds (ARCHITECTURE.md 11.3)"
+   },
+   "not_judged": [
+    {
+     "window": 0,
+     "reason": "timeout"
+    }
+   ],
+   "degraded_s": 0.0,
+   "max_wait_s": 5.0,
+   "pieces_not_shown": 0,
+   "journal_restart": {
+    "asked": 0,
+    "same_incidents": true
+   },
+   "duplicates": [],
+   "incidents": 0,
+   "incidents_by_class": {},
+   "clocks_missing": [],
+   "pre_alert_before_any_answer": null,
+   "real_usd": 0.00975,
+   "usd_per_call": 0.00195,
+   "usd_per_camera_hour": 0.8645,
+   "information_only": {
+    "findings": 0,
+    "windows_with_findings": 0,
+    "outside_zone": 0,
+    "object_hints": 0,
+    "notifications": {}
+   },
+   "budget_refusals": 0
+  },
+  {
+   "source": "Rest_SlumpOnFloor",
+   "calls": 4,
+   "attempts": 4,
+   "answers_archived": 4,
+   "invalid_answers": [],
+   "failures": [],
+   "over_15s": 0,
+   "latency": {
+    "valid_answers": 4,
+    "median_s": 5.752,
+    "p95_s": 6.48125,
+    "p99_s": 6.48425,
+    "max_s": 6.485,
+    "over_15s": 0,
+    "share_over_15s": 0.0,
+    "rule_11_3": "limit stays at 15 s"
+   },
+   "not_judged": [],
+   "degraded_s": 0.0,
+   "max_wait_s": 0.0,
+   "pieces_not_shown": 0,
+   "journal_restart": {
+    "asked": 0,
+    "same_incidents": true
+   },
+   "duplicates": [],
+   "incidents": 0,
+   "incidents_by_class": {},
+   "clocks_missing": [],
+   "pre_alert_before_any_answer": null,
+   "real_usd": 0.0078,
+   "usd_per_call": 0.00195,
+   "usd_per_camera_hour": 0.763,
+   "information_only": {
+    "findings": 0,
+    "windows_with_findings": 0,
+    "outside_zone": 0,
+    "object_hints": 0,
+    "notifications": {}
+   },
+   "budget_refusals": 0
+  },
+  {
+   "source": "Rest_WiggleOnFloor",
+   "calls": 6,
+   "attempts": 6,
+   "answers_archived": 6,
+   "invalid_answers": [],
+   "failures": [],
+   "over_15s": 0,
+   "latency": {
+    "valid_answers": 6,
+    "median_s": 6.1065000000000005,
+    "p95_s": 7.015,
+    "p99_s": 7.1574,
+    "max_s": 7.193,
+    "over_15s": 0,
+    "share_over_15s": 0.0,
+    "rule_11_3": "limit stays at 15 s"
+   },
+   "not_judged": [],
+   "degraded_s": 0.0,
+   "max_wait_s": 3.977,
+   "pieces_not_shown": 0,
+   "journal_restart": {
+    "asked": 0,
+    "same_incidents": true
+   },
+   "duplicates": [],
+   "incidents": 0,
+   "incidents_by_class": {},
+   "clocks_missing": [],
+   "pre_alert_before_any_answer": null,
+   "real_usd": 0.0117,
+   "usd_per_call": 0.00195,
+   "usd_per_camera_hour": 0.81,
+   "information_only": {
+    "findings": 0,
+    "windows_with_findings": 0,
+    "outside_zone": 0,
+    "object_hints": 0,
+    "notifications": {}
+   },
+   "budget_refusals": 0
+  },
+  {
+   "source": "Fight_OneManDown",
+   "calls": 4,
+   "attempts": 4,
+   "answers_archived": 4,
+   "invalid_answers": [],
+   "failures": [],
+   "over_15s": 1,
+   "latency": {
+    "valid_answers": 4,
+    "median_s": 6.031000000000001,
+    "p95_s": 14.590299999999996,
+    "p99_s": 15.718059999999998,
+    "max_s": 16.0,
+    "over_15s": 1,
+    "share_over_15s": 0.25,
+    "rule_11_3": "limit becomes 16 s (p99, capped at 30 s); staleness and degraded thresholds move by the same number of seconds (ARCHITECTURE.md 11.3)"
+   },
+   "not_judged": [
+    {
+     "window": 0,
+     "reason": "timeout"
+    }
+   ],
+   "degraded_s": 0.0,
+   "max_wait_s": 5.0,
+   "pieces_not_shown": 0,
+   "journal_restart": {
+    "asked": 0,
+    "same_incidents": true
+   },
+   "duplicates": [],
+   "incidents": 0,
+   "incidents_by_class": {},
+   "clocks_missing": [],
+   "pre_alert_before_any_answer": null,
+   "real_usd": 0.0078,
+   "usd_per_call": 0.00195,
+   "usd_per_camera_hour": 0.7275,
+   "information_only": {
+    "findings": 0,
+    "windows_with_findings": 0,
+    "outside_zone": 0,
+    "object_hints": 0,
+    "notifications": {}
+   },
+   "budget_refusals": 0
+  }
+ ],
+ "latency_all": {
+  "valid_answers": 145,
+  "median_s": 6.602,
+  "p95_s": 16.0,
+  "p99_s": 16.0,
+  "max_s": 16.0,
+  "over_15s": 12,
+  "share_over_15s": 0.0828,
+  "rule_11_3": "limit becomes 16 s (p99, capped at 30 s); staleness and degraded thresholds move by the same number of seconds (ARCHITECTURE.md 11.3)"
+ },
+ "real_usd_total": 0.3003,
+ "expected_usd_per_call": 0.0021,
+ "boards_to_check_by_eye": [
+  "data/gemini_batches/pilot/G299/02763d676f64918a.jpg",
+  "data/gemini_batches/pilot/G299/085bc61f11b8b1ac.jpg",
+  "data/gemini_batches/pilot/G299/2c59005a2764b3d9.jpg",
+  "data/gemini_batches/pilot/G299/2ed13ba0b9e311d6.jpg",
+  "data/gemini_batches/pilot/G299/3d81f20c419a9773.jpg",
+  "data/gemini_batches/pilot/G299/45be9f005842cd66.jpg",
+  "data/gemini_batches/pilot/G299/62e5680e155784c7.jpg",
+  "data/gemini_batches/pilot/G299/7bc1fc3b1aa32011.jpg",
+  "data/gemini_batches/pilot/G299/95204cc048819c19.jpg",
+  "data/gemini_batches/pilot/G299/a2a6a088dae2b63b.jpg",
+  "data/gemini_batches/pilot/G299/c316a3dd2e91a1af.jpg",
+  "data/gemini_batches/pilot/G299/d01bd2c36d49d666.jpg",
+  "data/gemini_batches/pilot/G299/d3743d710420a9ee.jpg",
+  "data/gemini_batches/pilot/G299/d84738cd4a932fb1.jpg",
+  "data/gemini_batches/pilot/G299/d8de4230514ba8f6.jpg",
+  "data/gemini_batches/pilot/G299/ee1294de76f5af2f.jpg",
+  "data/gemini_batches/pilot/G299/f80c7494e62a1e32.jpg",
+  "data/gemini_batches/pilot/G299/f87d02c98997991b.jpg",
+  "data/gemini_batches/pilot/G509/6bc2f728c86aa606.jpg",
+  "data/gemini_batches/pilot/G509/eb9f21600da69d07.jpg"
+ ],
+ "problems": [
+  "G509: 3 answers outside the schema (kept in the report)",
+  "G509: 3 windows not judged (degraded 0 s)",
+  "G299: 6 answers outside the schema (kept in the report)",
+  "G299: 14 windows not judged (degraded 8 s)",
+  "Rest_FallOnFloor: 1 windows not judged (degraded 0 s)",
+  "Fight_OneManDown: 1 windows not judged (degraded 0 s)",
+  "latency: 8.3% of valid answers over 15 s; limit becomes 16 s (p99, capped at 30 s); staleness and degraded thresholds move by the same number of seconds (ARCHITECTURE.md 11.3)"
+ ]
+}

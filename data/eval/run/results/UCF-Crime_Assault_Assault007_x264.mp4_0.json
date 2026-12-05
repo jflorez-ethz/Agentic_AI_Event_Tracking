@@ -1,0 +1,1054 @@
+{
+ "id": "UCF-Crime Assault|Assault007_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Assault_Assault007_x264.mp4_0-0001",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Assault_Assault007_x264.mp4_0",
+   "cells": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "opened_us": 0,
+   "last_end_us": 65000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [
+      2,
+      1,
+      5,
+      6
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 13292000,
+      "incident_us": 13292000
+     },
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/f894adc0337e97989dfebabee1adaccd93f5565d5f1a5c3d9744f022ab7ff217.jpg",
+      "sha256": "f894adc0337e97989dfebabee1adaccd93f5565d5f1a5c3d9744f022ab7ff217",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the floor inside the ATM room across all timestamps."
+      }
+     }
+    },
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      2,
+      1,
+      5,
+      6
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 22030000,
+      "incident_us": 22030000
+     },
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/741ce59e1451a2eddca21182e528a44ff452279974f32766415e8a7bf97dde24.jpg",
+      "sha256": "741ce59e1451a2eddca21182e528a44ff452279974f32766415e8a7bf97dde24",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the floor inside the ATM booth."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 33878000,
+      "incident_us": 33878000
+     },
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/ab8d7557ebcc261478c8f6b1367271d94443b17f013ba4d415a5d7c9c623b256.jpg",
+      "sha256": "ab8d7557ebcc261478c8f6b1367271d94443b17f013ba4d415a5d7c9c623b256",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the floor in front of the ATM."
+      }
+     }
+    },
+    {
+     "window": 4,
+     "rule": "model",
+     "start_us": 40000000,
+     "end_us": 50000000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 50000000,
+      "local_decision_us": 50000000,
+      "sent_us": 50000000,
+      "response_us": 54702000,
+      "incident_us": 54702000
+     },
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|40000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/937a6e7fd7c95151cfd4730cc972a90fac3d3bbca5314740e65ffcbe6970f428.jpg",
+      "sha256": "937a6e7fd7c95151cfd4730cc972a90fac3d3bbca5314740e65ffcbe6970f428",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the floor near the lower wall across all timestamps."
+      }
+     }
+    },
+    {
+     "window": 5,
+     "rule": "model",
+     "start_us": 50000000,
+     "end_us": 60000000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 60000000,
+      "local_decision_us": 60000000,
+      "sent_us": 60000000,
+      "response_us": 63393000,
+      "incident_us": 63393000
+     },
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|50000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/34fa9bc578ef47ab11c03d58ee20bbede25ab0ed376d3f9476a13a6281ed5dfc.jpg",
+      "sha256": "34fa9bc578ef47ab11c03d58ee20bbede25ab0ed376d3f9476a13a6281ed5dfc",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the floor in the ATM vestibule across all timestamps."
+      }
+     }
+    },
+    {
+     "window": 6,
+     "rule": "model",
+     "start_us": 60000000,
+     "end_us": 65000000,
+     "cells": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 65000000,
+      "local_decision_us": 65000000,
+      "sent_us": 65000000,
+      "response_us": 68252000,
+      "incident_us": 68252000
+     },
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|60000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/b6ec01c9f5f22d869ca8898301bae0522476db236101309cf68f81b23b545b4c.jpg",
+      "sha256": "b6ec01c9f5f22d869ca8898301bae0522476db236101309cf68f81b23b545b4c",
+      "window": 6,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the floor while others stand nearby."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 13292000,
+    "incident_us": 13292000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 13292000,
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|0|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 22030000,
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 33878000,
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|20000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 54702000,
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|40000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 63393000,
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|50000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 68252000,
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|60000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|0|v3",
+     "window": 0,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the floor inside the ATM room across all timestamps.",
+     "summary": "A person is lying motionless on the floor next to the ATM machines.",
+     "sent_us": 10000000,
+     "response_us": 13292000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/f894adc0337e97989dfebabee1adaccd93f5565d5f1a5c3d9744f022ab7ff217.jpg",
+      "sha256": "f894adc0337e97989dfebabee1adaccd93f5565d5f1a5c3d9744f022ab7ff217",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor inside the ATM booth.",
+     "summary": "A person is collapsed on the floor near an ATM machine.",
+     "sent_us": 20000000,
+     "response_us": 22030000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/741ce59e1451a2eddca21182e528a44ff452279974f32766415e8a7bf97dde24.jpg",
+      "sha256": "741ce59e1451a2eddca21182e528a44ff452279974f32766415e8a7bf97dde24",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor in front of the ATM.",
+     "summary": "A person is lying collapsed on the floor in an ATM vestibule while another individual stands nearby.",
+     "sent_us": 30000000,
+     "response_us": 33878000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/ab8d7557ebcc261478c8f6b1367271d94443b17f013ba4d415a5d7c9c623b256.jpg",
+      "sha256": "ab8d7557ebcc261478c8f6b1367271d94443b17f013ba4d415a5d7c9c623b256",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|40000000|v3",
+     "window": 4,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor near the lower wall across all timestamps.",
+     "summary": "A person is collapsed on the floor while a physical confrontation occurs between two individuals inside an ATM vestibule.",
+     "sent_us": 50000000,
+     "response_us": 54702000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/937a6e7fd7c95151cfd4730cc972a90fac3d3bbca5314740e65ffcbe6970f428.jpg",
+      "sha256": "937a6e7fd7c95151cfd4730cc972a90fac3d3bbca5314740e65ffcbe6970f428",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|50000000|v3",
+     "window": 5,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor in the ATM vestibule across all timestamps.",
+     "summary": "A physical altercation is taking place inside an ATM booth while one person lies collapsed on the floor.",
+     "sent_us": 60000000,
+     "response_us": 63393000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/34fa9bc578ef47ab11c03d58ee20bbede25ab0ed376d3f9476a13a6281ed5dfc.jpg",
+      "sha256": "34fa9bc578ef47ab11c03d58ee20bbede25ab0ed376d3f9476a13a6281ed5dfc",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|60000000|v3",
+     "window": 6,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor while others stand nearby.",
+     "summary": "A person is lying collapsed on the floor inside the facility while several people stand around.",
+     "sent_us": 65000000,
+     "response_us": 68252000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/b6ec01c9f5f22d869ca8898301bae0522476db236101309cf68f81b23b545b4c.jpg",
+      "sha256": "b6ec01c9f5f22d869ca8898301bae0522476db236101309cf68f81b23b545b4c",
+      "window": 6,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/f894adc0337e97989dfebabee1adaccd93f5565d5f1a5c3d9744f022ab7ff217.jpg",
+    "sha256": "f894adc0337e97989dfebabee1adaccd93f5565d5f1a5c3d9744f022ab7ff217",
+    "window": 0,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    80,
+    0,
+    240,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Assault_Assault007_x264.mp4_0-0002",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Assault_Assault007_x264.mp4_0",
+   "cells": [],
+   "opened_us": 10000000,
+   "last_end_us": 65000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 22030000,
+      "incident_us": 22030000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/741ce59e1451a2eddca21182e528a44ff452279974f32766415e8a7bf97dde24.jpg",
+      "sha256": "741ce59e1451a2eddca21182e528a44ff452279974f32766415e8a7bf97dde24",
+      "window": 1,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is seen lying down on the ground in the ATM area."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 33878000,
+      "incident_us": 33878000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/ab8d7557ebcc261478c8f6b1367271d94443b17f013ba4d415a5d7c9c623b256.jpg",
+      "sha256": "ab8d7557ebcc261478c8f6b1367271d94443b17f013ba4d415a5d7c9c623b256",
+      "window": 2,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying on the ground inside the ATM booth across all timeframes."
+      }
+     }
+    },
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 43488000,
+      "incident_us": 43488000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/720154e076861830168737baa16a7b379429689268a977a1b8c28c9a6c8e843b.jpg",
+      "sha256": "720154e076861830168737baa16a7b379429689268a977a1b8c28c9a6c8e843b",
+      "window": 3,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is visible lying collapsed on the floor next to the ATM."
+      }
+     }
+    },
+    {
+     "window": 6,
+     "rule": "model",
+     "start_us": 60000000,
+     "end_us": 65000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 65000000,
+      "local_decision_us": 65000000,
+      "sent_us": 65000000,
+      "response_us": 68252000,
+      "incident_us": 68252000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|60000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/b6ec01c9f5f22d869ca8898301bae0522476db236101309cf68f81b23b545b4c.jpg",
+      "sha256": "b6ec01c9f5f22d869ca8898301bae0522476db236101309cf68f81b23b545b4c",
+      "window": 6,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is seen lying collapsed on the ground inside the room."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 22030000,
+    "incident_us": 22030000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 22030000,
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 33878000,
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|20000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 43488000,
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|30000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 68252000,
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|60000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is seen lying down on the ground in the ATM area.",
+     "summary": "A person is collapsed on the floor near an ATM machine.",
+     "sent_us": 20000000,
+     "response_us": 22030000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/741ce59e1451a2eddca21182e528a44ff452279974f32766415e8a7bf97dde24.jpg",
+      "sha256": "741ce59e1451a2eddca21182e528a44ff452279974f32766415e8a7bf97dde24",
+      "window": 1,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying on the ground inside the ATM booth across all timeframes.",
+     "summary": "A person is lying collapsed on the floor in an ATM vestibule while another individual stands nearby.",
+     "sent_us": 30000000,
+     "response_us": 33878000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/ab8d7557ebcc261478c8f6b1367271d94443b17f013ba4d415a5d7c9c623b256.jpg",
+      "sha256": "ab8d7557ebcc261478c8f6b1367271d94443b17f013ba4d415a5d7c9c623b256",
+      "window": 2,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is visible lying collapsed on the floor next to the ATM.",
+     "summary": "A person is lying collapsed on the floor inside an ATM vestibule.",
+     "sent_us": 40000000,
+     "response_us": 43488000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/720154e076861830168737baa16a7b379429689268a977a1b8c28c9a6c8e843b.jpg",
+      "sha256": "720154e076861830168737baa16a7b379429689268a977a1b8c28c9a6c8e843b",
+      "window": 3,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|60000000|v3",
+     "window": 6,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is seen lying collapsed on the ground inside the room.",
+     "summary": "A person is lying collapsed on the floor inside the facility while several people stand around.",
+     "sent_us": 65000000,
+     "response_us": 68252000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/b6ec01c9f5f22d869ca8898301bae0522476db236101309cf68f81b23b545b4c.jpg",
+      "sha256": "b6ec01c9f5f22d869ca8898301bae0522476db236101309cf68f81b23b545b4c",
+      "window": 6,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/741ce59e1451a2eddca21182e528a44ff452279974f32766415e8a7bf97dde24.jpg",
+    "sha256": "741ce59e1451a2eddca21182e528a44ff452279974f32766415e8a7bf97dde24",
+    "window": 1,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Assault_Assault007_x264.mp4_0-0003",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Assault_Assault007_x264.mp4_0",
+   "cells": [
+    8,
+    9,
+    12,
+    13
+   ],
+   "opened_us": 30000000,
+   "last_end_us": 40000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [
+      13,
+      8,
+      9,
+      12
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 43488000,
+      "incident_us": 43488000
+     },
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/720154e076861830168737baa16a7b379429689268a977a1b8c28c9a6c8e843b.jpg",
+      "sha256": "720154e076861830168737baa16a7b379429689268a977a1b8c28c9a6c8e843b",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the floor in the ATM room."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    8,
+    9,
+    12,
+    13
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 40000000,
+    "local_decision_us": 40000000,
+    "sent_us": 40000000,
+    "response_us": 43488000,
+    "incident_us": 43488000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 43488000,
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|30000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the floor in the ATM room.",
+     "summary": "A person is lying collapsed on the floor inside an ATM vestibule.",
+     "sent_us": 40000000,
+     "response_us": 43488000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/720154e076861830168737baa16a7b379429689268a977a1b8c28c9a6c8e843b.jpg",
+      "sha256": "720154e076861830168737baa16a7b379429689268a977a1b8c28c9a6c8e843b",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/720154e076861830168737baa16a7b379429689268a977a1b8c28c9a6c8e843b.jpg",
+    "sha256": "720154e076861830168737baa16a7b379429689268a977a1b8c28c9a6c8e843b",
+    "window": 3,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    120,
+    160,
+    240
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Assault_Assault007_x264.mp4_0-0004",
+   "cls": "fight",
+   "camera": "UCF-Crime_Assault_Assault007_x264.mp4_0",
+   "cells": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "opened_us": 40000000,
+   "last_end_us": 60000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 4,
+     "rule": "model",
+     "start_us": 40000000,
+     "end_us": 50000000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 50000000,
+      "local_decision_us": 50000000,
+      "sent_us": 50000000,
+      "response_us": 54702000,
+      "incident_us": 54702000
+     },
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|40000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/937a6e7fd7c95151cfd4730cc972a90fac3d3bbca5314740e65ffcbe6970f428.jpg",
+      "sha256": "937a6e7fd7c95151cfd4730cc972a90fac3d3bbca5314740e65ffcbe6970f428",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two people are physically struggling and pushing each other near the upper wall at t2."
+      }
+     }
+    },
+    {
+     "window": 5,
+     "rule": "model",
+     "start_us": 50000000,
+     "end_us": 60000000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 60000000,
+      "local_decision_us": 60000000,
+      "sent_us": 60000000,
+      "response_us": 63393000,
+      "incident_us": 63393000
+     },
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|50000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/34fa9bc578ef47ab11c03d58ee20bbede25ab0ed376d3f9476a13a6281ed5dfc.jpg",
+      "sha256": "34fa9bc578ef47ab11c03d58ee20bbede25ab0ed376d3f9476a13a6281ed5dfc",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Multiple individuals are engaged in a physical struggle and assault inside the room."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 50000000,
+    "local_decision_us": 50000000,
+    "sent_us": 50000000,
+    "response_us": 54702000,
+    "incident_us": 54702000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 54702000,
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|40000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 63393000,
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|50000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|40000000|v3",
+     "window": 4,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two people are physically struggling and pushing each other near the upper wall at t2.",
+     "summary": "A person is collapsed on the floor while a physical confrontation occurs between two individuals inside an ATM vestibule.",
+     "sent_us": 50000000,
+     "response_us": 54702000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/937a6e7fd7c95151cfd4730cc972a90fac3d3bbca5314740e65ffcbe6970f428.jpg",
+      "sha256": "937a6e7fd7c95151cfd4730cc972a90fac3d3bbca5314740e65ffcbe6970f428",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault007_x264.mp4_0|eval|50000000|v3",
+     "window": 5,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Multiple individuals are engaged in a physical struggle and assault inside the room.",
+     "summary": "A physical altercation is taking place inside an ATM booth while one person lies collapsed on the floor.",
+     "sent_us": 60000000,
+     "response_us": 63393000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/34fa9bc578ef47ab11c03d58ee20bbede25ab0ed376d3f9476a13a6281ed5dfc.jpg",
+      "sha256": "34fa9bc578ef47ab11c03d58ee20bbede25ab0ed376d3f9476a13a6281ed5dfc",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault007_x264.mp4_0/937a6e7fd7c95151cfd4730cc972a90fac3d3bbca5314740e65ffcbe6970f428.jpg",
+    "sha256": "937a6e7fd7c95151cfd4730cc972a90fac3d3bbca5314740e65ffcbe6970f428",
+    "window": 4,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    80,
+    0,
+    240,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 7,
+  "attempts": 7,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 13
+ },
+ "budget_refusals": 0
+}

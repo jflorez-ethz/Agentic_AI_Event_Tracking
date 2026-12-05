@@ -1,0 +1,145 @@
+{
+ "id": "ABODA|video10.avi|0",
+ "incidents": [],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": [
+   {
+    "kind": "object_hint",
+    "cells": [
+     4,
+     5,
+     8,
+     9
+    ],
+    "t_us": 57881000,
+    "key": "ABODA_video10.avi_0|eval|40000000|v3",
+    "window": 4,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A black bag is placed on a table and left unattended as the person walks away.",
+    "summary": "A person places a bag on a desk and leaves it unattended in the classroom.",
+    "sent_us": 50000000,
+    "response_us": 57881000,
+    "board": {
+     "path": "data/boards/ABODA_video10.avi_0/44efa2046fc0b081dbbdce5a751eb89e78f3d69df007269908f0abb6ccbf0e7b.jpg",
+     "sha256": "44efa2046fc0b081dbbdce5a751eb89e78f3d69df007269908f0abb6ccbf0e7b",
+     "window": 4,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [],
+    "t_us": 57881000,
+    "key": "ABODA_video10.avi_0|eval|40000000|v3",
+    "window": 4,
+    "verdict": "OBJECT_LEFT",
+    "region": "V",
+    "reason": "A black bag remains unattended on a desk in the classroom.",
+    "summary": "A person places a bag on a desk and leaves it unattended in the classroom.",
+    "sent_us": 50000000,
+    "response_us": 57881000,
+    "board": {
+     "path": "data/boards/ABODA_video10.avi_0/44efa2046fc0b081dbbdce5a751eb89e78f3d69df007269908f0abb6ccbf0e7b.jpg",
+     "sha256": "44efa2046fc0b081dbbdce5a751eb89e78f3d69df007269908f0abb6ccbf0e7b",
+     "window": 4,
+     "zoom": null
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     8,
+     9,
+     4,
+     5
+    ],
+    "t_us": 62585000,
+    "key": "ABODA_video10.avi_0|eval|50000000|v3",
+    "window": 5,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A black bag is left unattended on a desk across all three timestamps with no person nearby.",
+    "summary": "A black bag remains unattended on a desk in an empty classroom throughout the sequence.",
+    "sent_us": 60000000,
+    "response_us": 62585000,
+    "board": {
+     "path": "data/boards/ABODA_video10.avi_0/21930f22885438e3a9a8fe3d220ba8aa69e55f1a02d68d5f896b75f18495c7c7.jpg",
+     "sha256": "21930f22885438e3a9a8fe3d220ba8aa69e55f1a02d68d5f896b75f18495c7c7",
+     "window": 5,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     12,
+     8,
+     9,
+     13
+    ],
+    "t_us": 72231000,
+    "key": "ABODA_video10.avi_0|eval|60000000|v3",
+    "window": 6,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A black bag sits unattended on top of a classroom desk across all three timeframes.",
+    "summary": "A black bag is left unattended on a desk in an empty classroom across all time points.",
+    "sent_us": 70000000,
+    "response_us": 72231000,
+    "board": {
+     "path": "data/boards/ABODA_video10.avi_0/249140ccdd6da5b8bd4786b2d983d43519e1edea325fd11bf67a7c62ca50cf28.jpg",
+     "sha256": "249140ccdd6da5b8bd4786b2d983d43519e1edea325fd11bf67a7c62ca50cf28",
+     "window": 6,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [],
+    "t_us": 72231000,
+    "key": "ABODA_video10.avi_0|eval|60000000|v3",
+    "window": 6,
+    "verdict": "OBJECT_LEFT",
+    "region": "V",
+    "reason": "An unattended black bag remains left on a table in the empty classroom.",
+    "summary": "A black bag is left unattended on a desk in an empty classroom across all time points.",
+    "sent_us": 70000000,
+    "response_us": 72231000,
+    "board": {
+     "path": "data/boards/ABODA_video10.avi_0/249140ccdd6da5b8bd4786b2d983d43519e1edea325fd11bf67a7c62ca50cf28.jpg",
+     "sha256": "249140ccdd6da5b8bd4786b2d983d43519e1edea325fd11bf67a7c62ca50cf28",
+     "window": 6,
+     "zoom": null
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   }
+  ]
+ },
+ "log": {
+  "calls": 6,
+  "attempts": 6,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 5
+ },
+ "budget_refusals": 0
+}

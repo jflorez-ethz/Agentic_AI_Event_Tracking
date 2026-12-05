@@ -1,0 +1,2423 @@
+{
+ "plan": "r2_still_plan.json",
+ "variants": [
+  {
+   "variant": {
+    "memory_s": 60,
+    "cell_threshold": 0.004,
+    "dwell_s": 15
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "person_recall": 1.0,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "object_recall": null,
+    "recall_all": 1.0,
+    "incidents_per_h": 5.0,
+    "unexplained_per_h": 3.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 168,
+    "person_recall": 0.8317,
+    "objects_eligible": 91,
+    "objects_hit": 75,
+    "object_recall": 0.8242,
+    "recall_all": 0.8294,
+    "incidents_per_h": 16.99,
+    "unexplained_per_h": 3.0
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 170,
+    "person_recall": 0.8333,
+    "objects_eligible": 91,
+    "objects_hit": 75,
+    "object_recall": 0.8242,
+    "recall_all": 0.8305,
+    "incidents_per_h": 11.0,
+    "unexplained_per_h": 3.0
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 6,
+     "incidents": 1,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G509",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 2,
+     "incidents": 2,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 130000000,
+       "cells": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        15
+       ],
+       "first_window": 13
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G505",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 2,
+     "incidents": 2,
+     "unexplained": 2,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 240000000,
+       "cells": [
+        0,
+        2
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G505-0002",
+       "opened_us": 350000000,
+       "cells": [
+        0
+       ],
+       "first_window": 35
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G299",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 136,
+     "objects_put_down": 135,
+     "objects_no_box": 0,
+     "objects_eligible": 83,
+     "objects_picked_up_within_30_s": 52,
+     "objects_hit": 70,
+     "candidates": 33,
+     "incidents": 6,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G341",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 24,
+     "objects_put_down": 10,
+     "objects_no_box": 0,
+     "objects_eligible": 8,
+     "objects_picked_up_within_30_s": 2,
+     "objects_hit": 5,
+     "candidates": 34,
+     "incidents": 6,
+     "unexplained": 2,
+     "unexplained_ids": [
+      {
+       "id": "G341-0001",
+       "opened_us": 20000000,
+       "cells": [
+        1
+       ],
+       "first_window": 2
+      },
+      {
+       "id": "G341-0006",
+       "opened_us": 1190000000,
+       "cells": [
+        9
+       ],
+       "first_window": 119
+      }
+     ],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G423",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 8,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 13,
+     "incidents": 5,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G423-0004",
+       "opened_us": 900000000,
+       "cells": [
+        10
+       ],
+       "first_window": 90
+      }
+     ],
+     "stratum": "busy"
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 60,
+    "cell_threshold": 0.004,
+    "dwell_s": 30
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "person_recall": 1.0,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "object_recall": null,
+    "recall_all": 1.0,
+    "incidents_per_h": 5.0,
+    "unexplained_per_h": 4.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 131,
+    "person_recall": 0.6485,
+    "objects_eligible": 91,
+    "objects_hit": 69,
+    "object_recall": 0.7582,
+    "recall_all": 0.6826,
+    "incidents_per_h": 19.99,
+    "unexplained_per_h": 2.0
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 133,
+    "person_recall": 0.652,
+    "objects_eligible": 91,
+    "objects_hit": 69,
+    "object_recall": 0.7582,
+    "recall_all": 0.6847,
+    "incidents_per_h": 12.5,
+    "unexplained_per_h": 3.0
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 5,
+     "incidents": 1,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G509",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 2,
+     "incidents": 2,
+     "unexplained": 2,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 150000000,
+       "cells": [
+        5,
+        7,
+        9,
+        11,
+        12,
+        13,
+        15
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0002",
+       "opened_us": 350000000,
+       "cells": [
+        7,
+        11,
+        15
+       ],
+       "first_window": 35
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G505",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 2,
+     "incidents": 2,
+     "unexplained": 2,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 260000000,
+       "cells": [
+        0,
+        2
+       ],
+       "first_window": 26
+      },
+      {
+       "id": "G505-0002",
+       "opened_us": 370000000,
+       "cells": [
+        0
+       ],
+       "first_window": 37
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G299",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 100,
+     "objects_put_down": 135,
+     "objects_no_box": 0,
+     "objects_eligible": 83,
+     "objects_picked_up_within_30_s": 52,
+     "objects_hit": 63,
+     "candidates": 22,
+     "incidents": 9,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G341",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 24,
+     "objects_put_down": 10,
+     "objects_no_box": 0,
+     "objects_eligible": 8,
+     "objects_picked_up_within_30_s": 2,
+     "objects_hit": 6,
+     "candidates": 20,
+     "incidents": 7,
+     "unexplained": 2,
+     "unexplained_ids": [
+      {
+       "id": "G341-0001",
+       "opened_us": 180000000,
+       "cells": [
+        15
+       ],
+       "first_window": 18
+      },
+      {
+       "id": "G341-0006",
+       "opened_us": 990000000,
+       "cells": [
+        5
+       ],
+       "first_window": 99
+      }
+     ],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G423",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 7,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 7,
+     "incidents": 4,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 60,
+    "cell_threshold": 0.016,
+    "dwell_s": 15
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "person_recall": 1.0,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "object_recall": null,
+    "recall_all": 1.0,
+    "incidents_per_h": 4.0,
+    "unexplained_per_h": 3.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 148,
+    "person_recall": 0.7327,
+    "objects_eligible": 91,
+    "objects_hit": 76,
+    "object_recall": 0.8352,
+    "recall_all": 0.7645,
+    "incidents_per_h": 17.99,
+    "unexplained_per_h": 2.0
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 150,
+    "person_recall": 0.7353,
+    "objects_eligible": 91,
+    "objects_hit": 76,
+    "object_recall": 0.8352,
+    "recall_all": 0.7661,
+    "incidents_per_h": 11.0,
+    "unexplained_per_h": 2.5
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 4,
+     "incidents": 1,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G509",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 3,
+     "incidents": 2,
+     "unexplained": 2,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 130000000,
+       "cells": [
+        5,
+        8,
+        9,
+        11,
+        12,
+        13,
+        15
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G509-0002",
+       "opened_us": 330000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 33
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G505",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 1,
+     "incidents": 1,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 240000000,
+       "cells": [
+        0,
+        2
+       ],
+       "first_window": 24
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G299",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 129,
+     "objects_put_down": 135,
+     "objects_no_box": 0,
+     "objects_eligible": 83,
+     "objects_picked_up_within_30_s": 52,
+     "objects_hit": 71,
+     "candidates": 28,
+     "incidents": 8,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G341",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 11,
+     "objects_put_down": 10,
+     "objects_no_box": 0,
+     "objects_eligible": 8,
+     "objects_picked_up_within_30_s": 2,
+     "objects_hit": 5,
+     "candidates": 25,
+     "incidents": 6,
+     "unexplained": 2,
+     "unexplained_ids": [
+      {
+       "id": "G341-0004",
+       "opened_us": 630000000,
+       "cells": [
+        1
+       ],
+       "first_window": 63
+      },
+      {
+       "id": "G341-0006",
+       "opened_us": 820000000,
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        12
+       ],
+       "first_window": 82
+      }
+     ],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G423",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 8,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 8,
+     "incidents": 4,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 60,
+    "cell_threshold": 0.016,
+    "dwell_s": 30
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 0,
+    "person_recall": 0.0,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "object_recall": null,
+    "recall_all": 0.0,
+    "incidents_per_h": 4.0,
+    "unexplained_per_h": 3.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 105,
+    "person_recall": 0.5198,
+    "objects_eligible": 91,
+    "objects_hit": 66,
+    "object_recall": 0.7253,
+    "recall_all": 0.5836,
+    "incidents_per_h": 15.99,
+    "unexplained_per_h": 1.0
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 105,
+    "person_recall": 0.5147,
+    "objects_eligible": 91,
+    "objects_hit": 66,
+    "object_recall": 0.7253,
+    "recall_all": 0.5797,
+    "incidents_per_h": 10.0,
+    "unexplained_per_h": 2.0
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 3,
+     "incidents": 1,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G509",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 2,
+     "incidents": 2,
+     "unexplained": 2,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 150000000,
+       "cells": [
+        5,
+        9,
+        11,
+        12,
+        13,
+        15
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0002",
+       "opened_us": 350000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 35
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G505",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 1,
+     "incidents": 1,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 260000000,
+       "cells": [
+        0,
+        2
+       ],
+       "first_window": 26
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G299",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 90,
+     "objects_put_down": 135,
+     "objects_no_box": 0,
+     "objects_eligible": 83,
+     "objects_picked_up_within_30_s": 52,
+     "objects_hit": 62,
+     "candidates": 15,
+     "incidents": 9,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G341",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 9,
+     "objects_put_down": 10,
+     "objects_no_box": 0,
+     "objects_eligible": 8,
+     "objects_picked_up_within_30_s": 2,
+     "objects_hit": 4,
+     "candidates": 8,
+     "incidents": 4,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G341-0004",
+       "opened_us": 830000000,
+       "cells": [
+        0,
+        1,
+        2,
+        5
+       ],
+       "first_window": 83
+      }
+     ],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G423",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 6,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 5,
+     "incidents": 3,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 120,
+    "cell_threshold": 0.004,
+    "dwell_s": 15
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "person_recall": 1.0,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "object_recall": null,
+    "recall_all": 1.0,
+    "incidents_per_h": 5.0,
+    "unexplained_per_h": 4.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 93,
+    "person_recall": 0.4604,
+    "objects_eligible": 91,
+    "objects_hit": 35,
+    "object_recall": 0.3846,
+    "recall_all": 0.4369,
+    "incidents_per_h": 14.99,
+    "unexplained_per_h": 2.0
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 95,
+    "person_recall": 0.4657,
+    "objects_eligible": 91,
+    "objects_hit": 35,
+    "object_recall": 0.3846,
+    "recall_all": 0.4407,
+    "incidents_per_h": 10.0,
+    "unexplained_per_h": 3.0
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 16,
+     "incidents": 1,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G509",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 12,
+     "incidents": 2,
+     "unexplained": 2,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 100000000,
+       "cells": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+       ],
+       "first_window": 10
+      },
+      {
+       "id": "G509-0002",
+       "opened_us": 550000000,
+       "cells": [
+        3
+       ],
+       "first_window": 55
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G505",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 13,
+     "incidents": 2,
+     "unexplained": 2,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 150000000,
+       "cells": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        14,
+        15
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G505-0002",
+       "opened_us": 530000000,
+       "cells": [
+        0,
+        2
+       ],
+       "first_window": 53
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G299",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 60,
+     "objects_put_down": 135,
+     "objects_no_box": 0,
+     "objects_eligible": 83,
+     "objects_picked_up_within_30_s": 52,
+     "objects_hit": 30,
+     "candidates": 20,
+     "incidents": 6,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G341",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 21,
+     "objects_put_down": 10,
+     "objects_no_box": 0,
+     "objects_eligible": 8,
+     "objects_picked_up_within_30_s": 2,
+     "objects_hit": 5,
+     "candidates": 36,
+     "incidents": 3,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G341-0001",
+       "opened_us": 20000000,
+       "cells": [
+        1
+       ],
+       "first_window": 2
+      }
+     ],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G423",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 12,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 22,
+     "incidents": 6,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G423-0003",
+       "opened_us": 900000000,
+       "cells": [
+        10
+       ],
+       "first_window": 90
+      }
+     ],
+     "stratum": "busy"
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 120,
+    "cell_threshold": 0.004,
+    "dwell_s": 30
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "person_recall": 1.0,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "object_recall": null,
+    "recall_all": 1.0,
+    "incidents_per_h": 5.0,
+    "unexplained_per_h": 3.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 72,
+    "person_recall": 0.3564,
+    "objects_eligible": 91,
+    "objects_hit": 30,
+    "object_recall": 0.3297,
+    "recall_all": 0.3481,
+    "incidents_per_h": 15.99,
+    "unexplained_per_h": 1.0
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 74,
+    "person_recall": 0.3627,
+    "objects_eligible": 91,
+    "objects_hit": 30,
+    "object_recall": 0.3297,
+    "recall_all": 0.3525,
+    "incidents_per_h": 10.5,
+    "unexplained_per_h": 2.0
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 13,
+     "incidents": 1,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G509",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 10,
+     "incidents": 1,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 120000000,
+       "cells": [
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+       ],
+       "first_window": 12
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G505",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 10,
+     "incidents": 3,
+     "unexplained": 2,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 170000000,
+       "cells": [
+        9,
+        10,
+        14,
+        15
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G505-0002",
+       "opened_us": 190000000,
+       "cells": [
+        0,
+        5,
+        11
+       ],
+       "first_window": 19
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G299",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 49,
+     "objects_put_down": 135,
+     "objects_no_box": 0,
+     "objects_eligible": 83,
+     "objects_picked_up_within_30_s": 52,
+     "objects_hit": 25,
+     "candidates": 15,
+     "incidents": 5,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G341",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 14,
+     "objects_put_down": 10,
+     "objects_no_box": 0,
+     "objects_eligible": 8,
+     "objects_picked_up_within_30_s": 2,
+     "objects_hit": 5,
+     "candidates": 21,
+     "incidents": 6,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G341-0004",
+       "opened_us": 690000000,
+       "cells": [
+        4
+       ],
+       "first_window": 69
+      }
+     ],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G423",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 9,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 12,
+     "incidents": 5,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 120,
+    "cell_threshold": 0.016,
+    "dwell_s": 15
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "person_recall": 1.0,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "object_recall": null,
+    "recall_all": 1.0,
+    "incidents_per_h": 3.0,
+    "unexplained_per_h": 1.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 142,
+    "person_recall": 0.703,
+    "objects_eligible": 91,
+    "objects_hit": 65,
+    "object_recall": 0.7143,
+    "recall_all": 0.7065,
+    "incidents_per_h": 13.99,
+    "unexplained_per_h": 0.0
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 144,
+    "person_recall": 0.7059,
+    "objects_eligible": 91,
+    "objects_hit": 65,
+    "object_recall": 0.7143,
+    "recall_all": 0.7085,
+    "incidents_per_h": 8.5,
+    "unexplained_per_h": 0.5
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 10,
+     "incidents": 1,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G509",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 10,
+     "incidents": 1,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 110000000,
+       "cells": [
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+       ],
+       "first_window": 11
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G505",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 9,
+     "incidents": 1,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G299",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 110,
+     "objects_put_down": 135,
+     "objects_no_box": 0,
+     "objects_eligible": 83,
+     "objects_picked_up_within_30_s": 52,
+     "objects_hit": 60,
+     "candidates": 31,
+     "incidents": 6,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G341",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 23,
+     "objects_put_down": 10,
+     "objects_no_box": 0,
+     "objects_eligible": 8,
+     "objects_picked_up_within_30_s": 2,
+     "objects_hit": 5,
+     "candidates": 31,
+     "incidents": 3,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G423",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 9,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 11,
+     "incidents": 5,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 120,
+    "cell_threshold": 0.016,
+    "dwell_s": 30
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "person_recall": 1.0,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "object_recall": null,
+    "recall_all": 1.0,
+    "incidents_per_h": 3.0,
+    "unexplained_per_h": 2.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 71,
+    "person_recall": 0.3515,
+    "objects_eligible": 91,
+    "objects_hit": 46,
+    "object_recall": 0.5055,
+    "recall_all": 0.3993,
+    "incidents_per_h": 14.99,
+    "unexplained_per_h": 2.0
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 73,
+    "person_recall": 0.3578,
+    "objects_eligible": 91,
+    "objects_hit": 46,
+    "object_recall": 0.5055,
+    "recall_all": 0.4034,
+    "incidents_per_h": 9.0,
+    "unexplained_per_h": 2.0
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 8,
+     "incidents": 1,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G509",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 7,
+     "incidents": 1,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 150000000,
+       "cells": [
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+       ],
+       "first_window": 15
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G505",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 7,
+     "incidents": 1,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 180000000,
+       "cells": [
+        0,
+        2,
+        5,
+        9,
+        10,
+        14,
+        15
+       ],
+       "first_window": 18
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G299",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 57,
+     "objects_put_down": 135,
+     "objects_no_box": 0,
+     "objects_eligible": 83,
+     "objects_picked_up_within_30_s": 52,
+     "objects_hit": 42,
+     "candidates": 17,
+     "incidents": 5,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G341",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 7,
+     "objects_put_down": 10,
+     "objects_no_box": 0,
+     "objects_eligible": 8,
+     "objects_picked_up_within_30_s": 2,
+     "objects_hit": 4,
+     "candidates": 11,
+     "incidents": 6,
+     "unexplained": 2,
+     "unexplained_ids": [
+      {
+       "id": "G341-0004",
+       "opened_us": 590000000,
+       "cells": [
+        14
+       ],
+       "first_window": 59
+      },
+      {
+       "id": "G341-0006",
+       "opened_us": 980000000,
+       "cells": [
+        0,
+        1,
+        2,
+        5,
+        9
+       ],
+       "first_window": 98
+      }
+     ],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G423",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 7,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 7,
+     "incidents": 4,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 300,
+    "cell_threshold": 0.004,
+    "dwell_s": 15
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "person_recall": 1.0,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "object_recall": null,
+    "recall_all": 1.0,
+    "incidents_per_h": 9.0,
+    "unexplained_per_h": 7.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 53,
+    "person_recall": 0.2624,
+    "objects_eligible": 91,
+    "objects_hit": 8,
+    "object_recall": 0.0879,
+    "recall_all": 0.2082,
+    "incidents_per_h": 11.99,
+    "unexplained_per_h": 2.0
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 55,
+    "person_recall": 0.2696,
+    "objects_eligible": 91,
+    "objects_hit": 8,
+    "object_recall": 0.0879,
+    "recall_all": 0.2136,
+    "incidents_per_h": 10.5,
+    "unexplained_per_h": 4.5
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 21,
+     "incidents": 1,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G509",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 23,
+     "incidents": 5,
+     "unexplained": 4,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 100000000,
+       "cells": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+       ],
+       "first_window": 10
+      },
+      {
+       "id": "G509-0003",
+       "opened_us": 810000000,
+       "cells": [
+        5
+       ],
+       "first_window": 81
+      },
+      {
+       "id": "G509-0004",
+       "opened_us": 880000000,
+       "cells": [
+        5
+       ],
+       "first_window": 88
+      },
+      {
+       "id": "G509-0005",
+       "opened_us": 890000000,
+       "cells": [
+        14
+       ],
+       "first_window": 89
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G505",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 34,
+     "incidents": 3,
+     "unexplained": 3,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 130000000,
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G505-0002",
+       "opened_us": 880000000,
+       "cells": [
+        3,
+        7,
+        11
+       ],
+       "first_window": 88
+      },
+      {
+       "id": "G505-0003",
+       "opened_us": 910000000,
+       "cells": [
+        0
+       ],
+       "first_window": 91
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G299",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 26,
+     "objects_put_down": 135,
+     "objects_no_box": 0,
+     "objects_eligible": 83,
+     "objects_picked_up_within_30_s": 52,
+     "objects_hit": 5,
+     "candidates": 16,
+     "incidents": 3,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G341",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 14,
+     "objects_put_down": 10,
+     "objects_no_box": 0,
+     "objects_eligible": 8,
+     "objects_picked_up_within_30_s": 2,
+     "objects_hit": 3,
+     "candidates": 11,
+     "incidents": 5,
+     "unexplained": 2,
+     "unexplained_ids": [
+      {
+       "id": "G341-0001",
+       "opened_us": 20000000,
+       "cells": [
+        1
+       ],
+       "first_window": 2
+      },
+      {
+       "id": "G341-0005",
+       "opened_us": 1150000000,
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        12,
+        13
+       ],
+       "first_window": 115
+      }
+     ],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G423",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 13,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 24,
+     "incidents": 4,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 300,
+    "cell_threshold": 0.004,
+    "dwell_s": 30
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "person_recall": 1.0,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "object_recall": null,
+    "recall_all": 1.0,
+    "incidents_per_h": 9.0,
+    "unexplained_per_h": 5.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 28,
+    "person_recall": 0.1386,
+    "objects_eligible": 91,
+    "objects_hit": 5,
+    "object_recall": 0.0549,
+    "recall_all": 0.1126,
+    "incidents_per_h": 12.99,
+    "unexplained_per_h": 1.0
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 30,
+    "person_recall": 0.1471,
+    "objects_eligible": 91,
+    "objects_hit": 5,
+    "object_recall": 0.0549,
+    "recall_all": 0.1186,
+    "incidents_per_h": 11.0,
+    "unexplained_per_h": 3.0
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 18,
+     "incidents": 1,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G509",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 19,
+     "incidents": 5,
+     "unexplained": 3,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 110000000,
+       "cells": [
+        14,
+        15
+       ],
+       "first_window": 11
+      },
+      {
+       "id": "G509-0002",
+       "opened_us": 120000000,
+       "cells": [
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+       ],
+       "first_window": 12
+      },
+      {
+       "id": "G509-0005",
+       "opened_us": 900000000,
+       "cells": [
+        14
+       ],
+       "first_window": 90
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G505",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 32,
+     "incidents": 3,
+     "unexplained": 2,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 150000000,
+       "cells": [
+        9,
+        10,
+        14,
+        15
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G505-0003",
+       "opened_us": 900000000,
+       "cells": [
+        3,
+        7
+       ],
+       "first_window": 90
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G299",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 7,
+     "objects_put_down": 135,
+     "objects_no_box": 0,
+     "objects_eligible": 83,
+     "objects_picked_up_within_30_s": 52,
+     "objects_hit": 3,
+     "candidates": 10,
+     "incidents": 3,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G341",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 8,
+     "objects_put_down": 10,
+     "objects_no_box": 0,
+     "objects_eligible": 8,
+     "objects_picked_up_within_30_s": 2,
+     "objects_hit": 2,
+     "candidates": 4,
+     "incidents": 4,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G341-0004",
+       "opened_us": 1170000000,
+       "cells": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        9,
+        12
+       ],
+       "first_window": 117
+      }
+     ],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G423",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 13,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 13,
+     "incidents": 6,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 300,
+    "cell_threshold": 0.016,
+    "dwell_s": 15
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "person_recall": 1.0,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "object_recall": null,
+    "recall_all": 1.0,
+    "incidents_per_h": 4.0,
+    "unexplained_per_h": 2.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 40,
+    "person_recall": 0.198,
+    "objects_eligible": 91,
+    "objects_hit": 9,
+    "object_recall": 0.0989,
+    "recall_all": 0.1672,
+    "incidents_per_h": 10.99,
+    "unexplained_per_h": 0.0
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 42,
+    "person_recall": 0.2059,
+    "objects_eligible": 91,
+    "objects_hit": 9,
+    "object_recall": 0.0989,
+    "recall_all": 0.1729,
+    "incidents_per_h": 7.5,
+    "unexplained_per_h": 1.0
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 30,
+     "incidents": 1,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G509",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 21,
+     "incidents": 1,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 100000000,
+       "cells": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+       ],
+       "first_window": 10
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G505",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 31,
+     "incidents": 2,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 150000000,
+       "cells": [
+        0,
+        5,
+        9,
+        10,
+        11,
+        14,
+        15
+       ],
+       "first_window": 15
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G299",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 20,
+     "objects_put_down": 135,
+     "objects_no_box": 0,
+     "objects_eligible": 83,
+     "objects_picked_up_within_30_s": 52,
+     "objects_hit": 6,
+     "candidates": 25,
+     "incidents": 4,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G341",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 11,
+     "objects_put_down": 10,
+     "objects_no_box": 0,
+     "objects_eligible": 8,
+     "objects_picked_up_within_30_s": 2,
+     "objects_hit": 3,
+     "candidates": 19,
+     "incidents": 2,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G423",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 9,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 11,
+     "incidents": 5,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 300,
+    "cell_threshold": 0.016,
+    "dwell_s": 30
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "person_recall": 1.0,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "object_recall": null,
+    "recall_all": 1.0,
+    "incidents_per_h": 5.0,
+    "unexplained_per_h": 3.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 26,
+    "person_recall": 0.1287,
+    "objects_eligible": 91,
+    "objects_hit": 7,
+    "object_recall": 0.0769,
+    "recall_all": 0.1126,
+    "incidents_per_h": 10.99,
+    "unexplained_per_h": 0.0
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 28,
+    "person_recall": 0.1373,
+    "objects_eligible": 91,
+    "objects_hit": 7,
+    "object_recall": 0.0769,
+    "recall_all": 0.1186,
+    "incidents_per_h": 8.0,
+    "unexplained_per_h": 1.5
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 35,
+     "incidents": 1,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G509",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 23,
+     "incidents": 2,
+     "unexplained": 2,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 120000000,
+       "cells": [
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+       ],
+       "first_window": 12
+      },
+      {
+       "id": "G509-0002",
+       "opened_us": 370000000,
+       "cells": [
+        0,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+       ],
+       "first_window": 37
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G505",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 24,
+     "incidents": 2,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 160000000,
+       "cells": [
+        0,
+        5,
+        9,
+        10,
+        11,
+        14,
+        15
+       ],
+       "first_window": 16
+      }
+     ],
+     "stratum": "quiet"
+    },
+    {
+     "camera": "G299",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 12,
+     "objects_put_down": 135,
+     "objects_no_box": 0,
+     "objects_eligible": 83,
+     "objects_picked_up_within_30_s": 52,
+     "objects_hit": 4,
+     "candidates": 12,
+     "incidents": 3,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G341",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 7,
+     "objects_put_down": 10,
+     "objects_no_box": 0,
+     "objects_eligible": 8,
+     "objects_picked_up_within_30_s": 2,
+     "objects_hit": 3,
+     "candidates": 10,
+     "incidents": 4,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    },
+    {
+     "camera": "G423",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 7,
+     "objects_put_down": 0,
+     "objects_no_box": 0,
+     "objects_eligible": 0,
+     "objects_picked_up_within_30_s": 0,
+     "objects_hit": 0,
+     "candidates": 7,
+     "incidents": 4,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "stratum": "busy"
+    }
+   ]
+  }
+ ],
+ "chosen": {
+  "memory_s": 60,
+  "cell_threshold": 0.004,
+  "dwell_s": 15
+ },
+ "selection": "admissible",
+ "admissible": 12
+}

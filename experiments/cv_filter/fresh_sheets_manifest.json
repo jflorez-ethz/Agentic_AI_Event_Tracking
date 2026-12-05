@@ -1,0 +1,53 @@
+{
+ "columns": [
+  "id",
+  "chemin",
+  "duree_s",
+  "classe",
+  "debut_s",
+  "fin_s",
+  "t_dernier_proprietaire_s",
+  "notes",
+  "lecteur"
+ ],
+ "order": "random.Random('20261208|sheet|<source>').shuffle",
+ "second_reader": "20 % drawn with random.Random('20261208|second|<source>')",
+ "sheets": {
+  "chad_julian.csv": {
+   "rows": 142,
+   "sha256": "b1258022653d9dfe9643f8a70ffb91a6b0d6c67e41026b4c7b760cf7e4cd3ecf"
+  },
+  "chad_roy_20pc.csv": {
+   "rows": 28,
+   "sha256": "aad050fc9db0c5b85ae419cc72279079905bd7a42d6a53e9a29c1b96a162e6d1"
+  },
+  "ucf_julian.csv": {
+   "rows": 101,
+   "sha256": "29c5b38e4821078abc4f9921b926e36d78ac8e7b85b087a74295d5c5f12d5278"
+  },
+  "ucf_roy_20pc.csv": {
+   "rows": 20,
+   "sha256": "39d9478d4e235aa60aafcb23999f8e5107fe4416c60aeabd69777a100a861094"
+  },
+  "aboda_julian.csv": {
+   "rows": 11,
+   "sha256": "a3dc5b1c1cbf13cb0a3a7ca4d8e0bcd010ca66aa818121dbce205db999cb5e34"
+  },
+  "aboda_roy_20pc.csv": {
+   "rows": 2,
+   "sha256": "da86acd303cfc1fb9ef69f12df16447da19b5bd6073849c0c0407338eb174c7e"
+  },
+  "meva_julian.csv": {
+   "rows": 24,
+   "sha256": "063236a5f89cbc685be3b7e159e747f8c7d210e38a4d7b577354c5396f7cf64d"
+  },
+  "meva_roy_20pc.csv": {
+   "rows": 5,
+   "sha256": "544bb622a9c3b577c55a450af557838ee68da0512f3d75cff8d81d97507260b4"
+  },
+  "filmed_julian.csv": {
+   "rows": 0,
+   "sha256": "e57e93018b782b02facaf8b08be605decebefd6b71dfd946fc4935fd05580e9f"
+  }
+ }
+}

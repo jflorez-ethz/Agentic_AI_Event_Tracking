@@ -1,0 +1,468 @@
+{
+ "id": "CHAD|4_089_1|0",
+ "incidents": [
+  {
+   "id": "CHAD_4_089_1_0-0001",
+   "cls": "person_down",
+   "camera": "CHAD_4_089_1_0",
+   "cells": [
+    6,
+    7,
+    11
+   ],
+   "opened_us": 0,
+   "last_end_us": 20000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [
+      7,
+      6,
+      11
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 15318000,
+      "incident_us": 15318000
+     },
+     "key": "CHAD_4_089_1_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/CHAD_4_089_1_0/76d87b5822ba6f5797396983bcf4b9f036d3cb0585c32485e8ec65795e742717.jpg",
+      "sha256": "76d87b5822ba6f5797396983bcf4b9f036d3cb0585c32485e8ec65795e742717",
+      "window": 0,
+      "zoom": "Z3"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z3",
+       "reason": "A person is lying flat on the pavement in the parking lot behind the blue car."
+      }
+     }
+    },
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      7,
+      6,
+      3
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 22662000,
+      "incident_us": 22662000
+     },
+     "key": "CHAD_4_089_1_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_4_089_1_0/20e607ac3d42ec664f8891997ddfb7b8f59202916b09ad9a04f0b4934c252bf9.jpg",
+      "sha256": "20e607ac3d42ec664f8891997ddfb7b8f59202916b09ad9a04f0b4934c252bf9",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying prone on the asphalt parking lot surface in t1 and t2."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    6,
+    7,
+    11
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 15318000,
+    "incident_us": 15318000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 15318000,
+     "key": "CHAD_4_089_1_0|eval|0|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 22662000,
+     "key": "CHAD_4_089_1_0|eval|10000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_4_089_1_0|eval|0|v3",
+     "window": 0,
+     "verdict": "PERSON_DOWN",
+     "region": "Z3",
+     "reason": "A person is lying flat on the pavement in the parking lot behind the blue car.",
+     "summary": "A person is collapsed on the ground in a parking area near a blue vehicle.",
+     "sent_us": 10000000,
+     "response_us": 15318000,
+     "board": {
+      "path": "data/boards/CHAD_4_089_1_0/76d87b5822ba6f5797396983bcf4b9f036d3cb0585c32485e8ec65795e742717.jpg",
+      "sha256": "76d87b5822ba6f5797396983bcf4b9f036d3cb0585c32485e8ec65795e742717",
+      "window": 0,
+      "zoom": "Z3"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "CHAD_4_089_1_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying prone on the asphalt parking lot surface in t1 and t2.",
+     "summary": "A person is lying on the ground near a parked blue SUV in the parking lot area.",
+     "sent_us": 20000000,
+     "response_us": 22662000,
+     "board": {
+      "path": "data/boards/CHAD_4_089_1_0/20e607ac3d42ec664f8891997ddfb7b8f59202916b09ad9a04f0b4934c252bf9.jpg",
+      "sha256": "20e607ac3d42ec664f8891997ddfb7b8f59202916b09ad9a04f0b4934c252bf9",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_4_089_1_0/76d87b5822ba6f5797396983bcf4b9f036d3cb0585c32485e8ec65795e742717.jpg",
+    "sha256": "76d87b5822ba6f5797396983bcf4b9f036d3cb0585c32485e8ec65795e742717",
+    "window": 0,
+    "zoom": "Z3"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    1280,
+    720
+   ],
+   "anchor_box_px": [
+    640,
+    180,
+    1280,
+    540
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "CHAD_4_089_1_0-0002",
+   "cls": "fight",
+   "camera": "CHAD_4_089_1_0",
+   "cells": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "opened_us": 20000000,
+   "last_end_us": 30000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [
+      3,
+      2,
+      7,
+      6
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 35325000,
+      "incident_us": 35325000
+     },
+     "key": "CHAD_4_089_1_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_4_089_1_0/bae8b27b2c292abc51338b51713cd95a3e538efec35b458daba2c004a1b8df9e.jpg",
+      "sha256": "bae8b27b2c292abc51338b51713cd95a3e538efec35b458daba2c004a1b8df9e",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Multiple individuals are engaged in a physical fight and wrestling on the parking lot pavement."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 30000000,
+    "local_decision_us": 30000000,
+    "sent_us": 30000000,
+    "response_us": 35325000,
+    "incident_us": 35325000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 35325000,
+     "key": "CHAD_4_089_1_0|eval|20000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_4_089_1_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Multiple individuals are engaged in a physical fight and wrestling on the parking lot pavement.",
+     "summary": "A physical fight takes place in the parking lot between multiple individuals at time t1.",
+     "sent_us": 30000000,
+     "response_us": 35325000,
+     "board": {
+      "path": "data/boards/CHAD_4_089_1_0/bae8b27b2c292abc51338b51713cd95a3e538efec35b458daba2c004a1b8df9e.jpg",
+      "sha256": "bae8b27b2c292abc51338b51713cd95a3e538efec35b458daba2c004a1b8df9e",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_4_089_1_0/bae8b27b2c292abc51338b51713cd95a3e538efec35b458daba2c004a1b8df9e.jpg",
+    "sha256": "bae8b27b2c292abc51338b51713cd95a3e538efec35b458daba2c004a1b8df9e",
+    "window": 2,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    1280,
+    720
+   ],
+   "anchor_box_px": [
+    640,
+    0,
+    1280,
+    360
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "CHAD_4_089_1_0-0003",
+   "cls": "fight",
+   "camera": "CHAD_4_089_1_0",
+   "cells": [],
+   "opened_us": 20000000,
+   "last_end_us": 30000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 30000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 30000000,
+      "local_decision_us": 30000000,
+      "sent_us": 30000000,
+      "response_us": 35325000,
+      "incident_us": 35325000
+     },
+     "full_frame": true,
+     "key": "CHAD_4_089_1_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/CHAD_4_089_1_0/bae8b27b2c292abc51338b51713cd95a3e538efec35b458daba2c004a1b8df9e.jpg",
+      "sha256": "bae8b27b2c292abc51338b51713cd95a3e538efec35b458daba2c004a1b8df9e",
+      "window": 2,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical altercation involving multiple individuals on the ground is visible in the parking lot area."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 30000000,
+    "local_decision_us": 30000000,
+    "sent_us": 30000000,
+    "response_us": 35325000,
+    "incident_us": 35325000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 35325000,
+     "key": "CHAD_4_089_1_0|eval|20000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "CHAD_4_089_1_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical altercation involving multiple individuals on the ground is visible in the parking lot area.",
+     "summary": "A physical fight takes place in the parking lot between multiple individuals at time t1.",
+     "sent_us": 30000000,
+     "response_us": 35325000,
+     "board": {
+      "path": "data/boards/CHAD_4_089_1_0/bae8b27b2c292abc51338b51713cd95a3e538efec35b458daba2c004a1b8df9e.jpg",
+      "sha256": "bae8b27b2c292abc51338b51713cd95a3e538efec35b458daba2c004a1b8df9e",
+      "window": 2,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/CHAD_4_089_1_0/bae8b27b2c292abc51338b51713cd95a3e538efec35b458daba2c004a1b8df9e.jpg",
+    "sha256": "bae8b27b2c292abc51338b51713cd95a3e538efec35b458daba2c004a1b8df9e",
+    "window": 2,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    1280,
+    720
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 8,
+  "attempts": 8,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 4
+ },
+ "budget_refusals": 0
+}

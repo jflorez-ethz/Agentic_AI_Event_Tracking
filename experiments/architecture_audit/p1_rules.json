@@ -1,0 +1,81 @@
+{
+  "protocol": "P1: routing by watch-list level and uncertainty, with a per-candidate budget (R1), together with the inspection tool repair (R3). Source: docs/architecture-audit.md, sections 6-7.",
+  "written": "2026-11-26, before any code change for R1/R3 and before any P1 run. Baseline code: main at bbd92a7. Must not be edited after its commit; a correction goes into a new file that names this one.",
+  "arms": {
+    "baseline": {
+      "routing": "legacy",
+      "meaning": "the frozen behaviour of main at bbd92a7: Investigation's delegation, the code priority rule, one budget shared by the whole video, inspection requests that add no frame are refused (no_new_frames), the 'new frames available' hint only for action categories"
+    },
+    "treatment": {
+      "routing": "level_first",
+      "meaning": "R1 + R3, behind the same feature flag",
+      "slot_order": [
+        "level-1 claims (watch-list level 1: object_placed; person_on_floor never reaches the agents)",
+        "level-1 suspicions (insufficient_evidence whose possible_category is level 1)",
+        "level-2 claims (object_removed, person_enters_area, and object_appeared / object_disappeared, which have no level yet and are treated as level 2)",
+        "level-2 suspicions",
+        "routine level-3 items chosen by Investigation, only in slots left over"
+      ],
+      "ties": "earlier cited time first, then observation id",
+      "cap": "max_candidates slots per video (same as baseline). Watch-list items and suspicions beyond the cap are not delegated: claims reach the guard as 'not checked', suspicions as 'unclear', as today.",
+      "routine": "at most 1 Verification decision each (a verdict, no inspection); never take a slot from a watch-list item or a suspicion",
+      "per_candidate_budget": {
+        "inspections": "min(2, max(1, floor(max_inspections / number of watch-list and suspicion slots)))",
+        "agent_calls": "a watch-list or suspicion candidate may not use the calls needed for one decision of each later watch-list or suspicion candidate, plus the Reporting call",
+        "iterations": "max_verification_iterations (same as baseline)"
+      },
+      "suspicion_resolution": "Verification may return 'supported' for a suspicion only under the corroboration rules of its possible_category (new inspection, new source frames, grounded same_event correspondence, transition frames for visual transitions). A supported suspicion becomes an event of its possible_category (logged as refined_from insufficient_evidence). Unsupported or insufficient leaves it a suspicion: it still reaches the guard as 'unclear'.",
+      "tool_repair": "when a 500 ms frame inspection would add no new source frame, the tool tries the same interval on a 500 ms grid offset by 250 ms, inside the same inspection budget, and reports the repair in the tool result; only if that also adds nothing is the request refused",
+      "hint": "'new frames available at 500 ms in the citation' is given for every category",
+      "investigation": "Investigation is still called once, with the same prompt and context as the baseline; code then applies the slot order above to its output. If Investigation fails, watch-list items and suspicions still get their slots.",
+      "unchanged": "code validation of every model output, the never-dismissed rule for level 1, the floor check, archived replay, Reporting"
+    }
+  },
+  "inputs": {
+    "videos": "the 16 KPI videos of experiments/kpi/runs.txt (9) and experiments/kpi/runs_heldout.txt (7)",
+    "first_look": "the archived initial-scan evidence (phase 'initial') of each listed run is replayed unchanged in both arms; no new initial scan",
+    "normalisation": "archived observations use the pre-floor-check vocabulary: category or possible_category person_fell is read as person_on_floor in both arms, so they go to the floor check (live, identical code in both arms), never to the agents",
+    "live_calls": "Investigation, Verification and Reporting decisions, targeted Perception inspections, floor posture probes and System's assessment calls",
+    "models": "gemini-3.6-flash for every role and for Perception, thinking HIGH, as in the KPI runs"
+  },
+  "budget_both_arms": {
+    "max_candidates": 4, "max_inspections": 4, "max_agent_calls": 14, "max_verification_iterations": 4,
+    "max_retrievals": 1, "max_failures": 1, "max_visible_observations": 16, "short_observation_ids": true,
+    "frame_step_ms": 500, "floor_check_max_inspections_per_video": 6
+  },
+  "repeats": 3,
+  "run_order": "for each repeat, the 16 videos in the listed order, the two arms alternating per video (baseline first on even repeats, treatment first on odd ones), at most 3 runs in parallel",
+  "truth": {
+    "events": "experiments/kpi/rules.json (development, derived from the CAVIAR XML) and experiments/kpi/heldout_truth.json (frozen never-seen truth)",
+    "matching": "kpi.py event matching, ±2 s (sensitivity ±1 and ±5 s reported, not used for success)",
+    "disputed": "LeftBag set-down at about 1.5 s and pick-up at about 4.0 s: physically real, not reference events; reported separately, not counted as false"
+  },
+  "metrics": {
+    "recall_to_guard": "per reference event and repeat: reaches the guard (any guard-facing item: supported event, review alert, floor alert)",
+    "suspicions_inspected": "share of suspicions in the agents' input (insufficient_evidence with a watch-list possible_category) that received at least one inspection adding new source frames",
+    "suspicions_resolved": "suspicions that became a supported event of their possible_category, and whether each matches a reference event",
+    "false_seen": "supported watch-list events (including resolved suspicions) matching no reference event, disputed ones excluded",
+    "verification_tokens": "per video, input + output + thinking tokens of Verification calls, from provider usage",
+    "routine_decisions": "Verification decisions spent on person_moved / person_appeared",
+    "refusals": "inspection requests refused before dispatch, per video, and repairs made",
+    "media_calls": "physical media requests per video, against the budget",
+    "cost": "per video, at gemini-3.6-flash launch rates ($0.75 / $3.75 per million input / output+thinking tokens)"
+  },
+  "success": {
+    "S1_no_recall_loss": "every reference event that reaches the guard in all 3 baseline repeats reaches it in all 3 treatment repeats",
+    "S2_suspicions": "at least 50 % of suspicions get at least one new-frame inspection in the treatment, pooled over repeats (baseline expected 0 %)",
+    "S3_false_seen": "treatment false_seen, mean over repeats, is not higher than baseline false 'supported', mean over repeats",
+    "S4_tokens": "treatment Verification tokens per video, mean over videos and repeats, are not higher than baseline",
+    "S5_refusals": "treatment refusals per video drop by at least 70 % against baseline, with no media request beyond the budget",
+    "rule": "R1+R3 is kept only if S1-S5 all hold; a difference smaller than the run-to-run spread of the baseline repeats is reported as no difference"
+  },
+  "confounders": [
+    "Perception's targeted answers vary from call to call: 3 repeats per arm, spread reported",
+    "few suspicions (11 in the archived runs): n reported with every rate",
+    "the floor check runs live in both arms and may differ between repeats; floor alerts count for recall in both arms alike",
+    "provider or model-version drift during the runs: model_version recorded per call; arms alternate per video",
+    "the legacy person_fell vocabulary in archived scans: normalised identically in both arms",
+    "budget exhaustion: identical caps in both arms; exhaustion logged per candidate"
+  ],
+  "scoring": "experiments/architecture_audit/p1_score.py reads only the run folders (analysis.json) and this file; no model call"
+}

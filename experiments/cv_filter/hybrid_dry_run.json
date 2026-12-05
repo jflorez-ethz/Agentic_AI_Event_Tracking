@@ -1,0 +1,271 @@
+{
+ "step": "ARCHITECTURE.md version 1, step 1 (hybrid path), dry run with a fake client",
+ "window_s": [
+  0,
+  1200
+ ],
+ "client": "fake: empty answers, 4 s",
+ "cameras": {
+  "G509": {
+   "zone": "demo (NOT VALIDATED)",
+   "r1_detector": true,
+   "windows": 120,
+   "v3_windows": 21,
+   "expected_v3_windows": 21,
+   "rule_only_windows": 0,
+   "calls": 21,
+   "calls_per_hour": 63,
+   "calls_by_reason": {
+    "V3": 21,
+    "R1": 9
+   },
+   "unique_keys": true,
+   "two_chain_runs_identical": true,
+   "two_replays_identical": true,
+   "restart_asks": 0,
+   "first_replay_asks": 21,
+   "object_pending_pieces": 4,
+   "pieces_not_shown": [],
+   "max_wait_s": 4.0,
+   "degraded_s": 0.0,
+   "not_judged": 0,
+   "incidents": [
+    {
+     "id": "G509-0001",
+     "cls": "intrusion",
+     "anchor": [
+      9,
+      10
+     ],
+     "opened_s": 180.0,
+     "pre_alert_at_s": 190.0,
+     "verification": "not_confirmed",
+     "windows": [
+      18,
+      19
+     ],
+     "notifications": [
+      [
+       "pre_alert",
+       190.0
+      ],
+      [
+       "label",
+       194.0
+      ],
+      [
+       "update",
+       200.0
+      ]
+     ]
+    },
+    {
+     "id": "G509-0002",
+     "cls": "intrusion",
+     "anchor": [
+      9,
+      10
+     ],
+     "opened_s": 310.0,
+     "pre_alert_at_s": 320.0,
+     "verification": "not_confirmed",
+     "windows": [
+      31
+     ],
+     "notifications": [
+      [
+       "pre_alert",
+       320.0
+      ],
+      [
+       "label",
+       324.0
+      ]
+     ]
+    },
+    {
+     "id": "G509-0003",
+     "cls": "intrusion",
+     "anchor": [
+      9,
+      10
+     ],
+     "opened_s": 380.0,
+     "pre_alert_at_s": 390.0,
+     "verification": "not_confirmed",
+     "windows": [
+      38
+     ],
+     "notifications": [
+      [
+       "pre_alert",
+       390.0
+      ],
+      [
+       "label",
+       394.0
+      ]
+     ]
+    },
+    {
+     "id": "G509-0004",
+     "cls": "intrusion",
+     "anchor": [
+      9,
+      10
+     ],
+     "opened_s": 680.0,
+     "pre_alert_at_s": 690.0,
+     "verification": "not_confirmed",
+     "windows": [
+      68,
+      69
+     ],
+     "notifications": [
+      [
+       "pre_alert",
+       690.0
+      ],
+      [
+       "label",
+       694.0
+      ],
+      [
+       "update",
+       700.0
+      ]
+     ]
+    },
+    {
+     "id": "G509-0005",
+     "cls": "intrusion",
+     "anchor": [
+      9,
+      10
+     ],
+     "opened_s": 1050.0,
+     "pre_alert_at_s": 1060.0,
+     "verification": "not_confirmed",
+     "windows": [
+      105,
+      106
+     ],
+     "notifications": [
+      [
+       "pre_alert",
+       1060.0
+      ],
+      [
+       "label",
+       1064.0
+      ],
+      [
+       "update",
+       1070.0
+      ]
+     ]
+    },
+    {
+     "id": "G509-0006",
+     "cls": "intrusion",
+     "anchor": [
+      9,
+      10
+     ],
+     "opened_s": 1190.0,
+     "pre_alert_at_s": 1200.0,
+     "verification": "not_confirmed",
+     "windows": [
+      119
+     ],
+     "notifications": [
+      [
+       "pre_alert",
+       1200.0
+      ],
+      [
+       "label",
+       1204.0
+      ]
+     ]
+    }
+   ],
+   "pre_alert_checks": {
+    "empty": {
+     "pre_alert_at_s": 190.0,
+     "state": "open",
+     "verification": "not_confirmed",
+     "intrusions": 6,
+     "not_judged": 0,
+     "attempts": 21,
+     "pre_alert_before_any_answer": true
+    },
+    "late": {
+     "pre_alert_at_s": 190.0,
+     "state": "open",
+     "verification": null,
+     "intrusions": 6,
+     "not_judged": 21,
+     "attempts": 25,
+     "pre_alert_before_any_answer": true
+    },
+    "invalid": {
+     "pre_alert_at_s": 190.0,
+     "state": "open",
+     "verification": null,
+     "intrusions": 6,
+     "not_judged": 21,
+     "attempts": 30,
+     "pre_alert_before_any_answer": true
+    }
+   },
+   "accepted": true
+  },
+  "G299": {
+   "zone": "committed (none)",
+   "r1_detector": false,
+   "windows": 120,
+   "v3_windows": 112,
+   "expected_v3_windows": 112,
+   "rule_only_windows": 0,
+   "calls": 112,
+   "calls_per_hour": 336,
+   "calls_by_reason": {
+    "V3": 112,
+    "person": 31
+   },
+   "unique_keys": true,
+   "two_chain_runs_identical": true,
+   "two_replays_identical": true,
+   "restart_asks": 0,
+   "first_replay_asks": 112,
+   "object_pending_pieces": 14,
+   "pieces_not_shown": [
+    {
+     "window": 85,
+     "role": "person",
+     "cells": [
+      10,
+      11,
+      15
+     ]
+    },
+    {
+     "window": 110,
+     "role": "person",
+     "cells": [
+      11,
+      14,
+      15
+     ]
+    }
+   ],
+   "max_wait_s": 4.0,
+   "degraded_s": 0.0,
+   "not_judged": 0,
+   "incidents": [],
+   "accepted": true
+  }
+ },
+ "accepted": true
+}

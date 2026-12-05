@@ -1,0 +1,149 @@
+{
+ "id": "MEVA G300|2018-03-11.16-15-04.16-20-04.school.G300.r13.avi",
+ "incidents": [
+  {
+   "id": "MEVA_G300_2018-03-11.16-15-04.16-20-04.school.G300.r13.avi-0001",
+   "cls": "fight",
+   "camera": "MEVA_G300_2018-03-11.16-15-04.16-20-04.school.G300.r13.avi",
+   "cells": [
+    12
+   ],
+   "opened_us": 140000000,
+   "last_end_us": 150000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 14,
+     "rule": "model",
+     "start_us": 140000000,
+     "end_us": 150000000,
+     "cells": [
+      12
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 150000000,
+      "local_decision_us": 150000000,
+      "sent_us": 150000000,
+      "response_us": 151721000,
+      "incident_us": 151721000
+     },
+     "key": "MEVA_G300_2018-03-11.16-15-04.16-20-04.school.G300.r13.avi|eval|140000000|v3",
+     "board": {
+      "path": "data/boards/MEVA_G300_2018-03-11.16-15-04.16-20-04.school.G300.r13.avi/c3a67ad0cb6ecbec7c3b3208595a93bb68bb2ffe323f8b627830ba1759108b56.jpg",
+      "sha256": "c3a67ad0cb6ecbec7c3b3208595a93bb68bb2ffe323f8b627830ba1759108b56",
+      "window": 14,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are engaged in a physical altercation partially obscured by tree branches."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    12
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 150000000,
+    "local_decision_us": 150000000,
+    "sent_us": 150000000,
+    "response_us": 151721000,
+    "incident_us": 151721000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 151721000,
+     "key": "MEVA_G300_2018-03-11.16-15-04.16-20-04.school.G300.r13.avi|eval|140000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "MEVA_G300_2018-03-11.16-15-04.16-20-04.school.G300.r13.avi|eval|140000000|v3",
+     "window": 14,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are engaged in a physical altercation partially obscured by tree branches.",
+     "summary": "Two individuals are involved in a fight behind tree branches near an outdoors area.",
+     "sent_us": 150000000,
+     "response_us": 151721000,
+     "board": {
+      "path": "data/boards/MEVA_G300_2018-03-11.16-15-04.16-20-04.school.G300.r13.avi/c3a67ad0cb6ecbec7c3b3208595a93bb68bb2ffe323f8b627830ba1759108b56.jpg",
+      "sha256": "c3a67ad0cb6ecbec7c3b3208595a93bb68bb2ffe323f8b627830ba1759108b56",
+      "window": 14,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/MEVA_G300_2018-03-11.16-15-04.16-20-04.school.G300.r13.avi/c3a67ad0cb6ecbec7c3b3208595a93bb68bb2ffe323f8b627830ba1759108b56.jpg",
+    "sha256": "c3a67ad0cb6ecbec7c3b3208595a93bb68bb2ffe323f8b627830ba1759108b56",
+    "window": 14,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    1920,
+    1080
+   ],
+   "anchor_box_px": [
+    0,
+    810,
+    480,
+    1080
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 6,
+  "attempts": 6,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 1
+ },
+ "budget_refusals": 0
+}

@@ -1,0 +1,84 @@
+# Site rules of the demo site (real clips). Design: docs/design/2026-12-04-site-rules-design.md.
+#
+# A rule is about a place, a time and records that code can check. It is never about who a person is.
+# A fall, a fight and an unattended object can never be explained by a rule.
+#
+# Test the rules on a recorded run before a run uses them (free, no model call):
+#     python rules_test.py --rules site_rules.real.yaml --run runs/triage/<run> --index site_real/index.json
+# Run with them:
+#     python evaluate.py --detector perception --perception-run perception_runs/dev-01 --site-rules site_rules.real.yaml ...
+#
+# status: draft, active or off. Only a person makes a rule active.
+# then: explain, always_alert, priority or instruction.
+version: 1
+site: Demo site (real clips)
+rules:
+- id: R-001
+  name: 'Hall: people during a booked event'
+  status: active
+  then: explain
+  cameras:
+  - CAM-03
+  areas: []
+  kinds:
+  - after_hours_person
+  - after_hours_activity
+  when: null
+  evidence:
+    roster: true
+    badge: null
+    person_check: null
+  look: null
+  priority: null
+  instruction: null
+  words: People in the Hall during a booked event are expected.
+  source: starter
+- id: R-002
+  name: 'Lobby and waiting area: open to visitors on Sunday afternoon'
+  status: active
+  then: explain
+  cameras: []
+  areas:
+  - Lobby
+  - Waiting area
+  kinds:
+  - after_hours_person
+  - after_hours_activity
+  when:
+    days:
+    - sun
+    from: '13:00'
+    to: '15:00'
+  evidence:
+    roster: false
+    badge: null
+    person_check: null
+  look: null
+  priority: null
+  instruction: null
+  words: The lobby and the waiting area are open to visitors on Sunday from 13:00 to 15:00.
+  source: starter
+- id: R-003
+  name: 'Drop-off loop: the guard arriving by car'
+  status: active
+  then: explain
+  cameras:
+  - CAM-01
+  areas: []
+  kinds:
+  - after_hours_person
+  - after_hours_activity
+  when: null
+  evidence:
+    roster: false
+    badge:
+      doors:
+      - Main gate
+      within_min: 2
+    person_check: null
+  look: Is the moving object a vehicle?
+  priority: null
+  instruction: null
+  words: The weekend guard arrives by car and badges at the main gate.
+  source: starter
+wishes: []

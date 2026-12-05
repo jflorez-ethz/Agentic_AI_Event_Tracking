@@ -1,0 +1,213 @@
+{
+ "protocol": "Six MEVA cameras never used before (ARCHITECTURE.md 15.4), for the general evaluation: never downloaded, never seen by V3, the rules, the boards or Gemini.",
+ "written": "2026-12-02, from the MEVA annotations and bucket listing only, before downloading any video; the draw is fixed by this rule and committed before the general evaluation.",
+ "source": null,
+ "rule": {
+  "population": "contiguous runs of annotated 5-minute clips from one camera on one date (next clip starts within contiguity_gap_s of the previous end), excluding IR cameras and clips without a bucket video",
+  "clips_per_camera": 4,
+  "take": "the first clips_per_camera clips of each run (20 min of continuous footage), never chosen by content",
+  "contiguity_gap_s": 10,
+  "scene_proxy": "annotated_coverage = share of the 20 min covered by at least one annotated activity (union of activity spans). It is computed from annotations only; it is a proxy for how busy a camera is, not a measure of motion",
+  "quiet_max_coverage": 0.1,
+  "busy_min_coverage": 0.5,
+  "middle_band": "runs with coverage in [0.10, 0.50) are not selected: the comparison is quiet vs busy",
+  "cameras_per_stratum": 3,
+  "distinct_cameras": true,
+  "draw": "within each stratum, candidates sorted by (date, camera, start) then shuffled with random.Random(seed); take the first draws with a camera not already chosen",
+  "seed": 20261208,
+  "min_runs_with_object_events": 0,
+  "object_events": "person_puts_down_object or person_picks_up_object annotated in the 20 min",
+  "object_constraint": "if fewer than min_runs_with_object_events chosen runs have object events, the last-drawn busy runs without object events are replaced by the next busy draws (seed + 1) that have them",
+  "distinct_camera_sets": true,
+  "distinct_camera_sets_note": "Amended 2026-11-27, before any download, after the first draw put G299 and G330 (both camera set 3-330, a shared field of view) in the busy stratum: two views of one scene. Camera set from metadata/meva-clip-camera-and-time-table.txt (field 4). A clip missing from the table takes its camera's most frequent set over its other clips; a camera with no entry at all counts as its own set.",
+  "exclude_cameras": [
+   "G299",
+   "G301",
+   "G326",
+   "G339",
+   "G341",
+   "G419",
+   "G421",
+   "G423",
+   "G424",
+   "G505",
+   "G509"
+  ],
+  "exclude_camera_sets": [
+   "3-301",
+   "3-329",
+   "3-330",
+   "3-336",
+   "3-420",
+   "3-421",
+   "3-423",
+   "3-424",
+   "3-505",
+   "3-508",
+   "skip"
+  ],
+  "exclusion_note": "test cameras never share a camera set (field of view) with a development camera"
+ },
+ "rule_note": "the rule of meva_threshold_rules.json (27 November 2026) with a new seed, no object-event constraint (no abandonment is annotated in MEVA, so object events do not make a camera more useful), and every camera and camera set already used (development, test, G339) excluded",
+ "shortlist": [
+  {
+   "camera": "G300",
+   "camera_set": "3-300",
+   "site": "school",
+   "date": "2018-03-11",
+   "start": "16-15-04",
+   "end": "16-35-04",
+   "minutes": 20.0,
+   "annotated_coverage": 0.073,
+   "stratum": "quiet",
+   "top_activities": [
+    [
+     "vehicle_stops",
+     3
+    ],
+    [
+     "person_opens_vehicle_door",
+     2
+    ],
+    [
+     "person_exits_vehicle",
+     2
+    ]
+   ],
+   "annotated_activities": 16,
+   "bytes": 642393554,
+   "clips": [
+    "2018-03-11.16-15-04.16-20-04.school.G300",
+    "2018-03-11.16-20-04.16-25-04.school.G300",
+    "2018-03-11.16-25-04.16-30-04.school.G300",
+    "2018-03-11.16-30-04.16-35-04.school.G300"
+   ],
+   "keys": [
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-15-04.16-20-04.school.G300.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-20-04.16-25-04.school.G300.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-25-04.16-30-04.school.G300.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-30-04.16-35-04.school.G300.r13.avi"
+   ]
+  },
+  {
+   "camera": "G328",
+   "camera_set": "3-328",
+   "site": "school",
+   "date": "2018-03-11",
+   "start": "11-15-00",
+   "end": "11-35-00",
+   "minutes": 20.0,
+   "annotated_coverage": 0.427,
+   "stratum": "middle",
+   "top_activities": [
+    [
+     "person_exits_scene_through_structure",
+     13
+    ],
+    [
+     "person_enters_scene_through_structure",
+     12
+    ],
+    [
+     "person_talks_to_person",
+     11
+    ]
+   ],
+   "annotated_activities": 90,
+   "bytes": 479151962,
+   "clips": [
+    "2018-03-11.11-15-00.11-20-00.school.G328",
+    "2018-03-11.11-20-00.11-25-00.school.G328",
+    "2018-03-11.11-25-00.11-30-00.school.G328",
+    "2018-03-11.11-30-00.11-35-00.school.G328"
+   ],
+   "keys": [
+    "drops-123-r13/2018-03-11/11/2018-03-11.11-15-00.11-20-00.school.G328.r13.avi",
+    "drops-123-r13/2018-03-11/11/2018-03-11.11-20-00.11-25-00.school.G328.r13.avi",
+    "drops-123-r13/2018-03-11/11/2018-03-11.11-25-00.11-30-00.school.G328.r13.avi",
+    "drops-123-r13/2018-03-11/11/2018-03-11.11-30-00.11-35-00.school.G328.r13.avi"
+   ]
+  },
+  {
+   "camera": "G331",
+   "camera_set": "3-331",
+   "site": "bus",
+   "date": "2018-03-11",
+   "start": "16-10-00",
+   "end": "16-30-00",
+   "minutes": 20.0,
+   "annotated_coverage": 0.276,
+   "stratum": "middle",
+   "top_activities": [
+    [
+     "person_texts_on_phone",
+     10
+    ],
+    [
+     "person_talks_to_person",
+     4
+    ],
+    [
+     "person_opens_facility_door",
+     3
+    ]
+   ],
+   "annotated_activities": 27,
+   "bytes": 324773972,
+   "clips": [
+    "2018-03-11.16-10-00.16-15-00.bus.G331",
+    "2018-03-11.16-15-00.16-20-00.bus.G331",
+    "2018-03-11.16-20-00.16-25-00.bus.G331",
+    "2018-03-11.16-25-00.16-30-00.bus.G331"
+   ],
+   "keys": [
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-10-00.16-15-00.bus.G331.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-15-00.16-20-00.bus.G331.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-20-00.16-25-00.bus.G331.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-25-00.16-30-00.bus.G331.r13.avi"
+   ]
+  },
+  {
+   "camera": "G638",
+   "camera_set": "3-638",
+   "site": "school",
+   "date": "2018-03-11",
+   "start": "16-15-00",
+   "end": "16-35-01",
+   "minutes": 20.0,
+   "annotated_coverage": 0.134,
+   "stratum": "middle",
+   "top_activities": [
+    [
+     "person_exits_scene_through_structure",
+     16
+    ],
+    [
+     "person_talks_to_person",
+     9
+    ],
+    [
+     "person_opens_facility_door",
+     4
+    ]
+   ],
+   "annotated_activities": 57,
+   "bytes": 710808456,
+   "clips": [
+    "2018-03-11.16-15-00.16-19-59.school.G638",
+    "2018-03-11.16-20-00.16-25-01.school.G638",
+    "2018-03-11.16-25-02.16-30-01.school.G638",
+    "2018-03-11.16-30-02.16-35-01.school.G638"
+   ],
+   "keys": [
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-15-00.16-19-59.school.G638.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-20-00.16-25-01.school.G638.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-25-02.16-30-01.school.G638.r13.avi",
+    "drops-123-r13/2018-03-11/16/2018-03-11.16-30-02.16-35-01.school.G638.r13.avi"
+   ]
+  }
+ ],
+ "shortlist_total_gb": 2.157,
+ "shortlist_total_minutes": 80.0,
+ "amendment_1": "2026-12-02, before any download: the rule leaves only 1 run (G300) because every other camera shares a camera set with a camera already used, and no run of a never-used camera reaches the busy band (coverage >= 0.5). Amended: every never-used camera (G300, G328, G331, G638; all runs of 4 annotated 5-minute clips, middle band included), one run per camera drawn with random.Random(seed) among that camera's runs sorted by (date, start). No busy camera exists among never-used cameras."
+}

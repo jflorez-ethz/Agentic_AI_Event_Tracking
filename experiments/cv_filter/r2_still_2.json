@@ -1,0 +1,8850 @@
+{
+ "plan": "r2_still_plan_2.json",
+ "light_changes": {
+  "G301@60s": 0,
+  "G301@120s": 0,
+  "G301@300s": 0,
+  "G509@60s": 0,
+  "G509@120s": 0,
+  "G509@300s": 0,
+  "G505@60s": 0,
+  "G505@120s": 0,
+  "G505@300s": 0,
+  "G299@60s": 3,
+  "G299@120s": 3,
+  "G299@300s": 2,
+  "G341@60s": 1,
+  "G341@120s": 1,
+  "G341@300s": 1,
+  "G423@60s": 0,
+  "G423@120s": 0,
+  "G423@300s": 0
+ },
+ "variants": [
+  {
+   "variant": {
+    "memory_s": 60,
+    "cell_threshold": 0.004,
+    "dwell_s": 15
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "sit_downs_eligible": 0,
+    "sit_downs_hit": 0,
+    "recall_all": 1.0,
+    "reported_windows_per_h": 8.0,
+    "all_report_windows_per_h": 10.0,
+    "incidents_per_h": 12.0,
+    "triage_items_per_h": 16.0,
+    "unexplained_per_h": 10.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 127,
+    "objects_eligible": 91,
+    "objects_hit": 35,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 33,
+    "recall_all": 0.5529,
+    "reported_windows_per_h": 104.94,
+    "all_report_windows_per_h": 127.93,
+    "incidents_per_h": 82.95,
+    "triage_items_per_h": 192.89,
+    "unexplained_per_h": 27.98
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 129,
+    "objects_eligible": 91,
+    "objects_hit": 35,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 33,
+    "recall_all": 0.5559,
+    "reported_windows_per_h": 56.48,
+    "all_report_windows_per_h": 68.98,
+    "incidents_per_h": 47.49,
+    "triage_items_per_h": 104.47,
+    "unexplained_per_h": 18.99
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 4,
+     "all_report_windows": 6,
+     "incidents": 2,
+     "max_incident_cells": 3,
+     "triage_items": 6,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G301-0002",
+       "opened_us": 100000000,
+       "cells": [
+        5,
+        9,
+        10
+       ],
+       "first_window": 10
+      }
+     ],
+     "chance": {
+      "truths": 2,
+      "clusters": 2,
+      "real_recall": 1.0,
+      "shifted_recall_mean": 0.0,
+      "shifted_recall_p975": 0.0,
+      "diff": 1.0,
+      "diff_ci95": [
+       1.0,
+       1.0
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": true,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G509",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 2,
+     "all_report_windows": 2,
+     "incidents": 7,
+     "max_incident_cells": 4,
+     "triage_items": 7,
+     "unexplained": 6,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 130000000,
+       "cells": [
+        5
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G509-0002",
+       "opened_us": 130000000,
+       "cells": [
+        6,
+        7
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G509-0003",
+       "opened_us": 130000000,
+       "cells": [
+        8,
+        9,
+        12,
+        13
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G509-0004",
+       "opened_us": 130000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G509-0005",
+       "opened_us": 330000000,
+       "cells": [
+        7
+       ],
+       "first_window": 33
+      },
+      {
+       "id": "G509-0007",
+       "opened_us": 330000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 33
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G505",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 2,
+     "all_report_windows": 2,
+     "incidents": 3,
+     "max_incident_cells": 1,
+     "triage_items": 3,
+     "unexplained": 3,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 240000000,
+       "cells": [
+        0
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G505-0002",
+       "opened_us": 240000000,
+       "cells": [
+        2
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G505-0003",
+       "opened_us": 350000000,
+       "cells": [
+        0
+       ],
+       "first_window": 35
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G299",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 92,
+     "objects_eligible": 83,
+     "objects_hit": 31,
+     "objects_put_down": 135,
+     "sit_downs": 55,
+     "sit_downs_eligible": 38,
+     "sit_downs_hit": 25,
+     "reported_windows": 44,
+     "all_report_windows": 60,
+     "incidents": 36,
+     "max_incident_cells": 4,
+     "triage_items": 97,
+     "unexplained": 10,
+     "unexplained_ids": [
+      {
+       "id": "G299-0004",
+       "opened_us": 30000000,
+       "cells": [
+        11
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G299-0005",
+       "opened_us": 40000000,
+       "cells": [
+        0,
+        1
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G299-0007",
+       "opened_us": 40000000,
+       "cells": [
+        10,
+        14,
+        15
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G299-0008",
+       "opened_us": 40000000,
+       "cells": [
+        12,
+        13
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G299-0010",
+       "opened_us": 360000000,
+       "cells": [
+        0,
+        1,
+        4,
+        5
+       ],
+       "first_window": 36
+      },
+      {
+       "id": "G299-0011",
+       "opened_us": 360000000,
+       "cells": [
+        9
+       ],
+       "first_window": 36
+      },
+      {
+       "id": "G299-0012",
+       "opened_us": 360000000,
+       "cells": [
+        10,
+        11,
+        14,
+        15
+       ],
+       "first_window": 36
+      },
+      {
+       "id": "G299-0021",
+       "opened_us": 800000000,
+       "cells": [
+        8,
+        12
+       ],
+       "first_window": 80
+      },
+      {
+       "id": "G299-0022",
+       "opened_us": 800000000,
+       "cells": [
+        14,
+        15
+       ],
+       "first_window": 80
+      },
+      {
+       "id": "G299-0035",
+       "opened_us": 1150000000,
+       "cells": [
+        2,
+        3
+       ],
+       "first_window": 115
+      }
+     ],
+     "chance": {
+      "truths": 242,
+      "clusters": 220,
+      "real_recall": 0.5083,
+      "shifted_recall_mean": 0.7135,
+      "shifted_recall_p975": 0.8178,
+      "diff": -0.2053,
+      "diff_ci95": [
+       -0.2782,
+       -0.1314
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 38,
+      "clusters": 38,
+      "real_recall": 0.6579,
+      "shifted_recall_mean": 0.4315,
+      "shifted_recall_p975": 0.5513,
+      "diff": 0.2264,
+      "diff_ci95": [
+       0.0704,
+       0.3703
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G341",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 28,
+     "objects_eligible": 8,
+     "objects_hit": 4,
+     "objects_put_down": 10,
+     "sit_downs": 12,
+     "sit_downs_eligible": 9,
+     "sit_downs_hit": 8,
+     "reported_windows": 50,
+     "all_report_windows": 55,
+     "incidents": 40,
+     "max_incident_cells": 4,
+     "triage_items": 83,
+     "unexplained": 17,
+     "unexplained_ids": [
+      {
+       "id": "G341-0003",
+       "opened_us": 20000000,
+       "cells": [
+        9
+       ],
+       "first_window": 2
+      },
+      {
+       "id": "G341-0005",
+       "opened_us": 30000000,
+       "cells": [
+        4
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0006",
+       "opened_us": 30000000,
+       "cells": [
+        8,
+        12
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0007",
+       "opened_us": 30000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0015",
+       "opened_us": 380000000,
+       "cells": [
+        9
+       ],
+       "first_window": 38
+      },
+      {
+       "id": "G341-0016",
+       "opened_us": 390000000,
+       "cells": [
+        4
+       ],
+       "first_window": 39
+      },
+      {
+       "id": "G341-0017",
+       "opened_us": 420000000,
+       "cells": [
+        2
+       ],
+       "first_window": 42
+      },
+      {
+       "id": "G341-0019",
+       "opened_us": 480000000,
+       "cells": [
+        0
+       ],
+       "first_window": 48
+      },
+      {
+       "id": "G341-0020",
+       "opened_us": 480000000,
+       "cells": [
+        8
+       ],
+       "first_window": 48
+      },
+      {
+       "id": "G341-0023",
+       "opened_us": 550000000,
+       "cells": [
+        1
+       ],
+       "first_window": 55
+      },
+      {
+       "id": "G341-0024",
+       "opened_us": 550000000,
+       "cells": [
+        2,
+        3
+       ],
+       "first_window": 55
+      },
+      {
+       "id": "G341-0025",
+       "opened_us": 560000000,
+       "cells": [
+        0
+       ],
+       "first_window": 56
+      },
+      {
+       "id": "G341-0026",
+       "opened_us": 620000000,
+       "cells": [
+        1
+       ],
+       "first_window": 62
+      },
+      {
+       "id": "G341-0030",
+       "opened_us": 820000000,
+       "cells": [
+        1
+       ],
+       "first_window": 82
+      },
+      {
+       "id": "G341-0031",
+       "opened_us": 820000000,
+       "cells": [
+        2,
+        3
+       ],
+       "first_window": 82
+      },
+      {
+       "id": "G341-0035",
+       "opened_us": 910000000,
+       "cells": [
+        3
+       ],
+       "first_window": 91
+      },
+      {
+       "id": "G341-0040",
+       "opened_us": 1190000000,
+       "cells": [
+        9
+       ],
+       "first_window": 119
+      }
+     ],
+     "chance": {
+      "truths": 38,
+      "clusters": 31,
+      "real_recall": 0.8421,
+      "shifted_recall_mean": 0.7289,
+      "shifted_recall_p975": 0.8408,
+      "diff": 0.1132,
+      "diff_ci95": [
+       -0.0248,
+       0.2129
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 9,
+      "clusters": 9,
+      "real_recall": 0.8889,
+      "shifted_recall_mean": 0.6357,
+      "shifted_recall_p975": 0.7778,
+      "diff": 0.2532,
+      "diff_ci95": [
+       0.093,
+       0.3798
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G423",
+     "stratum": "busy",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 7,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 11,
+     "all_report_windows": 13,
+     "incidents": 7,
+     "max_incident_cells": 2,
+     "triage_items": 13,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G423-0006",
+       "opened_us": 900000000,
+       "cells": [
+        10
+       ],
+       "first_window": 90
+      }
+     ],
+     "chance": {
+      "truths": 13,
+      "clusters": 9,
+      "real_recall": 0.5385,
+      "shifted_recall_mean": 0.4132,
+      "shifted_recall_p975": 0.6923,
+      "diff": 0.1252,
+      "diff_ci95": [
+       -0.3385,
+       0.7104
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 60,
+    "cell_threshold": 0.004,
+    "dwell_s": 30
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "sit_downs_eligible": 0,
+    "sit_downs_hit": 0,
+    "recall_all": 1.0,
+    "reported_windows_per_h": 7.0,
+    "all_report_windows_per_h": 9.0,
+    "incidents_per_h": 12.0,
+    "triage_items_per_h": 14.0,
+    "unexplained_per_h": 9.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 119,
+    "objects_eligible": 91,
+    "objects_hit": 35,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 27,
+    "recall_all": 0.5256,
+    "reported_windows_per_h": 67.96,
+    "all_report_windows_per_h": 77.96,
+    "incidents_per_h": 77.96,
+    "triage_items_per_h": 121.93,
+    "unexplained_per_h": 23.99
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 121,
+    "objects_eligible": 91,
+    "objects_hit": 35,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 27,
+    "recall_all": 0.5288,
+    "reported_windows_per_h": 37.49,
+    "all_report_windows_per_h": 43.49,
+    "incidents_per_h": 44.99,
+    "triage_items_per_h": 67.98,
+    "unexplained_per_h": 16.5
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 3,
+     "all_report_windows": 5,
+     "incidents": 3,
+     "max_incident_cells": 2,
+     "triage_items": 5,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "chance": {
+      "truths": 2,
+      "clusters": 2,
+      "real_recall": 1.0,
+      "shifted_recall_mean": 0.0,
+      "shifted_recall_p975": 0.0,
+      "diff": 1.0,
+      "diff_ci95": [
+       1.0,
+       1.0
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": true,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G509",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 2,
+     "all_report_windows": 2,
+     "incidents": 6,
+     "max_incident_cells": 3,
+     "triage_items": 6,
+     "unexplained": 6,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 150000000,
+       "cells": [
+        5
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0002",
+       "opened_us": 150000000,
+       "cells": [
+        7
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0003",
+       "opened_us": 150000000,
+       "cells": [
+        9,
+        12,
+        13
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0004",
+       "opened_us": 150000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0005",
+       "opened_us": 350000000,
+       "cells": [
+        7
+       ],
+       "first_window": 35
+      },
+      {
+       "id": "G509-0006",
+       "opened_us": 350000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 35
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G505",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 2,
+     "all_report_windows": 2,
+     "incidents": 3,
+     "max_incident_cells": 1,
+     "triage_items": 3,
+     "unexplained": 3,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 260000000,
+       "cells": [
+        0
+       ],
+       "first_window": 26
+      },
+      {
+       "id": "G505-0002",
+       "opened_us": 260000000,
+       "cells": [
+        2
+       ],
+       "first_window": 26
+      },
+      {
+       "id": "G505-0003",
+       "opened_us": 370000000,
+       "cells": [
+        0
+       ],
+       "first_window": 37
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G299",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 86,
+     "objects_eligible": 83,
+     "objects_hit": 30,
+     "objects_put_down": 135,
+     "sit_downs": 55,
+     "sit_downs_eligible": 38,
+     "sit_downs_hit": 20,
+     "reported_windows": 33,
+     "all_report_windows": 40,
+     "incidents": 37,
+     "max_incident_cells": 4,
+     "triage_items": 66,
+     "unexplained": 8,
+     "unexplained_ids": [
+      {
+       "id": "G299-0007",
+       "opened_us": 50000000,
+       "cells": [
+        11,
+        14,
+        15
+       ],
+       "first_window": 5
+      },
+      {
+       "id": "G299-0010",
+       "opened_us": 250000000,
+       "cells": [
+        4,
+        5,
+        9
+       ],
+       "first_window": 25
+      },
+      {
+       "id": "G299-0012",
+       "opened_us": 300000000,
+       "cells": [
+        8
+       ],
+       "first_window": 30
+      },
+      {
+       "id": "G299-0014",
+       "opened_us": 370000000,
+       "cells": [
+        0,
+        1,
+        4,
+        5
+       ],
+       "first_window": 37
+      },
+      {
+       "id": "G299-0015",
+       "opened_us": 370000000,
+       "cells": [
+        8,
+        9,
+        12,
+        13
+       ],
+       "first_window": 37
+      },
+      {
+       "id": "G299-0016",
+       "opened_us": 370000000,
+       "cells": [
+        10,
+        11,
+        14,
+        15
+       ],
+       "first_window": 37
+      },
+      {
+       "id": "G299-0035",
+       "opened_us": 1100000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 110
+      },
+      {
+       "id": "G299-0037",
+       "opened_us": 1170000000,
+       "cells": [
+        10,
+        11,
+        14,
+        15
+       ],
+       "first_window": 117
+      }
+     ],
+     "chance": {
+      "truths": 242,
+      "clusters": 220,
+      "real_recall": 0.4793,
+      "shifted_recall_mean": 0.7106,
+      "shifted_recall_p975": 0.838,
+      "diff": -0.2313,
+      "diff_ci95": [
+       -0.3039,
+       -0.1587
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 38,
+      "clusters": 38,
+      "real_recall": 0.5263,
+      "shifted_recall_mean": 0.4259,
+      "shifted_recall_p975": 0.5776,
+      "diff": 0.1004,
+      "diff_ci95": [
+       -0.0526,
+       0.2644
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G341",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 27,
+     "objects_eligible": 8,
+     "objects_hit": 5,
+     "objects_put_down": 10,
+     "sit_downs": 12,
+     "sit_downs_eligible": 9,
+     "sit_downs_hit": 7,
+     "reported_windows": 29,
+     "all_report_windows": 31,
+     "incidents": 36,
+     "max_incident_cells": 3,
+     "triage_items": 49,
+     "unexplained": 15,
+     "unexplained_ids": [
+      {
+       "id": "G341-0001",
+       "opened_us": 30000000,
+       "cells": [
+        0,
+        1
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0002",
+       "opened_us": 30000000,
+       "cells": [
+        2
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0005",
+       "opened_us": 40000000,
+       "cells": [
+        9
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G341-0007",
+       "opened_us": 50000000,
+       "cells": [
+        4,
+        8
+       ],
+       "first_window": 5
+      },
+      {
+       "id": "G341-0008",
+       "opened_us": 70000000,
+       "cells": [
+        11
+       ],
+       "first_window": 7
+      },
+      {
+       "id": "G341-0011",
+       "opened_us": 130000000,
+       "cells": [
+        9
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G341-0012",
+       "opened_us": 160000000,
+       "cells": [
+        0
+       ],
+       "first_window": 16
+      },
+      {
+       "id": "G341-0014",
+       "opened_us": 170000000,
+       "cells": [
+        8
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G341-0020",
+       "opened_us": 440000000,
+       "cells": [
+        2
+       ],
+       "first_window": 44
+      },
+      {
+       "id": "G341-0021",
+       "opened_us": 460000000,
+       "cells": [
+        7
+       ],
+       "first_window": 46
+      },
+      {
+       "id": "G341-0023",
+       "opened_us": 490000000,
+       "cells": [
+        0
+       ],
+       "first_window": 49
+      },
+      {
+       "id": "G341-0029",
+       "opened_us": 830000000,
+       "cells": [
+        1
+       ],
+       "first_window": 83
+      },
+      {
+       "id": "G341-0030",
+       "opened_us": 830000000,
+       "cells": [
+        2,
+        3
+       ],
+       "first_window": 83
+      },
+      {
+       "id": "G341-0033",
+       "opened_us": 910000000,
+       "cells": [
+        1
+       ],
+       "first_window": 91
+      },
+      {
+       "id": "G341-0034",
+       "opened_us": 910000000,
+       "cells": [
+        2,
+        7
+       ],
+       "first_window": 91
+      }
+     ],
+     "chance": {
+      "truths": 38,
+      "clusters": 31,
+      "real_recall": 0.8421,
+      "shifted_recall_mean": 0.661,
+      "shifted_recall_p975": 0.7632,
+      "diff": 0.1812,
+      "diff_ci95": [
+       0.0525,
+       0.2883
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 9,
+      "clusters": 9,
+      "real_recall": 0.7778,
+      "shifted_recall_mean": 0.553,
+      "shifted_recall_p975": 0.7722,
+      "diff": 0.2248,
+      "diff_ci95": [
+       -0.0568,
+       0.4419
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G423",
+     "stratum": "busy",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 6,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 6,
+     "all_report_windows": 7,
+     "incidents": 5,
+     "max_incident_cells": 2,
+     "triage_items": 7,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G423-0002",
+       "opened_us": 470000000,
+       "cells": [
+        5
+       ],
+       "first_window": 47
+      }
+     ],
+     "chance": {
+      "truths": 13,
+      "clusters": 9,
+      "real_recall": 0.4615,
+      "shifted_recall_mean": 0.3363,
+      "shifted_recall_p975": 0.4615,
+      "diff": 0.1252,
+      "diff_ci95": [
+       -0.2481,
+       0.6065
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 60,
+    "cell_threshold": 0.016,
+    "dwell_s": 15
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "sit_downs_eligible": 0,
+    "sit_downs_hit": 0,
+    "recall_all": 1.0,
+    "reported_windows_per_h": 6.0,
+    "all_report_windows_per_h": 8.0,
+    "incidents_per_h": 9.0,
+    "triage_items_per_h": 11.0,
+    "unexplained_per_h": 8.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 123,
+    "objects_eligible": 91,
+    "objects_hit": 30,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 25,
+    "recall_all": 0.5222,
+    "reported_windows_per_h": 83.95,
+    "all_report_windows_per_h": 99.94,
+    "incidents_per_h": 75.96,
+    "triage_items_per_h": 153.91,
+    "unexplained_per_h": 24.99
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 125,
+    "objects_eligible": 91,
+    "objects_hit": 30,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 25,
+    "recall_all": 0.5254,
+    "reported_windows_per_h": 44.99,
+    "all_report_windows_per_h": 53.99,
+    "incidents_per_h": 42.49,
+    "triage_items_per_h": 82.48,
+    "unexplained_per_h": 16.5
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 2,
+     "all_report_windows": 4,
+     "incidents": 2,
+     "max_incident_cells": 2,
+     "triage_items": 4,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G301-0002",
+       "opened_us": 100000000,
+       "cells": [
+        5,
+        10
+       ],
+       "first_window": 10
+      }
+     ],
+     "chance": {
+      "truths": 2,
+      "clusters": 2,
+      "real_recall": 1.0,
+      "shifted_recall_mean": 0.0,
+      "shifted_recall_p975": 0.0,
+      "diff": 1.0,
+      "diff_ci95": [
+       1.0,
+       1.0
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": true,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G509",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 3,
+     "all_report_windows": 3,
+     "incidents": 5,
+     "max_incident_cells": 4,
+     "triage_items": 5,
+     "unexplained": 5,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 130000000,
+       "cells": [
+        5
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G509-0002",
+       "opened_us": 130000000,
+       "cells": [
+        8,
+        9,
+        12,
+        13
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G509-0003",
+       "opened_us": 130000000,
+       "cells": [
+        11
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G509-0004",
+       "opened_us": 140000000,
+       "cells": [
+        15
+       ],
+       "first_window": 14
+      },
+      {
+       "id": "G509-0005",
+       "opened_us": 330000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 33
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G505",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 1,
+     "all_report_windows": 1,
+     "incidents": 2,
+     "max_incident_cells": 1,
+     "triage_items": 2,
+     "unexplained": 2,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 240000000,
+       "cells": [
+        0
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G505-0002",
+       "opened_us": 240000000,
+       "cells": [
+        2
+       ],
+       "first_window": 24
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G299",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 102,
+     "objects_eligible": 83,
+     "objects_hit": 25,
+     "objects_put_down": 135,
+     "sit_downs": 55,
+     "sit_downs_eligible": 38,
+     "sit_downs_hit": 22,
+     "reported_windows": 39,
+     "all_report_windows": 50,
+     "incidents": 38,
+     "max_incident_cells": 4,
+     "triage_items": 81,
+     "unexplained": 9,
+     "unexplained_ids": [
+      {
+       "id": "G299-0006",
+       "opened_us": 40000000,
+       "cells": [
+        10,
+        11,
+        14,
+        15
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G299-0014",
+       "opened_us": 360000000,
+       "cells": [
+        0,
+        1,
+        4,
+        5
+       ],
+       "first_window": 36
+      },
+      {
+       "id": "G299-0015",
+       "opened_us": 360000000,
+       "cells": [
+        9
+       ],
+       "first_window": 36
+      },
+      {
+       "id": "G299-0016",
+       "opened_us": 360000000,
+       "cells": [
+        10,
+        11,
+        14,
+        15
+       ],
+       "first_window": 36
+      },
+      {
+       "id": "G299-0023",
+       "opened_us": 800000000,
+       "cells": [
+        0
+       ],
+       "first_window": 80
+      },
+      {
+       "id": "G299-0024",
+       "opened_us": 800000000,
+       "cells": [
+        8,
+        12
+       ],
+       "first_window": 80
+      },
+      {
+       "id": "G299-0025",
+       "opened_us": 800000000,
+       "cells": [
+        14,
+        15
+       ],
+       "first_window": 80
+      },
+      {
+       "id": "G299-0028",
+       "opened_us": 860000000,
+       "cells": [
+        4
+       ],
+       "first_window": 86
+      },
+      {
+       "id": "G299-0036",
+       "opened_us": 1150000000,
+       "cells": [
+        2,
+        3
+       ],
+       "first_window": 115
+      }
+     ],
+     "chance": {
+      "truths": 242,
+      "clusters": 220,
+      "real_recall": 0.5248,
+      "shifted_recall_mean": 0.6748,
+      "shifted_recall_p975": 0.7686,
+      "diff": -0.15,
+      "diff_ci95": [
+       -0.2206,
+       -0.0832
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 38,
+      "clusters": 38,
+      "real_recall": 0.5789,
+      "shifted_recall_mean": 0.4731,
+      "shifted_recall_p975": 0.6289,
+      "diff": 0.1059,
+      "diff_ci95": [
+       -0.049,
+       0.2558
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G341",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 14,
+     "objects_eligible": 8,
+     "objects_hit": 5,
+     "objects_put_down": 10,
+     "sit_downs": 12,
+     "sit_downs_eligible": 9,
+     "sit_downs_hit": 3,
+     "reported_windows": 38,
+     "all_report_windows": 42,
+     "incidents": 33,
+     "max_incident_cells": 3,
+     "triage_items": 65,
+     "unexplained": 16,
+     "unexplained_ids": [
+      {
+       "id": "G341-0003",
+       "opened_us": 20000000,
+       "cells": [
+        9
+       ],
+       "first_window": 2
+      },
+      {
+       "id": "G341-0004",
+       "opened_us": 30000000,
+       "cells": [
+        4
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0006",
+       "opened_us": 30000000,
+       "cells": [
+        8,
+        12
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0008",
+       "opened_us": 40000000,
+       "cells": [
+        11
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G341-0010",
+       "opened_us": 200000000,
+       "cells": [
+        8
+       ],
+       "first_window": 20
+      },
+      {
+       "id": "G341-0018",
+       "opened_us": 390000000,
+       "cells": [
+        4
+       ],
+       "first_window": 39
+      },
+      {
+       "id": "G341-0019",
+       "opened_us": 480000000,
+       "cells": [
+        0
+       ],
+       "first_window": 48
+      },
+      {
+       "id": "G341-0020",
+       "opened_us": 480000000,
+       "cells": [
+        8
+       ],
+       "first_window": 48
+      },
+      {
+       "id": "G341-0021",
+       "opened_us": 550000000,
+       "cells": [
+        1
+       ],
+       "first_window": 55
+      },
+      {
+       "id": "G341-0022",
+       "opened_us": 550000000,
+       "cells": [
+        2,
+        3
+       ],
+       "first_window": 55
+      },
+      {
+       "id": "G341-0023",
+       "opened_us": 620000000,
+       "cells": [
+        1
+       ],
+       "first_window": 62
+      },
+      {
+       "id": "G341-0024",
+       "opened_us": 630000000,
+       "cells": [
+        2
+       ],
+       "first_window": 63
+      },
+      {
+       "id": "G341-0027",
+       "opened_us": 820000000,
+       "cells": [
+        1
+       ],
+       "first_window": 82
+      },
+      {
+       "id": "G341-0028",
+       "opened_us": 820000000,
+       "cells": [
+        2,
+        3
+       ],
+       "first_window": 82
+      },
+      {
+       "id": "G341-0032",
+       "opened_us": 910000000,
+       "cells": [
+        7
+       ],
+       "first_window": 91
+      },
+      {
+       "id": "G341-0033",
+       "opened_us": 920000000,
+       "cells": [
+        3
+       ],
+       "first_window": 92
+      }
+     ],
+     "chance": {
+      "truths": 38,
+      "clusters": 31,
+      "real_recall": 0.5,
+      "shifted_recall_mean": 0.3274,
+      "shifted_recall_p975": 0.4724,
+      "diff": 0.1726,
+      "diff_ci95": [
+       -0.0609,
+       0.3876
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 9,
+      "clusters": 9,
+      "real_recall": 0.3333,
+      "shifted_recall_mean": 0.2145,
+      "shifted_recall_p975": 0.4389,
+      "diff": 0.1189,
+      "diff_ci95": [
+       -0.2043,
+       0.4807
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G423",
+     "stratum": "busy",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 7,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 7,
+     "all_report_windows": 8,
+     "incidents": 5,
+     "max_incident_cells": 1,
+     "triage_items": 8,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "chance": {
+      "truths": 13,
+      "clusters": 9,
+      "real_recall": 0.5385,
+      "shifted_recall_mean": 0.3202,
+      "shifted_recall_p975": 0.4615,
+      "diff": 0.2182,
+      "diff_ci95": [
+       -0.1454,
+       0.6893
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 60,
+    "cell_threshold": 0.016,
+    "dwell_s": 30
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 0,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "sit_downs_eligible": 0,
+    "sit_downs_hit": 0,
+    "recall_all": 0.0,
+    "reported_windows_per_h": 5.0,
+    "all_report_windows_per_h": 6.0,
+    "incidents_per_h": 8.0,
+    "triage_items_per_h": 9.0,
+    "unexplained_per_h": 6.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 108,
+    "objects_eligible": 91,
+    "objects_hit": 23,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 17,
+    "recall_all": 0.4471,
+    "reported_windows_per_h": 48.97,
+    "all_report_windows_per_h": 55.97,
+    "incidents_per_h": 56.97,
+    "triage_items_per_h": 83.95,
+    "unexplained_per_h": 17.99
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 108,
+    "objects_eligible": 91,
+    "objects_hit": 23,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 17,
+    "recall_all": 0.4441,
+    "reported_windows_per_h": 26.99,
+    "all_report_windows_per_h": 30.99,
+    "incidents_per_h": 32.49,
+    "triage_items_per_h": 46.49,
+    "unexplained_per_h": 12.0
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 2,
+     "all_report_windows": 3,
+     "incidents": 2,
+     "max_incident_cells": 2,
+     "triage_items": 3,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "chance": {
+      "truths": 2,
+      "clusters": 2,
+      "real_recall": 0.0,
+      "shifted_recall_mean": 0.0,
+      "shifted_recall_p975": 0.0,
+      "diff": 0.0,
+      "diff_ci95": [
+       0.0,
+       0.0
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G509",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 2,
+     "all_report_windows": 2,
+     "incidents": 4,
+     "max_incident_cells": 3,
+     "triage_items": 4,
+     "unexplained": 4,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 150000000,
+       "cells": [
+        5
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0002",
+       "opened_us": 150000000,
+       "cells": [
+        9,
+        12,
+        13
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0003",
+       "opened_us": 150000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0004",
+       "opened_us": 350000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 35
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G505",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 1,
+     "all_report_windows": 1,
+     "incidents": 2,
+     "max_incident_cells": 1,
+     "triage_items": 2,
+     "unexplained": 2,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 260000000,
+       "cells": [
+        0
+       ],
+       "first_window": 26
+      },
+      {
+       "id": "G505-0002",
+       "opened_us": 260000000,
+       "cells": [
+        2
+       ],
+       "first_window": 26
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G299",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 90,
+     "objects_eligible": 83,
+     "objects_hit": 19,
+     "objects_put_down": 135,
+     "sit_downs": 55,
+     "sit_downs_eligible": 38,
+     "sit_downs_hit": 15,
+     "reported_windows": 31,
+     "all_report_windows": 36,
+     "incidents": 34,
+     "max_incident_cells": 4,
+     "triage_items": 52,
+     "unexplained": 8,
+     "unexplained_ids": [
+      {
+       "id": "G299-0006",
+       "opened_us": 50000000,
+       "cells": [
+        14,
+        15
+       ],
+       "first_window": 5
+      },
+      {
+       "id": "G299-0007",
+       "opened_us": 60000000,
+       "cells": [
+        0
+       ],
+       "first_window": 6
+      },
+      {
+       "id": "G299-0008",
+       "opened_us": 250000000,
+       "cells": [
+        5,
+        9
+       ],
+       "first_window": 25
+      },
+      {
+       "id": "G299-0010",
+       "opened_us": 370000000,
+       "cells": [
+        0,
+        1,
+        4,
+        5
+       ],
+       "first_window": 37
+      },
+      {
+       "id": "G299-0012",
+       "opened_us": 370000000,
+       "cells": [
+        8,
+        9,
+        12,
+        13
+       ],
+       "first_window": 37
+      },
+      {
+       "id": "G299-0013",
+       "opened_us": 370000000,
+       "cells": [
+        11,
+        14,
+        15
+       ],
+       "first_window": 37
+      },
+      {
+       "id": "G299-0014",
+       "opened_us": 380000000,
+       "cells": [
+        10
+       ],
+       "first_window": 38
+      },
+      {
+       "id": "G299-0033",
+       "opened_us": 1170000000,
+       "cells": [
+        11,
+        14,
+        15
+       ],
+       "first_window": 117
+      }
+     ],
+     "chance": {
+      "truths": 242,
+      "clusters": 220,
+      "real_recall": 0.4504,
+      "shifted_recall_mean": 0.5204,
+      "shifted_recall_p975": 0.7601,
+      "diff": -0.07,
+      "diff_ci95": [
+       -0.1456,
+       -0.0015
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 38,
+      "clusters": 38,
+      "real_recall": 0.3947,
+      "shifted_recall_mean": 0.4058,
+      "shifted_recall_p975": 0.4987,
+      "diff": -0.011,
+      "diff_ci95": [
+       -0.161,
+       0.1554
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G341",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 12,
+     "objects_eligible": 8,
+     "objects_hit": 4,
+     "objects_put_down": 10,
+     "sit_downs": 12,
+     "sit_downs_eligible": 9,
+     "sit_downs_hit": 2,
+     "reported_windows": 14,
+     "all_report_windows": 15,
+     "incidents": 19,
+     "max_incident_cells": 4,
+     "triage_items": 27,
+     "unexplained": 10,
+     "unexplained_ids": [
+      {
+       "id": "G341-0001",
+       "opened_us": 30000000,
+       "cells": [
+        0,
+        1
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0004",
+       "opened_us": 40000000,
+       "cells": [
+        9
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G341-0006",
+       "opened_us": 50000000,
+       "cells": [
+        4,
+        8
+       ],
+       "first_window": 5
+      },
+      {
+       "id": "G341-0009",
+       "opened_us": 130000000,
+       "cells": [
+        9
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G341-0010",
+       "opened_us": 160000000,
+       "cells": [
+        0
+       ],
+       "first_window": 16
+      },
+      {
+       "id": "G341-0012",
+       "opened_us": 250000000,
+       "cells": [
+        4
+       ],
+       "first_window": 25
+      },
+      {
+       "id": "G341-0014",
+       "opened_us": 500000000,
+       "cells": [
+        0
+       ],
+       "first_window": 50
+      },
+      {
+       "id": "G341-0016",
+       "opened_us": 830000000,
+       "cells": [
+        2
+       ],
+       "first_window": 83
+      },
+      {
+       "id": "G341-0017",
+       "opened_us": 840000000,
+       "cells": [
+        3
+       ],
+       "first_window": 84
+      },
+      {
+       "id": "G341-0019",
+       "opened_us": 910000000,
+       "cells": [
+        1,
+        2
+       ],
+       "first_window": 91
+      }
+     ],
+     "chance": {
+      "truths": 38,
+      "clusters": 31,
+      "real_recall": 0.4211,
+      "shifted_recall_mean": 0.2705,
+      "shifted_recall_p975": 0.3934,
+      "diff": 0.1506,
+      "diff_ci95": [
+       -0.0903,
+       0.3574
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 9,
+      "clusters": 9,
+      "real_recall": 0.2222,
+      "shifted_recall_mean": 0.2041,
+      "shifted_recall_p975": 0.4389,
+      "diff": 0.0181,
+      "diff_ci95": [
+       -0.2403,
+       0.3463
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G423",
+     "stratum": "busy",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 6,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 4,
+     "all_report_windows": 5,
+     "incidents": 4,
+     "max_incident_cells": 1,
+     "triage_items": 5,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "chance": {
+      "truths": 13,
+      "clusters": 9,
+      "real_recall": 0.4615,
+      "shifted_recall_mean": 0.2075,
+      "shifted_recall_p975": 0.3846,
+      "diff": 0.254,
+      "diff_ci95": [
+       -0.0233,
+       0.6533
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 120,
+    "cell_threshold": 0.004,
+    "dwell_s": 15
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "sit_downs_eligible": 0,
+    "sit_downs_hit": 0,
+    "recall_all": 1.0,
+    "reported_windows_per_h": 32.0,
+    "all_report_windows_per_h": 44.0,
+    "incidents_per_h": 37.0,
+    "triage_items_per_h": 57.0,
+    "unexplained_per_h": 33.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 104,
+    "objects_eligible": 91,
+    "objects_hit": 37,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 20,
+    "recall_all": 0.4812,
+    "reported_windows_per_h": 100.94,
+    "all_report_windows_per_h": 146.92,
+    "incidents_per_h": 83.95,
+    "triage_items_per_h": 232.87,
+    "unexplained_per_h": 33.98
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 106,
+    "objects_eligible": 91,
+    "objects_hit": 37,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 20,
+    "recall_all": 0.4847,
+    "reported_windows_per_h": 66.48,
+    "all_report_windows_per_h": 95.47,
+    "incidents_per_h": 60.48,
+    "triage_items_per_h": 144.96,
+    "unexplained_per_h": 33.49
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 12,
+     "all_report_windows": 16,
+     "incidents": 9,
+     "max_incident_cells": 2,
+     "triage_items": 18,
+     "unexplained": 7,
+     "unexplained_ids": [
+      {
+       "id": "G301-0003",
+       "opened_us": 100000000,
+       "cells": [
+        5,
+        9
+       ],
+       "first_window": 10
+      },
+      {
+       "id": "G301-0004",
+       "opened_us": 170000000,
+       "cells": [
+        7,
+        10
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G301-0005",
+       "opened_us": 240000000,
+       "cells": [
+        1,
+        2
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G301-0006",
+       "opened_us": 240000000,
+       "cells": [
+        11
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G301-0007",
+       "opened_us": 250000000,
+       "cells": [
+        3
+       ],
+       "first_window": 25
+      },
+      {
+       "id": "G301-0008",
+       "opened_us": 290000000,
+       "cells": [
+        0
+       ],
+       "first_window": 29
+      },
+      {
+       "id": "G301-0009",
+       "opened_us": 370000000,
+       "cells": [
+        0
+       ],
+       "first_window": 37
+      }
+     ],
+     "chance": {
+      "truths": 2,
+      "clusters": 2,
+      "real_recall": 1.0,
+      "shifted_recall_mean": 0.0,
+      "shifted_recall_p975": 0.0,
+      "diff": 1.0,
+      "diff_ci95": [
+       1.0,
+       1.0
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": true,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G509",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 9,
+     "all_report_windows": 15,
+     "incidents": 15,
+     "max_incident_cells": 4,
+     "triage_items": 21,
+     "unexplained": 14,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 100000000,
+       "cells": [
+        14
+       ],
+       "first_window": 10
+      },
+      {
+       "id": "G509-0002",
+       "opened_us": 110000000,
+       "cells": [
+        6,
+        10
+       ],
+       "first_window": 11
+      },
+      {
+       "id": "G509-0003",
+       "opened_us": 130000000,
+       "cells": [
+        5
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G509-0004",
+       "opened_us": 130000000,
+       "cells": [
+        7
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G509-0005",
+       "opened_us": 130000000,
+       "cells": [
+        8,
+        9,
+        12,
+        13
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G509-0006",
+       "opened_us": 130000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G509-0007",
+       "opened_us": 200000000,
+       "cells": [
+        12
+       ],
+       "first_window": 20
+      },
+      {
+       "id": "G509-0008",
+       "opened_us": 220000000,
+       "cells": [
+        6,
+        10
+       ],
+       "first_window": 22
+      },
+      {
+       "id": "G509-0009",
+       "opened_us": 230000000,
+       "cells": [
+        14
+       ],
+       "first_window": 23
+      },
+      {
+       "id": "G509-0010",
+       "opened_us": 320000000,
+       "cells": [
+        15
+       ],
+       "first_window": 32
+      },
+      {
+       "id": "G509-0011",
+       "opened_us": 330000000,
+       "cells": [
+        0,
+        4,
+        5
+       ],
+       "first_window": 33
+      },
+      {
+       "id": "G509-0012",
+       "opened_us": 330000000,
+       "cells": [
+        2,
+        7
+       ],
+       "first_window": 33
+      },
+      {
+       "id": "G509-0014",
+       "opened_us": 330000000,
+       "cells": [
+        11
+       ],
+       "first_window": 33
+      },
+      {
+       "id": "G509-0015",
+       "opened_us": 550000000,
+       "cells": [
+        3
+       ],
+       "first_window": 55
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G505",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 11,
+     "all_report_windows": 13,
+     "incidents": 13,
+     "max_incident_cells": 1,
+     "triage_items": 18,
+     "unexplained": 12,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 150000000,
+       "cells": [
+        15
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G505-0002",
+       "opened_us": 160000000,
+       "cells": [
+        10
+       ],
+       "first_window": 16
+      },
+      {
+       "id": "G505-0003",
+       "opened_us": 170000000,
+       "cells": [
+        9
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G505-0004",
+       "opened_us": 180000000,
+       "cells": [
+        0
+       ],
+       "first_window": 18
+      },
+      {
+       "id": "G505-0005",
+       "opened_us": 180000000,
+       "cells": [
+        14
+       ],
+       "first_window": 18
+      },
+      {
+       "id": "G505-0006",
+       "opened_us": 190000000,
+       "cells": [
+        11
+       ],
+       "first_window": 19
+      },
+      {
+       "id": "G505-0008",
+       "opened_us": 200000000,
+       "cells": [
+        5
+       ],
+       "first_window": 20
+      },
+      {
+       "id": "G505-0009",
+       "opened_us": 210000000,
+       "cells": [
+        7
+       ],
+       "first_window": 21
+      },
+      {
+       "id": "G505-0010",
+       "opened_us": 230000000,
+       "cells": [
+        2
+       ],
+       "first_window": 23
+      },
+      {
+       "id": "G505-0011",
+       "opened_us": 350000000,
+       "cells": [
+        0
+       ],
+       "first_window": 35
+      },
+      {
+       "id": "G505-0012",
+       "opened_us": 530000000,
+       "cells": [
+        0
+       ],
+       "first_window": 53
+      },
+      {
+       "id": "G505-0013",
+       "opened_us": 530000000,
+       "cells": [
+        2
+       ],
+       "first_window": 53
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G299",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 67,
+     "objects_eligible": 83,
+     "objects_hit": 34,
+     "objects_put_down": 135,
+     "sit_downs": 55,
+     "sit_downs_eligible": 38,
+     "sit_downs_hit": 17,
+     "reported_windows": 31,
+     "all_report_windows": 62,
+     "incidents": 34,
+     "max_incident_cells": 4,
+     "triage_items": 110,
+     "unexplained": 12,
+     "unexplained_ids": [
+      {
+       "id": "G299-0004",
+       "opened_us": 30000000,
+       "cells": [
+        11
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G299-0005",
+       "opened_us": 40000000,
+       "cells": [
+        0,
+        1
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G299-0007",
+       "opened_us": 40000000,
+       "cells": [
+        10,
+        14,
+        15
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G299-0008",
+       "opened_us": 40000000,
+       "cells": [
+        12,
+        13
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G299-0010",
+       "opened_us": 170000000,
+       "cells": [
+        10,
+        11,
+        14,
+        15
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G299-0011",
+       "opened_us": 170000000,
+       "cells": [
+        12,
+        13
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G299-0013",
+       "opened_us": 240000000,
+       "cells": [
+        15
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G299-0014",
+       "opened_us": 250000000,
+       "cells": [
+        12
+       ],
+       "first_window": 25
+      },
+      {
+       "id": "G299-0016",
+       "opened_us": 360000000,
+       "cells": [
+        0,
+        1,
+        4,
+        5
+       ],
+       "first_window": 36
+      },
+      {
+       "id": "G299-0017",
+       "opened_us": 360000000,
+       "cells": [
+        10,
+        11,
+        14,
+        15
+       ],
+       "first_window": 36
+      },
+      {
+       "id": "G299-0023",
+       "opened_us": 800000000,
+       "cells": [
+        8,
+        12
+       ],
+       "first_window": 80
+      },
+      {
+       "id": "G299-0033",
+       "opened_us": 1080000000,
+       "cells": [
+        15
+       ],
+       "first_window": 108
+      }
+     ],
+     "chance": {
+      "truths": 242,
+      "clusters": 220,
+      "real_recall": 0.4174,
+      "shifted_recall_mean": 0.5791,
+      "shifted_recall_p975": 0.6895,
+      "diff": -0.1617,
+      "diff_ci95": [
+       -0.2306,
+       -0.0956
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 38,
+      "clusters": 38,
+      "real_recall": 0.4474,
+      "shifted_recall_mean": 0.2834,
+      "shifted_recall_p975": 0.4461,
+      "diff": 0.164,
+      "diff_ci95": [
+       0.0165,
+       0.3219
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G341",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 25,
+     "objects_eligible": 8,
+     "objects_hit": 3,
+     "objects_put_down": 10,
+     "sit_downs": 12,
+     "sit_downs_eligible": 9,
+     "sit_downs_hit": 3,
+     "reported_windows": 51,
+     "all_report_windows": 63,
+     "incidents": 36,
+     "max_incident_cells": 4,
+     "triage_items": 101,
+     "unexplained": 21,
+     "unexplained_ids": [
+      {
+       "id": "G341-0003",
+       "opened_us": 20000000,
+       "cells": [
+        9
+       ],
+       "first_window": 2
+      },
+      {
+       "id": "G341-0005",
+       "opened_us": 30000000,
+       "cells": [
+        4
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0006",
+       "opened_us": 30000000,
+       "cells": [
+        8,
+        12
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0007",
+       "opened_us": 30000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0008",
+       "opened_us": 150000000,
+       "cells": [
+        4
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G341-0010",
+       "opened_us": 160000000,
+       "cells": [
+        8
+       ],
+       "first_window": 16
+      },
+      {
+       "id": "G341-0011",
+       "opened_us": 380000000,
+       "cells": [
+        9
+       ],
+       "first_window": 38
+      },
+      {
+       "id": "G341-0012",
+       "opened_us": 390000000,
+       "cells": [
+        4
+       ],
+       "first_window": 39
+      },
+      {
+       "id": "G341-0014",
+       "opened_us": 620000000,
+       "cells": [
+        1
+       ],
+       "first_window": 62
+      },
+      {
+       "id": "G341-0017",
+       "opened_us": 650000000,
+       "cells": [
+        3
+       ],
+       "first_window": 65
+      },
+      {
+       "id": "G341-0021",
+       "opened_us": 820000000,
+       "cells": [
+        0
+       ],
+       "first_window": 82
+      },
+      {
+       "id": "G341-0022",
+       "opened_us": 820000000,
+       "cells": [
+        3
+       ],
+       "first_window": 82
+      },
+      {
+       "id": "G341-0023",
+       "opened_us": 840000000,
+       "cells": [
+        9
+       ],
+       "first_window": 84
+      },
+      {
+       "id": "G341-0024",
+       "opened_us": 860000000,
+       "cells": [
+        1
+       ],
+       "first_window": 86
+      },
+      {
+       "id": "G341-0025",
+       "opened_us": 870000000,
+       "cells": [
+        2
+       ],
+       "first_window": 87
+      },
+      {
+       "id": "G341-0028",
+       "opened_us": 900000000,
+       "cells": [
+        0
+       ],
+       "first_window": 90
+      },
+      {
+       "id": "G341-0029",
+       "opened_us": 900000000,
+       "cells": [
+        3
+       ],
+       "first_window": 90
+      },
+      {
+       "id": "G341-0031",
+       "opened_us": 960000000,
+       "cells": [
+        1
+       ],
+       "first_window": 96
+      },
+      {
+       "id": "G341-0034",
+       "opened_us": 970000000,
+       "cells": [
+        4,
+        5,
+        9
+       ],
+       "first_window": 97
+      },
+      {
+       "id": "G341-0035",
+       "opened_us": 1100000000,
+       "cells": [
+        2
+       ],
+       "first_window": 110
+      },
+      {
+       "id": "G341-0036",
+       "opened_us": 1180000000,
+       "cells": [
+        9
+       ],
+       "first_window": 118
+      }
+     ],
+     "chance": {
+      "truths": 38,
+      "clusters": 31,
+      "real_recall": 0.7368,
+      "shifted_recall_mean": 0.7356,
+      "shifted_recall_p975": 0.8671,
+      "diff": 0.0012,
+      "diff_ci95": [
+       -0.1536,
+       0.1293
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 9,
+      "clusters": 9,
+      "real_recall": 0.3333,
+      "shifted_recall_mean": 0.6124,
+      "shifted_recall_p975": 0.8889,
+      "diff": -0.2791,
+      "diff_ci95": [
+       -0.6072,
+       0.1137
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G423",
+     "stratum": "busy",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 12,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 19,
+     "all_report_windows": 22,
+     "incidents": 14,
+     "max_incident_cells": 2,
+     "triage_items": 22,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G423-0010",
+       "opened_us": 900000000,
+       "cells": [
+        10
+       ],
+       "first_window": 90
+      }
+     ],
+     "chance": {
+      "truths": 13,
+      "clusters": 9,
+      "real_recall": 0.9231,
+      "shifted_recall_mean": 0.6458,
+      "shifted_recall_p975": 0.8462,
+      "diff": 0.2773,
+      "diff_ci95": [
+       0.0163,
+       0.5624
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 120,
+    "cell_threshold": 0.004,
+    "dwell_s": 30
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "sit_downs_eligible": 0,
+    "sit_downs_hit": 0,
+    "recall_all": 1.0,
+    "reported_windows_per_h": 27.0,
+    "all_report_windows_per_h": 37.0,
+    "incidents_per_h": 34.0,
+    "triage_items_per_h": 50.0,
+    "unexplained_per_h": 29.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 97,
+    "objects_eligible": 91,
+    "objects_hit": 41,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 23,
+    "recall_all": 0.471,
+    "reported_windows_per_h": 71.96,
+    "all_report_windows_per_h": 110.94,
+    "incidents_per_h": 69.96,
+    "triage_items_per_h": 184.9,
+    "unexplained_per_h": 23.99
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 99,
+    "objects_eligible": 91,
+    "objects_hit": 41,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 23,
+    "recall_all": 0.4746,
+    "reported_windows_per_h": 49.49,
+    "all_report_windows_per_h": 73.98,
+    "incidents_per_h": 51.99,
+    "triage_items_per_h": 117.47,
+    "unexplained_per_h": 26.49
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 10,
+     "all_report_windows": 13,
+     "incidents": 10,
+     "max_incident_cells": 2,
+     "triage_items": 17,
+     "unexplained": 7,
+     "unexplained_ids": [
+      {
+       "id": "G301-0004",
+       "opened_us": 230000000,
+       "cells": [
+        7
+       ],
+       "first_window": 23
+      },
+      {
+       "id": "G301-0005",
+       "opened_us": 240000000,
+       "cells": [
+        0,
+        4
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G301-0006",
+       "opened_us": 250000000,
+       "cells": [
+        1
+       ],
+       "first_window": 25
+      },
+      {
+       "id": "G301-0007",
+       "opened_us": 260000000,
+       "cells": [
+        2
+       ],
+       "first_window": 26
+      },
+      {
+       "id": "G301-0008",
+       "opened_us": 260000000,
+       "cells": [
+        11
+       ],
+       "first_window": 26
+      },
+      {
+       "id": "G301-0009",
+       "opened_us": 270000000,
+       "cells": [
+        3
+       ],
+       "first_window": 27
+      },
+      {
+       "id": "G301-0010",
+       "opened_us": 310000000,
+       "cells": [
+        0
+       ],
+       "first_window": 31
+      }
+     ],
+     "chance": {
+      "truths": 2,
+      "clusters": 2,
+      "real_recall": 1.0,
+      "shifted_recall_mean": 0.0,
+      "shifted_recall_p975": 0.0,
+      "diff": 1.0,
+      "diff_ci95": [
+       1.0,
+       1.0
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": true,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G509",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 8,
+     "all_report_windows": 14,
+     "incidents": 14,
+     "max_incident_cells": 4,
+     "triage_items": 20,
+     "unexplained": 13,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 120000000,
+       "cells": [
+        6
+       ],
+       "first_window": 12
+      },
+      {
+       "id": "G509-0002",
+       "opened_us": 120000000,
+       "cells": [
+        14
+       ],
+       "first_window": 12
+      },
+      {
+       "id": "G509-0003",
+       "opened_us": 150000000,
+       "cells": [
+        5
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0004",
+       "opened_us": 150000000,
+       "cells": [
+        7
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0005",
+       "opened_us": 150000000,
+       "cells": [
+        9,
+        12,
+        13
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0006",
+       "opened_us": 150000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0007",
+       "opened_us": 230000000,
+       "cells": [
+        6
+       ],
+       "first_window": 23
+      },
+      {
+       "id": "G509-0008",
+       "opened_us": 240000000,
+       "cells": [
+        10
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G509-0009",
+       "opened_us": 250000000,
+       "cells": [
+        14
+       ],
+       "first_window": 25
+      },
+      {
+       "id": "G509-0010",
+       "opened_us": 330000000,
+       "cells": [
+        15
+       ],
+       "first_window": 33
+      },
+      {
+       "id": "G509-0011",
+       "opened_us": 340000000,
+       "cells": [
+        5
+       ],
+       "first_window": 34
+      },
+      {
+       "id": "G509-0013",
+       "opened_us": 350000000,
+       "cells": [
+        0
+       ],
+       "first_window": 35
+      },
+      {
+       "id": "G509-0014",
+       "opened_us": 350000000,
+       "cells": [
+        7,
+        11
+       ],
+       "first_window": 35
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G505",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 9,
+     "all_report_windows": 10,
+     "incidents": 10,
+     "max_incident_cells": 2,
+     "triage_items": 13,
+     "unexplained": 9,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 170000000,
+       "cells": [
+        15
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G505-0002",
+       "opened_us": 180000000,
+       "cells": [
+        9,
+        10
+       ],
+       "first_window": 18
+      },
+      {
+       "id": "G505-0003",
+       "opened_us": 190000000,
+       "cells": [
+        0
+       ],
+       "first_window": 19
+      },
+      {
+       "id": "G505-0004",
+       "opened_us": 200000000,
+       "cells": [
+        14
+       ],
+       "first_window": 20
+      },
+      {
+       "id": "G505-0005",
+       "opened_us": 210000000,
+       "cells": [
+        5
+       ],
+       "first_window": 21
+      },
+      {
+       "id": "G505-0006",
+       "opened_us": 210000000,
+       "cells": [
+        11
+       ],
+       "first_window": 21
+      },
+      {
+       "id": "G505-0008",
+       "opened_us": 230000000,
+       "cells": [
+        7
+       ],
+       "first_window": 23
+      },
+      {
+       "id": "G505-0009",
+       "opened_us": 250000000,
+       "cells": [
+        2
+       ],
+       "first_window": 25
+      },
+      {
+       "id": "G505-0010",
+       "opened_us": 360000000,
+       "cells": [
+        0
+       ],
+       "first_window": 36
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G299",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 62,
+     "objects_eligible": 83,
+     "objects_hit": 37,
+     "objects_put_down": 135,
+     "sit_downs": 55,
+     "sit_downs_eligible": 38,
+     "sit_downs_hit": 17,
+     "reported_windows": 24,
+     "all_report_windows": 52,
+     "incidents": 24,
+     "max_incident_cells": 4,
+     "triage_items": 101,
+     "unexplained": 5,
+     "unexplained_ids": [
+      {
+       "id": "G299-0007",
+       "opened_us": 50000000,
+       "cells": [
+        11,
+        14,
+        15
+       ],
+       "first_window": 5
+      },
+      {
+       "id": "G299-0008",
+       "opened_us": 310000000,
+       "cells": [
+        8
+       ],
+       "first_window": 31
+      },
+      {
+       "id": "G299-0009",
+       "opened_us": 370000000,
+       "cells": [
+        0,
+        1,
+        4,
+        5
+       ],
+       "first_window": 37
+      },
+      {
+       "id": "G299-0010",
+       "opened_us": 370000000,
+       "cells": [
+        10,
+        11,
+        14,
+        15
+       ],
+       "first_window": 37
+      },
+      {
+       "id": "G299-0024",
+       "opened_us": 1100000000,
+       "cells": [
+        15
+       ],
+       "first_window": 110
+      }
+     ],
+     "chance": {
+      "truths": 242,
+      "clusters": 220,
+      "real_recall": 0.4091,
+      "shifted_recall_mean": 0.5343,
+      "shifted_recall_p975": 0.624,
+      "diff": -0.1252,
+      "diff_ci95": [
+       -0.1954,
+       -0.0562
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 38,
+      "clusters": 38,
+      "real_recall": 0.4474,
+      "shifted_recall_mean": 0.3017,
+      "shifted_recall_p975": 0.4461,
+      "diff": 0.1457,
+      "diff_ci95": [
+       -0.0068,
+       0.2993
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G341",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 28,
+     "objects_eligible": 8,
+     "objects_hit": 4,
+     "objects_put_down": 10,
+     "sit_downs": 12,
+     "sit_downs_eligible": 9,
+     "sit_downs_hit": 6,
+     "reported_windows": 38,
+     "all_report_windows": 47,
+     "incidents": 37,
+     "max_incident_cells": 4,
+     "triage_items": 72,
+     "unexplained": 17,
+     "unexplained_ids": [
+      {
+       "id": "G341-0001",
+       "opened_us": 30000000,
+       "cells": [
+        0,
+        1
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0002",
+       "opened_us": 30000000,
+       "cells": [
+        2
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0005",
+       "opened_us": 40000000,
+       "cells": [
+        9
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G341-0007",
+       "opened_us": 50000000,
+       "cells": [
+        4,
+        8
+       ],
+       "first_window": 5
+      },
+      {
+       "id": "G341-0008",
+       "opened_us": 70000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 7
+      },
+      {
+       "id": "G341-0011",
+       "opened_us": 130000000,
+       "cells": [
+        9
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G341-0013",
+       "opened_us": 170000000,
+       "cells": [
+        8
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G341-0016",
+       "opened_us": 440000000,
+       "cells": [
+        2,
+        3
+       ],
+       "first_window": 44
+      },
+      {
+       "id": "G341-0018",
+       "opened_us": 490000000,
+       "cells": [
+        0
+       ],
+       "first_window": 49
+      },
+      {
+       "id": "G341-0019",
+       "opened_us": 490000000,
+       "cells": [
+        8
+       ],
+       "first_window": 49
+      },
+      {
+       "id": "G341-0021",
+       "opened_us": 520000000,
+       "cells": [
+        4
+       ],
+       "first_window": 52
+      },
+      {
+       "id": "G341-0023",
+       "opened_us": 640000000,
+       "cells": [
+        1
+       ],
+       "first_window": 64
+      },
+      {
+       "id": "G341-0025",
+       "opened_us": 690000000,
+       "cells": [
+        14
+       ],
+       "first_window": 69
+      },
+      {
+       "id": "G341-0028",
+       "opened_us": 830000000,
+       "cells": [
+        1
+       ],
+       "first_window": 83
+      },
+      {
+       "id": "G341-0029",
+       "opened_us": 830000000,
+       "cells": [
+        2,
+        3
+       ],
+       "first_window": 83
+      },
+      {
+       "id": "G341-0033",
+       "opened_us": 910000000,
+       "cells": [
+        1
+       ],
+       "first_window": 91
+      },
+      {
+       "id": "G341-0036",
+       "opened_us": 990000000,
+       "cells": [
+        4,
+        5,
+        9
+       ],
+       "first_window": 99
+      }
+     ],
+     "chance": {
+      "truths": 38,
+      "clusters": 31,
+      "real_recall": 0.8421,
+      "shifted_recall_mean": 0.7344,
+      "shifted_recall_p975": 0.8684,
+      "diff": 0.1077,
+      "diff_ci95": [
+       -0.0171,
+       0.2058
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 9,
+      "clusters": 9,
+      "real_recall": 0.6667,
+      "shifted_recall_mean": 0.6382,
+      "shifted_recall_p975": 0.8889,
+      "diff": 0.0284,
+      "diff_ci95": [
+       -0.3178,
+       0.3463
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G423",
+     "stratum": "busy",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 7,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 10,
+     "all_report_windows": 12,
+     "incidents": 9,
+     "max_incident_cells": 1,
+     "triage_items": 12,
+     "unexplained": 2,
+     "unexplained_ids": [
+      {
+       "id": "G423-0002",
+       "opened_us": 470000000,
+       "cells": [
+        5
+       ],
+       "first_window": 47
+      },
+      {
+       "id": "G423-0007",
+       "opened_us": 1000000000,
+       "cells": [
+        10
+       ],
+       "first_window": 100
+      }
+     ],
+     "chance": {
+      "truths": 13,
+      "clusters": 9,
+      "real_recall": 0.5385,
+      "shifted_recall_mean": 0.449,
+      "shifted_recall_p975": 0.6154,
+      "diff": 0.0894,
+      "diff_ci95": [
+       -0.2778,
+       0.5426
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 120,
+    "cell_threshold": 0.016,
+    "dwell_s": 15
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "sit_downs_eligible": 0,
+    "sit_downs_hit": 0,
+    "recall_all": 1.0,
+    "reported_windows_per_h": 21.0,
+    "all_report_windows_per_h": 30.0,
+    "incidents_per_h": 27.0,
+    "triage_items_per_h": 39.0,
+    "unexplained_per_h": 24.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 137,
+    "objects_eligible": 91,
+    "objects_hit": 44,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 25,
+    "recall_all": 0.6177,
+    "reported_windows_per_h": 92.95,
+    "all_report_windows_per_h": 127.93,
+    "incidents_per_h": 81.95,
+    "triage_items_per_h": 195.89,
+    "unexplained_per_h": 26.99
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 139,
+    "objects_eligible": 91,
+    "objects_hit": 44,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 25,
+    "recall_all": 0.6203,
+    "reported_windows_per_h": 56.98,
+    "all_report_windows_per_h": 78.98,
+    "incidents_per_h": 54.48,
+    "triage_items_per_h": 117.47,
+    "unexplained_per_h": 25.49
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 7,
+     "all_report_windows": 10,
+     "incidents": 6,
+     "max_incident_cells": 2,
+     "triage_items": 11,
+     "unexplained": 5,
+     "unexplained_ids": [
+      {
+       "id": "G301-0002",
+       "opened_us": 100000000,
+       "cells": [
+        5,
+        10
+       ],
+       "first_window": 10
+      },
+      {
+       "id": "G301-0003",
+       "opened_us": 230000000,
+       "cells": [
+        0
+       ],
+       "first_window": 23
+      },
+      {
+       "id": "G301-0004",
+       "opened_us": 230000000,
+       "cells": [
+        7
+       ],
+       "first_window": 23
+      },
+      {
+       "id": "G301-0005",
+       "opened_us": 240000000,
+       "cells": [
+        1,
+        4
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G301-0006",
+       "opened_us": 250000000,
+       "cells": [
+        2
+       ],
+       "first_window": 25
+      }
+     ],
+     "chance": {
+      "truths": 2,
+      "clusters": 2,
+      "real_recall": 1.0,
+      "shifted_recall_mean": 0.0,
+      "shifted_recall_p975": 0.0,
+      "diff": 1.0,
+      "diff_ci95": [
+       1.0,
+       1.0
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": true,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G509",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 8,
+     "all_report_windows": 11,
+     "incidents": 12,
+     "max_incident_cells": 4,
+     "triage_items": 16,
+     "unexplained": 11,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 110000000,
+       "cells": [
+        14
+       ],
+       "first_window": 11
+      },
+      {
+       "id": "G509-0002",
+       "opened_us": 120000000,
+       "cells": [
+        6,
+        10
+       ],
+       "first_window": 12
+      },
+      {
+       "id": "G509-0003",
+       "opened_us": 130000000,
+       "cells": [
+        5
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G509-0004",
+       "opened_us": 130000000,
+       "cells": [
+        9,
+        12,
+        13
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G509-0005",
+       "opened_us": 140000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 14
+      },
+      {
+       "id": "G509-0006",
+       "opened_us": 200000000,
+       "cells": [
+        12
+       ],
+       "first_window": 20
+      },
+      {
+       "id": "G509-0007",
+       "opened_us": 230000000,
+       "cells": [
+        6,
+        10
+       ],
+       "first_window": 23
+      },
+      {
+       "id": "G509-0008",
+       "opened_us": 240000000,
+       "cells": [
+        14
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G509-0009",
+       "opened_us": 330000000,
+       "cells": [
+        0,
+        5
+       ],
+       "first_window": 33
+      },
+      {
+       "id": "G509-0010",
+       "opened_us": 330000000,
+       "cells": [
+        7
+       ],
+       "first_window": 33
+      },
+      {
+       "id": "G509-0012",
+       "opened_us": 330000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 33
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G505",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 6,
+     "all_report_windows": 9,
+     "incidents": 9,
+     "max_incident_cells": 1,
+     "triage_items": 12,
+     "unexplained": 8,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 160000000,
+       "cells": [
+        15
+       ],
+       "first_window": 16
+      },
+      {
+       "id": "G505-0002",
+       "opened_us": 170000000,
+       "cells": [
+        10
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G505-0003",
+       "opened_us": 180000000,
+       "cells": [
+        9
+       ],
+       "first_window": 18
+      },
+      {
+       "id": "G505-0004",
+       "opened_us": 190000000,
+       "cells": [
+        0
+       ],
+       "first_window": 19
+      },
+      {
+       "id": "G505-0005",
+       "opened_us": 190000000,
+       "cells": [
+        14
+       ],
+       "first_window": 19
+      },
+      {
+       "id": "G505-0007",
+       "opened_us": 210000000,
+       "cells": [
+        5
+       ],
+       "first_window": 21
+      },
+      {
+       "id": "G505-0008",
+       "opened_us": 210000000,
+       "cells": [
+        11
+       ],
+       "first_window": 21
+      },
+      {
+       "id": "G505-0009",
+       "opened_us": 240000000,
+       "cells": [
+        2
+       ],
+       "first_window": 24
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G299",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 104,
+     "objects_eligible": 83,
+     "objects_hit": 41,
+     "objects_put_down": 135,
+     "sit_downs": 55,
+     "sit_downs_eligible": 38,
+     "sit_downs_hit": 20,
+     "reported_windows": 41,
+     "all_report_windows": 65,
+     "incidents": 42,
+     "max_incident_cells": 4,
+     "triage_items": 107,
+     "unexplained": 9,
+     "unexplained_ids": [
+      {
+       "id": "G299-0006",
+       "opened_us": 40000000,
+       "cells": [
+        10,
+        11,
+        14,
+        15
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G299-0009",
+       "opened_us": 170000000,
+       "cells": [
+        10,
+        14,
+        15
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G299-0012",
+       "opened_us": 240000000,
+       "cells": [
+        15
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G299-0015",
+       "opened_us": 360000000,
+       "cells": [
+        0,
+        1,
+        4,
+        5
+       ],
+       "first_window": 36
+      },
+      {
+       "id": "G299-0017",
+       "opened_us": 360000000,
+       "cells": [
+        9
+       ],
+       "first_window": 36
+      },
+      {
+       "id": "G299-0018",
+       "opened_us": 360000000,
+       "cells": [
+        10,
+        11,
+        14,
+        15
+       ],
+       "first_window": 36
+      },
+      {
+       "id": "G299-0028",
+       "opened_us": 800000000,
+       "cells": [
+        8,
+        12
+       ],
+       "first_window": 80
+      },
+      {
+       "id": "G299-0029",
+       "opened_us": 800000000,
+       "cells": [
+        14,
+        15
+       ],
+       "first_window": 80
+      },
+      {
+       "id": "G299-0039",
+       "opened_us": 1080000000,
+       "cells": [
+        15
+       ],
+       "first_window": 108
+      }
+     ],
+     "chance": {
+      "truths": 242,
+      "clusters": 220,
+      "real_recall": 0.5992,
+      "shifted_recall_mean": 0.6718,
+      "shifted_recall_p975": 0.789,
+      "diff": -0.0727,
+      "diff_ci95": [
+       -0.1409,
+       -0.0005
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 38,
+      "clusters": 38,
+      "real_recall": 0.5263,
+      "shifted_recall_mean": 0.3709,
+      "shifted_recall_p975": 0.525,
+      "diff": 0.1554,
+      "diff_ci95": [
+       0.0122,
+       0.3103
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G341",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 25,
+     "objects_eligible": 8,
+     "objects_hit": 3,
+     "objects_put_down": 10,
+     "sit_downs": 12,
+     "sit_downs_eligible": 9,
+     "sit_downs_hit": 5,
+     "reported_windows": 43,
+     "all_report_windows": 52,
+     "incidents": 34,
+     "max_incident_cells": 3,
+     "triage_items": 78,
+     "unexplained": 18,
+     "unexplained_ids": [
+      {
+       "id": "G341-0003",
+       "opened_us": 20000000,
+       "cells": [
+        9
+       ],
+       "first_window": 2
+      },
+      {
+       "id": "G341-0004",
+       "opened_us": 30000000,
+       "cells": [
+        4
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0006",
+       "opened_us": 30000000,
+       "cells": [
+        8,
+        12
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0008",
+       "opened_us": 40000000,
+       "cells": [
+        11
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G341-0009",
+       "opened_us": 160000000,
+       "cells": [
+        4,
+        8
+       ],
+       "first_window": 16
+      },
+      {
+       "id": "G341-0012",
+       "opened_us": 390000000,
+       "cells": [
+        4
+       ],
+       "first_window": 39
+      },
+      {
+       "id": "G341-0013",
+       "opened_us": 480000000,
+       "cells": [
+        0
+       ],
+       "first_window": 48
+      },
+      {
+       "id": "G341-0014",
+       "opened_us": 480000000,
+       "cells": [
+        8
+       ],
+       "first_window": 48
+      },
+      {
+       "id": "G341-0016",
+       "opened_us": 540000000,
+       "cells": [
+        1
+       ],
+       "first_window": 54
+      },
+      {
+       "id": "G341-0017",
+       "opened_us": 560000000,
+       "cells": [
+        0
+       ],
+       "first_window": 56
+      },
+      {
+       "id": "G341-0018",
+       "opened_us": 620000000,
+       "cells": [
+        1,
+        2
+       ],
+       "first_window": 62
+      },
+      {
+       "id": "G341-0022",
+       "opened_us": 650000000,
+       "cells": [
+        3
+       ],
+       "first_window": 65
+      },
+      {
+       "id": "G341-0024",
+       "opened_us": 810000000,
+       "cells": [
+        1,
+        2
+       ],
+       "first_window": 81
+      },
+      {
+       "id": "G341-0025",
+       "opened_us": 820000000,
+       "cells": [
+        0
+       ],
+       "first_window": 82
+      },
+      {
+       "id": "G341-0026",
+       "opened_us": 820000000,
+       "cells": [
+        3
+       ],
+       "first_window": 82
+      },
+      {
+       "id": "G341-0029",
+       "opened_us": 900000000,
+       "cells": [
+        0
+       ],
+       "first_window": 90
+      },
+      {
+       "id": "G341-0030",
+       "opened_us": 910000000,
+       "cells": [
+        3
+       ],
+       "first_window": 91
+      },
+      {
+       "id": "G341-0032",
+       "opened_us": 970000000,
+       "cells": [
+        5,
+        9
+       ],
+       "first_window": 97
+      }
+     ],
+     "chance": {
+      "truths": 38,
+      "clusters": 31,
+      "real_recall": 0.7368,
+      "shifted_recall_mean": 0.5875,
+      "shifted_recall_p975": 0.7368,
+      "diff": 0.1493,
+      "diff_ci95": [
+       -0.0274,
+       0.2888
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 9,
+      "clusters": 9,
+      "real_recall": 0.5556,
+      "shifted_recall_mean": 0.4574,
+      "shifted_recall_p975": 0.7778,
+      "diff": 0.0982,
+      "diff_ci95": [
+       -0.2275,
+       0.4342
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G423",
+     "stratum": "busy",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 8,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 9,
+     "all_report_windows": 11,
+     "incidents": 6,
+     "max_incident_cells": 1,
+     "triage_items": 11,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "chance": {
+      "truths": 13,
+      "clusters": 9,
+      "real_recall": 0.6154,
+      "shifted_recall_mean": 0.4025,
+      "shifted_recall_p975": 0.6154,
+      "diff": 0.2129,
+      "diff_ci95": [
+       -0.1085,
+       0.619
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 120,
+    "cell_threshold": 0.016,
+    "dwell_s": 30
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "sit_downs_eligible": 0,
+    "sit_downs_hit": 0,
+    "recall_all": 1.0,
+    "reported_windows_per_h": 16.0,
+    "all_report_windows_per_h": 23.0,
+    "incidents_per_h": 22.0,
+    "triage_items_per_h": 31.0,
+    "unexplained_per_h": 19.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 131,
+    "objects_eligible": 91,
+    "objects_hit": 42,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 23,
+    "recall_all": 0.5904,
+    "reported_windows_per_h": 63.96,
+    "all_report_windows_per_h": 98.95,
+    "incidents_per_h": 59.97,
+    "triage_items_per_h": 136.92,
+    "unexplained_per_h": 20.99
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 133,
+    "objects_eligible": 91,
+    "objects_hit": 42,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 23,
+    "recall_all": 0.5932,
+    "reported_windows_per_h": 39.99,
+    "all_report_windows_per_h": 60.98,
+    "incidents_per_h": 40.99,
+    "triage_items_per_h": 83.98,
+    "unexplained_per_h": 19.99
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 5,
+     "all_report_windows": 8,
+     "incidents": 4,
+     "max_incident_cells": 2,
+     "triage_items": 8,
+     "unexplained": 2,
+     "unexplained_ids": [
+      {
+       "id": "G301-0003",
+       "opened_us": 250000000,
+       "cells": [
+        0
+       ],
+       "first_window": 25
+      },
+      {
+       "id": "G301-0004",
+       "opened_us": 260000000,
+       "cells": [
+        1
+       ],
+       "first_window": 26
+      }
+     ],
+     "chance": {
+      "truths": 2,
+      "clusters": 2,
+      "real_recall": 1.0,
+      "shifted_recall_mean": 0.0,
+      "shifted_recall_p975": 0.0,
+      "diff": 1.0,
+      "diff_ci95": [
+       1.0,
+       1.0
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": true,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G509",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 5,
+     "all_report_windows": 8,
+     "incidents": 11,
+     "max_incident_cells": 3,
+     "triage_items": 15,
+     "unexplained": 10,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 150000000,
+       "cells": [
+        5
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0002",
+       "opened_us": 150000000,
+       "cells": [
+        9,
+        12,
+        13
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0003",
+       "opened_us": 150000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0004",
+       "opened_us": 240000000,
+       "cells": [
+        10
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G509-0005",
+       "opened_us": 250000000,
+       "cells": [
+        6
+       ],
+       "first_window": 25
+      },
+      {
+       "id": "G509-0006",
+       "opened_us": 250000000,
+       "cells": [
+        14
+       ],
+       "first_window": 25
+      },
+      {
+       "id": "G509-0007",
+       "opened_us": 340000000,
+       "cells": [
+        5
+       ],
+       "first_window": 34
+      },
+      {
+       "id": "G509-0009",
+       "opened_us": 340000000,
+       "cells": [
+        15
+       ],
+       "first_window": 34
+      },
+      {
+       "id": "G509-0010",
+       "opened_us": 350000000,
+       "cells": [
+        8
+       ],
+       "first_window": 35
+      },
+      {
+       "id": "G509-0011",
+       "opened_us": 350000000,
+       "cells": [
+        11
+       ],
+       "first_window": 35
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G505",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 6,
+     "all_report_windows": 7,
+     "incidents": 7,
+     "max_incident_cells": 1,
+     "triage_items": 8,
+     "unexplained": 7,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 180000000,
+       "cells": [
+        15
+       ],
+       "first_window": 18
+      },
+      {
+       "id": "G505-0002",
+       "opened_us": 190000000,
+       "cells": [
+        10
+       ],
+       "first_window": 19
+      },
+      {
+       "id": "G505-0003",
+       "opened_us": 200000000,
+       "cells": [
+        9
+       ],
+       "first_window": 20
+      },
+      {
+       "id": "G505-0004",
+       "opened_us": 210000000,
+       "cells": [
+        0
+       ],
+       "first_window": 21
+      },
+      {
+       "id": "G505-0005",
+       "opened_us": 210000000,
+       "cells": [
+        14
+       ],
+       "first_window": 21
+      },
+      {
+       "id": "G505-0006",
+       "opened_us": 220000000,
+       "cells": [
+        5
+       ],
+       "first_window": 22
+      },
+      {
+       "id": "G505-0007",
+       "opened_us": 260000000,
+       "cells": [
+        2
+       ],
+       "first_window": 26
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G299",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 106,
+     "objects_eligible": 83,
+     "objects_hit": 40,
+     "objects_put_down": 135,
+     "sit_downs": 55,
+     "sit_downs_eligible": 38,
+     "sit_downs_hit": 17,
+     "reported_windows": 33,
+     "all_report_windows": 61,
+     "incidents": 26,
+     "max_incident_cells": 4,
+     "triage_items": 81,
+     "unexplained": 6,
+     "unexplained_ids": [
+      {
+       "id": "G299-0006",
+       "opened_us": 50000000,
+       "cells": [
+        14,
+        15
+       ],
+       "first_window": 5
+      },
+      {
+       "id": "G299-0007",
+       "opened_us": 60000000,
+       "cells": [
+        0
+       ],
+       "first_window": 6
+      },
+      {
+       "id": "G299-0008",
+       "opened_us": 80000000,
+       "cells": [
+        10
+       ],
+       "first_window": 8
+      },
+      {
+       "id": "G299-0010",
+       "opened_us": 370000000,
+       "cells": [
+        0,
+        1,
+        4,
+        5
+       ],
+       "first_window": 37
+      },
+      {
+       "id": "G299-0012",
+       "opened_us": 370000000,
+       "cells": [
+        10,
+        11,
+        14,
+        15
+       ],
+       "first_window": 37
+      },
+      {
+       "id": "G299-0025",
+       "opened_us": 1100000000,
+       "cells": [
+        15
+       ],
+       "first_window": 110
+      }
+     ],
+     "chance": {
+      "truths": 242,
+      "clusters": 220,
+      "real_recall": 0.6033,
+      "shifted_recall_mean": 0.5257,
+      "shifted_recall_p975": 0.6194,
+      "diff": 0.0776,
+      "diff_ci95": [
+       0.0163,
+       0.1431
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 38,
+      "clusters": 38,
+      "real_recall": 0.4474,
+      "shifted_recall_mean": 0.3507,
+      "shifted_recall_p975": 0.55,
+      "diff": 0.0967,
+      "diff_ci95": [
+       -0.0618,
+       0.2613
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G341",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 18,
+     "objects_eligible": 8,
+     "objects_hit": 2,
+     "objects_put_down": 10,
+     "sit_downs": 12,
+     "sit_downs_eligible": 9,
+     "sit_downs_hit": 6,
+     "reported_windows": 25,
+     "all_report_windows": 31,
+     "incidents": 29,
+     "max_incident_cells": 4,
+     "triage_items": 49,
+     "unexplained": 15,
+     "unexplained_ids": [
+      {
+       "id": "G341-0001",
+       "opened_us": 30000000,
+       "cells": [
+        0,
+        1
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0004",
+       "opened_us": 40000000,
+       "cells": [
+        9
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G341-0006",
+       "opened_us": 50000000,
+       "cells": [
+        4,
+        8
+       ],
+       "first_window": 5
+      },
+      {
+       "id": "G341-0009",
+       "opened_us": 130000000,
+       "cells": [
+        9
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G341-0010",
+       "opened_us": 160000000,
+       "cells": [
+        0
+       ],
+       "first_window": 16
+      },
+      {
+       "id": "G341-0013",
+       "opened_us": 250000000,
+       "cells": [
+        8
+       ],
+       "first_window": 25
+      },
+      {
+       "id": "G341-0014",
+       "opened_us": 450000000,
+       "cells": [
+        3
+       ],
+       "first_window": 45
+      },
+      {
+       "id": "G341-0017",
+       "opened_us": 540000000,
+       "cells": [
+        2
+       ],
+       "first_window": 54
+      },
+      {
+       "id": "G341-0018",
+       "opened_us": 550000000,
+       "cells": [
+        9
+       ],
+       "first_window": 55
+      },
+      {
+       "id": "G341-0019",
+       "opened_us": 560000000,
+       "cells": [
+        1
+       ],
+       "first_window": 56
+      },
+      {
+       "id": "G341-0020",
+       "opened_us": 640000000,
+       "cells": [
+        2
+       ],
+       "first_window": 64
+      },
+      {
+       "id": "G341-0024",
+       "opened_us": 830000000,
+       "cells": [
+        1,
+        2
+       ],
+       "first_window": 83
+      },
+      {
+       "id": "G341-0025",
+       "opened_us": 840000000,
+       "cells": [
+        3
+       ],
+       "first_window": 84
+      },
+      {
+       "id": "G341-0027",
+       "opened_us": 900000000,
+       "cells": [
+        7
+       ],
+       "first_window": 90
+      },
+      {
+       "id": "G341-0028",
+       "opened_us": 990000000,
+       "cells": [
+        5,
+        9
+       ],
+       "first_window": 99
+      }
+     ],
+     "chance": {
+      "truths": 38,
+      "clusters": 31,
+      "real_recall": 0.5263,
+      "shifted_recall_mean": 0.5422,
+      "shifted_recall_p975": 0.6316,
+      "diff": -0.0159,
+      "diff_ci95": [
+       -0.2495,
+       0.1728
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 9,
+      "clusters": 9,
+      "real_recall": 0.6667,
+      "shifted_recall_mean": 0.3953,
+      "shifted_recall_p975": 0.7778,
+      "diff": 0.2713,
+      "diff_ci95": [
+       -0.0594,
+       0.5271
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G423",
+     "stratum": "busy",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 7,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 6,
+     "all_report_windows": 7,
+     "incidents": 5,
+     "max_incident_cells": 1,
+     "triage_items": 7,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "chance": {
+      "truths": 13,
+      "clusters": 9,
+      "real_recall": 0.5385,
+      "shifted_recall_mean": 0.3131,
+      "shifted_recall_p975": 0.6154,
+      "diff": 0.2254,
+      "diff_ci95": [
+       -0.0404,
+       0.5841
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 300,
+    "cell_threshold": 0.004,
+    "dwell_s": 15
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "sit_downs_eligible": 0,
+    "sit_downs_hit": 0,
+    "recall_all": 1.0,
+    "reported_windows_per_h": 47.0,
+    "all_report_windows_per_h": 110.0,
+    "incidents_per_h": 48.0,
+    "triage_items_per_h": 151.0,
+    "unexplained_per_h": 41.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 88,
+    "objects_eligible": 91,
+    "objects_hit": 32,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 8,
+    "recall_all": 0.4096,
+    "reported_windows_per_h": 104.94,
+    "all_report_windows_per_h": 183.9,
+    "incidents_per_h": 84.95,
+    "triage_items_per_h": 322.82,
+    "unexplained_per_h": 44.98
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 90,
+    "objects_eligible": 91,
+    "objects_hit": 32,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 8,
+    "recall_all": 0.4136,
+    "reported_windows_per_h": 75.98,
+    "all_report_windows_per_h": 146.96,
+    "incidents_per_h": 66.48,
+    "triage_items_per_h": 236.93,
+    "unexplained_per_h": 42.99
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 13,
+     "all_report_windows": 38,
+     "incidents": 7,
+     "max_incident_cells": 2,
+     "triage_items": 50,
+     "unexplained": 5,
+     "unexplained_ids": [
+      {
+       "id": "G301-0003",
+       "opened_us": 100000000,
+       "cells": [
+        5,
+        9
+       ],
+       "first_window": 10
+      },
+      {
+       "id": "G301-0004",
+       "opened_us": 160000000,
+       "cells": [
+        7
+       ],
+       "first_window": 16
+      },
+      {
+       "id": "G301-0005",
+       "opened_us": 170000000,
+       "cells": [
+        0,
+        4
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G301-0006",
+       "opened_us": 230000000,
+       "cells": [
+        2,
+        3
+       ],
+       "first_window": 23
+      },
+      {
+       "id": "G301-0007",
+       "opened_us": 260000000,
+       "cells": [
+        12
+       ],
+       "first_window": 26
+      }
+     ],
+     "chance": {
+      "truths": 2,
+      "clusters": 2,
+      "real_recall": 1.0,
+      "shifted_recall_mean": 0.0,
+      "shifted_recall_p975": 0.0,
+      "diff": 1.0,
+      "diff_ci95": [
+       1.0,
+       1.0
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": true,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G509",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 12,
+     "all_report_windows": 38,
+     "incidents": 20,
+     "max_incident_cells": 4,
+     "triage_items": 52,
+     "unexplained": 18,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 100000000,
+       "cells": [
+        14
+       ],
+       "first_window": 10
+      },
+      {
+       "id": "G509-0002",
+       "opened_us": 110000000,
+       "cells": [
+        6,
+        10
+       ],
+       "first_window": 11
+      },
+      {
+       "id": "G509-0003",
+       "opened_us": 130000000,
+       "cells": [
+        5
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G509-0004",
+       "opened_us": 130000000,
+       "cells": [
+        7
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G509-0005",
+       "opened_us": 130000000,
+       "cells": [
+        8,
+        9,
+        12,
+        13
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G509-0006",
+       "opened_us": 130000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G509-0008",
+       "opened_us": 200000000,
+       "cells": [
+        12
+       ],
+       "first_window": 20
+      },
+      {
+       "id": "G509-0009",
+       "opened_us": 220000000,
+       "cells": [
+        14
+       ],
+       "first_window": 22
+      },
+      {
+       "id": "G509-0010",
+       "opened_us": 330000000,
+       "cells": [
+        0,
+        4,
+        5
+       ],
+       "first_window": 33
+      },
+      {
+       "id": "G509-0011",
+       "opened_us": 330000000,
+       "cells": [
+        2,
+        7
+       ],
+       "first_window": 33
+      },
+      {
+       "id": "G509-0013",
+       "opened_us": 550000000,
+       "cells": [
+        3
+       ],
+       "first_window": 55
+      },
+      {
+       "id": "G509-0014",
+       "opened_us": 610000000,
+       "cells": [
+        15
+       ],
+       "first_window": 61
+      },
+      {
+       "id": "G509-0015",
+       "opened_us": 660000000,
+       "cells": [
+        0,
+        1,
+        4,
+        5
+       ],
+       "first_window": 66
+      },
+      {
+       "id": "G509-0016",
+       "opened_us": 660000000,
+       "cells": [
+        7,
+        11
+       ],
+       "first_window": 66
+      },
+      {
+       "id": "G509-0017",
+       "opened_us": 660000000,
+       "cells": [
+        8,
+        9,
+        12,
+        13
+       ],
+       "first_window": 66
+      },
+      {
+       "id": "G509-0018",
+       "opened_us": 810000000,
+       "cells": [
+        5
+       ],
+       "first_window": 81
+      },
+      {
+       "id": "G509-0019",
+       "opened_us": 880000000,
+       "cells": [
+        5
+       ],
+       "first_window": 88
+      },
+      {
+       "id": "G509-0020",
+       "opened_us": 890000000,
+       "cells": [
+        14
+       ],
+       "first_window": 89
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G505",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 22,
+     "all_report_windows": 34,
+     "incidents": 21,
+     "max_incident_cells": 2,
+     "triage_items": 49,
+     "unexplained": 18,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 130000000,
+       "cells": [
+        15
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G505-0002",
+       "opened_us": 140000000,
+       "cells": [
+        10
+       ],
+       "first_window": 14
+      },
+      {
+       "id": "G505-0003",
+       "opened_us": 150000000,
+       "cells": [
+        9
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G505-0004",
+       "opened_us": 160000000,
+       "cells": [
+        0
+       ],
+       "first_window": 16
+      },
+      {
+       "id": "G505-0005",
+       "opened_us": 160000000,
+       "cells": [
+        14
+       ],
+       "first_window": 16
+      },
+      {
+       "id": "G505-0006",
+       "opened_us": 170000000,
+       "cells": [
+        5
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G505-0008",
+       "opened_us": 180000000,
+       "cells": [
+        11
+       ],
+       "first_window": 18
+      },
+      {
+       "id": "G505-0010",
+       "opened_us": 210000000,
+       "cells": [
+        1
+       ],
+       "first_window": 21
+      },
+      {
+       "id": "G505-0011",
+       "opened_us": 270000000,
+       "cells": [
+        15
+       ],
+       "first_window": 27
+      },
+      {
+       "id": "G505-0012",
+       "opened_us": 290000000,
+       "cells": [
+        9,
+        10
+       ],
+       "first_window": 29
+      },
+      {
+       "id": "G505-0013",
+       "opened_us": 350000000,
+       "cells": [
+        0,
+        5
+       ],
+       "first_window": 35
+      },
+      {
+       "id": "G505-0014",
+       "opened_us": 370000000,
+       "cells": [
+        6
+       ],
+       "first_window": 37
+      },
+      {
+       "id": "G505-0016",
+       "opened_us": 470000000,
+       "cells": [
+        7
+       ],
+       "first_window": 47
+      },
+      {
+       "id": "G505-0017",
+       "opened_us": 480000000,
+       "cells": [
+        1
+       ],
+       "first_window": 48
+      },
+      {
+       "id": "G505-0018",
+       "opened_us": 550000000,
+       "cells": [
+        2
+       ],
+       "first_window": 55
+      },
+      {
+       "id": "G505-0019",
+       "opened_us": 880000000,
+       "cells": [
+        3,
+        7
+       ],
+       "first_window": 88
+      },
+      {
+       "id": "G505-0020",
+       "opened_us": 900000000,
+       "cells": [
+        11
+       ],
+       "first_window": 90
+      },
+      {
+       "id": "G505-0021",
+       "opened_us": 910000000,
+       "cells": [
+        0
+       ],
+       "first_window": 91
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G299",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 63,
+     "objects_eligible": 83,
+     "objects_hit": 31,
+     "objects_put_down": 135,
+     "sit_downs": 55,
+     "sit_downs_eligible": 38,
+     "sit_downs_hit": 7,
+     "reported_windows": 35,
+     "all_report_windows": 77,
+     "incidents": 38,
+     "max_incident_cells": 4,
+     "triage_items": 151,
+     "unexplained": 19,
+     "unexplained_ids": [
+      {
+       "id": "G299-0004",
+       "opened_us": 30000000,
+       "cells": [
+        11
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G299-0005",
+       "opened_us": 40000000,
+       "cells": [
+        0,
+        1
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G299-0007",
+       "opened_us": 40000000,
+       "cells": [
+        10,
+        14,
+        15
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G299-0008",
+       "opened_us": 40000000,
+       "cells": [
+        12,
+        13
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G299-0009",
+       "opened_us": 160000000,
+       "cells": [
+        11
+       ],
+       "first_window": 16
+      },
+      {
+       "id": "G299-0010",
+       "opened_us": 170000000,
+       "cells": [
+        0,
+        1
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G299-0011",
+       "opened_us": 170000000,
+       "cells": [
+        10,
+        14,
+        15
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G299-0012",
+       "opened_us": 170000000,
+       "cells": [
+        12,
+        13
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G299-0013",
+       "opened_us": 240000000,
+       "cells": [
+        0
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G299-0014",
+       "opened_us": 240000000,
+       "cells": [
+        12,
+        13
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G299-0015",
+       "opened_us": 240000000,
+       "cells": [
+        14,
+        15
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G299-0018",
+       "opened_us": 350000000,
+       "cells": [
+        11
+       ],
+       "first_window": 35
+      },
+      {
+       "id": "G299-0020",
+       "opened_us": 360000000,
+       "cells": [
+        0,
+        1
+       ],
+       "first_window": 36
+      },
+      {
+       "id": "G299-0021",
+       "opened_us": 360000000,
+       "cells": [
+        10,
+        14,
+        15
+       ],
+       "first_window": 36
+      },
+      {
+       "id": "G299-0022",
+       "opened_us": 560000000,
+       "cells": [
+        8
+       ],
+       "first_window": 56
+      },
+      {
+       "id": "G299-0023",
+       "opened_us": 710000000,
+       "cells": [
+        11
+       ],
+       "first_window": 71
+      },
+      {
+       "id": "G299-0025",
+       "opened_us": 780000000,
+       "cells": [
+        10
+       ],
+       "first_window": 78
+      },
+      {
+       "id": "G299-0027",
+       "opened_us": 790000000,
+       "cells": [
+        8,
+        12
+       ],
+       "first_window": 79
+      },
+      {
+       "id": "G299-0028",
+       "opened_us": 790000000,
+       "cells": [
+        14,
+        15
+       ],
+       "first_window": 79
+      }
+     ],
+     "chance": {
+      "truths": 242,
+      "clusters": 220,
+      "real_recall": 0.3884,
+      "shifted_recall_mean": 0.3286,
+      "shifted_recall_p975": 0.4667,
+      "diff": 0.0599,
+      "diff_ci95": [
+       -0.0062,
+       0.1246
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 38,
+      "clusters": 38,
+      "real_recall": 0.1842,
+      "shifted_recall_mean": 0.1493,
+      "shifted_recall_p975": 0.2882,
+      "diff": 0.0349,
+      "diff_ci95": [
+       -0.09,
+       0.1787
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G341",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 12,
+     "objects_eligible": 8,
+     "objects_hit": 1,
+     "objects_put_down": 10,
+     "sit_downs": 12,
+     "sit_downs_eligible": 9,
+     "sit_downs_hit": 1,
+     "reported_windows": 49,
+     "all_report_windows": 83,
+     "incidents": 33,
+     "max_incident_cells": 4,
+     "triage_items": 148,
+     "unexplained": 25,
+     "unexplained_ids": [
+      {
+       "id": "G341-0003",
+       "opened_us": 20000000,
+       "cells": [
+        9
+       ],
+       "first_window": 2
+      },
+      {
+       "id": "G341-0005",
+       "opened_us": 30000000,
+       "cells": [
+        4
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0006",
+       "opened_us": 30000000,
+       "cells": [
+        8,
+        12
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0007",
+       "opened_us": 30000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0008",
+       "opened_us": 130000000,
+       "cells": [
+        8
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G341-0009",
+       "opened_us": 150000000,
+       "cells": [
+        4
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G341-0011",
+       "opened_us": 310000000,
+       "cells": [
+        14
+       ],
+       "first_window": 31
+      },
+      {
+       "id": "G341-0012",
+       "opened_us": 570000000,
+       "cells": [
+        14
+       ],
+       "first_window": 57
+      },
+      {
+       "id": "G341-0014",
+       "opened_us": 620000000,
+       "cells": [
+        4
+       ],
+       "first_window": 62
+      },
+      {
+       "id": "G341-0016",
+       "opened_us": 710000000,
+       "cells": [
+        12
+       ],
+       "first_window": 71
+      },
+      {
+       "id": "G341-0017",
+       "opened_us": 810000000,
+       "cells": [
+        1
+       ],
+       "first_window": 81
+      },
+      {
+       "id": "G341-0018",
+       "opened_us": 820000000,
+       "cells": [
+        0
+       ],
+       "first_window": 82
+      },
+      {
+       "id": "G341-0019",
+       "opened_us": 830000000,
+       "cells": [
+        8
+       ],
+       "first_window": 83
+      },
+      {
+       "id": "G341-0020",
+       "opened_us": 840000000,
+       "cells": [
+        9
+       ],
+       "first_window": 84
+      },
+      {
+       "id": "G341-0021",
+       "opened_us": 850000000,
+       "cells": [
+        5
+       ],
+       "first_window": 85
+      },
+      {
+       "id": "G341-0022",
+       "opened_us": 860000000,
+       "cells": [
+        14
+       ],
+       "first_window": 86
+      },
+      {
+       "id": "G341-0023",
+       "opened_us": 900000000,
+       "cells": [
+        0
+       ],
+       "first_window": 90
+      },
+      {
+       "id": "G341-0025",
+       "opened_us": 930000000,
+       "cells": [
+        14
+       ],
+       "first_window": 93
+      },
+      {
+       "id": "G341-0026",
+       "opened_us": 940000000,
+       "cells": [
+        1
+       ],
+       "first_window": 94
+      },
+      {
+       "id": "G341-0027",
+       "opened_us": 950000000,
+       "cells": [
+        12
+       ],
+       "first_window": 95
+      },
+      {
+       "id": "G341-0029",
+       "opened_us": 970000000,
+       "cells": [
+        4,
+        5,
+        9
+       ],
+       "first_window": 97
+      },
+      {
+       "id": "G341-0030",
+       "opened_us": 980000000,
+       "cells": [
+        8
+       ],
+       "first_window": 98
+      },
+      {
+       "id": "G341-0031",
+       "opened_us": 1090000000,
+       "cells": [
+        14
+       ],
+       "first_window": 109
+      },
+      {
+       "id": "G341-0032",
+       "opened_us": 1120000000,
+       "cells": [
+        13
+       ],
+       "first_window": 112
+      },
+      {
+       "id": "G341-0033",
+       "opened_us": 1160000000,
+       "cells": [
+        12
+       ],
+       "first_window": 116
+      }
+     ],
+     "chance": {
+      "truths": 38,
+      "clusters": 31,
+      "real_recall": 0.3421,
+      "shifted_recall_mean": 0.4621,
+      "shifted_recall_p975": 0.5789,
+      "diff": -0.12,
+      "diff_ci95": [
+       -0.2652,
+       0.0275
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 9,
+      "clusters": 9,
+      "real_recall": 0.1111,
+      "shifted_recall_mean": 0.3411,
+      "shifted_recall_p975": 0.5556,
+      "diff": -0.23,
+      "diff_ci95": [
+       -0.3928,
+       0.0181
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G423",
+     "stratum": "busy",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 13,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 21,
+     "all_report_windows": 24,
+     "incidents": 14,
+     "max_incident_cells": 1,
+     "triage_items": 24,
+     "unexplained": 1,
+     "unexplained_ids": [
+      {
+       "id": "G423-0009",
+       "opened_us": 900000000,
+       "cells": [
+        10
+       ],
+       "first_window": 90
+      }
+     ],
+     "chance": {
+      "truths": 13,
+      "clusters": 9,
+      "real_recall": 1.0,
+      "shifted_recall_mean": 0.6512,
+      "shifted_recall_p975": 0.8462,
+      "diff": 0.3488,
+      "diff_ci95": [
+       0.186,
+       0.5687
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": true,
+      "passes": true
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 300,
+    "cell_threshold": 0.004,
+    "dwell_s": 30
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "sit_downs_eligible": 0,
+    "sit_downs_hit": 0,
+    "recall_all": 1.0,
+    "reported_windows_per_h": 41.0,
+    "all_report_windows_per_h": 108.0,
+    "incidents_per_h": 48.0,
+    "triage_items_per_h": 141.0,
+    "unexplained_per_h": 40.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 85,
+    "objects_eligible": 91,
+    "objects_hit": 34,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 10,
+    "recall_all": 0.4061,
+    "reported_windows_per_h": 68.96,
+    "all_report_windows_per_h": 162.91,
+    "incidents_per_h": 72.96,
+    "triage_items_per_h": 268.85,
+    "unexplained_per_h": 24.99
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 87,
+    "objects_eligible": 91,
+    "objects_hit": 34,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 10,
+    "recall_all": 0.4102,
+    "reported_windows_per_h": 54.98,
+    "all_report_windows_per_h": 135.46,
+    "incidents_per_h": 60.48,
+    "triage_items_per_h": 204.94,
+    "unexplained_per_h": 32.49
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 10,
+     "all_report_windows": 35,
+     "incidents": 8,
+     "max_incident_cells": 2,
+     "triage_items": 43,
+     "unexplained": 5,
+     "unexplained_ids": [
+      {
+       "id": "G301-0004",
+       "opened_us": 220000000,
+       "cells": [
+        7
+       ],
+       "first_window": 22
+      },
+      {
+       "id": "G301-0005",
+       "opened_us": 240000000,
+       "cells": [
+        1,
+        2
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G301-0006",
+       "opened_us": 250000000,
+       "cells": [
+        3
+       ],
+       "first_window": 25
+      },
+      {
+       "id": "G301-0007",
+       "opened_us": 350000000,
+       "cells": [
+        9
+       ],
+       "first_window": 35
+      },
+      {
+       "id": "G301-0008",
+       "opened_us": 430000000,
+       "cells": [
+        9
+       ],
+       "first_window": 43
+      }
+     ],
+     "chance": {
+      "truths": 2,
+      "clusters": 2,
+      "real_recall": 1.0,
+      "shifted_recall_mean": 0.0,
+      "shifted_recall_p975": 0.0,
+      "diff": 1.0,
+      "diff_ci95": [
+       1.0,
+       1.0
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": true,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G509",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 12,
+     "all_report_windows": 38,
+     "incidents": 19,
+     "max_incident_cells": 4,
+     "triage_items": 51,
+     "unexplained": 17,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 110000000,
+       "cells": [
+        14
+       ],
+       "first_window": 11
+      },
+      {
+       "id": "G509-0002",
+       "opened_us": 120000000,
+       "cells": [
+        6
+       ],
+       "first_window": 12
+      },
+      {
+       "id": "G509-0003",
+       "opened_us": 140000000,
+       "cells": [
+        15
+       ],
+       "first_window": 14
+      },
+      {
+       "id": "G509-0004",
+       "opened_us": 150000000,
+       "cells": [
+        5
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0005",
+       "opened_us": 150000000,
+       "cells": [
+        7,
+        11
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0006",
+       "opened_us": 150000000,
+       "cells": [
+        9,
+        12,
+        13
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0007",
+       "opened_us": 220000000,
+       "cells": [
+        6
+       ],
+       "first_window": 22
+      },
+      {
+       "id": "G509-0008",
+       "opened_us": 240000000,
+       "cells": [
+        14
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G509-0010",
+       "opened_us": 340000000,
+       "cells": [
+        0,
+        5
+       ],
+       "first_window": 34
+      },
+      {
+       "id": "G509-0012",
+       "opened_us": 340000000,
+       "cells": [
+        11
+       ],
+       "first_window": 34
+      },
+      {
+       "id": "G509-0013",
+       "opened_us": 350000000,
+       "cells": [
+        2
+       ],
+       "first_window": 35
+      },
+      {
+       "id": "G509-0014",
+       "opened_us": 350000000,
+       "cells": [
+        4
+       ],
+       "first_window": 35
+      },
+      {
+       "id": "G509-0015",
+       "opened_us": 620000000,
+       "cells": [
+        15
+       ],
+       "first_window": 62
+      },
+      {
+       "id": "G509-0016",
+       "opened_us": 670000000,
+       "cells": [
+        4,
+        5
+       ],
+       "first_window": 67
+      },
+      {
+       "id": "G509-0017",
+       "opened_us": 670000000,
+       "cells": [
+        7,
+        11
+       ],
+       "first_window": 67
+      },
+      {
+       "id": "G509-0018",
+       "opened_us": 670000000,
+       "cells": [
+        8,
+        9,
+        12,
+        13
+       ],
+       "first_window": 67
+      },
+      {
+       "id": "G509-0019",
+       "opened_us": 900000000,
+       "cells": [
+        14
+       ],
+       "first_window": 90
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G505",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 19,
+     "all_report_windows": 35,
+     "incidents": 21,
+     "max_incident_cells": 2,
+     "triage_items": 47,
+     "unexplained": 18,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 150000000,
+       "cells": [
+        15
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G505-0002",
+       "opened_us": 160000000,
+       "cells": [
+        9,
+        10
+       ],
+       "first_window": 16
+      },
+      {
+       "id": "G505-0003",
+       "opened_us": 170000000,
+       "cells": [
+        14
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G505-0004",
+       "opened_us": 180000000,
+       "cells": [
+        0
+       ],
+       "first_window": 18
+      },
+      {
+       "id": "G505-0006",
+       "opened_us": 190000000,
+       "cells": [
+        5
+       ],
+       "first_window": 19
+      },
+      {
+       "id": "G505-0007",
+       "opened_us": 190000000,
+       "cells": [
+        11
+       ],
+       "first_window": 19
+      },
+      {
+       "id": "G505-0009",
+       "opened_us": 210000000,
+       "cells": [
+        2
+       ],
+       "first_window": 21
+      },
+      {
+       "id": "G505-0010",
+       "opened_us": 230000000,
+       "cells": [
+        1
+       ],
+       "first_window": 23
+      },
+      {
+       "id": "G505-0011",
+       "opened_us": 280000000,
+       "cells": [
+        15
+       ],
+       "first_window": 28
+      },
+      {
+       "id": "G505-0012",
+       "opened_us": 300000000,
+       "cells": [
+        9,
+        10
+       ],
+       "first_window": 30
+      },
+      {
+       "id": "G505-0013",
+       "opened_us": 350000000,
+       "cells": [
+        11
+       ],
+       "first_window": 35
+      },
+      {
+       "id": "G505-0014",
+       "opened_us": 360000000,
+       "cells": [
+        0,
+        5
+       ],
+       "first_window": 36
+      },
+      {
+       "id": "G505-0015",
+       "opened_us": 390000000,
+       "cells": [
+        6
+       ],
+       "first_window": 39
+      },
+      {
+       "id": "G505-0016",
+       "opened_us": 430000000,
+       "cells": [
+        14
+       ],
+       "first_window": 43
+      },
+      {
+       "id": "G505-0017",
+       "opened_us": 460000000,
+       "cells": [
+        3
+       ],
+       "first_window": 46
+      },
+      {
+       "id": "G505-0018",
+       "opened_us": 480000000,
+       "cells": [
+        7
+       ],
+       "first_window": 48
+      },
+      {
+       "id": "G505-0019",
+       "opened_us": 500000000,
+       "cells": [
+        1
+       ],
+       "first_window": 50
+      },
+      {
+       "id": "G505-0021",
+       "opened_us": 900000000,
+       "cells": [
+        3,
+        7
+       ],
+       "first_window": 90
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G299",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 64,
+     "objects_eligible": 83,
+     "objects_hit": 32,
+     "objects_put_down": 135,
+     "sit_downs": 55,
+     "sit_downs_eligible": 38,
+     "sit_downs_hit": 8,
+     "reported_windows": 27,
+     "all_report_windows": 80,
+     "incidents": 29,
+     "max_incident_cells": 4,
+     "triage_items": 143,
+     "unexplained": 5,
+     "unexplained_ids": [
+      {
+       "id": "G299-0007",
+       "opened_us": 50000000,
+       "cells": [
+        11,
+        14,
+        15
+       ],
+       "first_window": 5
+      },
+      {
+       "id": "G299-0008",
+       "opened_us": 80000000,
+       "cells": [
+        10
+       ],
+       "first_window": 8
+      },
+      {
+       "id": "G299-0009",
+       "opened_us": 210000000,
+       "cells": [
+        11
+       ],
+       "first_window": 21
+      },
+      {
+       "id": "G299-0012",
+       "opened_us": 370000000,
+       "cells": [
+        10,
+        11,
+        14,
+        15
+       ],
+       "first_window": 37
+      },
+      {
+       "id": "G299-0015",
+       "opened_us": 730000000,
+       "cells": [
+        11
+       ],
+       "first_window": 73
+      }
+     ],
+     "chance": {
+      "truths": 242,
+      "clusters": 220,
+      "real_recall": 0.3967,
+      "shifted_recall_mean": 0.2999,
+      "shifted_recall_p975": 0.4876,
+      "diff": 0.0968,
+      "diff_ci95": [
+       0.03,
+       0.1615
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 38,
+      "clusters": 38,
+      "real_recall": 0.2105,
+      "shifted_recall_mean": 0.1567,
+      "shifted_recall_p975": 0.2882,
+      "diff": 0.0539,
+      "diff_ci95": [
+       -0.0808,
+       0.2075
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G341",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 10,
+     "objects_eligible": 8,
+     "objects_hit": 2,
+     "objects_put_down": 10,
+     "sit_downs": 12,
+     "sit_downs_eligible": 9,
+     "sit_downs_hit": 2,
+     "reported_windows": 31,
+     "all_report_windows": 70,
+     "incidents": 34,
+     "max_incident_cells": 4,
+     "triage_items": 113,
+     "unexplained": 18,
+     "unexplained_ids": [
+      {
+       "id": "G341-0001",
+       "opened_us": 30000000,
+       "cells": [
+        0,
+        1
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0002",
+       "opened_us": 30000000,
+       "cells": [
+        2
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0005",
+       "opened_us": 40000000,
+       "cells": [
+        9
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G341-0007",
+       "opened_us": 50000000,
+       "cells": [
+        4,
+        8
+       ],
+       "first_window": 5
+      },
+      {
+       "id": "G341-0008",
+       "opened_us": 70000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 7
+      },
+      {
+       "id": "G341-0011",
+       "opened_us": 130000000,
+       "cells": [
+        9
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G341-0013",
+       "opened_us": 170000000,
+       "cells": [
+        8
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G341-0014",
+       "opened_us": 240000000,
+       "cells": [
+        8
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G341-0016",
+       "opened_us": 490000000,
+       "cells": [
+        8
+       ],
+       "first_window": 49
+      },
+      {
+       "id": "G341-0020",
+       "opened_us": 730000000,
+       "cells": [
+        12
+       ],
+       "first_window": 73
+      },
+      {
+       "id": "G341-0022",
+       "opened_us": 830000000,
+       "cells": [
+        1
+       ],
+       "first_window": 83
+      },
+      {
+       "id": "G341-0026",
+       "opened_us": 920000000,
+       "cells": [
+        0
+       ],
+       "first_window": 92
+      },
+      {
+       "id": "G341-0027",
+       "opened_us": 970000000,
+       "cells": [
+        1
+       ],
+       "first_window": 97
+      },
+      {
+       "id": "G341-0028",
+       "opened_us": 980000000,
+       "cells": [
+        9
+       ],
+       "first_window": 98
+      },
+      {
+       "id": "G341-0030",
+       "opened_us": 990000000,
+       "cells": [
+        4,
+        5,
+        8
+       ],
+       "first_window": 99
+      },
+      {
+       "id": "G341-0031",
+       "opened_us": 1100000000,
+       "cells": [
+        0
+       ],
+       "first_window": 110
+      },
+      {
+       "id": "G341-0032",
+       "opened_us": 1110000000,
+       "cells": [
+        14
+       ],
+       "first_window": 111
+      },
+      {
+       "id": "G341-0034",
+       "opened_us": 1120000000,
+       "cells": [
+        12
+       ],
+       "first_window": 112
+      }
+     ],
+     "chance": {
+      "truths": 38,
+      "clusters": 31,
+      "real_recall": 0.3158,
+      "shifted_recall_mean": 0.478,
+      "shifted_recall_p975": 0.5789,
+      "diff": -0.1622,
+      "diff_ci95": [
+       -0.2958,
+       -0.004
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 9,
+      "clusters": 9,
+      "real_recall": 0.2222,
+      "shifted_recall_mean": 0.3488,
+      "shifted_recall_p975": 0.5556,
+      "diff": -0.1266,
+      "diff_ci95": [
+       -0.3799,
+       0.1912
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G423",
+     "stratum": "busy",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 11,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 11,
+     "all_report_windows": 13,
+     "incidents": 10,
+     "max_incident_cells": 1,
+     "triage_items": 13,
+     "unexplained": 2,
+     "unexplained_ids": [
+      {
+       "id": "G423-0002",
+       "opened_us": 470000000,
+       "cells": [
+        5
+       ],
+       "first_window": 47
+      },
+      {
+       "id": "G423-0007",
+       "opened_us": 1000000000,
+       "cells": [
+        10
+       ],
+       "first_window": 100
+      }
+     ],
+     "chance": {
+      "truths": 13,
+      "clusters": 9,
+      "real_recall": 0.8462,
+      "shifted_recall_mean": 0.4812,
+      "shifted_recall_p975": 0.6154,
+      "diff": 0.3649,
+      "diff_ci95": [
+       0.1163,
+       0.5132
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": true,
+      "passes": true
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 300,
+    "cell_threshold": 0.016,
+    "dwell_s": 15
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "sit_downs_eligible": 0,
+    "sit_downs_hit": 0,
+    "recall_all": 1.0,
+    "reported_windows_per_h": 44.0,
+    "all_report_windows_per_h": 92.0,
+    "incidents_per_h": 42.0,
+    "triage_items_per_h": 127.0,
+    "unexplained_per_h": 37.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 104,
+    "objects_eligible": 91,
+    "objects_hit": 13,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 12,
+    "recall_all": 0.3993,
+    "reported_windows_per_h": 95.95,
+    "all_report_windows_per_h": 174.9,
+    "incidents_per_h": 75.96,
+    "triage_items_per_h": 261.85,
+    "unexplained_per_h": 21.99
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 106,
+    "objects_eligible": 91,
+    "objects_hit": 13,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 12,
+    "recall_all": 0.4034,
+    "reported_windows_per_h": 69.98,
+    "all_report_windows_per_h": 133.46,
+    "incidents_per_h": 58.98,
+    "triage_items_per_h": 194.45,
+    "unexplained_per_h": 29.49
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 13,
+     "all_report_windows": 30,
+     "incidents": 9,
+     "max_incident_cells": 2,
+     "triage_items": 44,
+     "unexplained": 8,
+     "unexplained_ids": [
+      {
+       "id": "G301-0002",
+       "opened_us": 100000000,
+       "cells": [
+        5,
+        10
+       ],
+       "first_window": 10
+      },
+      {
+       "id": "G301-0003",
+       "opened_us": 170000000,
+       "cells": [
+        0
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G301-0004",
+       "opened_us": 210000000,
+       "cells": [
+        7
+       ],
+       "first_window": 21
+      },
+      {
+       "id": "G301-0005",
+       "opened_us": 230000000,
+       "cells": [
+        1,
+        4
+       ],
+       "first_window": 23
+      },
+      {
+       "id": "G301-0006",
+       "opened_us": 230000000,
+       "cells": [
+        2
+       ],
+       "first_window": 23
+      },
+      {
+       "id": "G301-0007",
+       "opened_us": 330000000,
+       "cells": [
+        4
+       ],
+       "first_window": 33
+      },
+      {
+       "id": "G301-0008",
+       "opened_us": 380000000,
+       "cells": [
+        11
+       ],
+       "first_window": 38
+      },
+      {
+       "id": "G301-0009",
+       "opened_us": 460000000,
+       "cells": [
+        9
+       ],
+       "first_window": 46
+      }
+     ],
+     "chance": {
+      "truths": 2,
+      "clusters": 2,
+      "real_recall": 1.0,
+      "shifted_recall_mean": 0.0,
+      "shifted_recall_p975": 0.0,
+      "diff": 1.0,
+      "diff_ci95": [
+       1.0,
+       1.0
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": true,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G509",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 12,
+     "all_report_windows": 30,
+     "incidents": 14,
+     "max_incident_cells": 4,
+     "triage_items": 42,
+     "unexplained": 12,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 100000000,
+       "cells": [
+        14
+       ],
+       "first_window": 10
+      },
+      {
+       "id": "G509-0002",
+       "opened_us": 110000000,
+       "cells": [
+        6,
+        10
+       ],
+       "first_window": 11
+      },
+      {
+       "id": "G509-0003",
+       "opened_us": 130000000,
+       "cells": [
+        5
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G509-0004",
+       "opened_us": 130000000,
+       "cells": [
+        9,
+        12,
+        13
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G509-0005",
+       "opened_us": 140000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 14
+      },
+      {
+       "id": "G509-0007",
+       "opened_us": 220000000,
+       "cells": [
+        14
+       ],
+       "first_window": 22
+      },
+      {
+       "id": "G509-0008",
+       "opened_us": 330000000,
+       "cells": [
+        0,
+        4,
+        5
+       ],
+       "first_window": 33
+      },
+      {
+       "id": "G509-0010",
+       "opened_us": 360000000,
+       "cells": [
+        14
+       ],
+       "first_window": 36
+      },
+      {
+       "id": "G509-0011",
+       "opened_us": 620000000,
+       "cells": [
+        15
+       ],
+       "first_window": 62
+      },
+      {
+       "id": "G509-0012",
+       "opened_us": 660000000,
+       "cells": [
+        1,
+        4,
+        5
+       ],
+       "first_window": 66
+      },
+      {
+       "id": "G509-0013",
+       "opened_us": 660000000,
+       "cells": [
+        7,
+        11
+       ],
+       "first_window": 66
+      },
+      {
+       "id": "G509-0014",
+       "opened_us": 660000000,
+       "cells": [
+        8,
+        9,
+        12,
+        13
+       ],
+       "first_window": 66
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G505",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 19,
+     "all_report_windows": 32,
+     "incidents": 19,
+     "max_incident_cells": 2,
+     "triage_items": 41,
+     "unexplained": 17,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 150000000,
+       "cells": [
+        10,
+        15
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G505-0002",
+       "opened_us": 160000000,
+       "cells": [
+        9
+       ],
+       "first_window": 16
+      },
+      {
+       "id": "G505-0003",
+       "opened_us": 170000000,
+       "cells": [
+        0
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G505-0004",
+       "opened_us": 170000000,
+       "cells": [
+        14
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G505-0005",
+       "opened_us": 180000000,
+       "cells": [
+        5
+       ],
+       "first_window": 18
+      },
+      {
+       "id": "G505-0006",
+       "opened_us": 180000000,
+       "cells": [
+        11
+       ],
+       "first_window": 18
+      },
+      {
+       "id": "G505-0008",
+       "opened_us": 200000000,
+       "cells": [
+        6
+       ],
+       "first_window": 20
+      },
+      {
+       "id": "G505-0009",
+       "opened_us": 210000000,
+       "cells": [
+        7
+       ],
+       "first_window": 21
+      },
+      {
+       "id": "G505-0010",
+       "opened_us": 230000000,
+       "cells": [
+        2
+       ],
+       "first_window": 23
+      },
+      {
+       "id": "G505-0011",
+       "opened_us": 300000000,
+       "cells": [
+        15
+       ],
+       "first_window": 30
+      },
+      {
+       "id": "G505-0012",
+       "opened_us": 310000000,
+       "cells": [
+        10
+       ],
+       "first_window": 31
+      },
+      {
+       "id": "G505-0013",
+       "opened_us": 320000000,
+       "cells": [
+        9
+       ],
+       "first_window": 32
+      },
+      {
+       "id": "G505-0014",
+       "opened_us": 350000000,
+       "cells": [
+        11
+       ],
+       "first_window": 35
+      },
+      {
+       "id": "G505-0015",
+       "opened_us": 360000000,
+       "cells": [
+        0,
+        5
+       ],
+       "first_window": 36
+      },
+      {
+       "id": "G505-0016",
+       "opened_us": 390000000,
+       "cells": [
+        6
+       ],
+       "first_window": 39
+      },
+      {
+       "id": "G505-0017",
+       "opened_us": 470000000,
+       "cells": [
+        3
+       ],
+       "first_window": 47
+      },
+      {
+       "id": "G505-0018",
+       "opened_us": 490000000,
+       "cells": [
+        7
+       ],
+       "first_window": 49
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G299",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 71,
+     "objects_eligible": 83,
+     "objects_hit": 11,
+     "objects_put_down": 135,
+     "sit_downs": 55,
+     "sit_downs_eligible": 38,
+     "sit_downs_hit": 10,
+     "reported_windows": 42,
+     "all_report_windows": 86,
+     "incidents": 31,
+     "max_incident_cells": 4,
+     "triage_items": 129,
+     "unexplained": 6,
+     "unexplained_ids": [
+      {
+       "id": "G299-0006",
+       "opened_us": 40000000,
+       "cells": [
+        10,
+        11,
+        14,
+        15
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G299-0008",
+       "opened_us": 170000000,
+       "cells": [
+        10,
+        14,
+        15
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G299-0012",
+       "opened_us": 240000000,
+       "cells": [
+        14,
+        15
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G299-0014",
+       "opened_us": 360000000,
+       "cells": [
+        10,
+        11,
+        14,
+        15
+       ],
+       "first_window": 36
+      },
+      {
+       "id": "G299-0020",
+       "opened_us": 790000000,
+       "cells": [
+        8
+       ],
+       "first_window": 79
+      },
+      {
+       "id": "G299-0021",
+       "opened_us": 790000000,
+       "cells": [
+        14,
+        15
+       ],
+       "first_window": 79
+      }
+     ],
+     "chance": {
+      "truths": 242,
+      "clusters": 220,
+      "real_recall": 0.3388,
+      "shifted_recall_mean": 0.4538,
+      "shifted_recall_p975": 0.6238,
+      "diff": -0.1149,
+      "diff_ci95": [
+       -0.1902,
+       -0.0403
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 38,
+      "clusters": 38,
+      "real_recall": 0.2632,
+      "shifted_recall_mean": 0.1946,
+      "shifted_recall_p975": 0.3158,
+      "diff": 0.0685,
+      "diff_ci95": [
+       -0.0863,
+       0.2375
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G341",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 25,
+     "objects_eligible": 8,
+     "objects_hit": 2,
+     "objects_put_down": 10,
+     "sit_downs": 12,
+     "sit_downs_eligible": 9,
+     "sit_downs_hit": 2,
+     "reported_windows": 45,
+     "all_report_windows": 78,
+     "incidents": 39,
+     "max_incident_cells": 3,
+     "triage_items": 122,
+     "unexplained": 16,
+     "unexplained_ids": [
+      {
+       "id": "G341-0003",
+       "opened_us": 20000000,
+       "cells": [
+        9
+       ],
+       "first_window": 2
+      },
+      {
+       "id": "G341-0004",
+       "opened_us": 30000000,
+       "cells": [
+        4
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0006",
+       "opened_us": 30000000,
+       "cells": [
+        8,
+        12
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0008",
+       "opened_us": 40000000,
+       "cells": [
+        11
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G341-0009",
+       "opened_us": 160000000,
+       "cells": [
+        4,
+        8
+       ],
+       "first_window": 16
+      },
+      {
+       "id": "G341-0011",
+       "opened_us": 230000000,
+       "cells": [
+        8
+       ],
+       "first_window": 23
+      },
+      {
+       "id": "G341-0016",
+       "opened_us": 480000000,
+       "cells": [
+        8
+       ],
+       "first_window": 48
+      },
+      {
+       "id": "G341-0017",
+       "opened_us": 560000000,
+       "cells": [
+        4
+       ],
+       "first_window": 56
+      },
+      {
+       "id": "G341-0025",
+       "opened_us": 810000000,
+       "cells": [
+        1,
+        2
+       ],
+       "first_window": 81
+      },
+      {
+       "id": "G341-0026",
+       "opened_us": 820000000,
+       "cells": [
+        0
+       ],
+       "first_window": 82
+      },
+      {
+       "id": "G341-0027",
+       "opened_us": 820000000,
+       "cells": [
+        3
+       ],
+       "first_window": 82
+      },
+      {
+       "id": "G341-0028",
+       "opened_us": 860000000,
+       "cells": [
+        14
+       ],
+       "first_window": 86
+      },
+      {
+       "id": "G341-0032",
+       "opened_us": 900000000,
+       "cells": [
+        0
+       ],
+       "first_window": 90
+      },
+      {
+       "id": "G341-0037",
+       "opened_us": 1110000000,
+       "cells": [
+        0
+       ],
+       "first_window": 111
+      },
+      {
+       "id": "G341-0038",
+       "opened_us": 1110000000,
+       "cells": [
+        12
+       ],
+       "first_window": 111
+      },
+      {
+       "id": "G341-0039",
+       "opened_us": 1110000000,
+       "cells": [
+        14
+       ],
+       "first_window": 111
+      }
+     ],
+     "chance": {
+      "truths": 38,
+      "clusters": 31,
+      "real_recall": 0.7105,
+      "shifted_recall_mean": 0.5734,
+      "shifted_recall_p975": 0.7618,
+      "diff": 0.1371,
+      "diff_ci95": [
+       -0.0533,
+       0.2846
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 9,
+      "clusters": 9,
+      "real_recall": 0.2222,
+      "shifted_recall_mean": 0.4858,
+      "shifted_recall_p975": 0.8889,
+      "diff": -0.2636,
+      "diff_ci95": [
+       -0.5556,
+       0.0828
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G423",
+     "stratum": "busy",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 8,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 9,
+     "all_report_windows": 11,
+     "incidents": 6,
+     "max_incident_cells": 1,
+     "triage_items": 11,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "chance": {
+      "truths": 13,
+      "clusters": 9,
+      "real_recall": 0.6154,
+      "shifted_recall_mean": 0.4025,
+      "shifted_recall_p975": 0.6154,
+      "diff": 0.2129,
+      "diff_ci95": [
+       -0.1085,
+       0.619
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    }
+   ]
+  },
+  {
+   "variant": {
+    "memory_s": 300,
+    "cell_threshold": 0.016,
+    "dwell_s": 30
+   },
+   "quiet": {
+    "cameras": 3,
+    "hours": 1.0,
+    "persons": 2,
+    "persons_hit": 2,
+    "objects_eligible": 0,
+    "objects_hit": 0,
+    "sit_downs_eligible": 0,
+    "sit_downs_hit": 0,
+    "recall_all": 1.0,
+    "reported_windows_per_h": 42.0,
+    "all_report_windows_per_h": 89.0,
+    "incidents_per_h": 41.0,
+    "triage_items_per_h": 117.0,
+    "unexplained_per_h": 36.0
+   },
+   "busy": {
+    "cameras": 3,
+    "hours": 1.001,
+    "persons": 202,
+    "persons_hit": 113,
+    "objects_eligible": 91,
+    "objects_hit": 15,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 11,
+    "recall_all": 0.4369,
+    "reported_windows_per_h": 76.96,
+    "all_report_windows_per_h": 144.92,
+    "incidents_per_h": 71.96,
+    "triage_items_per_h": 214.88,
+    "unexplained_per_h": 23.99
+   },
+   "all": {
+    "cameras": 6,
+    "hours": 2.001,
+    "persons": 204,
+    "persons_hit": 115,
+    "objects_eligible": 91,
+    "objects_hit": 15,
+    "sit_downs_eligible": 47,
+    "sit_downs_hit": 11,
+    "recall_all": 0.4407,
+    "reported_windows_per_h": 59.48,
+    "all_report_windows_per_h": 116.97,
+    "incidents_per_h": 56.48,
+    "triage_items_per_h": 165.95,
+    "unexplained_per_h": 29.99
+   },
+   "per_camera": [
+    {
+     "camera": "G301",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 2,
+     "persons_hit": 2,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 13,
+     "all_report_windows": 35,
+     "incidents": 9,
+     "max_incident_cells": 2,
+     "triage_items": 45,
+     "unexplained": 7,
+     "unexplained_ids": [
+      {
+       "id": "G301-0003",
+       "opened_us": 220000000,
+       "cells": [
+        7
+       ],
+       "first_window": 22
+      },
+      {
+       "id": "G301-0004",
+       "opened_us": 240000000,
+       "cells": [
+        1
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G301-0005",
+       "opened_us": 250000000,
+       "cells": [
+        2
+       ],
+       "first_window": 25
+      },
+      {
+       "id": "G301-0006",
+       "opened_us": 250000000,
+       "cells": [
+        4
+       ],
+       "first_window": 25
+      },
+      {
+       "id": "G301-0007",
+       "opened_us": 270000000,
+       "cells": [
+        3
+       ],
+       "first_window": 27
+      },
+      {
+       "id": "G301-0008",
+       "opened_us": 430000000,
+       "cells": [
+        4
+       ],
+       "first_window": 43
+      },
+      {
+       "id": "G301-0009",
+       "opened_us": 470000000,
+       "cells": [
+        9
+       ],
+       "first_window": 47
+      }
+     ],
+     "chance": {
+      "truths": 2,
+      "clusters": 2,
+      "real_recall": 1.0,
+      "shifted_recall_mean": 0.0,
+      "shifted_recall_p975": 0.0,
+      "diff": 1.0,
+      "diff_ci95": [
+       1.0,
+       1.0
+      ],
+      "a_above_p975": true,
+      "b_lower_bound_ge_0.10": true,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G509",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 11,
+     "all_report_windows": 28,
+     "incidents": 14,
+     "max_incident_cells": 4,
+     "triage_items": 38,
+     "unexplained": 12,
+     "unexplained_ids": [
+      {
+       "id": "G509-0001",
+       "opened_us": 120000000,
+       "cells": [
+        14
+       ],
+       "first_window": 12
+      },
+      {
+       "id": "G509-0002",
+       "opened_us": 150000000,
+       "cells": [
+        5
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0003",
+       "opened_us": 150000000,
+       "cells": [
+        9,
+        12,
+        13
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0004",
+       "opened_us": 150000000,
+       "cells": [
+        11,
+        15
+       ],
+       "first_window": 15
+      },
+      {
+       "id": "G509-0005",
+       "opened_us": 230000000,
+       "cells": [
+        6,
+        10
+       ],
+       "first_window": 23
+      },
+      {
+       "id": "G509-0006",
+       "opened_us": 240000000,
+       "cells": [
+        14
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G509-0007",
+       "opened_us": 340000000,
+       "cells": [
+        5
+       ],
+       "first_window": 34
+      },
+      {
+       "id": "G509-0009",
+       "opened_us": 350000000,
+       "cells": [
+        0
+       ],
+       "first_window": 35
+      },
+      {
+       "id": "G509-0011",
+       "opened_us": 640000000,
+       "cells": [
+        15
+       ],
+       "first_window": 64
+      },
+      {
+       "id": "G509-0012",
+       "opened_us": 670000000,
+       "cells": [
+        5
+       ],
+       "first_window": 67
+      },
+      {
+       "id": "G509-0013",
+       "opened_us": 670000000,
+       "cells": [
+        8,
+        9,
+        12,
+        13
+       ],
+       "first_window": 67
+      },
+      {
+       "id": "G509-0014",
+       "opened_us": 670000000,
+       "cells": [
+        11
+       ],
+       "first_window": 67
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G505",
+     "stratum": "quiet",
+     "hours": 0.3333333333333333,
+     "persons": 0,
+     "persons_hit": 0,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 18,
+     "all_report_windows": 26,
+     "incidents": 18,
+     "max_incident_cells": 2,
+     "triage_items": 34,
+     "unexplained": 17,
+     "unexplained_ids": [
+      {
+       "id": "G505-0001",
+       "opened_us": 160000000,
+       "cells": [
+        15
+       ],
+       "first_window": 16
+      },
+      {
+       "id": "G505-0002",
+       "opened_us": 170000000,
+       "cells": [
+        10
+       ],
+       "first_window": 17
+      },
+      {
+       "id": "G505-0003",
+       "opened_us": 180000000,
+       "cells": [
+        9
+       ],
+       "first_window": 18
+      },
+      {
+       "id": "G505-0004",
+       "opened_us": 190000000,
+       "cells": [
+        0
+       ],
+       "first_window": 19
+      },
+      {
+       "id": "G505-0005",
+       "opened_us": 190000000,
+       "cells": [
+        14
+       ],
+       "first_window": 19
+      },
+      {
+       "id": "G505-0006",
+       "opened_us": 200000000,
+       "cells": [
+        5
+       ],
+       "first_window": 20
+      },
+      {
+       "id": "G505-0007",
+       "opened_us": 200000000,
+       "cells": [
+        11
+       ],
+       "first_window": 20
+      },
+      {
+       "id": "G505-0009",
+       "opened_us": 220000000,
+       "cells": [
+        6,
+        7
+       ],
+       "first_window": 22
+      },
+      {
+       "id": "G505-0010",
+       "opened_us": 240000000,
+       "cells": [
+        2
+       ],
+       "first_window": 24
+      },
+      {
+       "id": "G505-0011",
+       "opened_us": 320000000,
+       "cells": [
+        10,
+        15
+       ],
+       "first_window": 32
+      },
+      {
+       "id": "G505-0012",
+       "opened_us": 340000000,
+       "cells": [
+        9
+       ],
+       "first_window": 34
+      },
+      {
+       "id": "G505-0013",
+       "opened_us": 370000000,
+       "cells": [
+        11
+       ],
+       "first_window": 37
+      },
+      {
+       "id": "G505-0014",
+       "opened_us": 380000000,
+       "cells": [
+        0,
+        5
+       ],
+       "first_window": 38
+      },
+      {
+       "id": "G505-0015",
+       "opened_us": 450000000,
+       "cells": [
+        14
+       ],
+       "first_window": 45
+      },
+      {
+       "id": "G505-0016",
+       "opened_us": 480000000,
+       "cells": [
+        3
+       ],
+       "first_window": 48
+      },
+      {
+       "id": "G505-0017",
+       "opened_us": 500000000,
+       "cells": [
+        7
+       ],
+       "first_window": 50
+      },
+      {
+       "id": "G505-0018",
+       "opened_us": 540000000,
+       "cells": [
+        2
+       ],
+       "first_window": 54
+      }
+     ],
+     "chance": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    },
+    {
+     "camera": "G299",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 159,
+     "persons_hit": 85,
+     "objects_eligible": 83,
+     "objects_hit": 12,
+     "objects_put_down": 135,
+     "sit_downs": 55,
+     "sit_downs_eligible": 38,
+     "sit_downs_hit": 8,
+     "reported_windows": 35,
+     "all_report_windows": 81,
+     "incidents": 29,
+     "max_incident_cells": 4,
+     "triage_items": 115,
+     "unexplained": 7,
+     "unexplained_ids": [
+      {
+       "id": "G299-0006",
+       "opened_us": 50000000,
+       "cells": [
+        14,
+        15
+       ],
+       "first_window": 5
+      },
+      {
+       "id": "G299-0007",
+       "opened_us": 60000000,
+       "cells": [
+        0
+       ],
+       "first_window": 6
+      },
+      {
+       "id": "G299-0008",
+       "opened_us": 80000000,
+       "cells": [
+        10
+       ],
+       "first_window": 8
+      },
+      {
+       "id": "G299-0011",
+       "opened_us": 310000000,
+       "cells": [
+        4
+       ],
+       "first_window": 31
+      },
+      {
+       "id": "G299-0013",
+       "opened_us": 370000000,
+       "cells": [
+        10,
+        11,
+        14,
+        15
+       ],
+       "first_window": 37
+      },
+      {
+       "id": "G299-0014",
+       "opened_us": 550000000,
+       "cells": [
+        0
+       ],
+       "first_window": 55
+      },
+      {
+       "id": "G299-0016",
+       "opened_us": 680000000,
+       "cells": [
+        3
+       ],
+       "first_window": 68
+      }
+     ],
+     "chance": {
+      "truths": 242,
+      "clusters": 220,
+      "real_recall": 0.4008,
+      "shifted_recall_mean": 0.4061,
+      "shifted_recall_p975": 0.5659,
+      "diff": -0.0053,
+      "diff_ci95": [
+       -0.0776,
+       0.0657
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 38,
+      "clusters": 38,
+      "real_recall": 0.2105,
+      "shifted_recall_mean": 0.1787,
+      "shifted_recall_p975": 0.3145,
+      "diff": 0.0318,
+      "diff_ci95": [
+       -0.1059,
+       0.1909
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G341",
+     "stratum": "busy",
+     "hours": 0.3333333333333333,
+     "persons": 30,
+     "persons_hit": 21,
+     "objects_eligible": 8,
+     "objects_hit": 3,
+     "objects_put_down": 10,
+     "sit_downs": 12,
+     "sit_downs_eligible": 9,
+     "sit_downs_hit": 3,
+     "reported_windows": 36,
+     "all_report_windows": 57,
+     "incidents": 38,
+     "max_incident_cells": 4,
+     "triage_items": 93,
+     "unexplained": 17,
+     "unexplained_ids": [
+      {
+       "id": "G341-0001",
+       "opened_us": 30000000,
+       "cells": [
+        0,
+        1
+       ],
+       "first_window": 3
+      },
+      {
+       "id": "G341-0004",
+       "opened_us": 40000000,
+       "cells": [
+        9
+       ],
+       "first_window": 4
+      },
+      {
+       "id": "G341-0006",
+       "opened_us": 50000000,
+       "cells": [
+        4,
+        8
+       ],
+       "first_window": 5
+      },
+      {
+       "id": "G341-0009",
+       "opened_us": 130000000,
+       "cells": [
+        9
+       ],
+       "first_window": 13
+      },
+      {
+       "id": "G341-0010",
+       "opened_us": 160000000,
+       "cells": [
+        0
+       ],
+       "first_window": 16
+      },
+      {
+       "id": "G341-0013",
+       "opened_us": 250000000,
+       "cells": [
+        8
+       ],
+       "first_window": 25
+      },
+      {
+       "id": "G341-0020",
+       "opened_us": 580000000,
+       "cells": [
+        4,
+        8
+       ],
+       "first_window": 58
+      },
+      {
+       "id": "G341-0022",
+       "opened_us": 590000000,
+       "cells": [
+        14
+       ],
+       "first_window": 59
+      },
+      {
+       "id": "G341-0025",
+       "opened_us": 670000000,
+       "cells": [
+        0
+       ],
+       "first_window": 67
+      },
+      {
+       "id": "G341-0027",
+       "opened_us": 690000000,
+       "cells": [
+        13
+       ],
+       "first_window": 69
+      },
+      {
+       "id": "G341-0029",
+       "opened_us": 780000000,
+       "cells": [
+        14
+       ],
+       "first_window": 78
+      },
+      {
+       "id": "G341-0030",
+       "opened_us": 830000000,
+       "cells": [
+        1
+       ],
+       "first_window": 83
+      },
+      {
+       "id": "G341-0031",
+       "opened_us": 830000000,
+       "cells": [
+        2,
+        3
+       ],
+       "first_window": 83
+      },
+      {
+       "id": "G341-0033",
+       "opened_us": 970000000,
+       "cells": [
+        1
+       ],
+       "first_window": 97
+      },
+      {
+       "id": "G341-0035",
+       "opened_us": 990000000,
+       "cells": [
+        5
+       ],
+       "first_window": 99
+      },
+      {
+       "id": "G341-0036",
+       "opened_us": 990000000,
+       "cells": [
+        9
+       ],
+       "first_window": 99
+      },
+      {
+       "id": "G341-0038",
+       "opened_us": 1120000000,
+       "cells": [
+        12
+       ],
+       "first_window": 112
+      }
+     ],
+     "chance": {
+      "truths": 38,
+      "clusters": 31,
+      "real_recall": 0.6316,
+      "shifted_recall_mean": 0.5722,
+      "shifted_recall_p975": 0.7079,
+      "diff": 0.0594,
+      "diff_ci95": [
+       -0.1466,
+       0.2126
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 9,
+      "clusters": 9,
+      "real_recall": 0.3333,
+      "shifted_recall_mean": 0.4599,
+      "shifted_recall_p975": 0.8833,
+      "diff": -0.1266,
+      "diff_ci95": [
+       -0.4522,
+       0.2455
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     }
+    },
+    {
+     "camera": "G423",
+     "stratum": "busy",
+     "hours": 0.3338888888888889,
+     "persons": 13,
+     "persons_hit": 7,
+     "objects_eligible": 0,
+     "objects_hit": 0,
+     "objects_put_down": 0,
+     "sit_downs": 0,
+     "sit_downs_eligible": 0,
+     "sit_downs_hit": 0,
+     "reported_windows": 6,
+     "all_report_windows": 7,
+     "incidents": 5,
+     "max_incident_cells": 1,
+     "triage_items": 7,
+     "unexplained": 0,
+     "unexplained_ids": [],
+     "chance": {
+      "truths": 13,
+      "clusters": 9,
+      "real_recall": 0.5385,
+      "shifted_recall_mean": 0.3131,
+      "shifted_recall_p975": 0.6154,
+      "diff": 0.2254,
+      "diff_ci95": [
+       -0.0404,
+       0.5841
+      ],
+      "a_above_p975": false,
+      "b_lower_bound_ge_0.10": false,
+      "passes": false
+     },
+     "chance_fall_proxy": {
+      "truths": 0,
+      "passes": false,
+      "reason": "no truth"
+     }
+    }
+   ]
+  }
+ ],
+ "chosen": {
+  "memory_s": 60,
+  "cell_threshold": 0.016,
+  "dwell_s": 30
+ },
+ "selection": "no variant meets the rate limits",
+ "r2_mode": {
+  "G301": [
+   "triage",
+   "too few truths (2) to show it beats chance"
+  ],
+  "G509": [
+   "triage",
+   "too few truths (0) to show it beats chance"
+  ],
+  "G505": [
+   "triage",
+   "too few truths (0) to show it beats chance"
+  ],
+  "G299": [
+   "triage",
+   "does not beat chance"
+  ],
+  "G341": [
+   "triage",
+   "does not beat chance"
+  ],
+  "G423": [
+   "triage",
+   "does not beat chance"
+  ]
+ }
+}

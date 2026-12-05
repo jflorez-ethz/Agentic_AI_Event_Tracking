@@ -1,0 +1,43 @@
+{
+ "protocol": "R2 own stillness signal (after step I5). Offline, local MEVA caches and KPF annotations only, no model call, nothing sent. V3 decisions are not changed: the signal is computed by a separate scorer next to SampleScorer, and i1_check.py must still pass.",
+ "written": "2026-11-28, before any run of the stillness signal on MEVA. Frozen: corrections go in a new file, never here.",
+ "cause_of_the_13_s": "Not a unit error: mog2_history_s = 120 s becomes 600 samples at 200 ms, as intended. MOG2's default learning rate is 1/min(2 x frames seen, history), and a new value joins the background as soon as the old component's weight falls below backgroundRatio (0.9): (1 - 1/600)^n < 0.9 gives n = 63 samples = 12.6 s, i.e. absorption = history x ln(1/0.9) = 0.105 x history. Measured on synthetic frames: 13.4 s at history 600; 6.6 s at 300; 20.2 s at 1200 (warm-up not finished). The name 'history' is not the time an object stays foreground.",
+ "signal": {
+  "module": "src/security_augmented/stillness.py (new); activity_filter.py unchanged",
+  "input": "the same grey frames as V3: 384 px wide, one every 200 ms",
+  "steps": [
+   "Gaussian blur 5 x 5 (as V3)",
+   "long-memory MOG2 (varThreshold 16, shadows off, backgroundRatio 0.9 as V3) with an explicit learning rate alpha = 1 - 0.9^(1/n), n = memory_s / 0.2 s, so that a still object stays foreground for memory_s real seconds; during the first 10 s the rate is 1/(2 x frames seen) so the model can initialise",
+   "motion guard: a pixel is moving if |g(t) - g(t - 200 ms)| > 12 or |g(t) - g(t - 1 s)| > 12 (V3's diff_threshold)",
+   "still mask = foreground and not moving, opened 3 x 3, blobs >= 12 px (V3's min_blob_px)",
+   "per-cell share of the still mask on the 4 x 4 grid (V3's grid)"
+  ],
+  "dwell": "per cell, a run starts when the share reaches cell_threshold and continues while gaps below it last <= 2 s. The cell becomes eligible when the run has lasted dwell_s. It is reported at that sample, then every 60 s while the run lasts.",
+  "global_guard": "a sample where more than 12 of the 16 cells reach cell_threshold is a global change (lighting, camera moved): every run is reset and nothing is reported for that sample",
+  "window_output": "for each 10 s window: the cells reported at any sample inside it (read over the whole window, not at its last sample)",
+  "r2": "R2 uses this signal instead of V3's still_change. The candidate is available at the window's end."
+ },
+ "variants": {
+  "memory_s": [60, 120, 300],
+  "cell_threshold": [0.004, 0.016],
+  "dwell_s": [15, 30],
+  "count": 12,
+  "why": "0.004 of a cell is about a distant person at 384 px (G505 median box 144 px^2 = 0.028 of a 96 x 54 cell, partly hidden by the motion guard); 0.016 is a tighter option. dwell 30 s is ARCHITECTURE.md's value; 15 s is the option that leaves room in the 60 s fall delay."
+ },
+ "data": {
+  "tuning": "the 6 development cameras only (meva_selection.json): G301, G509, G505 (quiet), G299, G341, G423 (busy), 20 min each. The test cameras (G326, G419, G421, G424, G339) are not opened by this protocol.",
+  "caviar": "not used: the CAVIAR development clips last 25-66 s, too short for a 15-30 s dwell after the event (Rest_FallOnFloor falls at 26.4 s in a 40.6 s clip)."
+ },
+ "truth": {
+  "still_person": "per annotated person track (KPF geometry, boxes exist only during annotated activities): a dwell run is a maximal run of 200 ms samples where the box centre has stayed within 0.5 x box height of its current position for the previous 30 s (the O5 rule of meva_ceiling_plan.json). Eligibility time te = first sample of the run.",
+  "placed_object": "each person_puts_down_object event with a non-person actor box: the object position is that actor's last box in the event. It is not eligible if a person_picks_up_object event whose non-person box overlaps it (IoU >= 0.3) starts within 30 s after the put-down ends (object identities are not kept across events, so the match is by place). te = end + 30 s. Not eligible if te is after the end of the camera's 20 min.",
+  "cells": "the 4 x 4 cells a box overlaps, in the source frame",
+  "hit": "an R2 candidate whose cells intersect the truth's cells, available (window end) within [te - 30 s, te + 60 s]; 60 s is ARCHITECTURE.md's proposed business delay after eligibility",
+  "explained": "an opened R2 incident is explained if its cells intersect any annotated box (any class) at some sample within [opening window start - 30 s, opening window end]"
+ },
+ "measures": "per variant and per stratum (quiet, busy), pooled over cameras: still-person recall, placed-object recall, R2 incidents opened per camera-hour (after the registry merge of step I5), and unexplained incidents per camera-hour. Per camera rows as well.",
+ "selection": "Admissible: incidents opened <= 10 per camera-hour on dev quiet and <= 30 on dev busy (ARCHITECTURE.md, G2). Among admissible variants: highest pooled recall over still persons and placed objects together; ties -> fewer incidents per hour, then shorter memory. If none is admissible: among variants with <= 10 per hour on quiet, the one with the fewest busy incidents per hour; if none, the fewest incidents per hour overall; the G2 rate criterion is then reported as failed.",
+ "eye_check": "for the chosen variant, 20 unexplained incidents drawn with random.Random(20261128) over the 6 development cameras, each looked at on the cached 384 px frames at the dwell start and at the report, with the cells drawn. Classes: still person, parked or stopped vehicle, placed object, ghost (something that left, revealing background), lighting or shadow, other real change, nothing visible. 'False alert' = ghost, lighting or shadow, or nothing visible.",
+ "acceptance": "tests/test_incidents.py: the strict xfail 'a person who walks in and stops' passes without its marker; every other test and i1_check.py pass.",
+ "outputs": "experiments/cv_filter/r2_still.py, r2_still.json, r2_still_eye.json, R2_STILL.md; frames for the eye check in data/meva/audit/r2/ (gitignored, local only)"
+}

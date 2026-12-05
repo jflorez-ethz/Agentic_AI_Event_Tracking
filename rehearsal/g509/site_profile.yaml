@@ -1,0 +1,18 @@
+# Site profile for the G509 rehearsal. The closed zone is the perception chain's DEMO zone
+# (experiments/cv_filter/zones/G509_demo.json): cells 9 and 10, the staircase, armed all day.
+# It is fictitious and NOT validated by the business. The roster and badge log are empty on purpose:
+# no record explains the person on the stairs, so the agent is expected to escalate.
+
+site:
+  name: G509 rehearsal (MEVA bus station, demo zone, not validated)
+  index: rehearsal/g509/index.json
+  closed: [["00:00", "24:00"]]
+
+cameras:
+  - id: G509
+    area: Bus station stairs
+    zones:
+      - name: Staircase (demo zone, not validated)
+        cells: [9, 10]
+        armed: [["00:00", "24:00"]]
+        left_out: Everything outside the staircase (all cells except 9 and 10).

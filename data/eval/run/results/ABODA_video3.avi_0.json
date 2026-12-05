@@ -1,0 +1,172 @@
+{
+ "id": "ABODA|video3.avi|0",
+ "incidents": [],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": [
+   {
+    "kind": "object_hint",
+    "cells": [
+     1,
+     0,
+     4,
+     5
+    ],
+    "t_us": 64539000,
+    "key": "ABODA_video3.avi_0|eval|50000000|v3",
+    "window": 5,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A bag is left unattended on the ground as a pedestrian walks away from it.",
+    "summary": "A pedestrian drops a bag on the walkway and walks away, leaving it behind.",
+    "sent_us": 60000000,
+    "response_us": 64539000,
+    "board": {
+     "path": "data/boards/ABODA_video3.avi_0/1c3a329d976cb4573316663377ac08d58c62d2b2356947ff5420109a788ea710.jpg",
+     "sha256": "1c3a329d976cb4573316663377ac08d58c62d2b2356947ff5420109a788ea710",
+     "window": 5,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     5,
+     4,
+     0,
+     1
+    ],
+    "t_us": 73478000,
+    "key": "ABODA_video3.avi_0|eval|60000000|v3",
+    "window": 6,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A dark bag is left unattended on the pavement while the owner walks away in t3.",
+    "summary": "A man sets a bag on the ground and walks away, leaving the object unattended.",
+    "sent_us": 70000000,
+    "response_us": 73478000,
+    "board": {
+     "path": "data/boards/ABODA_video3.avi_0/f415f87dcfc21fe06027ce318c7386f34a962bb2ed5ee9d16b09e0817290dea8.jpg",
+     "sha256": "f415f87dcfc21fe06027ce318c7386f34a962bb2ed5ee9d16b09e0817290dea8",
+     "window": 6,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [],
+    "t_us": 73478000,
+    "key": "ABODA_video3.avi_0|eval|60000000|v3",
+    "window": 6,
+    "verdict": "OBJECT_LEFT",
+    "region": "V",
+    "reason": "A bag remains abandoned on the sidewalk after the person leaves the spot.",
+    "summary": "A man sets a bag on the ground and walks away, leaving the object unattended.",
+    "sent_us": 70000000,
+    "response_us": 73478000,
+    "board": {
+     "path": "data/boards/ABODA_video3.avi_0/f415f87dcfc21fe06027ce318c7386f34a962bb2ed5ee9d16b09e0817290dea8.jpg",
+     "sha256": "f415f87dcfc21fe06027ce318c7386f34a962bb2ed5ee9d16b09e0817290dea8",
+     "window": 6,
+     "zoom": null
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     1,
+     2,
+     5,
+     6
+    ],
+    "t_us": 82244000,
+    "key": "ABODA_video3.avi_0|eval|70000000|v3",
+    "window": 7,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z2",
+    "reason": "A dark bag is left unattended on the pavement across all three time frames while pedestrians walk away.",
+    "summary": "A dark bag is left unattended on the tiled pedestrian walkway while people move past it.",
+    "sent_us": 80000000,
+    "response_us": 82244000,
+    "board": {
+     "path": "data/boards/ABODA_video3.avi_0/98f85a547d4f6a24557a978d68d11653a409b90b1d9840437c26ba6a5b497b2b.jpg",
+     "sha256": "98f85a547d4f6a24557a978d68d11653a409b90b1d9840437c26ba6a5b497b2b",
+     "window": 7,
+     "zoom": "Z2"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [],
+    "t_us": 82244000,
+    "key": "ABODA_video3.avi_0|eval|70000000|v3",
+    "window": 7,
+    "verdict": "OBJECT_LEFT",
+    "region": "V",
+    "reason": "An unattended dark bag remains on the tiled walkway without an owner nearby across the sequence.",
+    "summary": "A dark bag is left unattended on the tiled pedestrian walkway while people move past it.",
+    "sent_us": 80000000,
+    "response_us": 82244000,
+    "board": {
+     "path": "data/boards/ABODA_video3.avi_0/98f85a547d4f6a24557a978d68d11653a409b90b1d9840437c26ba6a5b497b2b.jpg",
+     "sha256": "98f85a547d4f6a24557a978d68d11653a409b90b1d9840437c26ba6a5b497b2b",
+     "window": 7,
+     "zoom": null
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     6,
+     5,
+     2,
+     1
+    ],
+    "t_us": 91096000,
+    "key": "ABODA_video3.avi_0|eval|80000000|v3",
+    "window": 8,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A dark bag is left unattended on the pavement.",
+    "summary": "A dark bag is left unattended on the sidewalk as pedestrians walk by.",
+    "sent_us": 87000000,
+    "response_us": 91096000,
+    "board": {
+     "path": "data/boards/ABODA_video3.avi_0/e79b6b864f2cf46061b4c9881c557429c1de5f67e933440f937e9eaabb1c0809.jpg",
+     "sha256": "e79b6b864f2cf46061b4c9881c557429c1de5f67e933440f937e9eaabb1c0809",
+     "window": 8,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   }
+  ]
+ },
+ "log": {
+  "calls": 9,
+  "attempts": 9,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 6
+ },
+ "budget_refusals": 0
+}

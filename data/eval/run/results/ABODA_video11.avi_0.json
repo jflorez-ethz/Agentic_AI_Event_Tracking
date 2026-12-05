@@ -1,0 +1,96 @@
+{
+ "id": "ABODA|video11.avi|0",
+ "incidents": [],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": [
+   {
+    "kind": "object_hint",
+    "cells": [
+     6,
+     5,
+     9,
+     10
+    ],
+    "t_us": 54710000,
+    "key": "ABODA_video11.avi_0|eval|40000000|v3",
+    "window": 4,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "An orange object is left unattended on the checkerboard floor across all three timeframes.",
+    "summary": "An unattended orange object is observed sitting on the patterned floor in a crowded hall.",
+    "sent_us": 50000000,
+    "response_us": 54710000,
+    "board": {
+     "path": "data/boards/ABODA_video11.avi_0/b11d57fbbcc7f4440d49422ddeabfc9b95a89b6cc2b3a3896a7df6aeeef000a0.jpg",
+     "sha256": "b11d57fbbcc7f4440d49422ddeabfc9b95a89b6cc2b3a3896a7df6aeeef000a0",
+     "window": 4,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     11,
+     10,
+     14,
+     15
+    ],
+    "t_us": 152242000,
+    "key": "ABODA_video11.avi_0|eval|140000000|v3",
+    "window": 14,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "An unattended orange object/bag is sitting on the checkered floor unattended across all timestamps.",
+    "summary": "An unattended orange object is left on the checkered floor in a public hall with pedestrians moving around.",
+    "sent_us": 150000000,
+    "response_us": 152242000,
+    "board": {
+     "path": "data/boards/ABODA_video11.avi_0/7bf9189311a8e6767d8758086d89822df37ca82c2559d7c5326c8c3308d9310e.jpg",
+     "sha256": "7bf9189311a8e6767d8758086d89822df37ca82c2559d7c5326c8c3308d9310e",
+     "window": 14,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [],
+    "t_us": 152242000,
+    "key": "ABODA_video11.avi_0|eval|140000000|v3",
+    "window": 14,
+    "verdict": "OBJECT_LEFT",
+    "region": "V",
+    "reason": "An orange bag remains unattended on the checkered floor of the main hall.",
+    "summary": "An unattended orange object is left on the checkered floor in a public hall with pedestrians moving around.",
+    "sent_us": 150000000,
+    "response_us": 152242000,
+    "board": {
+     "path": "data/boards/ABODA_video11.avi_0/7bf9189311a8e6767d8758086d89822df37ca82c2559d7c5326c8c3308d9310e.jpg",
+     "sha256": "7bf9189311a8e6767d8758086d89822df37ca82c2559d7c5326c8c3308d9310e",
+     "window": 14,
+     "zoom": null
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   }
+  ]
+ },
+ "log": {
+  "calls": 15,
+  "attempts": 15,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 3
+ },
+ "budget_refusals": 0
+}

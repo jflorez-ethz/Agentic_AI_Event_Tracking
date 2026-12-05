@@ -1,0 +1,1038 @@
+{
+ "source": "https://www.crcv.ucf.edu/data1/chenchen/UCF_Crimes.zip",
+ "archive_bytes": 102957372377,
+ "extraction": "member by member, byte ranges, CRC-32 and size checked against the central directory",
+ "incident_videos": [
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault001_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault001_x264.mp4",
+   "bytes": 21066405,
+   "crc32_ok": true,
+   "sha256": "3b83cf948fef884ede2b86a2d3fe68de779b9c81301a5c653fbb329bfc243274",
+   "duration_s": 82.918
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault002_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault002_x264.mp4",
+   "bytes": 22476834,
+   "crc32_ok": true,
+   "sha256": "8bcf6a76c38e32e0ea3c57f6ce5618017043ab85bb6a698155542d8e0295860e",
+   "duration_s": 84.113
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault003_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault003_x264.mp4",
+   "bytes": 36996660,
+   "crc32_ok": true,
+   "sha256": "b61ad20b2ea44c50b8b77d2609574cab42a28871ec82379ba060c44e0a8d22f4",
+   "duration_s": 148.1
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault004_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault004_x264.mp4",
+   "bytes": 26761725,
+   "crc32_ok": true,
+   "sha256": "0854476a29e84c824f4971f7df881bb9abc117df83b08063e9e3eb495aa9942a",
+   "duration_s": 107.433
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault005_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault005_x264.mp4",
+   "bytes": 7142443,
+   "crc32_ok": true,
+   "sha256": "484b264ada6619c8344095c76adf86fd6500086f3dc6b98b3aea95188291aabe",
+   "duration_s": 40.567
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault006_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault006_x264.mp4",
+   "bytes": 68380776,
+   "crc32_ok": true,
+   "sha256": "c04e1b6f5c4a22d6928511da25217347800e2509f4cb4ea43476867395e14f31",
+   "duration_s": 269.867
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault007_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault007_x264.mp4",
+   "bytes": 18655704,
+   "crc32_ok": true,
+   "sha256": "5703e404ce549b8d69f03a5d5f6e8db825b64169293d643a2fe2e106f77f84ba",
+   "duration_s": 65.067
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault008_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault008_x264.mp4",
+   "bytes": 64507217,
+   "crc32_ok": true,
+   "sha256": "6bc4033f5759b24b8d5de7c25dfa9cd710ba62d0b419c9f16c5bf861aa3f5120",
+   "duration_s": 251.2
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault009_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault009_x264.mp4",
+   "bytes": 30447821,
+   "crc32_ok": true,
+   "sha256": "11e23b36ef1adc656f1f0feeb7527babe3d4889ab5db8dc3d4bc2bfddbb52512",
+   "duration_s": 120.06
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault010_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault010_x264.mp4",
+   "bytes": 115244426,
+   "crc32_ok": true,
+   "sha256": "324c35712dd3322e6d9d1396ae30fee346ef4f28076c34a644f4379b43911edf",
+   "duration_s": 539.353
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault011_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault011_x264.mp4",
+   "bytes": 20113377,
+   "crc32_ok": true,
+   "sha256": "53e6260712d1c7685c80cce76514aed20748d1b3c2e68b9dbed9797ac3085338",
+   "duration_s": 76.346
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault012_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault012_x264.mp4",
+   "bytes": 4989936,
+   "crc32_ok": true,
+   "sha256": "e06d611b896b2e3e014ad62493666a7108f006d3b530f8e7e25c711aa21c3cf2",
+   "duration_s": 26.331
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault013_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault013_x264.mp4",
+   "bytes": 15365954,
+   "crc32_ok": true,
+   "sha256": "6f8de30b1fdaf10ff1b82ae2c9017d4b78b2ac58563da85fbc285029b7a911ef",
+   "duration_s": 79.319
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault014_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault014_x264.mp4",
+   "bytes": 11083650,
+   "crc32_ok": true,
+   "sha256": "716b375995824fedb64491cad2874b7955450c51b21b847ffcf7949595d67b65",
+   "duration_s": 63.589
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault015_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault015_x264.mp4",
+   "bytes": 13073396,
+   "crc32_ok": true,
+   "sha256": "429fbaf5cdf8b3946d914bc5f6b466817b71c641f0635c926f1bb5a158782176",
+   "duration_s": 49.389
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault016_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault016_x264.mp4",
+   "bytes": 43823544,
+   "crc32_ok": true,
+   "sha256": "616104b9e0ca433f76c959003329118b02cf1825dc138fb319148a24806fedad",
+   "duration_s": 220.589
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault017_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault017_x264.mp4",
+   "bytes": 24747870,
+   "crc32_ok": true,
+   "sha256": "acc309f93f5088653654d3f5743479688ab335e8adcee3b87829bee8ba35ac04",
+   "duration_s": 81.667
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault018_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault018_x264.mp4",
+   "bytes": 1060732,
+   "crc32_ok": true,
+   "sha256": "356a959dd9be5eca3b737e21209a73cc0a202e10fa02f22e0a7e142cf9e7013a",
+   "duration_s": 12.515
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault019_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault019_x264.mp4",
+   "bytes": 16920347,
+   "crc32_ok": true,
+   "sha256": "c98b772f10653d22f1261db8c5762deb3e8fd1af8c7d84c058f5eb0dafee2383",
+   "duration_s": 84.613
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault020_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault020_x264.mp4",
+   "bytes": 3912419,
+   "crc32_ok": true,
+   "sha256": "4e5dac8a883c9500912cc0de69af183eeb49e0b6f2aa24e7d865c57bed268a34",
+   "duration_s": 15.928
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault022_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault022_x264.mp4",
+   "bytes": 16968901,
+   "crc32_ok": true,
+   "sha256": "b15a487783ef61be41be7239d2824c903a5b29e5586453bec2bb3d247bc61712",
+   "duration_s": 84.055
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault023_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault023_x264.mp4",
+   "bytes": 7103869,
+   "crc32_ok": true,
+   "sha256": "88b988323d48a482e95fcbee72ee3a9f153399c45447b7092c7a125eac38ae8f",
+   "duration_s": 33.767
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault024_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault024_x264.mp4",
+   "bytes": 4011669,
+   "crc32_ok": true,
+   "sha256": "4d1413014b52b138608a870452a5102acdfec569a3c288dd7c8e43db52eebeaa",
+   "duration_s": 14.897
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault025_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault025_x264.mp4",
+   "bytes": 11651482,
+   "crc32_ok": true,
+   "sha256": "6dd87ed9972fdf2dc590ce0e48da387dd6c545cf711f5dab8d69acf7458bcdcf",
+   "duration_s": 38.823
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault026_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault026_x264.mp4",
+   "bytes": 4352934,
+   "crc32_ok": true,
+   "sha256": "ce12e7e35c424296f97eb646853127774dc93f0d73c4100cd4a419572c621725",
+   "duration_s": 28.188
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault027_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault027_x264.mp4",
+   "bytes": 51472036,
+   "crc32_ok": true,
+   "sha256": "7caedf1c5226d1c6b4f94c00c8902c8c308b0e3bd19a731244c50d7e0fa7e52a",
+   "duration_s": 231.641
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault028_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault028_x264.mp4",
+   "bytes": 22069311,
+   "crc32_ok": true,
+   "sha256": "e423a09305db49fab3d5510b9c17e6fb66de5fe4f684f0f0d3d99e30d6777721",
+   "duration_s": 87.841
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault029_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault029_x264.mp4",
+   "bytes": 5037764,
+   "crc32_ok": true,
+   "sha256": "ce2396e9b19753d01ba35d1f968fcc6760efd1cae0a2428eb2cbcb5ac359da4b",
+   "duration_s": 20.33
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault030_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault030_x264.mp4",
+   "bytes": 14364391,
+   "crc32_ok": true,
+   "sha256": "d2073865e597cb7ce9fd96637f26fa0b90fe9ddc6cf6bb9b5a75c4ab762cd09e",
+   "duration_s": 58.922
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault031_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault031_x264.mp4",
+   "bytes": 6574902,
+   "crc32_ok": true,
+   "sha256": "b4638a8ab342913eda0c24bcc900d7831d5059baddc4569bcc9164e97d5c150b",
+   "duration_s": 25.217
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault032_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault032_x264.mp4",
+   "bytes": 4280894,
+   "crc32_ok": true,
+   "sha256": "07b752be6c86a77955f584125306f751a403bce658f70f85a32b303857a96467",
+   "duration_s": 19.067
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault033_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault033_x264.mp4",
+   "bytes": 11223003,
+   "crc32_ok": true,
+   "sha256": "e4a9bcec2f5f344c7ba18c1915b9b209949a6630ba2ece64933ca7704e665f95",
+   "duration_s": 42.639
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault034_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault034_x264.mp4",
+   "bytes": 16110825,
+   "crc32_ok": true,
+   "sha256": "990628ef43af77b77f3fce973925e1641e904b6a453bbb8c706b462750a6c543",
+   "duration_s": 77.322
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault035_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault035_x264.mp4",
+   "bytes": 6208430,
+   "crc32_ok": true,
+   "sha256": "1d449d2c5e57d71756ca6a92dbc42e3749c06bf74279b600e603ba5b82382bcd",
+   "duration_s": 30.0
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault036_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault036_x264.mp4",
+   "bytes": 5421191,
+   "crc32_ok": true,
+   "sha256": "535eb161800a873bcf685a64c015d193f100f8e93b6726f246e98c15f8b26754",
+   "duration_s": 30.463
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault037_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault037_x264.mp4",
+   "bytes": 26740175,
+   "crc32_ok": true,
+   "sha256": "63b8ae96c5ebd94620e97f4b68f156366a082b80da6024150aaf68ec4123132a",
+   "duration_s": 106.951
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault038_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault038_x264.mp4",
+   "bytes": 1139915,
+   "crc32_ok": true,
+   "sha256": "aaa157f51c8c068b96ad2e967acaf591061e1601050677a352330cc547445649",
+   "duration_s": 4.61
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault039_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault039_x264.mp4",
+   "bytes": 2026758,
+   "crc32_ok": true,
+   "sha256": "ea12ebf923f01eeba6a3967dc5f6fc8067ab4b619b7452c26b67382671d5ec24",
+   "duration_s": 9.833
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault040_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault040_x264.mp4",
+   "bytes": 21250665,
+   "crc32_ok": true,
+   "sha256": "4b28cc9de109fcdd766cd2b03c14ca5604d13d222e021cdcfb232da06eb6dd42",
+   "duration_s": 126.047
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault041_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault041_x264.mp4",
+   "bytes": 35096043,
+   "crc32_ok": true,
+   "sha256": "d7af195856e82e3ab23029a9bdbb775cf1b733276c2c5e40fd891413a79ff2a9",
+   "duration_s": 167.433
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault042_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault042_x264.mp4",
+   "bytes": 79840060,
+   "crc32_ok": true,
+   "sha256": "e26ec59119a4ed6d66296a098782def34e240a995cafe51a6b2c96cb2437a897",
+   "duration_s": 299.816
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault044_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault044_x264.mp4",
+   "bytes": 6662542,
+   "crc32_ok": true,
+   "sha256": "8aa4bb5287a63c35e304efb63ecf096123a4855691af9cb85b6fcccde41d63f5",
+   "duration_s": 25.471
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault045_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault045_x264.mp4",
+   "bytes": 6265796,
+   "crc32_ok": true,
+   "sha256": "d870cb287636f390c9c044e803b338133826d31ebf7899eb5c1a933cbaddeeb2",
+   "duration_s": 37.407
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault046_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault046_x264.mp4",
+   "bytes": 5694888,
+   "crc32_ok": true,
+   "sha256": "95d09637d2a26923a73ea8b346c2c6107a3834db7adc1a50fa058d3dd5437087",
+   "duration_s": 31.786
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault047_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault047_x264.mp4",
+   "bytes": 17939544,
+   "crc32_ok": true,
+   "sha256": "9cb03b46c4a664adff5b8883749ccf5a798bec9510b237e70e8a9d6be1953e77",
+   "duration_s": 111.2
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault048_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault048_x264.mp4",
+   "bytes": 14955214,
+   "crc32_ok": true,
+   "sha256": "7174b097e7bb43e2a20c44e97643f983d6f49f86dd389350328ca7e32bcb787e",
+   "duration_s": 60.039
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault049_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault049_x264.mp4",
+   "bytes": 4994381,
+   "crc32_ok": true,
+   "sha256": "dbca50272de6e866ac7d09a1d833e169637ee827afceb8139dbcf8a3129ebfe4",
+   "duration_s": 44.21
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault050_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault050_x264.mp4",
+   "bytes": 4371386,
+   "crc32_ok": true,
+   "sha256": "4ea6f0a2a1aeb53af12e79c720efc3c08b01786292e1737a55440fb3137ab2c6",
+   "duration_s": 20.826
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault051_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault051_x264.mp4",
+   "bytes": 4273777,
+   "crc32_ok": true,
+   "sha256": "3b625aa3a19f0405407d417657629277377a973e504457e5f8d43f0c5cd9347a",
+   "duration_s": 20.062
+  },
+  {
+   "class": "Assault",
+   "member": "UCF_Crimes/Videos/Assault/Assault052_x264.mp4",
+   "file": "data/ucf_crime/Assault/Assault052_x264.mp4",
+   "bytes": 5090465,
+   "crc32_ok": true,
+   "sha256": "efb5fa4e40460752a1ea0df8a682ef8101eeeeb189e63148a3854b8c4d68f570",
+   "duration_s": 26.331
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting002_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting002_x264.mp4",
+   "bytes": 16956492,
+   "crc32_ok": true,
+   "sha256": "c1b32e3e549ca0b076e69f69ef564a40aef3cfe7e4d787b18b7ddd6a9e0b7b9c",
+   "duration_s": 89.651
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting003_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting003_x264.mp4",
+   "bytes": 28076150,
+   "crc32_ok": true,
+   "sha256": "7685eae43e2d5f080dea79c530a4f461ab8ff9aa538729011a22bdcc2d488612",
+   "duration_s": 103.414
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting004_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting004_x264.mp4",
+   "bytes": 121757725,
+   "crc32_ok": true,
+   "sha256": "e93bb27e96279ff1a740d96f4e4bc5de5a5fe324deffa435e2dd58fd285f9916",
+   "duration_s": 559.252
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting005_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting005_x264.mp4",
+   "bytes": 8534771,
+   "crc32_ok": true,
+   "sha256": "9261752fd68985c307b893f4c01a8984018ad03df94757745d789d66b794f6d7",
+   "duration_s": 59.467
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting006_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting006_x264.mp4",
+   "bytes": 9147032,
+   "crc32_ok": true,
+   "sha256": "4b2a2e7791dce5c173a6fe164da0cab0f32942f40a0bc478ca57c91d0b002d8a",
+   "duration_s": 31.467
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting007_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting007_x264.mp4",
+   "bytes": 31344116,
+   "crc32_ok": true,
+   "sha256": "737f2d727b1d35f4ff78c6d873b45f18f3db7a18b52711fb2dc289f70827eab0",
+   "duration_s": 126.467
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting008_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting008_x264.mp4",
+   "bytes": 110842342,
+   "crc32_ok": true,
+   "sha256": "11be3136948b1c35715bdbb937f5301cce27f9b081143fe7cdc17bf199f40914",
+   "duration_s": 437.8
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting009_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting009_x264.mp4",
+   "bytes": 17860208,
+   "crc32_ok": true,
+   "sha256": "6a6c304c7412062617c61345b1fa493bc9c92414b45e691b010d693f44f7488a",
+   "duration_s": 71.067
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting010_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting010_x264.mp4",
+   "bytes": 45606324,
+   "crc32_ok": true,
+   "sha256": "5cee348d54ba4fbd3ea40038715c956655193d461369f59cc7e85935b257af84",
+   "duration_s": 195.5
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting011_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting011_x264.mp4",
+   "bytes": 69021009,
+   "crc32_ok": true,
+   "sha256": "33be541d323fd68d6d440734f5ad9f28071d0b6582ac6d9699a82a689249af35",
+   "duration_s": 274.667
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting012_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting012_x264.mp4",
+   "bytes": 9506976,
+   "crc32_ok": true,
+   "sha256": "2397e64a94951971c265b88b33462ddee6a5a2319eb50222ace16aed962a0657",
+   "duration_s": 38.967
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting013_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting013_x264.mp4",
+   "bytes": 12413136,
+   "crc32_ok": true,
+   "sha256": "06ff40df1a80df258e2bab82a516173c7e2d54e8944dce90e6daa86a0610f3a3",
+   "duration_s": 47.8
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting014_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting014_x264.mp4",
+   "bytes": 38691052,
+   "crc32_ok": true,
+   "sha256": "dc4ce40ee5d05b68748ab819602e358f685f5436f4bbbc68d1b91d7b80c6e4e0",
+   "duration_s": 156.804
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting015_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting015_x264.mp4",
+   "bytes": 88233589,
+   "crc32_ok": true,
+   "sha256": "99bd9ca0bdd6e398cc48df8f676a6259e7add2d42f659ce39019d3b580dce9e6",
+   "duration_s": 330.93
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting016_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting016_x264.mp4",
+   "bytes": 22400970,
+   "crc32_ok": true,
+   "sha256": "af6605c605841a59f884089136612805238a6fe400e9d3308c8120f2c8e289a4",
+   "duration_s": 96.826
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting017_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting017_x264.mp4",
+   "bytes": 18930560,
+   "crc32_ok": true,
+   "sha256": "a0b8f3a58b5da1ac8e4b882489fe25a46873b722850d65be413e26c6226c84b5",
+   "duration_s": 69.267
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting018_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting018_x264.mp4",
+   "bytes": 5519077,
+   "crc32_ok": true,
+   "sha256": "a135cc99b9b7d1f314375cc5e29b6a38aa1131544bf0d9ca133a95644668abf6",
+   "duration_s": 46.346
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting019_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting019_x264.mp4",
+   "bytes": 26035495,
+   "crc32_ok": true,
+   "sha256": "617eb17eb6395a74abc1a8d3e58e4906b3ba47459931cd8c474d630daba8f2a0",
+   "duration_s": 107.229
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting020_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting020_x264.mp4",
+   "bytes": 18413539,
+   "crc32_ok": true,
+   "sha256": "85c13d7baa85f3a4c78703f575deb45092b82b6433f6edf73cd4b6438bceab03",
+   "duration_s": 73.667
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting021_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting021_x264.mp4",
+   "bytes": 30379660,
+   "crc32_ok": true,
+   "sha256": "7d70cbe620a2706df47ab8cf4503ddede7bed17409da1f6d9baf470f310db4d5",
+   "duration_s": 118.931
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting022_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting022_x264.mp4",
+   "bytes": 36052528,
+   "crc32_ok": true,
+   "sha256": "cc6d19723bcb981e4ef0abd1219559f8f42f8fc57da8319eae32b9463edd9996",
+   "duration_s": 145.124
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting023_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting023_x264.mp4",
+   "bytes": 3445440,
+   "crc32_ok": true,
+   "sha256": "4abd559b41063c50b020320c28601fda56812ef7013da9fa4369e5e7d5d0ac8e",
+   "duration_s": 34.167
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting024_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting024_x264.mp4",
+   "bytes": 54892178,
+   "crc32_ok": true,
+   "sha256": "9ced07b25a34171ccbc866d5bd4274a3feb083201dcfd11c3736fd468d1206d9",
+   "duration_s": 218.144
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting025_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting025_x264.mp4",
+   "bytes": 42990902,
+   "crc32_ok": true,
+   "sha256": "c978b8b7c9f56783788591216042baa3c35f9434178ad52b529ae5407bc7acff",
+   "duration_s": 159.381
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting026_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting026_x264.mp4",
+   "bytes": 16126352,
+   "crc32_ok": true,
+   "sha256": "830ca909f4b555dac8c34177452903853cb4cffccd63371bdf5c934642274656",
+   "duration_s": 116.818
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting027_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting027_x264.mp4",
+   "bytes": 33464183,
+   "crc32_ok": true,
+   "sha256": "a4c9d3b0207c6028a55a4d651c1b6b3351a8b0c3d6fe6acf8ebf56342c103519",
+   "duration_s": 128.425
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting028_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting028_x264.mp4",
+   "bytes": 22494921,
+   "crc32_ok": true,
+   "sha256": "698a0d4a33eddc02e7d63e62c4c7ecf63d80de2ab36617f2f43bdc7afa23a90a",
+   "duration_s": 80.841
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting029_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting029_x264.mp4",
+   "bytes": 20245334,
+   "crc32_ok": true,
+   "sha256": "1e6da3072b08d449526ac8555adbf7b936098a876134ab6fd6a7bbf472c15f39",
+   "duration_s": 145.86
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting030_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting030_x264.mp4",
+   "bytes": 17024220,
+   "crc32_ok": true,
+   "sha256": "6e2ea8d8ace7124e314563fb5928c0ead38fc21a2fd6f1760718d073bb425e64",
+   "duration_s": 74.7
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting031_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting031_x264.mp4",
+   "bytes": 77928450,
+   "crc32_ok": true,
+   "sha256": "06e99c9b628c2a77d742a99e78202322524088a33aaaa5c673d6e0932a7ac3e1",
+   "duration_s": 300.041
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting032_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting032_x264.mp4",
+   "bytes": 12045086,
+   "crc32_ok": true,
+   "sha256": "e1b5fd021d5f59053c475dc0f25be706068cbb9678076d71fe30d56d7eee614e",
+   "duration_s": 44.807
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting033_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting033_x264.mp4",
+   "bytes": 8078251,
+   "crc32_ok": true,
+   "sha256": "622f028b78acc1de0092a24eaaf54d4462e868f0c6ce4a8be327fa5c3e4f3964",
+   "duration_s": 36.866
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting034_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting034_x264.mp4",
+   "bytes": 46091937,
+   "crc32_ok": true,
+   "sha256": "aeaf8149e078f0c6d606eb6b38981e4c01d87dd84601ca148678cb9162145f05",
+   "duration_s": 208.887
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting035_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting035_x264.mp4",
+   "bytes": 6793254,
+   "crc32_ok": true,
+   "sha256": "b19b6baeae5df44c1056396a6cc2b98e51c6d4672b2c4cc1e7904be6e3bd9225",
+   "duration_s": 32.043
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting036_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting036_x264.mp4",
+   "bytes": 31597724,
+   "crc32_ok": true,
+   "sha256": "10da7fe0107bc07ac654c659bdcf1c60d05ae4b4ae9069bd509b9a6f7b1e8c43",
+   "duration_s": 126.004
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting037_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting037_x264.mp4",
+   "bytes": 32343397,
+   "crc32_ok": true,
+   "sha256": "89ef7191e2b1d7e627e9bdcdc503c988d04369e19bf8575afe298ccb9c241b1e",
+   "duration_s": 145.347
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting038_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting038_x264.mp4",
+   "bytes": 6099419,
+   "crc32_ok": true,
+   "sha256": "923e7eb1a6b598ddc67970fd20187b87de8d33cf4014f0bd7e33699a632572d9",
+   "duration_s": 26.835
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting039_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting039_x264.mp4",
+   "bytes": 59682298,
+   "crc32_ok": true,
+   "sha256": "0d778edf90f4301ee04fd5278216732769a44ecb9ab2cbeaa6bcf2150bc2b018",
+   "duration_s": 227.4
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting040_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting040_x264.mp4",
+   "bytes": 14026415,
+   "crc32_ok": true,
+   "sha256": "53aa9ac0d298f3630ecfff95493ce559aa05f8de035f95eafc2d4523c10c3c32",
+   "duration_s": 77.663
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting041_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting041_x264.mp4",
+   "bytes": 205084749,
+   "crc32_ok": true,
+   "sha256": "fb7f123d2917d42d90528bb70873f390c82de30fbb11e36b5aa304058ba811f6",
+   "duration_s": 1054.756
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting042_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting042_x264.mp4",
+   "bytes": 17918073,
+   "crc32_ok": true,
+   "sha256": "b9bb7d2063b499c45901e671a241e8dd618537bd40c03a9991f698e9fcc45080",
+   "duration_s": 74.572
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting043_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting043_x264.mp4",
+   "bytes": 27088160,
+   "crc32_ok": true,
+   "sha256": "723372b37279da9baab052f654cce8450c792efe22d8a2af8b6462ab542e3d67",
+   "duration_s": 104.773
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting044_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting044_x264.mp4",
+   "bytes": 53829387,
+   "crc32_ok": true,
+   "sha256": "40185a76b6c790ba3234e819c5bf238e7775d2f4b36ec4b41e49cea901517775",
+   "duration_s": 209.619
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting045_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting045_x264.mp4",
+   "bytes": 51054642,
+   "crc32_ok": true,
+   "sha256": "ed8a96d212cfcecdf219e088a1f87d47d441eee142ed322a67d4e3b43223591e",
+   "duration_s": 197.167
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting046_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting046_x264.mp4",
+   "bytes": 24558635,
+   "crc32_ok": true,
+   "sha256": "ae273c91054cc77108f97c8501da1b347f9a8837ac7b620f912e3f3113554f69",
+   "duration_s": 99.905
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting047_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting047_x264.mp4",
+   "bytes": 26575252,
+   "crc32_ok": true,
+   "sha256": "47878448207828dd1e08359df09e44e93294656331dc622ffc027f7511f2139c",
+   "duration_s": 148.67
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting048_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting048_x264.mp4",
+   "bytes": 52126697,
+   "crc32_ok": true,
+   "sha256": "f7d0321bdc7e137ce0c826a369d38725b39983d5372b73d3586f6724fc365e19",
+   "duration_s": 229.6
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting049_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting049_x264.mp4",
+   "bytes": 8719638,
+   "crc32_ok": true,
+   "sha256": "5787983bb255443000c81bc4ff0d1d616c838f937a922d974f9dc9299ea02436",
+   "duration_s": 51.687
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting050_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting050_x264.mp4",
+   "bytes": 238248264,
+   "crc32_ok": true,
+   "sha256": "e95340c75ba17354ceef942af4827e1353f3b10713d4939477c05f9c836343df",
+   "duration_s": 875.485
+  },
+  {
+   "class": "Fighting",
+   "member": "UCF_Crimes/Videos/Fighting/Fighting051_x264.mp4",
+   "file": "data/ucf_crime/Fighting/Fighting051_x264.mp4",
+   "bytes": 54988600,
+   "crc32_ok": true,
+   "sha256": "10d47fc4786c5d3ad01c85357c65c3e47c64d012d06c29eec5f6d8b2f9a85d14",
+   "duration_s": 220.267
+  }
+ ],
+ "normal_videos": [
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_876_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_876_x264.mp4",
+   "bytes": 2664246,
+   "crc32_ok": true,
+   "sha256": "e6d8739fabc93f0b96ebaab6a5df197be6c67ba4aae672241d15d3f0f89c14dc",
+   "duration_s": 11.749
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_875_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_875_x264.mp4",
+   "bytes": 23321879,
+   "crc32_ok": true,
+   "sha256": "d1a94d2c01bd3a830950e1a8b976ef792959d75228870f82a9b0c4f6e4460c2e",
+   "duration_s": 85.5
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_905_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_905_x264.mp4",
+   "bytes": 7725041,
+   "crc32_ok": true,
+   "sha256": "2689ee443dad9e8040c0306a9f63523e204857e74ef82e6e479aec9cacc6e329",
+   "duration_s": 39.867
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_010_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_010_x264.mp4",
+   "bytes": 4008708,
+   "crc32_ok": true,
+   "sha256": "8e349dd5da09de38f09966f485c1c92c7e8de6bf4a23dedf0ce244c1c506b03e",
+   "duration_s": 35.121
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_042_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_042_x264.mp4",
+   "bytes": 21006990,
+   "crc32_ok": true,
+   "sha256": "604e4769a6e0208088407ee294220f6fcc75d74fedbebdfcabee514e7cc5b36c",
+   "duration_s": 105.185
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_067_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_067_x264.mp4",
+   "bytes": 8652338,
+   "crc32_ok": true,
+   "sha256": "50511595e1b62c45fb727b0ab6abf7156ed895b8438a12c2533b76c6e4776706",
+   "duration_s": 35.6
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_006_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_006_x264.mp4",
+   "bytes": 3357558,
+   "crc32_ok": true,
+   "sha256": "48cf416b3907268a40d633600b4b14a6c841e128282b221f9a9b2e286dec8100",
+   "duration_s": 15.0
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_710_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_710_x264.mp4",
+   "bytes": 15586793,
+   "crc32_ok": true,
+   "sha256": "d2acc7aad6b78bd1a7973d38f489a349d00467b1c960c76685bbb6adab4500de",
+   "duration_s": 59.953
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_891_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_891_x264.mp4",
+   "bytes": 14335311,
+   "crc32_ok": true,
+   "sha256": "386ffd849c01a0604427a63b4e1d21227a6e86722c06d5cd063b02de08e4b020",
+   "duration_s": 60.0
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_868_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_868_x264.mp4",
+   "bytes": 20556104,
+   "crc32_ok": true,
+   "sha256": "b20309f628ad25d1cb9c0b8adf6b7aa65ccca9a56335823ddb4aee650f901fac",
+   "duration_s": 80.062
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_908_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_908_x264.mp4",
+   "bytes": 7483843,
+   "crc32_ok": true,
+   "sha256": "6bc4ba54ae90ea4031a480f475dab9503471be982f1c16bd128267c38954ab6c",
+   "duration_s": 29.633
+  },
+  {
+   "class": "Testing_Normal_Videos_Anomaly",
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_893_x264.mp4",
+   "file": "data/ucf_crime/Normal/Normal_Videos_893_x264.mp4",
+   "bytes": 53357039,
+   "crc32_ok": true,
+   "sha256": "2054db792c66ced8a9d50c64bd620a1c45753b7b7df7066fe8d2fccaf1ea6468",
+   "duration_s": 212.485
+  }
+ ],
+ "normal_minutes": 12.84,
+ "free_gb_before": 44.34,
+ "free_gb_after": 40.06,
+ "normal_rule": "Christian, 2026-12-03: frozen order of general_eval_normal_draw.json; videos longer than 12 min skipped; the others kept until the total reaches 12 min (the last one kept whole)",
+ "normal_removed": {
+  "files": [
+   "data/eval/videos/ucf/U015.mp4",
+   "data/ucf_crime/Normal/Normal_Videos_935_x264.mp4"
+  ],
+  "why": "Normal_Videos_935 lasts 60 min; dropped by Christian's decision"
+ },
+ "normal_skipped": [
+  {
+   "member": "UCF_Crimes/Videos/Testing_Normal_Videos_Anomaly/Normal_Videos_935_x264.mp4",
+   "duration_s": 3599.811,
+   "bytes": 905743231,
+   "why": "longer than 12 min"
+  }
+ ],
+ "normal_free_gb_before": 32.42,
+ "normal_free_gb_after": 32.74
+}

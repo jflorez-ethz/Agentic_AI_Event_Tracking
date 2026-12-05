@@ -1,0 +1,410 @@
+{
+ "id": "UCF-Crime Assault|Assault050_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Assault_Assault050_x264.mp4_0-0001",
+   "cls": "fight",
+   "camera": "UCF-Crime_Assault_Assault050_x264.mp4_0",
+   "cells": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "opened_us": 0,
+   "last_end_us": 10000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 14334000,
+      "incident_us": 14334000
+     },
+     "key": "UCF-Crime_Assault_Assault050_x264.mp4_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault050_x264.mp4_0/a790e38ef05493cd6dc00908109e5e61fd1d8ac2b79d97cdbfba34f6bab709c3.jpg",
+      "sha256": "a790e38ef05493cd6dc00908109e5e61fd1d8ac2b79d97cdbfba34f6bab709c3",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals engage in a physical alteraction or struggle in the aisle at t2."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 14334000,
+    "incident_us": 14334000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 14334000,
+     "key": "UCF-Crime_Assault_Assault050_x264.mp4_0|eval|0|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault050_x264.mp4_0|eval|0|v3",
+     "window": 0,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals engage in a physical alteraction or struggle in the aisle at t2.",
+     "summary": "A physical altercation takes place inside a convenience store, leaving one person collapsed on the floor.",
+     "sent_us": 10000000,
+     "response_us": 14334000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault050_x264.mp4_0/a790e38ef05493cd6dc00908109e5e61fd1d8ac2b79d97cdbfba34f6bab709c3.jpg",
+      "sha256": "a790e38ef05493cd6dc00908109e5e61fd1d8ac2b79d97cdbfba34f6bab709c3",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault050_x264.mp4_0/a790e38ef05493cd6dc00908109e5e61fd1d8ac2b79d97cdbfba34f6bab709c3.jpg",
+    "sha256": "a790e38ef05493cd6dc00908109e5e61fd1d8ac2b79d97cdbfba34f6bab709c3",
+    "window": 0,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    80,
+    60,
+    240,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Assault_Assault050_x264.mp4_0-0002",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Assault_Assault050_x264.mp4_0",
+   "cells": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "opened_us": 0,
+   "last_end_us": 20800000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 14334000,
+      "incident_us": 14334000
+     },
+     "key": "UCF-Crime_Assault_Assault050_x264.mp4_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault050_x264.mp4_0/a790e38ef05493cd6dc00908109e5e61fd1d8ac2b79d97cdbfba34f6bab709c3.jpg",
+      "sha256": "a790e38ef05493cd6dc00908109e5e61fd1d8ac2b79d97cdbfba34f6bab709c3",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the floor of the aisle at t3."
+      }
+     }
+    },
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 23442000,
+      "incident_us": 23442000
+     },
+     "key": "UCF-Crime_Assault_Assault050_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault050_x264.mp4_0/67e8cab40c205642af57c8e95a37150276b053df8e4dc4e0fbddf39da323ca6a.jpg",
+      "sha256": "67e8cab40c205642af57c8e95a37150276b053df8e4dc4e0fbddf39da323ca6a",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person wearing purple shirt is lying on the store floor across the sequence."
+      }
+     }
+    },
+    {
+     "window": 2,
+     "rule": "model",
+     "start_us": 20000000,
+     "end_us": 20800000,
+     "cells": [
+      6,
+      1,
+      2,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20800000,
+      "local_decision_us": 20800000,
+      "sent_us": 23442000,
+      "response_us": 25900000,
+      "incident_us": 25900000
+     },
+     "key": "UCF-Crime_Assault_Assault050_x264.mp4_0|eval|20000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault050_x264.mp4_0/4535efb1e3a36666625d543440ba50b161b7b1c7f707d84df810e4d531337f30.jpg",
+      "sha256": "4535efb1e3a36666625d543440ba50b161b7b1c7f707d84df810e4d531337f30",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the store floor behind a standing individual."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 14334000,
+    "incident_us": 14334000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 14334000,
+     "key": "UCF-Crime_Assault_Assault050_x264.mp4_0|eval|0|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 23442000,
+     "key": "UCF-Crime_Assault_Assault050_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 25900000,
+     "key": "UCF-Crime_Assault_Assault050_x264.mp4_0|eval|20000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Assault_Assault050_x264.mp4_0|eval|0|v3",
+     "window": 0,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor of the aisle at t3.",
+     "summary": "A physical altercation takes place inside a convenience store, leaving one person collapsed on the floor.",
+     "sent_us": 10000000,
+     "response_us": 14334000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault050_x264.mp4_0/a790e38ef05493cd6dc00908109e5e61fd1d8ac2b79d97cdbfba34f6bab709c3.jpg",
+      "sha256": "a790e38ef05493cd6dc00908109e5e61fd1d8ac2b79d97cdbfba34f6bab709c3",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault050_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person wearing purple shirt is lying on the store floor across the sequence.",
+     "summary": "A person is lying on the floor inside a convenience store while someone comes to assist.",
+     "sent_us": 20000000,
+     "response_us": 23442000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault050_x264.mp4_0/67e8cab40c205642af57c8e95a37150276b053df8e4dc4e0fbddf39da323ca6a.jpg",
+      "sha256": "67e8cab40c205642af57c8e95a37150276b053df8e4dc4e0fbddf39da323ca6a",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Assault_Assault050_x264.mp4_0|eval|20000000|v3",
+     "window": 2,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the store floor behind a standing individual.",
+     "summary": "A person is lying collapsed on the floor inside a convenience store.",
+     "sent_us": 23442000,
+     "response_us": 25900000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Assault_Assault050_x264.mp4_0/4535efb1e3a36666625d543440ba50b161b7b1c7f707d84df810e4d531337f30.jpg",
+      "sha256": "4535efb1e3a36666625d543440ba50b161b7b1c7f707d84df810e4d531337f30",
+      "window": 2,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Assault_Assault050_x264.mp4_0/a790e38ef05493cd6dc00908109e5e61fd1d8ac2b79d97cdbfba34f6bab709c3.jpg",
+    "sha256": "a790e38ef05493cd6dc00908109e5e61fd1d8ac2b79d97cdbfba34f6bab709c3",
+    "window": 0,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    80,
+    60,
+    240,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 3,
+  "attempts": 3,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 4
+ },
+ "budget_refusals": 0
+}

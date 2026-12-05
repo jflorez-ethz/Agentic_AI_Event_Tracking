@@ -1,0 +1,415 @@
+{
+ "id": "UCF-Crime Fighting|Fighting046_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Fighting_Fighting046_x264.mp4_0-0001",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting046_x264.mp4_0",
+   "cells": [
+    8,
+    9,
+    12,
+    13
+   ],
+   "opened_us": 10000000,
+   "last_end_us": 20000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      13,
+      8,
+      9,
+      12
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 23140000,
+      "incident_us": 23140000
+     },
+     "key": "UCF-Crime_Fighting_Fighting046_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting046_x264.mp4_0/3977ce16c1a07c758aecf71f4f57207914cbce2cb997c2b0ed752afaba648b5d.jpg",
+      "sha256": "3977ce16c1a07c758aecf71f4f57207914cbce2cb997c2b0ed752afaba648b5d",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are involved in a physical altercation in the aisle at timestamp t2."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    8,
+    9,
+    12,
+    13
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 20000000,
+    "local_decision_us": 20000000,
+    "sent_us": 20000000,
+    "response_us": 23140000,
+    "incident_us": 23140000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 23140000,
+     "key": "UCF-Crime_Fighting_Fighting046_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting046_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are involved in a physical altercation in the aisle at timestamp t2.",
+     "summary": "A physical fight breaks out between two patrons inside an internet cafe.",
+     "sent_us": 20000000,
+     "response_us": 23140000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting046_x264.mp4_0/3977ce16c1a07c758aecf71f4f57207914cbce2cb997c2b0ed752afaba648b5d.jpg",
+      "sha256": "3977ce16c1a07c758aecf71f4f57207914cbce2cb997c2b0ed752afaba648b5d",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting046_x264.mp4_0/3977ce16c1a07c758aecf71f4f57207914cbce2cb997c2b0ed752afaba648b5d.jpg",
+    "sha256": "3977ce16c1a07c758aecf71f4f57207914cbce2cb997c2b0ed752afaba648b5d",
+    "window": 1,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    120,
+    160,
+    240
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting046_x264.mp4_0-0002",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting046_x264.mp4_0",
+   "cells": [
+    9,
+    10,
+    13,
+    14
+   ],
+   "opened_us": 80000000,
+   "last_end_us": 90000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 8,
+     "rule": "model",
+     "start_us": 80000000,
+     "end_us": 90000000,
+     "cells": [
+      14,
+      9,
+      10,
+      13
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 90000000,
+      "local_decision_us": 90000000,
+      "sent_us": 90000000,
+      "response_us": 95392000,
+      "incident_us": 95392000
+     },
+     "key": "UCF-Crime_Fighting_Fighting046_x264.mp4_0|eval|80000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting046_x264.mp4_0/e9e1bbdcfcd56cad2c2b6bd4222cf38e93e1e643b49cdb0c1d563e7cec6a36fb.jpg",
+      "sha256": "e9e1bbdcfcd56cad2c2b6bd4222cf38e93e1e643b49cdb0c1d563e7cec6a36fb",
+      "window": 8,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Multiple individuals are engaged in a physical altercation, kicking and hitting each other in the internet cafe."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    9,
+    10,
+    13,
+    14
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 90000000,
+    "local_decision_us": 90000000,
+    "sent_us": 90000000,
+    "response_us": 95392000,
+    "incident_us": 95392000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 95392000,
+     "key": "UCF-Crime_Fighting_Fighting046_x264.mp4_0|eval|80000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting046_x264.mp4_0|eval|80000000|v3",
+     "window": 8,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Multiple individuals are engaged in a physical altercation, kicking and hitting each other in the internet cafe.",
+     "summary": "A physical fight occurs between several individuals inside an internet cafe scene.",
+     "sent_us": 90000000,
+     "response_us": 95392000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting046_x264.mp4_0/e9e1bbdcfcd56cad2c2b6bd4222cf38e93e1e643b49cdb0c1d563e7cec6a36fb.jpg",
+      "sha256": "e9e1bbdcfcd56cad2c2b6bd4222cf38e93e1e643b49cdb0c1d563e7cec6a36fb",
+      "window": 8,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting046_x264.mp4_0/e9e1bbdcfcd56cad2c2b6bd4222cf38e93e1e643b49cdb0c1d563e7cec6a36fb.jpg",
+    "sha256": "e9e1bbdcfcd56cad2c2b6bd4222cf38e93e1e643b49cdb0c1d563e7cec6a36fb",
+    "window": 8,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    80,
+    120,
+    240,
+    240
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting046_x264.mp4_0-0003",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting046_x264.mp4_0",
+   "cells": [],
+   "opened_us": 80000000,
+   "last_end_us": 90000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 8,
+     "rule": "model",
+     "start_us": 80000000,
+     "end_us": 90000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 90000000,
+      "local_decision_us": 90000000,
+      "sent_us": 90000000,
+      "response_us": 95392000,
+      "incident_us": 95392000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting046_x264.mp4_0|eval|80000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting046_x264.mp4_0/e9e1bbdcfcd56cad2c2b6bd4222cf38e93e1e643b49cdb0c1d563e7cec6a36fb.jpg",
+      "sha256": "e9e1bbdcfcd56cad2c2b6bd4222cf38e93e1e643b49cdb0c1d563e7cec6a36fb",
+      "window": 8,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical fight breaks out among patrons inside the room over time."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 90000000,
+    "local_decision_us": 90000000,
+    "sent_us": 90000000,
+    "response_us": 95392000,
+    "incident_us": 95392000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 95392000,
+     "key": "UCF-Crime_Fighting_Fighting046_x264.mp4_0|eval|80000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting046_x264.mp4_0|eval|80000000|v3",
+     "window": 8,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical fight breaks out among patrons inside the room over time.",
+     "summary": "A physical fight occurs between several individuals inside an internet cafe scene.",
+     "sent_us": 90000000,
+     "response_us": 95392000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting046_x264.mp4_0/e9e1bbdcfcd56cad2c2b6bd4222cf38e93e1e643b49cdb0c1d563e7cec6a36fb.jpg",
+      "sha256": "e9e1bbdcfcd56cad2c2b6bd4222cf38e93e1e643b49cdb0c1d563e7cec6a36fb",
+      "window": 8,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting046_x264.mp4_0/e9e1bbdcfcd56cad2c2b6bd4222cf38e93e1e643b49cdb0c1d563e7cec6a36fb.jpg",
+    "sha256": "e9e1bbdcfcd56cad2c2b6bd4222cf38e93e1e643b49cdb0c1d563e7cec6a36fb",
+    "window": 8,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 10,
+  "attempts": 10,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 3
+ },
+ "budget_refusals": 0
+}

@@ -1,0 +1,215 @@
+{
+ "id": "UCF-Crime Fighting|Fighting021_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Fighting_Fighting021_x264.mp4_0-0001",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting021_x264.mp4_0",
+   "cells": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "opened_us": 40000000,
+   "last_end_us": 60000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 4,
+     "rule": "model",
+     "start_us": 40000000,
+     "end_us": 50000000,
+     "cells": [
+      8,
+      4,
+      5,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 50000000,
+      "local_decision_us": 50000000,
+      "sent_us": 50000000,
+      "response_us": 53209000,
+      "incident_us": 53209000
+     },
+     "key": "UCF-Crime_Fighting_Fighting021_x264.mp4_0|eval|40000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting021_x264.mp4_0/3744b4c98151284d967357624384a61b68935dda3eb870b8264fe51b4d2be148.jpg",
+      "sha256": "3744b4c98151284d967357624384a61b68935dda3eb870b8264fe51b4d2be148",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "A group of individuals are engaging in a physical fight on the street near parked cars."
+      }
+     }
+    },
+    {
+     "window": 5,
+     "rule": "model",
+     "start_us": 50000000,
+     "end_us": 60000000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 60000000,
+      "local_decision_us": 60000000,
+      "sent_us": 60000000,
+      "response_us": 62933000,
+      "incident_us": 62933000
+     },
+     "key": "UCF-Crime_Fighting_Fighting021_x264.mp4_0|eval|50000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting021_x264.mp4_0/3f84b1fe0a7217ca3e63e15a8997b015c9467c757a5e0246e3618437a95e0961.jpg",
+      "sha256": "3f84b1fe0a7217ca3e63e15a8997b015c9467c757a5e0246e3618437a95e0961",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "A group of individuals are engaged in a physical fight next to parked vehicles."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 50000000,
+    "local_decision_us": 50000000,
+    "sent_us": 50000000,
+    "response_us": 53209000,
+    "incident_us": 53209000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 53209000,
+     "key": "UCF-Crime_Fighting_Fighting021_x264.mp4_0|eval|40000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 62933000,
+     "key": "UCF-Crime_Fighting_Fighting021_x264.mp4_0|eval|50000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting021_x264.mp4_0|eval|40000000|v3",
+     "window": 4,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "A group of individuals are engaging in a physical fight on the street near parked cars.",
+     "summary": "A group of people on a street at night get into a physical fight.",
+     "sent_us": 50000000,
+     "response_us": 53209000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting021_x264.mp4_0/3744b4c98151284d967357624384a61b68935dda3eb870b8264fe51b4d2be148.jpg",
+      "sha256": "3744b4c98151284d967357624384a61b68935dda3eb870b8264fe51b4d2be148",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting021_x264.mp4_0|eval|50000000|v3",
+     "window": 5,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "A group of individuals are engaged in a physical fight next to parked vehicles.",
+     "summary": "A fight is taking place between several people in a street near parked cars at night.",
+     "sent_us": 60000000,
+     "response_us": 62933000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting021_x264.mp4_0/3f84b1fe0a7217ca3e63e15a8997b015c9467c757a5e0246e3618437a95e0961.jpg",
+      "sha256": "3f84b1fe0a7217ca3e63e15a8997b015c9467c757a5e0246e3618437a95e0961",
+      "window": 5,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting021_x264.mp4_0/3744b4c98151284d967357624384a61b68935dda3eb870b8264fe51b4d2be148.jpg",
+    "sha256": "3744b4c98151284d967357624384a61b68935dda3eb870b8264fe51b4d2be148",
+    "window": 4,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    60,
+    160,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 12,
+  "attempts": 12,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 2
+ },
+ "budget_refusals": 0
+}

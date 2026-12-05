@@ -1,0 +1,139 @@
+{
+ "id": "MEVA G331|2018-03-11.16-25-00.16-30-00.bus.G331.r13.avi",
+ "incidents": [],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": [
+   {
+    "kind": "object_hint",
+    "cells": [
+     11
+    ],
+    "t_us": 206314000,
+    "key": "MEVA_G331_2018-03-11.16-25-00.16-30-00.bus.G331.r13.avi|eval|190000000|v3",
+    "window": 19,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A black bag is left unattended on the floor near the seating area.",
+    "summary": "An unattended bag is visible on the floor of a waiting room near the chairs.",
+    "sent_us": 200000000,
+    "response_us": 206314000,
+    "board": {
+     "path": "data/boards/MEVA_G331_2018-03-11.16-25-00.16-30-00.bus.G331.r13.avi/659341a2452d2dea29d40ca0e3ff0c6e3d834c7323a5f8f12f965556935d269e.jpg",
+     "sha256": "659341a2452d2dea29d40ca0e3ff0c6e3d834c7323a5f8f12f965556935d269e",
+     "window": 19,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     7
+    ],
+    "t_us": 212573000,
+    "key": "MEVA_G331_2018-03-11.16-25-00.16-30-00.bus.G331.r13.avi|eval|200000000|v3",
+    "window": 20,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A black bag is left unattended on the floor as the owner walks away.",
+    "summary": "A person leaves a black bag on the floor near the seating area and walks out of the scene.",
+    "sent_us": 210000000,
+    "response_us": 212573000,
+    "board": {
+     "path": "data/boards/MEVA_G331_2018-03-11.16-25-00.16-30-00.bus.G331.r13.avi/01f48439bf8bc380e0cc48d915bc6039e0a9b9404ceeb1e90a4d8e938a82ef50.jpg",
+     "sha256": "01f48439bf8bc380e0cc48d915bc6039e0a9b9404ceeb1e90a4d8e938a82ef50",
+     "window": 20,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     7
+    ],
+    "t_us": 264080000,
+    "key": "MEVA_G331_2018-03-11.16-25-00.16-30-00.bus.G331.r13.avi|eval|250000000|v3",
+    "window": 25,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A black bag is left unattended on the floor near the bench.",
+    "summary": "A black bag is left unattended on the floor of a waiting area.",
+    "sent_us": 260000000,
+    "response_us": 264080000,
+    "board": {
+     "path": "data/boards/MEVA_G331_2018-03-11.16-25-00.16-30-00.bus.G331.r13.avi/85ccd476990f6147686aec98975a1dd6b1c814c169f6262014d354f7202c91ad.jpg",
+     "sha256": "85ccd476990f6147686aec98975a1dd6b1c814c169f6262014d354f7202c91ad",
+     "window": 25,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     11,
+     7
+    ],
+    "t_us": 276360000,
+    "key": "MEVA_G331_2018-03-11.16-25-00.16-30-00.bus.G331.r13.avi|eval|260000000|v3",
+    "window": 26,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A black bag is left unattended on the floor near the chairs with no one around.",
+    "summary": "An unattended black bag is sitting on the floor in an empty waiting room.",
+    "sent_us": 270000000,
+    "response_us": 276360000,
+    "board": {
+     "path": "data/boards/MEVA_G331_2018-03-11.16-25-00.16-30-00.bus.G331.r13.avi/e3d5aa5e65b52b9a6ab84bcb866f0a1d476081fa038f822172b8ff7770e3b873.jpg",
+     "sha256": "e3d5aa5e65b52b9a6ab84bcb866f0a1d476081fa038f822172b8ff7770e3b873",
+     "window": 26,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [],
+    "t_us": 276360000,
+    "key": "MEVA_G331_2018-03-11.16-25-00.16-30-00.bus.G331.r13.avi|eval|260000000|v3",
+    "window": 26,
+    "verdict": "OBJECT_LEFT",
+    "region": "V",
+    "reason": "An unattended bag remains on the floor in an empty waiting room across all timeframes.",
+    "summary": "An unattended black bag is sitting on the floor in an empty waiting room.",
+    "sent_us": 270000000,
+    "response_us": 276360000,
+    "board": {
+     "path": "data/boards/MEVA_G331_2018-03-11.16-25-00.16-30-00.bus.G331.r13.avi/e3d5aa5e65b52b9a6ab84bcb866f0a1d476081fa038f822172b8ff7770e3b873.jpg",
+     "sha256": "e3d5aa5e65b52b9a6ab84bcb866f0a1d476081fa038f822172b8ff7770e3b873",
+     "window": 26,
+     "zoom": null
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   }
+  ]
+ },
+ "log": {
+  "calls": 4,
+  "attempts": 4,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 5
+ },
+ "budget_refusals": 0
+}

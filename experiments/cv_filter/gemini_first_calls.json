@@ -1,0 +1,273 @@
+{
+ "date": "2026-12-01T17:35:42",
+ "model": "gemini-3.6-flash",
+ "prices": "2026",
+ "minutes": 20,
+ "max_cost_usd": 0.05703,
+ "sent": 10,
+ "answered": 10,
+ "real_cost_usd": 0.017447,
+ "mean_latency_ms": 4044,
+ "calls": [
+  {
+   "n": 1,
+   "board": "01_G509_w18_R1.jpg",
+   "verdict": "INTRUSION",
+   "region": "R1",
+   "reason": "A person wearing a blue shirt and a backpack is walking on the stairs.",
+   "camera": "G509",
+   "window": 18,
+   "rule": "R1",
+   "incident": "G509-0001",
+   "model": "gemini-3.6-flash",
+   "model_version": "gemini-3.6-flash",
+   "latency_ms": 5728,
+   "usage": {
+    "prompt_token_count": 1178,
+    "candidates_token_count": 36,
+    "thoughts_token_count": 404,
+    "total_token_count": 1618
+   },
+   "usd": 0.002534,
+   "tokens": {
+    "input": 1178,
+    "thinking": 404,
+    "output": 36
+   }
+  },
+  {
+   "n": 2,
+   "board": "02_G509_w31_R1.jpg",
+   "verdict": "INTRUSION",
+   "region": "R3",
+   "reason": "A person wearing a light blue shirt is walking up the stairs.",
+   "camera": "G509",
+   "window": 31,
+   "rule": "R1",
+   "incident": "G509-0002",
+   "model": "gemini-3.6-flash",
+   "model_version": "gemini-3.6-flash",
+   "latency_ms": 3680,
+   "usage": {
+    "prompt_token_count": 1178,
+    "candidates_token_count": 34,
+    "thoughts_token_count": 196,
+    "total_token_count": 1408
+   },
+   "usd": 0.001746,
+   "tokens": {
+    "input": 1178,
+    "thinking": 196,
+    "output": 34
+   }
+  },
+  {
+   "n": 3,
+   "board": "03_G509_w38_R1.jpg",
+   "verdict": "INTRUSION",
+   "region": "R2",
+   "reason": "A person is walking down the stairs into the restricted walkway.",
+   "camera": "G509",
+   "window": 38,
+   "rule": "R1",
+   "incident": "G509-0003",
+   "model": "gemini-3.6-flash",
+   "model_version": "gemini-3.6-flash",
+   "latency_ms": 4200,
+   "usage": {
+    "prompt_token_count": 1178,
+    "candidates_token_count": 33,
+    "thoughts_token_count": 239,
+    "total_token_count": 1450
+   },
+   "usd": 0.001904,
+   "tokens": {
+    "input": 1178,
+    "thinking": 239,
+    "output": 33
+   }
+  },
+  {
+   "n": 4,
+   "board": "04_G509_w68_R1.jpg",
+   "verdict": "NOTHING",
+   "region": "none",
+   "reason": "People are walking normally up the stairs through the underpass.",
+   "camera": "G509",
+   "window": 68,
+   "rule": "R1",
+   "incident": "G509-0004",
+   "model": "gemini-3.6-flash",
+   "model_version": "gemini-3.6-flash",
+   "latency_ms": 5118,
+   "usage": {
+    "prompt_token_count": 1178,
+    "candidates_token_count": 31,
+    "thoughts_token_count": 228,
+    "total_token_count": 1437
+   },
+   "usd": 0.001855,
+   "tokens": {
+    "input": 1178,
+    "thinking": 228,
+    "output": 31
+   }
+  },
+  {
+   "n": 5,
+   "board": "05_G509_w105_R1.jpg",
+   "verdict": "INTRUSION",
+   "region": "R1",
+   "reason": "A man in a blue shirt is walking up the stairs in the monitored area.",
+   "camera": "G509",
+   "window": 105,
+   "rule": "R1",
+   "incident": "G509-0005",
+   "model": "gemini-3.6-flash",
+   "model_version": "gemini-3.6-flash",
+   "latency_ms": 3996,
+   "usage": {
+    "prompt_token_count": 1178,
+    "candidates_token_count": 37,
+    "thoughts_token_count": 243,
+    "total_token_count": 1458
+   },
+   "usd": 0.001934,
+   "tokens": {
+    "input": 1178,
+    "thinking": 243,
+    "output": 37
+   }
+  },
+  {
+   "n": 6,
+   "board": "06_G509_w119_R1.jpg",
+   "verdict": "INTRUSION",
+   "region": "R1",
+   "reason": "A person wearing a blue shirt and a backpack is walking down the stairs.",
+   "camera": "G509",
+   "window": 119,
+   "rule": "R1",
+   "incident": "G509-0006",
+   "model": "gemini-3.6-flash",
+   "model_version": "gemini-3.6-flash",
+   "latency_ms": 3070,
+   "usage": {
+    "prompt_token_count": 1178,
+    "candidates_token_count": 36,
+    "thoughts_token_count": 165,
+    "total_token_count": 1379
+   },
+   "usd": 0.001637,
+   "tokens": {
+    "input": 1178,
+    "thinking": 165,
+    "output": 36
+   }
+  },
+  {
+   "n": 7,
+   "board": "07_G509_w15_R2.jpg",
+   "verdict": "NOTHING",
+   "region": "none",
+   "reason": "No persons or movement detected in the monitored stairway area.",
+   "camera": "G509",
+   "window": 15,
+   "rule": "R2",
+   "incident": null,
+   "model": "gemini-3.6-flash",
+   "model_version": "gemini-3.6-flash",
+   "latency_ms": 3277,
+   "usage": {
+    "prompt_token_count": 1178,
+    "candidates_token_count": 30,
+    "thoughts_token_count": 120,
+    "total_token_count": 1328
+   },
+   "usd": 0.001446,
+   "tokens": {
+    "input": 1178,
+    "thinking": 120,
+    "output": 30
+   }
+  },
+  {
+   "n": 8,
+   "board": "08_G301_w9_R2.jpg",
+   "verdict": "NOTHING",
+   "region": "none",
+   "reason": "A garage door opens to reveal a parked car inside, with no person present.",
+   "camera": "G301",
+   "window": 9,
+   "rule": "R2",
+   "incident": null,
+   "model": "gemini-3.6-flash",
+   "model_version": "gemini-3.6-flash",
+   "latency_ms": 2969,
+   "usage": {
+    "prompt_token_count": 1178,
+    "candidates_token_count": 35,
+    "thoughts_token_count": 60,
+    "total_token_count": 1273
+   },
+   "usd": 0.00124,
+   "tokens": {
+    "input": 1178,
+    "thinking": 60,
+    "output": 35
+   }
+  },
+  {
+   "n": 9,
+   "board": "09_G509_w35_R2.jpg",
+   "verdict": "NOTHING",
+   "region": "none",
+   "reason": "No person is detected in the monitored scene.",
+   "camera": "G509",
+   "window": 35,
+   "rule": "R2",
+   "incident": null,
+   "model": "gemini-3.6-flash",
+   "model_version": "gemini-3.6-flash",
+   "latency_ms": 4915,
+   "usage": {
+    "prompt_token_count": 1178,
+    "candidates_token_count": 28,
+    "thoughts_token_count": 245,
+    "total_token_count": 1451
+   },
+   "usd": 0.001907,
+   "tokens": {
+    "input": 1178,
+    "thinking": 245,
+    "output": 28
+   }
+  },
+  {
+   "n": 10,
+   "board": "10_G301_w11_R2.jpg",
+   "verdict": "NOTHING",
+   "region": "none",
+   "reason": "Only a white minivan moving out of a garage bay is visible, with no human present.",
+   "camera": "G301",
+   "window": 11,
+   "rule": "R2",
+   "incident": null,
+   "model": "gemini-3.6-flash",
+   "model_version": "gemini-3.6-flash",
+   "latency_ms": 3482,
+   "usage": {
+    "prompt_token_count": 1178,
+    "candidates_token_count": 37,
+    "thoughts_token_count": 59,
+    "total_token_count": 1274
+   },
+   "usd": 0.001244,
+   "tokens": {
+    "input": 1178,
+    "thinking": 59,
+    "output": 37
+   }
+  }
+ ]
+}

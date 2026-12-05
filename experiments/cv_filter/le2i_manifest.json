@@ -1,0 +1,3915 @@
+{
+ "archive": "FallDataset.zip",
+ "archive_bytes": 9608701260,
+ "archive_sha256": "01df91e32a034d9897d1f9cd5e0211c70ab54289d27e8490db5a699384c17fc8",
+ "integrity": "testzip passed on the archive and every scene zip",
+ "video_name": "path inside its scene zip; draw order = SHA-256 of '20261208|le2i|<video name>'",
+ "readme": "DATASET (Home, Coffee room, Office, Lecture room) \r\n\r\nLE2I DIJON UMR6306\r\n\r\nFORMAT 320x240 25FPS\r\n\r\nFor each subset GROUNDTRUTH in 'Annotation_files' folder\r\n\r\nFor each video a ground truth file is given 'video (i).txt'\r\neach file contains:\r\n\t the frame number of the beginning of the fall\r\n\t the frame number of the end of the fall \t \r\n\t the height, the width and the coordinates of the center of the bounding box for each frame.\r\n\r\n\r\nPlease cite this reference when using the DATASET\r\n\"I. Charfi, J. Mit\ufffdran, J. Dubois, M. Atri, R. Tourki, \"Optimised spatio-temporal descriptors for real-time fall detection: comparison of SVM and Adaboost based classification\ufffd, Journal of Electronic Imaging (JEI), Vol.22. Issue.4, pp.17, October 2013. \"",
+ "rule": {
+  "start": "t0_s - before_s",
+  "end": "fin_s + after_s",
+  "before_s": 60,
+  "after_s": 60
+ },
+ "scene_zips": [
+  "Coffee_room_01.zip",
+  "Coffee_room_02.zip",
+  "Home_01.zip",
+  "Home_02.zip",
+  "Lecture_room.zip",
+  "Office.zip"
+ ],
+ "videos": 190,
+ "with_annotation": 130,
+ "falls_kept": 99,
+ "unpaired": [
+  {
+   "key": [
+    "Lecture room",
+    1
+   ],
+   "videos": [
+    "Lecture room/video (1).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    2
+   ],
+   "videos": [
+    "Lecture room/video (2).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    3
+   ],
+   "videos": [
+    "Lecture room/video (3).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    4
+   ],
+   "videos": [
+    "Lecture room/video (4).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    5
+   ],
+   "videos": [
+    "Lecture room/video (5).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    6
+   ],
+   "videos": [
+    "Lecture room/video (6).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    7
+   ],
+   "videos": [
+    "Lecture room/video (7).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    8
+   ],
+   "videos": [
+    "Lecture room/video (8).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    9
+   ],
+   "videos": [
+    "Lecture room/video (9).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    10
+   ],
+   "videos": [
+    "Lecture room/video (10).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    11
+   ],
+   "videos": [
+    "Lecture room/video (11).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    12
+   ],
+   "videos": [
+    "Lecture room/video (12).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    13
+   ],
+   "videos": [
+    "Lecture room/video (13).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    14
+   ],
+   "videos": [
+    "Lecture room/video (14).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    15
+   ],
+   "videos": [
+    "Lecture room/video (15).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    16
+   ],
+   "videos": [
+    "Lecture room/video (16).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    17
+   ],
+   "videos": [
+    "Lecture room/video (17).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    18
+   ],
+   "videos": [
+    "Lecture room/video (18).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    19
+   ],
+   "videos": [
+    "Lecture room/video (19).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    20
+   ],
+   "videos": [
+    "Lecture room/video (20).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    21
+   ],
+   "videos": [
+    "Lecture room/video (21).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    22
+   ],
+   "videos": [
+    "Lecture room/video (22).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    23
+   ],
+   "videos": [
+    "Lecture room/video (23).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    24
+   ],
+   "videos": [
+    "Lecture room/video (24).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    25
+   ],
+   "videos": [
+    "Lecture room/video (25).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    26
+   ],
+   "videos": [
+    "Lecture room/video (26).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Lecture room",
+    27
+   ],
+   "videos": [
+    "Lecture room/video (27).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    1
+   ],
+   "videos": [
+    "Office/video (1).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    2
+   ],
+   "videos": [
+    "Office/video (2).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    3
+   ],
+   "videos": [
+    "Office/video (3).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    4
+   ],
+   "videos": [
+    "Office/video (4).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    5
+   ],
+   "videos": [
+    "Office/video (5).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    6
+   ],
+   "videos": [
+    "Office/video (6).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    7
+   ],
+   "videos": [
+    "Office/video (7).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    8
+   ],
+   "videos": [
+    "Office/video (8).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    9
+   ],
+   "videos": [
+    "Office/video (9).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    10
+   ],
+   "videos": [
+    "Office/video (10).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    11
+   ],
+   "videos": [
+    "Office/video (11).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    12
+   ],
+   "videos": [
+    "Office/video (12).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    13
+   ],
+   "videos": [
+    "Office/video (13).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    14
+   ],
+   "videos": [
+    "Office/video (14).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    15
+   ],
+   "videos": [
+    "Office/video (15).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    16
+   ],
+   "videos": [
+    "Office/video (16).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    17
+   ],
+   "videos": [
+    "Office/video (17).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    18
+   ],
+   "videos": [
+    "Office/video (18).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    19
+   ],
+   "videos": [
+    "Office/video (19).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    20
+   ],
+   "videos": [
+    "Office/video (20).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    21
+   ],
+   "videos": [
+    "Office/video (21).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    22
+   ],
+   "videos": [
+    "Office/video (22).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    23
+   ],
+   "videos": [
+    "Office/video (23).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    24
+   ],
+   "videos": [
+    "Office/video (24).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    25
+   ],
+   "videos": [
+    "Office/video (25).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    26
+   ],
+   "videos": [
+    "Office/video (26).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    27
+   ],
+   "videos": [
+    "Office/video (27).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    28
+   ],
+   "videos": [
+    "Office/video (28).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    29
+   ],
+   "videos": [
+    "Office/video (29).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    30
+   ],
+   "videos": [
+    "Office/video (30).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    31
+   ],
+   "videos": [
+    "Office/video (31).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    32
+   ],
+   "videos": [
+    "Office/video (32).avi"
+   ],
+   "annotations": []
+  },
+  {
+   "key": [
+    "Office",
+    33
+   ],
+   "videos": [
+    "Office/video (33).avi"
+   ],
+   "annotations": []
+  }
+ ],
+ "rows": [
+  {
+   "draw_rank": 1,
+   "member": "Coffee_room_01/Videos/video (3).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (3).txt",
+   "bytes": 70260748,
+   "fall_frames": [
+    223,
+    261
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 12.16
+   },
+   "cut_s": [
+    0.0,
+    12.16
+   ],
+   "kept": "cuts/Coffee_room_01__video_3.mp4",
+   "kept_sha256": "b7d78cdbfe170fe2eadaf0033b334aca5b979dcafe9a4f39a99f5dfcc1375f72"
+  },
+  {
+   "draw_rank": 2,
+   "member": "Office/video (16).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 101661708,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 3,
+   "member": "Home_02/Videos/video (58).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (58).txt",
+   "bytes": 77749220,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 4,
+   "member": "Office/video (8).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 99524172,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 5,
+   "member": "Coffee_room_02/Videos/video (66).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (66).txt",
+   "bytes": 68874220,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 6,
+   "member": "Home_01/Videos/video (1).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (1).txt",
+   "bytes": 61090814,
+   "fall_frames": [
+    144,
+    164
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 24.0003840061441,
+    "duration_s": 10.999824
+   },
+   "cut_s": [
+    0.0,
+    11.0
+   ],
+   "kept": "cuts/Home_01__video_1.mp4",
+   "kept_sha256": "b273ffcb08dc759258b231dcfe1d3bea1175f037cbf2673161077f9bfc0f1b15"
+  },
+  {
+   "draw_rank": 7,
+   "member": "Lecture room/video (12).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 160325196,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 8,
+   "member": "Coffee_room_01/Videos/video (33).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (33).txt",
+   "bytes": 52466492,
+   "fall_frames": [
+    87,
+    116
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 9.08
+   },
+   "cut_s": [
+    0.0,
+    9.08
+   ],
+   "kept": "cuts/Coffee_room_01__video_33.mp4",
+   "kept_sha256": "1216f79ae8eefa96b32defb9a796c455d418553580578db36d82a27d73ad6203"
+  },
+  {
+   "draw_rank": 9,
+   "member": "Coffee_room_01/Videos/video (30).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (30).txt",
+   "bytes": 33517756,
+   "fall_frames": [
+    80,
+    104
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 5.8
+   },
+   "cut_s": [
+    0.0,
+    5.8
+   ],
+   "kept": "cuts/Coffee_room_01__video_30.mp4",
+   "kept_sha256": "6fa5fe1b4fe5d875d2f8ff43aff5632f39910b7d99c00a448b14b28aebc820db"
+  },
+  {
+   "draw_rank": 10,
+   "member": "Coffee_room_01/Videos/video (10).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (10).txt",
+   "bytes": 83663852,
+   "fall_frames": [
+    211,
+    238
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 14.48
+   },
+   "cut_s": [
+    0.0,
+    14.48
+   ],
+   "kept": "cuts/Coffee_room_01__video_10.mp4",
+   "kept_sha256": "8d34867773db529e538b2027d7a6c6d07af78aacca21a964735d131853a079c9"
+  },
+  {
+   "draw_rank": 11,
+   "member": "Home_01/Videos/video (19).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (19).txt",
+   "bytes": 33373210,
+   "fall_frames": [
+    129,
+    139
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 7.999872
+   },
+   "cut_s": [
+    0.0,
+    8.0
+   ],
+   "kept": "cuts/Home_01__video_19.mp4",
+   "kept_sha256": "3b9bada4a0d4368bb73555d8160690971972cac5306335b6ac9f6cc5683857b0"
+  },
+  {
+   "draw_rank": 12,
+   "member": "Lecture room/video (6).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 67698636,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 13,
+   "member": "Coffee_room_02/Videos/video (63).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (63).txt",
+   "bytes": 137738444,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 14,
+   "member": "Coffee_room_01/Videos/video (38).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (38).txt",
+   "bytes": 81352972,
+   "fall_frames": [
+    237,
+    260
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 14.08
+   },
+   "cut_s": [
+    0.0,
+    14.08
+   ],
+   "kept": "cuts/Coffee_room_01__video_38.mp4",
+   "kept_sha256": "a89b78e531b8091b14374c19563afcad8fa20cd81e4c095dc1658037ead8ae09"
+  },
+  {
+   "draw_rank": 15,
+   "member": "Home_02/Videos/video (52).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (52).txt",
+   "bytes": 49985210,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 16,
+   "member": "Home_02/Videos/video (53).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (53).txt",
+   "bytes": 49985210,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 17,
+   "member": "Home_02/Videos/video (39).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (39).txt",
+   "bytes": 44432410,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 18,
+   "member": "Coffee_room_01/Videos/video (15).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (15).txt",
+   "bytes": 32361888,
+   "fall_frames": [
+    48,
+    73
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 5.6
+   },
+   "cut_s": [
+    0.0,
+    5.6
+   ],
+   "kept": "cuts/Coffee_room_01__video_15.mp4",
+   "kept_sha256": "2eb00e0e00a7ee50fb21750529270a28313459ae28beafe5057cc973efa0ddf1"
+  },
+  {
+   "draw_rank": 19,
+   "member": "Home_01/Videos/video (28).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (28).txt",
+   "bytes": 37543610,
+   "fall_frames": [
+    169,
+    180
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 8.999856
+   },
+   "cut_s": [
+    0.0,
+    9.0
+   ],
+   "kept": "cuts/Home_01__video_28.mp4",
+   "kept_sha256": "fbf4d80ffabfd8bcfa8246e6bf27bfddbd28668105c41f6ac760adadd32d6101"
+  },
+  {
+   "draw_rank": 20,
+   "member": "Coffee_room_01/Videos/video (7).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (7).txt",
+   "bytes": 40219008,
+   "fall_frames": [
+    96,
+    126
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 6.96
+   },
+   "cut_s": [
+    0.0,
+    6.96
+   ],
+   "kept": "cuts/Coffee_room_01__video_7.mp4",
+   "kept_sha256": "6e5234fb30613b0c5c0748e4c37477460142227bd5745ea8a8c49fdf7e9792d5"
+  },
+  {
+   "draw_rank": 21,
+   "member": "Office/video (26).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 118524492,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 22,
+   "member": "Coffee_room_01/Videos/video (9).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (9).txt",
+   "bytes": 47614124,
+   "fall_frames": [
+    93,
+    125
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 8.24
+   },
+   "cut_s": [
+    0.0,
+    8.24
+   ],
+   "kept": "cuts/Coffee_room_01__video_9.mp4",
+   "kept_sha256": "f48e923ba256e644c245c651c823b308ee5756e498b8116a12f1b1c5e763ad4c"
+  },
+  {
+   "draw_rank": 23,
+   "member": "Coffee_room_01/Videos/video (42).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (42).txt",
+   "bytes": 36752988,
+   "fall_frames": [
+    111,
+    131
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 6.36
+   },
+   "cut_s": [
+    0.0,
+    6.36
+   ],
+   "kept": "cuts/Coffee_room_01__video_42.mp4",
+   "kept_sha256": "a54c4be7af5be42ee7a883185b44cb6d59dbf99c7a3fa5040689be150c9190e0"
+  },
+  {
+   "draw_rank": 24,
+   "member": "Home_02/Videos/video (32).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (32).txt",
+   "bytes": 33373210,
+   "fall_frames": [
+    87,
+    99
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 7.999872
+   },
+   "cut_s": [
+    0.0,
+    8.0
+   ],
+   "kept": "cuts/Home_02__video_32.mp4",
+   "kept_sha256": "5742b7236f27355f18a79c7bf28490c6422a1c0e6e81966f994594f45da9a76b"
+  },
+  {
+   "draw_rank": 25,
+   "member": "Lecture room/video (27).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 61523532,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 26,
+   "member": "Office/video (2).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 61523532,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 27,
+   "member": "Coffee_room_02/Videos/video (64).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (64).txt",
+   "bytes": 49000172,
+   "fall_frames": [
+    137,
+    162
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 8.48
+   },
+   "cut_s": [
+    0.0,
+    8.48
+   ],
+   "kept": "cuts/Coffee_room_02__video_64.mp4",
+   "kept_sha256": "5dc5454826c223c1420b88ec90a6469c0e6dda54176b911c574748c725c8c9ea"
+  },
+  {
+   "draw_rank": 28,
+   "member": "Coffee_room_02/Videos/video (52).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (52).txt",
+   "bytes": 49693826,
+   "fall_frames": [
+    1,
+    1
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 8.6
+   },
+   "cut_s": [
+    0.0,
+    8.6
+   ],
+   "kept": "cuts/Coffee_room_02__video_52.mp4",
+   "kept_sha256": "3026ac6c5f4f6a217496fe61f79d1ec54654f6a88ba8d4d54de05371c9309cd5"
+  },
+  {
+   "draw_rank": 29,
+   "member": "Coffee_room_01/Videos/video (27).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (27).txt",
+   "bytes": 58475170,
+   "fall_frames": [
+    163,
+    196
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 10.12
+   },
+   "cut_s": [
+    0.0,
+    10.12
+   ],
+   "kept": "cuts/Coffee_room_01__video_27.mp4",
+   "kept_sha256": "a852476d521290de8011dd3a0f25ce07928ec83c62c149df84d1c170d58b33a7"
+  },
+  {
+   "draw_rank": 30,
+   "member": "Home_01/Videos/video (12).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (12).txt",
+   "bytes": 37543610,
+   "fall_frames": [
+    161,
+    173
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 8.999856
+   },
+   "cut_s": [
+    0.0,
+    9.0
+   ],
+   "kept": "cuts/Home_01__video_12.mp4",
+   "kept_sha256": "1b824a2f1da708e5c06fb7ac5d5c2b76fd8f6870036cd5d5d9e12f5dfd41ea89"
+  },
+  {
+   "draw_rank": 31,
+   "member": "Coffee_room_01/Videos/video (32).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (32).txt",
+   "bytes": 70491588,
+   "fall_frames": [
+    206,
+    229
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 12.2
+   },
+   "cut_s": [
+    0.0,
+    12.2
+   ],
+   "kept": "cuts/Coffee_room_01__video_32.mp4",
+   "kept_sha256": "9e4ed02063eff1da592c31120937b778a0679f6053f3cbb9c207548268fef6fd"
+  },
+  {
+   "draw_rank": 32,
+   "member": "Lecture room/video (18).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 249864204,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 33,
+   "member": "Coffee_room_01/Videos/video (47).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (47).txt",
+   "bytes": 168472668,
+   "fall_frames": [
+    625,
+    658
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 29.16
+   },
+   "cut_s": [
+    0.0,
+    29.16
+   ],
+   "kept": "cuts/Coffee_room_01__video_47.mp4",
+   "kept_sha256": "7cfd5b9792e7b9183ef8042525855b95ef228faded6b1b38a29a25ac64a7c42d"
+  },
+  {
+   "draw_rank": 34,
+   "member": "Office/video (12).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 70786188,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 35,
+   "member": "Lecture room/video (22).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 234426444,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 36,
+   "member": "Coffee_room_01/Videos/video (17).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (17).txt",
+   "bytes": 36521900,
+   "fall_frames": [
+    20,
+    57
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 6.32
+   },
+   "cut_s": [
+    0.0,
+    6.32
+   ],
+   "kept": "cuts/Coffee_room_01__video_17.mp4",
+   "kept_sha256": "ba214a3ffdad196c6956b22f5eeb93fedc9c16bd3838c0c2e522c3e8e021d0e4"
+  },
+  {
+   "draw_rank": 37,
+   "member": "Home_01/Videos/video (29).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (29).txt",
+   "bytes": 47100782,
+   "fall_frames": [
+    159,
+    170
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 11.291486
+   },
+   "cut_s": [
+    0.0,
+    11.291
+   ],
+   "kept": "cuts/Home_01__video_29.mp4",
+   "kept_sha256": "bb90cbf9d090b87268f2f64ae55c42f0786505c741399792fc6a06683e16605f"
+  },
+  {
+   "draw_rank": 38,
+   "member": "Coffee_room_02/Videos/video (68).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (68).txt",
+   "bytes": 371368112,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 39,
+   "member": "Office/video (30).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 296177484,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 40,
+   "member": "Coffee_room_02/Videos/video (51).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (51).txt",
+   "bytes": 46920066,
+   "fall_frames": [
+    76,
+    117
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 8.12
+   },
+   "cut_s": [
+    0.0,
+    8.12
+   ],
+   "kept": "cuts/Coffee_room_02__video_51.mp4",
+   "kept_sha256": "a599961abbbc2cf8b9e8fc89e5435a5c8f592524525ed3824c27cd7fffc1620e"
+  },
+  {
+   "draw_rank": 41,
+   "member": "Coffee_room_01/Videos/video (34).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (34).txt",
+   "bytes": 95911516,
+   "fall_frames": [
+    331,
+    357
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 16.6
+   },
+   "cut_s": [
+    0.0,
+    16.6
+   ],
+   "kept": "cuts/Coffee_room_01__video_34.mp4",
+   "kept_sha256": "0dcb8880617723f0d6033853c45fce908c004537534b45d318f47cc412348655"
+  },
+  {
+   "draw_rank": 42,
+   "member": "Home_01/Videos/video (7).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (7).txt",
+   "bytes": 49985210,
+   "fall_frames": [
+    139,
+    154
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 24.0003840061441,
+    "duration_s": 8.999856
+   },
+   "cut_s": [
+    0.0,
+    9.0
+   ],
+   "kept": "cuts/Home_01__video_7.mp4",
+   "kept_sha256": "6df498f57607444d0ea52523836c20d2f8f81de249942572f3635763f03c694e"
+  },
+  {
+   "draw_rank": 43,
+   "member": "Coffee_room_01/Videos/video (45).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (45).txt",
+   "bytes": 49693916,
+   "fall_frames": [
+    100,
+    129
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 8.6
+   },
+   "cut_s": [
+    0.0,
+    8.6
+   ],
+   "kept": "cuts/Coffee_room_01__video_45.mp4",
+   "kept_sha256": "66cf921f1c3df01eb1d4eb1c3e2df7e9406c4cfe5e3813adceb9aa064aa4bf27"
+  },
+  {
+   "draw_rank": 44,
+   "member": "Coffee_room_02/Videos/video (67).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (67).txt",
+   "bytes": 80197390,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 45,
+   "member": "Office/video (27).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 192625740,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 46,
+   "member": "Home_01/Videos/video (20).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (20).txt",
+   "bytes": 37543610,
+   "fall_frames": [
+    147,
+    158
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 8.999856
+   },
+   "cut_s": [
+    0.0,
+    9.0
+   ],
+   "kept": "cuts/Home_01__video_20.mp4",
+   "kept_sha256": "dabb6c4dbdc2803c018fc0a735194e5b6d901e1d14dcd634d568a34b9b72bbbb"
+  },
+  {
+   "draw_rank": 47,
+   "member": "Lecture room/video (21).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 268389516,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 48,
+   "member": "Lecture room/video (4).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 95486604,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 49,
+   "member": "Home_02/Videos/video (59).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (59).txt",
+   "bytes": 49985210,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 50,
+   "member": "Coffee_room_02/Videos/video (55).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (55).txt",
+   "bytes": 74650730,
+   "fall_frames": [
+    217,
+    244
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 12.92
+   },
+   "cut_s": [
+    0.0,
+    12.92
+   ],
+   "kept": "cuts/Coffee_room_02__video_55.mp4",
+   "kept_sha256": "92107733ca86d442ddb8d29b8589defbe71c3cdfec2aff2c03e3839a7f484600"
+  },
+  {
+   "draw_rank": 51,
+   "member": "Home_02/Videos/video (55).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (55).txt",
+   "bytes": 49985210,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 52,
+   "member": "Coffee_room_01/Videos/video (31).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (31).txt",
+   "bytes": 61248316,
+   "fall_frames": [
+    158,
+    176
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 10.6
+   },
+   "cut_s": [
+    0.0,
+    10.6
+   ],
+   "kept": "cuts/Coffee_room_01__video_31.mp4",
+   "kept_sha256": "ab63631b88468ec0c652aef3d74f25582ecb5d73e4dcfef46dc9a8bbe8478ff3"
+  },
+  {
+   "draw_rank": 53,
+   "member": "Lecture room/video (16).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 206638476,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 54,
+   "member": "Home_01/Videos/video (3).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (3).txt",
+   "bytes": 55538012,
+   "fall_frames": [
+    122,
+    137
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 24.0003840061441,
+    "duration_s": 9.99984
+   },
+   "cut_s": [
+    0.0,
+    10.0
+   ],
+   "kept": "cuts/Home_01__video_3.mp4",
+   "kept_sha256": "73a92d664cff75154915ce14ab47d5b9ee59f7c43fbeec52b0b13c8a39469034"
+  },
+  {
+   "draw_rank": 55,
+   "member": "Coffee_room_01/Videos/video (1).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (1).txt",
+   "bytes": 36290280,
+   "fall_frames": [
+    48,
+    80
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 6.28
+   },
+   "cut_s": [
+    0.0,
+    6.28
+   ],
+   "kept": "cuts/Coffee_room_01__video_1.mp4",
+   "kept_sha256": "383b1b671441c10a475c46768e66733e1471fc78cdb9c0954c7fd40278f13f0e"
+  },
+  {
+   "draw_rank": 56,
+   "member": "Home_02/Videos/video (38).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (38).txt",
+   "bytes": 44432410,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 57,
+   "member": "Home_02/Videos/video (31).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (31).txt",
+   "bytes": 54225218,
+   "fall_frames": [
+    200,
+    216
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 12.999792
+   },
+   "cut_s": [
+    0.0,
+    13.0
+   ],
+   "kept": "cuts/Home_02__video_31.mp4",
+   "kept_sha256": "de34dcc3752d633c30497a0ab5eb24204d558f2d9686ab816eda7541a1684517"
+  },
+  {
+   "draw_rank": 58,
+   "member": "Office/video (13).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 188113164,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 59,
+   "member": "Coffee_room_02/Videos/video (59).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (59).txt",
+   "bytes": 58012500,
+   "fall_frames": [
+    134,
+    157
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 10.04
+   },
+   "cut_s": [
+    0.0,
+    10.04
+   ],
+   "kept": "cuts/Coffee_room_02__video_59.mp4",
+   "kept_sha256": "ce067b9aa2571884cf4b07ce3a4a6635dcbc23514769156f338494daa2938220"
+  },
+  {
+   "draw_rank": 60,
+   "member": "Home_01/Videos/video (25).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (25).txt",
+   "bytes": 37022310,
+   "fall_frames": [
+    173,
+    182
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 8.874858
+   },
+   "cut_s": [
+    0.0,
+    8.875
+   ],
+   "kept": "cuts/Home_01__video_25.mp4",
+   "kept_sha256": "98c77ba9b9e9f3644fde37508f23942d9eb0587fdd660e0958f969c395f105a0"
+  },
+  {
+   "draw_rank": 61,
+   "member": "Office/video (4).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 76011276,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 62,
+   "member": "Coffee_room_01/Videos/video (18).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (18).txt",
+   "bytes": 62171978,
+   "fall_frames": [
+    154,
+    184
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 10.76
+   },
+   "cut_s": [
+    0.0,
+    10.76
+   ],
+   "kept": "cuts/Coffee_room_01__video_18.mp4",
+   "kept_sha256": "fc87e9a85a688be4568ad20372007b922c71d0d8beca207b39efd24614e8923d"
+  },
+  {
+   "draw_rank": 63,
+   "member": "Coffee_room_02/Videos/video (58).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (58).txt",
+   "bytes": 71877832,
+   "fall_frames": [
+    177,
+    211
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 12.44
+   },
+   "cut_s": [
+    0.0,
+    12.44
+   ],
+   "kept": "cuts/Coffee_room_02__video_58.mp4",
+   "kept_sha256": "a6649ec5bd2dce0d8645551b199bd782a53e412348591e9aae4b78003daf2397"
+  },
+  {
+   "draw_rank": 64,
+   "member": "Home_02/Videos/video (54).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (54).txt",
+   "bytes": 49985210,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 65,
+   "member": "Coffee_room_01/Videos/video (24).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (24).txt",
+   "bytes": 61710492,
+   "fall_frames": [
+    209,
+    235
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 10.68
+   },
+   "cut_s": [
+    0.0,
+    10.68
+   ],
+   "kept": "cuts/Coffee_room_01__video_24.mp4",
+   "kept_sha256": "827f38334eaafeb1c1b1a40b3518aed72df32aa6250de3eb540363f828ba3bbe"
+  },
+  {
+   "draw_rank": 66,
+   "member": "Coffee_room_02/Videos/video (50).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (50).txt",
+   "bytes": 451555312,
+   "fall_frames": [
+    1,
+    1
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 78.16
+   },
+   "cut_s": [
+    0.0,
+    60.04
+   ],
+   "kept": "cuts/Coffee_room_02__video_50.mp4",
+   "kept_sha256": "66280ae4db5eac28ef83c22daac1a2672ccddb888315723797941d54927b91ae"
+  },
+  {
+   "draw_rank": 67,
+   "member": "Coffee_room_02/Videos/video (54).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (54).txt",
+   "bytes": 58012500,
+   "fall_frames": [
+    157,
+    179
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 10.04
+   },
+   "cut_s": [
+    0.0,
+    10.04
+   ],
+   "kept": "cuts/Coffee_room_02__video_54.mp4",
+   "kept_sha256": "94f404deac67f1d7606320021a096f628214d6f7034d042d054186b430211b8e"
+  },
+  {
+   "draw_rank": 68,
+   "member": "Office/video (29).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 290002380,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 69,
+   "member": "Office/video (21).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 101661708,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 70,
+   "member": "Office/video (10).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 63898572,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 71,
+   "member": "Office/video (24).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 196900812,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 72,
+   "member": "Office/video (6).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 98574156,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 73,
+   "member": "Coffee_room_01/Videos/video (41).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (41).txt",
+   "bytes": 88285236,
+   "fall_frames": [
+    267,
+    292
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 15.28
+   },
+   "cut_s": [
+    0.0,
+    15.28
+   ],
+   "kept": "cuts/Coffee_room_01__video_41.mp4",
+   "kept_sha256": "03e57d25fed2c868515e4c73e8714b72fa24f952cef6f6dac2941d02ac2965f7"
+  },
+  {
+   "draw_rank": 74,
+   "member": "Lecture room/video (9).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 222076236,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 75,
+   "member": "Home_01/Videos/video (30).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (30).txt",
+   "bytes": 33373210,
+   "fall_frames": [
+    123,
+    138
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 7.999872
+   },
+   "cut_s": [
+    0.0,
+    8.0
+   ],
+   "kept": "cuts/Home_01__video_30.mp4",
+   "kept_sha256": "abba089b2a2c47188a7e5df3af998a7b59654483560f4ab75e0f2024e29ac5d2"
+  },
+  {
+   "draw_rank": 76,
+   "member": "Coffee_room_01/Videos/video (20).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (20).txt",
+   "bytes": 102612588,
+   "fall_frames": [
+    330,
+    375
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 17.76
+   },
+   "cut_s": [
+    0.0,
+    17.76
+   ],
+   "kept": "cuts/Coffee_room_01__video_20.mp4",
+   "kept_sha256": "04e45b15d16fa27240420b4b1dda3e9e50c92af11aed5f7e219ed626af91f18e"
+  },
+  {
+   "draw_rank": 77,
+   "member": "Office/video (18).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 181938060,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 78,
+   "member": "Home_01/Videos/video (15).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (15).txt",
+   "bytes": 41366480,
+   "fall_frames": [
+    170,
+    184
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 9.916508
+   },
+   "cut_s": [
+    0.0,
+    9.917
+   ],
+   "kept": "cuts/Home_01__video_15.mp4",
+   "kept_sha256": "e0dd92752f9d1e709061050a7d290f17d1912dc35addadc5ae8931704ff783ce"
+  },
+  {
+   "draw_rank": 79,
+   "member": "Coffee_room_02/Videos/video (57).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (57).txt",
+   "bytes": 130111642,
+   "fall_frames": [
+    447,
+    492
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 22.52
+   },
+   "cut_s": [
+    0.0,
+    22.52
+   ],
+   "kept": "cuts/Coffee_room_02__video_57.mp4",
+   "kept_sha256": "42ef59f4ba2479e79ff2380953cbd2ceedb229bb92b8e6d7a293de69b7e0706e"
+  },
+  {
+   "draw_rank": 80,
+   "member": "Lecture room/video (7).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 80048844,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 81,
+   "member": "Lecture room/video (15).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 140849868,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 82,
+   "member": "Home_01/Videos/video (16).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (16).txt",
+   "bytes": 45884414,
+   "fall_frames": [
+    186,
+    199
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 10.999824
+   },
+   "cut_s": [
+    0.0,
+    11.0
+   ],
+   "kept": "cuts/Home_01__video_16.mp4",
+   "kept_sha256": "6806f7c9957fc6ef9992a7f1481a4555da4f981b8069cc3c1463f2faa5b09ce1"
+  },
+  {
+   "draw_rank": 83,
+   "member": "Coffee_room_02/Videos/video (60).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (60).txt",
+   "bytes": 63559158,
+   "fall_frames": [
+    129,
+    157
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 11.0
+   },
+   "cut_s": [
+    0.0,
+    11.0
+   ],
+   "kept": "cuts/Coffee_room_02__video_60.mp4",
+   "kept_sha256": "facb25dc412a91f7c2fa1469a48d508ee3b9dbd214cf902cc043dcdc34bdb843"
+  },
+  {
+   "draw_rank": 84,
+   "member": "Coffee_room_02/Videos/video (65).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (65).txt",
+   "bytes": 164313564,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 85,
+   "member": "Home_01/Videos/video (18).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (18).txt",
+   "bytes": 37543610,
+   "fall_frames": [
+    135,
+    149
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 8.999856
+   },
+   "cut_s": [
+    0.0,
+    9.0
+   ],
+   "kept": "cuts/Home_01__video_18.mp4",
+   "kept_sha256": "b26e33187933403b36666f195810202b7e21d84e48b7cefe14f4f31e966628b5"
+  },
+  {
+   "draw_rank": 86,
+   "member": "Home_02/Videos/video (48).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (48).txt",
+   "bytes": 55538012,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 87,
+   "member": "Coffee_room_02/Videos/video (61).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (61).txt",
+   "bytes": 303659628,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 88,
+   "member": "Coffee_room_01/Videos/video (46).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (46).txt",
+   "bytes": 67487692,
+   "fall_frames": [
+    165,
+    187
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 11.68
+   },
+   "cut_s": [
+    0.0,
+    11.68
+   ],
+   "kept": "cuts/Coffee_room_01__video_46.mp4",
+   "kept_sha256": "e38e85d87efbe0a3d40315ea66307946863ec4ae17476a504b73eb06410f0fb2"
+  },
+  {
+   "draw_rank": 89,
+   "member": "Home_02/Videos/video (37).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (37).txt",
+   "bytes": 55538012,
+   "fall_frames": [
+    129,
+    144
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 24.0003840061441,
+    "duration_s": 9.99984
+   },
+   "cut_s": [
+    0.0,
+    10.0
+   ],
+   "kept": "cuts/Home_02__video_37.mp4",
+   "kept_sha256": "235cbf08509f179f274e2f79dc73d013689248edd5a9b90547ecf9f28d4a3a78"
+  },
+  {
+   "draw_rank": 90,
+   "member": "Home_01/Videos/video (6).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (6).txt",
+   "bytes": 44432410,
+   "fall_frames": [
+    116,
+    140
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 24.0003840061441,
+    "duration_s": 7.999872
+   },
+   "cut_s": [
+    0.0,
+    8.0
+   ],
+   "kept": "cuts/Home_01__video_6.mp4",
+   "kept_sha256": "6dec5397283d43c1ff74b2b131859d4f9a5709d1a4db2debf026554804708bd7"
+  },
+  {
+   "draw_rank": 91,
+   "member": "Lecture room/video (11).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 86223948,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 92,
+   "member": "Coffee_room_01/Videos/video (13).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (13).txt",
+   "bytes": 56395168,
+   "fall_frames": [
+    96,
+    115
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 9.76
+   },
+   "cut_s": [
+    0.0,
+    9.76
+   ],
+   "kept": "cuts/Coffee_room_01__video_13.mp4",
+   "kept_sha256": "9c77fa1bcc83b9d40ce2f827d63b69048f085f2131a2c37495a3a7bc4c394862"
+  },
+  {
+   "draw_rank": 93,
+   "member": "Home_01/Videos/video (13).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (13).txt",
+   "bytes": 41714012,
+   "fall_frames": [
+    156,
+    167
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 9.99984
+   },
+   "cut_s": [
+    0.0,
+    10.0
+   ],
+   "kept": "cuts/Home_01__video_13.mp4",
+   "kept_sha256": "5b89fa43a42347f8b4beefcb674e29cf5acde5e918fba23c174a4798291a92c6"
+  },
+  {
+   "draw_rank": 94,
+   "member": "Lecture room/video (20).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 70786188,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 95,
+   "member": "Coffee_room_02/Videos/video (70).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (70).txt",
+   "bytes": 193892528,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 96,
+   "member": "Lecture room/video (23).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 160325196,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 97,
+   "member": "Office/video (14).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 41098188,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 98,
+   "member": "Office/video (5).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 56535948,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 99,
+   "member": "Coffee_room_01/Videos/video (36).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (36).txt",
+   "bytes": 278008560,
+   "fall_frames": [
+    1088,
+    1116
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 48.12
+   },
+   "cut_s": [
+    0.0,
+    48.12
+   ],
+   "kept": "cuts/Coffee_room_01__video_36.mp4",
+   "kept_sha256": "88b00f90123acc8b18964064562d39938354740625fe7c236e35eb7da95b0faf"
+  },
+  {
+   "draw_rank": 100,
+   "member": "Lecture room/video (24).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 342490764,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 101,
+   "member": "Coffee_room_01/Videos/video (2).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (2).txt",
+   "bytes": 70722924,
+   "fall_frames": [
+    192,
+    219
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 12.24
+   },
+   "cut_s": [
+    0.0,
+    12.24
+   ],
+   "kept": "cuts/Coffee_room_01__video_2.mp4",
+   "kept_sha256": "542d7e1d02505177266c0e15907c37c34fa1c3d86901e868ea029a6d644c4adc"
+  },
+  {
+   "draw_rank": 102,
+   "member": "Home_02/Videos/video (51).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (51).txt",
+   "bytes": 61090814,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 103,
+   "member": "Coffee_room_01/Videos/video (22).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (22).txt",
+   "bytes": 52929110,
+   "fall_frames": [
+    125,
+    140
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 9.16
+   },
+   "cut_s": [
+    0.0,
+    9.16
+   ],
+   "kept": "cuts/Coffee_room_01__video_22.mp4",
+   "kept_sha256": "27a1bc92b70b86bd8acfb556a1df6c669bc7d8130181c9d04fe722f90b50e391"
+  },
+  {
+   "draw_rank": 104,
+   "member": "Home_02/Videos/video (36).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (36).txt",
+   "bytes": 33373210,
+   "fall_frames": [
+    124,
+    139
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 7.999872
+   },
+   "cut_s": [
+    0.0,
+    8.0
+   ],
+   "kept": "cuts/Home_02__video_36.mp4",
+   "kept_sha256": "4b792f6972862a87fdf3637c53a18f4a8a9e2c0914348db541281c82ccd9ba3f"
+  },
+  {
+   "draw_rank": 105,
+   "member": "Home_01/Videos/video (17).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (17).txt",
+   "bytes": 41714012,
+   "fall_frames": [
+    154,
+    169
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 9.99984
+   },
+   "cut_s": [
+    0.0,
+    10.0
+   ],
+   "kept": "cuts/Home_01__video_17.mp4",
+   "kept_sha256": "b7b89f24df20778cb2d0abd82171ac0074e9dcd7e9336752d7a2ceb3f955d5b8"
+  },
+  {
+   "draw_rank": 106,
+   "member": "Lecture room/video (26).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 339403212,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 107,
+   "member": "Lecture room/video (2).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 120187020,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 108,
+   "member": "Office/video (33).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 151775052,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 109,
+   "member": "Home_02/Videos/video (47).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (47).txt",
+   "bytes": 66643616,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 110,
+   "member": "Office/video (1).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 98574156,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 111,
+   "member": "Lecture room/video (25).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 89311500,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 112,
+   "member": "Home_02/Videos/video (33).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (33).txt",
+   "bytes": 33373210,
+   "fall_frames": [
+    127,
+    140
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 7.999872
+   },
+   "cut_s": [
+    0.0,
+    8.0
+   ],
+   "kept": "cuts/Home_02__video_33.mp4",
+   "kept_sha256": "d8c2cecc00b8c4bc7e12aab6054e958c167ee8c0f9fda554f9dcc331406bf6a5"
+  },
+  {
+   "draw_rank": 113,
+   "member": "Office/video (7).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 51548364,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 114,
+   "member": "Home_02/Videos/video (56).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (56).txt",
+   "bytes": 83302020,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 115,
+   "member": "Coffee_room_01/Videos/video (28).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (28).txt",
+   "bytes": 40450358,
+   "fall_frames": [
+    59,
+    90
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 7.0
+   },
+   "cut_s": [
+    0.0,
+    7.0
+   ],
+   "kept": "cuts/Coffee_room_01__video_28.mp4",
+   "kept_sha256": "ae80e832eb172a97f8e8050b6f406d5110c38a24c51dc38370669d5651599a0b"
+  },
+  {
+   "draw_rank": 116,
+   "member": "Coffee_room_01/Videos/video (4).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (4).txt",
+   "bytes": 47845212,
+   "fall_frames": [
+    123,
+    155
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 8.28
+   },
+   "cut_s": [
+    0.0,
+    8.28
+   ],
+   "kept": "cuts/Coffee_room_01__video_4.mp4",
+   "kept_sha256": "130fabfd5e1a08ef0125732047e0960792e8acd2c41b434fefed5e4bbdb0c9c5"
+  },
+  {
+   "draw_rank": 117,
+   "member": "Home_02/Videos/video (41).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (41).txt",
+   "bytes": 55538012,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 118,
+   "member": "Office/video (23).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 272189580,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 119,
+   "member": "Coffee_room_01/Videos/video (16).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (16).txt",
+   "bytes": 40912378,
+   "fall_frames": [
+    46,
+    65
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 7.08
+   },
+   "cut_s": [
+    0.0,
+    7.08
+   ],
+   "kept": "cuts/Coffee_room_01__video_16.mp4",
+   "kept_sha256": "6dbac782049b6628873967a031fc7b591c7b05e9c3922a7f921d10c9ced2eb93"
+  },
+  {
+   "draw_rank": 120,
+   "member": "Lecture room/video (1).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 67698636,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 121,
+   "member": "Office/video (20).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 126362124,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 122,
+   "member": "Coffee_room_01/Videos/video (35).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (35).txt",
+   "bytes": 53391324,
+   "fall_frames": [
+    74,
+    106
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 9.24
+   },
+   "cut_s": [
+    0.0,
+    9.24
+   ],
+   "kept": "cuts/Coffee_room_01__video_35.mp4",
+   "kept_sha256": "465e4ba7ffffa47691f7a7adef9aa58813474f8849bb9340ae6c58a6e7b96fc6"
+  },
+  {
+   "draw_rank": 123,
+   "member": "Home_01/Videos/video (26).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (26).txt",
+   "bytes": 37543610,
+   "fall_frames": [
+    130,
+    141
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 8.999856
+   },
+   "cut_s": [
+    0.0,
+    9.0
+   ],
+   "kept": "cuts/Home_01__video_26.mp4",
+   "kept_sha256": "03e5da171ac795a4339d27a63a619f30425564d2be8e37061b0eb5fde6f9d094"
+  },
+  {
+   "draw_rank": 124,
+   "member": "Office/video (11).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 45848268,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 125,
+   "member": "Coffee_room_02/Videos/video (69).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (69).txt",
+   "bytes": 296495210,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 126,
+   "member": "Office/video (3).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 110924364,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 127,
+   "member": "Coffee_room_01/Videos/video (14).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (14).txt",
+   "bytes": 40681236,
+   "fall_frames": [
+    52,
+    76
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 7.04
+   },
+   "cut_s": [
+    0.0,
+    7.04
+   ],
+   "kept": "cuts/Coffee_room_01__video_14.mp4",
+   "kept_sha256": "81f3a931a84b258e11a2b98adf01c3127513108065f10cc13c01dfedb3995a15"
+  },
+  {
+   "draw_rank": 128,
+   "member": "Home_02/Videos/video (50).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (50).txt",
+   "bytes": 72196418,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 129,
+   "member": "Coffee_room_01/Videos/video (43).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (43).txt",
+   "bytes": 165931180,
+   "fall_frames": [
+    632,
+    662
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 28.72
+   },
+   "cut_s": [
+    0.0,
+    28.72
+   ],
+   "kept": "cuts/Coffee_room_01__video_43.mp4",
+   "kept_sha256": "10d379ad7dc4d1c01c71c38740f59ab255ac251b22edc1bf4254e336d2b5585c"
+  },
+  {
+   "draw_rank": 130,
+   "member": "Coffee_room_02/Videos/video (53).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (53).txt",
+   "bytes": 88515622,
+   "fall_frames": [
+    261,
+    289
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 15.32
+   },
+   "cut_s": [
+    0.0,
+    15.32
+   ],
+   "kept": "cuts/Coffee_room_02__video_53.mp4",
+   "kept_sha256": "ef41123f4cd7c2540df61efe125edb9ee25f69e9a18ee471559cbf32d255bc3b"
+  },
+  {
+   "draw_rank": 131,
+   "member": "Coffee_room_01/Videos/video (26).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (26).txt",
+   "bytes": 64252460,
+   "fall_frames": [
+    1,
+    1
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 11.12
+   },
+   "cut_s": [
+    0.0,
+    11.12
+   ],
+   "kept": "cuts/Coffee_room_01__video_26.mp4",
+   "kept_sha256": "ebc68d9cfca446a108d5b7515d88e5535e2b9354b2da5655b00a3a53d098c6b6"
+  },
+  {
+   "draw_rank": 132,
+   "member": "Home_02/Videos/video (46).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (46).txt",
+   "bytes": 61090814,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 133,
+   "member": "Coffee_room_02/Videos/video (62).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (62).txt",
+   "bytes": 65176812,
+   "fall_frames": [
+    175,
+    194
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 11.28
+   },
+   "cut_s": [
+    0.0,
+    11.28
+   ],
+   "kept": "cuts/Coffee_room_02__video_62.mp4",
+   "kept_sha256": "61b90d125fc71321cd67fc7fe48e8d5edf4f61e767044d0a2536a87009409b12"
+  },
+  {
+   "draw_rank": 134,
+   "member": "Coffee_room_01/Videos/video (25).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (25).txt",
+   "bytes": 60555052,
+   "fall_frames": [
+    137,
+    179
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 10.48
+   },
+   "cut_s": [
+    0.0,
+    10.48
+   ],
+   "kept": "cuts/Coffee_room_01__video_25.mp4",
+   "kept_sha256": "c724b00d4fe00d2ac88dd78886b365ef132ec377f7d5e4e2995c4254fcd3df42"
+  },
+  {
+   "draw_rank": 135,
+   "member": "Coffee_room_01/Videos/video (12).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (12).txt",
+   "bytes": 42067428,
+   "fall_frames": [
+    53,
+    75
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 7.28
+   },
+   "cut_s": [
+    0.0,
+    7.28
+   ],
+   "kept": "cuts/Coffee_room_01__video_12.mp4",
+   "kept_sha256": "2cf023f8418cc9a255c2bb7e4c306e08a1599f2f5018c5819ebc33487368351f"
+  },
+  {
+   "draw_rank": 136,
+   "member": "Coffee_room_01/Videos/video (19).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (19).txt",
+   "bytes": 49231440,
+   "fall_frames": [
+    89,
+    129
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 8.52
+   },
+   "cut_s": [
+    0.0,
+    8.52
+   ],
+   "kept": "cuts/Coffee_room_01__video_19.mp4",
+   "kept_sha256": "6d236ac6de46467e3503dc686b56d49be5157b73f4db87f5c7fe68cf7d860952"
+  },
+  {
+   "draw_rank": 137,
+   "member": "Coffee_room_01/Videos/video (37).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (37).txt",
+   "bytes": 47613098,
+   "fall_frames": [
+    57,
+    82
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 8.24
+   },
+   "cut_s": [
+    0.0,
+    8.24
+   ],
+   "kept": "cuts/Coffee_room_01__video_37.mp4",
+   "kept_sha256": "c749b0d3a7bce32718b51dd694121746ebb15b32ad8ef3a3c1265a9fb4553feb"
+  },
+  {
+   "draw_rank": 138,
+   "member": "Coffee_room_01/Videos/video (39).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (39).txt",
+   "bytes": 36290812,
+   "fall_frames": [
+    49,
+    75
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 6.28
+   },
+   "cut_s": [
+    0.0,
+    6.28
+   ],
+   "kept": "cuts/Coffee_room_01__video_39.mp4",
+   "kept_sha256": "3e99c25865733543e1be4e2f9381144301afea7ac610df5e05d12c88bd9fd490"
+  },
+  {
+   "draw_rank": 139,
+   "member": "Home_01/Videos/video (9).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (9).txt",
+   "bytes": 77749220,
+   "fall_frames": [
+    149,
+    163
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 24.0003840061441,
+    "duration_s": 13.999776
+   },
+   "cut_s": [
+    0.0,
+    14.0
+   ],
+   "kept": "cuts/Home_01__video_9.mp4",
+   "kept_sha256": "d2c6605ccaa16e4367719b766517167c854d85c19aea55f41deffb964726a4fc"
+  },
+  {
+   "draw_rank": 140,
+   "member": "Home_02/Videos/video (49).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (49).txt",
+   "bytes": 72196418,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 141,
+   "member": "Home_01/Videos/video (10).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (10).txt",
+   "bytes": 72196418,
+   "fall_frames": [
+    135,
+    150
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 24.0003840061441,
+    "duration_s": 12.999792
+   },
+   "cut_s": [
+    0.0,
+    13.0
+   ],
+   "kept": "cuts/Home_01__video_10.mp4",
+   "kept_sha256": "7b8485e13eafd018433ee75be9fe017c84a79cca802d59de96c219076f0a6520"
+  },
+  {
+   "draw_rank": 142,
+   "member": "Home_02/Videos/video (34).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (34).txt",
+   "bytes": 41714012,
+   "fall_frames": [
+    157,
+    170
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 9.99984
+   },
+   "cut_s": [
+    0.0,
+    10.0
+   ],
+   "kept": "cuts/Home_02__video_34.mp4",
+   "kept_sha256": "cb94ed1e6c6a180b618727995fad7b6e0aa011d65ac500880699e5155e95b308"
+  },
+  {
+   "draw_rank": 143,
+   "member": "Coffee_room_02/Videos/video (56).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (56).txt",
+   "bytes": 99608078,
+   "fall_frames": [
+    301,
+    328
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 17.24
+   },
+   "cut_s": [
+    0.0,
+    17.24
+   ],
+   "kept": "cuts/Coffee_room_02__video_56.mp4",
+   "kept_sha256": "5beba60303baa1b7f994b7076100466bbf12bf1b0411bd1ba969f3ae0311493f"
+  },
+  {
+   "draw_rank": 144,
+   "member": "Office/video (28).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 119949516,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 145,
+   "member": "Office/video (15).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 75536268,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 146,
+   "member": "Coffee_room_01/Videos/video (48).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (48).txt",
+   "bytes": 180027548,
+   "fall_frames": [
+    654,
+    686
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 31.16
+   },
+   "cut_s": [
+    0.0,
+    31.16
+   ],
+   "kept": "cuts/Coffee_room_01__video_48.mp4",
+   "kept_sha256": "d0c9226b4d3c274a8a3fb8b8600a9c7948625bfd1d9cbeb5753de404ceabfcda"
+  },
+  {
+   "draw_rank": 147,
+   "member": "Lecture room/video (3).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 147974988,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 148,
+   "member": "Home_02/Videos/video (57).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (57).txt",
+   "bytes": 55538012,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 149,
+   "member": "Office/video (9).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 48935820,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 150,
+   "member": "Lecture room/video (19).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 194288268,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 151,
+   "member": "Coffee_room_01/Videos/video (21).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (21).txt",
+   "bytes": 42068012,
+   "fall_frames": [
+    85,
+    101
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 7.28
+   },
+   "cut_s": [
+    0.0,
+    7.28
+   ],
+   "kept": "cuts/Coffee_room_01__video_21.mp4",
+   "kept_sha256": "2a40611bf1d83532cb760dfa321af8d3181e0a3f061c9a2f7887c2ebd0803027"
+  },
+  {
+   "draw_rank": 152,
+   "member": "Coffee_room_01/Videos/video (11).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (11).txt",
+   "bytes": 111625500,
+   "fall_frames": [
+    375,
+    404
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 19.32
+   },
+   "cut_s": [
+    0.0,
+    19.32
+   ],
+   "kept": "cuts/Coffee_room_01__video_11.mp4",
+   "kept_sha256": "c21ce4fa9cb82c83a1c7d259127e24bab09eb1bbf52e159bd33dafeb5883b01a"
+  },
+  {
+   "draw_rank": 153,
+   "member": "Office/video (17).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 51548364,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 154,
+   "member": "Home_02/Videos/video (43).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (43).txt",
+   "bytes": 38879608,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 155,
+   "member": "Lecture room/video (13).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 98574156,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 156,
+   "member": "Office/video (22).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 52498380,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 157,
+   "member": "Lecture room/video (17).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 120187020,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 158,
+   "member": "Home_01/Videos/video (21).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (21).txt",
+   "bytes": 37543610,
+   "fall_frames": [
+    148,
+    156
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 8.999856
+   },
+   "cut_s": [
+    0.0,
+    9.0
+   ],
+   "kept": "cuts/Home_01__video_21.mp4",
+   "kept_sha256": "dabb6c4dbdc2803c018fc0a735194e5b6d901e1d14dcd634d568a34b9b72bbbb"
+  },
+  {
+   "draw_rank": 159,
+   "member": "Coffee_room_01/Videos/video (8).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (8).txt",
+   "bytes": 59630700,
+   "fall_frames": [
+    157,
+    182
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 10.32
+   },
+   "cut_s": [
+    0.0,
+    10.32
+   ],
+   "kept": "cuts/Coffee_room_01__video_8.mp4",
+   "kept_sha256": "294cc42c1dbe8554bfa053c5103724a695d7a1b5b27a2afd89aa812b0e9e2997"
+  },
+  {
+   "draw_rank": 160,
+   "member": "Home_01/Videos/video (2).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (2).txt",
+   "bytes": 55538012,
+   "fall_frames": [
+    120,
+    137
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 24.0003840061441,
+    "duration_s": 9.99984
+   },
+   "cut_s": [
+    0.0,
+    10.0
+   ],
+   "kept": "cuts/Home_01__video_2.mp4",
+   "kept_sha256": "73a92d664cff75154915ce14ab47d5b9ee59f7c43fbeec52b0b13c8a39469034"
+  },
+  {
+   "draw_rank": 161,
+   "member": "Home_02/Videos/video (35).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (35).txt",
+   "bytes": 37543610,
+   "fall_frames": [
+    136,
+    149
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 8.999856
+   },
+   "cut_s": [
+    0.0,
+    9.0
+   ],
+   "kept": "cuts/Home_02__video_35.mp4",
+   "kept_sha256": "d66b1a198cc6daa9e615f66d1a7bd62cfa2f3e9a15dee164499c5604df17ae7b"
+  },
+  {
+   "draw_rank": 162,
+   "member": "Home_01/Videos/video (5).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (5).txt",
+   "bytes": 44432410,
+   "fall_frames": [
+    109,
+    125
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 24.0003840061441,
+    "duration_s": 7.999872
+   },
+   "cut_s": [
+    0.0,
+    8.0
+   ],
+   "kept": "cuts/Home_01__video_5.mp4",
+   "kept_sha256": "7fd3b0517d4b93c844a12311dfd75070be0f3cbf978b64237f71799b3e66b289"
+  },
+  {
+   "draw_rank": 163,
+   "member": "Coffee_room_01/Videos/video (29).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (29).txt",
+   "bytes": 75806860,
+   "fall_frames": [
+    297,
+    328
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 13.12
+   },
+   "cut_s": [
+    0.0,
+    13.12
+   ],
+   "kept": "cuts/Coffee_room_01__video_29.mp4",
+   "kept_sha256": "1d64cf8c50c7f4bad43d123b49e83b58425a2ecccd3f69917c3b82f3efacc37d"
+  },
+  {
+   "draw_rank": 164,
+   "member": "Home_01/Videos/video (24).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (24).txt",
+   "bytes": 33373210,
+   "fall_frames": [
+    131,
+    142
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 7.999872
+   },
+   "cut_s": [
+    0.0,
+    8.0
+   ],
+   "kept": "cuts/Home_01__video_24.mp4",
+   "kept_sha256": "10237408978ec6720256b5e2f8f2d013329541d1d675906961f942ad852a995b"
+  },
+  {
+   "draw_rank": 165,
+   "member": "Home_02/Videos/video (40).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (40).txt",
+   "bytes": 55538012,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 166,
+   "member": "Home_02/Videos/video (42).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (42).txt",
+   "bytes": 38879608,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 167,
+   "member": "Office/video (31).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 48223308,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 168,
+   "member": "Coffee_room_01/Videos/video (44).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (44).txt",
+   "bytes": 30744700,
+   "fall_frames": [
+    54,
+    86
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 5.32
+   },
+   "cut_s": [
+    0.0,
+    5.32
+   ],
+   "kept": "cuts/Coffee_room_01__video_44.mp4",
+   "kept_sha256": "07c8fa15338047c5b923825601d99cf676df71d3f7e1cf03c7f5f7ebd4035533"
+  },
+  {
+   "draw_rank": 169,
+   "member": "Coffee_room_02/Videos/video (49).avi",
+   "scene_zip": "Coffee_room_02.zip",
+   "annotation": "Coffee_room_02/Annotations_files/video (49).txt",
+   "bytes": 113705292,
+   "fall_frames": [
+    427,
+    454
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 19.68
+   },
+   "cut_s": [
+    0.0,
+    19.68
+   ],
+   "kept": "cuts/Coffee_room_02__video_49.mp4",
+   "kept_sha256": "c10cb47b608c10141b0d9d1883d1c18daac2b8802f23524bf91d06260deecab7"
+  },
+  {
+   "draw_rank": 170,
+   "member": "Office/video (25).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 234663948,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 171,
+   "member": "Home_01/Videos/video (11).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (11).txt",
+   "bytes": 72196418,
+   "fall_frames": [
+    137,
+    170
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 24.0003840061441,
+    "duration_s": 12.999792
+   },
+   "cut_s": [
+    0.0,
+    13.0
+   ],
+   "kept": "cuts/Home_01__video_11.mp4",
+   "kept_sha256": "a973d583d81833a11f7787f1616fa0c7bdef4f0a56413840c81fd23239227ae1"
+  },
+  {
+   "draw_rank": 172,
+   "member": "Coffee_room_01/Videos/video (5).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (5).txt",
+   "bytes": 41836924,
+   "fall_frames": [
+    129,
+    161
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 7.24
+   },
+   "cut_s": [
+    0.0,
+    7.24
+   ],
+   "kept": "cuts/Coffee_room_01__video_5.mp4",
+   "kept_sha256": "6857fc14a23d08aebf85c687d4dc853984d3d6598798ab715e21ca4dabc5e6a2"
+  },
+  {
+   "draw_rank": 173,
+   "member": "Home_02/Videos/video (60).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (60).txt",
+   "bytes": 72196418,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 174,
+   "member": "Home_02/Videos/video (44).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (44).txt",
+   "bytes": 72659150,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 175,
+   "member": "Home_01/Videos/video (27).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (27).txt",
+   "bytes": 41714012,
+   "fall_frames": [
+    168,
+    175
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 9.99984
+   },
+   "cut_s": [
+    0.0,
+    10.0
+   ],
+   "kept": "cuts/Home_01__video_27.mp4",
+   "kept_sha256": "e440fa3623200052a1bba498058e7d074349efbf34a523cefb353bf2fa9807ac"
+  },
+  {
+   "draw_rank": 176,
+   "member": "Coffee_room_01/Videos/video (6).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (6).txt",
+   "bytes": 55240028,
+   "fall_frames": [
+    136,
+    165
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 9.56
+   },
+   "cut_s": [
+    0.0,
+    9.56
+   ],
+   "kept": "cuts/Coffee_room_01__video_6.mp4",
+   "kept_sha256": "fb227e34af0ff2e82d3ed1da0e3b1d108fd4438e175638cd14a2018916da2358"
+  },
+  {
+   "draw_rank": 177,
+   "member": "Home_01/Videos/video (4).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (4).txt",
+   "bytes": 55538012,
+   "fall_frames": [
+    149,
+    164
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 24.0003840061441,
+    "duration_s": 9.99984
+   },
+   "cut_s": [
+    0.0,
+    10.0
+   ],
+   "kept": "cuts/Home_01__video_4.mp4",
+   "kept_sha256": "7596e912eb06bc0c3b41f9747f0a05fcf025a0b2044489afb59b8554367dfd26"
+  },
+  {
+   "draw_rank": 178,
+   "member": "Lecture room/video (10).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 117099468,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 179,
+   "member": "Lecture room/video (14).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 101661708,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 180,
+   "member": "Home_01/Videos/video (22).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (22).txt",
+   "bytes": 41714012,
+   "fall_frames": [
+    151,
+    160
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 9.99984
+   },
+   "cut_s": [
+    0.0,
+    10.0
+   ],
+   "kept": "cuts/Home_01__video_22.mp4",
+   "kept_sha256": "47cff8965ba49197bc8f45445268ec4c000b843d1a704333aaa400b0a940c10f"
+  },
+  {
+   "draw_rank": 181,
+   "member": "Lecture room/video (8).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 171487884,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 182,
+   "member": "Home_01/Videos/video (23).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (23).txt",
+   "bytes": 41714012,
+   "fall_frames": [
+    165,
+    173
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 9.99984
+   },
+   "cut_s": [
+    0.0,
+    10.0
+   ],
+   "kept": "cuts/Home_01__video_23.mp4",
+   "kept_sha256": "4ce00e25b00530e31a11feecb76ce28e565a3e206310224805f9bd09469df61d"
+  },
+  {
+   "draw_rank": 183,
+   "member": "Home_01/Videos/video (14).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (14).txt",
+   "bytes": 50054816,
+   "fall_frames": [
+    186,
+    199
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 180,
+    "fps": 24.0003840061441,
+    "duration_s": 11.999808
+   },
+   "cut_s": [
+    0.0,
+    12.0
+   ],
+   "kept": "cuts/Home_01__video_14.mp4",
+   "kept_sha256": "cbe38ddcd624b44471360f58f7fbf28ecd2a32202d8378c4656f8746640b9999"
+  },
+  {
+   "draw_rank": 184,
+   "member": "Office/video (32).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 129212172,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 185,
+   "member": "Coffee_room_01/Videos/video (23).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (23).txt",
+   "bytes": 71878364,
+   "fall_frames": [
+    209,
+    244
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 12.44
+   },
+   "cut_s": [
+    0.0,
+    12.44
+   ],
+   "kept": "cuts/Coffee_room_01__video_23.mp4",
+   "kept_sha256": "7e1018d053b8bd0262f60b35329880056fedb0ddacf21468d54119db5c8d0ad1"
+  },
+  {
+   "draw_rank": 186,
+   "member": "Office/video (19).avi",
+   "scene_zip": "Office.zip",
+   "annotation": null,
+   "bytes": 78148812,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  },
+  {
+   "draw_rank": 187,
+   "member": "Home_02/Videos/video (45).avi",
+   "scene_zip": "Home_02.zip",
+   "annotation": "Home_02/Annotation_files/video (45).txt",
+   "bytes": 49985210,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no fall in the annotation"
+  },
+  {
+   "draw_rank": 188,
+   "member": "Home_01/Videos/video (8).avi",
+   "scene_zip": "Home_01.zip",
+   "annotation": "Home_01/Annotation_files/video (8).txt",
+   "bytes": 65949516,
+   "fall_frames": [
+    125,
+    139
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 24.0003840061441,
+    "duration_s": 11.87481
+   },
+   "cut_s": [
+    0.0,
+    11.875
+   ],
+   "kept": "cuts/Home_01__video_8.mp4",
+   "kept_sha256": "1eb1d4dc00015dd67bd40d2ebdf551852f95afbee0482e9d23644be6ef687a5c"
+  },
+  {
+   "draw_rank": 189,
+   "member": "Coffee_room_01/Videos/video (40).avi",
+   "scene_zip": "Coffee_room_01.zip",
+   "annotation": "Coffee_room_01/Annotation_files/video (40).txt",
+   "bytes": 80890796,
+   "fall_frames": [
+    259,
+    292
+   ],
+   "crc_ok": true,
+   "video": {
+    "width": 320,
+    "height": 240,
+    "fps": 25.0,
+    "duration_s": 14.0
+   },
+   "cut_s": [
+    0.0,
+    14.0
+   ],
+   "kept": "cuts/Coffee_room_01__video_40.mp4",
+   "kept_sha256": "d870bed57497111f0665d89e522a07334babba09f72470fa4d7a6471f8a4f798"
+  },
+  {
+   "draw_rank": 190,
+   "member": "Lecture room/video (5).avi",
+   "scene_zip": "Lecture_room.zip",
+   "annotation": null,
+   "bytes": 92399052,
+   "fall_frames": null,
+   "kept": null,
+   "why_not": "no annotation file in the archive"
+  }
+ ]
+}

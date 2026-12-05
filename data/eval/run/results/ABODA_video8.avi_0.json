@@ -1,0 +1,118 @@
+{
+ "id": "ABODA|video8.avi|0",
+ "incidents": [],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": [
+   {
+    "kind": "object_hint",
+    "cells": [
+     4,
+     5,
+     0,
+     1
+    ],
+    "t_us": 72781000,
+    "key": "ABODA_video8.avi_0|eval|60000000|v3",
+    "window": 6,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A bag/case is left on a desk unattended after the person leaves the room.",
+    "summary": "A person places a bag on a table in a classroom/office and walks away, leaving it unattended.",
+    "sent_us": 70000000,
+    "response_us": 72781000,
+    "board": {
+     "path": "data/boards/ABODA_video8.avi_0/1e49d307712f044fe8344a2e2b63039953468210ad64bc5e428ad1c491094db9.jpg",
+     "sha256": "1e49d307712f044fe8344a2e2b63039953468210ad64bc5e428ad1c491094db9",
+     "window": 6,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [],
+    "t_us": 72781000,
+    "key": "ABODA_video8.avi_0|eval|60000000|v3",
+    "window": 6,
+    "verdict": "OBJECT_LEFT",
+    "region": "V",
+    "reason": "A person leaves a case unattended on a table and exits the room.",
+    "summary": "A person places a bag on a table in a classroom/office and walks away, leaving it unattended.",
+    "sent_us": 70000000,
+    "response_us": 72781000,
+    "board": {
+     "path": "data/boards/ABODA_video8.avi_0/1e49d307712f044fe8344a2e2b63039953468210ad64bc5e428ad1c491094db9.jpg",
+     "sha256": "1e49d307712f044fe8344a2e2b63039953468210ad64bc5e428ad1c491094db9",
+     "window": 6,
+     "zoom": null
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [],
+    "t_us": 84915000,
+    "key": "ABODA_video8.avi_0|eval|70000000|v3",
+    "window": 7,
+    "verdict": "OBJECT_LEFT",
+    "region": "V",
+    "reason": "A bag or instrument case is left unattended on a table in an empty room across all timestamps.",
+    "summary": "An unattended case remains sitting on a desk inside an empty classroom.",
+    "sent_us": 80000000,
+    "response_us": 84915000,
+    "board": {
+     "path": "data/boards/ABODA_video8.avi_0/5fefc52c0bf44cf798babb20acd02fce14558c8eab2e6a20e4a2c63053310498.jpg",
+     "sha256": "5fefc52c0bf44cf798babb20acd02fce14558c8eab2e6a20e4a2c63053310498",
+     "window": 7,
+     "zoom": null
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     5,
+     4,
+     0,
+     1
+    ],
+    "t_us": 107772000,
+    "key": "ABODA_video8.avi_0|eval|90000000|v3",
+    "window": 9,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "An unattended bag or case remains sitting on top of a desk across all three timeframes.",
+    "summary": "An unattended object is left alone on a desk inside an empty classroom or hall across all timeframes.",
+    "sent_us": 100000000,
+    "response_us": 107772000,
+    "board": {
+     "path": "data/boards/ABODA_video8.avi_0/bf4882172d79067be427d91c0b1648dd8e7dfa589f6cb6743b5d41db12e3d5c1.jpg",
+     "sha256": "bf4882172d79067be427d91c0b1648dd8e7dfa589f6cb6743b5d41db12e3d5c1",
+     "window": 9,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   }
+  ]
+ },
+ "log": {
+  "calls": 8,
+  "attempts": 8,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 4
+ },
+ "budget_refusals": 0
+}

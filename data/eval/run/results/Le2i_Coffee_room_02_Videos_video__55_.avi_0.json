@@ -1,0 +1,215 @@
+{
+ "id": "Le2i|Coffee_room_02/Videos/video (55).avi|0",
+ "incidents": [
+  {
+   "id": "Le2i_Coffee_room_02_Videos_video__55_.avi_0-0001",
+   "cls": "person_down",
+   "camera": "Le2i_Coffee_room_02_Videos_video__55_.avi_0",
+   "cells": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "opened_us": 0,
+   "last_end_us": 13000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 12656000,
+      "incident_us": 12656000
+     },
+     "key": "Le2i_Coffee_room_02_Videos_video__55_.avi_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/Le2i_Coffee_room_02_Videos_video__55_.avi_0/82888e7aa3e7104467b0b07f70f085a727a2b07ee9377ab3ee8beafbaf111a7c.jpg",
+      "sha256": "82888e7aa3e7104467b0b07f70f085a727a2b07ee9377ab3ee8beafbaf111a7c",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A man collapses onto the floor and lies motionless on a mattress."
+      }
+     }
+    },
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 13000000,
+     "cells": [
+      13,
+      8,
+      9,
+      12
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 13000000,
+      "local_decision_us": 13000000,
+      "sent_us": 13000000,
+      "response_us": 15667000,
+      "incident_us": 15667000
+     },
+     "key": "Le2i_Coffee_room_02_Videos_video__55_.avi_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/Le2i_Coffee_room_02_Videos_video__55_.avi_0/0bef5c6f176a544f6c97dc14448b2917c0f9dd9796d893ea3cf7cd16d268f913.jpg",
+      "sha256": "0bef5c6f176a544f6c97dc14448b2917c0f9dd9796d893ea3cf7cd16d268f913",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying prone on the floor on a cushion across all frames."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 12656000,
+    "incident_us": 12656000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 12656000,
+     "key": "Le2i_Coffee_room_02_Videos_video__55_.avi_0|eval|0|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 15667000,
+     "key": "Le2i_Coffee_room_02_Videos_video__55_.avi_0|eval|10000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "Le2i_Coffee_room_02_Videos_video__55_.avi_0|eval|0|v3",
+     "window": 0,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A man collapses onto the floor and lies motionless on a mattress.",
+     "summary": "A man sitting in a waiting area falls to the floor and lies on a mattress.",
+     "sent_us": 10000000,
+     "response_us": 12656000,
+     "board": {
+      "path": "data/boards/Le2i_Coffee_room_02_Videos_video__55_.avi_0/82888e7aa3e7104467b0b07f70f085a727a2b07ee9377ab3ee8beafbaf111a7c.jpg",
+      "sha256": "82888e7aa3e7104467b0b07f70f085a727a2b07ee9377ab3ee8beafbaf111a7c",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "Le2i_Coffee_room_02_Videos_video__55_.avi_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying prone on the floor on a cushion across all frames.",
+     "summary": "A person is lying collapsed on the floor inside the room.",
+     "sent_us": 13000000,
+     "response_us": 15667000,
+     "board": {
+      "path": "data/boards/Le2i_Coffee_room_02_Videos_video__55_.avi_0/0bef5c6f176a544f6c97dc14448b2917c0f9dd9796d893ea3cf7cd16d268f913.jpg",
+      "sha256": "0bef5c6f176a544f6c97dc14448b2917c0f9dd9796d893ea3cf7cd16d268f913",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/Le2i_Coffee_room_02_Videos_video__55_.avi_0/82888e7aa3e7104467b0b07f70f085a727a2b07ee9377ab3ee8beafbaf111a7c.jpg",
+    "sha256": "82888e7aa3e7104467b0b07f70f085a727a2b07ee9377ab3ee8beafbaf111a7c",
+    "window": 0,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    80,
+    60,
+    240,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 2,
+  "attempts": 2,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 2
+ },
+ "budget_refusals": 0
+}

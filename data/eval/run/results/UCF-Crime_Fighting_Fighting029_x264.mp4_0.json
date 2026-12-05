@@ -1,0 +1,1353 @@
+{
+ "id": "UCF-Crime Fighting|Fighting029_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Fighting_Fighting029_x264.mp4_0-0001",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting029_x264.mp4_0",
+   "cells": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "opened_us": 0,
+   "last_end_us": 20000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 12248000,
+      "incident_us": 12248000
+     },
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/a94ef1407a1f602c824bb04b3ddc7913a1364879310749b4296d130f6c5e49c9.jpg",
+      "sha256": "a94ef1407a1f602c824bb04b3ddc7913a1364879310749b4296d130f6c5e49c9",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "A physical altercation or assault occurs near the cash register, where one person strikes another."
+      }
+     }
+    },
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 25554000,
+      "incident_us": 25554000
+     },
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/14ba57fd9abc639a305f82bc5ba2d734a344241f5ef9ec4ec5b88f0abd456ad4.jpg",
+      "sha256": "14ba57fd9abc639a305f82bc5ba2d734a344241f5ef9ec4ec5b88f0abd456ad4",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two men engage in a physical altercation near the cash register at t1."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 12248000,
+    "incident_us": 12248000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 12248000,
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|0|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 25554000,
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|0|v3",
+     "window": 0,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "A physical altercation or assault occurs near the cash register, where one person strikes another.",
+     "summary": "A fight breaks out at the checkout counter inside a store between multiple individuals.",
+     "sent_us": 10000000,
+     "response_us": 12248000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/a94ef1407a1f602c824bb04b3ddc7913a1364879310749b4296d130f6c5e49c9.jpg",
+      "sha256": "a94ef1407a1f602c824bb04b3ddc7913a1364879310749b4296d130f6c5e49c9",
+      "window": 0,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two men engage in a physical altercation near the cash register at t1.",
+     "summary": "A physical fight takes place between men near the checkout register inside a store.",
+     "sent_us": 20000000,
+     "response_us": 25554000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/14ba57fd9abc639a305f82bc5ba2d734a344241f5ef9ec4ec5b88f0abd456ad4.jpg",
+      "sha256": "14ba57fd9abc639a305f82bc5ba2d734a344241f5ef9ec4ec5b88f0abd456ad4",
+      "window": 1,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/a94ef1407a1f602c824bb04b3ddc7913a1364879310749b4296d130f6c5e49c9.jpg",
+    "sha256": "a94ef1407a1f602c824bb04b3ddc7913a1364879310749b4296d130f6c5e49c9",
+    "window": 0,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    0,
+    160,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting029_x264.mp4_0-0002",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting029_x264.mp4_0",
+   "cells": [],
+   "opened_us": 0,
+   "last_end_us": 20000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 0,
+     "rule": "model",
+     "start_us": 0,
+     "end_us": 10000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 10000000,
+      "local_decision_us": 10000000,
+      "sent_us": 10000000,
+      "response_us": 12248000,
+      "incident_us": 12248000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|0|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/a94ef1407a1f602c824bb04b3ddc7913a1364879310749b4296d130f6c5e49c9.jpg",
+      "sha256": "a94ef1407a1f602c824bb04b3ddc7913a1364879310749b4296d130f6c5e49c9",
+      "window": 0,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "Multiple individuals are involved in a confrontation and physical struggle behind the store counter."
+      }
+     }
+    },
+    {
+     "window": 1,
+     "rule": "model",
+     "start_us": 10000000,
+     "end_us": 20000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 20000000,
+      "local_decision_us": 20000000,
+      "sent_us": 20000000,
+      "response_us": 25554000,
+      "incident_us": 25554000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|10000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/14ba57fd9abc639a305f82bc5ba2d734a344241f5ef9ec4ec5b88f0abd456ad4.jpg",
+      "sha256": "14ba57fd9abc639a305f82bc5ba2d734a344241f5ef9ec4ec5b88f0abd456ad4",
+      "window": 1,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical confrontation occurs between individuals by the store counter."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 10000000,
+    "local_decision_us": 10000000,
+    "sent_us": 10000000,
+    "response_us": 12248000,
+    "incident_us": 12248000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 12248000,
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|0|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 25554000,
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|10000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|0|v3",
+     "window": 0,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "Multiple individuals are involved in a confrontation and physical struggle behind the store counter.",
+     "summary": "A fight breaks out at the checkout counter inside a store between multiple individuals.",
+     "sent_us": 10000000,
+     "response_us": 12248000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/a94ef1407a1f602c824bb04b3ddc7913a1364879310749b4296d130f6c5e49c9.jpg",
+      "sha256": "a94ef1407a1f602c824bb04b3ddc7913a1364879310749b4296d130f6c5e49c9",
+      "window": 0,
+      "zoom": null
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|10000000|v3",
+     "window": 1,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical confrontation occurs between individuals by the store counter.",
+     "summary": "A physical fight takes place between men near the checkout register inside a store.",
+     "sent_us": 20000000,
+     "response_us": 25554000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/14ba57fd9abc639a305f82bc5ba2d734a344241f5ef9ec4ec5b88f0abd456ad4.jpg",
+      "sha256": "14ba57fd9abc639a305f82bc5ba2d734a344241f5ef9ec4ec5b88f0abd456ad4",
+      "window": 1,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/a94ef1407a1f602c824bb04b3ddc7913a1364879310749b4296d130f6c5e49c9.jpg",
+    "sha256": "a94ef1407a1f602c824bb04b3ddc7913a1364879310749b4296d130f6c5e49c9",
+    "window": 0,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting029_x264.mp4_0-0003",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting029_x264.mp4_0",
+   "cells": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "opened_us": 40000000,
+   "last_end_us": 50000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 4,
+     "rule": "model",
+     "start_us": 40000000,
+     "end_us": 50000000,
+     "cells": [
+      5,
+      0,
+      1,
+      4
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 50000000,
+      "local_decision_us": 50000000,
+      "sent_us": 50000000,
+      "response_us": 52433000,
+      "incident_us": 52433000
+     },
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|40000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/119bfdd267d3e010ab51127bf63447732e72306983a6e7eacf7288bb176d8cc8.jpg",
+      "sha256": "119bfdd267d3e010ab51127bf63447732e72306983a6e7eacf7288bb176d8cc8",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person appears to be collapsed on the floor in the aisle at t3."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 50000000,
+    "local_decision_us": 50000000,
+    "sent_us": 50000000,
+    "response_us": 52433000,
+    "incident_us": 52433000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 52433000,
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|40000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|40000000|v3",
+     "window": 4,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person appears to be collapsed on the floor in the aisle at t3.",
+     "summary": "A person is collapsed on the floor inside the retail store.",
+     "sent_us": 50000000,
+     "response_us": 52433000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/119bfdd267d3e010ab51127bf63447732e72306983a6e7eacf7288bb176d8cc8.jpg",
+      "sha256": "119bfdd267d3e010ab51127bf63447732e72306983a6e7eacf7288bb176d8cc8",
+      "window": 4,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/119bfdd267d3e010ab51127bf63447732e72306983a6e7eacf7288bb176d8cc8.jpg",
+    "sha256": "119bfdd267d3e010ab51127bf63447732e72306983a6e7eacf7288bb176d8cc8",
+    "window": 4,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    0,
+    160,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting029_x264.mp4_0-0004",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting029_x264.mp4_0",
+   "cells": [],
+   "opened_us": 40000000,
+   "last_end_us": 50000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 4,
+     "rule": "model",
+     "start_us": 40000000,
+     "end_us": 50000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 50000000,
+      "local_decision_us": 50000000,
+      "sent_us": 50000000,
+      "response_us": 52433000,
+      "incident_us": 52433000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|40000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/119bfdd267d3e010ab51127bf63447732e72306983a6e7eacf7288bb176d8cc8.jpg",
+      "sha256": "119bfdd267d3e010ab51127bf63447732e72306983a6e7eacf7288bb176d8cc8",
+      "window": 4,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying on the floor in the store aisle at t3."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 50000000,
+    "local_decision_us": 50000000,
+    "sent_us": 50000000,
+    "response_us": 52433000,
+    "incident_us": 52433000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 52433000,
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|40000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|40000000|v3",
+     "window": 4,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying on the floor in the store aisle at t3.",
+     "summary": "A person is collapsed on the floor inside the retail store.",
+     "sent_us": 50000000,
+     "response_us": 52433000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/119bfdd267d3e010ab51127bf63447732e72306983a6e7eacf7288bb176d8cc8.jpg",
+      "sha256": "119bfdd267d3e010ab51127bf63447732e72306983a6e7eacf7288bb176d8cc8",
+      "window": 4,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/119bfdd267d3e010ab51127bf63447732e72306983a6e7eacf7288bb176d8cc8.jpg",
+    "sha256": "119bfdd267d3e010ab51127bf63447732e72306983a6e7eacf7288bb176d8cc8",
+    "window": 4,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting029_x264.mp4_0-0005",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting029_x264.mp4_0",
+   "cells": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "opened_us": 70000000,
+   "last_end_us": 100000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 7,
+     "rule": "model",
+     "start_us": 70000000,
+     "end_us": 80000000,
+     "cells": [
+      3,
+      2,
+      6,
+      7
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 80000000,
+      "local_decision_us": 80000000,
+      "sent_us": 80000000,
+      "response_us": 84568000,
+      "incident_us": 84568000
+     },
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|70000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/60410db1fde50cbbd66cdbb50df537ef02bf87c88116493f2876b0a7ecce5d1f.jpg",
+      "sha256": "60410db1fde50cbbd66cdbb50df537ef02bf87c88116493f2876b0a7ecce5d1f",
+      "window": 7,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are engaged in a physical struggle near the checkout counter across the timeframe."
+      }
+     }
+    },
+    {
+     "window": 9,
+     "rule": "model",
+     "start_us": 90000000,
+     "end_us": 100000000,
+     "cells": [
+      3,
+      2,
+      6,
+      7
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 100000000,
+      "local_decision_us": 100000000,
+      "sent_us": 100000000,
+      "response_us": 103807000,
+      "incident_us": 103807000
+     },
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|90000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/5a801e00a8f5e00f7f87e33a50d0de1914d3e2458e6f7d6781eab032be05a5a3.jpg",
+      "sha256": "5a801e00a8f5e00f7f87e33a50d0de1914d3e2458e6f7d6781eab032be05a5a3",
+      "window": 9,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "Z1",
+       "reason": "Two individuals are engaged in a physical fight near the store counter."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 80000000,
+    "local_decision_us": 80000000,
+    "sent_us": 80000000,
+    "response_us": 84568000,
+    "incident_us": 84568000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 84568000,
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|70000000|v3",
+     "at_wall": null
+    },
+    {
+     "kind": "update",
+     "at_us": 103807000,
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|90000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|70000000|v3",
+     "window": 7,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are engaged in a physical struggle near the checkout counter across the timeframe.",
+     "summary": "A physical fight takes place inside a store near the cash register, resulting in a person down.",
+     "sent_us": 80000000,
+     "response_us": 84568000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/60410db1fde50cbbd66cdbb50df537ef02bf87c88116493f2876b0a7ecce5d1f.jpg",
+      "sha256": "60410db1fde50cbbd66cdbb50df537ef02bf87c88116493f2876b0a7ecce5d1f",
+      "window": 7,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    },
+    {
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|90000000|v3",
+     "window": 9,
+     "verdict": "FIGHT",
+     "region": "Z1",
+     "reason": "Two individuals are engaged in a physical fight near the store counter.",
+     "summary": "A physical fight breaks out near the cash register area inside a store.",
+     "sent_us": 100000000,
+     "response_us": 103807000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/5a801e00a8f5e00f7f87e33a50d0de1914d3e2458e6f7d6781eab032be05a5a3.jpg",
+      "sha256": "5a801e00a8f5e00f7f87e33a50d0de1914d3e2458e6f7d6781eab032be05a5a3",
+      "window": 9,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/60410db1fde50cbbd66cdbb50df537ef02bf87c88116493f2876b0a7ecce5d1f.jpg",
+    "sha256": "60410db1fde50cbbd66cdbb50df537ef02bf87c88116493f2876b0a7ecce5d1f",
+    "window": 7,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    160,
+    0,
+    320,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting029_x264.mp4_0-0006",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting029_x264.mp4_0",
+   "cells": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "opened_us": 70000000,
+   "last_end_us": 80000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 7,
+     "rule": "model",
+     "start_us": 70000000,
+     "end_us": 80000000,
+     "cells": [
+      3,
+      2,
+      6,
+      7
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 80000000,
+      "local_decision_us": 80000000,
+      "sent_us": 80000000,
+      "response_us": 84568000,
+      "incident_us": 84568000
+     },
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|70000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/60410db1fde50cbbd66cdbb50df537ef02bf87c88116493f2876b0a7ecce5d1f.jpg",
+      "sha256": "60410db1fde50cbbd66cdbb50df537ef02bf87c88116493f2876b0a7ecce5d1f",
+      "window": 7,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is seen collapsed on the floor near the checkout counter."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 80000000,
+    "local_decision_us": 80000000,
+    "sent_us": 80000000,
+    "response_us": 84568000,
+    "incident_us": 84568000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 84568000,
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|70000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|70000000|v3",
+     "window": 7,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is seen collapsed on the floor near the checkout counter.",
+     "summary": "A physical fight takes place inside a store near the cash register, resulting in a person down.",
+     "sent_us": 80000000,
+     "response_us": 84568000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/60410db1fde50cbbd66cdbb50df537ef02bf87c88116493f2876b0a7ecce5d1f.jpg",
+      "sha256": "60410db1fde50cbbd66cdbb50df537ef02bf87c88116493f2876b0a7ecce5d1f",
+      "window": 7,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/60410db1fde50cbbd66cdbb50df537ef02bf87c88116493f2876b0a7ecce5d1f.jpg",
+    "sha256": "60410db1fde50cbbd66cdbb50df537ef02bf87c88116493f2876b0a7ecce5d1f",
+    "window": 7,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    160,
+    0,
+    320,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting029_x264.mp4_0-0007",
+   "cls": "fight",
+   "camera": "UCF-Crime_Fighting_Fighting029_x264.mp4_0",
+   "cells": [],
+   "opened_us": 90000000,
+   "last_end_us": 100000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 9,
+     "rule": "model",
+     "start_us": 90000000,
+     "end_us": 100000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 100000000,
+      "local_decision_us": 100000000,
+      "sent_us": 100000000,
+      "response_us": 103807000,
+      "incident_us": 103807000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|90000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/5a801e00a8f5e00f7f87e33a50d0de1914d3e2458e6f7d6781eab032be05a5a3.jpg",
+      "sha256": "5a801e00a8f5e00f7f87e33a50d0de1914d3e2458e6f7d6781eab032be05a5a3",
+      "window": 9,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "FIGHT",
+       "region": "V",
+       "reason": "A physical struggle between people is visible near the checkout counter."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 100000000,
+    "local_decision_us": 100000000,
+    "sent_us": 100000000,
+    "response_us": 103807000,
+    "incident_us": 103807000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 103807000,
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|90000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|90000000|v3",
+     "window": 9,
+     "verdict": "FIGHT",
+     "region": "V",
+     "reason": "A physical struggle between people is visible near the checkout counter.",
+     "summary": "A physical fight breaks out near the cash register area inside a store.",
+     "sent_us": 100000000,
+     "response_us": 103807000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/5a801e00a8f5e00f7f87e33a50d0de1914d3e2458e6f7d6781eab032be05a5a3.jpg",
+      "sha256": "5a801e00a8f5e00f7f87e33a50d0de1914d3e2458e6f7d6781eab032be05a5a3",
+      "window": 9,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/5a801e00a8f5e00f7f87e33a50d0de1914d3e2458e6f7d6781eab032be05a5a3.jpg",
+    "sha256": "5a801e00a8f5e00f7f87e33a50d0de1914d3e2458e6f7d6781eab032be05a5a3",
+    "window": 9,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 30,
+   "cls_label": "Bagarre",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting029_x264.mp4_0-0008",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting029_x264.mp4_0",
+   "cells": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "opened_us": 140000000,
+   "last_end_us": 145800000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 14,
+     "rule": "model",
+     "start_us": 140000000,
+     "end_us": 145800000,
+     "cells": [
+      10,
+      5,
+      6,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 145800000,
+      "local_decision_us": 145800000,
+      "sent_us": 145800000,
+      "response_us": 148074000,
+      "incident_us": 148074000
+     },
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|140000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/604d5228e07cbdd69586d022644f1fb4c413fb704b593a1558e33bc3bb21b8d3.jpg",
+      "sha256": "604d5228e07cbdd69586d022644f1fb4c413fb704b593a1558e33bc3bb21b8d3",
+      "window": 14,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying collapsed on the floor near the checkout counter in Z1 t2."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 145800000,
+    "local_decision_us": 145800000,
+    "sent_us": 145800000,
+    "response_us": 148074000,
+    "incident_us": 148074000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 148074000,
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|140000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|140000000|v3",
+     "window": 14,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying collapsed on the floor near the checkout counter in Z1 t2.",
+     "summary": "A person is seen collapsed on the floor next to the store checkout counter.",
+     "sent_us": 145800000,
+     "response_us": 148074000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/604d5228e07cbdd69586d022644f1fb4c413fb704b593a1558e33bc3bb21b8d3.jpg",
+      "sha256": "604d5228e07cbdd69586d022644f1fb4c413fb704b593a1558e33bc3bb21b8d3",
+      "window": 14,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/604d5228e07cbdd69586d022644f1fb4c413fb704b593a1558e33bc3bb21b8d3.jpg",
+    "sha256": "604d5228e07cbdd69586d022644f1fb4c413fb704b593a1558e33bc3bb21b8d3",
+    "window": 14,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    80,
+    60,
+    240,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting029_x264.mp4_0-0009",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting029_x264.mp4_0",
+   "cells": [],
+   "opened_us": 140000000,
+   "last_end_us": 145800000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 14,
+     "rule": "model",
+     "start_us": 140000000,
+     "end_us": 145800000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 145800000,
+      "local_decision_us": 145800000,
+      "sent_us": 145800000,
+      "response_us": 148074000,
+      "incident_us": 148074000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|140000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/604d5228e07cbdd69586d022644f1fb4c413fb704b593a1558e33bc3bb21b8d3.jpg",
+      "sha256": "604d5228e07cbdd69586d022644f1fb4c413fb704b593a1558e33bc3bb21b8d3",
+      "window": 14,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying on the floor next to the counter in the overview scene."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 145800000,
+    "local_decision_us": 145800000,
+    "sent_us": 145800000,
+    "response_us": 148074000,
+    "incident_us": 148074000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 148074000,
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|140000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting029_x264.mp4_0|eval|140000000|v3",
+     "window": 14,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying on the floor next to the counter in the overview scene.",
+     "summary": "A person is seen collapsed on the floor next to the store checkout counter.",
+     "sent_us": 145800000,
+     "response_us": 148074000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/604d5228e07cbdd69586d022644f1fb4c413fb704b593a1558e33bc3bb21b8d3.jpg",
+      "sha256": "604d5228e07cbdd69586d022644f1fb4c413fb704b593a1558e33bc3bb21b8d3",
+      "window": 14,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting029_x264.mp4_0/604d5228e07cbdd69586d022644f1fb4c413fb704b593a1558e33bc3bb21b8d3.jpg",
+    "sha256": "604d5228e07cbdd69586d022644f1fb4c413fb704b593a1558e33bc3bb21b8d3",
+    "window": 14,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 6,
+  "attempts": 6,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 12
+ },
+ "budget_refusals": 0
+}

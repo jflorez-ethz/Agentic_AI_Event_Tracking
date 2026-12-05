@@ -1,0 +1,1169 @@
+{
+ "case": "browse1_edge",
+ "video": "Browse1.mpg",
+ "video_sha256": "fafff382d83c7f091dc47396dee82159fb88c0d951b649b6f17afc2b0a914380",
+ "duration_us": 41999712,
+ "aspect": 0.75,
+ "frame_size": [
+  384,
+  288
+ ],
+ "first_look": "suspected",
+ "anchor_us": 8520000,
+ "expected": {
+  "seen": "upright_throughout"
+ },
+ "transcript": [
+  {
+   "phase": "floor_probe",
+   "times_us": [
+    6520000,
+    6770000,
+    7020000,
+    7270000,
+    7520000,
+    7770000,
+    8020000,
+    8270000,
+    8520000,
+    8940000,
+    9360000,
+    9780000,
+    10200000,
+    10620000,
+    11040000,
+    11460000,
+    11880000,
+    12300000,
+    12720000,
+    13140000
+   ],
+   "inspection_id": "sim-0",
+   "frames": [
+    {
+     "t_us": 6559711,
+     "display_index": 158,
+     "frame_id": "frame-158",
+     "persons": [
+      {
+       "id": "P0",
+       "posture": "standing",
+       "x": 0.6693,
+       "y": 0.7778,
+       "w": 0.112,
+       "h": 0.1181,
+       "seat_nearby": false
+      },
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.1198,
+       "y": 0.5417,
+       "w": 0.0781,
+       "h": 0.0556,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 6799711,
+     "display_index": 164,
+     "frame_id": "frame-164",
+     "persons": [
+      {
+       "id": "P0",
+       "posture": "standing",
+       "x": 0.6979,
+       "y": 0.7986,
+       "w": 0.1016,
+       "h": 0.1319,
+       "seat_nearby": false
+      },
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.112,
+       "y": 0.5417,
+       "w": 0.0703,
+       "h": 0.0521,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 7039700,
+     "display_index": 170,
+     "frame_id": "frame-170",
+     "persons": [
+      {
+       "id": "P0",
+       "posture": "standing",
+       "x": 0.7318,
+       "y": 0.8542,
+       "w": 0.1198,
+       "h": 0.1285,
+       "seat_nearby": false
+      },
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.1068,
+       "y": 0.5417,
+       "w": 0.0703,
+       "h": 0.0556,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 7279700,
+     "display_index": 176,
+     "frame_id": "frame-176",
+     "persons": [
+      {
+       "id": "P0",
+       "posture": "standing",
+       "x": 0.763,
+       "y": 0.8958,
+       "w": 0.112,
+       "h": 0.1528,
+       "seat_nearby": false
+      },
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.1016,
+       "y": 0.5382,
+       "w": 0.0703,
+       "h": 0.0556,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 7559711,
+     "display_index": 183,
+     "frame_id": "frame-183",
+     "persons": [
+      {
+       "id": "P0",
+       "posture": "standing",
+       "x": 0.7812,
+       "y": 0.9375,
+       "w": 0.1042,
+       "h": 0.1181,
+       "seat_nearby": false
+      },
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.0964,
+       "y": 0.5382,
+       "w": 0.0703,
+       "h": 0.0521,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 7799711,
+     "display_index": 189,
+     "frame_id": "frame-189",
+     "persons": [
+      {
+       "id": "P0",
+       "posture": "standing",
+       "x": 0.7812,
+       "y": 0.9549,
+       "w": 0.099,
+       "h": 0.0833,
+       "seat_nearby": false
+      },
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.0911,
+       "y": 0.5417,
+       "w": 0.0677,
+       "h": 0.0486,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 8039700,
+     "display_index": 195,
+     "frame_id": "frame-195",
+     "persons": [
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.0885,
+       "y": 0.5417,
+       "w": 0.0651,
+       "h": 0.0486,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 8279700,
+     "display_index": 201,
+     "frame_id": "frame-201",
+     "persons": [
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.0833,
+       "y": 0.5451,
+       "w": 0.0573,
+       "h": 0.0486,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 8559711,
+     "display_index": 208,
+     "frame_id": "frame-208",
+     "persons": [
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.0807,
+       "y": 0.5451,
+       "w": 0.0599,
+       "h": 0.0451,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 8959711,
+     "display_index": 218,
+     "frame_id": "frame-218",
+     "persons": [
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.0781,
+       "y": 0.5521,
+       "w": 0.0521,
+       "h": 0.0451,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 9399700,
+     "display_index": 229,
+     "frame_id": "frame-229",
+     "persons": [
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.0677,
+       "y": 0.566,
+       "w": 0.0573,
+       "h": 0.0451,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 9799711,
+     "display_index": 239,
+     "frame_id": "frame-239",
+     "persons": [
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.0703,
+       "y": 0.5833,
+       "w": 0.0521,
+       "h": 0.0312,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 10239700,
+     "display_index": 250,
+     "frame_id": "frame-250",
+     "persons": [
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 10639700,
+     "display_index": 260,
+     "frame_id": "frame-260",
+     "persons": [
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 11079711,
+     "display_index": 271,
+     "frame_id": "frame-271",
+     "persons": [
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 11479700,
+     "display_index": 281,
+     "frame_id": "frame-281",
+     "persons": [
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 11919711,
+     "display_index": 292,
+     "frame_id": "frame-292",
+     "persons": [
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 12319711,
+     "display_index": 302,
+     "frame_id": "frame-302",
+     "persons": [
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 12759700,
+     "display_index": 313,
+     "frame_id": "frame-313",
+     "persons": [
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 13159700,
+     "display_index": 323,
+     "frame_id": "frame-323",
+     "persons": [
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "incidents": [
+  {
+   "observation_ids": [
+    "cand-browse1_edge"
+   ],
+   "anchor_us": 8520000,
+   "inspections": [
+    "sim-0"
+   ],
+   "frames": [
+    {
+     "t_us": 6559711,
+     "display_index": 158,
+     "frame_id": "frame-158",
+     "persons": [
+      {
+       "id": "P0",
+       "posture": "standing",
+       "x": 0.6693,
+       "y": 0.7778,
+       "w": 0.112,
+       "h": 0.1181,
+       "seat_nearby": false
+      },
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.1198,
+       "y": 0.5417,
+       "w": 0.0781,
+       "h": 0.0556,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 6799711,
+     "display_index": 164,
+     "frame_id": "frame-164",
+     "persons": [
+      {
+       "id": "P0",
+       "posture": "standing",
+       "x": 0.6979,
+       "y": 0.7986,
+       "w": 0.1016,
+       "h": 0.1319,
+       "seat_nearby": false
+      },
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.112,
+       "y": 0.5417,
+       "w": 0.0703,
+       "h": 0.0521,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 7039700,
+     "display_index": 170,
+     "frame_id": "frame-170",
+     "persons": [
+      {
+       "id": "P0",
+       "posture": "standing",
+       "x": 0.7318,
+       "y": 0.8542,
+       "w": 0.1198,
+       "h": 0.1285,
+       "seat_nearby": false
+      },
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.1068,
+       "y": 0.5417,
+       "w": 0.0703,
+       "h": 0.0556,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 7279700,
+     "display_index": 176,
+     "frame_id": "frame-176",
+     "persons": [
+      {
+       "id": "P0",
+       "posture": "standing",
+       "x": 0.763,
+       "y": 0.8958,
+       "w": 0.112,
+       "h": 0.1528,
+       "seat_nearby": false
+      },
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.1016,
+       "y": 0.5382,
+       "w": 0.0703,
+       "h": 0.0556,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 7559711,
+     "display_index": 183,
+     "frame_id": "frame-183",
+     "persons": [
+      {
+       "id": "P0",
+       "posture": "standing",
+       "x": 0.7812,
+       "y": 0.9375,
+       "w": 0.1042,
+       "h": 0.1181,
+       "seat_nearby": false
+      },
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.0964,
+       "y": 0.5382,
+       "w": 0.0703,
+       "h": 0.0521,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 7799711,
+     "display_index": 189,
+     "frame_id": "frame-189",
+     "persons": [
+      {
+       "id": "P0",
+       "posture": "standing",
+       "x": 0.7812,
+       "y": 0.9549,
+       "w": 0.099,
+       "h": 0.0833,
+       "seat_nearby": false
+      },
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.0911,
+       "y": 0.5417,
+       "w": 0.0677,
+       "h": 0.0486,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 8039700,
+     "display_index": 195,
+     "frame_id": "frame-195",
+     "persons": [
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.0885,
+       "y": 0.5417,
+       "w": 0.0651,
+       "h": 0.0486,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 8279700,
+     "display_index": 201,
+     "frame_id": "frame-201",
+     "persons": [
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.0833,
+       "y": 0.5451,
+       "w": 0.0573,
+       "h": 0.0486,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 8559711,
+     "display_index": 208,
+     "frame_id": "frame-208",
+     "persons": [
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.0807,
+       "y": 0.5451,
+       "w": 0.0599,
+       "h": 0.0451,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 8959711,
+     "display_index": 218,
+     "frame_id": "frame-218",
+     "persons": [
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.0781,
+       "y": 0.5521,
+       "w": 0.0521,
+       "h": 0.0451,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 9399700,
+     "display_index": 229,
+     "frame_id": "frame-229",
+     "persons": [
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.0677,
+       "y": 0.566,
+       "w": 0.0573,
+       "h": 0.0451,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 9799711,
+     "display_index": 239,
+     "frame_id": "frame-239",
+     "persons": [
+      {
+       "id": "P1",
+       "posture": "standing",
+       "x": 0.0703,
+       "y": 0.5833,
+       "w": 0.0521,
+       "h": 0.0312,
+       "seat_nearby": false
+      },
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 10239700,
+     "display_index": 250,
+     "frame_id": "frame-250",
+     "persons": [
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 10639700,
+     "display_index": 260,
+     "frame_id": "frame-260",
+     "persons": [
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 11079711,
+     "display_index": 271,
+     "frame_id": "frame-271",
+     "persons": [
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 11479700,
+     "display_index": 281,
+     "frame_id": "frame-281",
+     "persons": [
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 11919711,
+     "display_index": 292,
+     "frame_id": "frame-292",
+     "persons": [
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 12319711,
+     "display_index": 302,
+     "frame_id": "frame-302",
+     "persons": [
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 12759700,
+     "display_index": 313,
+     "frame_id": "frame-313",
+     "persons": [
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    },
+    {
+     "t_us": 13159700,
+     "display_index": 323,
+     "frame_id": "frame-323",
+     "persons": [
+      {
+       "id": "P2",
+       "posture": "standing",
+       "x": 0.224,
+       "y": 0.7188,
+       "w": 0.0938,
+       "h": 0.0521,
+       "seat_nearby": false
+      }
+     ]
+    }
+   ],
+   "person": "P0",
+   "sequence": [
+    {
+     "t_us": 6559711,
+     "posture": "standing",
+     "source": "probe",
+     "x": 0.6693,
+     "y": 0.7778,
+     "w": 0.112,
+     "h": 0.1181,
+     "seat_nearby": false
+    },
+    {
+     "t_us": 6799711,
+     "posture": "standing",
+     "source": "probe",
+     "x": 0.6979,
+     "y": 0.7986,
+     "w": 0.1016,
+     "h": 0.1319,
+     "seat_nearby": false
+    },
+    {
+     "t_us": 7039700,
+     "posture": "standing",
+     "source": "probe",
+     "x": 0.7318,
+     "y": 0.8542,
+     "w": 0.1198,
+     "h": 0.1285,
+     "seat_nearby": false
+    },
+    {
+     "t_us": 7279700,
+     "posture": "standing",
+     "source": "probe",
+     "x": 0.763,
+     "y": 0.8958,
+     "w": 0.112,
+     "h": 0.1528,
+     "seat_nearby": false
+    },
+    {
+     "t_us": 7559711,
+     "posture": "standing",
+     "source": "probe",
+     "x": 0.7812,
+     "y": 0.9375,
+     "w": 0.1042,
+     "h": 0.1181,
+     "seat_nearby": false
+    },
+    {
+     "t_us": 7799711,
+     "posture": "standing",
+     "source": "probe",
+     "x": 0.7812,
+     "y": 0.9549,
+     "w": 0.099,
+     "h": 0.0833,
+     "seat_nearby": false
+    },
+    {
+     "t_us": 8039700,
+     "posture": "not_visible",
+     "source": "probe"
+    },
+    {
+     "t_us": 8279700,
+     "posture": "not_visible",
+     "source": "probe"
+    },
+    {
+     "t_us": 8559711,
+     "posture": "not_visible",
+     "source": "probe"
+    },
+    {
+     "t_us": 8959711,
+     "posture": "not_visible",
+     "source": "probe"
+    },
+    {
+     "t_us": 9399700,
+     "posture": "not_visible",
+     "source": "probe"
+    },
+    {
+     "t_us": 9799711,
+     "posture": "not_visible",
+     "source": "probe"
+    },
+    {
+     "t_us": 10239700,
+     "posture": "not_visible",
+     "source": "probe"
+    },
+    {
+     "t_us": 10639700,
+     "posture": "not_visible",
+     "source": "probe"
+    },
+    {
+     "t_us": 11079711,
+     "posture": "not_visible",
+     "source": "probe"
+    },
+    {
+     "t_us": 11479700,
+     "posture": "not_visible",
+     "source": "probe"
+    },
+    {
+     "t_us": 11919711,
+     "posture": "not_visible",
+     "source": "probe"
+    },
+    {
+     "t_us": 12319711,
+     "posture": "not_visible",
+     "source": "probe"
+    },
+    {
+     "t_us": 12759700,
+     "posture": "not_visible",
+     "source": "probe"
+    },
+    {
+     "t_us": 13159700,
+     "posture": "not_visible",
+     "source": "probe"
+    }
+   ],
+   "seen": "upright_throughout",
+   "span_us": [
+    8520000,
+    8520000
+   ],
+   "first_look": "suspected",
+   "doubt_signals": [
+    {
+     "code": "no_floor_seen",
+     "value": "upright_throughout"
+    }
+   ],
+   "status": "look_closely"
+  }
+ ]
+}

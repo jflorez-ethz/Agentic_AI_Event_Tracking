@@ -1,0 +1,49 @@
+{
+  "protocol": "P1b: tell Verification what a verdict on a suspicion means (experiments/architecture_audit/p1_suspicions.md)",
+  "written": "2026-11-27, before any code change for this feature and before any P1b run. Frozen: corrections go in a new file, never here.",
+  "why": "P1 reduced (experiments/p1_runs/reduced-20261126T143202-0bd6e32): in LeftBag_PickedUp, Perception saw the real removal in 3/3 repeats and the code would have accepted 'supported', but Verification judged the suspicion's own claim ('the evidence is insufficient') and answered 'unsupported'. Its context only carried a bare suspected_category key.",
+  "change": {
+    "flag": "Budget.suspicion_semantics (CLI --suspicion-semantics), default false; valid only with routing level_first. Legacy and level_first without the flag are unchanged: the same contexts and system instructions are sent to the model, byte for byte.",
+    "where": "Only in the Verification context of a suspicion slot (insufficient_evidence with a watch-list possible_category) under level_first with the flag. No other candidate, role, rule, budget or code check changes.",
+    "context_key": "suspicion_verdict",
+    "context_text": "This candidate is a suspicion: the first look suspected {category} but could not see it. Your verdict answers one question: did {category} happen? supported = new evidence shows {category} happened: cite the new observation of category {category} together with this candidate, give their same_event correspondence (and, for a visibility change, the before/after transition from that new observation). unsupported = new evidence shows {category} did not happen. insufficient = {category} is still not visible. Do not judge whether this candidate's own description (that the evidence is insufficient) is accurate.",
+    "system_instruction_addendum": " When the context has suspicion_verdict, it defines what your verdict means for this candidate; follow it.",
+    "unchanged_downstream": "What reaches the guard: a resolved suspicion becomes an event of its suspected category (as in P1); 'unsupported' and 'insufficient' suspicions still reach the guard as 'unclear'."
+  },
+  "arms": {
+    "baseline": {"cli": ["--routing", "level_first"], "meaning": "level_first as tested in P1 (commit 0bd6e32 behaviour)"},
+    "treatment": {"cli": ["--routing", "level_first", "--suspicion-semantics"], "meaning": "level_first + the suspicion verdict meaning"}
+  },
+  "inputs": {
+    "videos": ["LeftBag_PickedUp", "LeftBag_AtChair", "Browse2"],
+    "first_look": "the archived KPI first look of each video, replayed (--replay-initial-scan), as in P1; no new initial scan",
+    "floor_check": "live in both arms (none of these 3 videos has a floor candidate)"
+  },
+  "budget_both_arms": "as p1_rules.json budget_both_arms (max_candidates 4, max_inspections 4, max_agent_calls 14, max_verification_iterations 4, max_visible_observations 16, frame_step_ms 500, window 10 s)",
+  "repeats": 3,
+  "run_order": "for each repeat, the 3 videos in the listed order, the two arms alternating per video (treatment first on odd repeats, baseline first on even ones), at most 3 runs in parallel",
+  "spending_cap_usd": 3.0,
+  "truth": "as p1_rules.json: experiments/kpi/rules.json (CAVIAR XML) for LeftBag_*, experiments/kpi/heldout_truth.json for Browse2; matching +-2 s. LeftBag_PickedUp: removal at 40.88 s. LeftBag_AtChair: removal at 37.20 s. Browse2: no reference event.",
+  "definitions": {
+    "resolved": "the run's trace has a 'suspicion_resolved' step whose candidate_id is the suspicion of that video (the insufficient_evidence observation with a watch-list possible_category in the replayed first look)",
+    "false_resolution": "a resolved suspicion with no reference event of its suspected category within +-2 s of the resolved event's interval"
+  },
+  "success": {
+    "R1_pickedup": "LeftBag_PickedUp: the suspicion is resolved in at least 2 of the 3 treatment repeats",
+    "R2_browse2": "Browse2: no resolution in any of the 3 treatment repeats",
+    "R3_no_loss": "no reference event lost: every reference event that reaches the guard in all 3 baseline repeats of a video also reaches it in all 3 treatment repeats (p1_score.py S1 rule)",
+    "decision": "keep the change only if R1, R2 and R3 all hold and no run failed (a failed or skipped run means rerun, not keep)"
+  },
+  "reported_not_criteria": [
+    "Verification tokens per video, per arm",
+    "LeftBag_AtChair resolutions and whether each is correct (truth removal at 37.20 s)",
+    "any false resolution on any video",
+    "cost per arm"
+  ],
+  "confounders": [
+    "n is tiny: 3 suspicions x 3 repeats per arm; R1 tests one video",
+    "Perception is stochastic: in AtChair it did not see the grasp in P1, so a resolution there depends on Perception, not on this change",
+    "the prompt was written after seeing the P1 PickedUp traces (that is why it exists); R1 is therefore a check that the fix works where it was diagnosed, not evidence of generalisation; R2 guards against over-resolution"
+  ],
+  "scoring": "experiments/architecture_audit/p1b_score.py <set>: no model call; writes P1B_RESULTS.md and p1b_results.json in the set folder"
+}

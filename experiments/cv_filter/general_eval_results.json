@@ -1,0 +1,263 @@
+{
+ "written": "2026-12-03T21:25:27",
+ "freeze": {
+  "head": "83f835af90ee7567ebf053acd7032001f7b2012f",
+  "tag": "83f835af90ee7567ebf053acd7032001f7b2012f",
+  "on_tag": true,
+  "clean": true,
+  "ok": true
+ },
+ "classes": {
+  "fight": {
+   "all": {
+    "events": 60,
+    "signalled_in_time": 43,
+    "share": 0.7167,
+    "ci95": [
+     0.6,
+     0.8333
+    ],
+    "delay_median_s": 12.27,
+    "delay_max_s": 28.35,
+    "verdict": "échec"
+   },
+   "ABODA": {
+    "events": 0,
+    "signalled_in_time": 0,
+    "share": null,
+    "ci95": null,
+    "delay_median_s": null,
+    "delay_max_s": null
+   },
+   "CHAD": {
+    "events": 12,
+    "signalled_in_time": 7,
+    "share": 0.5833,
+    "ci95": [
+     0.3333,
+     0.8333
+    ],
+    "delay_median_s": 12.45,
+    "delay_max_s": 15.23
+   },
+   "Le2i": {
+    "events": 0,
+    "signalled_in_time": 0,
+    "share": null,
+    "ci95": null,
+    "delay_median_s": null,
+    "delay_max_s": null
+   },
+   "UCF-Crime Assault": {
+    "events": 24,
+    "signalled_in_time": 18,
+    "share": 0.75,
+    "ci95": [
+     0.5833,
+     0.9167
+    ],
+    "delay_median_s": 14.120000000000001,
+    "delay_max_s": 28.35
+   },
+   "UCF-Crime Fighting": {
+    "events": 24,
+    "signalled_in_time": 18,
+    "share": 0.75,
+    "ci95": [
+     0.5833,
+     0.9167
+    ],
+    "delay_median_s": 9.14,
+    "delay_max_s": 23.25
+   },
+   "outside_quota": {
+    "events": 0,
+    "signalled_in_time": 0
+   }
+  },
+  "person_down": {
+   "all": {
+    "events": 60,
+    "signalled_in_time": 58,
+    "share": 0.9667,
+    "ci95": [
+     0.9167,
+     1.0
+    ],
+    "delay_median_s": 6.45,
+    "delay_max_s": 12.39,
+    "verdict": "réussite"
+   },
+   "ABODA": {
+    "events": 0,
+    "signalled_in_time": 0,
+    "share": null,
+    "ci95": null,
+    "delay_median_s": null,
+    "delay_max_s": null
+   },
+   "CHAD": {
+    "events": 11,
+    "signalled_in_time": 10,
+    "share": 0.9091,
+    "ci95": [
+     0.7273,
+     1.0
+    ],
+    "delay_median_s": 7.43,
+    "delay_max_s": 12.39
+   },
+   "Le2i": {
+    "events": 49,
+    "signalled_in_time": 48,
+    "share": 0.9796,
+    "ci95": [
+     0.9388,
+     1.0
+    ],
+    "delay_median_s": 6.235,
+    "delay_max_s": 11.6
+   },
+   "UCF-Crime Assault": {
+    "events": 0,
+    "signalled_in_time": 0,
+    "share": null,
+    "ci95": null,
+    "delay_median_s": null,
+    "delay_max_s": null
+   },
+   "UCF-Crime Fighting": {
+    "events": 0,
+    "signalled_in_time": 0,
+    "share": null,
+    "ci95": null,
+    "delay_median_s": null,
+    "delay_max_s": null
+   },
+   "outside_quota": {
+    "events": 36,
+    "signalled_in_time": 28
+   }
+  },
+  "object_left": {
+   "all": {
+    "events": 1,
+    "signalled_in_time": 0,
+    "share": 0.0,
+    "ci95": null,
+    "delay_median_s": null,
+    "delay_max_s": null,
+    "verdict": "non évalué"
+   },
+   "ABODA": {
+    "events": 1,
+    "signalled_in_time": 0,
+    "share": 0.0,
+    "ci95": null,
+    "delay_median_s": null,
+    "delay_max_s": null
+   },
+   "CHAD": {
+    "events": 0,
+    "signalled_in_time": 0,
+    "share": null,
+    "ci95": null,
+    "delay_median_s": null,
+    "delay_max_s": null
+   },
+   "Le2i": {
+    "events": 0,
+    "signalled_in_time": 0,
+    "share": null,
+    "ci95": null,
+    "delay_median_s": null,
+    "delay_max_s": null
+   },
+   "UCF-Crime Assault": {
+    "events": 0,
+    "signalled_in_time": 0,
+    "share": null,
+    "ci95": null,
+    "delay_median_s": null,
+    "delay_max_s": null
+   },
+   "UCF-Crime Fighting": {
+    "events": 0,
+    "signalled_in_time": 0,
+    "share": null,
+    "ci95": null,
+    "delay_median_s": null,
+    "delay_max_s": null
+   },
+   "outside_quota": {
+    "events": 0,
+    "signalled_in_time": 0
+   },
+   "not_eligible": {
+    "events": 11,
+    "incidents_matched": 0
+   }
+  },
+  "intrusion": {
+   "all": {
+    "verdict": "non évaluée",
+    "why": "aucune source annotée ; démo sur G509"
+   }
+  },
+  "incendie": {
+   "all": {
+    "verdict": "non couvert"
+   }
+  }
+ },
+ "normal_base": {
+  "quiet": {
+   "units": 25,
+   "hours": 2.15,
+   "false_alerts_per_hour": 0.93,
+   "false_alerts_ci95": [
+    0.0,
+    2.641
+   ],
+   "false_alerts_verdict": "indéterminé",
+   "usd_per_camera_hour_2026": 0.2513,
+   "usd_per_camera_hour_2027_with_review": 0.6319,
+   "cost_ci95": [
+    0.4327,
+    1.013
+   ],
+   "cost_verdict": "réussite"
+  },
+  "busy": {
+   "units": 1,
+   "hours": 0.334,
+   "false_alerts_per_hour": 2.998,
+   "false_alerts_ci95": null,
+   "false_alerts_verdict": "indéterminé",
+   "usd_per_camera_hour_2026": 0.4988,
+   "usd_per_camera_hour_2027_with_review": 1.4139,
+   "cost_ci95": null,
+   "cost_verdict": "indéterminé"
+  }
+ },
+ "technical": {
+  "not_judged": 4,
+  "invalid_answers": 1,
+  "latency": {
+   "valid_answers": 1229,
+   "median_s": 3.05,
+   "p95_s": 4.949199999999999,
+   "p99_s": 7.134720000000011,
+   "max_s": 26.5,
+   "over_15s": 3,
+   "share_over_15s": 0.0024,
+   "rule_11_3": "limit stays at 15 s"
+  },
+  "crashes": [],
+  "real_usd": 1.9085
+ },
+ "recall_cuts_apart": {
+  "unmatched_incidents": 136,
+  "on_chad_other_segments": 1
+ }
+}

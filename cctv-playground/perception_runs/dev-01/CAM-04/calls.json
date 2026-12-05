@@ -1,0 +1,1296 @@
+{
+ "camera": "CAM-04",
+ "video": "cams/CAM-04.mp4",
+ "video_sha256": "feb1ee3e9e42676d4def70fe72c670b9db49ff18e2ff4790384bc3badbb11fb6",
+ "zone": null,
+ "zone_sha256": null,
+ "detector": "rfdetr_nano_384",
+ "perception_commit": "dcf8b1eff65ae775c1652ca0071fd7d8c123cf71",
+ "duration_s": 840.0,
+ "frame_size": [
+  640,
+  360
+ ],
+ "windows": 84,
+ "v3_windows": 18,
+ "rule_only_windows": 4,
+ "calls": [
+  {
+   "key": "CAM-04|dev-01|380000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 38,
+   "start_us": 380000000,
+   "end_us": 390000000,
+   "ready_us": 400000000,
+   "reasons": [
+    "V3"
+   ],
+   "board": "3988f554d7e00684.jpg",
+   "zooms": [],
+   "pieces": [],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "1f98badd43368904e0a9a31af6f9bcbe9f8baba20b366aef6d7ae212a6a9512a",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|390000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 39,
+   "start_us": 390000000,
+   "end_us": 400000000,
+   "ready_us": 400000000,
+   "reasons": [
+    "V3"
+   ],
+   "board": "36f3deef6308ca01.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      9,
+      5,
+      6,
+      10,
+      13,
+      14,
+      4,
+      8,
+      12,
+      7,
+      11,
+      15
+     ],
+     "roles": []
+    }
+   ],
+   "pieces": [],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "1ea3ac41b75fe1dc93d44922601d0715d9395ae09bdfced578503b8fced168db",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|400000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 40,
+   "start_us": 400000000,
+   "end_us": 410000000,
+   "ready_us": 410000000,
+   "reasons": [
+    "V3"
+   ],
+   "board": "ba27ca1f93c6e516.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      6,
+      5,
+      9,
+      10,
+      1,
+      2,
+      4,
+      7,
+      8,
+      11,
+      0,
+      3
+     ],
+     "roles": []
+    }
+   ],
+   "pieces": [],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "7f5e9d5a7e888fe096328d3b271e6afc84dbb6b9b2bc192c61a1c2813198e2eb",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|420000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 42,
+   "start_us": 420000000,
+   "end_us": 430000000,
+   "ready_us": 430000000,
+   "reasons": [
+    "person"
+   ],
+   "board": "0a58fbd2e9e3efc9.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      1,
+      0,
+      2,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10
+     ],
+     "roles": [
+      "person"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "person",
+     "cells": [
+      1,
+      5
+     ],
+     "anchor": [
+      1,
+      5
+     ],
+     "rejected": false,
+     "note": {
+      "person": true,
+      "t_us": 420000000,
+      "confidence": 0.938,
+      "detector": "rfdetr_nano_384",
+      "checked_us": [
+       420000000
+      ]
+     },
+     "zooms": [
+      "Z1"
+     ]
+    },
+    {
+     "role": "person",
+     "cells": [
+      9
+     ],
+     "anchor": [
+      9
+     ],
+     "rejected": false,
+     "note": {
+      "person": true,
+      "t_us": 420000000,
+      "confidence": 0.916,
+      "detector": "rfdetr_nano_384",
+      "checked_us": [
+       420000000
+      ]
+     },
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. In Z1, something has stayed still for at least 30 seconds and a person is there. A person standing, sitting or waiting there is not a finding; report PERSON_DOWN only if they are lying or collapsed. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "a597ac2b29d295812ab62e052a3f7f30b07633b0b617ddef272cdad88038d147",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|430000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 43,
+   "start_us": 430000000,
+   "end_us": 440000000,
+   "ready_us": 440000000,
+   "reasons": [
+    "V3"
+   ],
+   "board": "997a3b213481f560.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      5,
+      6,
+      9,
+      10,
+      1,
+      2,
+      4,
+      8,
+      0,
+      7,
+      11,
+      3
+     ],
+     "roles": []
+    }
+   ],
+   "pieces": [],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "be1d6ecc3f2b00a515a13e5a003142ea0e8ad12910cf5bbafd85d0a4eb3a59cb",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|440000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 44,
+   "start_us": 440000000,
+   "end_us": 450000000,
+   "ready_us": 450000000,
+   "reasons": [
+    "V3"
+   ],
+   "board": "714fe112f6485bcc.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      9,
+      5,
+      6,
+      10,
+      13,
+      14,
+      4,
+      8,
+      12,
+      7,
+      11,
+      15
+     ],
+     "roles": []
+    }
+   ],
+   "pieces": [],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "43564d841ff98b62c05b02c67ebef98309c9e4a4e251f563752f7934a7821341",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|450000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 45,
+   "start_us": 450000000,
+   "end_us": 460000000,
+   "ready_us": 460000000,
+   "reasons": [
+    "V3"
+   ],
+   "board": "8c119bcc68790ace.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      9,
+      5,
+      6,
+      10,
+      13,
+      14,
+      4,
+      8,
+      12
+     ],
+     "roles": []
+    }
+   ],
+   "pieces": [],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "8a1a9a9b4ff199d501aa55f9963cdc08a2877e0572db90e49160089c886c267d",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|460000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 46,
+   "start_us": 460000000,
+   "end_us": 470000000,
+   "ready_us": 470000000,
+   "reasons": [
+    "V3"
+   ],
+   "board": "26cd88db0b421fb6.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      5,
+      6,
+      9,
+      10,
+      4,
+      8,
+      1,
+      2,
+      0
+     ],
+     "roles": []
+    }
+   ],
+   "pieces": [],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "083c8c8d1434783db5b28dba98413e884b27525230bcf8cb05cdff04c387f01c",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|480000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 48,
+   "start_us": 480000000,
+   "end_us": 490000000,
+   "ready_us": 490000000,
+   "reasons": [
+    "V3",
+    "person"
+   ],
+   "board": "5a1c88c16a16d9bd.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      1,
+      0,
+      2,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10
+     ],
+     "roles": [
+      "person"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "person",
+     "cells": [
+      1,
+      5
+     ],
+     "anchor": [
+      1,
+      5
+     ],
+     "rejected": false,
+     "note": {
+      "person": true,
+      "t_us": 480000000,
+      "confidence": 0.939,
+      "detector": "rfdetr_nano_384",
+      "checked_us": [
+       480000000
+      ]
+     },
+     "zooms": [
+      "Z1"
+     ]
+    },
+    {
+     "role": "person",
+     "cells": [
+      9
+     ],
+     "anchor": [
+      9
+     ],
+     "rejected": false,
+     "note": {
+      "person": true,
+      "t_us": 480000000,
+      "confidence": 0.953,
+      "detector": "rfdetr_nano_384",
+      "checked_us": [
+       480000000
+      ]
+     },
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. In Z1, something has stayed still for at least 30 seconds and a person is there. A person standing, sitting or waiting there is not a finding; report PERSON_DOWN only if they are lying or collapsed. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "db7811e61775754056462d2d4ab56e9e58aa7eb3e08bfb38f12efa92e00b3107",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|490000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 49,
+   "start_us": 490000000,
+   "end_us": 500000000,
+   "ready_us": 500000000,
+   "reasons": [
+    "V3"
+   ],
+   "board": "79f65fd13e94e104.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      9,
+      5,
+      6,
+      10,
+      13,
+      14,
+      4,
+      8,
+      12,
+      7,
+      11
+     ],
+     "roles": []
+    }
+   ],
+   "pieces": [],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "d4f0c71252103ea6d2eb2d470f3d6a2b55faa373c1dbe867f0a717032386a105",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|500000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 50,
+   "start_us": 500000000,
+   "end_us": 510000000,
+   "ready_us": 510000000,
+   "reasons": [
+    "V3"
+   ],
+   "board": "2a5d4b15ee35560b.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      10,
+      5,
+      6,
+      9,
+      13,
+      14,
+      7,
+      11,
+      15
+     ],
+     "roles": []
+    }
+   ],
+   "pieces": [],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "860895ad88bc223a273186de329c92a37e2bd5c8c225ab8a6cd82539ba924110",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|530000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 53,
+   "start_us": 530000000,
+   "end_us": 540000000,
+   "ready_us": 540000000,
+   "reasons": [
+    "V3",
+    "person"
+   ],
+   "board": "0536bdfbbad734f4.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      1,
+      2,
+      5,
+      6,
+      9,
+      10,
+      0,
+      4,
+      8,
+      3,
+      7,
+      11
+     ],
+     "roles": [
+      "person"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "person",
+     "cells": [
+      1
+     ],
+     "anchor": [
+      1
+     ],
+     "rejected": false,
+     "note": {
+      "person": true,
+      "t_us": 536800000,
+      "confidence": 0.929,
+      "detector": "rfdetr_nano_384",
+      "checked_us": [
+       538600000,
+       536800000
+      ]
+     },
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. In Z1, something has stayed still for at least 30 seconds and a person is there. A person standing, sitting or waiting there is not a finding; report PERSON_DOWN only if they are lying or collapsed. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "d238bf26ae7163e6860e9db7b20ef5a37ef14d00f5bfa98f08955e9786904321",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|540000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 54,
+   "start_us": 540000000,
+   "end_us": 550000000,
+   "ready_us": 550000000,
+   "reasons": [
+    "V3"
+   ],
+   "board": "35a694efde97d8b1.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      5,
+      1,
+      2,
+      6,
+      9,
+      10,
+      0,
+      4,
+      8
+     ],
+     "roles": []
+    }
+   ],
+   "pieces": [],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "ec4adf450c63ac5164c0199b101247c611534452e68bd81ad3d40e0f186c7692",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|550000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 55,
+   "start_us": 550000000,
+   "end_us": 560000000,
+   "ready_us": 560000000,
+   "reasons": [
+    "V3"
+   ],
+   "board": "4c778285ce3cf1af.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      9,
+      5,
+      6,
+      10,
+      13,
+      14,
+      4,
+      8,
+      12
+     ],
+     "roles": []
+    }
+   ],
+   "pieces": [],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "84c43ab7e4665973e71eed8d2d46028af393296b10a2e6d8b0f3df1a1e59d13f",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|560000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 56,
+   "start_us": 560000000,
+   "end_us": 570000000,
+   "ready_us": 570000000,
+   "reasons": [
+    "person"
+   ],
+   "board": "68523e88adafa507.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      5,
+      0,
+      1,
+      2,
+      4,
+      6,
+      8,
+      9,
+      10
+     ],
+     "roles": [
+      "person"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "person",
+     "cells": [
+      5,
+      6,
+      9
+     ],
+     "anchor": [
+      5,
+      6,
+      9
+     ],
+     "rejected": false,
+     "note": {
+      "person": true,
+      "t_us": 560000000,
+      "confidence": 0.555,
+      "detector": "rfdetr_nano_384",
+      "checked_us": [
+       560000000
+      ]
+     },
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. In Z1, something has stayed still for at least 30 seconds and a person is there. A person standing, sitting or waiting there is not a finding; report PERSON_DOWN only if they are lying or collapsed. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "bdfbc4007233c5f5a885fefe569928c5fd76806e0d2c501320a5e18df9930782",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|580000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 58,
+   "start_us": 580000000,
+   "end_us": 590000000,
+   "ready_us": 590000000,
+   "reasons": [
+    "V3"
+   ],
+   "board": "37fb78b0bdb55bdc.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      9,
+      5,
+      6,
+      10,
+      13,
+      14,
+      4,
+      8,
+      12
+     ],
+     "roles": []
+    }
+   ],
+   "pieces": [],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "e517fbcd01526c6766eb984b4cdbb463e3afe5fdac971ac48988c4409f09083a",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|590000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 59,
+   "start_us": 590000000,
+   "end_us": 600000000,
+   "ready_us": 600000000,
+   "reasons": [
+    "V3"
+   ],
+   "board": "362ba766d52bb9b3.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      13,
+      5,
+      6,
+      9,
+      10,
+      14,
+      4,
+      8,
+      12,
+      7,
+      11,
+      15
+     ],
+     "roles": []
+    }
+   ],
+   "pieces": [],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "fc2ddd6610a81c49301cd8af0efb94acfedd0e935602d80cbe730e7617b68b80",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|600000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 60,
+   "start_us": 600000000,
+   "end_us": 610000000,
+   "ready_us": 610000000,
+   "reasons": [
+    "V3"
+   ],
+   "board": "7cdae765be9e71b9.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      6,
+      5,
+      9,
+      10,
+      1,
+      2,
+      7,
+      11,
+      4,
+      8,
+      3,
+      0,
+      13,
+      14
+     ],
+     "roles": []
+    }
+   ],
+   "pieces": [],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "5a2aebecfd627b378af8074b9a925a38be7167465fd84726853067dff2d13307",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|610000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 61,
+   "start_us": 610000000,
+   "end_us": 620000000,
+   "ready_us": 620000000,
+   "reasons": [
+    "person"
+   ],
+   "board": "a5fd83ab637206d8.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      5,
+      0,
+      1,
+      2,
+      4,
+      6,
+      8,
+      9,
+      10
+     ],
+     "roles": [
+      "person"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "person",
+     "cells": [
+      5,
+      6
+     ],
+     "anchor": [
+      5,
+      6
+     ],
+     "rejected": false,
+     "note": {
+      "person": true,
+      "t_us": 610000000,
+      "confidence": 0.866,
+      "detector": "rfdetr_nano_384",
+      "checked_us": [
+       610000000
+      ]
+     },
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. In Z1, something has stayed still for at least 30 seconds and a person is there. A person standing, sitting or waiting there is not a finding; report PERSON_DOWN only if they are lying or collapsed. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "150a393ef725262209bc6d1d3a207425b0a86ff093d3215a63c030969e0b4005",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|620000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 62,
+   "start_us": 620000000,
+   "end_us": 630000000,
+   "ready_us": 630000000,
+   "reasons": [
+    "V3",
+    "person"
+   ],
+   "board": "953e3081de02a25a.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      9,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      13,
+      14
+     ],
+     "roles": [
+      "person"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "person",
+     "cells": [
+      9
+     ],
+     "anchor": [
+      9
+     ],
+     "rejected": false,
+     "note": {
+      "person": true,
+      "t_us": 620000000,
+      "confidence": 0.91,
+      "detector": "rfdetr_nano_384",
+      "checked_us": [
+       620000000
+      ]
+     },
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. In Z1, something has stayed still for at least 30 seconds and a person is there. A person standing, sitting or waiting there is not a finding; report PERSON_DOWN only if they are lying or collapsed. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "60740aeed3646a9912654491d703b9e4514e305729fe57c776bc1ddc4fdb3763",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|630000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 63,
+   "start_us": 630000000,
+   "end_us": 640000000,
+   "ready_us": 640000000,
+   "reasons": [
+    "V3"
+   ],
+   "board": "cb32b21591b0d22d.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      5,
+      6,
+      9,
+      10,
+      4,
+      8,
+      1,
+      2,
+      0,
+      13,
+      14
+     ],
+     "roles": []
+    }
+   ],
+   "pieces": [],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "77773e9352009db90ff96f8d0e51f2705c926cfed994a5a98245171387e72344",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "CAM-04|dev-01|670000000|v3",
+   "camera": "CAM-04",
+   "session": "dev-01",
+   "window": 67,
+   "start_us": 670000000,
+   "end_us": 680000000,
+   "ready_us": 680000000,
+   "reasons": [
+    "person"
+   ],
+   "board": "19b3e758728ff7a5.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      5,
+      0,
+      1,
+      2,
+      4,
+      6,
+      8,
+      9,
+      10
+     ],
+     "roles": [
+      "person"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "person",
+     "cells": [
+      5
+     ],
+     "anchor": [
+      5
+     ],
+     "rejected": false,
+     "note": {
+      "person": true,
+      "t_us": 670000000,
+      "confidence": 0.917,
+      "detector": "rfdetr_nano_384",
+      "checked_us": [
+       670000000
+      ]
+     },
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. In Z1, something has stayed still for at least 30 seconds and a person is there. A person standing, sitting or waiting there is not a finding; report PERSON_DOWN only if they are lying or collapsed. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "d535648334928306ffc23bd019d1d63249a5cd6eebcb8ce5a53287484d4c025d",
+   "frame_size": [
+    640,
+    360
+   ]
+  }
+ ]
+}

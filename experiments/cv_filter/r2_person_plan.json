@@ -1,0 +1,40 @@
+{
+ "protocol": "R2 followed by a pretrained person detector and a pretrained pose model, on R2's reported cells only, without fine-tuning. Offline: local MEVA videos, caches and KPF annotations; public model weights downloaded once; no model call to any service, no frame leaves the machine. V3 unchanged (i1_check.py must pass).",
+ "written": "2026-11-30, before any run of the detector or the pose model on MEVA. Frozen: corrections go in a new file, never here.",
+ "data": "the 6 development cameras only: G301, G509, G505 (quiet), G299, G341, G423 (busy). The test cameras (G326, G419, G421, G424, G339) are not opened.",
+ "hardware": "CPU only: no NVIDIA device is visible on the PCI bus of this machine (Acer Aspire A515-58P, Intel Iris Xe only), the NVIDIA kernel driver is not installed, and the installed PyTorch is the CPU build. GPU speed is not measured.",
+ "models": {
+  "detector": {
+   "rfdetr_nano_384": "RF-DETR Nano (rfdetr 1.12.1, COCO-pretrained), input resized to its 384 px resolution. Apache-2.0 (code and weights).",
+   "rfdetr_medium_576": "RF-DETR Medium, input resized to its 576 px resolution. Apache-2.0.",
+   "rfdetr_medium_native": "RF-DETR Medium at the crop's native size (shape = crop height and width rounded up to a multiple of 32). Apache-2.0."
+  },
+  "pose": "ViTPose-base simple (usyd-community/vitpose-base-simple via transformers), top-down on the detector's person boxes, COCO 17 keypoints. Apache-2.0 (weights; trained on COCO, CC BY 4.0).",
+  "excluded": "Ultralytics YOLO26 (present locally) is AGPL-3.0 and marked course-use only in this repository; not used."
+ },
+ "r2_input": {
+  "chosen": "R2 as committed (memory 60 s, cell threshold 0.016, dwell 30 s): onset pieces (stillness.still_windows onset_only, split by incidents.pieces)",
+  "permissive": "memory 60 s, cell threshold 0.004, dwell 15 s: more onsets for the detector to filter",
+  "report_time": "for each onset piece, t_rep = the first onset sample of its cells in that window"
+ },
+ "crop": "the piece's cells as a rectangle in source pixels (each cell = 1/4 of the frame width and height), expanded by half a cell on each side and clipped to the frame, decoded from the local video at native resolution (ffmpeg, accurate seek)",
+ "keep_rules": {
+  "classes": {"P": "person", "PO": "person, backpack, handbag or suitcase (R2 also targets placed objects)"},
+  "frames": {"single": "a box of a kept class with confidence >= thr whose centre lies inside the piece's cells (not the margin) at t_rep", "two": "the same at t_rep and at t_rep - 10 s, with IoU >= 0.3 between the two boxes (something stayed)"},
+  "thr": [0.3, 0.5]
+ },
+ "variants": "3 detectors x 2 thresholds x 2 frame rules x 2 class sets x 2 R2 inputs = 48. Detections are computed once per crop and detector at threshold 0.1, then filtered.",
+ "truth_and_chance": "as r2_still_plan_2.json: still persons (O5 dwell runs, cluster = track), placed objects (cluster = event); hit = a kept onset whose cells intersect the truth's cells at a window end within [te - 30 s, te + 60 s]; chance test with the 43 shifts of 300-720 s, cluster bootstrap B = 2000 seed 20261130, (a) real recall > 97.5th percentile of shifted recalls and (b) lower 95 % bound of (real - shifted) >= 0.10, at least 5 truths. Mandatory on each busy camera.",
+ "measures": {
+  "false_alerts_removed": "on the 20 eye-labelled R2 incidents of r2_still_2_eye.json (17 false, 3 real; chosen R2 input; frames at their report time, cells as labelled): share of the 17 false removed and of the 3 real kept, per variant with R2 input 'chosen'",
+  "still_persons_kept": "truth still-person runs hit by unfiltered R2 onsets that are still hit after the filter",
+  "by_size": "independently of R2: for every truth still-person run (at te) and every person_sits_down and person_stands_up event (at end + 2 s), crop the annotated person box's cells as above and run each detector; detected = a person box with IoU >= 0.3 with the annotated box (shifted to source pixels). Detection rate by annotated box height at the source: < 34, 34-52, 52-100, >= 100 px. Precision lower bound: share of person boxes (>= thr) in these crops that match an annotated box; unannotated people count as false, so this is a lower bound.",
+  "speed": "CPU milliseconds per crop for each detector and per person for the pose model (median and p95, 10 threads); GPU not measured",
+  "pose": "on the sit-down (expected sitting) and stand-up (expected standing) crops, the detector box matched to the annotated person (rfdetr_medium_native, thr 0.3, else the annotated box) goes to ViTPose; posture by the fixed rule below; accuracy per expected posture and per size bin. Lying cannot be measured on MEVA (no fall, no lying person). Illustrative only, not a criterion: the CAVIAR development clip Rest_FallOnFloor (already seen in development), 5 frames at 2, 4, 6, 8, 10 s after the XML fall time 26.44 s, whole frame."
+ },
+ "posture_rule": "keypoints with score >= 0.3 only. Torso = mid-hip to mid-shoulder; thigh = mean of hip-to-knee. theta_t = torso angle from vertical, theta_th = thigh angle from vertical. lying: theta_t >= 60 degrees, or (torso missing and box width >= 1.3 x box height). sitting: theta_t < 60 and theta_th >= 45. standing: theta_t < 60 and theta_th < 45. unknown: no torso and box not wide, or no thigh when the torso is upright.",
+ "selection": "Rate limits as r2_still_plan_2.json: kept reported windows <= 10 per camera-hour on dev quiet and <= 30 on dev busy, pooled. Among variants meeting them and passing the chance test on all three busy cameras: highest pooled recall over still persons and placed objects; ties -> fewer reported windows, then the faster detector. If none passes on all three: among variants meeting the limits, the most busy cameras passing, then the highest mean over busy cameras of the bootstrap lower bound, then fewer reported windows. If none meets the limits: fewest busy reported windows.",
+ "decision": "a busy camera passes for 'R2 + detector' only if the chosen variant passes the chance test there. If none passes, R2 + detector stays a candidate source for the triage stage (I9), as R2 alone; the result says so.",
+ "acceptance": "unit tests for the crop geometry, the centre-in-piece test, the two-frame match and the posture rule (src/security_augmented/person_check.py, no model loaded at import); full suite and i1_check.py pass.",
+ "outputs": "src/security_augmented/person_check.py, tests/test_person_check.py, experiments/cv_filter/r2_person.py, r2_person.json, R2_PERSON.md; crops stay in memory, nothing written outside data/meva/"
+}

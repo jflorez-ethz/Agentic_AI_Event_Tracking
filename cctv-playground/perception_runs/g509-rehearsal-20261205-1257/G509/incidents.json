@@ -1,0 +1,175 @@
+[
+ {
+  "id": "G509-20180311-0001",
+  "cls": "intrusion",
+  "camera": "G509",
+  "cells": [
+   9,
+   10
+  ],
+  "opened_us": 180000000,
+  "last_end_us": 200000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 18,
+    "rule": "R1",
+    "start_us": 180000000,
+    "end_us": 190000000,
+    "cells": [
+     9,
+     10
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 190000000,
+     "local_decision_us": 190000000,
+     "incident_us": 190000000
+    },
+    "board": {
+     "path": "data/boards/G509/8c1cfe276a2748c402911790eb2630822a5a60347d0af18ad3a04164904599fa.jpg",
+     "sha256": "8c1cfe276a2748c402911790eb2630822a5a60347d0af18ad3a04164904599fa",
+     "window": 18,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 19,
+    "rule": "R1",
+    "start_us": 190000000,
+    "end_us": 200000000,
+    "cells": [
+     10
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 200000000,
+     "local_decision_us": 200000000,
+     "incident_us": 200000000
+    },
+    "board": {
+     "path": "data/boards/G509/9d80a179d37873c5f1a653445a877b7765aade4987a9b247176f25f16b858f81.jpg",
+     "sha256": "9d80a179d37873c5f1a653445a877b7765aade4987a9b247176f25f16b858f81",
+     "window": 19,
+     "zoom": "Z1"
+    }
+   }
+  ],
+  "pre_alert_at_us": 190000000,
+  "verification": "confirmed",
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   9,
+   10
+  ],
+  "full_frame": false,
+  "source": "rule",
+  "follows": null,
+  "clock": {
+   "window_end_us": 190000000,
+   "local_decision_us": 190000000,
+   "sent_us": 190000000,
+   "response_us": 193891000,
+   "incident_us": 190000000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "pre_alert",
+    "at_us": 190000000,
+    "key": null,
+    "at_wall": "2018-03-11T16:13:10.000"
+   },
+   {
+    "kind": "label",
+    "at_us": 193891000,
+    "key": "G509|g509-rehearsal-20261205-1257|180000000|v3",
+    "label": "confirmed",
+    "at_wall": "2018-03-11T16:13:13.891"
+   },
+   {
+    "kind": "update",
+    "at_us": 200000000,
+    "key": null,
+    "at_wall": "2018-03-11T16:13:20.000"
+   }
+  ],
+  "answers": [
+   {
+    "key": "G509|g509-rehearsal-20261205-1257|180000000|v3",
+    "window": 18,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "A person wearing a blue shirt and backpack is present in forbidden zone Z1 at t2.",
+    "summary": "A person is detected entering and walking down the staircase in forbidden zones Z1 and Z2.",
+    "sent_us": 190000000,
+    "response_us": 193891000,
+    "board": {
+     "path": "data/boards/G509/8c1cfe276a2748c402911790eb2630822a5a60347d0af18ad3a04164904599fa.jpg",
+     "sha256": "8c1cfe276a2748c402911790eb2630822a5a60347d0af18ad3a04164904599fa",
+     "window": 18,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T16:13:13.891"
+   },
+   {
+    "key": "G509|g509-rehearsal-20261205-1257|190000000|v3",
+    "window": 19,
+    "verdict": null,
+    "region": null,
+    "reason": null,
+    "summary": "A person is seen walking down the stairs into an underpass without any security violations or incidents occurring.",
+    "sent_us": 200000000,
+    "response_us": 202456000,
+    "board": {
+     "path": "data/boards/G509/9d80a179d37873c5f1a653445a877b7765aade4987a9b247176f25f16b858f81.jpg",
+     "sha256": "9d80a179d37873c5f1a653445a877b7765aade4987a9b247176f25f16b858f81",
+     "window": 19,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T16:13:22.456"
+   }
+  ],
+  "board": {
+   "path": "data/boards/G509/8c1cfe276a2748c402911790eb2630822a5a60347d0af18ad3a04164904599fa.jpg",
+   "sha256": "8c1cfe276a2748c402911790eb2630822a5a60347d0af18ad3a04164904599fa",
+   "window": 18,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 15,
+  "cls_label": "Intrusion into a forbidden area",
+  "frame_size": [
+   1920,
+   1072
+  ],
+  "anchor_box_px": [
+   480,
+   536,
+   1440,
+   804
+  ],
+  "object": null,
+  "opened_wall": "2018-03-11T16:13:00.000",
+  "pre_alert_at_wall": "2018-03-11T16:13:10.000",
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": "2018-03-11T16:13:10.000",
+   "local_decision_wall": "2018-03-11T16:13:10.000",
+   "sent_wall": "2018-03-11T16:13:10.000",
+   "response_wall": "2018-03-11T16:13:13.891",
+   "incident_wall": "2018-03-11T16:13:10.000",
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ }
+]

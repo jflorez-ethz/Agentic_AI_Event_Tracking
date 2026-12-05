@@ -1,0 +1,285 @@
+{
+ "camera": "G509",
+ "video": "../../data/meva/videos/2018-03-11.16-10-00.16-15-00.bus.G509.r13.avi",
+ "video_sha256": "2e68612963712c2f39e25a72e6b633f5e926005a84123ac71d46563a44e897c9",
+ "zone": "G509.json",
+ "zone_sha256": "5a4eb0d004a5966b37854247e3193706986f9a0455872bf9bc15fb6c0d567642",
+ "detector": "rfdetr_nano_384",
+ "perception_commit": "3707b8e01ddbe6f2c4a673a79f99a2c089c7adc3",
+ "duration_s": 298.2,
+ "frame_size": [
+  1920,
+  1072
+ ],
+ "windows": 30,
+ "v3_windows": 5,
+ "rule_only_windows": 0,
+ "calls": [
+  {
+   "key": "G509|g509-rehearsal-20261205-1257|120000000|v3",
+   "camera": "G509",
+   "session": "g509-rehearsal-20261205-1257",
+   "window": 12,
+   "start_us": 120000000,
+   "end_us": 130000000,
+   "ready_us": 130000000,
+   "reasons": [
+    "V3"
+   ],
+   "board": "9b3ca8f7b9666356.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      12
+     ],
+     "roles": []
+    },
+    {
+     "name": "Z2",
+     "cells": [
+      9,
+      8
+     ],
+     "roles": []
+    },
+    {
+     "name": "Z3",
+     "cells": [
+      5
+     ],
+     "roles": []
+    }
+   ],
+   "pieces": [],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "Z2",
+    "Z3",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "378c4a7dc442c61394084cb95517e6f7fe578dc7e280bb74a4fff8d513065c3b",
+   "frame_size": [
+    1920,
+    1072
+   ]
+  },
+  {
+   "key": "G509|g509-rehearsal-20261205-1257|150000000|v3",
+   "camera": "G509",
+   "session": "g509-rehearsal-20261205-1257",
+   "window": 15,
+   "start_us": 150000000,
+   "end_us": 160000000,
+   "ready_us": 160000000,
+   "reasons": [
+    "V3"
+   ],
+   "board": "c0bc73ddf8965927.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      0
+     ],
+     "roles": []
+    }
+   ],
+   "pieces": [],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "790fde5e8abe199ec6d99c1c15dc70fec7c21e463f0dc4c06c529fe4186bd672",
+   "frame_size": [
+    1920,
+    1072
+   ]
+  },
+  {
+   "key": "G509|g509-rehearsal-20261205-1257|160000000|v3",
+   "camera": "G509",
+   "session": "g509-rehearsal-20261205-1257",
+   "window": 16,
+   "start_us": 160000000,
+   "end_us": 170000000,
+   "ready_us": 170000000,
+   "reasons": [
+    "V3"
+   ],
+   "board": "3dc0b4455fa67a7c.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      0
+     ],
+     "roles": []
+    }
+   ],
+   "pieces": [],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "9f16070d4acaed540d55fec5fdd0925a3308832b8e98c55aa97e0b67e9cdf98a",
+   "frame_size": [
+    1920,
+    1072
+   ]
+  },
+  {
+   "key": "G509|g509-rehearsal-20261205-1257|180000000|v3",
+   "camera": "G509",
+   "session": "g509-rehearsal-20261205-1257",
+   "window": 18,
+   "start_us": 180000000,
+   "end_us": 190000000,
+   "ready_us": 190000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "6bc2f728c86aa606.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      10
+     ],
+     "roles": [
+      "R1"
+     ]
+    },
+    {
+     "name": "Z2",
+     "cells": [
+      9,
+      13
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      9,
+      10
+     ],
+     "anchor": [
+      9,
+      10
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1",
+      "Z2"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Z2 is a FORBIDDEN ZONE: any person visible in Z2 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z2. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "Z2",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "8c1cfe276a2748c402911790eb2630822a5a60347d0af18ad3a04164904599fa",
+   "frame_size": [
+    1920,
+    1072
+   ]
+  },
+  {
+   "key": "G509|g509-rehearsal-20261205-1257|190000000|v3",
+   "camera": "G509",
+   "session": "g509-rehearsal-20261205-1257",
+   "window": 19,
+   "start_us": 190000000,
+   "end_us": 200000000,
+   "ready_us": 200000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "31539235f17e5526.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      10,
+      11
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      10
+     ],
+     "anchor": [
+      9,
+      10
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "9d80a179d37873c5f1a653445a877b7765aade4987a9b247176f25f16b858f81",
+   "frame_size": [
+    1920,
+    1072
+   ]
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "id": "MEVA G331|2018-03-11.16-20-00.16-25-00.bus.G331.r13.avi",
+ "incidents": [],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": [
+   {
+    "kind": "object_hint",
+    "cells": [
+     7
+    ],
+    "t_us": 86143000,
+    "key": "MEVA_G331_2018-03-11.16-20-00.16-25-00.bus.G331.r13.avi|eval|70000000|v3",
+    "window": 7,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A black bag is left unattended on the floor behind standing individuals across all three timeframes.",
+    "summary": "People are standing and looking at their phones in a waiting area while a black bag is left unattended on the floor.",
+    "sent_us": 80000000,
+    "response_us": 86143000,
+    "board": {
+     "path": "data/boards/MEVA_G331_2018-03-11.16-20-00.16-25-00.bus.G331.r13.avi/98b11177d91dffb3719c29b840342b68d7e5be93d7196dc13e219e7ae8bf7a72.jpg",
+     "sha256": "98b11177d91dffb3719c29b840342b68d7e5be93d7196dc13e219e7ae8bf7a72",
+     "window": 7,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     7,
+     11
+    ],
+    "t_us": 162866000,
+    "key": "MEVA_G331_2018-03-11.16-20-00.16-25-00.bus.G331.r13.avi|eval|150000000|v3",
+    "window": 15,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A black backpack is left unattended on the floor at t3 after the owner walks away.",
+    "summary": "A person walks through the seating area and leaves a backpack unattended on the floor.",
+    "sent_us": 160000000,
+    "response_us": 162866000,
+    "board": {
+     "path": "data/boards/MEVA_G331_2018-03-11.16-20-00.16-25-00.bus.G331.r13.avi/641551626740e0bf4401ed39171128fce2111af25ec3a712286fde023f2147f9.jpg",
+     "sha256": "641551626740e0bf4401ed39171128fce2111af25ec3a712286fde023f2147f9",
+     "window": 15,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   }
+  ]
+ },
+ "log": {
+  "calls": 17,
+  "attempts": 17,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 2
+ },
+ "budget_refusals": 0
+}

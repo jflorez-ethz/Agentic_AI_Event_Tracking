@@ -1,0 +1,34 @@
+{
+ "beyond_plan": true,
+ "variant": {
+  "memory_s": 60,
+  "cell_threshold": 0.016,
+  "dwell_s": 30
+ },
+ "cameras": {
+  "G299": {
+   "person_runs": 159,
+   "onsets_on_their_cells": {
+    "before": 92,
+    "during": 139,
+    "after": 63
+   }
+  },
+  "G341": {
+   "person_runs": 30,
+   "onsets_on_their_cells": {
+    "before": 4,
+    "during": 11,
+    "after": 14
+   }
+  },
+  "G423": {
+   "person_runs": 13,
+   "onsets_on_their_cells": {
+    "before": 2,
+    "during": 4,
+    "after": 2
+   }
+  }
+ }
+}

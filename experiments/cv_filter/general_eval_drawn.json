@@ -1,0 +1,194 @@
+{
+ "written": "2026-12-02, after Christian's decision: at most 60 incidents per class for fights and people down, drawn and stratified by source (general_eval_recall_draw.json); all left objects and intrusions; normal base and traps unchanged, except the smallest reduction needed to fit 12 USD",
+ "usd_per_call": {
+  "expected": 0.002093,
+  "guaranteed": 0.005
+ },
+ "recall": {
+  "rows": [
+   {
+    "source": "UCF-Crime Fighting, first 20 videos of the draw",
+    "minutes": 55.0,
+    "calls": 340,
+    "usd_expected": 0.71,
+    "usd_guaranteed": 1.7,
+    "incidents": "fight 20"
+   },
+   {
+    "source": "UCF-Crime Assault, first 20 videos of the draw",
+    "minutes": 29.0,
+    "calls": 180,
+    "usd_expected": 0.38,
+    "usd_guaranteed": 0.9,
+    "incidents": "fight 20"
+   },
+   {
+    "source": "CHAD fights, up to 20 events (upper bound: all fight clips)",
+    "minutes": 15.2,
+    "calls": 100,
+    "usd_expected": 0.21,
+    "usd_guaranteed": 0.5,
+    "incidents": "fight 20"
+   },
+   {
+    "source": "CHAD people down, all (upper bound: 11 clips)",
+    "minutes": 6.7,
+    "calls": 44,
+    "usd_expected": 0.09,
+    "usd_guaranteed": 0.22,
+    "incidents": "person_down 6-11"
+   },
+   {
+    "source": "Le2i falls, up to 60 with CHAD and F1 (upper bound 59)",
+    "minutes": 59.0,
+    "calls": 354,
+    "usd_expected": 0.74,
+    "usd_guaranteed": 1.77,
+    "incidents": "person_down 48-53"
+   },
+   {
+    "source": "Filmed F1, 2 views",
+    "minutes": 4.3,
+    "calls": 26,
+    "usd_expected": 0.05,
+    "usd_guaranteed": 0.13,
+    "incidents": "person_down 1"
+   },
+   {
+    "source": "ABODA, all",
+    "minutes": 20.9,
+    "calls": 130,
+    "usd_expected": 0.27,
+    "usd_guaranteed": 0.65,
+    "incidents": "object_left about 11"
+   },
+   {
+    "source": "Filmed P1-P6, 2 views",
+    "minutes": 44.0,
+    "calls": 264,
+    "usd_expected": 0.55,
+    "usd_guaranteed": 1.32,
+    "incidents": "object_left 6"
+   },
+   {
+    "source": "Filmed I1, 2 views",
+    "minutes": 4.3,
+    "calls": 26,
+    "usd_expected": 0.05,
+    "usd_guaranteed": 0.13,
+    "incidents": "intrusion 1"
+   },
+   {
+    "source": "CAVIAR, 3 unseen fight clips (apart)",
+    "minutes": 1.5,
+    "calls": 12,
+    "usd_expected": 0.03,
+    "usd_guaranteed": 0.06,
+    "incidents": "fight 3, outside the quota"
+   }
+  ],
+  "minutes": 239.9,
+  "calls": 1476,
+  "usd_expected": 3.09,
+  "usd_guaranteed": 7.38
+ },
+ "traps": {
+  "rows": [
+   {
+    "source": "Filmed scenes, traps (N1-N6), 2 views",
+    "minutes": 48,
+    "calls": 288,
+    "usd_expected": 0.6,
+    "usd_guaranteed": 1.44,
+    "incidents": ""
+   }
+  ],
+  "minutes": 48,
+  "calls": 288,
+  "usd_expected": 0.6,
+  "usd_guaranteed": 1.44
+ },
+ "normal": {
+  "rows": [
+   {
+    "source": "MEVA, 4 never-used cameras",
+    "minutes": 80,
+    "calls": 288,
+    "usd_expected": 0.6,
+    "usd_guaranteed": 1.44,
+    "incidents": ""
+   },
+   {
+    "source": "MEVA G424 (test, busy)",
+    "minutes": 20,
+    "calls": 115,
+    "usd_expected": 0.24,
+    "usd_guaranteed": 0.58,
+    "incidents": ""
+   },
+   {
+    "source": "MEVA G326 (test, quiet)",
+    "minutes": 20,
+    "calls": 16,
+    "usd_expected": 0.03,
+    "usd_guaranteed": 0.08,
+    "incidents": ""
+   },
+   {
+    "source": "CHAD, 8 normal clips",
+    "minutes": 24,
+    "calls": 144,
+    "usd_expected": 0.3,
+    "usd_guaranteed": 0.72,
+    "incidents": ""
+   },
+   {
+    "source": "UCF-Crime normal videos, drawn with seed 20261208 up to 12 min (reduced from 30)",
+    "minutes": 12.0,
+    "calls": 72,
+    "usd_expected": 0.15,
+    "usd_guaranteed": 0.36,
+    "incidents": ""
+   }
+  ],
+  "minutes": 156.0,
+  "calls": 635,
+  "usd_expected": 1.33,
+  "usd_guaranteed": 3.18
+ },
+ "total": {
+  "minutes": 443.9,
+  "calls": 2399,
+  "usd_expected": 5.02,
+  "usd_guaranteed": 11.995
+ },
+ "before_reduction": {
+  "calls": 2507,
+  "usd_guaranteed": 12.54,
+  "over_12_usd_by_calls": 107,
+  "smallest_reduction": "18 min of normal video at 6 calls per minute: the UCF-Crime normal videos go from 30 to 12 min (the floor is 10 min per source); removing 18 min of CHAD normal clips instead would cost the same"
+ },
+ "ceiling_usd": 12,
+ "confidence_intervals": {
+  "method": "Clopper-Pearson exact 95 %, as a guide; the evaluation itself uses the cluster bootstrap of 15.6, a little wider",
+  "n60": {
+   "observed_90_percent": "54 of 60: 79.5 % to 96.2 %",
+   "success_if": "54 or more of 60",
+   "failure_if": "48 or fewer",
+   "undetermined": "49 to 53"
+  },
+  "n17": {
+   "success_if": "17 of 17",
+   "failure_if": "12 or fewer",
+   "undetermined": "13 to 16"
+  },
+  "n11": {
+   "success_if": "never (even 11 of 11 gives a lower bound of 71.5 %)",
+   "failure_if": "7 or fewer"
+  },
+  "n6": {
+   "success_if": "never",
+   "failure_if": "3 or fewer"
+  }
+ }
+}

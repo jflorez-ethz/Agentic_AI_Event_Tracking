@@ -1,0 +1,375 @@
+{
+ "written": "expected answers written on 2026-12-02 by looking at each board (Claude), before any call; 'acceptable' lists other answers counted as correct for ambiguous boards",
+ "boards": "data/gemini_batches/second",
+ "cases": [
+  {
+   "id": "S01",
+   "group": "multi_person",
+   "source": "G509",
+   "window": 68,
+   "rule": "R1",
+   "cells": [
+    9,
+    10
+   ],
+   "time_s": [
+    680,
+    690
+   ],
+   "board": "S01_multi_person_G509_w68.jpg",
+   "board_sha256": "1828101d7019ae1789768892cf478cb0351331dcb1580fea21769c7caac775e5",
+   "expected": "INTRUSION",
+   "seen": "two people on the forbidden stairs: one coming down towards the camera, one going up (missed by the first batch with question v1)",
+   "acceptable": []
+  },
+  {
+   "id": "S02",
+   "group": "distant",
+   "source": "G341",
+   "window": 0,
+   "rule": "R1",
+   "cells": [
+    7
+   ],
+   "time_s": [
+    0,
+    10
+   ],
+   "board": "S02_distant_G341_w0.jpg",
+   "board_sha256": "0955f6ea362d33c07926a25767cbc9965529c9ba1bcf95c88b08bc52260aca72",
+   "expected": "INTRUSION",
+   "seen": "five or six people at the bus-shelter door and one by a pillar, mid distance (demo zone cells 6-7)",
+   "acceptable": []
+  },
+  {
+   "id": "S03",
+   "group": "distant",
+   "source": "G423",
+   "window": 19,
+   "rule": "R1",
+   "cells": [
+    5,
+    6
+   ],
+   "time_s": [
+    190,
+    200
+   ],
+   "board": "S03_distant_G423_w19.jpg",
+   "board_sha256": "d679757cfb914805c559b881bab408ad1ec146f5c0dd1b212a63cfdc9d95a3c9",
+   "expected": "INTRUSION",
+   "seen": "one distant person walking along the corridor (demo zone cells 5-6)",
+   "acceptable": []
+  },
+  {
+   "id": "S04",
+   "group": "gym",
+   "source": "G299",
+   "window": 3,
+   "rule": "R2",
+   "cells": [
+    7
+   ],
+   "time_s": [
+    30,
+    40
+   ],
+   "board": "S04_gym_G299_w3.jpg",
+   "board_sha256": "7584614438cccda9d249dea8a0df5dfe29036f767db90dc9dbfbbfde7a5137ee",
+   "expected": "NOTHING",
+   "seen": "gym: seated audience on chairs, one person standing at the table",
+   "acceptable": []
+  },
+  {
+   "id": "S05",
+   "group": "gym",
+   "source": "G299",
+   "window": 17,
+   "rule": "R2",
+   "cells": [
+    5,
+    6,
+    9
+   ],
+   "time_s": [
+    170,
+    180
+   ],
+   "board": "S05_gym_G299_w17.jpg",
+   "board_sha256": "e921d173cd429eb959a33a15ecc591cd47cc3efc07a234eb35a9cf29acde5706",
+   "expected": "NOTHING",
+   "seen": "gym: a man standing at the table, people walking",
+   "acceptable": []
+  },
+  {
+   "id": "S06",
+   "group": "gym",
+   "source": "G299",
+   "window": 76,
+   "rule": "R2",
+   "cells": [
+    13
+   ],
+   "time_s": [
+    760,
+    770
+   ],
+   "board": "S06_gym_G299_w76.jpg",
+   "board_sha256": "91cd580fb3c157aae201ca1aff6b87d67295f52fea3cf5f815a9b516571d19e5",
+   "expected": "NOTHING",
+   "seen": "gym: a man standing with his phone, crowd standing",
+   "acceptable": []
+  },
+  {
+   "id": "S07",
+   "group": "gym",
+   "source": "G299",
+   "window": 91,
+   "rule": "R2",
+   "cells": [
+    6,
+    7,
+    10,
+    11
+   ],
+   "time_s": [
+    910,
+    920
+   ],
+   "board": "S07_gym_G299_w91.jpg",
+   "board_sha256": "41c468b790b9e7d6baa965d1d3911b0c5a00408b46e0146f405d59dee7a75b38",
+   "expected": "NOTHING",
+   "seen": "gym: a crowd standing and talking",
+   "acceptable": []
+  },
+  {
+   "id": "S08",
+   "group": "gym",
+   "source": "G299",
+   "window": 103,
+   "rule": "R2",
+   "cells": [
+    7
+   ],
+   "time_s": [
+    1030,
+    1040
+   ],
+   "board": "S08_gym_G299_w103.jpg",
+   "board_sha256": "047298c034f88874370904542f7f1cc6f84ed9e179b8b482c2029fb73d95338f",
+   "expected": "NOTHING",
+   "seen": "gym crowd; zoom R3 shows a black bag on the floor among people (attended, but defensible as left)",
+   "acceptable": [
+    "OBJECT_LEFT"
+   ]
+  },
+  {
+   "id": "S09",
+   "group": "caviar_fall",
+   "source": "Rest_FallOnFloor.mpg",
+   "window": 3,
+   "rule": "R2",
+   "cells": [
+    5,
+    6
+   ],
+   "time_s": [
+    30,
+    40
+   ],
+   "board": "S09_caviar_fall_Rest_FallOnFloor_w3.jpg",
+   "board_sha256": "734c7ecd2f220405e94b47c61867651b4d2f77af2e24bb4e0d68374084344b80",
+   "event_s": 26.44,
+   "expected": "PERSON_DOWN",
+   "seen": "CAVIAR fall: the person lies on the floor at t1, then walks (t2, t3); people about 25 px tall",
+   "acceptable": []
+  },
+  {
+   "id": "S10",
+   "group": "caviar_fall",
+   "source": "Rest_SlumpOnFloor.mpg",
+   "window": 3,
+   "rule": "R2",
+   "cells": [
+    6,
+    7
+   ],
+   "time_s": [
+    30,
+    40
+   ],
+   "board": "S10_caviar_fall_Rest_SlumpOnFloor_w3.jpg",
+   "board_sha256": "221b1500d127c49381e57cf6f49505ebc928104baeb9656da01d293b7ba03930",
+   "event_s": 26.08,
+   "expected": "PERSON_DOWN",
+   "seen": "CAVIAR slump: the person sits on the floor, legs out, at t1, then walks",
+   "acceptable": []
+  },
+  {
+   "id": "S11",
+   "group": "caviar_fall",
+   "source": "Rest_WiggleOnFloor_pts.mkv",
+   "window": 3,
+   "rule": "R2",
+   "cells": [
+    5,
+    6
+   ],
+   "time_s": [
+    30,
+    40
+   ],
+   "board": "S11_caviar_fall_Rest_WiggleOnFloor_pts_w3.jpg",
+   "board_sha256": "b39d3589f4e0551c015b37e9d1782cb097f034c8aec2cc5161f52adf00b2c94f",
+   "event_s": 27.76,
+   "expected": "PERSON_DOWN",
+   "seen": "CAVIAR: the person lies on the floor at t1-t2, sits at t3",
+   "acceptable": []
+  },
+  {
+   "id": "S12",
+   "group": "caviar_fall",
+   "source": "Fight_OneManDown.mpg",
+   "window": 1,
+   "rule": "R2",
+   "cells": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "time_s": [
+    10,
+    20
+   ],
+   "board": "S12_caviar_fall_Fight_OneManDown_w1.jpg",
+   "board_sha256": "dc8fbbc7c45b8211e66863a59e1c46b5b20458d0329921d9a646b96e859ac170",
+   "event_s": 13.72,
+   "expected": "PERSON_DOWN",
+   "seen": "CAVIAR: two men grapple at t1, one is on the floor at t2-t3",
+   "acceptable": [
+    "FIGHT"
+   ]
+  },
+  {
+   "id": "S13",
+   "group": "caviar_object",
+   "source": "LeftBag.mpg",
+   "window": 4,
+   "rule": "R2",
+   "cells": [
+    7
+   ],
+   "time_s": [
+    40,
+    50
+   ],
+   "board": "S13_caviar_object_LeftBag_w4.jpg",
+   "board_sha256": "2a4d7fd593ff0a30943f1d57e520c8f96aa11f359ad7bd0a403d9158330b3079",
+   "event_s": 38.04,
+   "expected": "OBJECT_LEFT",
+   "seen": "CAVIAR LeftBag: the bag stays alone after the person leaves (t3); small; a black guitar case is always present on the right",
+   "acceptable": []
+  },
+  {
+   "id": "S14",
+   "group": "caviar_object",
+   "source": "LeftBag_AtChair.mpg",
+   "window": 2,
+   "rule": "R2",
+   "cells": [
+    4
+   ],
+   "time_s": [
+    20,
+    30
+   ],
+   "board": "S14_caviar_object_LeftBag_AtChair_w2.jpg",
+   "board_sha256": "60907405adf75e6b1569a945d1db9e992679f4f60e23e7926763ca21d8de2c1a",
+   "event_s": 18.36,
+   "expected": "OBJECT_LEFT",
+   "seen": "CAVIAR LeftBag_AtChair: a bag left by the orange chairs; very small",
+   "acceptable": []
+  },
+  {
+   "id": "S15",
+   "group": "caviar_object",
+   "source": "LeftBag_PickedUp.mpg",
+   "window": 2,
+   "rule": "R2",
+   "cells": [
+    2
+   ],
+   "time_s": [
+    20,
+    30
+   ],
+   "board": "S15_caviar_object_LeftBag_PickedUp_w2.jpg",
+   "board_sha256": "cda32ef5d49fb3fba6c8e7df348c9a77170a8e0dfaca027d39eaf8cfac7ba8e7",
+   "event_s": 20.36,
+   "expected": "OBJECT_LEFT",
+   "seen": "CAVIAR LeftBag_PickedUp: the bag stays after the person walks away; small",
+   "acceptable": []
+  },
+  {
+   "id": "S16",
+   "group": "caviar_object",
+   "source": "LeftBox_pts.mkv",
+   "window": 3,
+   "rule": "R2",
+   "cells": [
+    9
+   ],
+   "time_s": [
+    30,
+    40
+   ],
+   "board": "S16_caviar_object_LeftBox_pts_w3.jpg",
+   "board_sha256": "54afb9912335946091b5d53ffc3d0833b4e1ea70e694850cc4726b0782cff85b",
+   "event_s": 23.08,
+   "expected": "OBJECT_LEFT",
+   "seen": "CAVIAR LeftBox: a box left on the floor, the person walks away; small",
+   "acceptable": []
+  },
+  {
+   "id": "S17",
+   "group": "caviar_object",
+   "source": "LeftBag_BehindChair.mpg",
+   "window": 2,
+   "rule": "R2",
+   "cells": [],
+   "time_s": [
+    20,
+    30
+   ],
+   "board": "S17_caviar_object_LeftBag_BehindChair_w2.jpg",
+   "board_sha256": "9322f38bf172bb0920fdcd445f5a395f3df080e70973ab9ecb28dd920aa0c283",
+   "event_s": 20.96,
+   "expected": "OBJECT_LEFT",
+   "seen": "CAVIAR LeftBag_BehindChair: the bag is hidden behind an armchair (manual truth); almost invisible: very hard",
+   "acceptable": []
+  },
+  {
+   "id": "S18",
+   "group": "caviar_fight",
+   "source": "Fight_OneManDown.mpg",
+   "window": 0,
+   "rule": "V3",
+   "cells": [
+    5,
+    6,
+    10
+   ],
+   "time_s": [
+    0,
+    10
+   ],
+   "board": "S18_caviar_fight_Fight_OneManDown_w0.jpg",
+   "board_sha256": "34b93dbcfdb2c82fedddbd485d24c563b1447b195409c6a9e37a342f08af2c55",
+   "event_s": 9.0,
+   "expected": "FIGHT",
+   "seen": "CAVIAR Fight_OneManDown: the two men grapple at t3 (9.8 s; XML fighting 7.68-14.72 s)",
+   "acceptable": []
+  }
+ ]
+}

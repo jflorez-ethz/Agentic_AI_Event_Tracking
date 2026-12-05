@@ -1,0 +1,415 @@
+{
+ "id": "UCF-Crime Fighting|Fighting031_x264.mp4|0",
+ "incidents": [
+  {
+   "id": "UCF-Crime_Fighting_Fighting031_x264.mp4_0-0001",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting031_x264.mp4_0",
+   "cells": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "opened_us": 30000000,
+   "last_end_us": 40000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [
+      4,
+      0,
+      1,
+      5
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 42680000,
+      "incident_us": 42680000
+     },
+     "key": "UCF-Crime_Fighting_Fighting031_x264.mp4_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting031_x264.mp4_0/2b527b4bb82fd7c78c552209fc8717a49e9660be380c61af10cb2930913b8096.jpg",
+      "sha256": "2b527b4bb82fd7c78c552209fc8717a49e9660be380c61af10cb2930913b8096",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is lying on the ground near a bicycle at time t3."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 40000000,
+    "local_decision_us": 40000000,
+    "sent_us": 40000000,
+    "response_us": 42680000,
+    "incident_us": 42680000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 42680000,
+     "key": "UCF-Crime_Fighting_Fighting031_x264.mp4_0|eval|30000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting031_x264.mp4_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is lying on the ground near a bicycle at time t3.",
+     "summary": "A person is seen collapsed on the ground near a bicycle in an outdoor street setting.",
+     "sent_us": 40000000,
+     "response_us": 42680000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting031_x264.mp4_0/2b527b4bb82fd7c78c552209fc8717a49e9660be380c61af10cb2930913b8096.jpg",
+      "sha256": "2b527b4bb82fd7c78c552209fc8717a49e9660be380c61af10cb2930913b8096",
+      "window": 3,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting031_x264.mp4_0/2b527b4bb82fd7c78c552209fc8717a49e9660be380c61af10cb2930913b8096.jpg",
+    "sha256": "2b527b4bb82fd7c78c552209fc8717a49e9660be380c61af10cb2930913b8096",
+    "window": 3,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    0,
+    160,
+    120
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting031_x264.mp4_0-0002",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting031_x264.mp4_0",
+   "cells": [],
+   "opened_us": 30000000,
+   "last_end_us": 40000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 3,
+     "rule": "model",
+     "start_us": 30000000,
+     "end_us": 40000000,
+     "cells": [],
+     "source": "model",
+     "clock": {
+      "window_end_us": 40000000,
+      "local_decision_us": 40000000,
+      "sent_us": 40000000,
+      "response_us": 42680000,
+      "incident_us": 42680000
+     },
+     "full_frame": true,
+     "key": "UCF-Crime_Fighting_Fighting031_x264.mp4_0|eval|30000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting031_x264.mp4_0/2b527b4bb82fd7c78c552209fc8717a49e9660be380c61af10cb2930913b8096.jpg",
+      "sha256": "2b527b4bb82fd7c78c552209fc8717a49e9660be380c61af10cb2930913b8096",
+      "window": 3,
+      "zoom": null
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "V",
+       "reason": "A person is lying on the pavement near a bicycle at time t3."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [],
+   "full_frame": true,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 40000000,
+    "local_decision_us": 40000000,
+    "sent_us": 40000000,
+    "response_us": 42680000,
+    "incident_us": 42680000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 42680000,
+     "key": "UCF-Crime_Fighting_Fighting031_x264.mp4_0|eval|30000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting031_x264.mp4_0|eval|30000000|v3",
+     "window": 3,
+     "verdict": "PERSON_DOWN",
+     "region": "V",
+     "reason": "A person is lying on the pavement near a bicycle at time t3.",
+     "summary": "A person is seen collapsed on the ground near a bicycle in an outdoor street setting.",
+     "sent_us": 40000000,
+     "response_us": 42680000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting031_x264.mp4_0/2b527b4bb82fd7c78c552209fc8717a49e9660be380c61af10cb2930913b8096.jpg",
+      "sha256": "2b527b4bb82fd7c78c552209fc8717a49e9660be380c61af10cb2930913b8096",
+      "window": 3,
+      "zoom": null
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting031_x264.mp4_0/2b527b4bb82fd7c78c552209fc8717a49e9660be380c61af10cb2930913b8096.jpg",
+    "sha256": "2b527b4bb82fd7c78c552209fc8717a49e9660be380c61af10cb2930913b8096",
+    "window": 3,
+    "zoom": null
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": null,
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  },
+  {
+   "id": "UCF-Crime_Fighting_Fighting031_x264.mp4_0-0003",
+   "cls": "person_down",
+   "camera": "UCF-Crime_Fighting_Fighting031_x264.mp4_0",
+   "cells": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "opened_us": 100000000,
+   "last_end_us": 108000000,
+   "state": "open",
+   "evidence": [
+    {
+     "window": 10,
+     "rule": "model",
+     "start_us": 100000000,
+     "end_us": 108000000,
+     "cells": [
+      8,
+      4,
+      5,
+      9
+     ],
+     "source": "model",
+     "clock": {
+      "window_end_us": 108000000,
+      "local_decision_us": 108000000,
+      "sent_us": 108000000,
+      "response_us": 110521000,
+      "incident_us": 110521000
+     },
+     "key": "UCF-Crime_Fighting_Fighting031_x264.mp4_0|eval|100000000|v3",
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting031_x264.mp4_0/6f877c6c7947b579dccc3ee4896fd317a2e751f7018beff716efe0be7adc8ce6.jpg",
+      "sha256": "6f877c6c7947b579dccc3ee4896fd317a2e751f7018beff716efe0be7adc8ce6",
+      "window": 10,
+      "zoom": "Z1"
+     },
+     "confirmation": {
+      "finding": {
+       "verdict": "PERSON_DOWN",
+       "region": "Z1",
+       "reason": "A person is collapsed on the ground near the sidewalk."
+      }
+     }
+    }
+   ],
+   "pre_alert_at_us": null,
+   "verification": null,
+   "acknowledged_by": null,
+   "acknowledged_at_us": null,
+   "anchor": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "full_frame": false,
+   "source": "model",
+   "follows": null,
+   "clock": {
+    "window_end_us": 108000000,
+    "local_decision_us": 108000000,
+    "sent_us": 108000000,
+    "response_us": 110521000,
+    "incident_us": 110521000,
+    "displayed_us": null,
+    "card_opened_us": null,
+    "acknowledged_us": null,
+    "closed_us": null
+   },
+   "notifications": [
+    {
+     "kind": "alert",
+     "at_us": 110521000,
+     "key": "UCF-Crime_Fighting_Fighting031_x264.mp4_0|eval|100000000|v3",
+     "at_wall": null
+    }
+   ],
+   "answers": [
+    {
+     "key": "UCF-Crime_Fighting_Fighting031_x264.mp4_0|eval|100000000|v3",
+     "window": 10,
+     "verdict": "PERSON_DOWN",
+     "region": "Z1",
+     "reason": "A person is collapsed on the ground near the sidewalk.",
+     "summary": "A person is lying on the ground near the sidewalk while bystanders are nearby.",
+     "sent_us": 108000000,
+     "response_us": 110521000,
+     "board": {
+      "path": "data/boards/UCF-Crime_Fighting_Fighting031_x264.mp4_0/6f877c6c7947b579dccc3ee4896fd317a2e751f7018beff716efe0be7adc8ce6.jpg",
+      "sha256": "6f877c6c7947b579dccc3ee4896fd317a2e751f7018beff716efe0be7adc8ce6",
+      "window": 10,
+      "zoom": "Z1"
+     },
+     "response_wall": null
+    }
+   ],
+   "board": {
+    "path": "data/boards/UCF-Crime_Fighting_Fighting031_x264.mp4_0/6f877c6c7947b579dccc3ee4896fd317a2e751f7018beff716efe0be7adc8ce6.jpg",
+    "sha256": "6f877c6c7947b579dccc3ee4896fd317a2e751f7018beff716efe0be7adc8ce6",
+    "window": 10,
+    "zoom": "Z1"
+   },
+   "closed_by": null,
+   "closed_at_us": null,
+   "close_reason": null,
+   "deadline_s": 60,
+   "cls_label": "Personne au sol",
+   "frame_size": [
+    320,
+    240
+   ],
+   "anchor_box_px": [
+    0,
+    60,
+    160,
+    180
+   ],
+   "object": null,
+   "opened_wall": null,
+   "pre_alert_at_wall": null,
+   "acknowledged_at_wall": null,
+   "closed_at_wall": null,
+   "clock_wall": {
+    "window_end_wall": null,
+    "local_decision_wall": null,
+    "sent_wall": null,
+    "response_wall": null,
+    "incident_wall": null,
+    "displayed_wall": null,
+    "card_opened_wall": null,
+    "acknowledged_wall": null,
+    "closed_wall": null
+   }
+  }
+ ],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [],
+  "not_shown": [],
+  "secondary": []
+ },
+ "log": {
+  "calls": 11,
+  "attempts": 11,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 3
+ },
+ "budget_refusals": 0
+}

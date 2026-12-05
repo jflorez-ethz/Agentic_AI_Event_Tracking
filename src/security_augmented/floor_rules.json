@@ -1,0 +1,98 @@
+{
+  "version": 4,
+  "written": "2026-11-25. v3 (before any computation of these signals, before any counted live run): the code no longer decides 'facts verified'. It measures facts and shows objective doubt signals; every person on the floor goes to the guard. Supersedes v2's verified_rule. v4 (2026-11-25, after the offline computation of v3 on the 11 labelled cases and the 2 demo runs, which marked only 7/9 known false alerts): adds the no_floor_seen signal. It was written AFTER seeing those 15 results, so those cases cannot validate it; it must be confirmed on never-seen videos.",
+  "event": "person_on_floor: a person sitting or lying on the floor, described by measured facts (how they reached the floor, posture, time on the floor, what happened next). The word 'fall' is never used.",
+  "vocabulary": [
+    "standing",
+    "bending",
+    "kneeling",
+    "sitting_on_seat",
+    "sitting_on_floor",
+    "lying_on_floor"
+  ],
+  "missing_person": "a person absent from a frame is recorded as not_visible",
+  "upright": [
+    "standing"
+  ],
+  "on_floor": [
+    "sitting_on_floor",
+    "lying_on_floor"
+  ],
+  "kneeling_rule": "kneeling is never 'on the floor'. A person_on_floor claim whose close check shows only kneeling is an alert to review (reason kneeling), with what the check saw.",
+  "probe": {
+    "anchor": "first cited frame of the person_on_floor observation (Perception is asked to cite the earliest frame first)",
+    "before": {
+      "count": 8,
+      "step_s": 0.25,
+      "first_offset_s": -2.0
+    },
+    "after": {
+      "count": 12,
+      "step_s": 0.42,
+      "first_offset_s": 0.0
+    },
+    "frame_choice": "first decoded frame at or after each requested time; times outside the video are dropped"
+  },
+  "followup": {
+    "when": "the person is still on the floor at the last frame of the previous call",
+    "first_offset_s": 1.0,
+    "step_s": 1.0,
+    "count": 20,
+    "max_per_incident": 3,
+    "link_max_distance": 0.15,
+    "link_rule": "in a follow-up call, the person is the one nearest to the last known position, within link_max_distance; otherwise not_visible"
+  },
+  "max_inspections_per_video": 6,
+  "min_floor_s": 2.0,
+  "max_floor_displacement": 0.1,
+  "displacement_unit": "fraction of the image width; vertical offsets use the frame's height/width ratio; measured over the first min_floor_s on the floor",
+  "max_glitch_frames_in_floor_run": 1,
+  "glitch_rule": "inside a floor run, at most one isolated frame that is neither upright nor on the floor is tolerated when a floor frame follows; a standing frame ends the run",
+  "near_candidate_s": [
+    -2.5,
+    1.0
+  ],
+  "near_rule": "the first floor frame must lie within this window around the anchor",
+  "merge_gap_s": 2.0,
+  "merge_rule": "a candidate whose anchor lies within merge_gap_s of the time an incident's person was seen on the floor joins that incident; a candidate near a check that found nobody on the floor gets its own check",
+  "statuses": [
+    "look_closely",
+    "no_doubt_signal"
+  ],
+  "watch_list": "docs/watch-list.md (draft A1): a person_on_floor claim is level 1. If its facts cannot be verified it is always an alert to review, with what the close check saw, including kneeling or a seat. Level 3 (kneeling, sitting on a seat) applies only to postures never reported as on the floor. Updated 2026-11-25, before any counted live run (only two demo runs, not counted).",
+  "vocabulary_probe_fields": "per person: id, posture (vocabulary), x, y (centre), w, h (approximate box as fractions of the image width and height), seat_nearby (true when a chair, bench or other seat touches or is right next to the person)",
+  "doubt_signals": {
+    "rule": "Thresholds only decide whether a signal is shown. Any shown signal marks the card 'Look closely'. No score, no decision: every person on the floor goes to the guard.",
+    "disagreement": "the first look reported person_on_floor but the close check shows nobody on the floor; or the first look only suspected it (insufficient_evidence with possible_category) while the close check shows someone on the floor",
+    "few_floor_frames": {
+      "min_frames": 4,
+      "text": "fewer than 4 close-check frames on the floor"
+    },
+    "short_floor": {
+      "min_s": 2.0,
+      "text": "on the floor less than 2 s (the run ends while the person is visible and not on the floor)"
+    },
+    "arrival_not_seen": "the person was not seen standing before being on the floor",
+    "small_person": {
+      "max_height_px": 30,
+      "text": "person under 30 px tall (median of the person's box heights on the floor frames)"
+    },
+    "image_edge": {
+      "max_px": 8,
+      "text": "box within 8 px of the image border on any floor frame"
+    },
+    "moving_on_floor": {
+      "max_displacement": 0.1,
+      "text": "moves more than 10 % of the image width during the first 2 s on the floor"
+    },
+    "seat_nearby": "seat_nearby true on any floor frame, or a sitting_on_seat answer for the person in the close check",
+    "posture_flicker": "back and forth between floor and not-floor postures (floor, then not floor, then floor again), excluding out of view",
+    "identity_uncertain": {
+      "max_distance": 0.15,
+      "text": "two or more persons within the link distance of the last known position in a follow-up frame"
+    },
+    "no_floor_seen": "the close check shows nobody on the floor (added in v4 after seeing the offline results; to be confirmed on never-seen videos)",
+    "no_close_check": "the close check failed or the video's check budget was used up"
+  },
+  "criterion": "Written 2026-11-25 before computing: on the labelled cases (experiments/fall_check) and the two demo runs, 100 % of the known false alerts (nobody on the floor) are marked Look closely, and at most 1 of the 3 clear real falls (Rest_FallOnFloor, Rest_WiggleOnFloor, Fight_OneManDown) is marked. Also reported, not part of the criterion: the share of all cards marked; if almost every card is marked the badge is useless and this is reported before coding. v4: same criterion; on the 15 cases it can only be re-checked (they informed the rule), not validated."
+}

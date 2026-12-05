@@ -1,0 +1,15 @@
+{
+  "corrects": "meva_threshold_rules.json (commit a6e757c), which stays unchanged",
+  "written": "2026-11-27, after downloading the test clips and before any tuning or trigger run on them",
+  "why": "G339's camera set is 'skip' (outside MEVA's camera topology), so the metadata could not show whether it shares a field of view with a development camera.",
+  "check": "One frame each, viewed by eye (kept local, not committed): G339 (2018-03-07 10:55:27), development school cameras G299 (gym, indoor) and G423 (corridor, indoor), and, because G339 looks outdoors, the other development cameras G301, G505, G509 and G341.",
+  "finding": "G339 overlaps the development set. Its background shows the Brush Creek public transit building (canopy, door awnings, two-tone walls, stone base), which is the main subject of development camera G341; G505's canopy pillars look like the same station. No overlap with G299 or G423.",
+  "decision": "G339 is reported separately as 'possibly contaminated' and does not count for S1-S3. The test set for the criteria is G326, G419, G421 (quiet) and G424 (busy).",
+  "effect_on_criteria": {
+    "test_object_events_counted": 16,
+    "test_entries_exits_counted": 52,
+    "S1": "<= 2 % of 16 object events means 0 lost; below the 50-event mark, so the count and its 95 % interval are reported (small_n rule)",
+    "S2": "<= 5 % of 52 entries/exits means at most 2 lost",
+    "S3_S4": "unchanged"
+  }
+}

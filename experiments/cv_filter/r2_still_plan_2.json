@@ -1,0 +1,46 @@
+{
+ "protocol": "R2 stillness signal, second round: fix the global guard and the merge, add a mandatory chance test, measure the operator load in reported windows, add a fall proxy. Offline, local MEVA caches and KPF annotations only, no model call, nothing sent. V3 unchanged (i1_check.py must pass). Supersedes nothing in r2_still_plan.json; its results stay as they are.",
+ "written": "2026-11-30, before any run of the changes below. Frozen: corrections go in a new file, never here.",
+ "data": "the 6 development cameras only: G301, G509, G505 (quiet), G299, G341, G423 (busy). The test cameras (G326, G419, G421, G424, G339) are not opened.",
+ "fixes": {
+  "light_guard": {
+   "replaces": "the 12-cell global guard of r2_still_plan.json, which reset every run when more than 12 of 16 cells were still (24 % of G299's samples at 60 s memory): in a crowd those are standing people, not light",
+   "rule": "per sample, the per-cell median of (frame - MOG2 background image), in grey levels. A light change is a sample where at least 14 of the 16 cells have a median of the same sign and of magnitude >= 6. A crowd standing still leaves most of each cell's pixels on the background, so its cell medians stay near 0 or differ in sign.",
+   "response": "on a light change: every dwell run is reset, nothing is reported for 5 s, and the background is relearned fast (learning rate 0.05) during those 5 s so the new light is not left as a still foreground"
+  },
+  "onset": "a report is an onset when it is the first report of a per-cell run (dwell reached); later reports of the same run are heartbeats (every 60 s). Heartbeats only keep an incident alive. Hits, chance and operator load count onsets only; all-report figures are given beside them, not used.",
+  "merge": {
+   "replaces": "merge by 8-neighbourhood with a growing union of cells, which chained across the grid (G299: 33 reported windows, 6 incidents)",
+   "split": "a candidate's cells are split into 8-connected components; a component that fits in a 2 x 2 block stays whole, a larger one is cut along the grid's aligned 2 x 2 blocks. Each piece is its own candidate, of at most 4 cells.",
+   "r2": "a piece joins an open incident of the same camera and class only if it shares at least one cell with the incident's anchor (its cells at opening, never enlarged) and starts less than 60 s after the incident's last window ended. Otherwise it opens a new incident.",
+   "r1": "an intrusion joins an open intrusion of the same camera, less than 60 s after its last window: the forbidden zone is the overlap. One pre-alert per intrusion.",
+   "cap": "an incident's anchor has at most 4 cells"
+  },
+  "triage_mode": "per camera, R2 runs in 'alert' mode (R2 opens incidents) or in 'triage' mode (R2 pieces go to a triage queue with their cells and window, for the local triage stage I9 to confirm; they open no incident). R1 always alerts. The camera's mode is read from its zones/<camera>.json ('r2_mode'); absent means 'triage'."
+ },
+ "variants": {
+  "memory_s": [60, 120, 300],
+  "cell_threshold": [0.004, 0.016],
+  "dwell_s": [15, 30],
+  "count": 12,
+  "fixed": "light guard (14 cells, 6 grey levels, 5 s, 0.05), split and merge rules, heartbeat 60 s, gap 2 s, motion guard 1 s"
+ },
+ "truth": {
+  "still_person": "as r2_still_plan.json: O5 dwell runs of annotated person tracks, eligibility te = first sample of the run, cells of the box at te; cluster = the track",
+  "placed_object": "as r2_still_plan.json (put-down with an object box, not picked up again at the same place within 30 s, te = end + 30 s); cluster = the event",
+  "hit": "an onset report whose cells intersect the truth's cells, at a window end within [te - 30 s, te + 60 s]",
+  "fall_proxy": "MEVA has no fall and no lying person (35 activity types in the local annotations). Proxy: person_sits_down, a person who goes down and stays. The person's box at the end of the event gives the cells; not eligible if a person_stands_up whose person box overlaps it (IoU >= 0.3) starts within 30 s after the sit-down ends, or if the end is less than 60 s before the end of the 20 min. Hit: an onset report on its cells at a window end within [end, end + 60 s] (the 60 s fall delay of ARCHITECTURE.md). Reported with its own chance test, not used for selection. person_picks_up_object is not a stillness proxy (a short bend, then the person moves on): it is listed for the triage stage, not measured here."
+ },
+ "chance_test": {
+  "shifts": "the truth times (te, and the fall-proxy ends) are shifted circularly modulo the camera's duration by each offset in 300, 310, ..., 720 s (43 offsets, 5 to 12 min); the reports are not moved",
+  "per_truth": "real hit h (0 or 1) and shifted hit rate s = share of the 43 offsets at which the shifted truth is hit",
+  "criterion": "on a camera, R2 beats chance when both hold: (a) its real recall is above the 97.5th percentile of the 43 shifted recalls; (b) in a bootstrap over truth clusters (B = 2000, seed 20261130, resampling clusters with replacement), the 2.5th percentile of [mean h - mean s] is >= 0.10. A camera with fewer than 5 truths cannot pass.",
+  "scope": "mandatory on each busy development camera (G299, G341, G423); reported on quiet cameras"
+ },
+ "measures": "per variant, per camera and per stratum: still-person recall, placed-object recall, fall-proxy recall, chance test results, reported windows per camera-hour (windows with at least one onset: the operator load), all-report windows per hour, R2 incidents opened per hour, triage-queue items per hour, unexplained incidents per hour (as r2_still_plan.json)",
+ "selection": "Rate limits: reported windows (onsets) <= 10 per camera-hour on dev quiet and <= 30 on dev busy, pooled. Among variants meeting the limits and passing the chance test on all three busy cameras: highest pooled recall over still persons and placed objects; ties -> fewer reported windows per hour, then shorter memory. If none passes on all three: among variants meeting the limits, the most busy cameras passing, then the highest mean over busy cameras of the bootstrap lower bound (b), then fewer reported windows per hour. If none meets the limits: the fewest busy reported windows per hour.",
+ "decision": "for the chosen variant, each development camera gets r2_mode 'alert' if it passes the chance test, else 'triage'. A busy camera that fails is NOT used for direct R2 alerts: its R2 pieces go to the triage queue for I9. Quiet cameras with fewer than 5 truths get 'alert' only if they have no truth to fail on and their unexplained rate is <= 3 per hour; this is stated as unvalidated. New cameras default to 'triage' until measured.",
+ "eye_check": "for the chosen variant, up to 20 unexplained incidents (alert mode) drawn with random.Random(20261130), classes as in r2_still_plan.json",
+ "acceptance": "tests: a uniform light step reports nothing; 14 separate still squares in 14 cells are reported (not erased); a chain of adjacent cells over time does not grow one incident; a 9-cell candidate is split into pieces of at most 4 cells; triage mode sends R2 to the queue and R1 still alerts. Full suite and i1_check.py pass.",
+ "outputs": "src/security_augmented/stillness.py, incidents.py (changed); experiments/cv_filter/r2_still_2.py, r2_still_2.json, r2_still_2_eye.json; R2_STILL.md updated; frames in data/meva/audit/r2b/ (local)"
+}

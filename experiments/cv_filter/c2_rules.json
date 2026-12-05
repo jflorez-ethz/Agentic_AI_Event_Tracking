@@ -1,0 +1,39 @@
+{
+  "protocol": "C2: offline replay of the local activity filter (src/security_augmented/activity_filter.py) on the frozen KPI runs. No VLM call.",
+  "written": "2026-11-27, after writing the filter and its synthetic unit tests, before running it on any CAVIAR video. Frozen: corrections go in a new file, never here.",
+  "brief": "docs/cost_reduction_brief.md, section 2, configuration C, steps C1-C2",
+  "runs": {
+    "development": "experiments/kpi/runs.txt (9 videos, frozen KPI dev table, commit b75534f). Every one was used to tune prompts or the system.",
+    "test": "experiments/kpi/runs_heldout.txt (7 videos, frozen held-out table, commit 053b81f). Never used to set any filter parameter; run once, after frozen_params.json is committed."
+  },
+  "timeline": "the first-look windows of each frozen run: [k x 10 s, (k+1) x 10 s) clipped to the video, as recorded in its initial evidence records; the filter uses the same windows on the same source (sha256 checked)",
+  "fixed_params": "FilterParams defaults in activity_filter.py at the commit of this file, except the grid below",
+  "grid": {
+    "motion_threshold": [0.0005, 0.001, 0.002, 0.004, 0.008, 0.016, 0.032, 0.064],
+    "post_windows": [0, 1]
+  },
+  "cost": {
+    "per_window": "the measured usage of that window's first-look call in the frozen run (prompt, candidates and thoughts tokens) x the prices in experiments/kpi/rules.json (launch until 2026-12-31, standard from 2027-01-01). Tokens are measured; dollars are derived from tokens, never from a provider invoice (none is in the repository).",
+    "not_counted": "agent calls and targeted inspections that a skipped window would not have triggered: removing a window changes later decisions, so only a live end-to-end run (C3) measures them. Reported as an upper bound only."
+  },
+  "incidents": {
+    "truth": "development: experiments/kpi/rules.json reader on the CAVIAR XML (kpi.xml_events); test: experiments/kpi/heldout_truth.json",
+    "categories": "rules.json matching.lenient_categories; an observation matches when its category or its possible_category is compatible and its citation interval is within 2.0 s of the truth instant",
+    "evidence_windows": "the windows overlapping [t - 2 s, t + 2 s]",
+    "lost_entirely": "no evidence window is sent: no frame showing the incident reaches the first look, so no later stage can see it (Verification only inspects around first-look observations)",
+    "first_look_evidence": "the earliest initial window of the frozen run with a matching observation (w0); an incident without one was already not seen by configuration A and is reported separately",
+    "first_look_evidence_lost": "w0 is not sent and no later sent window has a matching observation in the frozen run",
+    "delay": "availability of the first sent window with a matching observation (its end, or the end of the next window for a pre-buffer send) minus the end of w0; simulated on traces, assuming the VLM would describe a retained window as it did in the frozen run"
+  },
+  "scene_types": {
+    "label": "independent of the filter: for each window, the share of its XML frames with at least one person (role without 'object') whose movement is walking, active, movement or running",
+    "calm": "share < 0.1",
+    "active": "share >= 0.9",
+    "mixed": "otherwise",
+    "no_xml_frames": "windows after the end of the XML (Rest_WiggleOnFloor tail) are 'unlabelled'"
+  },
+  "selection_on_development": "Among grid points with 0 incidents lost entirely, 0 first-look evidence lost and 0 incidents delayed on the 9 development videos, take the one removing the most windows (ties: lower motion_threshold, then post_windows = 1). Then freeze the next lower motion_threshold of the grid with the same post_windows, as a margin against tuning on 9 short clips. If no grid point qualifies, freeze none and report 'no admissible threshold'.",
+  "test_report": "the frozen point only, on the 7 test videos, once: same measures. A test incident lost entirely or a first-look evidence lost means the filter fails on held-out data.",
+  "compute": "wall and CPU time (Python process and the FFmpeg child) per video on this machine, measured; per camera-hour is derived as a linear scaling and labelled so",
+  "labels": "every number in C2_RESULTS.md is labelled measured, simulated on traces, or deployment assumption"
+}

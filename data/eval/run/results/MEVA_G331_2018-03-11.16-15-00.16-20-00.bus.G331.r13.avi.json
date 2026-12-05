@@ -1,0 +1,152 @@
+{
+ "id": "MEVA G331|2018-03-11.16-15-00.16-20-00.bus.G331.r13.avi",
+ "incidents": [],
+ "status": {
+  "degraded": [],
+  "technical": [],
+  "not_judged": [
+   {
+    "window": 5,
+    "reason": "invalid",
+    "start_us": 50000000,
+    "end_us": 60000000,
+    "start_wall": null,
+    "end_wall": null
+   }
+  ],
+  "not_shown": [],
+  "secondary": [
+   {
+    "kind": "object_hint",
+    "cells": [
+     7
+    ],
+    "t_us": 26463000,
+    "key": "MEVA_G331_2018-03-11.16-15-00.16-20-00.bus.G331.r13.avi|eval|10000000|v3",
+    "window": 1,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A black bag is left unattended on the floor after the occupants leave the seating area.",
+    "summary": "People leave a waiting area room, leaving a black bag unattended on the floor.",
+    "sent_us": 20000000,
+    "response_us": 26463000,
+    "board": {
+     "path": "data/boards/MEVA_G331_2018-03-11.16-15-00.16-20-00.bus.G331.r13.avi/1f7562565841b5e72a57852054696a002fc82213860c28b8bc297bfcabcecfdd.jpg",
+     "sha256": "1f7562565841b5e72a57852054696a002fc82213860c28b8bc297bfcabcecfdd",
+     "window": 1,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     11,
+     7
+    ],
+    "t_us": 52480000,
+    "key": "MEVA_G331_2018-03-11.16-15-00.16-20-00.bus.G331.r13.avi|eval|40000000|v3",
+    "window": 4,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A black bag is left unattended on a bench/chair near the wall across t1, t2, and t3.",
+    "summary": "An unattended bag is visible in the waiting area across all three time points.",
+    "sent_us": 50000000,
+    "response_us": 52480000,
+    "board": {
+     "path": "data/boards/MEVA_G331_2018-03-11.16-15-00.16-20-00.bus.G331.r13.avi/97edd176355318277b4b166491cea2ff22f73043cc36ec34139ba56feab7773b.jpg",
+     "sha256": "97edd176355318277b4b166491cea2ff22f73043cc36ec34139ba56feab7773b",
+     "window": 4,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     7
+    ],
+    "t_us": 82461000,
+    "key": "MEVA_G331_2018-03-11.16-15-00.16-20-00.bus.G331.r13.avi|eval|70000000|v3",
+    "window": 7,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A dark bag is left unattended near the seating benches.",
+    "summary": "A bag appears to be left unattended on the floor near the seating area while individuals move around the room.",
+    "sent_us": 80000000,
+    "response_us": 82461000,
+    "board": {
+     "path": "data/boards/MEVA_G331_2018-03-11.16-15-00.16-20-00.bus.G331.r13.avi/43ebb4c51d23ac205173e180ff578060ead633390536f3c56ffbc01cbc8e1446.jpg",
+     "sha256": "43ebb4c51d23ac205173e180ff578060ead633390536f3c56ffbc01cbc8e1446",
+     "window": 7,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     7,
+     11
+    ],
+    "t_us": 94095000,
+    "key": "MEVA_G331_2018-03-11.16-15-00.16-20-00.bus.G331.r13.avi|eval|80000000|v3",
+    "window": 8,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z2",
+    "reason": "A black bag is left unattended on the floor near the benches across the timeframes.",
+    "summary": "The scene shows a waiting area where individuals are standing near service counters and walking around, while a black bag remains unattended on the floor.",
+    "sent_us": 90000000,
+    "response_us": 94095000,
+    "board": {
+     "path": "data/boards/MEVA_G331_2018-03-11.16-15-00.16-20-00.bus.G331.r13.avi/f37f94aee2909c2d82e9a6a5121489d310e1855b4ba1e4d4f1d704905a46e3df.jpg",
+     "sha256": "f37f94aee2909c2d82e9a6a5121489d310e1855b4ba1e4d4f1d704905a46e3df",
+     "window": 8,
+     "zoom": "Z2"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   },
+   {
+    "kind": "object_hint",
+    "cells": [
+     7,
+     11
+    ],
+    "t_us": 164972000,
+    "key": "MEVA_G331_2018-03-11.16-15-00.16-20-00.bus.G331.r13.avi|eval|150000000|v3",
+    "window": 15,
+    "verdict": "OBJECT_LEFT",
+    "region": "Z1",
+    "reason": "A black backpack is left unattended on the floor as the person walks away.",
+    "summary": "A person leaves a black backpack unattended on the floor in a waiting area before walking away.",
+    "sent_us": 160000000,
+    "response_us": 164972000,
+    "board": {
+     "path": "data/boards/MEVA_G331_2018-03-11.16-15-00.16-20-00.bus.G331.r13.avi/c567995b044085d139d4da813654ff5eaeb1fc314fc81d2cb68885a8806a468b.jpg",
+     "sha256": "c567995b044085d139d4da813654ff5eaeb1fc314fc81d2cb68885a8806a468b",
+     "window": 15,
+     "zoom": "Z1"
+    },
+    "t_wall": null,
+    "sent_wall": null,
+    "response_wall": null
+   }
+  ]
+ },
+ "log": {
+  "calls": 29,
+  "attempts": 29,
+  "journal_hits": 0,
+  "degraded_s": 0.0,
+  "findings": 5
+ },
+ "budget_refusals": 0
+}
