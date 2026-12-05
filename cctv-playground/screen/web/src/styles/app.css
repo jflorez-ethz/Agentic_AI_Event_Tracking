@@ -1,0 +1,4 @@
+/* Additions to guard-screen.css. Colours come from its variables only. */
+.gs .site-name{display:block;font-size:16px}
+.gs .views{display:flex;flex-wrap:wrap;gap:6px}
+.gs .grow{flex:1 1 auto}

@@ -1,0 +1,139 @@
+{
+ "name": "Demo site (real clips)",
+ "start": "2018-03-11T13:50:00",
+ "duration_s": 840.0,
+ "cameras": [
+  {
+   "id": "CAM-01",
+   "zone": "Drop-off loop",
+   "file": "cams/CAM-01.mp4",
+   "start": "2018-03-11T13:50:00",
+   "duration_s": 840.0,
+   "fps": 10,
+   "width": 640,
+   "height": 360,
+   "doors": [
+    "Main gate"
+   ],
+   "neighbors": [
+    "CAM-02"
+   ],
+   "source": "clips/meva/2018-03-11.13-50-01.13-55-00.school.G336.r13.mp4",
+   "source_on_site": [
+    "2018-03-11T13:50:01",
+    "2018-03-11T13:55:01"
+   ]
+  },
+  {
+   "id": "CAM-02",
+   "zone": "Car park",
+   "file": "cams/CAM-02.mp4",
+   "start": "2018-03-11T13:50:00",
+   "duration_s": 840.0,
+   "fps": 10,
+   "width": 640,
+   "height": 360,
+   "doors": [],
+   "neighbors": [
+    "CAM-01",
+    "CAM-03"
+   ],
+   "source": "clips/meva/2018-03-11.13-50-01.13-55-01.school.G328.r13.mp4",
+   "source_on_site": [
+    "2018-03-11T13:50:01",
+    "2018-03-11T13:55:01"
+   ]
+  },
+  {
+   "id": "CAM-03",
+   "zone": "Hall",
+   "file": "cams/CAM-03.mp4",
+   "start": "2018-03-11T13:50:00",
+   "duration_s": 840.0,
+   "fps": 10,
+   "width": 640,
+   "height": 360,
+   "doors": [
+    "Hall door"
+   ],
+   "neighbors": [
+    "CAM-02"
+   ],
+   "source": "clips/meva/2018-03-11.13-50-00.13-54-59.school.G330.r13.mp4",
+   "source_on_site": [
+    "2018-03-11T13:50:00",
+    "2018-03-11T13:55:00.333333"
+   ]
+  },
+  {
+   "id": "CAM-04",
+   "zone": "Staff room",
+   "file": "cams/CAM-04.mp4",
+   "start": "2018-03-11T13:50:00",
+   "duration_s": 840.0,
+   "fps": 10,
+   "width": 640,
+   "height": 360,
+   "doors": [],
+   "neighbors": [],
+   "source": "clips/sequences/cam04_caucafall.mp4",
+   "source_on_site": [
+    "2018-03-11T13:56:00",
+    "2018-03-11T14:00:51"
+   ]
+  },
+  {
+   "id": "CAM-05",
+   "zone": "Waiting area",
+   "file": "cams/CAM-05.mp4",
+   "start": "2018-03-11T13:50:00",
+   "duration_s": 840.0,
+   "fps": 10,
+   "width": 640,
+   "height": 360,
+   "doors": [],
+   "neighbors": [],
+   "source": "clips/meva_cut/2018-03-15.15-15-00.15-20-00.bus.G331_160-230.mp4",
+   "source_on_site": [
+    "2018-03-11T13:58:30",
+    "2018-03-11T13:59:40"
+   ]
+  },
+  {
+   "id": "CAM-06",
+   "zone": "Lobby",
+   "file": "cams/CAM-06.mp4",
+   "start": "2018-03-11T13:50:00",
+   "duration_s": 840.0,
+   "fps": 10,
+   "width": 640,
+   "height": 360,
+   "doors": [],
+   "neighbors": [],
+   "source": "clips/sequences/cam06_g421.mp4",
+   "source_on_site": [
+    "2018-03-11T14:00:00",
+    "2018-03-11T14:03:26"
+   ]
+  },
+  {
+   "id": "CAM-07",
+   "zone": "Stairwell door",
+   "file": "cams/CAM-07.mp4",
+   "start": "2018-03-11T13:50:00",
+   "duration_s": 840.0,
+   "fps": 10,
+   "width": 640,
+   "height": 360,
+   "doors": [
+    "Stairwell door"
+   ],
+   "neighbors": [],
+   "source": "clips/meva_cut/2018-03-07.16-50-01.16-55-01.admin.G326_60-110.mp4",
+   "source_on_site": [
+    "2018-03-11T14:02:00",
+    "2018-03-11T14:02:50"
+   ]
+  }
+ ]
+}

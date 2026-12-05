@@ -21,3 +21,12 @@ perception_runs/**/object_budget.json
 
 # never-seen replays: imported from the perception evaluation run; the index holds local video paths
 never_seen/
+
+# guard screen: packages, the build and test output
+screen/web/node_modules/
+screen/web/dist/
+screen/web/.npm-cache/
+screen/web/.test-data/
+screen/web/test-results/
+screen/web/playwright-report/
+screen/web/coverage/

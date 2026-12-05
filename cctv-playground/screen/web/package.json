@@ -1,0 +1,30 @@
+{
+  "name": "guard-screen-web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "test:browser": "npm run build && PLAYWRIGHT_BROWSERS_PATH=0 playwright test",
+    "test:overlap:full": "npm run build && PLAYWRIGHT_BROWSERS_PATH=0 WIDTHS=320,360,390,414,480,540,600,768,820,1024,1180,1280,1366,1440,1536,1680,1920,2560 HEIGHTS=1080,800 THEMES=light,dark playwright test tests/no-overlap.spec.ts"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.0",
+    "@fontsource/barlow-semi-condensed": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
