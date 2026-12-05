@@ -137,7 +137,9 @@
      "zone": "Loading bay"
     },
     "created": "2026-01-10T02:00:33",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-E-E-0001/CAM-E_20260110-020000_020033.mp4"
+    ],
     "id": "A-003",
     "linked_to": null,
     "priority": "low",
@@ -208,7 +210,9 @@
      "zone": "Stairs"
     },
     "created": "2026-01-10T02:03:13",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-C-G509-0001/CAM-C_20260110-020240_020313.mp4"
+    ],
     "id": "A-004",
     "linked_to": null,
     "priority": "low",
@@ -280,7 +284,9 @@
      "zone": "Loading bay"
     },
     "created": "2026-01-10T02:03:20",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-E-E-0001#2/CAM-E_20260110-020250_020320.mp4"
+    ],
     "follows": "A-003",
     "id": "A-005",
     "linked_to": null,
@@ -353,7 +359,9 @@
      "zone": "Loading bay"
     },
     "created": "2026-01-10T02:03:23",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-E-E-0001#3/CAM-E_20260110-020250_020323.mp4"
+    ],
     "follows": "A-003",
     "id": "A-006",
     "linked_to": null,
@@ -425,7 +433,9 @@
      "zone": "Stairs"
     },
     "created": "2026-01-10T02:05:23",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-C-G509-0002/CAM-C_20260110-020450_020523.mp4"
+    ],
     "id": "A-007",
     "linked_to": null,
     "priority": "low",
@@ -491,7 +501,9 @@
      "zone": "Waiting area"
     },
     "created": "2026-01-10T02:06:10",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-D-hint-0033/CAM-D_20260110-020510_020610.mp4"
+    ],
     "id": "A-008",
     "linked_to": null,
     "priority": "high",
@@ -562,7 +574,9 @@
      "zone": "Stairs"
     },
     "created": "2026-01-10T02:06:37",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-C-G509-0003/CAM-C_20260110-020600_020637.mp4"
+    ],
     "id": "A-009",
     "linked_to": null,
     "priority": "low",
@@ -633,7 +647,9 @@
      "zone": "Stairs"
     },
     "created": "2026-01-10T02:11:34",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-C-G509-0004/CAM-C_20260110-021100_021134.mp4"
+    ],
     "id": "A-010",
     "linked_to": null,
     "priority": "low",
@@ -690,7 +706,9 @@
      "zone": "Waiting area"
     },
     "created": "2026-01-10T02:11:40",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-D-hint-0066/CAM-D_20260110-021040_021140.mp4"
+    ],
     "id": "A-011",
     "linked_to": null,
     "priority": "high",
@@ -747,7 +765,9 @@
      "zone": "Waiting area"
     },
     "created": "2026-01-10T02:14:40",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-D-hint-0084/CAM-D_20260110-021340_021440.mp4"
+    ],
     "id": "A-012",
     "linked_to": null,
     "priority": "high",
@@ -808,7 +828,9 @@
      "zone": "Waiting area"
     },
     "created": "2026-01-10T02:16:30",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-D-hint-0095/CAM-D_20260110-021530_021630.mp4"
+    ],
     "id": "A-013",
     "linked_to": null,
     "priority": "high",
@@ -870,7 +892,9 @@
      "zone": "Stairs"
     },
     "created": "2026-01-10T02:17:43",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-C-G509-0005/CAM-C_20260110-021710_021743.mp4"
+    ],
     "id": "A-014",
     "linked_to": null,
     "priority": "low",
@@ -935,7 +959,9 @@
      "zone": "Waiting area"
     },
     "created": "2026-01-10T02:19:00",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-D-hint-0110/CAM-D_20260110-021800_021900.mp4"
+    ],
     "id": "A-015",
     "linked_to": null,
     "priority": "high",
@@ -967,7 +993,9 @@
     "candidate_id": "CAM-B-Rest_FallOnFloor-0001",
     "cost_usd": 0.001,
     "created": "2026-01-10T02:00:13",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-B-Rest_FallOnFloor-0001/CAM-B_20260110-020000_020013.mp4"
+    ],
     "first_seen": "2026-01-10T02:00:00",
     "kind": "person_down",
     "linked_to": null,
@@ -991,7 +1019,9 @@
     "candidate_id": "CAM-A-Fight_OneManDown-0001",
     "cost_usd": 0.001,
     "created": "2026-01-10T02:00:16",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-A-Fight_OneManDown-0001/CAM-A_20260110-020000_020016.mp4"
+    ],
     "first_seen": "2026-01-10T02:00:00",
     "kind": "fight",
     "linked_to": null,
@@ -1015,7 +1045,9 @@
     "candidate_id": "CAM-E-E-0001",
     "cost_usd": 0.001,
     "created": "2026-01-10T02:00:33",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-E-E-0001/CAM-E_20260110-020000_020033.mp4"
+    ],
     "first_seen": "2026-01-10T02:00:20",
     "kind": "after_hours_activity",
     "linked_to": null,
@@ -1039,7 +1071,9 @@
     "candidate_id": "CAM-C-G509-0001",
     "cost_usd": 0.001,
     "created": "2026-01-10T02:03:13",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-C-G509-0001/CAM-C_20260110-020240_020313.mp4"
+    ],
     "first_seen": "2026-01-10T02:03:00",
     "kind": "after_hours_person",
     "linked_to": null,
@@ -1063,7 +1097,9 @@
     "candidate_id": "CAM-E-E-0001#2",
     "cost_usd": 0.001,
     "created": "2026-01-10T02:03:20",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-E-E-0001#2/CAM-E_20260110-020250_020320.mp4"
+    ],
     "first_seen": "2026-01-10T02:03:10",
     "kind": "after_hours_activity",
     "linked_to": null,
@@ -1087,7 +1123,9 @@
     "candidate_id": "CAM-E-E-0001#3",
     "cost_usd": 0.001,
     "created": "2026-01-10T02:03:23",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-E-E-0001#3/CAM-E_20260110-020250_020323.mp4"
+    ],
     "first_seen": "2026-01-10T02:03:10",
     "kind": "after_hours_person",
     "linked_to": null,
@@ -1111,7 +1149,9 @@
     "candidate_id": "CAM-C-G509-0002",
     "cost_usd": 0.001,
     "created": "2026-01-10T02:05:23",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-C-G509-0002/CAM-C_20260110-020450_020523.mp4"
+    ],
     "first_seen": "2026-01-10T02:05:10",
     "kind": "after_hours_person",
     "linked_to": null,
@@ -1135,7 +1175,9 @@
     "candidate_id": "CAM-D-hint-0033",
     "cost_usd": 0.001,
     "created": "2026-01-10T02:06:10",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-D-hint-0033/CAM-D_20260110-020510_020610.mp4"
+    ],
     "first_seen": "2026-01-10T02:05:30",
     "kind": "unattended_object",
     "linked_to": null,
@@ -1159,7 +1201,9 @@
     "candidate_id": "CAM-C-G509-0003",
     "cost_usd": 0.001,
     "created": "2026-01-10T02:06:37",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-C-G509-0003/CAM-C_20260110-020600_020637.mp4"
+    ],
     "first_seen": "2026-01-10T02:06:20",
     "kind": "after_hours_person",
     "linked_to": null,
@@ -1183,7 +1227,9 @@
     "candidate_id": "CAM-C-G509-0004",
     "cost_usd": 0.001,
     "created": "2026-01-10T02:11:34",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-C-G509-0004/CAM-C_20260110-021100_021134.mp4"
+    ],
     "first_seen": "2026-01-10T02:11:20",
     "kind": "after_hours_person",
     "linked_to": null,
@@ -1207,7 +1253,9 @@
     "candidate_id": "CAM-D-hint-0066",
     "cost_usd": 0.001,
     "created": "2026-01-10T02:11:40",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-D-hint-0066/CAM-D_20260110-021040_021140.mp4"
+    ],
     "first_seen": "2026-01-10T02:11:00",
     "kind": "unattended_object",
     "linked_to": null,
@@ -1231,7 +1279,9 @@
     "candidate_id": "CAM-D-hint-0084",
     "cost_usd": 0.001,
     "created": "2026-01-10T02:14:40",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-D-hint-0084/CAM-D_20260110-021340_021440.mp4"
+    ],
     "first_seen": "2026-01-10T02:14:00",
     "kind": "unattended_object",
     "linked_to": null,
@@ -1255,7 +1305,9 @@
     "candidate_id": "CAM-D-hint-0095",
     "cost_usd": 0.001,
     "created": "2026-01-10T02:16:30",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-D-hint-0095/CAM-D_20260110-021530_021630.mp4"
+    ],
     "first_seen": "2026-01-10T02:15:50",
     "kind": "unattended_object",
     "linked_to": null,
@@ -1279,7 +1331,9 @@
     "candidate_id": "CAM-C-G509-0005",
     "cost_usd": 0.001,
     "created": "2026-01-10T02:17:43",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-C-G509-0005/CAM-C_20260110-021710_021743.mp4"
+    ],
     "first_seen": "2026-01-10T02:17:30",
     "kind": "after_hours_person",
     "linked_to": null,
@@ -1303,7 +1357,9 @@
     "candidate_id": "CAM-D-hint-0110",
     "cost_usd": 0.001,
     "created": "2026-01-10T02:19:00",
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-D-hint-0110/CAM-D_20260110-021800_021900.mp4"
+    ],
     "first_seen": "2026-01-10T02:18:20",
     "kind": "unattended_object",
     "linked_to": null,
@@ -3166,7 +3222,9 @@
       "tool": "roster"
      }
     ],
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-B-Rest_FallOnFloor-0001/CAM-B_20260110-020000_020013.mp4"
+    ],
     "kind": "agent",
     "linked_to": null,
     "links": [],
@@ -3264,7 +3322,9 @@
       "tool": "roster"
      }
     ],
-    "evidence": [],
+    "evidence": [
+     "evidence/CAM-A-Fight_OneManDown-0001/CAM-A_20260110-020000_020016.mp4"
+    ],
     "kind": "agent",
     "linked_to": null,
     "links": [],

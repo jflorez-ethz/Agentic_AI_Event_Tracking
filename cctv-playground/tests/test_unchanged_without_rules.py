@@ -4,6 +4,11 @@ tests/fixtures/golden/replay.json was written at commit 4b95763, before any of t
 builds the same site and compares every alert, update, run-log row, audit entry, number and replay line.
 Fields added since then are allowed only when they are listed below, and then they must all be there.
 
+Changed on 5 December 2026 (integration branch, G509 rehearsal): every alert now gets a clip, so the 13 alerts,
+15 audit entries and 2 updates whose "evidence" was [] (FixedTriage finishes without one) now hold the default
+clip (20 s before first seen to detection). Nothing else in the file changed. Written from without_new_fields(),
+not with WRITE_GOLDEN, which would also store the fields listed below.
+
 To write the file again (only when the snapshot site itself changes):
     WRITE_GOLDEN=1 .venv/bin/python -m pytest tests/test_unchanged_without_rules.py -q
 """

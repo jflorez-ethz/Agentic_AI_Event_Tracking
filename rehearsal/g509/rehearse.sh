@@ -8,7 +8,7 @@
 #       ANTHROPIC_API_KEY works, else Gemini 3.6 Flash / 4 Hydrogen; agent budget $0.30 per run)
 #   (d) the guard's screen                                          (free, interactive)
 #
-# Run from the repository root, at tag v1-integration-provider-2, in an interactive terminal:
+# Run from the repository root, at tag v1-integration-provider-3, in an interactive terminal:
 #     bash rehearsal/g509/rehearse.sh                 # PROVIDER=gemini bash ... to force Gemini for the agent
 # To replay only the agent on an existing perception folder (no new Gemini analysis): rehearsal/g509/replay_agent.sh
 # Keys (never printed, never committed):
@@ -31,10 +31,10 @@ PROFILE=../rehearsal/g509/site_profile.yaml
 
 # (a) step 1, free: the chain runs locally and prints the calls and the guaranteed maximum
 ../.venv/bin/python scripts/run_perception.py --run "$RUN" --site "$SITE" --zones "$ZONES" --perception .. \
-    --frozen-tag v1-integration-provider-2 --ceiling 0.10
+    --frozen-tag v1-integration-provider-3 --ceiling 0.10
 # (a) step 2, paid: Gemini once per kept 10-second piece; type 'send' when asked
 ../.venv/bin/python scripts/run_perception.py --run "$RUN" --site "$SITE" --zones "$ZONES" --perception .. \
-    --frozen-tag v1-integration-provider-2 --ceiling 0.10 --send
+    --frozen-tag v1-integration-provider-3 --ceiling 0.10 --send
 
 # (b) free
 .venv/bin/python scripts/check_perception_run.py "perception_runs/$RUN" --index "$SITE"

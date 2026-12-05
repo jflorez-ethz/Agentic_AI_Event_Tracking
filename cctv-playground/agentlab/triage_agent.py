@@ -576,8 +576,8 @@ class AgentTriage:
                        seconds=seconds, tag=f"triage:{cid}:agent", extra={"requests": len(responses)})
 
         final, overrides = apply_rules(candidate, out, failure, open_alerts, list(camera.neighbors), tools.trace)
-        if failure or out is None:  # the agent did not finish: the guard still gets the clip
-            final = with_clip(candidate, final, tools)
+        # finished or not, the guard gets a clip: the agent's own, else the default one (G509 rehearsal, 5 Dec)
+        final = with_clip(candidate, final, tools)
         self.stats[cid] = {
             "requests": len(responses),
             "tool_calls": len(tools.trace),

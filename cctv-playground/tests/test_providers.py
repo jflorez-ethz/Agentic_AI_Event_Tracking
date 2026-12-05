@@ -358,10 +358,11 @@ def test_every_role_gets_an_open_client_after_the_key_check(provider, monkeypatc
         assert not brain.client._api_client._async_httpx_client.is_closed
 
 
-def test_gemini_brain_keeps_its_client_open():
+def test_gemini_brain_keeps_its_client_open(monkeypatch):
     """The triage brain on Gemini (Pydantic AI) owns its google.genai client: still open after collection."""
     import gc
 
+    monkeypatch.setenv("GEMINI_API_KEY", "fake-key-never-used")  # passed only when the shell had a key
     model = providers.brain_model("gemini", "gemini-3.6-flash")
     gc.collect()
     api = model.client._api_client
@@ -584,11 +585,52 @@ def test_failed_agent_still_gives_the_guard_a_clip(tools):
     assert tools.trace == []  # cut by the recorder, not by a tool: the agent's trace is unchanged
 
 
-def test_finished_agent_keeps_its_own_evidence(tools):
+def test_finished_agent_without_a_clip_gets_the_default_clip(tools):
+    """G509 rehearsal on Gemini (5 December): the agent escalated without cutting a clip, and the card said
+    "evidence clip missing". A finished verdict without evidence now gets the default clip too."""
     triage = AgentTriage(checker_factory=lambda kind, tag: FakeChecker())
     with triage.agent.override(model=verdict_model()):
         final = triage(CANDIDATE, tools, [])
-    assert final["evidence"] == []  # as before: no clip is added to a verdict the agent finished
+    assert final["verdict"] == "escalate" and final["reason"].startswith("A person on the dock")
+    [clip] = final["evidence"]
+    assert Path(clip).is_file() and Path(clip).name == "CAM-B_20260110-020000_020014.mp4"
+    assert tools.trace == []  # the agent's trace is unchanged
+
+
+def test_agent_clip_is_kept_as_it_is(tools):
+    """When the agent cut its own clip, that clip is the evidence: no default clip is added."""
+    def fn(messages, info: AgentInfo) -> ModelResponse:
+        if sum(1 for m in messages if isinstance(m, ModelResponse)) == 0:
+            return ModelResponse(parts=[ToolCallPart("get_clip", {"camera_id": "CAM-B", "start": "02:00:05",
+                                                                  "end": "02:00:14"})])
+        return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name,
+                                                 {"verdict": "escalate", "priority": "high", "reason": "Seen."})])
+    triage = AgentTriage(checker_factory=lambda kind, tag: FakeChecker())
+    with triage.agent.override(model=FunctionModel(fn)):
+        final = triage(CANDIDATE, tools, [])
+    [clip] = final["evidence"]
+    assert Path(clip).name == "CAM-B_20260110-020005_020014.mp4"  # the agent's window, not the default one
+
+
+def test_routes_add_the_default_clip_to_a_finished_triage_without_one(site_dir, tmp_path):
+    """Any triage (not only AgentTriage) that finishes without evidence: the stored card has a clip."""
+    from cctv_playground import routes
+    from cctv_playground.alerts import AlertStore
+
+    site = load_site(site_dir / "site" / "index.json")
+    clock = ReplayClock(site.start, site.end)
+    clock.jump(site.start + timedelta(seconds=14))
+    recorder, context = Recorder(site, clock, tmp_path / "clips"), SiteContext(site, clock)
+    store = AlertStore(tmp_path / "store")
+
+    def finished_without_clip(*a):
+        return {"verdict": "escalate", "priority": "high", "reason": "Seen.", "evidence": [], "linked_to": None}
+
+    for route, kind in (("agent_first", "after_hours_activity"), ("shown_first", "person_down")):
+        item = {**CANDIDATE, "candidate_id": f"CAM-B-{route}", "route": route, "kind": kind}
+        out = routes.handle(item, store, finished_without_clip, lambda: AgentTools(recorder, context), clock.now)
+        alert = next(a for a in store.all() if a["id"] == out["alert_id"])
+        assert len(alert["evidence"]) == 1 and Path(alert["evidence"][0]).is_file(), route
 
 
 def test_fallback_clip_never_raises(tools):
@@ -757,3 +799,36 @@ def test_check_provider_auto_reports_both_and_names_the_one_used(monkeypatch):
     text = "\n".join(lines)
     assert "[FAIL] key: ANTHROPIC_API_KEY is not set" in text
     assert lines[-1].startswith("READY. Models: provider gemini")
+
+
+def test_review_o_opens_the_default_clip(site_dir, tmp_path, monkeypatch, capsys):
+    """review.py [o] on a card whose agent finished without a clip opens the default clip kept in the run."""
+    import review
+    from agentlab import audit
+    from cctv_playground import routes
+    from cctv_playground.alerts import AlertStore
+
+    site = load_site(site_dir / "site" / "index.json")
+    clock = ReplayClock(site.start, site.end)
+    clock.jump(site.start + timedelta(seconds=14))
+    recorder, context = Recorder(site, clock, tmp_path / "work"), SiteContext(site, clock)
+    run_dir = tmp_path / "run"
+    store = AlertStore(run_dir)
+
+    def keep(cid, verdict):
+        return {**verdict, "evidence": audit.keep_evidence(run_dir, cid, verdict["evidence"])}
+
+    def finished_without_clip(*a):
+        return {"verdict": "escalate", "priority": "high", "reason": "Seen.", "evidence": [], "linked_to": None}
+
+    item = {**CANDIDATE, "route": "agent_first", "kind": "after_hours_activity"}
+    out = routes.handle(item, store, finished_without_clip, lambda: AgentTools(recorder, context), clock.now,
+                        keep=keep)
+    alert = next(a for a in store.all() if a["id"] == out["alert_id"])
+    assert alert["evidence"] == ["evidence/CAM-B-1/CAM-B_20260110-020000_020014.mp4"]
+
+    opened = []
+    monkeypatch.setattr(review.subprocess, "Popen", lambda cmd, **kw: opened.append(cmd))
+    review.open_clip(run_dir, alert)
+    assert opened and Path(opened[0][1]) == run_dir / alert["evidence"][0] and Path(opened[0][1]).is_file()
+    assert "evidence clip missing" not in capsys.readouterr().out

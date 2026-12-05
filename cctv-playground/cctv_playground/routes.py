@@ -9,10 +9,10 @@
 
 Any failure of the triage keeps the alert with the guard. The oracle path does not come through here.
 
-Evidence clip (5 December 2026): when the triage could not finish (it raised here, or, inside
-agentlab.triage_agent, the model failed or the run's agent budget was reached) and left no clip, the alert gets
-the clip the stand-in triage cuts: from 20 s before first seen to detection. It is cut by the recorder directly,
-so the agent's trace is unchanged. A triage that finishes keeps its own evidence, as before.
+Evidence clip (5 December 2026): every alert gets a clip. When the triage gives none (it raised, the model
+failed, the run's agent budget was reached, or the agent finished without cutting one, as in the G509 rehearsal
+with Gemini), the alert gets the clip the stand-in triage cuts: from 20 s before first seen to detection. It is
+cut by the recorder directly, so the agent's trace is unchanged. A clip the triage cut itself is kept as it is.
 
 Site rules (design 2026-12-04-site-rules, section 4) are asked here, once per candidate, after linking and
 before the agent, and only when a rules object is given (`rules=`, from --site-rules). Without one, nothing
@@ -275,6 +275,7 @@ def handle(item: dict, store: AlertStore, triage_fn: Callable, make_tools: Calla
         alert = store.add(item, first, [], now())
         try:
             verdict = triage_fn(item, tools, [a for a in store.open_alerts() if a["id"] != alert["id"]])
+            verdict = with_clip(item, verdict, tools)
             if keep:
                 verdict = keep(item["candidate_id"], verdict)
             fields, overrides = enforce_shown_first(item, verdict)
@@ -295,6 +296,7 @@ def handle(item: dict, store: AlertStore, triage_fn: Callable, make_tools: Calla
 
     try:
         verdict = triage_fn(item, tools, store.open_alerts())
+        verdict = with_clip(item, verdict, tools)
         if keep:
             verdict = keep(item["candidate_id"], verdict)
     except Exception as err:  # noqa: BLE001 - any failure sends the alert to a person

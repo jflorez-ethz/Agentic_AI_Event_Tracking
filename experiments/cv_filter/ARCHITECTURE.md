@@ -574,7 +574,7 @@ Règles pour toutes les étapes : V3 figé ; `i1_check.py` et la suite complète
 | 3 | **Pilote (lot 3)** : manifeste préparé, envoi, corrections de bugs seulement (section 11) | Chris vérifie les planches ; Christian tape `send` ; Opus corrige | Les critères de 11.2 ; chaque correction justifiée comme bug (11.3) | **dès maintenant** : le script et son manifeste sont prêts |
 | G | **Gel** (15.3) | Opus ; Christian vérifie | Un commit étiqueté `v1-gel` : code, question, schéma, paramètres, scoreur, critères de 15.7, vérité terrain et découpes (empreintes) ; arbre propre | **dès que le pilote est clos** |
 | E | **Évaluation générale réduite** (15.4 bis) : calcul local, envoi, mesures, à la suite | Opus lance le calcul local ; Christian tape `send` ; Julian et Ziyi lisent les résultats | Le script refuse de partir si le code diffère de `v1-gel` ou si le coût garanti dépasse le plafond ; tableaux de 15.6 avec intervalles ; verdicts de 15.7 appliqués tels qu'écrits | **dès que le gel est fait** |
-| 5 | **Répétition de bout en bout**, au point d'équipe | Joshua intègre ; Julian chronomètre | Deux rejeux des mêmes réponses archivées donnent les mêmes incidents ; délai mesuré jusqu'à l'affichage | après l'évaluation |
+| 5 | ~~Répétition de bout en bout~~ **done on 5 December** (13.4): G509, card to the guard in 19 s, 0.0169 USD | Christian; Opus | Deux rejeux des mêmes réponses archivées donnent les mêmes incidents ; délai mesuré jusqu'à l'affichage | fait le 5 déc. |
 | 6 | **Vidéo de 5 minutes et rendu** | Toute l'équipe | Les phrases de 15.7, selon les verdicts ; échecs dits au même titre que les réussites | **ven. 11 déc.** |
 
 ### 13.2 Si une source n'est pas prête au gel
@@ -612,6 +612,21 @@ Règles pour toutes les étapes : V3 figé ; `i1_check.py` et la suite complète
 | la répétition du 9 échoue | repli sur l'intrusion G509 seule |
 
 **Ordre des sacrifices :** l'essai MINIMAL, Flash-Lite et les modèles locaux, Le2i, les caméras MEVA neuves. Ne se sacrifient pas : le gel avant l'évaluation, la vérité écrite à l'aveugle, les critères écrits d'avance, le rapport des échecs.
+
+### 13.4 End-to-end rehearsal (5 December 2026, in English)
+
+Run by Christian on the `integration` branch at tag `v1-integration-provider-2`: our chain's run on G509 (demo zone, not validated), then Joshua's agent with `PROVIDER=gemini bash rehearsal/g509/replay_agent.sh`. Agent run folder `cctv-playground/runs/triage/20261205-141931`; perception folder `cctv-playground/perception_runs/g509-rehearsal-20261205-1257`.
+
+| | Result |
+|---|---|
+| Chain (perception) | 5 Gemini calls, 0.0088 USD, 1 intrusion (`G509-20180311-0001`); every field the agent layer reads is present |
+| Card | 1 card, A-001 "Person in a closed zone", G509, agent-first route |
+| Agent | Gemini (`gemini-3.6-flash`; second look `gemini-4-hydrogen` not needed); verdict **escalate**, priority **high**; right explanation: a person in a blue shirt with a backpack on the stairs, empty roster, no door or neighbouring alert to explain it; tools used: roster, procedures |
+| Time | event at 16:13:00 (start of the first piece), card released at 16:13:13, visible to the guard at **16:13:19 (19 s)**, of which 6.5 s agent time. **Within the team's 30 s target** (Joshua's KPI 3, "Time to alert, 30 s or less"). Replay clock: the chain's answer comes at its archived latency, the agent's time is measured |
+| Cost | agent 0.0081 USD, **total 0.0169 USD** |
+| Defect | the card said "evidence clip missing": the agent finished with escalate without cutting a clip itself, and only the agent's own clips (or, since that morning, a failed agent's) reached the card. **Fixed on `v1-integration-provider-3`:** every card gets the default clip (20 s before first seen to detection) when the agent produced none, finished or not; the agent's own clip is kept when it has one. Checked on this folder with a scripted agent: the card shows the 33 s clip 16:12:40–16:13:13, and `review.py` `[o]` opens it |
+
+Limits: one camera, one event, a demo zone that is not validated, and the agent on the provider that was not evaluated (Gemini) because the Anthropic key was refused that day. It shows the path works end to end; it is not a measurement of the system.
 
 **Ce qu'il sera légitime d'annoncer le 11 :** les verdicts de 15.7, classe par classe, avec leurs intervalles. Pas une couverture opérationnelle, et rien sur une classe « non évaluée ».
 
