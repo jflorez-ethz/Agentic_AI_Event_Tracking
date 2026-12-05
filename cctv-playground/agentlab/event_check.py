@@ -174,3 +174,39 @@ def claude_check(client, model: str, clip: Path, duration: float, *, n_frames: i
     result = parse_result(text, duration)
     result.update(raw=text, usage=row, seconds=round(secs, 2), video_tokens=None, video_missing=False)
     return result
+
+
+# --- Gemini (the same still frames) -----------------------------------------------------------
+def gemini_frames_check(client, model: str, clip: Path, duration: float, *, n_frames: int = 8,
+                        prompt: dict | None = None, tag: str = "", focus: str = "",
+                        thinking: str = "LOW") -> dict:
+    """claude_check for Gemini: the same frames, captions, prompt, focus line and JSON schema, sent inline
+    (no Files API upload). Used by the agent's video check when the provider is Gemini."""
+    from google.genai import types
+
+    prompt = prompt or load_prompt()
+    parts = []
+    for t, p in extract_frames(clip, duration, n_frames):
+        parts.append(types.Part(text=f"Frame at {t:.1f} s:"))
+        parts.append(types.Part.from_bytes(data=p.read_bytes(), mime_type="image/jpeg"))
+    text = prompt["FRAMES_NOTE"].format(n=n_frames) + "\n" + prompt["USER"].format(duration=duration)
+    if focus.strip():
+        text += f"\nFocus from the operator: {focus.strip()}"
+    parts.append(types.Part(text=text))
+    config = types.GenerateContentConfig(
+        system_instruction=prompt["SYSTEM"], response_mime_type="application/json",
+        response_json_schema=prompt["schema"], max_output_tokens=4000,
+        thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel[thinking]) if thinking else None)
+    t0 = time.perf_counter()
+    resp = client.models.generate_content(model=model, contents=[types.Content(role="user", parts=parts)],
+                                          config=config)
+    secs = time.perf_counter() - t0
+    u = resp.usage_metadata
+    thoughts = getattr(u, "thoughts_token_count", 0) or 0
+    row = log_call(provider="google", model=model, input_tokens=getattr(u, "prompt_token_count", 0) or 0,
+                   output_tokens=(getattr(u, "candidates_token_count", 0) or 0) + thoughts,
+                   thinking_tokens=thoughts, seconds=secs, tag=tag)
+    text = resp.text or ""
+    result = parse_result(text, duration)
+    result.update(raw=text, usage=row, seconds=round(secs, 2), video_tokens=None, video_missing=False)
+    return result

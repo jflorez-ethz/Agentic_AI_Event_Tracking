@@ -10,12 +10,16 @@ sends the same clip to Sonnet 5.5 when Haiku's answer cannot be trusted on its o
 
 One checker is built per alert, so the rule knows the alert's type. Every call is logged
 through agentlab.usage (inside claude_check), and the checker keeps a running cost.
+
+provider="gemini" (5 December 2026) sends the same frames, prompt and schema to Gemini through
+gemini_frames_check; the models then come from agentlab.providers (gemini-3.6-flash, then
+gemini-4-hydrogen). The default, provider="claude", is unchanged.
 """
 from __future__ import annotations
 
 from pathlib import Path
 
-from agentlab.event_check import claude_check, probe_duration
+from agentlab.event_check import claude_check, gemini_frames_check, probe_duration
 
 DEFAULT_MODEL = "claude-haiku-5-5"
 STRONG_MODEL = "claude-sonnet-5-5"
@@ -38,8 +42,13 @@ def escalation_reason(alert_kind: str, events: list[dict]) -> str | None:
 
 class VideoChecker:
     def __init__(self, client, alert_kind: str, *, tag: str = "", default_model: str = DEFAULT_MODEL,
-                 strong_model: str = STRONG_MODEL, n_frames: int = 16, max_clip_s: float = 60.0):
+                 strong_model: str = STRONG_MODEL, n_frames: int = 16, max_clip_s: float = 60.0,
+                 provider: str = "claude"):
+        if provider not in ("claude", "gemini"):
+            raise ValueError(f"unknown video provider {provider!r}")
         self.client = client
+        self.provider = provider
+        self.models_used: list[str] = []  # every model actually called, in order
         self.alert_kind = alert_kind
         self.tag = tag
         self.default_model = default_model
@@ -52,11 +61,13 @@ class VideoChecker:
 
     def _run(self, model: str, clip: Path, duration: float, question: str) -> dict:
         try:
-            res = claude_check(self.client, model, clip, duration, n_frames=self.n_frames,
-                               tag=f"{self.tag}:{model}", focus=question)
+            check = claude_check if self.provider == "claude" else gemini_frames_check
+            res = check(self.client, model, clip, duration, n_frames=self.n_frames,
+                        tag=f"{self.tag}:{model}", focus=question)
         except Exception as err:  # noqa: BLE001 - the agent must see an error, not crash
             raise ValueError(f"video model unavailable: {type(err).__name__}: {err}"[:500]) from err
         self.calls += 1
+        self.models_used.append(model)
         self.cost_usd += res.get("usage", {}).get("cost_usd") or 0.0
         return res
 

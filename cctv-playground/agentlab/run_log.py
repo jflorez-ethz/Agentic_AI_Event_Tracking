@@ -108,6 +108,9 @@ def _triaged(alert: dict, by_id: dict, stats: dict | None, join: dict | None = N
         "perception_alert_ids": _alert_ids([alert["candidate"]]), "perception_hint_keys": _hint_keys([j]),
         "perception_time_us": j.get("at_us"), "guard_visible_us": visible_us,
         "explained_by": by, "rule_id": alert.get("rule_id") if by in ("rule", "rule+agent") else None,
+        # 5 December 2026: who answered for this row (agentlab.providers), only for agent runs that record it
+        **({"agent_provider": s["provider"], "agent_models": s.get("models_used") or [],
+            "agent_budget_stop": bool(s.get("budget_stop"))} if "provider" in s else {}),
     }
 
 

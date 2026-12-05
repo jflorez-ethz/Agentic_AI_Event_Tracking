@@ -94,6 +94,41 @@ python evaluate.py --index never_seen/objects/index.json --detector perception \
 
 These fields are written with and without site rules. Run logs made before 4 December do not have them, and are still scored.
 
+## Choosing the model: Claude or Gemini (5 Dec 2026)
+
+Added on the `integration` branch after the G509 rehearsal, where the agent stopped on `401 invalid x-api-key` (Claude). `evaluate.py` and what it runs (the triage agent, the video check behind `ask_video`, and `second_look`) can use Claude or Gemini. Code: `agentlab/providers.py`. Tests: `tests/test_providers.py`, with fake clients only.
+
+| | Claude (default, the evaluated set) | Gemini (not evaluated with this agent) |
+|---|---|---|
+| triage (the agent's brain) | `claude-haiku-5-5` | `gemini-3.6-flash`, thinking LOW |
+| video check (`ask_video`, 16 frames) | `claude-haiku-5-5` | `gemini-3.6-flash`, the same 16 frames, prompt and schema |
+| second look (and the escalation rule) | `claude-sonnet-5-5` | `gemini-4-hydrogen`, the strongest Gemini of experiment 1 (83%, $0.012 a clip) |
+| keys | `ANTHROPIC_API_KEY` | `GEMINI_API_KEY` or `GOOGLE_API_KEY` |
+
+```
+python evaluate.py ... --triage agent                       # --provider auto: Claude if its key works, else Gemini
+python evaluate.py ... --triage agent --provider gemini     # forced; stops with a clear message if the key is refused
+python evaluate.py ... --triage agent --provider claude --second-look-model claude-opus-5-5 --budget-usd 0.50
+CCTV_PROVIDER=gemini CCTV_BUDGET_USD=0.20 python evaluate.py ... --triage agent
+python evaluate.py ... --triage agent --model-config models.example.yaml
+```
+
+- **auto** (the default) checks the Anthropic key at start-up with a free call (it lists one model). If the key is missing or refused, it checks the Gemini key the same way and uses Gemini. If neither works, it stops before reading any alert. The provider and models are printed at start-up.
+- **Where a setting comes from, highest first:** `--provider`, `--triage-model`, `--video-model`, `--second-look-model`, `--budget-usd`; then the `CCTV_PROVIDER`, `CCTV_TRIAGE_MODEL`, `CCTV_VIDEO_MODEL`, `CCTV_SECOND_LOOK_MODEL`, `CCTV_BUDGET_USD` variables; then a YAML file (`--model-config`, `CCTV_MODEL_CONFIG`, or `models.yaml` next to `evaluate.py`; example: `models.example.yaml`); then the defaults above. A model name applies to its own provider (`claude-*` or `gemini-*`), so a Gemini model given under `auto` is used only if the choice falls on Gemini. `--model` still works as another name for `--triage-model`.
+- **Budget per run:** `--budget-usd`, default $0.30. Before each alert the agent compares what it has spent (brain tokens and every video check) with the cap. Once the cap is reached, no model is called: the alert goes to a person, with the rules in code applied and its clip attached, and the run carries on. A run can go over the cap by at most one alert's cost.
+- **Written to the run folder, not shown to the guard:** `run.json` (provider, models chosen and models actually called, whether this is the evaluated set, the key check, where each setting came from, budget, spend, alerts stopped by the budget); a first `models` line in `audit.jsonl`; and `agent_provider`, `agent_models` and `agent_budget_stop` on each agent row of `run_log.jsonl`. The summary gains `agent_budget_stops`.
+- **Clip when the agent does not finish:** if the agent fails (for example a refused key) or the budget is reached, the alert still gets the clip the stand-in triage cuts: from 20 s before first seen to detection. Before, such a card said "evidence clip missing". A verdict the agent finished keeps its own evidence, as before.
+- **Cost per alert of the agent:**
+
+  | | Claude (measured) | Gemini (estimate) |
+  |---|---|---|
+  | typical alert (3 requests, 1 frame check) | median $0.004 | about $0.035 |
+  | mean | $0.011 | about $0.05 |
+  | worst seen (5 requests, Sonnet / Hydrogen second looks) | $0.067 | about $0.12 |
+
+  The Claude figures are from the 3 real-site runs (`results/triage_real_site_3runs.json`, 51 agent alerts). The Gemini figures are estimates, not measurements. They take the same token counts at Gemini prices: brain about 20,000 input and 1,500 output tokens at $0.75/$3.75 per million, about $0.02; one frame check of 16 frames at 1,120 tokens each, about $0.015; one second look on Hydrogen, about $0.03. gemini-3.6-flash doubles in price from January 2027. At $0.30, the budget covers about 80 typical Claude alerts or 8 Gemini ones.
+- **Not covered:** `report.py` and `rules_assistant.py` still use Claude Haiku 5.5 only (unchanged); their tests pin that start-up. The Gemini path has not been run against the real API.
+
 ## Site rules (4 Dec 2026)
 
 A site manager knows what is normal on the site. Site rules let them say it, and show what a rule would do before it is switched on. Design: [docs/design/2026-12-04-site-rules-design.md](docs/design/2026-12-04-site-rules-design.md).

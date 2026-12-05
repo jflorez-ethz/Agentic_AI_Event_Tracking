@@ -1,0 +1,21 @@
+# Model choice for the agent layer (agentlab/providers.py). Copy to models.yaml (read automatically),
+# or name any file with --model-config FILE or CCTV_MODEL_CONFIG. Command-line options and CCTV_*
+# environment variables override what is here. Every key is optional.
+
+# auto: Claude if ANTHROPIC_API_KEY works (free check at start-up), else Gemini; claude or gemini: forced.
+provider: auto
+
+# The agent's spending cap per run in USD. Once reached, the remaining alerts go to a person with no
+# model call (and with their clip).
+budget_usd: 0.30
+
+# Models per provider and role. Only the Claude set below was evaluated with this agent.
+models:
+  claude:
+    triage: claude-haiku-5-5
+    video: claude-haiku-5-5
+    second_look: claude-sonnet-5-5
+  gemini:
+    triage: gemini-3.6-flash
+    video: gemini-3.6-flash
+    second_look: gemini-4-hydrogen

@@ -14,6 +14,11 @@ triage(candidate, tools, open_alerts) and returns {verdict, priority, reason, ev
 
 No sampling settings (temperature, top_p, top_k) are set anywhere: claude-haiku-5-5 rejects
 non-default values.
+
+Provider (5 December 2026): AgentTriage(choice=...) takes an agentlab.providers.Choice, so the brain,
+the video check and the second look can run on Claude or Gemini. Without a choice nothing changes
+(Claude Haiku 5.5, Haiku then Sonnet 5.5 for the frames). budget_usd caps the agent's spend for one
+run: once reached, no model is called and each remaining alert is passed to a person.
 """
 from __future__ import annotations
 
@@ -31,9 +36,11 @@ from pydantic_ai import (
     Agent, ModelMessagesTypeAdapter, ModelResponse, RunContext, UsageLimits, capture_run_messages,
 )
 
+from agentlab import providers
 from agentlab.usage import log_call
-from agentlab.video_check import ACCEPTED_TYPES, VideoChecker
+from agentlab.video_check import ACCEPTED_TYPES, STRONG_MODEL, VideoChecker
 from cctv_playground.perception import ZONE, is_hint
+from cctv_playground.routes import with_clip
 from cctv_playground.site_profile import closed_zones
 from cctv_playground.tools import AgentTools
 from cctv_playground.triage_stub import NEVER_DISMISS
@@ -472,12 +479,26 @@ class AgentTriage:
     """triage(candidate, tools, open_alerts) -> verdict dict, with per-alert stats and run files."""
 
     def __init__(self, model: str = BRAIN_MODEL, *, run_dir: Path | None = None, request_limit: int = 12,
-                 checker_factory: Callable[[str, str], object] | None = None, profile: dict | None = None):
+                 checker_factory: Callable[[str, str], object] | None = None, profile: dict | None = None,
+                 choice: providers.Choice | None = None, budget_usd: float | None = None):
+        self.choice = choice
+        if choice is not None:
+            self.provider, model = choice.provider, choice.triage
+            brain = providers.brain_model(choice.provider, choice.triage)
+            # the instructions name the second-look model, so the agent recognises its answers
+            instructions = INSTRUCTIONS.replace(STRONG_MODEL, choice.second_look)
+            perception_instructions = PERCEPTION_INSTRUCTIONS.replace(STRONG_MODEL, choice.second_look)
+            budget_usd = choice.budget_usd if budget_usd is None else budget_usd
+        else:
+            self.provider = providers.provider_of(model) or "claude"
+            brain, instructions, perception_instructions = model, INSTRUCTIONS, PERCEPTION_INSTRUCTIONS
         self.model = model
         self.profile = profile  # the site profile: names each camera's closed zone in perception tasks
         self.model_id = model.split(":", 1)[1] if ":" in model else model
-        self.agent = build_agent(model)
-        self.perception_agent = build_agent(model, PERCEPTION_INSTRUCTIONS)  # for candidates with `perception`
+        self.budget_usd = budget_usd  # None: no cap (as before 5 December)
+        self.budget_stops: list[str] = []  # candidates passed to a person because the cap was reached
+        self.agent = build_agent(brain, instructions)
+        self.perception_agent = build_agent(brain, perception_instructions)  # for candidates with `perception`
         self.run_dir = Path(run_dir) if run_dir else None
         self.request_limit = request_limit
         self.checker_factory = checker_factory or self._default_checker
@@ -486,12 +507,44 @@ class AgentTriage:
         self.last_messages: list = []
 
     def _default_checker(self, kind: str, tag: str) -> VideoChecker:
-        if self._client is None:  # created on first use, so building AgentTriage needs no key
-            import anthropic
-            self._client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY", "").strip() or None)
-        return VideoChecker(self._client, kind, tag=tag)
+        if self.choice is None:  # unchanged: Claude, Haiku then Sonnet
+            if self._client is None:  # created on first use, so building AgentTriage needs no key
+                import anthropic
+                self._client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY", "").strip() or None)
+            return VideoChecker(self._client, kind, tag=tag)
+        if self._client is None:
+            self._client = providers.video_client(self.choice.provider)
+        return VideoChecker(self._client, kind, tag=tag, default_model=self.choice.video,
+                            strong_model=self.choice.second_look, provider=self.choice.provider)
+
+    @property
+    def spent_usd(self) -> float:
+        """What the agent has spent in this run: brain tokens and every video check."""
+        return round(sum(s.get("cost_usd") or 0.0 for s in self.stats.values()), 6)
+
+    def _budget_stop(self, candidate: dict, tools: AgentTools, open_alerts: list[dict]) -> dict:
+        """The cap is reached: no model call; the alert goes to a person with the rules applied in code."""
+        cid = candidate["candidate_id"]
+        camera = tools.site.camera(candidate["camera_id"])
+        why = (f"agent budget for this run reached ({self.spent_usd:.4f} of {self.budget_usd:.2f} USD); "
+               "no model was called")
+        final, overrides = apply_rules(candidate, None, why, open_alerts, list(camera.neighbors), tools.trace)
+        final = with_clip(candidate, final, tools)  # no agent, but the guard still gets the clip
+        self.budget_stops.append(cid)
+        self.stats[cid] = {"requests": 0, "tool_calls": 0, "tool_errors": 0, "second_looks": 0, "video_calls": 0,
+                           "overrides": overrides + ["budget"], "video": None, "cost_usd": 0.0, "seconds": 0.0,
+                           "provider": self.provider, "models_used": [], "budget_stop": True}
+        if self.run_dir:
+            self.run_dir.mkdir(parents=True, exist_ok=True)
+            (self.run_dir / f"{cid}.json").write_text(json.dumps(
+                {"candidate": candidate, "task": None, "output": None, "failure": why, "final": final,
+                 "overrides": self.stats[cid]["overrides"], "trace": [], "messages": [],
+                 "stats": self.stats[cid]}, indent=1, default=str))
+        return final
 
     def __call__(self, candidate: dict, tools: AgentTools, open_alerts: list[dict]) -> dict:
+        if self.budget_usd is not None and self.spent_usd >= self.budget_usd:
+            return self._budget_stop(candidate, tools, open_alerts)
         t0 = time.perf_counter()
         cid = candidate["candidate_id"]
         checker = self.checker_factory(candidate["kind"], f"triage:{cid}")
@@ -518,10 +571,13 @@ class AgentTriage:
         in_tok = sum(m.usage.input_tokens or 0 for m in responses)
         out_tok = sum(m.usage.output_tokens or 0 for m in responses)
         seconds = time.perf_counter() - t0
-        row = log_call(provider="anthropic", model=self.model_id, input_tokens=in_tok, output_tokens=out_tok,
+        row = log_call(provider=providers.log_name(self.provider), model=self.model_id,
+                       input_tokens=in_tok, output_tokens=out_tok,
                        seconds=seconds, tag=f"triage:{cid}:agent", extra={"requests": len(responses)})
 
         final, overrides = apply_rules(candidate, out, failure, open_alerts, list(camera.neighbors), tools.trace)
+        if failure or out is None:  # the agent did not finish: the guard still gets the clip
+            final = with_clip(candidate, final, tools)
         self.stats[cid] = {
             "requests": len(responses),
             "tool_calls": len(tools.trace),
@@ -532,6 +588,9 @@ class AgentTriage:
             "video": first_video_answer(tools.trace, candidate["camera_id"], candidate["kind"]),
             "cost_usd": round((row["cost_usd"] or 0.0) + getattr(checker, "cost_usd", 0.0), 6),
             "seconds": round(seconds, 2),
+            "provider": self.provider,
+            # the models actually called for this alert: the brain if it answered, then each frame check
+            "models_used": ([self.model_id] if responses else []) + list(getattr(checker, "models_used", [])),
         }
         if self.run_dir:
             self.run_dir.mkdir(parents=True, exist_ok=True)

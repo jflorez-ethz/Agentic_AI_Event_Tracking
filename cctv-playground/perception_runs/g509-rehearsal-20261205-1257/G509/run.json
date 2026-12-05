@@ -1,0 +1,44 @@
+{
+ "written": "2026-12-05T12:59:03",
+ "run": "g509-rehearsal-20261205-1257",
+ "camera": "G509",
+ "video": "../../data/meva/videos/2018-03-11.16-10-00.16-15-00.bus.G509.r13.avi",
+ "video_sha256": "2e68612963712c2f39e25a72e6b633f5e926005a84123ac71d46563a44e897c9",
+ "origin": "2018-03-11T16:10:00",
+ "clock_start_s": 58200,
+ "zone": "G509.json",
+ "zone_sha256": "5a4eb0d004a5966b37854247e3193706986f9a0455872bf9bc15fb6c0d567642",
+ "perception": {
+  "commit": "3707b8e01ddbe6f2c4a673a79f99a2c089c7adc3",
+  "tag": "v1-integration",
+  "same_as_tag": true,
+  "clean": true,
+  "frozen": true
+ },
+ "detector": "rfdetr_nano_384",
+ "model": "gemini-3.6-flash",
+ "thinking": "LOW",
+ "question_version": "v3",
+ "r1_confirm": false,
+ "windows": 30,
+ "calls": 5,
+ "attempts": 5,
+ "asked_now": 5,
+ "refused_by_ceiling": 0,
+ "cost_usd": 0.008842,
+ "not_judged": 0,
+ "invalid_answers": 0,
+ "degraded_s": 0.0,
+ "latency_s": {
+  "median": 2.66,
+  "max": 3.89
+ },
+ "incidents": {
+  "intrusion": 1
+ },
+ "board_root": ".",
+ "machine": {
+  "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "python": "3.12.11"
+ }
+}

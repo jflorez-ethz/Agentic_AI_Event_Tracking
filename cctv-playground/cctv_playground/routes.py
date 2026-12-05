@@ -9,6 +9,11 @@
 
 Any failure of the triage keeps the alert with the guard. The oracle path does not come through here.
 
+Evidence clip (5 December 2026): when the triage could not finish (it raised here, or, inside
+agentlab.triage_agent, the model failed or the run's agent budget was reached) and left no clip, the alert gets
+the clip the stand-in triage cuts: from 20 s before first seen to detection. It is cut by the recorder directly,
+so the agent's trace is unchanged. A triage that finishes keeps its own evidence, as before.
+
 Site rules (design 2026-12-04-site-rules, section 4) are asked here, once per candidate, after linking and
 before the agent, and only when a rules object is given (`rules=`, from --site-rules). Without one, nothing
 below touches a rule and every alert is written as before.
@@ -24,7 +29,7 @@ from __future__ import annotations
 
 import copy
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Callable
 
@@ -37,6 +42,26 @@ UNKNOWN_FLOOR = "high"  # a perception class the playground does not know is sti
 RANK = {"low": 0, "medium": 1, "high": 2}
 SHOWN_FIRST_NOTE = " [Rule: shown-first alerts stay with the guard; the agent adds context only.]"
 CONTEXT_TOOLS = ("access_log", "roster", "procedures", "ask_video", "second_look")
+FALLBACK_CLIP_BEFORE_S = 20  # as the stand-in triage (triage_stub.triage)
+FALLBACK_CLIP_MAX_S = 600    # the recorder's limit
+
+
+def fallback_clip(item: dict, tools) -> list[str]:
+    """The clip for an alert the triage left without one, or [] when it cannot be cut. Never raises."""
+    try:
+        end = datetime.fromisoformat(item["detected_at"])
+        start = datetime.fromisoformat(item["first_seen"]) - timedelta(seconds=FALLBACK_CLIP_BEFORE_S)
+        start = max(start, end - timedelta(seconds=FALLBACK_CLIP_MAX_S))
+        return [str(tools.recorder.cut_clip(item["camera_id"], start, end))]
+    except Exception:  # noqa: BLE001 - a missing clip must not stop the alert
+        return []
+
+
+def with_clip(item: dict, verdict: dict, tools) -> dict:
+    """The verdict, with the fallback clip when it holds no evidence."""
+    if verdict.get("evidence"):
+        return verdict
+    return {**verdict, "evidence": fallback_clip(item, tools)}
 
 
 def _floor(kind: str) -> str:
@@ -260,6 +285,11 @@ def handle(item: dict, store: AlertStore, triage_fn: Callable, make_tools: Calla
         except Exception as err:  # noqa: BLE001 - the alert is already with the guard and stays there
             fields = {"state": "agent failed", "reason": f"{_failure(err)} The alert stays with the guard.",
                       "trace": tools.trace}
+            if not alert["evidence"]:
+                clip = with_clip(item, {"evidence": []}, tools)
+                if keep and clip["evidence"]:
+                    clip = keep(item["candidate_id"], clip)
+                fields["evidence"] = clip["evidence"]
         store.update(alert["id"], "agent", fields, now())
         return {"action": "shown_first", "alert_id": alert["id"]}
 
@@ -270,6 +300,12 @@ def handle(item: dict, store: AlertStore, triage_fn: Callable, make_tools: Calla
     except Exception as err:  # noqa: BLE001 - any failure sends the alert to a person
         verdict = {"verdict": "escalate", "priority": "medium", "reason": f"{_failure(err)} Passed to a person.",
                    "evidence": [], "linked_to": None}
+        verdict = with_clip(item, verdict, tools)
+        if keep and verdict["evidence"]:
+            try:
+                verdict = keep(item["candidate_id"], verdict)
+            except Exception:  # noqa: BLE001 - the alert goes to a person even without its clip copy
+                pass
     record = {**verdict, "state": "checked", "route": "agent_first", "title": title([item["kind"]]), **extra}
     if ruled is not None:
         record = ruled.after(item, record, tools.trace)
