@@ -1,0 +1,398 @@
+# Guard screen: implementation plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: use superpowers:subagent-driven-development to build this plan step by step. Steps use checkbox (`- [ ]`) syntax for tracking. In this build the implementer of a step does not commit: the main session reviews the diff and makes the one commit of the step.
+
+**Goal:** A screen for a control-room guard that replays one recorded run on a clock, lets a person acknowledge and close alerts, and lets a person write, test and switch on site rules.
+
+**Architecture:** A small Python server (FastAPI, bound to `127.0.0.1`) reads the recorded run files, builds one "run model" per session and calls the existing modules as they are. A React front end draws the screen from one pure function, `stateAt(model, events, t)`. Guard actions are appended to a session log; decisions are written to a working copy of the run folder, never to the recorded run.
+
+**Tech stack:** Python 3.15 with FastAPI and uvicorn; Node 26 with Vite, React, TypeScript, Vitest, Playwright, `@axe-core/playwright`, `@fontsource/barlow`, `@fontsource/barlow-semi-condensed`.
+
+**Spec:** `screen/design/guard-screen-build-brief.md` (the brief) and `screen/design/build-notes.md` (the notes; where the two differ, the notes win). The artboards in `screen/design/artboards/` are the reference for markup, words and layout.
+
+## Global constraints
+
+- Branch `guard-screen` from `agent-integration` at `fcad25a`. No push.
+- All new code is in `cctv-playground/screen/`. Outside it, only these may change: a section added to `README.md`, lines added to `.gitignore`, a new `requirements-screen.txt`, files under `docs/`.
+- No existing Python module, test or prompt changes. `.venv/bin/python -m pytest tests -q` gives **723 passed** at every commit.
+- No paid model call. Tests never call a model: a test module that can reach an agent sets `pydantic_ai.models.ALLOW_MODEL_REQUESTS = False`. Never read or print `.env`.
+- Never commit videos, frames, keys, `runs/`, `site_real/`, `never_seen/` or `node_modules`. `../../perception-prototype` is read-only. Nothing is written outside `cctv-playground/`.
+- One commit per step of section 9 of the brief, named `screen step N: <what>`. No AI credit and no co-author line.
+- No team member's name in any file: write Member 1 to Member 5.
+- Plain English in everything a person reads: short sentences, no jargon.
+- The server binds to `127.0.0.1` only and never sends the key or an absolute path to the browser.
+- The built screen matches the artboards: same words, same order, same tokens. Every colour is a token of `guard-screen.css`. No number or sentence about an alert is typed into the front end: each comes from a run file through the rules of section 6 of the brief.
+- Tests use the sample under `screen/sample/` only, never `runs/`, `site_real/` or `never_seen/`.
+- The fast test set runs after every step. The full no-overlap matrix runs at the end of steps 3, 10 and 13. Both fail on a fault.
+
+## Review focus
+
+Inputs the brief implies and no listed check exercises. Each has a test in the step named.
+
+1. A follow-up alert arrives after its card was closed (A-004 after the guard confirmed A-001). The card must come back into the queue; nothing may arrive unseen. Test in step 2 (`stateAt`), and in step 6 (the second close decides only the new alert).
+2. The browser sends an action with a replay time behind the front, or a rule change while looking back. The server refuses it and adds no line. Test in step 5 and step 7.
+3. A run folder or a media file is missing on a fresh clone. Every view still loads from the sample, and images show labelled placeholders. Test in step 1 (settings fall back) and step 4 (media).
+4. A camera sentence still holds a code such as `t3` or `Z1` after cleaning. No sentence is shown. Test in step 2 (the cleaner, on every real sentence of both runs).
+5. A request names a card, a rule, a run or a camera that does not exist, or a path with `..`. The server answers with a plain error and reads no file outside the run. Test in step 4 (media) and step 5 (events).
+
+## File structure
+
+```
+screen/
+  __init__.py
+  settings.yaml                 runs, footage sources, targets, port
+  design/                       the hand-off folder, as received
+  sample/<run id>/run/          text files of the run (no evidence/), paths cut to file names
+  sample/<run id>/index.json    the site index without labels
+  sample/assistant-example.json the recorded conversation, turns only
+  tools/make_sample.py          rebuilds the sample from the live folders
+  server/
+    __main__.py                 python -m screen.server
+    app.py                      create_app(settings, ...): every route
+    config.py                   settings file, live folder or sample
+    runfiles.py                 one recorded run and its site, read once
+    cleaner.py                  camera sentences
+    checks.py                   the three check cells and "What was checked"
+    rules.py                    working copy, rules over time, rules on arrival, tester as JSON
+    model.py                    the run model sent to the browser
+    session.py                  session folder, session.jsonl, the front
+    actions.py                  the mapping of section 5.4
+    report.py, assistant.py     the two paid paths, each behind confirm_paid
+    media.py, status.py         images with their fail-safe; camera status
+  tests/                        pytest: test_screen_*.py, conftest.py, fixtures/
+  web/
+    package.json, vite.config.ts, playwright.config.ts, index.html
+    src/main.tsx, App.tsx, api.ts
+    src/styles/guard-screen.css (copy of the design file), app.css (additions, tokens only)
+    src/state/types.ts, time.ts, stateAt.ts, panel.ts, words.ts, fixtures/*.json, *.test.ts
+    src/replay/useReplay.ts
+    src/frame/ (Header, Bands, ReplayBar, Tape, Lanes)
+    src/inbox/ (Queue, Strip, Panel and its sections, CloseForm, Report)
+    src/log/ShiftLog.tsx
+    src/rules/ (RulesList, RuleOpen, RuleForm, NewRule, Wishes, Assistant)
+    src/ui/ (Icon, Dialog, Menu)
+    tests/ (Playwright: overlap.ts, states.ts, no-overlap.spec.ts, a11y.spec.ts, flows.spec.ts, offline.spec.ts)
+```
+
+## Contracts shared by all steps
+
+### Times
+
+- In the run model every time is a whole number of seconds since the run start (`run.start`, ISO). A time with a fraction is cut down to the second, except the time the agent's context reaches a shown-first alert, which is rounded up (see Decisions).
+- In `session.jsonl` and in the API, `replay_time` and `front` are ISO site times to the second, for example `2018-03-11T13:59:55`.
+- `src/state/time.ts`: `clock(model, s) -> "13:59:55"`, `toS(model, iso) -> number`, `toIso(model, s) -> string`, `span(s) -> "3 min 10 s" | "9 min" | "2 s"`, `spanTenths(17.34) -> "17.3 s"` (one decimal, `.0` dropped).
+
+### The run model (`GET /api/session` → `model`)
+
+```ts
+type Mark = "found" | "nothing" | "not_checked" | "none";      // tick, cross, ring, dash
+type Standing = "high" | "medium" | "low" | "explained" | "not_confirmed";
+interface Check { label: string; mark: Mark; word: string; note: string }
+interface Alert {
+  id: string; follow_up: boolean; kind: string; title: string; hint: boolean;
+  first_seen: number; detected_at: number;
+  person_check: "confirmed" | "not_confirmed" | "unverified" | null;
+  sentence: string | null;                 // cleaned; null when a code is left
+  path: "shown" | "agent" | "hint" | "rule"; // shown at once; checked by the agent first; object hint; explained by a rule
+  standing: Standing; resolved_at: number;   // what it becomes, and when
+  agent: { s: number; tools: string[]; failed: boolean; context_at: number | null } | null;
+  rule: { id: string; name: string; words: string; cited: string; reads: string } | null;
+  marks: { always_alert: { id: string; name: string } | null;
+           priority: { id: string; from: string; to: string } | null;
+           instruction: { id: string; text: string } | null;
+           look: { id: string; name: string } | null };
+  checks: Check[];                          // Roster, Badge log, Video, in this order
+  extra_checks: Check[];                    // a rule's own row, for example Time
+  checked_intro: string | null;
+  video: { tool: "ask_video" | "second_look"; from: number | null; to: number | null; text: string } | null;
+}
+interface Card {
+  id: string; camera: string; area: string; group: "risk" | "zone" | "object";
+  appears_at: number; target_s: number | null;
+  procedure: { lead: string; text: string };
+  alerts: Alert[];                           // the card's own alert, then its follow-ups
+  attached: { at: number; sentence: string | null }[];
+  updates: { at: number; sentence: string | null }[];
+  media: { still: { at: number; ok: boolean; reason: string | null };
+           clip: { from: number; to: number | null; ok: boolean; reason: string | null };
+           credit: string | null };
+}
+interface Camera { id: string; area: string; doors: string[]; neighbors: string[];
+                   degraded: [number, number][]; not_judged: [number, number][] }
+interface RunModel {
+  run: { id: string; name: string; line: string; start: string; duration_s: number;
+         site_records: boolean; rules_on: boolean };
+  targets_s: Record<string, number>; nearby_window_s: number;
+  cameras: Camera[]; cards: Card[];
+}
+```
+
+### Session events (one JSON line each in `session.jsonl`)
+
+Every line: `type`, `replay_time`, `wall_time`, `by`. Then:
+
+| type | fields |
+|---|---|
+| `session_start` | `run`, `rules: [{id, name, rule}]` (the active rules, each whole) |
+| `displayed` | `card` |
+| `opened`, `acknowledged` | `card` |
+| `closed` | `card`, `alerts`, `what` (`real`, `false_alarm`, `confirm`), `reason`, `note`, `decisions: [{alert, decision, audit_ts}]` |
+| `reopened` | `card`, `alerts`, `reason`, `decisions` |
+| `rule_created`, `rule_edited`, `rule_switched_on` | `rule_id`, `name`, `rule` (whole), `from_alert` when it has one |
+| `rule_switched_off`, `rule_dropped` | `rule_id`, `name` |
+| `rules_reset` | `rules: [{id, name, rule}]` |
+| `report_drafted` | `card`, `flags` |
+| `on_shift_changed` | `name`, `was` |
+
+The rules active at a replay time T are read from these lines alone: `session_start` and `rules_reset` set the list; `rule_switched_on` adds or replaces one; `rule_edited` replaces one that is active; `rule_switched_off` and `rule_dropped` remove one. A change at T applies to alerts whose camera time is after T.
+
+### API
+
+Bodies and answers are JSON. An error is `{"error": "<plain words>"}` with a 4xx or 5xx code. `run` is a run id of the settings file.
+
+| Call | Body or query | Answer |
+|---|---|---|
+| `GET /api/health` | | `{"ok": true}` |
+| `GET /api/settings` | | `{runs: [{id, name, line, cameras, cards, minutes, rules_on, default}], sources, start_command}` |
+| `GET /api/session` | `run` | `{run, started, on_shift, front, events, model}` |
+| `POST /api/session/start` | `{run, name}` | the session |
+| `POST /api/session/reset` | `{run}` | the session, new, same name |
+| `POST /api/session/on-shift` | `{run, name, replay_time}` | `{on_shift, front, events}` (new lines only) |
+| `POST /api/session/front` | `{run, replay_time}` | `{front, events}`: writes the `displayed` lines that are due |
+| `POST /api/events` | `{run, type, card, replay_time}` (`opened`, `acknowledged`) | `{front, events}` |
+| `POST /api/cards/{id}/close` | `{run, what, reason, note, replay_time}` (`what`: `real`, `false_alarm`, `confirm`, `not_right`) | `{front, events, report}` |
+| `GET /api/cards/{id}/report-facts` | `run` | the facts laid out as the report template |
+| `POST /api/cards/{id}/report-draft` | `{run, confirm_paid}` | the draft and the checker's flags |
+| `GET /api/rules` | `run` | `{rules_on, why_off, rules: [{rule, plain, test}], wishes, before, after, alerts, names}` |
+| `POST /api/rules/check` | `{run, rule}` | `{ok, problems, rule, plain}` |
+| `POST /api/rules/test` | `{run, rule}` or `{run, only}` | the tester's report |
+| `POST /api/rules/save` | `{run, rule, replay_time, from_alert}` | the rules, and the new events |
+| `DELETE /api/rules/{id}` | `run`, `replay_time` | the rules, and the new events |
+| `POST /api/rules/reset` | `{run, replay_time}` | the rules, and the new events |
+| `POST /api/rules/wish` | `{run, text, needs}` | the rules |
+| `POST /api/assistant/turn` | `{run, text, confirm_paid}` | `{reply, proposals, wishes, cost_usd}` |
+| `GET /api/assistant/example` | | `{started, model, turns, requests, cost_usd}` |
+| `GET /api/media/{camera}` | `run`, `card`, `kind` (`still`, `clip`) | the file, or 404 with `{reason}` |
+
+### Addresses and test aids in the front end
+
+- Views by hash: `#/inbox`, `#/log`, `#/rules`, `#/rules/R-001`, `#/rules/R-001/edit`, `#/rules/new/1` to `/4`, `#/rules/wishes`.
+- Query aids, used by the Playwright tests and for demos: `run=<id>`, `t=13:59:55` (moves the front there and pauses), `look=13:53:20`, `open=A-009`, `theme=dark`, `bar=open`.
+- Remembered in the browser: `gs.theme`, `gs.images`, `gs.sound`, `gs.bar`.
+
+---
+
+## Step 1: Scaffold
+
+**Files:** create `screen/__init__.py`, `screen/settings.yaml`, `screen/tools/make_sample.py`, `screen/sample/**`, `screen/server/{__init__,__main__,app,config}.py`, `screen/tests/{__init__,conftest,test_screen_config,test_screen_sample,test_screen_health}.py`, `screen/web/**` (scaffold), `requirements-screen.txt`; add lines to `.gitignore`.
+
+**Interfaces produced:**
+
+- `config.load_settings(path=None, root=None) -> Settings`. `Settings.runs: list[RunConfig]`, `Settings.sources`, `Settings.targets_s`, `Settings.nearby_window_s`, `Settings.port`, `Settings.data_dir` (default `runs/screen`), `Settings.root`. `RunConfig`: `id`, `name`, `folder`, `index`, `site_records`, `rules`, `perception`, `site_profile`, `default`, `from_sample` (true when the live folder is missing and the sample is used), `camera_source: dict[camera id -> source name]`.
+- `app.create_app(settings: Settings, *, report_writer=None, assistant_factory=None) -> FastAPI`. It serves `screen/web/dist` when the folder exists.
+- `python -m screen.server [--settings FILE] [--port N] [--data-dir DIR]`: binds `127.0.0.1`, uses the port of the settings file or the next free one, prints the address.
+- `screen/settings.yaml` as in section 5.1 of the brief, with the three sources and the credit lines of the notes (`meva`, `caucafall`, `aboda`), `cameras:` under each source, `port: 8787`, and per run `site_profile` (demo run: `site_profile.real.yaml`).
+- The sample: `python screen/tools/make_sample.py` copies `alerts.jsonl`, `updates.jsonl`, `audit.jsonl`, `run_log.jsonl` and the `<candidate>.json` files of each run, cuts every absolute path to its file name, writes the index without `labels` (never-seen index: `file` cut to its name), and writes `assistant-example.json` from `runs/rules/20261204-185059/conversation.json` with `started`, `model`, `turns` (person, assistant), `requests`, `cost_usd` only.
+- Front end: Vite, React and TypeScript in `screen/web`; fonts from `@fontsource` at weights 400, 500, 600, 700; `src/styles/guard-screen.css` copied from `screen/design/guard-screen.css`; the header and the replay bar as a shell with the markup of `Inbox-Light.html`; Light and Dark work and are remembered.
+- `screen/web/tests/overlap.ts`: `checkOverlap(page) -> {overlaps, clipped, off, ellipsis, pageScrollX}`, the logic of `screen/design/checks/no_overlap_check.py` unchanged. `states.ts`: the list of screens and states, each `{name, path, setup?}`; later steps add to it. `no-overlap.spec.ts` runs every state at the widths, heights and themes of the environment (`WIDTHS`, `HEIGHTS`, `THEMES`; default 360, 768, 1280, 1920 at 1080, light) and fails on any overlap, cut text, text past the right edge or sideways scroll, and on an ellipsis outside `.fact.two`.
+- npm scripts: `test` (Vitest), `test:browser` (Playwright fast set), `test:overlap:full` (18 widths, heights 1080 and 800, both themes), `build`.
+- Playwright starts the server itself with `screen/tests/fixtures/settings.test.yaml` (sample only) and a data folder under `screen/web/test-results/`.
+
+- [ ] **1.1 Tests first (pytest):** `test_screen_config.py`: the settings file loads; a missing live folder falls back to the sample and sets `from_sample`; every camera of both sample indexes has a source; a source with `used: false` is reported for its cameras. `test_screen_sample.py`: no file under `screen/sample/` holds an absolute path (`/Users/`, `/var/`, `/private/`, `/home/`, a drive letter), image data (`data:image`, a base64 run of 200 characters or more), or a key (`sk-ant`, `API_KEY`), and none is larger than 100 kB except the run text files listed. `test_screen_health.py`: `GET /api/health` is `{"ok": true}`; `GET /api/settings` holds no absolute path and no key; the server module refuses a host other than `127.0.0.1`.
+- [ ] **1.2** Run them, see them fail, then build the server part until they pass.
+- [ ] **1.3 Tests first (browser):** `no-overlap.spec.ts` with the state `shell`; `a11y.spec.ts`: axe finds no violation on the shell in both themes; `offline.spec.ts`: with every request to another host blocked and counted, the shell loads and the count is zero.
+- [ ] **1.4** Build the front-end shell until they pass. `npm run build` works.
+- [ ] **1.5** Verify: `.venv/bin/python -m pytest tests -q` (723 passed), `.venv/bin/python -m pytest screen/tests -q`, `npm test`, `npm run test:browser`.
+
+## Step 2: The run model and `stateAt`
+
+**Files:** create `screen/server/{runfiles,cleaner,checks,rules,model}.py`, route `GET /api/session` in `app.py`, `screen/tests/test_screen_{cleaner,checks,model,rules_arrival,fixtures}.py`, `screen/tools/make_fixtures.py`, `screen/web/src/state/{types,time,stateAt,panel,words}.ts`, their tests, `screen/web/src/state/fixtures/*.json`.
+
+**Interfaces produced:**
+
+- `cleaner.clean_sentence(text) -> str | None`.
+- `rules.RuleBook(run, events)`: `active_at(t_iso) -> list[rule]`; `decide(candidate) -> dict` (the answer of `SiteRules.decide` for the rules active at the candidate's `detected_at`); `starter_events(run) -> list[event]` (a `session_start` with the working copy's active rules, used before a session exists).
+- `model.build_model(run: RunFiles, events: list[dict], settings) -> dict`, the run model above.
+- `stateAt(model, events, t, open?) -> ScreenState` and `panelAt(model, events, t, cardId) -> PanelState` in TypeScript, pure. `ScreenState`: `count`, `summary`, `groups` (first bay), `acknowledged` (second bay), `closed`, `marks`, `lanes`, `newHigh`, `cameraNotes`, `nextAt`, `previousAt`, `cards` (by id: standing, since, waiting, overdue, bay), `panel`.
+- Fixtures written by `make_fixtures.py` from the sample: `base-starter.json`, `base-r004-start.json`, `base-r004-midrun.json` (R-004 switched on at 13:53:00), `base-r001-off.json`, `never-seen.json`. `test_screen_fixtures.py` fails when a committed fixture differs from what the server builds.
+
+**Rules built here** (section 6 of the brief; the choices are under Decisions):
+
+- When a card is on screen, by path: `shown` at `detected_at`, high at once; `agent` at `detected_at` as "Being checked" until `resolved_at`; `rule` at `detected_at`, explained at once; `hint` at `resolved_at`.
+- A card's standing is the highest of its open, resolved alerts (high, medium, low, then explained and not confirmed). Its waiting time counts from the moment it reached that standing.
+- A card is closed when every alert that has arrived is in a `closed` line. A later follow-up opens it again.
+- Overdue: a sent alert, not acknowledged, waiting longer than its target.
+- Order: the groups of the brief; inside a group longest waiting first, "Being checked" last; an object strip hangs under an earlier open object strip of the same camera in the same bay.
+- The second line of a strip holds at most two parts, in this order: "Again on this camera, … later.", the source of an explanation, the count line, the camera's sentence.
+
+- [ ] **2.1 Tests first (pytest):** the cleaner on every sentence of both sample runs (none keeps a code; the listed examples of the brief give the listed results); the check cells of A-001, A-002, A-003, A-007, A-009 of the base run and A-002, A-011 of the never-seen run, as on the artboards; the model's times for the four moments (A-002 `detected_at` 13:51:23 and `resolved_at` 13:51:40; A-001 explained by R-001 at 13:50:11, and at 13:50:16 by the agent with R-001 off; A-011 of the never-seen run not confirmed at 12:01:54); rules on arrival (R-004 from the start explains A-003 and A-007; switched on at 13:53:00 it explains A-007 only; `always_alert` wins; a priority rule never goes below the floor; an instruction is carried; R-003 is noted and changes nothing); the number of cards is the same under any rule set.
+- [ ] **2.2** Build the server part until they pass. Write the fixtures.
+- [ ] **2.3 Tests first (Vitest):** the four moments of section 6 of the brief, with the exact strips, waiting times, "Overdue" and summary lines; the edges of section 11 (a card at its first second, "Being checked" to High, a target at 59 s, 60 s and 61 s, looking back before and after an acknowledge, a rule switched on mid-run); a follow-up after a close (Review focus 1); "Not right" moves a card to its kind's group at its kind's priority and starts its waiting time; the lifeline and the log of A-002 hold pre-alert, label, alert, follow-up, update, opened, acknowledged and closed as separate entries with their own times.
+- [ ] **2.4** Build `stateAt` and `panelAt` until they pass.
+- [ ] **2.5** Verify as in 1.5.
+
+## Step 3: Inbox
+
+**Files:** create `screen/web/src/replay/useReplay.ts`, `src/inbox/{Inbox,Queue,Strip}.tsx`, `src/frame/{Header,ReplayBar,Tape}.tsx` (from the shell), `src/ui/Icon.tsx`; extend `tests/states.ts`, `tests/flows.spec.ts`.
+
+**Consumes:** `GET /api/session`, `stateAt`, `time.ts`.
+
+**Produces:** `useReplay(model) -> {front, view, playing, speed, play, pause, setSpeed, nextAlert, jumpTo}` (seconds); the Inbox view with the markup of `Inbox-Light.html` (bays, group heads, column heads, strips, legend, the empty states of `Quiet.html`), the header clock, the count in the navigation, Pause and Play, the speed button (1, 4, 16 times), Next alert, and the folded tape with its marks, the done line, the now line and the axis labels. The query aids `t`, `open`, `theme`, `bar` work.
+
+- [ ] **3.1 Tests first (browser):** at `?t=13:59:55` the first bay lists A-008, A-010, A-002, A-003, A-007, A-009, A-001 in this order with the words of `Inbox-Light.html` (waiting times, "Overdue", the three cells, the summary line "5 high, 1 medium, 1 explained by records", the count 7 in the navigation); at `?t=13:50:05` the words of `Quiet.html`; Play advances the clock, Pause stops it, the speed button cycles 1, 4, 16; Next alert moves the clock to the next card's first appearance; on the never-seen run at `?t=12:03:30` there are 17 strips and three hang under an earlier strip.
+- [ ] **3.2** Add the states `inbox-1359`, `inbox-quiet`, `inbox-1351-being-checked`, `inbox-never-seen-1203`, `inbox-long-content` (the longest title and sentence of both runs, 30 strips, by answering `GET /api/session` in the test) to `states.ts`.
+- [ ] **3.3** Build until the tests pass. Verify as in 1.5, then run `npm run test:overlap:full`.
+
+## Step 4: The alert panel and images
+
+**Files:** create `screen/server/media.py`, route `GET /api/media/{camera}`, `screen/tests/test_screen_media.py`, `src/inbox/Panel.tsx` and its sections (`Lifeline`, `YourPart`, `Checked`, `Nearby`, `Figures`, `AlertLog`, `RuleBox`, `SuggestRule`); extend `states.ts`, `flows.spec.ts`, `a11y.spec.ts`.
+
+**Consumes:** `panelAt`, the card's `media`.
+
+**Produces:** the panel of `Inbox-Light.html`, `Alert-Fall.html`, `Alert-FollowUps.html`, `Alert-Explained-Rule.html`, `Alert-Explained-Agent.html` for the four kinds (fall or fight, closed zone, object, explained), with the closed-zone lifeline wording of section 6 of the brief; the open strip is `aria-current` and joined to the panel by the 3 px edge; the buttons of "Your part" are drawn and do nothing yet; images with the credit line, and the four image states of `Guard-States.html`.
+
+`media.find(run, card_id, kind) -> Path | reason`: the still is the alert's `perception.image` under the repo root; the clip is the card's evidence clip under the live run folder, else the camera's file of the live index. Reasons: `source_off` (the source has `used: false` or `show_images: false`), `missing` (no file on this machine), `hidden` (the request says `images=off`). A file is served only when its resolved path is inside the repo root.
+
+- [ ] **4.1 Tests first (pytest):** with the sample only, every card's still and clip answer `missing` and the model says so; a source with `show_images: false` answers `source_off`; an unknown camera, card or run answers 404 with a plain error; a card whose stored path holds `..` is refused; a file placed in a temp run folder is served.
+- [ ] **4.2 Tests first (browser):** opening A-009, A-010, A-002 and A-001 shows the title, tag, pills, lifeline, procedure line, "What was checked" rows, Nearby lines and log entries of the matching artboard; the Images switch shows "Camera images are hidden. Switch Images on in the header to see them."; with no file the placeholder reads "No image. The video file of this camera is not on this machine. Everything else on the card is from the run files."
+- [ ] **4.3** Add the states `alert-object`, `alert-fall`, `alert-followups`, `alert-explained-rule`, `alert-explained-agent`, `alert-images-off`, `alert-none-open` to `states.ts`. Build. Verify as in 1.5.
+
+## Step 5: The session
+
+**Files:** create `screen/server/session.py`, routes `POST /api/session/start`, `/on-shift`, `/front`, `POST /api/events`, `screen/tests/test_screen_session.py`, `src/ui/Dialog.tsx`, `src/frame/NamePrompt.tsx`; change `useReplay.ts`, `YourPart.tsx`, `Queue.tsx`.
+
+**Produces:**
+
+- `session.Session(settings, run)`: `folder` (`<data_dir>/sessions/<run id>/`), `copy` (`folder/run`, a full copy of the run folder), `started`, `on_shift`, `front`, `events()`, `start(name)`, `advance(replay_time)`, `append(type, replay_time, **fields)`, `set_name(name, replay_time)`.
+- `advance(T)`: for every card whose `appears_at` is after the old front and at or before T, in time order, one `displayed` line at the card's own time, once per card; then the front is T. The front never goes back.
+- `append` refuses a `replay_time` before the front with a 409 and the words "This is before the front (HH:MM:SS). Nothing was logged."; it first advances to `replay_time`.
+- "Who is on shift?" (`Guard-States.html`) when the session is not started; "Start the shift" starts it and the replay. The name in the header changes the name.
+- Opening a card writes `opened`. Acknowledge (button and key A) writes `acknowledged` with the name; the card moves to "Acknowledged, not closed" with the strip of `Alert-Close.html`.
+
+- [ ] **5.1 Tests first (pytest):** starting a session copies the run folder and writes `session_start` with the active rules and the name; playing to the end writes one `displayed` line per card, at `detected_at` for a fall, a fight and a closed-zone alert and at `guard_visible` for an object hint, in both runs, whatever `perception.verification` is (acceptance 1); `session.jsonl` only grows and is in replay-time order; an event before the front is refused and adds no line; `opened` is written once per opening; an unknown card or type is a plain error; the recorded run folder has the same hashes before and after (acceptance 10).
+- [ ] **5.2 Tests first (browser):** the name prompt takes the focus and gives it back; after Acknowledge the card is in the second bay and the first bay's count is one less; the key A does nothing while a field has the focus; a keyboard-only pass opens a card and acknowledges it.
+- [ ] **5.3** Add the states `name-prompt`, `alert-acknowledged`, `strip-agent-adding-context`, `strip-agent-did-not-answer`. Build. Verify as in 1.5.
+
+## Step 6: Close, the mapping of 5.4, the report
+
+**Files:** create `screen/server/{actions,report}.py`, routes `POST /api/cards/{id}/close`, `GET .../report-facts`, `POST .../report-draft`, `screen/tests/test_screen_{actions,report}.py`, `src/inbox/{CloseForm,Report}.tsx`; change `session.py` (`advance` writes the rule's update row), `YourPart.tsx`.
+
+**Produces:**
+
+- `actions.close_card(session, model, card_id, what, reason, note, replay_time) -> list[event]`. For every alert of the card that has arrived, is resolved and has no decision in the copy, in order, `review.decide(copy, alert_id, decision, reason, reviewer)` with the decision that the stored verdict allows:
+
+  | `what` | stored verdict `escalate` | stored verdict `dismiss` |
+  |---|---|---|
+  | `real` | `approve` | `reopen` |
+  | `false_alarm` | `dismiss` | `confirm` |
+  | `confirm` (reason "Explanation confirmed") | `dismiss` | `confirm` |
+  | `not_right` | none | `reopen` |
+
+  It writes one `closed` line (or `reopened` for `not_right`) with each decision and the `ts` of its audit entry. An alert that already has a decision is listed with `decision: null`. A close needs a name, a reason, and a note when the reason is "Other, see the note". It is refused while an alert of the card is still being checked.
+- `session.advance` also writes, for each alert that a rule explains and that arrives, one row with `AlertStore(copy).update(alert_id, "agent", fields, site_time)`: `verdict: dismiss`, `priority: low`, `state: explained`, `explained_by: rule`, `rule_id`, `rule_name`, `rule_words`, `rule_evidence`, `reason`, and `by_screen: true`. Once per alert.
+- `report.facts(session, card_id) -> dict` from `report_writer.collect_facts`, laid out as `context/report_template.md`. `report.draft(session, card_id, writer) -> dict`: calls `report_writer.write_report(copy, alert_id, writer=..., force=True)` through a writer that keeps the returned draft, stores the draft and the flags in `folder/drafts/<card>.json`, writes `report_drafted`. At a close with `what: real` the stored draft is rendered again with `render_markdown` and kept in `folder/reports/<card>.md`; no second call. The route refuses without `confirm_paid: true`.
+- The close form, the reason lists, "Close A-008 with the same reason", the report draft and its three states (`Alert-Close.html`, `Guard-States.html`). Keys C and N.
+
+- [ ] **6.1 Tests first (pytest), the mapping:** each row of the table against a session on the sample; A-002 closes A-002 and A-005 as one, in order; A-001 under R-001 gets its update rows on arrival and `confirm` then works; under R-004, A-003 (recorded `escalate`) can be confirmed and reopened; `decide` twice is refused and reported; `reopen` without a reason is refused; a close after "Not right" calls nothing and writes `closed`; a follow-up that arrives after a close is decided by the next close (Review focus 1); `closed` and `reopened` carry the audit `ts`; the recorded run folder is unchanged.
+- [ ] **6.2 Tests first (pytest), the report:** the facts of A-009 hold the fields of the template; a draft without `confirm_paid` is refused and calls nothing; with a fake writer (`FunctionModel`, as `tests/test_report_writer.py`) the draft is stored, `report_drafted` is written, and the close renders the report with the decision and the action; a failing writer gives a plain reason and leaves the facts.
+- [ ] **6.3 Tests first (browser):** the Close button is off without a reason; a real incident and a false alarm each close a card; "Confirm and close" and "Not right, treat as an alert" work on A-001; the draft states are drawn by answering the draft route in the test; a keyboard-only pass closes a card.
+- [ ] **6.4** Add the states `alert-close-form`, `alert-closed`, `report-false-alarm`, `report-after-draft`, `report-draft-failed`, `alert-not-right`. Build. Verify as in 1.5.
+
+## Step 7: Looking back, the front, Reset session
+
+**Files:** route `POST /api/session/reset`; change `session.py`, `useReplay.ts`, `Tape.tsx`, `ReplayBar.tsx`, `Bands.tsx`, `Panel.tsx`; extend tests.
+
+**Produces:** a click on the tape ahead of the front moves the front; a click on a mark behind the front, a drag back or "Previous alert" looks back and pauses; the band, the two flags on the tape and "Return to the front" of `Looking-Back.html`; Acknowledge, Close and the rule controls are off while looking back, with the line "Off while looking back. Return to the front to act."; nothing is posted while looking back. "Reset session" asks first (`Guard-States.html`), deletes `<data_dir>/sessions/<run id>/` and starts a new session with the same name.
+
+- [ ] **7.1 Tests first (pytest):** reset deletes the folder, makes a new copy and writes `session_start`; the front of the new session is the run start; a session of another run is untouched.
+- [ ] **7.2 Tests first (browser):** looking back at 13:53:20 with the front at 13:59:55 shows the words of `Looking-Back.html`; the number of lines of `session.jsonl` is the same before and after looking back (Review focus 2, acceptance 13); "Return to the front" gives the same queue as before; the reset dialog takes the focus and gives it back.
+- [ ] **7.3** Add the states `looking-back`, `reset-dialog`. Build. Verify as in 1.5.
+
+## Step 8: Shift log, the new-alert band, sound
+
+**Files:** create `src/log/ShiftLog.tsx`, `src/state/shiftLog.ts` and its test, `src/frame/sound.ts`; change `Bands.tsx`, `Header.tsx`.
+
+**Produces:** `shiftLog(model, events, t) -> LogRow[]` (pure): newest first, the rows of `Shift-Log.html` (alerts shown, explained, follow-ups, opened, acknowledged, closed, every rule change with the name, the session start with the active rules); filters All, Alerts, Your actions, Rule changes, Cameras. The new-alert band on every view (`role="alert"`): it lists the alerts that became High since the guard's last action; "Open A-010" opens the card; "Hide this notice" hides it until the next one; with several it reads "2 new high alerts." and names the newest; one short tone unless Sound is off.
+
+- [ ] **8.1 Tests first (Vitest):** the log of the base run at 14:02:40 has the rows of `Shift-Log.html` in the same order; each filter keeps its kinds; a rule change carries the name.
+- [ ] **8.2 Tests first (browser):** the band shows on the Inbox, the Shift log and Site rules; it does not replace the open alert; Hide hides it until the next high alert; with Sound off the band says "The sound is off."
+- [ ] **8.3** Add the states `shift-log`, `band-two-new-high-sound-off`. Build. Verify as in 1.5.
+
+## Step 9: Camera status
+
+**Files:** create `screen/server/status.py`, `screen/tests/fixtures/perception-status/<camera>/status.json`, `screen/tests/test_screen_status.py`; change `model.py`, `Bands.tsx`, `Lanes.tsx`; a run `status-fixture` in `settings.test.yaml`.
+
+**Produces:** `status.read(run) -> dict[camera -> {degraded, not_judged}]` from `<perception>/<camera>/status.json` (`degraded[].from_us`, `to_us`; `not_judged[].start_us`, `end_us`; microseconds from the camera's start), as seconds since the run start. The band of `Camera-Status.html` (`role="status"`), "Show cameras", the hatched part of the lane and the word "Degraded" or "Not judged" in the Analysis column. The fixture: CAM-06 degraded from 13:57:17, CAM-07 not judged from 13:58:58.
+
+- [ ] **9.1 Tests first (pytest):** with the fixture the model holds the two periods; with the real files of `perception_runs/dev-01` it holds none; a missing or broken `status.json` gives none and no error.
+- [ ] **9.2 Tests first (browser):** on the run `status-fixture` at 13:59:55 the band names CAM-06 and CAM-07 and the queue is the same as on the base run; on the base run there is no band (acceptance 6).
+- [ ] **9.3** Add the state `camera-status`. Build. Verify as in 1.5.
+
+## Step 10: Site rules
+
+**Files:** change `screen/server/rules.py` (working copy, plain words, tester as JSON, save, drop, reset), routes `GET /api/rules`, `POST /api/rules/{check,test,save,reset,wish}`, `DELETE /api/rules/{id}`, `screen/tests/test_screen_rules.py`; create `src/rules/{Rules,RulesList,RuleOpen,RuleForm,NewRule,Wishes}.tsx`; change `shiftLog.ts`, `SuggestRule.tsx`.
+
+**Produces:**
+
+- The working copy `<data_dir>/rules.working.yaml`, made from the starter file when missing. Every change is written with `site_rules.save_rules` on the working copy and adds one rule line to `session.jsonl` with the name on shift. `site_rules.real.yaml` is never written.
+- `rules.plain(rule) -> {does, alerts, where, only_when, look, words}` from `site_rules.describe`, one field per line of the card.
+- `rules.test(run, data, only=None) -> dict`: `rules_tester.try_rules` on `rules_tester.recorded(<recorded run>)`, as JSON.
+- A change is refused while looking back (the request's `replay_time` is before the front).
+- The views of `Rules-List.html`, `Rule-Open.html`, `Rule-Edit.html`, `NewRule-1-Describe.html` (the form; the conversation box is step 11), `NewRule-2-Draft.html`, `NewRule-3-Test.html`, `NewRule-4-SwitchOn.html`, `Rules-Wishes.html`, and the states of `Rules-States.html`. An edit of an active rule stays in the form until it is tested and switched on. "Suggest a rule" opens New rule with the alert's camera area, kinds and time filled in and saves a draft. "Reset session and replay" after a switch-on.
+- After a rule change the front end loads the session again; alerts already in the inbox do not change.
+
+- [ ] **10.1 Tests first (pytest):** the starter file on the base run explains A-001, A-004, A-006 by R-001 and saves 3 agent calls; R-002 and R-003 match nothing; the car-park rule (area Car park, Sunday 13:00 to 15:00, explain) passes the check, explains A-003 and A-007, warns "It explains 2 alerts that the recorded run sent to the guard: A-003, A-007.", and sent to the guard goes from 8 to 6; a rule that explains a fall is refused with the message of `check_rule`; save, switch on, switch off, drop and reset each write the working copy and one rule line with the name; the starter file has the same hash afterwards (acceptance 11); a rule switched on at T changes only alerts after T, and after a reset the first line lists it (acceptance 12); the number of cards on screen at a replay time is the same after any rule change (acceptance 9); a change behind the front is refused.
+- [ ] **10.2 Tests first (browser):** the list shows the three starter rules with the words of `Rules-List.html`; the four steps make R-004 from A-003 and switch it on, the tick is required when the test warned, and after "Reset session and replay" A-003 and A-007 are explained by rule R-004 (`Inbox-After-Rule.html`); switch off, drop and reset ask first where the artboard does; the shift log lists each change with the name (acceptance 19); a keyboard-only pass runs a rule test and a switch-on.
+- [ ] **10.3** Add a state for each artboard and each box of `Rules-States.html`. Build. Verify as in 1.5, then run `npm run test:overlap:full`.
+
+## Step 11: The assistant's conversation
+
+**Files:** create `screen/server/assistant.py`, routes `POST /api/assistant/turn`, `GET /api/assistant/example`, `screen/tests/test_screen_assistant.py`, `src/rules/Assistant.tsx`.
+
+**Produces:** `assistant.Desk(session, run, factory=None)`: keeps one `rules_assistant.Session` per screen session (rule file: the working copy; `say` and `ask` collect and never block); `turn(text) -> {reply, proposals: [{rule, plain, test}], wishes, cost_usd}`. A proposal is saved only by the person, through `POST /api/rules/save` as a draft; a wish through `POST /api/rules/wish`. The route refuses without `confirm_paid: true`. The conversation box, "Ask the assistant" with its cost line, the running and failed states, and the recorded example of `NewRule-1-Describe.html`.
+
+- [ ] **11.1 Tests first (pytest):** a turn without `confirm_paid` is refused and calls nothing; with a scripted `FunctionModel` (as `tests/test_rules_assistant.py`) a turn returns the reply and one proposal with its test, and writes nothing to the rule file; a failed turn gives a plain reason; the example holds the two recorded turns and calls nothing.
+- [ ] **11.2 Tests first (browser):** the example opens and closes; a turn answered in the test shows the reply and a proposal that goes to step 2 as a draft; the failed state keeps the typed text.
+- [ ] **11.3** Add the states `assistant-idle`, `assistant-running`, `assistant-failed`, `assistant-proposal`. Build. Verify as in 1.5.
+
+## Step 12: The second run
+
+**Files:** create `src/ui/Menu.tsx`; change `Header.tsx`, `App.tsx`, `Rules.tsx`; extend tests.
+
+**Produces:** the run menu of `Guard-States.html` when two runs are listed, plain text with one; each run has its own session; on a run without site records the navigation item reads "Site rules, off for this run" and the view says why (`Rules-States.html`); the header and the panel of `Second-Run.html` ("What to do.", "No roster").
+
+- [ ] **12.1 Tests first (pytest):** the two sessions have their own folders and logs; the never-seen run has `rules_on: false` and its rule routes refuse with a plain reason; with one run in the settings the answer of `GET /api/settings` lists one.
+- [ ] **12.2 Tests first (browser):** the menu opens as its own layer, switches the run and gives the focus back; at 12:03:30 the queue has the 17 strips of `Second-Run.html` with "1 high, 15 medium, 1 not confirmed by the agent"; A-011 stays in the queue until a person closes it (acceptance 3).
+- [ ] **12.3** Add the states `run-menu-open`, `second-run`, `rules-off-for-run`. Build. Verify as in 1.5.
+
+## Step 13: Dark theme, camera lanes, polish, README
+
+**Files:** create `src/frame/Lanes.tsx` (if not there); change styles and components where an artboard differs; add `README.md` section "The guard screen"; `screen/tests/test_screen_acceptance.py`.
+
+**Produces:** the unfolded bar of `Inbox-Dark.html` and `Quiet.html` (lanes per camera, bars, marks, ticks, "Previous alert", the speed group, "Fold to one line"); marks closer than 14 px fan out; the contrast check of `screen/design/checks/contrast_audit.py` as a Playwright test on every state in both themes; a pass over every artboard comparing words and order; the README section with the exact commands for a first start, a normal start, the tests and the full no-overlap run.
+
+- [ ] **13.1 Tests first:** `contrast.spec.ts`; the states `inbox-dark-lanes`, `quiet-lanes`; `test_screen_acceptance.py`: no response of any route holds the key's value or an absolute path (acceptance 18, with a made-up key in the environment); every guard view loads with all outside requests blocked (acceptance 17).
+- [ ] **13.2** Build and polish. Run everything: the 723 existing tests, `pytest screen/tests`, `npm test`, `npm run test:browser`, `npm run test:overlap:full`.
+- [ ] **13.3** Code review of the whole branch (superpowers:requesting-code-review), fixes, then the last commit.
+
+## Decisions as built
+
+Choices taken where the brief and the notes are silent, or where two sources differ. Added to as the build goes.
+
+1. **Ledger.** The step ledger is kept in the session's scratch folder, not under the repo root, because nothing may be written outside `cctv-playground/`.
+2. **Who commits.** Implementers do not commit. The main session reviews each diff and makes the one commit of the step.
+3. **`displayed` is written by the server.** The browser reports the front; the server writes one `displayed` line per card at the card's own time. So each card gets exactly one line, in order, whatever the browser sends.
+4. **The session starts with the name.** `session_start` is written when the guard presses "Start the shift", so it carries the name. A reset keeps the name.
+5. **Whole seconds.** A time with a fraction is cut down to the second (13:59:42.69 is 13:59:42), which gives the waiting times of section 6 of the brief. The time the agent's context reaches a shown-first alert is rounded up (13:59:55.82 is 13:59:56), which gives the artboards.
+6. **A follow-up after a close.** A camera alert that joins a closed card opens the card again. The next close decides only the alerts that have no decision yet.
+7. **A card's standing.** The highest standing of its open alerts. In both recorded runs every follow-up has its card's verdict, so this changes nothing there.
+8. **The second line of a strip holds two parts at most.** This matches every strip of the artboards (A-001 shows the source and the count, and no sentence).
+9. **The camera's sentence.** `perception.summary`, else `sentence`, as the brief says. The artboards show the `sentence` for A-009 of the base run; the built screen shows the summary.
+10. **"The last at".** The count line gives the time the last alert of the card got its standing.
+11. **Nearby and "Again on this camera"** use the difference of the two camera times (`detected_at`), which gives every gap on the artboards.
+12. **Checks of a card.** The strip and "What was checked" show the checks of the alert that gives the card its standing. A follow-up's own check is one entry in the log.
+13. **Words the artboards paraphrase.** Where an artboard rewrites a model's sentence (the agent's reading of a clip, a second look), the built screen shows the recorded sentence as it is.
+14. **Media reasons.** `source_off`: the source has `used: false` or `show_images: false`. `missing`: no file. `hidden`: the request says the Images switch is off.
+15. **Looking back pauses the replay.** The front stays where it is, so no alert can arrive unseen behind the band.
+16. **A new high alert** is one that became High since the guard's last logged action. "Hide this notice" is kept in the browser.
+17. **Low priority.** A priority rule may set a closed-zone alert to low. It is drawn without colour, with a hollow mark and the word "Low".

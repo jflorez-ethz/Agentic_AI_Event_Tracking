@@ -1,0 +1,163 @@
+{
+ "Inbox-Light": {
+  "title": "Inbox, light, timeline folded (the default)",
+  "width": 1920,
+  "height": 1080,
+  "fills_the_window": true,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-Inbox-Light"
+ },
+ "Inbox-Dark": {
+  "title": "Inbox, dark, camera lanes open",
+  "width": 1920,
+  "height": 1200,
+  "fills_the_window": true,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-Inbox-Dark"
+ },
+ "Alert-Fall": {
+  "title": "A fall: shown at once, the agent adds context",
+  "width": 1920,
+  "height": 1140,
+  "fills_the_window": true,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-Alert-Fall"
+ },
+ "Alert-FollowUps": {
+  "title": "One card, several camera alerts, in order",
+  "width": 1920,
+  "height": 1260,
+  "fills_the_window": true,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-Alert-FollowUps"
+ },
+ "Alert-Explained-Rule": {
+  "title": "Explained by rule R-001",
+  "width": 1920,
+  "height": 1160,
+  "fills_the_window": true,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-Alert-Explained-Rule"
+ },
+ "Alert-Explained-Agent": {
+  "title": "Explained by the agent (R-001 switched off)",
+  "width": 1920,
+  "height": 1240,
+  "fills_the_window": true,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-Alert-Explained-Agent"
+ },
+ "Alert-Close": {
+  "title": "Acknowledged: close with a reason, report draft",
+  "width": 1920,
+  "height": 1260,
+  "fills_the_window": true,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-Alert-Close"
+ },
+ "Looking-Back": {
+  "title": "Looking back at 13:53:20",
+  "width": 1920,
+  "height": 1260,
+  "fills_the_window": true,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-Looking-Back"
+ },
+ "Quiet": {
+  "title": "Quiet: no alerts, camera lanes open",
+  "width": 1920,
+  "height": 1080,
+  "fills_the_window": true,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-Quiet"
+ },
+ "Camera-Status": {
+  "title": "Camera status (labelled example)",
+  "width": 1920,
+  "height": 1220,
+  "fills_the_window": true,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-Camera-Status"
+ },
+ "Second-Run": {
+  "title": "Never-seen run: fight overdue, same place raised again",
+  "width": 1920,
+  "height": 1700,
+  "fills_the_window": true,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-Second-Run"
+ },
+ "Shift-Log": {
+  "title": "Shift log, with a new high alert",
+  "width": 1920,
+  "height": 1080,
+  "fills_the_window": false,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-Shift-Log"
+ },
+ "Guard-States": {
+  "title": "Guard views: every other state",
+  "width": 1920,
+  "height": 1760,
+  "fills_the_window": false,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-Guard-States"
+ },
+ "Rules-List": {
+  "title": "Site rules: the list",
+  "width": 1920,
+  "height": 1220,
+  "fills_the_window": false,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-Rules-List"
+ },
+ "Rule-Open": {
+  "title": "One rule opened, with its test result",
+  "width": 1920,
+  "height": 1080,
+  "fills_the_window": false,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-Rule-Open"
+ },
+ "Rule-Edit": {
+  "title": "A rule being edited in the form",
+  "width": 1920,
+  "height": 1520,
+  "fills_the_window": false,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-Rule-Edit"
+ },
+ "NewRule-1-Describe": {
+  "title": "New rule 1: describe",
+  "width": 1920,
+  "height": 1680,
+  "fills_the_window": false,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-NewRule-1-Describe"
+ },
+ "NewRule-2-Draft": {
+  "title": "New rule 2: draft",
+  "width": 1920,
+  "height": 1080,
+  "fills_the_window": false,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-NewRule-2-Draft"
+ },
+ "NewRule-3-Test": {
+  "title": "New rule 3: test",
+  "width": 1920,
+  "height": 1080,
+  "fills_the_window": false,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-NewRule-3-Test"
+ },
+ "NewRule-4-SwitchOn": {
+  "title": "New rule 4: switch on",
+  "width": 1920,
+  "height": 1080,
+  "fills_the_window": false,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-NewRule-4-SwitchOn"
+ },
+ "Inbox-After-Rule": {
+  "title": "Inbox after R-004 and a reset: the rule's effect",
+  "width": 1920,
+  "height": 1240,
+  "fills_the_window": true,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-Inbox-After-Rule"
+ },
+ "Rules-Wishes": {
+  "title": "Wishes: empty",
+  "width": 1920,
+  "height": 1080,
+  "fills_the_window": false,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-Rules-Wishes"
+ },
+ "Rules-States": {
+  "title": "Site rules: every other state",
+  "width": 1920,
+  "height": 1080,
+  "fills_the_window": false,
+  "canvas": "https://claude.ai/artifact/EYPaDHQYJZ4DUGoV9c5sMm#artboard-Rules-States"
+ }
+}
