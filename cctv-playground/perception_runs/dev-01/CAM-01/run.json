@@ -1,0 +1,44 @@
+{
+ "written": "2026-12-04T10:41:21",
+ "run": "dev-01",
+ "camera": "CAM-01",
+ "video": "cams/CAM-01.mp4",
+ "video_sha256": "1b627d4d1a8a612f68ac19758e211d7d1b62eddf2b102df60856e85c94908903",
+ "origin": "2018-03-11T13:50:00",
+ "clock_start_s": 49800,
+ "zone": "CAM-01.json",
+ "zone_sha256": "f3532e9feda7899b9b5ea526815134ca60611871b0db3ef1c37e014a30d80a80",
+ "perception": {
+  "commit": "dcf8b1eff65ae775c1652ca0071fd7d8c123cf71",
+  "tag": "v1-gel",
+  "same_as_tag": true,
+  "clean": true,
+  "frozen": true
+ },
+ "detector": "rfdetr_nano_384",
+ "model": "gemini-3.6-flash",
+ "thinking": "LOW",
+ "question_version": "v3",
+ "r1_confirm": false,
+ "windows": 84,
+ "calls": 20,
+ "attempts": 20,
+ "asked_now": 20,
+ "refused_by_ceiling": 0,
+ "cost_usd": 0.036068,
+ "not_judged": 0,
+ "invalid_answers": 0,
+ "degraded_s": 0.0,
+ "latency_s": {
+  "median": 2.94,
+  "max": 4.8
+ },
+ "incidents": {
+  "intrusion": 1
+ },
+ "board_root": ".",
+ "machine": {
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.12.15"
+ }
+}

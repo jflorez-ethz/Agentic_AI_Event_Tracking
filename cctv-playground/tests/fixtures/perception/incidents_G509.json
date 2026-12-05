@@ -1,0 +1,995 @@
+[
+ {
+  "id": "G509-0001",
+  "cls": "intrusion",
+  "camera": "G509",
+  "cells": [
+   9,
+   10
+  ],
+  "opened_us": 180000000,
+  "last_end_us": 200000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 18,
+    "rule": "R1",
+    "start_us": 180000000,
+    "end_us": 190000000,
+    "cells": [
+     9,
+     10
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 190000000,
+     "local_decision_us": 190000000,
+     "incident_us": 190000000
+    },
+    "board": {
+     "path": "data/boards/G509/ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf.jpg",
+     "sha256": "ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf",
+     "window": 18,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "person": true,
+     "t_us": 189800000,
+     "confidence": 0.841,
+     "detector": "rfdetr_nano_384",
+     "checked_us": [
+      187200000,
+      184600000,
+      189800000
+     ]
+    }
+   },
+   {
+    "window": 19,
+    "rule": "R1",
+    "start_us": 190000000,
+    "end_us": 200000000,
+    "cells": [
+     10
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 200000000,
+     "local_decision_us": 200000000,
+     "incident_us": 200000000
+    },
+    "board": {
+     "path": "data/boards/G509/2fe5fbf265626f97101b7d2129ed821e5a514e6e5832497a10b2dc47d29c8826.jpg",
+     "sha256": "2fe5fbf265626f97101b7d2129ed821e5a514e6e5832497a10b2dc47d29c8826",
+     "window": 19,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "person": true,
+     "t_us": 190200000,
+     "confidence": 0.958,
+     "detector": "rfdetr_nano_384",
+     "checked_us": [
+      190200000
+     ]
+    }
+   }
+  ],
+  "pre_alert_at_us": 190000000,
+  "verification": "confirmed",
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   9,
+   10
+  ],
+  "full_frame": false,
+  "source": "rule",
+  "follows": null,
+  "clock": {
+   "window_end_us": 190000000,
+   "local_decision_us": 190000000,
+   "sent_us": 190000000,
+   "response_us": 193364000,
+   "incident_us": 190000000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "pre_alert",
+    "at_us": 190000000,
+    "key": null,
+    "at_wall": "2018-03-11T16:13:10.000"
+   },
+   {
+    "kind": "label",
+    "at_us": 193364000,
+    "key": "G509|pilot|180000000|v3",
+    "label": "confirmed",
+    "at_wall": "2018-03-11T16:13:13.364"
+   },
+   {
+    "kind": "update",
+    "at_us": 200000000,
+    "key": null,
+    "at_wall": "2018-03-11T16:13:20.000"
+   }
+  ],
+  "answers": [
+   {
+    "key": "G509|pilot|180000000|v3",
+    "window": 18,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "A person is visible inside the forbidden zone Z1 at t2 and t3.",
+    "summary": "A person enters forbidden zones Z1 and Z2 while walking down the stairs.",
+    "sent_us": 190000000,
+    "response_us": 193364000,
+    "board": {
+     "path": "data/boards/G509/ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf.jpg",
+     "sha256": "ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf",
+     "window": 18,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T16:13:13.364"
+   },
+   {
+    "key": "G509|pilot|190000000|v3",
+    "window": 19,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "A person wearing a blue shirt is visible walking down the stairs in Z1.",
+    "summary": "A person is walking down the stairs leading into an underpass.",
+    "sent_us": 200000000,
+    "response_us": 204344000,
+    "board": {
+     "path": "data/boards/G509/2fe5fbf265626f97101b7d2129ed821e5a514e6e5832497a10b2dc47d29c8826.jpg",
+     "sha256": "2fe5fbf265626f97101b7d2129ed821e5a514e6e5832497a10b2dc47d29c8826",
+     "window": 19,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T16:13:24.344"
+   }
+  ],
+  "board": {
+   "path": "data/boards/G509/ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf.jpg",
+   "sha256": "ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf",
+   "window": 18,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 15,
+  "cls_label": "Intrusion en zone interdite",
+  "frame_size": [
+   1920,
+   1072
+  ],
+  "anchor_box_px": [
+   480,
+   536,
+   1440,
+   804
+  ],
+  "object": null,
+  "opened_wall": "2018-03-11T16:13:00.000",
+  "pre_alert_at_wall": "2018-03-11T16:13:10.000",
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": "2018-03-11T16:13:10.000",
+   "local_decision_wall": "2018-03-11T16:13:10.000",
+   "sent_wall": "2018-03-11T16:13:10.000",
+   "response_wall": "2018-03-11T16:13:13.364",
+   "incident_wall": "2018-03-11T16:13:10.000",
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ },
+ {
+  "id": "G509-0002",
+  "cls": "intrusion",
+  "camera": "G509",
+  "cells": [
+   9,
+   10
+  ],
+  "opened_us": 310000000,
+  "last_end_us": 320000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 31,
+    "rule": "R1",
+    "start_us": 310000000,
+    "end_us": 320000000,
+    "cells": [
+     9,
+     10
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 320000000,
+     "local_decision_us": 320000000,
+     "incident_us": 320000000
+    },
+    "board": {
+     "path": "data/boards/G509/4b252f4025f8b0312a6cfe29bd955b0715b2f09c1536ba9caf8beec23cd0dfd8.jpg",
+     "sha256": "4b252f4025f8b0312a6cfe29bd955b0715b2f09c1536ba9caf8beec23cd0dfd8",
+     "window": 31,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "person": true,
+     "t_us": 315400000,
+     "confidence": 0.902,
+     "detector": "rfdetr_nano_384",
+     "checked_us": [
+      319800000,
+      315400000
+     ]
+    }
+   }
+  ],
+  "pre_alert_at_us": 320000000,
+  "verification": "confirmed",
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   9,
+   10
+  ],
+  "full_frame": false,
+  "source": "rule",
+  "follows": null,
+  "clock": {
+   "window_end_us": 320000000,
+   "local_decision_us": 320000000,
+   "sent_us": 320000000,
+   "response_us": 323357000,
+   "incident_us": 320000000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "pre_alert",
+    "at_us": 320000000,
+    "key": null,
+    "at_wall": "2018-03-11T16:15:20.000"
+   },
+   {
+    "kind": "label",
+    "at_us": 323357000,
+    "key": "G509|pilot|310000000|v3",
+    "label": "confirmed",
+    "at_wall": "2018-03-11T16:15:23.357"
+   }
+  ],
+  "answers": [
+   {
+    "key": "G509|pilot|310000000|v3",
+    "window": 31,
+    "verdict": "INTRUSION",
+    "region": "Z3",
+    "reason": "A person is visible inside the forbidden zone Z3 at t1.",
+    "summary": "A person is walking down the outdoor staircase into the underpass.",
+    "sent_us": 320000000,
+    "response_us": 323357000,
+    "board": {
+     "path": "data/boards/G509/4b252f4025f8b0312a6cfe29bd955b0715b2f09c1536ba9caf8beec23cd0dfd8.jpg",
+     "sha256": "4b252f4025f8b0312a6cfe29bd955b0715b2f09c1536ba9caf8beec23cd0dfd8",
+     "window": 31,
+     "zoom": "Z3"
+    },
+    "response_wall": "2018-03-11T16:15:23.357"
+   }
+  ],
+  "board": {
+   "path": "data/boards/G509/4b252f4025f8b0312a6cfe29bd955b0715b2f09c1536ba9caf8beec23cd0dfd8.jpg",
+   "sha256": "4b252f4025f8b0312a6cfe29bd955b0715b2f09c1536ba9caf8beec23cd0dfd8",
+   "window": 31,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 15,
+  "cls_label": "Intrusion en zone interdite",
+  "frame_size": [
+   1920,
+   1072
+  ],
+  "anchor_box_px": [
+   480,
+   536,
+   1440,
+   804
+  ],
+  "object": null,
+  "opened_wall": "2018-03-11T16:15:10.000",
+  "pre_alert_at_wall": "2018-03-11T16:15:20.000",
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": "2018-03-11T16:15:20.000",
+   "local_decision_wall": "2018-03-11T16:15:20.000",
+   "sent_wall": "2018-03-11T16:15:20.000",
+   "response_wall": "2018-03-11T16:15:23.357",
+   "incident_wall": "2018-03-11T16:15:20.000",
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ },
+ {
+  "id": "G509-0003",
+  "cls": "intrusion",
+  "camera": "G509",
+  "cells": [
+   10
+  ],
+  "opened_us": 380000000,
+  "last_end_us": 390000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 38,
+    "rule": "R1",
+    "start_us": 380000000,
+    "end_us": 390000000,
+    "cells": [
+     10
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 390000000,
+     "local_decision_us": 390000000,
+     "incident_us": 390000000
+    },
+    "board": {
+     "path": "data/boards/G509/2b0b51a410f89f605559185bff7b295e007e54d7ea83fa039c81a26ddcec8812.jpg",
+     "sha256": "2b0b51a410f89f605559185bff7b295e007e54d7ea83fa039c81a26ddcec8812",
+     "window": 38,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "person": true,
+     "t_us": 389800000,
+     "confidence": 0.612,
+     "detector": "rfdetr_nano_384",
+     "checked_us": [
+      380600000,
+      380000000,
+      389800000
+     ]
+    }
+   }
+  ],
+  "pre_alert_at_us": 390000000,
+  "verification": "confirmed",
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   9,
+   10
+  ],
+  "full_frame": false,
+  "source": "rule",
+  "follows": null,
+  "clock": {
+   "window_end_us": 390000000,
+   "local_decision_us": 390000000,
+   "sent_us": 390000000,
+   "response_us": 397170000,
+   "incident_us": 390000000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "pre_alert",
+    "at_us": 390000000,
+    "key": null,
+    "at_wall": "2018-03-11T16:16:30.000"
+   },
+   {
+    "kind": "label",
+    "at_us": 397170000,
+    "key": "G509|pilot|380000000|v3",
+    "label": "confirmed",
+    "at_wall": "2018-03-11T16:16:37.170"
+   }
+  ],
+  "answers": [
+   {
+    "key": "G509|pilot|380000000|v3",
+    "window": 38,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "A person is visible at the bottom edge of Z1 at instant t2.",
+    "summary": "A person walks down the outdoor pedestrian underpass stairs.",
+    "sent_us": 390000000,
+    "response_us": 397170000,
+    "board": {
+     "path": "data/boards/G509/2b0b51a410f89f605559185bff7b295e007e54d7ea83fa039c81a26ddcec8812.jpg",
+     "sha256": "2b0b51a410f89f605559185bff7b295e007e54d7ea83fa039c81a26ddcec8812",
+     "window": 38,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T16:16:37.170"
+   }
+  ],
+  "board": {
+   "path": "data/boards/G509/2b0b51a410f89f605559185bff7b295e007e54d7ea83fa039c81a26ddcec8812.jpg",
+   "sha256": "2b0b51a410f89f605559185bff7b295e007e54d7ea83fa039c81a26ddcec8812",
+   "window": 38,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 15,
+  "cls_label": "Intrusion en zone interdite",
+  "frame_size": [
+   1920,
+   1072
+  ],
+  "anchor_box_px": [
+   480,
+   536,
+   1440,
+   804
+  ],
+  "object": null,
+  "opened_wall": "2018-03-11T16:16:20.000",
+  "pre_alert_at_wall": "2018-03-11T16:16:30.000",
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": "2018-03-11T16:16:30.000",
+   "local_decision_wall": "2018-03-11T16:16:30.000",
+   "sent_wall": "2018-03-11T16:16:30.000",
+   "response_wall": "2018-03-11T16:16:37.170",
+   "incident_wall": "2018-03-11T16:16:30.000",
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ },
+ {
+  "id": "G509-0004",
+  "cls": "intrusion",
+  "camera": "G509",
+  "cells": [
+   9,
+   10
+  ],
+  "opened_us": 680000000,
+  "last_end_us": 700000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 68,
+    "rule": "R1",
+    "start_us": 680000000,
+    "end_us": 690000000,
+    "cells": [
+     9,
+     10
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 690000000,
+     "local_decision_us": 690000000,
+     "incident_us": 690000000
+    },
+    "board": {
+     "path": "data/boards/G509/8abd2318fd1c86b2ebc3c846d62095791635c08b9fa25283eb4dc6c224b4cf2f.jpg",
+     "sha256": "8abd2318fd1c86b2ebc3c846d62095791635c08b9fa25283eb4dc6c224b4cf2f",
+     "window": 68,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "person": true,
+     "t_us": 684600000,
+     "confidence": 0.871,
+     "detector": "rfdetr_nano_384",
+     "checked_us": [
+      684600000
+     ]
+    }
+   },
+   {
+    "window": 69,
+    "rule": "R1",
+    "start_us": 690000000,
+    "end_us": 700000000,
+    "cells": [
+     9
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 700000000,
+     "local_decision_us": 700000000,
+     "incident_us": 700000000
+    },
+    "board": {
+     "path": "data/boards/G509/3b1e6472246025d3d02913667c582275274e22ba78b145106e98aa30b525b27b.jpg",
+     "sha256": "3b1e6472246025d3d02913667c582275274e22ba78b145106e98aa30b525b27b",
+     "window": 69,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "person": true,
+     "t_us": 690000000,
+     "confidence": 0.939,
+     "detector": "rfdetr_nano_384",
+     "checked_us": [
+      696000000,
+      690000000
+     ]
+    }
+   }
+  ],
+  "pre_alert_at_us": 690000000,
+  "verification": "confirmed",
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   9,
+   10
+  ],
+  "full_frame": false,
+  "source": "rule",
+  "follows": null,
+  "clock": {
+   "window_end_us": 690000000,
+   "local_decision_us": 690000000,
+   "sent_us": 690000000,
+   "response_us": 694467000,
+   "incident_us": 690000000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "pre_alert",
+    "at_us": 690000000,
+    "key": null,
+    "at_wall": "2018-03-11T16:21:30.000"
+   },
+   {
+    "kind": "label",
+    "at_us": 694467000,
+    "key": "G509|pilot|680000000|v3",
+    "label": "confirmed",
+    "at_wall": "2018-03-11T16:21:34.467"
+   },
+   {
+    "kind": "update",
+    "at_us": 700000000,
+    "key": null,
+    "at_wall": "2018-03-11T16:21:40.000"
+   }
+  ],
+  "answers": [
+   {
+    "key": "G509|pilot|680000000|v3",
+    "window": 68,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "A person is visible walking on the stairs in forbidden zone Z1.",
+    "summary": "Unauthorized individuals are detected entering and moving along the staircase area in the designated forbidden zones.",
+    "sent_us": 690000000,
+    "response_us": 694467000,
+    "board": {
+     "path": "data/boards/G509/8abd2318fd1c86b2ebc3c846d62095791635c08b9fa25283eb4dc6c224b4cf2f.jpg",
+     "sha256": "8abd2318fd1c86b2ebc3c846d62095791635c08b9fa25283eb4dc6c224b4cf2f",
+     "window": 68,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T16:21:34.467"
+   },
+   {
+    "key": "G509|pilot|690000000|v3",
+    "window": 69,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "A person is visible walking on the stairs inside forbidden zone Z1 at t1.",
+    "summary": "A person is detected walking on the stairs in the forbidden zone Z1.",
+    "sent_us": 700000000,
+    "response_us": 705265000,
+    "board": {
+     "path": "data/boards/G509/3b1e6472246025d3d02913667c582275274e22ba78b145106e98aa30b525b27b.jpg",
+     "sha256": "3b1e6472246025d3d02913667c582275274e22ba78b145106e98aa30b525b27b",
+     "window": 69,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T16:21:45.265"
+   }
+  ],
+  "board": {
+   "path": "data/boards/G509/8abd2318fd1c86b2ebc3c846d62095791635c08b9fa25283eb4dc6c224b4cf2f.jpg",
+   "sha256": "8abd2318fd1c86b2ebc3c846d62095791635c08b9fa25283eb4dc6c224b4cf2f",
+   "window": 68,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 15,
+  "cls_label": "Intrusion en zone interdite",
+  "frame_size": [
+   1920,
+   1072
+  ],
+  "anchor_box_px": [
+   480,
+   536,
+   1440,
+   804
+  ],
+  "object": null,
+  "opened_wall": "2018-03-11T16:21:20.000",
+  "pre_alert_at_wall": "2018-03-11T16:21:30.000",
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": "2018-03-11T16:21:30.000",
+   "local_decision_wall": "2018-03-11T16:21:30.000",
+   "sent_wall": "2018-03-11T16:21:30.000",
+   "response_wall": "2018-03-11T16:21:34.467",
+   "incident_wall": "2018-03-11T16:21:30.000",
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ },
+ {
+  "id": "G509-0005",
+  "cls": "intrusion",
+  "camera": "G509",
+  "cells": [
+   9,
+   10
+  ],
+  "opened_us": 1050000000,
+  "last_end_us": 1070000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 105,
+    "rule": "R1",
+    "start_us": 1050000000,
+    "end_us": 1060000000,
+    "cells": [
+     9,
+     10
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 1060000000,
+     "local_decision_us": 1060000000,
+     "incident_us": 1060000000
+    },
+    "board": {
+     "path": "data/boards/G509/c27425edf92664b3a0318dd5f5105ed03e477f26effc836a27e2b87f4005c6f7.jpg",
+     "sha256": "c27425edf92664b3a0318dd5f5105ed03e477f26effc836a27e2b87f4005c6f7",
+     "window": 105,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "person": true,
+     "t_us": 1059800000,
+     "confidence": 0.928,
+     "detector": "rfdetr_nano_384",
+     "checked_us": [
+      1059800000
+     ]
+    }
+   },
+   {
+    "window": 106,
+    "rule": "R1",
+    "start_us": 1060000000,
+    "end_us": 1070000000,
+    "cells": [
+     9,
+     10
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 1070000000,
+     "local_decision_us": 1070000000,
+     "incident_us": 1070000000
+    },
+    "board": {
+     "path": "data/boards/G509/06d4d855a34fdd03176b3f7aecd49cda1ded89556c6b0aff7615b3df58d66965.jpg",
+     "sha256": "06d4d855a34fdd03176b3f7aecd49cda1ded89556c6b0aff7615b3df58d66965",
+     "window": 106,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "person": true,
+     "t_us": 1060000000,
+     "confidence": 0.922,
+     "detector": "rfdetr_nano_384",
+     "checked_us": [
+      1063800000,
+      1060000000
+     ]
+    }
+   }
+  ],
+  "pre_alert_at_us": 1060000000,
+  "verification": "confirmed",
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   9,
+   10
+  ],
+  "full_frame": false,
+  "source": "rule",
+  "follows": null,
+  "clock": {
+   "window_end_us": 1060000000,
+   "local_decision_us": 1060000000,
+   "sent_us": 1060000000,
+   "response_us": 1063700000,
+   "incident_us": 1060000000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "pre_alert",
+    "at_us": 1060000000,
+    "key": null,
+    "at_wall": "2018-03-11T16:27:40.000"
+   },
+   {
+    "kind": "label",
+    "at_us": 1063700000,
+    "key": "G509|pilot|1050000000|v3",
+    "label": "confirmed",
+    "at_wall": "2018-03-11T16:27:43.700"
+   },
+   {
+    "kind": "update",
+    "at_us": 1070000000,
+    "key": null,
+    "at_wall": "2018-03-11T16:27:50.000"
+   }
+  ],
+  "answers": [
+   {
+    "key": "G509|pilot|1050000000|v3",
+    "window": 105,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "A person is visible walking on the stairs in forbidden zone Z1.",
+    "summary": "A person is observed walking up the stairway located within forbidden zones Z1 and Z2.",
+    "sent_us": 1060000000,
+    "response_us": 1063700000,
+    "board": {
+     "path": "data/boards/G509/c27425edf92664b3a0318dd5f5105ed03e477f26effc836a27e2b87f4005c6f7.jpg",
+     "sha256": "c27425edf92664b3a0318dd5f5105ed03e477f26effc836a27e2b87f4005c6f7",
+     "window": 105,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T16:27:43.700"
+   },
+   {
+    "key": "G509|pilot|1060000000|v3",
+    "window": 106,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "A person is partially visible on the upper stairs in Z1 t1.",
+    "summary": "A person is walking up an outdoor staircase through restricted zones.",
+    "sent_us": 1070000000,
+    "response_us": 1074697000,
+    "board": {
+     "path": "data/boards/G509/06d4d855a34fdd03176b3f7aecd49cda1ded89556c6b0aff7615b3df58d66965.jpg",
+     "sha256": "06d4d855a34fdd03176b3f7aecd49cda1ded89556c6b0aff7615b3df58d66965",
+     "window": 106,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T16:27:54.697"
+   }
+  ],
+  "board": {
+   "path": "data/boards/G509/c27425edf92664b3a0318dd5f5105ed03e477f26effc836a27e2b87f4005c6f7.jpg",
+   "sha256": "c27425edf92664b3a0318dd5f5105ed03e477f26effc836a27e2b87f4005c6f7",
+   "window": 105,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 15,
+  "cls_label": "Intrusion en zone interdite",
+  "frame_size": [
+   1920,
+   1072
+  ],
+  "anchor_box_px": [
+   480,
+   536,
+   1440,
+   804
+  ],
+  "object": null,
+  "opened_wall": "2018-03-11T16:27:30.000",
+  "pre_alert_at_wall": "2018-03-11T16:27:40.000",
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": "2018-03-11T16:27:40.000",
+   "local_decision_wall": "2018-03-11T16:27:40.000",
+   "sent_wall": "2018-03-11T16:27:40.000",
+   "response_wall": "2018-03-11T16:27:43.700",
+   "incident_wall": "2018-03-11T16:27:40.000",
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ },
+ {
+  "id": "G509-0006",
+  "cls": "intrusion",
+  "camera": "G509",
+  "cells": [
+   10
+  ],
+  "opened_us": 1190000000,
+  "last_end_us": 1200000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 119,
+    "rule": "R1",
+    "start_us": 1190000000,
+    "end_us": 1200000000,
+    "cells": [
+     10
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 1200000000,
+     "local_decision_us": 1200000000,
+     "incident_us": 1200000000
+    },
+    "board": {
+     "path": "data/boards/G509/c3d186990d1e1068654b3833e457d04e596a79c29b35714a20627f6b3fbd2230.jpg",
+     "sha256": "c3d186990d1e1068654b3833e457d04e596a79c29b35714a20627f6b3fbd2230",
+     "window": 119,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "person": true,
+     "t_us": 1199800000,
+     "confidence": 0.512,
+     "detector": "rfdetr_nano_384",
+     "checked_us": [
+      1191800000,
+      1190000000,
+      1199800000
+     ]
+    }
+   }
+  ],
+  "pre_alert_at_us": 1200000000,
+  "verification": "confirmed",
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   9,
+   10
+  ],
+  "full_frame": false,
+  "source": "rule",
+  "follows": null,
+  "clock": {
+   "window_end_us": 1200000000,
+   "local_decision_us": 1200000000,
+   "sent_us": 1200000000,
+   "response_us": 1203697000,
+   "incident_us": 1200000000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "pre_alert",
+    "at_us": 1200000000,
+    "key": null,
+    "at_wall": "2018-03-11T16:30:00.000"
+   },
+   {
+    "kind": "label",
+    "at_us": 1203697000,
+    "key": "G509|pilot|1190000000|v3",
+    "label": "confirmed",
+    "at_wall": "2018-03-11T16:30:03.697"
+   }
+  ],
+  "answers": [
+   {
+    "key": "G509|pilot|1190000000|v3",
+    "window": 119,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "A person wearing a blue shirt is walking down the stairs in forbidden zone Z1 at instant t2.",
+    "summary": "An intruder in a blue shirt is observed descending the stairway within the forbidden area Z1 at t2.",
+    "sent_us": 1200000000,
+    "response_us": 1203697000,
+    "board": {
+     "path": "data/boards/G509/c3d186990d1e1068654b3833e457d04e596a79c29b35714a20627f6b3fbd2230.jpg",
+     "sha256": "c3d186990d1e1068654b3833e457d04e596a79c29b35714a20627f6b3fbd2230",
+     "window": 119,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T16:30:03.697"
+   }
+  ],
+  "board": {
+   "path": "data/boards/G509/c3d186990d1e1068654b3833e457d04e596a79c29b35714a20627f6b3fbd2230.jpg",
+   "sha256": "c3d186990d1e1068654b3833e457d04e596a79c29b35714a20627f6b3fbd2230",
+   "window": 119,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 15,
+  "cls_label": "Intrusion en zone interdite",
+  "frame_size": [
+   1920,
+   1072
+  ],
+  "anchor_box_px": [
+   480,
+   536,
+   1440,
+   804
+  ],
+  "object": null,
+  "opened_wall": "2018-03-11T16:29:50.000",
+  "pre_alert_at_wall": "2018-03-11T16:30:00.000",
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": "2018-03-11T16:30:00.000",
+   "local_decision_wall": "2018-03-11T16:30:00.000",
+   "sent_wall": "2018-03-11T16:30:00.000",
+   "response_wall": "2018-03-11T16:30:03.697",
+   "incident_wall": "2018-03-11T16:30:00.000",
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ }
+]

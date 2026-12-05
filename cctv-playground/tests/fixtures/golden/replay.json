@@ -1,0 +1,7205 @@
+{
+ "kept": {
+  "alerts": [
+   {
+    "candidate": {
+     "camera_id": "CAM-B",
+     "candidate_id": "CAM-B-Rest_FallOnFloor-0001",
+     "detected_at": "2026-01-10T02:00:13",
+     "first_seen": "2026-01-10T02:00:00",
+     "kind": "person_down",
+     "perception": {
+      "box_px": [
+       96,
+       72,
+       288,
+       216
+      ],
+      "cls": "person_down",
+      "frame_size": [
+       384,
+       288
+      ],
+      "id": "Rest_FallOnFloor-0001",
+      "image": "<run>/CAM-B/data/boards/Rest_FallOnFloor/618cbf1d7db297591f6137879e1d161a503e1a9b12e2307b7d8077d0c6eaa44e.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:00:00",
+        "2026-01-10T02:00:10"
+       ]
+      ],
+      "sentence": "A person collapses and lies on the floor at t3.",
+      "summary": "A person walks across the lobby area before collapsing onto the floor.",
+      "verdict": "PERSON_DOWN",
+      "verification": null,
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "shown_first",
+     "zone": "Lobby"
+    },
+    "created": "2026-01-10T02:00:13",
+    "evidence": [],
+    "id": "A-001",
+    "linked_to": null,
+    "priority": "high",
+    "reason": "Perception: A person collapses and lies on the floor at t3. The agent is checking the site context.",
+    "route": "shown_first",
+    "state": "checking",
+    "title": "Person on the floor",
+    "trace": [],
+    "verdict": "escalate"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-A",
+     "candidate_id": "CAM-A-Fight_OneManDown-0001",
+     "detected_at": "2026-01-10T02:00:16",
+     "first_seen": "2026-01-10T02:00:00",
+     "kind": "fight",
+     "perception": {
+      "box_px": [
+       96,
+       144,
+       288,
+       288
+      ],
+      "cls": "fight",
+      "frame_size": [
+       384,
+       288
+      ],
+      "id": "Fight_OneManDown-0001",
+      "image": "<run>/CAM-A/data/boards/Fight_OneManDown/f3654d71add332be37cda96f063a23692fb35866bc2ff087d1f925f95e2399e3.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:00:00",
+        "2026-01-10T02:00:10"
+       ]
+      ],
+      "sentence": "Two individuals are engaging in a physical altercation in the upper right area at t3.",
+      "summary": "A physical fight occurs between two individuals in the lobby area at timestamp t3.",
+      "verdict": "FIGHT",
+      "verification": null,
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "shown_first",
+     "zone": "Staff room"
+    },
+    "created": "2026-01-10T02:00:16",
+    "evidence": [],
+    "id": "A-002",
+    "linked_to": null,
+    "priority": "high",
+    "reason": "Perception: Two individuals are engaging in a physical altercation in the upper right area at t3. The agent is checking the site context.",
+    "route": "shown_first",
+    "state": "checking",
+    "title": "Fight",
+    "trace": [],
+    "verdict": "escalate"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-E",
+     "candidate_id": "CAM-E-E-0001",
+     "detected_at": "2026-01-10T02:00:33",
+     "first_seen": "2026-01-10T02:00:20",
+     "kind": "after_hours_activity",
+     "perception": {
+      "box_px": [
+       96,
+       72,
+       288,
+       216
+      ],
+      "cls": "intrusion",
+      "frame_size": [
+       384,
+       288
+      ],
+      "id": "E-0001",
+      "image": "<run>/CAM-E/data/boards/X/abc.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:00:20",
+        "2026-01-10T02:00:30"
+       ]
+      ],
+      "sentence": "Something moves in the forbidden zone.",
+      "summary": "A room with a table.",
+      "verdict": "INTRUSION",
+      "verification": "not_confirmed",
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "agent_first",
+     "zone": "Loading bay"
+    },
+    "created": "2026-01-10T02:00:33",
+    "evidence": [],
+    "id": "A-003",
+    "linked_to": null,
+    "priority": "low",
+    "reason": "Fixed answer: the roster explains it.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Movement in a closed zone",
+    "trace": [
+     {
+      "args": {
+       "at": "02:00:20"
+      },
+      "ok": true,
+      "result": {
+       "count": 1,
+       "rows": [
+        {
+         "end": "02:08",
+         "note": "Booked until 02:08",
+         "role": "Contractor",
+         "start": "02:00",
+         "who": "Stair repair",
+         "zones": "Stairs"
+        }
+       ]
+      },
+      "site_time": "02:00:33",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "dismiss"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-C",
+     "candidate_id": "CAM-C-G509-0001",
+     "detected_at": "2026-01-10T02:03:13",
+     "first_seen": "2026-01-10T02:03:00",
+     "kind": "after_hours_person",
+     "perception": {
+      "box_px": [
+       480,
+       536,
+       1440,
+       804
+      ],
+      "cls": "intrusion",
+      "frame_size": [
+       1920,
+       1072
+      ],
+      "id": "G509-0001",
+      "image": "<run>/CAM-C/data/boards/G509/ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:03:00",
+        "2026-01-10T02:03:10"
+       ]
+      ],
+      "sentence": "A person is visible inside the forbidden zone Z1 at t2 and t3.",
+      "summary": "A person enters forbidden zones Z1 and Z2 while walking down the stairs.",
+      "verdict": "INTRUSION",
+      "verification": "confirmed",
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "agent_first",
+     "zone": "Stairs"
+    },
+    "created": "2026-01-10T02:03:13",
+    "evidence": [],
+    "id": "A-004",
+    "linked_to": null,
+    "priority": "low",
+    "reason": "Fixed answer: the roster explains it.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Person in a closed zone",
+    "trace": [
+     {
+      "args": {
+       "at": "02:03:00"
+      },
+      "ok": true,
+      "result": {
+       "count": 1,
+       "rows": [
+        {
+         "end": "02:08",
+         "note": "Booked until 02:08",
+         "role": "Contractor",
+         "start": "02:00",
+         "who": "Stair repair",
+         "zones": "Stairs"
+        }
+       ]
+      },
+      "site_time": "02:03:13",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "dismiss"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-E",
+     "candidate_id": "CAM-E-E-0001#2",
+     "detected_at": "2026-01-10T02:03:20",
+     "first_seen": "2026-01-10T02:03:10",
+     "follow_up_of": "CAM-E-E-0001",
+     "kind": "after_hours_activity",
+     "perception": {
+      "box_px": [
+       96,
+       72,
+       288,
+       216
+      ],
+      "cls": "intrusion",
+      "frame_size": [
+       384,
+       288
+      ],
+      "id": "E-0001",
+      "image": "<run>/CAM-E/data/boards/X/abc.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:03:10",
+        "2026-01-10T02:03:20"
+       ]
+      ],
+      "sentence": "A person walks in the forbidden zone.",
+      "summary": "A room with a table.",
+      "verdict": "INTRUSION",
+      "verification": "not_confirmed",
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "agent_first",
+     "zone": "Loading bay"
+    },
+    "created": "2026-01-10T02:03:20",
+    "evidence": [],
+    "follows": "A-003",
+    "id": "A-005",
+    "linked_to": null,
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Movement in a closed zone",
+    "trace": [
+     {
+      "args": {
+       "at": "02:03:10"
+      },
+      "ok": true,
+      "result": {
+       "count": 1,
+       "rows": [
+        {
+         "end": "02:08",
+         "note": "Booked until 02:08",
+         "role": "Contractor",
+         "start": "02:00",
+         "who": "Stair repair",
+         "zones": "Stairs"
+        }
+       ]
+      },
+      "site_time": "02:03:20",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-E",
+     "candidate_id": "CAM-E-E-0001#3",
+     "detected_at": "2026-01-10T02:03:23",
+     "first_seen": "2026-01-10T02:03:10",
+     "follow_up_of": "CAM-E-E-0001",
+     "kind": "after_hours_person",
+     "perception": {
+      "box_px": [
+       96,
+       72,
+       288,
+       216
+      ],
+      "cls": "intrusion",
+      "frame_size": [
+       384,
+       288
+      ],
+      "id": "E-0001",
+      "image": "<run>/CAM-E/data/boards/X/abc.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:03:10",
+        "2026-01-10T02:03:20"
+       ]
+      ],
+      "sentence": "A person walks in the forbidden zone.",
+      "summary": "A room with a table.",
+      "verdict": "INTRUSION",
+      "verification": "confirmed",
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "agent_first",
+     "zone": "Loading bay"
+    },
+    "created": "2026-01-10T02:03:23",
+    "evidence": [],
+    "follows": "A-003",
+    "id": "A-006",
+    "linked_to": null,
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Person in a closed zone",
+    "trace": [
+     {
+      "args": {
+       "at": "02:03:10"
+      },
+      "ok": true,
+      "result": {
+       "count": 1,
+       "rows": [
+        {
+         "end": "02:08",
+         "note": "Booked until 02:08",
+         "role": "Contractor",
+         "start": "02:00",
+         "who": "Stair repair",
+         "zones": "Stairs"
+        }
+       ]
+      },
+      "site_time": "02:03:23",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-C",
+     "candidate_id": "CAM-C-G509-0002",
+     "detected_at": "2026-01-10T02:05:23",
+     "first_seen": "2026-01-10T02:05:10",
+     "kind": "after_hours_person",
+     "perception": {
+      "box_px": [
+       480,
+       536,
+       1440,
+       804
+      ],
+      "cls": "intrusion",
+      "frame_size": [
+       1920,
+       1072
+      ],
+      "id": "G509-0002",
+      "image": "<run>/CAM-C/data/boards/G509/4b252f4025f8b0312a6cfe29bd955b0715b2f09c1536ba9caf8beec23cd0dfd8.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:05:10",
+        "2026-01-10T02:05:20"
+       ]
+      ],
+      "sentence": "A person is visible inside the forbidden zone Z3 at t1.",
+      "summary": "A person is walking down the outdoor staircase into the underpass.",
+      "verdict": "INTRUSION",
+      "verification": "confirmed",
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "agent_first",
+     "zone": "Stairs"
+    },
+    "created": "2026-01-10T02:05:23",
+    "evidence": [],
+    "id": "A-007",
+    "linked_to": null,
+    "priority": "low",
+    "reason": "Fixed answer: the roster explains it.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Person in a closed zone",
+    "trace": [
+     {
+      "args": {
+       "at": "02:05:10"
+      },
+      "ok": true,
+      "result": {
+       "count": 1,
+       "rows": [
+        {
+         "end": "02:08",
+         "note": "Booked until 02:08",
+         "role": "Contractor",
+         "start": "02:00",
+         "who": "Stair repair",
+         "zones": "Stairs"
+        }
+       ]
+      },
+      "site_time": "02:05:23",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "dismiss"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-D",
+     "candidate_id": "CAM-D-hint-0033",
+     "detected_at": "2026-01-10T02:06:10",
+     "first_seen": "2026-01-10T02:05:30",
+     "kind": "unattended_object",
+     "perception": {
+      "box_px": null,
+      "cls": "object_hint",
+      "frame_size": [
+       1920,
+       1080
+      ],
+      "id": "hint-0033",
+      "image": "<run>/CAM-D/data/boards/G299/74c73cd75331003713105ca1de934b6ecaf923508305ad3a85a0d9856f6564f4.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:05:30",
+        "2026-01-10T02:05:40"
+       ]
+      ],
+      "sentence": "A backpack is left unattended on the bleacher bench as the person walks away.",
+      "summary": "A person leaves a backpack on the bleacher seating area of a gymnasium and walks away.",
+      "verdict": "OBJECT_LEFT",
+      "verification": null,
+      "whole_scene": false,
+      "zoom": "Z2"
+     },
+     "route": "agent_first",
+     "zone": "Waiting area"
+    },
+    "created": "2026-01-10T02:06:10",
+    "evidence": [],
+    "id": "A-008",
+    "linked_to": null,
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Unattended object",
+    "trace": [
+     {
+      "args": {
+       "at": "02:05:30"
+      },
+      "ok": true,
+      "result": {
+       "count": 1,
+       "rows": [
+        {
+         "end": "02:08",
+         "note": "Booked until 02:08",
+         "role": "Contractor",
+         "start": "02:00",
+         "who": "Stair repair",
+         "zones": "Stairs"
+        }
+       ]
+      },
+      "site_time": "02:06:10",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-C",
+     "candidate_id": "CAM-C-G509-0003",
+     "detected_at": "2026-01-10T02:06:37",
+     "first_seen": "2026-01-10T02:06:20",
+     "kind": "after_hours_person",
+     "perception": {
+      "box_px": [
+       480,
+       536,
+       1440,
+       804
+      ],
+      "cls": "intrusion",
+      "frame_size": [
+       1920,
+       1072
+      ],
+      "id": "G509-0003",
+      "image": "<run>/CAM-C/data/boards/G509/2b0b51a410f89f605559185bff7b295e007e54d7ea83fa039c81a26ddcec8812.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:06:20",
+        "2026-01-10T02:06:30"
+       ]
+      ],
+      "sentence": "A person is visible at the bottom edge of Z1 at instant t2.",
+      "summary": "A person walks down the outdoor pedestrian underpass stairs.",
+      "verdict": "INTRUSION",
+      "verification": "confirmed",
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "agent_first",
+     "zone": "Stairs"
+    },
+    "created": "2026-01-10T02:06:37",
+    "evidence": [],
+    "id": "A-009",
+    "linked_to": null,
+    "priority": "low",
+    "reason": "Fixed answer: the roster explains it.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Person in a closed zone",
+    "trace": [
+     {
+      "args": {
+       "at": "02:06:20"
+      },
+      "ok": true,
+      "result": {
+       "count": 1,
+       "rows": [
+        {
+         "end": "02:08",
+         "note": "Booked until 02:08",
+         "role": "Contractor",
+         "start": "02:00",
+         "who": "Stair repair",
+         "zones": "Stairs"
+        }
+       ]
+      },
+      "site_time": "02:06:37",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "dismiss"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-C",
+     "candidate_id": "CAM-C-G509-0004",
+     "detected_at": "2026-01-10T02:11:34",
+     "first_seen": "2026-01-10T02:11:20",
+     "kind": "after_hours_person",
+     "perception": {
+      "box_px": [
+       480,
+       536,
+       1440,
+       804
+      ],
+      "cls": "intrusion",
+      "frame_size": [
+       1920,
+       1072
+      ],
+      "id": "G509-0004",
+      "image": "<run>/CAM-C/data/boards/G509/8abd2318fd1c86b2ebc3c846d62095791635c08b9fa25283eb4dc6c224b4cf2f.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:11:20",
+        "2026-01-10T02:11:30"
+       ]
+      ],
+      "sentence": "A person is visible walking on the stairs in forbidden zone Z1.",
+      "summary": "Unauthorized individuals are detected entering and moving along the staircase area in the designated forbidden zones.",
+      "verdict": "INTRUSION",
+      "verification": "confirmed",
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "agent_first",
+     "zone": "Stairs"
+    },
+    "created": "2026-01-10T02:11:34",
+    "evidence": [],
+    "id": "A-010",
+    "linked_to": null,
+    "priority": "low",
+    "reason": "Fixed answer: the roster explains it.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Person in a closed zone",
+    "trace": [
+     {
+      "args": {
+       "at": "02:11:20"
+      },
+      "ok": true,
+      "result": {
+       "count": 0,
+       "rows": []
+      },
+      "site_time": "02:11:34",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "dismiss"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-D",
+     "candidate_id": "CAM-D-hint-0066",
+     "detected_at": "2026-01-10T02:11:40",
+     "first_seen": "2026-01-10T02:11:00",
+     "kind": "unattended_object",
+     "perception": {
+      "box_px": null,
+      "cls": "object_hint",
+      "frame_size": [
+       1920,
+       1080
+      ],
+      "id": "hint-0066",
+      "image": "<run>/CAM-D/data/boards/G299/e23ac4089d03b75fde692818e650b6076100f20d285b171d76a0e3d8713d662b.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:11:00",
+        "2026-01-10T02:11:10"
+       ]
+      ],
+      "sentence": "A bag remains unattended on the bleachers while a nearby person walks away across t1, t2, and t3.",
+      "summary": "An unattended bag is left sitting on the bleachers in a gymnasium while individuals walk past.",
+      "verdict": "OBJECT_LEFT",
+      "verification": null,
+      "whole_scene": false,
+      "zoom": "Z2"
+     },
+     "route": "agent_first",
+     "zone": "Waiting area"
+    },
+    "created": "2026-01-10T02:11:40",
+    "evidence": [],
+    "id": "A-011",
+    "linked_to": null,
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Unattended object",
+    "trace": [
+     {
+      "args": {
+       "at": "02:11:00"
+      },
+      "ok": true,
+      "result": {
+       "count": 0,
+       "rows": []
+      },
+      "site_time": "02:11:40",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-D",
+     "candidate_id": "CAM-D-hint-0084",
+     "detected_at": "2026-01-10T02:14:40",
+     "first_seen": "2026-01-10T02:14:00",
+     "kind": "unattended_object",
+     "perception": {
+      "box_px": null,
+      "cls": "object_hint",
+      "frame_size": [
+       1920,
+       1080
+      ],
+      "id": "hint-0084",
+      "image": "<run>/CAM-D/data/boards/G299/c5eb127af6cd76228ca42a284749786413e9b6100390b7bf4dc91c92f98e6328.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:14:00",
+        "2026-01-10T02:14:10"
+       ]
+      ],
+      "sentence": "A black bag is left unattended on the floor near a table across t1, t2, and t3.",
+      "summary": "People are walking around inside a gymnasium with tables set up, and a bag is left unattended on the floor near a table.",
+      "verdict": "OBJECT_LEFT",
+      "verification": null,
+      "whole_scene": false,
+      "zoom": "Z2"
+     },
+     "route": "agent_first",
+     "zone": "Waiting area"
+    },
+    "created": "2026-01-10T02:14:40",
+    "evidence": [],
+    "id": "A-012",
+    "linked_to": null,
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Unattended object",
+    "trace": [
+     {
+      "args": {
+       "at": "02:14:00"
+      },
+      "ok": true,
+      "result": {
+       "count": 0,
+       "rows": []
+      },
+      "site_time": "02:14:40",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-D",
+     "candidate_id": "CAM-D-hint-0095",
+     "detected_at": "2026-01-10T02:16:30",
+     "first_seen": "2026-01-10T02:15:50",
+     "kind": "unattended_object",
+     "perception": {
+      "box_px": null,
+      "cls": "object_hint",
+      "frame_size": [
+       1920,
+       1080
+      ],
+      "id": "hint-0095",
+      "image": "<run>/CAM-D/data/boards/G299/d6ac9dc78bec2bcc5e97aaae6c2a4992854328059420f471f67e4ffc6b2ebc7a.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:15:50",
+        "2026-01-10T02:16:00"
+       ],
+       [
+        "2026-01-10T02:16:10",
+        "2026-01-10T02:16:20"
+       ]
+      ],
+      "sentence": "A black bag has been left unattended on the floor near the tables across all time steps.",
+      "summary": "A black bag remains unattended on the floor of a gymnasium near foldable tables while people walk around.",
+      "verdict": "OBJECT_LEFT",
+      "verification": null,
+      "whole_scene": false,
+      "zoom": "Z2"
+     },
+     "route": "agent_first",
+     "zone": "Waiting area"
+    },
+    "created": "2026-01-10T02:16:30",
+    "evidence": [],
+    "id": "A-013",
+    "linked_to": null,
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Unattended object",
+    "trace": [
+     {
+      "args": {
+       "at": "02:15:50"
+      },
+      "ok": true,
+      "result": {
+       "count": 0,
+       "rows": []
+      },
+      "site_time": "02:16:30",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-C",
+     "candidate_id": "CAM-C-G509-0005",
+     "detected_at": "2026-01-10T02:17:43",
+     "first_seen": "2026-01-10T02:17:30",
+     "kind": "after_hours_person",
+     "perception": {
+      "box_px": [
+       480,
+       536,
+       1440,
+       804
+      ],
+      "cls": "intrusion",
+      "frame_size": [
+       1920,
+       1072
+      ],
+      "id": "G509-0005",
+      "image": "<run>/CAM-C/data/boards/G509/c27425edf92664b3a0318dd5f5105ed03e477f26effc836a27e2b87f4005c6f7.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:17:30",
+        "2026-01-10T02:17:40"
+       ]
+      ],
+      "sentence": "A person is visible walking on the stairs in forbidden zone Z1.",
+      "summary": "A person is observed walking up the stairway located within forbidden zones Z1 and Z2.",
+      "verdict": "INTRUSION",
+      "verification": "confirmed",
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "agent_first",
+     "zone": "Stairs"
+    },
+    "created": "2026-01-10T02:17:43",
+    "evidence": [],
+    "id": "A-014",
+    "linked_to": null,
+    "priority": "low",
+    "reason": "Fixed answer: the roster explains it.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Person in a closed zone",
+    "trace": [
+     {
+      "args": {
+       "at": "02:17:30"
+      },
+      "ok": true,
+      "result": {
+       "count": 0,
+       "rows": []
+      },
+      "site_time": "02:17:43",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "dismiss"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-D",
+     "candidate_id": "CAM-D-hint-0110",
+     "detected_at": "2026-01-10T02:19:00",
+     "first_seen": "2026-01-10T02:18:20",
+     "kind": "unattended_object",
+     "perception": {
+      "box_px": null,
+      "cls": "object_hint",
+      "frame_size": [
+       1920,
+       1080
+      ],
+      "id": "hint-0110",
+      "image": "<run>/CAM-D/data/boards/G299/a2042e570d641c8a5aa6abd4c5569f24d24ccd5bdf168590c3ba548b2836fbe3.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:18:20",
+        "2026-01-10T02:18:30"
+       ],
+       [
+        "2026-01-10T02:18:30",
+        "2026-01-10T02:18:40"
+       ],
+       [
+        "2026-01-10T02:18:40",
+        "2026-01-10T02:18:50"
+       ]
+      ],
+      "sentence": "A black bag sits unattended on the gym floor.",
+      "summary": "People walk around an indoor gymnasium while a bag remains unattended on the floor.",
+      "verdict": "OBJECT_LEFT",
+      "verification": null,
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "agent_first",
+     "zone": "Waiting area"
+    },
+    "created": "2026-01-10T02:19:00",
+    "evidence": [],
+    "id": "A-015",
+    "linked_to": null,
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Unattended object",
+    "trace": [
+     {
+      "args": {
+       "at": "02:18:20"
+      },
+      "ok": true,
+      "result": {
+       "count": 0,
+       "rows": []
+      },
+      "site_time": "02:19:00",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "escalate"
+   }
+  ],
+  "audit": [
+   {
+    "alert_id": "A-001",
+    "camera": "CAM-B",
+    "candidate_id": "CAM-B-Rest_FallOnFloor-0001",
+    "cost_usd": 0.001,
+    "created": "2026-01-10T02:00:13",
+    "evidence": [],
+    "first_seen": "2026-01-10T02:00:00",
+    "kind": "person_down",
+    "linked_to": null,
+    "model": "fixed",
+    "overrides": [],
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "requests": 1,
+    "run_file": "CAM-B-Rest_FallOnFloor-0001.json",
+    "site": "Snapshot test site",
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "type": "verdict",
+    "verdict": "escalate",
+    "video": null,
+    "zone": "Lobby"
+   },
+   {
+    "alert_id": "A-002",
+    "camera": "CAM-A",
+    "candidate_id": "CAM-A-Fight_OneManDown-0001",
+    "cost_usd": 0.001,
+    "created": "2026-01-10T02:00:16",
+    "evidence": [],
+    "first_seen": "2026-01-10T02:00:00",
+    "kind": "fight",
+    "linked_to": null,
+    "model": "fixed",
+    "overrides": [],
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "requests": 1,
+    "run_file": "CAM-A-Fight_OneManDown-0001.json",
+    "site": "Snapshot test site",
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "type": "verdict",
+    "verdict": "escalate",
+    "video": null,
+    "zone": "Staff room"
+   },
+   {
+    "alert_id": "A-003",
+    "camera": "CAM-E",
+    "candidate_id": "CAM-E-E-0001",
+    "cost_usd": 0.001,
+    "created": "2026-01-10T02:00:33",
+    "evidence": [],
+    "first_seen": "2026-01-10T02:00:20",
+    "kind": "after_hours_activity",
+    "linked_to": null,
+    "model": "fixed",
+    "overrides": [],
+    "priority": "low",
+    "reason": "Fixed answer: the roster explains it.",
+    "requests": 1,
+    "run_file": "CAM-E-E-0001.json",
+    "site": "Snapshot test site",
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "type": "verdict",
+    "verdict": "dismiss",
+    "video": null,
+    "zone": "Loading bay"
+   },
+   {
+    "alert_id": "A-004",
+    "camera": "CAM-C",
+    "candidate_id": "CAM-C-G509-0001",
+    "cost_usd": 0.001,
+    "created": "2026-01-10T02:03:13",
+    "evidence": [],
+    "first_seen": "2026-01-10T02:03:00",
+    "kind": "after_hours_person",
+    "linked_to": null,
+    "model": "fixed",
+    "overrides": [],
+    "priority": "low",
+    "reason": "Fixed answer: the roster explains it.",
+    "requests": 1,
+    "run_file": "CAM-C-G509-0001.json",
+    "site": "Snapshot test site",
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "type": "verdict",
+    "verdict": "dismiss",
+    "video": null,
+    "zone": "Stairs"
+   },
+   {
+    "alert_id": "A-005",
+    "camera": "CAM-E",
+    "candidate_id": "CAM-E-E-0001#2",
+    "cost_usd": 0.001,
+    "created": "2026-01-10T02:03:20",
+    "evidence": [],
+    "first_seen": "2026-01-10T02:03:10",
+    "kind": "after_hours_activity",
+    "linked_to": null,
+    "model": "fixed",
+    "overrides": [],
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "requests": 1,
+    "run_file": "CAM-E-E-0001#2.json",
+    "site": "Snapshot test site",
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "type": "verdict",
+    "verdict": "escalate",
+    "video": null,
+    "zone": "Loading bay"
+   },
+   {
+    "alert_id": "A-006",
+    "camera": "CAM-E",
+    "candidate_id": "CAM-E-E-0001#3",
+    "cost_usd": 0.001,
+    "created": "2026-01-10T02:03:23",
+    "evidence": [],
+    "first_seen": "2026-01-10T02:03:10",
+    "kind": "after_hours_person",
+    "linked_to": null,
+    "model": "fixed",
+    "overrides": [],
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "requests": 1,
+    "run_file": "CAM-E-E-0001#3.json",
+    "site": "Snapshot test site",
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "type": "verdict",
+    "verdict": "escalate",
+    "video": null,
+    "zone": "Loading bay"
+   },
+   {
+    "alert_id": "A-007",
+    "camera": "CAM-C",
+    "candidate_id": "CAM-C-G509-0002",
+    "cost_usd": 0.001,
+    "created": "2026-01-10T02:05:23",
+    "evidence": [],
+    "first_seen": "2026-01-10T02:05:10",
+    "kind": "after_hours_person",
+    "linked_to": null,
+    "model": "fixed",
+    "overrides": [],
+    "priority": "low",
+    "reason": "Fixed answer: the roster explains it.",
+    "requests": 1,
+    "run_file": "CAM-C-G509-0002.json",
+    "site": "Snapshot test site",
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "type": "verdict",
+    "verdict": "dismiss",
+    "video": null,
+    "zone": "Stairs"
+   },
+   {
+    "alert_id": "A-008",
+    "camera": "CAM-D",
+    "candidate_id": "CAM-D-hint-0033",
+    "cost_usd": 0.001,
+    "created": "2026-01-10T02:06:10",
+    "evidence": [],
+    "first_seen": "2026-01-10T02:05:30",
+    "kind": "unattended_object",
+    "linked_to": null,
+    "model": "fixed",
+    "overrides": [],
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "requests": 1,
+    "run_file": "CAM-D-hint-0033.json",
+    "site": "Snapshot test site",
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "type": "verdict",
+    "verdict": "escalate",
+    "video": null,
+    "zone": "Waiting area"
+   },
+   {
+    "alert_id": "A-009",
+    "camera": "CAM-C",
+    "candidate_id": "CAM-C-G509-0003",
+    "cost_usd": 0.001,
+    "created": "2026-01-10T02:06:37",
+    "evidence": [],
+    "first_seen": "2026-01-10T02:06:20",
+    "kind": "after_hours_person",
+    "linked_to": null,
+    "model": "fixed",
+    "overrides": [],
+    "priority": "low",
+    "reason": "Fixed answer: the roster explains it.",
+    "requests": 1,
+    "run_file": "CAM-C-G509-0003.json",
+    "site": "Snapshot test site",
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "type": "verdict",
+    "verdict": "dismiss",
+    "video": null,
+    "zone": "Stairs"
+   },
+   {
+    "alert_id": "A-010",
+    "camera": "CAM-C",
+    "candidate_id": "CAM-C-G509-0004",
+    "cost_usd": 0.001,
+    "created": "2026-01-10T02:11:34",
+    "evidence": [],
+    "first_seen": "2026-01-10T02:11:20",
+    "kind": "after_hours_person",
+    "linked_to": null,
+    "model": "fixed",
+    "overrides": [],
+    "priority": "low",
+    "reason": "Fixed answer: the roster explains it.",
+    "requests": 1,
+    "run_file": "CAM-C-G509-0004.json",
+    "site": "Snapshot test site",
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "type": "verdict",
+    "verdict": "dismiss",
+    "video": null,
+    "zone": "Stairs"
+   },
+   {
+    "alert_id": "A-011",
+    "camera": "CAM-D",
+    "candidate_id": "CAM-D-hint-0066",
+    "cost_usd": 0.001,
+    "created": "2026-01-10T02:11:40",
+    "evidence": [],
+    "first_seen": "2026-01-10T02:11:00",
+    "kind": "unattended_object",
+    "linked_to": null,
+    "model": "fixed",
+    "overrides": [],
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "requests": 1,
+    "run_file": "CAM-D-hint-0066.json",
+    "site": "Snapshot test site",
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "type": "verdict",
+    "verdict": "escalate",
+    "video": null,
+    "zone": "Waiting area"
+   },
+   {
+    "alert_id": "A-012",
+    "camera": "CAM-D",
+    "candidate_id": "CAM-D-hint-0084",
+    "cost_usd": 0.001,
+    "created": "2026-01-10T02:14:40",
+    "evidence": [],
+    "first_seen": "2026-01-10T02:14:00",
+    "kind": "unattended_object",
+    "linked_to": null,
+    "model": "fixed",
+    "overrides": [],
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "requests": 1,
+    "run_file": "CAM-D-hint-0084.json",
+    "site": "Snapshot test site",
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "type": "verdict",
+    "verdict": "escalate",
+    "video": null,
+    "zone": "Waiting area"
+   },
+   {
+    "alert_id": "A-013",
+    "camera": "CAM-D",
+    "candidate_id": "CAM-D-hint-0095",
+    "cost_usd": 0.001,
+    "created": "2026-01-10T02:16:30",
+    "evidence": [],
+    "first_seen": "2026-01-10T02:15:50",
+    "kind": "unattended_object",
+    "linked_to": null,
+    "model": "fixed",
+    "overrides": [],
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "requests": 1,
+    "run_file": "CAM-D-hint-0095.json",
+    "site": "Snapshot test site",
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "type": "verdict",
+    "verdict": "escalate",
+    "video": null,
+    "zone": "Waiting area"
+   },
+   {
+    "alert_id": "A-014",
+    "camera": "CAM-C",
+    "candidate_id": "CAM-C-G509-0005",
+    "cost_usd": 0.001,
+    "created": "2026-01-10T02:17:43",
+    "evidence": [],
+    "first_seen": "2026-01-10T02:17:30",
+    "kind": "after_hours_person",
+    "linked_to": null,
+    "model": "fixed",
+    "overrides": [],
+    "priority": "low",
+    "reason": "Fixed answer: the roster explains it.",
+    "requests": 1,
+    "run_file": "CAM-C-G509-0005.json",
+    "site": "Snapshot test site",
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "type": "verdict",
+    "verdict": "dismiss",
+    "video": null,
+    "zone": "Stairs"
+   },
+   {
+    "alert_id": "A-015",
+    "camera": "CAM-D",
+    "candidate_id": "CAM-D-hint-0110",
+    "cost_usd": 0.001,
+    "created": "2026-01-10T02:19:00",
+    "evidence": [],
+    "first_seen": "2026-01-10T02:18:20",
+    "kind": "unattended_object",
+    "linked_to": null,
+    "model": "fixed",
+    "overrides": [],
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "requests": 1,
+    "run_file": "CAM-D-hint-0110.json",
+    "site": "Snapshot test site",
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "type": "verdict",
+    "verdict": "escalate",
+    "video": null,
+    "zone": "Waiting area"
+   }
+  ],
+  "result": {
+   "cards": [
+    {
+     "agent_s": 4.0,
+     "camera": "CAM-B",
+     "card": "A-001",
+     "cost_usd": 0.001,
+     "dismissed_by": null,
+     "follow_ups": [],
+     "guard_visible": "2026-01-10T02:00:13",
+     "kind": "person_down",
+     "kinds": [
+      "person_down"
+     ],
+     "matched_labels": [],
+     "perception_ids": [
+      "CAM-B-Rest_FallOnFloor-0001",
+      "CAM-B-Rest_FallOnFloor-0002"
+     ],
+     "perception_time": "2026-01-10T02:00:13",
+     "priority": "high",
+     "reason": "Fixed answer: sent to a person.",
+     "route": "shown_first",
+     "shown": [
+      {
+       "at": "2026-01-10T02:00:13",
+       "row": "release",
+       "spans": [
+        [
+         "2026-01-10T02:00:00",
+         "2026-01-10T02:00:10"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:00:13"
+      },
+      {
+       "at": "2026-01-10T02:00:13",
+       "row": "attach",
+       "spans": [
+        [
+         "2026-01-10T02:00:00",
+         "2026-01-10T02:00:10"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:00:13"
+      },
+      {
+       "at": "2026-01-10T02:00:26",
+       "row": "update",
+       "spans": [
+        [
+         "2026-01-10T02:00:10",
+         "2026-01-10T02:00:20"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:00:26"
+      },
+      {
+       "at": "2026-01-10T02:00:26",
+       "row": "update",
+       "spans": [
+        [
+         "2026-01-10T02:00:10",
+         "2026-01-10T02:00:20"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:00:26"
+      },
+      {
+       "at": "2026-01-10T02:00:32",
+       "row": "update",
+       "spans": [
+        [
+         "2026-01-10T02:00:20",
+         "2026-01-10T02:00:30"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:00:32"
+      },
+      {
+       "at": "2026-01-10T02:00:44",
+       "row": "update",
+       "spans": [
+        [
+         "2026-01-10T02:00:30",
+         "2026-01-10T02:00:40"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:00:44"
+      }
+     ],
+     "title": "Person on the floor",
+     "tools": [
+      "roster"
+     ],
+     "verdict": "escalate"
+    },
+    {
+     "agent_s": 4.0,
+     "camera": "CAM-A",
+     "card": "A-002",
+     "cost_usd": 0.001,
+     "dismissed_by": null,
+     "follow_ups": [],
+     "guard_visible": "2026-01-10T02:00:16",
+     "kind": "fight",
+     "kinds": [
+      "fight",
+      "person_down"
+     ],
+     "matched_labels": [
+      "CAM-A-1"
+     ],
+     "perception_ids": [
+      "CAM-A-Fight_OneManDown-0001",
+      "CAM-A-Fight_OneManDown-0002",
+      "CAM-A-Fight_OneManDown-0003",
+      "CAM-A-Fight_OneManDown-0004"
+     ],
+     "perception_time": "2026-01-10T02:00:16",
+     "priority": "high",
+     "reason": "Fixed answer: sent to a person.",
+     "route": "shown_first",
+     "shown": [
+      {
+       "at": "2026-01-10T02:00:16",
+       "row": "release",
+       "spans": [
+        [
+         "2026-01-10T02:00:00",
+         "2026-01-10T02:00:10"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:00:16"
+      },
+      {
+       "at": "2026-01-10T02:00:16",
+       "row": "attach",
+       "spans": [
+        [
+         "2026-01-10T02:00:00",
+         "2026-01-10T02:00:10"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:00:16"
+      },
+      {
+       "at": "2026-01-10T02:00:22",
+       "row": "attach",
+       "spans": [
+        [
+         "2026-01-10T02:00:10",
+         "2026-01-10T02:00:20"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:00:22"
+      },
+      {
+       "at": "2026-01-10T02:00:22",
+       "row": "attach",
+       "spans": [
+        [
+         "2026-01-10T02:00:10",
+         "2026-01-10T02:00:20"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:00:22"
+      }
+     ],
+     "title": "Fight, person on the floor",
+     "tools": [
+      "roster"
+     ],
+     "verdict": "escalate"
+    },
+    {
+     "agent_s": 4.0,
+     "camera": "CAM-E",
+     "card": "A-003",
+     "cost_usd": 0.003,
+     "dismissed_by": "agent",
+     "follow_ups": [
+      {
+       "agent_s": 4.0,
+       "alert": "A-005",
+       "candidate_id": "CAM-E-E-0001#2",
+       "cost_usd": 0.001,
+       "dismissed_by": null,
+       "guard_visible": "2026-01-10T02:03:24",
+       "perception_time": "2026-01-10T02:03:20",
+       "priority": "high",
+       "reason": "Fixed answer: sent to a person.",
+       "tools": [
+        "roster"
+       ],
+       "verdict": "escalate"
+      },
+      {
+       "agent_s": 4.0,
+       "alert": "A-006",
+       "candidate_id": "CAM-E-E-0001#3",
+       "cost_usd": 0.001,
+       "dismissed_by": null,
+       "guard_visible": "2026-01-10T02:03:27",
+       "perception_time": "2026-01-10T02:03:23",
+       "priority": "high",
+       "reason": "Fixed answer: sent to a person.",
+       "tools": [
+        "roster"
+       ],
+       "verdict": "escalate"
+      }
+     ],
+     "guard_visible": null,
+     "kind": "after_hours_activity",
+     "kinds": [
+      "after_hours_activity",
+      "after_hours_person"
+     ],
+     "matched_labels": [
+      "CAM-E-1"
+     ],
+     "perception_ids": [
+      "CAM-E-E-0001"
+     ],
+     "perception_time": "2026-01-10T02:00:33",
+     "priority": "low",
+     "reason": "Fixed answer: the roster explains it.",
+     "route": "agent_first",
+     "shown": [
+      {
+       "at": "2026-01-10T02:00:33",
+       "row": "release",
+       "spans": [
+        [
+         "2026-01-10T02:00:20",
+         "2026-01-10T02:00:30"
+        ]
+       ],
+       "verdict": "dismiss",
+       "visible": null
+      },
+      {
+       "at": "2026-01-10T02:00:40",
+       "row": "update",
+       "spans": [
+        [
+         "2026-01-10T02:00:30",
+         "2026-01-10T02:00:40"
+        ]
+       ],
+       "verdict": "dismiss",
+       "visible": null
+      },
+      {
+       "at": "2026-01-10T02:03:20",
+       "row": "follow_up",
+       "spans": [
+        [
+         "2026-01-10T02:03:10",
+         "2026-01-10T02:03:20"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:03:24"
+      },
+      {
+       "at": "2026-01-10T02:03:23",
+       "row": "follow_up",
+       "spans": [
+        [
+         "2026-01-10T02:03:10",
+         "2026-01-10T02:03:20"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:03:27"
+      }
+     ],
+     "title": "Movement in a closed zone",
+     "tools": [
+      "roster"
+     ],
+     "verdict": "dismiss"
+    },
+    {
+     "agent_s": 4.0,
+     "camera": "CAM-C",
+     "card": "A-004",
+     "cost_usd": 0.001,
+     "dismissed_by": "agent",
+     "follow_ups": [],
+     "guard_visible": null,
+     "kind": "after_hours_person",
+     "kinds": [
+      "after_hours_person"
+     ],
+     "matched_labels": [
+      "CAM-C-1"
+     ],
+     "perception_ids": [
+      "CAM-C-G509-0001"
+     ],
+     "perception_time": "2026-01-10T02:03:13",
+     "priority": "low",
+     "reason": "Fixed answer: the roster explains it.",
+     "route": "agent_first",
+     "shown": [
+      {
+       "at": "2026-01-10T02:03:13",
+       "row": "release",
+       "spans": [
+        [
+         "2026-01-10T02:03:00",
+         "2026-01-10T02:03:10"
+        ]
+       ],
+       "verdict": "dismiss",
+       "visible": null
+      },
+      {
+       "at": "2026-01-10T02:03:20",
+       "row": "update",
+       "spans": [
+        [
+         "2026-01-10T02:03:10",
+         "2026-01-10T02:03:20"
+        ]
+       ],
+       "verdict": "dismiss",
+       "visible": null
+      },
+      {
+       "at": "2026-01-10T02:03:24",
+       "row": "update",
+       "spans": [],
+       "verdict": "dismiss",
+       "visible": null
+      }
+     ],
+     "title": "Person in a closed zone",
+     "tools": [
+      "roster"
+     ],
+     "verdict": "dismiss"
+    },
+    {
+     "agent_s": 4.0,
+     "camera": "CAM-C",
+     "card": "A-007",
+     "cost_usd": 0.001,
+     "dismissed_by": "agent",
+     "follow_ups": [],
+     "guard_visible": null,
+     "kind": "after_hours_person",
+     "kinds": [
+      "after_hours_person"
+     ],
+     "matched_labels": [],
+     "perception_ids": [
+      "CAM-C-G509-0002"
+     ],
+     "perception_time": "2026-01-10T02:05:23",
+     "priority": "low",
+     "reason": "Fixed answer: the roster explains it.",
+     "route": "agent_first",
+     "shown": [
+      {
+       "at": "2026-01-10T02:05:23",
+       "row": "release",
+       "spans": [
+        [
+         "2026-01-10T02:05:10",
+         "2026-01-10T02:05:20"
+        ]
+       ],
+       "verdict": "dismiss",
+       "visible": null
+      }
+     ],
+     "title": "Person in a closed zone",
+     "tools": [
+      "roster"
+     ],
+     "verdict": "dismiss"
+    },
+    {
+     "agent_s": 4.0,
+     "camera": "CAM-D",
+     "card": "A-008",
+     "cost_usd": 0.001,
+     "dismissed_by": null,
+     "follow_ups": [],
+     "guard_visible": "2026-01-10T02:06:14",
+     "kind": "unattended_object",
+     "kinds": [
+      "unattended_object"
+     ],
+     "matched_labels": [
+      "CAM-D-1"
+     ],
+     "perception_ids": [
+      "CAM-D-hint-0033"
+     ],
+     "perception_time": "2026-01-10T02:06:10",
+     "priority": "high",
+     "reason": "Fixed answer: sent to a person.",
+     "route": "agent_first",
+     "shown": [
+      {
+       "at": "2026-01-10T02:06:10",
+       "row": "release",
+       "spans": [
+        [
+         "2026-01-10T02:05:30",
+         "2026-01-10T02:05:40"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:06:14"
+      }
+     ],
+     "title": "Unattended object",
+     "tools": [
+      "roster"
+     ],
+     "verdict": "escalate"
+    },
+    {
+     "agent_s": 4.0,
+     "camera": "CAM-C",
+     "card": "A-009",
+     "cost_usd": 0.001,
+     "dismissed_by": "agent",
+     "follow_ups": [],
+     "guard_visible": null,
+     "kind": "after_hours_person",
+     "kinds": [
+      "after_hours_person"
+     ],
+     "matched_labels": [],
+     "perception_ids": [
+      "CAM-C-G509-0003"
+     ],
+     "perception_time": "2026-01-10T02:06:37",
+     "priority": "low",
+     "reason": "Fixed answer: the roster explains it.",
+     "route": "agent_first",
+     "shown": [
+      {
+       "at": "2026-01-10T02:06:37",
+       "row": "release",
+       "spans": [
+        [
+         "2026-01-10T02:06:20",
+         "2026-01-10T02:06:30"
+        ]
+       ],
+       "verdict": "dismiss",
+       "visible": null
+      }
+     ],
+     "title": "Person in a closed zone",
+     "tools": [
+      "roster"
+     ],
+     "verdict": "dismiss"
+    },
+    {
+     "agent_s": 4.0,
+     "camera": "CAM-C",
+     "card": "A-010",
+     "cost_usd": 0.001,
+     "dismissed_by": "agent",
+     "follow_ups": [],
+     "guard_visible": null,
+     "kind": "after_hours_person",
+     "kinds": [
+      "after_hours_person"
+     ],
+     "matched_labels": [
+      "CAM-C-2"
+     ],
+     "perception_ids": [
+      "CAM-C-G509-0004"
+     ],
+     "perception_time": "2026-01-10T02:11:34",
+     "priority": "low",
+     "reason": "Fixed answer: the roster explains it.",
+     "route": "agent_first",
+     "shown": [
+      {
+       "at": "2026-01-10T02:11:34",
+       "row": "release",
+       "spans": [
+        [
+         "2026-01-10T02:11:20",
+         "2026-01-10T02:11:30"
+        ]
+       ],
+       "verdict": "dismiss",
+       "visible": null
+      },
+      {
+       "at": "2026-01-10T02:11:40",
+       "row": "update",
+       "spans": [
+        [
+         "2026-01-10T02:11:30",
+         "2026-01-10T02:11:40"
+        ]
+       ],
+       "verdict": "dismiss",
+       "visible": null
+      },
+      {
+       "at": "2026-01-10T02:11:45",
+       "row": "update",
+       "spans": [],
+       "verdict": "dismiss",
+       "visible": null
+      }
+     ],
+     "title": "Person in a closed zone",
+     "tools": [
+      "roster"
+     ],
+     "verdict": "dismiss"
+    },
+    {
+     "agent_s": 4.0,
+     "camera": "CAM-D",
+     "card": "A-011",
+     "cost_usd": 0.001,
+     "dismissed_by": null,
+     "follow_ups": [],
+     "guard_visible": "2026-01-10T02:11:44",
+     "kind": "unattended_object",
+     "kinds": [
+      "unattended_object"
+     ],
+     "matched_labels": [],
+     "perception_ids": [
+      "CAM-D-hint-0066"
+     ],
+     "perception_time": "2026-01-10T02:11:40",
+     "priority": "high",
+     "reason": "Fixed answer: sent to a person.",
+     "route": "agent_first",
+     "shown": [
+      {
+       "at": "2026-01-10T02:11:40",
+       "row": "release",
+       "spans": [
+        [
+         "2026-01-10T02:11:00",
+         "2026-01-10T02:11:10"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:11:44"
+      }
+     ],
+     "title": "Unattended object",
+     "tools": [
+      "roster"
+     ],
+     "verdict": "escalate"
+    },
+    {
+     "agent_s": 4.0,
+     "camera": "CAM-D",
+     "card": "A-012",
+     "cost_usd": 0.001,
+     "dismissed_by": null,
+     "follow_ups": [],
+     "guard_visible": "2026-01-10T02:14:44",
+     "kind": "unattended_object",
+     "kinds": [
+      "unattended_object"
+     ],
+     "matched_labels": [],
+     "perception_ids": [
+      "CAM-D-hint-0084"
+     ],
+     "perception_time": "2026-01-10T02:14:40",
+     "priority": "high",
+     "reason": "Fixed answer: sent to a person.",
+     "route": "agent_first",
+     "shown": [
+      {
+       "at": "2026-01-10T02:14:40",
+       "row": "release",
+       "spans": [
+        [
+         "2026-01-10T02:14:00",
+         "2026-01-10T02:14:10"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:14:44"
+      },
+      {
+       "at": "2026-01-10T02:14:53",
+       "row": "update",
+       "spans": [
+        [
+         "2026-01-10T02:14:40",
+         "2026-01-10T02:14:50"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:14:53"
+      }
+     ],
+     "title": "Unattended object",
+     "tools": [
+      "roster"
+     ],
+     "verdict": "escalate"
+    },
+    {
+     "agent_s": 4.0,
+     "camera": "CAM-D",
+     "card": "A-013",
+     "cost_usd": 0.001,
+     "dismissed_by": null,
+     "follow_ups": [],
+     "guard_visible": "2026-01-10T02:16:34",
+     "kind": "unattended_object",
+     "kinds": [
+      "unattended_object"
+     ],
+     "matched_labels": [],
+     "perception_ids": [
+      "CAM-D-hint-0095"
+     ],
+     "perception_time": "2026-01-10T02:16:30",
+     "priority": "high",
+     "reason": "Fixed answer: sent to a person.",
+     "route": "agent_first",
+     "shown": [
+      {
+       "at": "2026-01-10T02:16:30",
+       "row": "release",
+       "spans": [
+        [
+         "2026-01-10T02:15:50",
+         "2026-01-10T02:16:00"
+        ],
+        [
+         "2026-01-10T02:16:10",
+         "2026-01-10T02:16:20"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:16:34"
+      },
+      {
+       "at": "2026-01-10T02:16:45",
+       "row": "update",
+       "spans": [
+        [
+         "2026-01-10T02:16:30",
+         "2026-01-10T02:16:40"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:16:45"
+      },
+      {
+       "at": "2026-01-10T02:17:23",
+       "row": "update",
+       "spans": [
+        [
+         "2026-01-10T02:17:10",
+         "2026-01-10T02:17:20"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:17:23"
+      }
+     ],
+     "title": "Unattended object",
+     "tools": [
+      "roster"
+     ],
+     "verdict": "escalate"
+    },
+    {
+     "agent_s": 4.0,
+     "camera": "CAM-C",
+     "card": "A-014",
+     "cost_usd": 0.001,
+     "dismissed_by": "agent",
+     "follow_ups": [],
+     "guard_visible": null,
+     "kind": "after_hours_person",
+     "kinds": [
+      "after_hours_person"
+     ],
+     "matched_labels": [],
+     "perception_ids": [
+      "CAM-C-G509-0005"
+     ],
+     "perception_time": "2026-01-10T02:17:43",
+     "priority": "low",
+     "reason": "Fixed answer: the roster explains it.",
+     "route": "agent_first",
+     "shown": [
+      {
+       "at": "2026-01-10T02:17:43",
+       "row": "release",
+       "spans": [
+        [
+         "2026-01-10T02:17:30",
+         "2026-01-10T02:17:40"
+        ]
+       ],
+       "verdict": "dismiss",
+       "visible": null
+      },
+      {
+       "at": "2026-01-10T02:17:50",
+       "row": "update",
+       "spans": [
+        [
+         "2026-01-10T02:17:40",
+         "2026-01-10T02:17:50"
+        ]
+       ],
+       "verdict": "dismiss",
+       "visible": null
+      },
+      {
+       "at": "2026-01-10T02:17:54",
+       "row": "update",
+       "spans": [],
+       "verdict": "dismiss",
+       "visible": null
+      }
+     ],
+     "title": "Person in a closed zone",
+     "tools": [
+      "roster"
+     ],
+     "verdict": "dismiss"
+    },
+    {
+     "agent_s": 4.0,
+     "camera": "CAM-D",
+     "card": "A-015",
+     "cost_usd": 0.001,
+     "dismissed_by": null,
+     "follow_ups": [],
+     "guard_visible": "2026-01-10T02:19:04",
+     "kind": "unattended_object",
+     "kinds": [
+      "unattended_object"
+     ],
+     "matched_labels": [],
+     "perception_ids": [
+      "CAM-D-hint-0110"
+     ],
+     "perception_time": "2026-01-10T02:19:00",
+     "priority": "high",
+     "reason": "Fixed answer: sent to a person.",
+     "route": "agent_first",
+     "shown": [
+      {
+       "at": "2026-01-10T02:19:00",
+       "row": "release",
+       "spans": [
+        [
+         "2026-01-10T02:18:20",
+         "2026-01-10T02:18:30"
+        ],
+        [
+         "2026-01-10T02:18:30",
+         "2026-01-10T02:18:40"
+        ],
+        [
+         "2026-01-10T02:18:40",
+         "2026-01-10T02:18:50"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:19:04"
+      },
+      {
+       "at": "2026-01-10T02:19:03",
+       "row": "update",
+       "spans": [
+        [
+         "2026-01-10T02:18:50",
+         "2026-01-10T02:19:00"
+        ]
+       ],
+       "verdict": "escalate",
+       "visible": "2026-01-10T02:19:04"
+      }
+     ],
+     "title": "Unattended object",
+     "tools": [
+      "roster"
+     ],
+     "verdict": "escalate"
+    }
+   ],
+   "events": [
+    {
+     "camera": "CAM-A",
+     "cards": [
+      "A-002"
+     ],
+     "correct": true,
+     "event": "CAM-A-1",
+     "first_seen": "02:00:02",
+     "reached_a_person": true,
+     "real": true,
+     "time_to_alert_s": 14.0,
+     "type": "fight",
+     "verdict": "escalate"
+    },
+    {
+     "camera": "CAM-C",
+     "cards": [
+      "A-004"
+     ],
+     "correct": true,
+     "event": "CAM-C-1",
+     "first_seen": "02:03:05",
+     "reached_a_person": false,
+     "real": false,
+     "time_to_alert_s": null,
+     "type": "after_hours_person",
+     "verdict": "dismiss"
+    },
+    {
+     "camera": "CAM-E",
+     "cards": [
+      "A-003"
+     ],
+     "correct": true,
+     "event": "CAM-E-1",
+     "first_seen": "02:03:12",
+     "reached_a_person": true,
+     "real": true,
+     "time_to_alert_s": 12.0,
+     "type": "after_hours_vehicle",
+     "verdict": "escalate"
+    },
+    {
+     "camera": "CAM-D",
+     "cards": [
+      "A-008"
+     ],
+     "correct": true,
+     "event": "CAM-D-1",
+     "first_seen": "02:05:35",
+     "reached_a_person": true,
+     "real": true,
+     "time_to_alert_s": 39.0,
+     "type": "unattended_object",
+     "verdict": "escalate"
+    },
+    {
+     "camera": "CAM-B",
+     "cards": [],
+     "correct": true,
+     "event": "CAM-B-1",
+     "first_seen": "02:06:40",
+     "reached_a_person": false,
+     "real": false,
+     "time_to_alert_s": null,
+     "type": "person_down",
+     "verdict": "no alert"
+    },
+    {
+     "camera": "CAM-C",
+     "cards": [
+      "A-010"
+     ],
+     "correct": false,
+     "event": "CAM-C-2",
+     "first_seen": "02:11:30",
+     "reached_a_person": false,
+     "real": true,
+     "time_to_alert_s": null,
+     "type": "after_hours_person",
+     "verdict": "dismiss"
+    }
+   ],
+   "summary": {
+    "agent_cost_usd": 0.015,
+    "alerts_reduction_pct": 52.6,
+    "alerts_sent_to_a_person": 9,
+    "cameras_without_perception_output": [],
+    "candidates": 19,
+    "cards": 13,
+    "cards_reaching_a_person": 8,
+    "follow_ups": 2,
+    "median_time_to_alert_s": 14.0,
+    "missed_urgent_events": 0,
+    "perception_alerts": 12,
+    "perception_alerts_not_released": 1,
+    "perception_cost_usd": 0.0,
+    "real_events_kept_pct": 75.0,
+    "reduction_vs_perception_pct": 33.3,
+    "total_cost_usd": 0.015,
+    "unmatched_cards": 8,
+    "updates": 15,
+    "urgent_events_kept_pct": 100.0
+   },
+   "unmatched": [
+    {
+     "camera": "CAM-B",
+     "card": "A-001",
+     "perception_time": "2026-01-10T02:00:13",
+     "reason": "Fixed answer: sent to a person.",
+     "route": "shown_first",
+     "title": "Person on the floor",
+     "verdict": "escalate"
+    },
+    {
+     "camera": "CAM-C",
+     "card": "A-007",
+     "perception_time": "2026-01-10T02:05:23",
+     "reason": "Fixed answer: the roster explains it.",
+     "route": "agent_first",
+     "title": "Person in a closed zone",
+     "verdict": "dismiss"
+    },
+    {
+     "camera": "CAM-C",
+     "card": "A-009",
+     "perception_time": "2026-01-10T02:06:37",
+     "reason": "Fixed answer: the roster explains it.",
+     "route": "agent_first",
+     "title": "Person in a closed zone",
+     "verdict": "dismiss"
+    },
+    {
+     "camera": "CAM-D",
+     "card": "A-011",
+     "perception_time": "2026-01-10T02:11:40",
+     "reason": "Fixed answer: sent to a person.",
+     "route": "agent_first",
+     "title": "Unattended object",
+     "verdict": "escalate"
+    },
+    {
+     "camera": "CAM-D",
+     "card": "A-012",
+     "perception_time": "2026-01-10T02:14:40",
+     "reason": "Fixed answer: sent to a person.",
+     "route": "agent_first",
+     "title": "Unattended object",
+     "verdict": "escalate"
+    },
+    {
+     "camera": "CAM-D",
+     "card": "A-013",
+     "perception_time": "2026-01-10T02:16:30",
+     "reason": "Fixed answer: sent to a person.",
+     "route": "agent_first",
+     "title": "Unattended object",
+     "verdict": "escalate"
+    },
+    {
+     "camera": "CAM-C",
+     "card": "A-014",
+     "perception_time": "2026-01-10T02:17:43",
+     "reason": "Fixed answer: the roster explains it.",
+     "route": "agent_first",
+     "title": "Person in a closed zone",
+     "verdict": "dismiss"
+    },
+    {
+     "camera": "CAM-D",
+     "card": "A-015",
+     "perception_time": "2026-01-10T02:19:00",
+     "reason": "Fixed answer: sent to a person.",
+     "route": "agent_first",
+     "title": "Unattended object",
+     "verdict": "escalate"
+    }
+   ]
+  },
+  "run_log": [
+   {
+    "agent_s": 4.0,
+    "camera": "CAM-B",
+    "card": "A-001",
+    "cost_usd": 0.001,
+    "dismissed_by": null,
+    "follow_ups": [],
+    "guard_visible": "2026-01-10T02:00:13",
+    "kind": "person_down",
+    "kinds": [
+     "person_down"
+    ],
+    "matched_labels": [],
+    "perception_ids": [
+     "CAM-B-Rest_FallOnFloor-0001",
+     "CAM-B-Rest_FallOnFloor-0002"
+    ],
+    "perception_time": "2026-01-10T02:00:13",
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "route": "shown_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:00:13",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:00:00",
+        "2026-01-10T02:00:10"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:13"
+     },
+     {
+      "at": "2026-01-10T02:00:13",
+      "row": "attach",
+      "spans": [
+       [
+        "2026-01-10T02:00:00",
+        "2026-01-10T02:00:10"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:13"
+     },
+     {
+      "at": "2026-01-10T02:00:26",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:00:10",
+        "2026-01-10T02:00:20"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:26"
+     },
+     {
+      "at": "2026-01-10T02:00:26",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:00:10",
+        "2026-01-10T02:00:20"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:26"
+     },
+     {
+      "at": "2026-01-10T02:00:32",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:00:20",
+        "2026-01-10T02:00:30"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:32"
+     },
+     {
+      "at": "2026-01-10T02:00:44",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:00:30",
+        "2026-01-10T02:00:40"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:44"
+     }
+    ],
+    "title": "Person on the floor",
+    "tools": [
+     "roster"
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "agent_s": 4.0,
+    "camera": "CAM-A",
+    "card": "A-002",
+    "cost_usd": 0.001,
+    "dismissed_by": null,
+    "follow_ups": [],
+    "guard_visible": "2026-01-10T02:00:16",
+    "kind": "fight",
+    "kinds": [
+     "fight",
+     "person_down"
+    ],
+    "matched_labels": [
+     "CAM-A-1"
+    ],
+    "perception_ids": [
+     "CAM-A-Fight_OneManDown-0001",
+     "CAM-A-Fight_OneManDown-0002",
+     "CAM-A-Fight_OneManDown-0003",
+     "CAM-A-Fight_OneManDown-0004"
+    ],
+    "perception_time": "2026-01-10T02:00:16",
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "route": "shown_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:00:16",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:00:00",
+        "2026-01-10T02:00:10"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:16"
+     },
+     {
+      "at": "2026-01-10T02:00:16",
+      "row": "attach",
+      "spans": [
+       [
+        "2026-01-10T02:00:00",
+        "2026-01-10T02:00:10"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:16"
+     },
+     {
+      "at": "2026-01-10T02:00:22",
+      "row": "attach",
+      "spans": [
+       [
+        "2026-01-10T02:00:10",
+        "2026-01-10T02:00:20"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:22"
+     },
+     {
+      "at": "2026-01-10T02:00:22",
+      "row": "attach",
+      "spans": [
+       [
+        "2026-01-10T02:00:10",
+        "2026-01-10T02:00:20"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:22"
+     }
+    ],
+    "title": "Fight, person on the floor",
+    "tools": [
+     "roster"
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "agent_s": 4.0,
+    "camera": "CAM-E",
+    "card": "A-003",
+    "cost_usd": 0.003,
+    "dismissed_by": "agent",
+    "follow_ups": [
+     {
+      "agent_s": 4.0,
+      "alert": "A-005",
+      "candidate_id": "CAM-E-E-0001#2",
+      "cost_usd": 0.001,
+      "dismissed_by": null,
+      "guard_visible": "2026-01-10T02:03:24",
+      "perception_time": "2026-01-10T02:03:20",
+      "priority": "high",
+      "reason": "Fixed answer: sent to a person.",
+      "tools": [
+       "roster"
+      ],
+      "verdict": "escalate"
+     },
+     {
+      "agent_s": 4.0,
+      "alert": "A-006",
+      "candidate_id": "CAM-E-E-0001#3",
+      "cost_usd": 0.001,
+      "dismissed_by": null,
+      "guard_visible": "2026-01-10T02:03:27",
+      "perception_time": "2026-01-10T02:03:23",
+      "priority": "high",
+      "reason": "Fixed answer: sent to a person.",
+      "tools": [
+       "roster"
+      ],
+      "verdict": "escalate"
+     }
+    ],
+    "guard_visible": null,
+    "kind": "after_hours_activity",
+    "kinds": [
+     "after_hours_activity",
+     "after_hours_person"
+    ],
+    "matched_labels": [
+     "CAM-E-1"
+    ],
+    "perception_ids": [
+     "CAM-E-E-0001"
+    ],
+    "perception_time": "2026-01-10T02:00:33",
+    "priority": "low",
+    "reason": "Fixed answer: the roster explains it.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:00:33",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:00:20",
+        "2026-01-10T02:00:30"
+       ]
+      ],
+      "verdict": "dismiss",
+      "visible": null
+     },
+     {
+      "at": "2026-01-10T02:00:40",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:00:30",
+        "2026-01-10T02:00:40"
+       ]
+      ],
+      "verdict": "dismiss",
+      "visible": null
+     },
+     {
+      "at": "2026-01-10T02:03:20",
+      "row": "follow_up",
+      "spans": [
+       [
+        "2026-01-10T02:03:10",
+        "2026-01-10T02:03:20"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:03:24"
+     },
+     {
+      "at": "2026-01-10T02:03:23",
+      "row": "follow_up",
+      "spans": [
+       [
+        "2026-01-10T02:03:10",
+        "2026-01-10T02:03:20"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:03:27"
+     }
+    ],
+    "title": "Movement in a closed zone",
+    "tools": [
+     "roster"
+    ],
+    "verdict": "dismiss"
+   },
+   {
+    "agent_s": 4.0,
+    "camera": "CAM-C",
+    "card": "A-004",
+    "cost_usd": 0.001,
+    "dismissed_by": "agent",
+    "follow_ups": [],
+    "guard_visible": null,
+    "kind": "after_hours_person",
+    "kinds": [
+     "after_hours_person"
+    ],
+    "matched_labels": [
+     "CAM-C-1"
+    ],
+    "perception_ids": [
+     "CAM-C-G509-0001"
+    ],
+    "perception_time": "2026-01-10T02:03:13",
+    "priority": "low",
+    "reason": "Fixed answer: the roster explains it.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:03:13",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:03:00",
+        "2026-01-10T02:03:10"
+       ]
+      ],
+      "verdict": "dismiss",
+      "visible": null
+     },
+     {
+      "at": "2026-01-10T02:03:20",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:03:10",
+        "2026-01-10T02:03:20"
+       ]
+      ],
+      "verdict": "dismiss",
+      "visible": null
+     },
+     {
+      "at": "2026-01-10T02:03:24",
+      "row": "update",
+      "spans": [],
+      "verdict": "dismiss",
+      "visible": null
+     }
+    ],
+    "title": "Person in a closed zone",
+    "tools": [
+     "roster"
+    ],
+    "verdict": "dismiss"
+   },
+   {
+    "agent_s": 4.0,
+    "camera": "CAM-C",
+    "card": "A-007",
+    "cost_usd": 0.001,
+    "dismissed_by": "agent",
+    "follow_ups": [],
+    "guard_visible": null,
+    "kind": "after_hours_person",
+    "kinds": [
+     "after_hours_person"
+    ],
+    "matched_labels": [],
+    "perception_ids": [
+     "CAM-C-G509-0002"
+    ],
+    "perception_time": "2026-01-10T02:05:23",
+    "priority": "low",
+    "reason": "Fixed answer: the roster explains it.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:05:23",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:05:10",
+        "2026-01-10T02:05:20"
+       ]
+      ],
+      "verdict": "dismiss",
+      "visible": null
+     }
+    ],
+    "title": "Person in a closed zone",
+    "tools": [
+     "roster"
+    ],
+    "verdict": "dismiss"
+   },
+   {
+    "agent_s": 4.0,
+    "camera": "CAM-D",
+    "card": "A-008",
+    "cost_usd": 0.001,
+    "dismissed_by": null,
+    "follow_ups": [],
+    "guard_visible": "2026-01-10T02:06:14",
+    "kind": "unattended_object",
+    "kinds": [
+     "unattended_object"
+    ],
+    "matched_labels": [
+     "CAM-D-1"
+    ],
+    "perception_ids": [
+     "CAM-D-hint-0033"
+    ],
+    "perception_time": "2026-01-10T02:06:10",
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:06:10",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:05:30",
+        "2026-01-10T02:05:40"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:06:14"
+     }
+    ],
+    "title": "Unattended object",
+    "tools": [
+     "roster"
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "agent_s": 4.0,
+    "camera": "CAM-C",
+    "card": "A-009",
+    "cost_usd": 0.001,
+    "dismissed_by": "agent",
+    "follow_ups": [],
+    "guard_visible": null,
+    "kind": "after_hours_person",
+    "kinds": [
+     "after_hours_person"
+    ],
+    "matched_labels": [],
+    "perception_ids": [
+     "CAM-C-G509-0003"
+    ],
+    "perception_time": "2026-01-10T02:06:37",
+    "priority": "low",
+    "reason": "Fixed answer: the roster explains it.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:06:37",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:06:20",
+        "2026-01-10T02:06:30"
+       ]
+      ],
+      "verdict": "dismiss",
+      "visible": null
+     }
+    ],
+    "title": "Person in a closed zone",
+    "tools": [
+     "roster"
+    ],
+    "verdict": "dismiss"
+   },
+   {
+    "agent_s": 4.0,
+    "camera": "CAM-C",
+    "card": "A-010",
+    "cost_usd": 0.001,
+    "dismissed_by": "agent",
+    "follow_ups": [],
+    "guard_visible": null,
+    "kind": "after_hours_person",
+    "kinds": [
+     "after_hours_person"
+    ],
+    "matched_labels": [
+     "CAM-C-2"
+    ],
+    "perception_ids": [
+     "CAM-C-G509-0004"
+    ],
+    "perception_time": "2026-01-10T02:11:34",
+    "priority": "low",
+    "reason": "Fixed answer: the roster explains it.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:11:34",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:11:20",
+        "2026-01-10T02:11:30"
+       ]
+      ],
+      "verdict": "dismiss",
+      "visible": null
+     },
+     {
+      "at": "2026-01-10T02:11:40",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:11:30",
+        "2026-01-10T02:11:40"
+       ]
+      ],
+      "verdict": "dismiss",
+      "visible": null
+     },
+     {
+      "at": "2026-01-10T02:11:45",
+      "row": "update",
+      "spans": [],
+      "verdict": "dismiss",
+      "visible": null
+     }
+    ],
+    "title": "Person in a closed zone",
+    "tools": [
+     "roster"
+    ],
+    "verdict": "dismiss"
+   },
+   {
+    "agent_s": 4.0,
+    "camera": "CAM-D",
+    "card": "A-011",
+    "cost_usd": 0.001,
+    "dismissed_by": null,
+    "follow_ups": [],
+    "guard_visible": "2026-01-10T02:11:44",
+    "kind": "unattended_object",
+    "kinds": [
+     "unattended_object"
+    ],
+    "matched_labels": [],
+    "perception_ids": [
+     "CAM-D-hint-0066"
+    ],
+    "perception_time": "2026-01-10T02:11:40",
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:11:40",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:11:00",
+        "2026-01-10T02:11:10"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:11:44"
+     }
+    ],
+    "title": "Unattended object",
+    "tools": [
+     "roster"
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "agent_s": 4.0,
+    "camera": "CAM-D",
+    "card": "A-012",
+    "cost_usd": 0.001,
+    "dismissed_by": null,
+    "follow_ups": [],
+    "guard_visible": "2026-01-10T02:14:44",
+    "kind": "unattended_object",
+    "kinds": [
+     "unattended_object"
+    ],
+    "matched_labels": [],
+    "perception_ids": [
+     "CAM-D-hint-0084"
+    ],
+    "perception_time": "2026-01-10T02:14:40",
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:14:40",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:14:00",
+        "2026-01-10T02:14:10"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:14:44"
+     },
+     {
+      "at": "2026-01-10T02:14:53",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:14:40",
+        "2026-01-10T02:14:50"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:14:53"
+     }
+    ],
+    "title": "Unattended object",
+    "tools": [
+     "roster"
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "agent_s": 4.0,
+    "camera": "CAM-D",
+    "card": "A-013",
+    "cost_usd": 0.001,
+    "dismissed_by": null,
+    "follow_ups": [],
+    "guard_visible": "2026-01-10T02:16:34",
+    "kind": "unattended_object",
+    "kinds": [
+     "unattended_object"
+    ],
+    "matched_labels": [],
+    "perception_ids": [
+     "CAM-D-hint-0095"
+    ],
+    "perception_time": "2026-01-10T02:16:30",
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:16:30",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:15:50",
+        "2026-01-10T02:16:00"
+       ],
+       [
+        "2026-01-10T02:16:10",
+        "2026-01-10T02:16:20"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:16:34"
+     },
+     {
+      "at": "2026-01-10T02:16:45",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:16:30",
+        "2026-01-10T02:16:40"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:16:45"
+     },
+     {
+      "at": "2026-01-10T02:17:23",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:17:10",
+        "2026-01-10T02:17:20"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:17:23"
+     }
+    ],
+    "title": "Unattended object",
+    "tools": [
+     "roster"
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "agent_s": 4.0,
+    "camera": "CAM-C",
+    "card": "A-014",
+    "cost_usd": 0.001,
+    "dismissed_by": "agent",
+    "follow_ups": [],
+    "guard_visible": null,
+    "kind": "after_hours_person",
+    "kinds": [
+     "after_hours_person"
+    ],
+    "matched_labels": [],
+    "perception_ids": [
+     "CAM-C-G509-0005"
+    ],
+    "perception_time": "2026-01-10T02:17:43",
+    "priority": "low",
+    "reason": "Fixed answer: the roster explains it.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:17:43",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:17:30",
+        "2026-01-10T02:17:40"
+       ]
+      ],
+      "verdict": "dismiss",
+      "visible": null
+     },
+     {
+      "at": "2026-01-10T02:17:50",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:17:40",
+        "2026-01-10T02:17:50"
+       ]
+      ],
+      "verdict": "dismiss",
+      "visible": null
+     },
+     {
+      "at": "2026-01-10T02:17:54",
+      "row": "update",
+      "spans": [],
+      "verdict": "dismiss",
+      "visible": null
+     }
+    ],
+    "title": "Person in a closed zone",
+    "tools": [
+     "roster"
+    ],
+    "verdict": "dismiss"
+   },
+   {
+    "agent_s": 4.0,
+    "camera": "CAM-D",
+    "card": "A-015",
+    "cost_usd": 0.001,
+    "dismissed_by": null,
+    "follow_ups": [],
+    "guard_visible": "2026-01-10T02:19:04",
+    "kind": "unattended_object",
+    "kinds": [
+     "unattended_object"
+    ],
+    "matched_labels": [],
+    "perception_ids": [
+     "CAM-D-hint-0110"
+    ],
+    "perception_time": "2026-01-10T02:19:00",
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:19:00",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:18:20",
+        "2026-01-10T02:18:30"
+       ],
+       [
+        "2026-01-10T02:18:30",
+        "2026-01-10T02:18:40"
+       ],
+       [
+        "2026-01-10T02:18:40",
+        "2026-01-10T02:18:50"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:19:04"
+     },
+     {
+      "at": "2026-01-10T02:19:03",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:18:50",
+        "2026-01-10T02:19:00"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:19:04"
+     }
+    ],
+    "title": "Unattended object",
+    "tools": [
+     "roster"
+    ],
+    "verdict": "escalate"
+   }
+  ],
+  "updates": [
+   {
+    "agent_verdict": "escalate",
+    "alert_id": "A-001",
+    "context": [
+     {
+      "args": {
+       "at": "02:00:00"
+      },
+      "ok": true,
+      "result": {
+       "count": 1,
+       "rows": [
+        {
+         "end": "02:08",
+         "note": "Booked until 02:08",
+         "role": "Contractor",
+         "start": "02:00",
+         "who": "Stair repair",
+         "zones": "Stairs"
+        }
+       ]
+      },
+      "site_time": "02:00:13",
+      "tool": "roster"
+     }
+    ],
+    "evidence": [],
+    "kind": "agent",
+    "linked_to": null,
+    "links": [],
+    "overrides": [],
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "site_time": "2026-01-10T02:00:13",
+    "state": "checked",
+    "trace": [
+     {
+      "args": {
+       "at": "02:00:00"
+      },
+      "ok": true,
+      "result": {
+       "count": 1,
+       "rows": [
+        {
+         "end": "02:08",
+         "note": "Booked until 02:08",
+         "role": "Contractor",
+         "start": "02:00",
+         "who": "Stair repair",
+         "zones": "Stairs"
+        }
+       ]
+      },
+      "site_time": "02:00:13",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "alert_id": "A-001",
+    "candidate": {
+     "camera_id": "CAM-B",
+     "candidate_id": "CAM-B-Rest_FallOnFloor-0002",
+     "detected_at": "2026-01-10T02:00:13",
+     "first_seen": "2026-01-10T02:00:00",
+     "kind": "person_down",
+     "perception": {
+      "box_px": null,
+      "cls": "person_down",
+      "frame_size": [
+       384,
+       288
+      ],
+      "id": "Rest_FallOnFloor-0002",
+      "image": "<run>/CAM-B/data/boards/Rest_FallOnFloor/618cbf1d7db297591f6137879e1d161a503e1a9b12e2307b7d8077d0c6eaa44e.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:00:00",
+        "2026-01-10T02:00:10"
+       ]
+      ],
+      "sentence": "A person falls down on the floor in the main scene view at t3.",
+      "summary": "A person walks across the lobby area before collapsing onto the floor.",
+      "verdict": "PERSON_DOWN",
+      "verification": null,
+      "whole_scene": true,
+      "zoom": null
+     },
+     "route": "shown_first",
+     "zone": "Lobby"
+    },
+    "kind": "attach",
+    "priority": "high",
+    "site_time": "2026-01-10T02:00:13",
+    "title": "Person on the floor"
+   },
+   {
+    "agent_verdict": "escalate",
+    "alert_id": "A-002",
+    "context": [
+     {
+      "args": {
+       "at": "02:00:00"
+      },
+      "ok": true,
+      "result": {
+       "count": 1,
+       "rows": [
+        {
+         "end": "02:08",
+         "note": "Booked until 02:08",
+         "role": "Contractor",
+         "start": "02:00",
+         "who": "Stair repair",
+         "zones": "Stairs"
+        }
+       ]
+      },
+      "site_time": "02:00:16",
+      "tool": "roster"
+     }
+    ],
+    "evidence": [],
+    "kind": "agent",
+    "linked_to": null,
+    "links": [],
+    "overrides": [],
+    "priority": "high",
+    "reason": "Fixed answer: sent to a person.",
+    "site_time": "2026-01-10T02:00:16",
+    "state": "checked",
+    "trace": [
+     {
+      "args": {
+       "at": "02:00:00"
+      },
+      "ok": true,
+      "result": {
+       "count": 1,
+       "rows": [
+        {
+         "end": "02:08",
+         "note": "Booked until 02:08",
+         "role": "Contractor",
+         "start": "02:00",
+         "who": "Stair repair",
+         "zones": "Stairs"
+        }
+       ]
+      },
+      "site_time": "02:00:16",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "alert_id": "A-002",
+    "candidate": {
+     "camera_id": "CAM-A",
+     "candidate_id": "CAM-A-Fight_OneManDown-0002",
+     "detected_at": "2026-01-10T02:00:16",
+     "first_seen": "2026-01-10T02:00:00",
+     "kind": "fight",
+     "perception": {
+      "box_px": null,
+      "cls": "fight",
+      "frame_size": [
+       384,
+       288
+      ],
+      "id": "Fight_OneManDown-0002",
+      "image": "<run>/CAM-A/data/boards/Fight_OneManDown/f3654d71add332be37cda96f063a23692fb35866bc2ff087d1f925f95e2399e3.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:00:00",
+        "2026-01-10T02:00:10"
+       ]
+      ],
+      "sentence": "A physical fight between two people is visible in the lobby floor area at t3.",
+      "summary": "A physical fight occurs between two individuals in the lobby area at timestamp t3.",
+      "verdict": "FIGHT",
+      "verification": null,
+      "whole_scene": true,
+      "zoom": null
+     },
+     "route": "shown_first",
+     "zone": "Staff room"
+    },
+    "kind": "attach",
+    "priority": "high",
+    "site_time": "2026-01-10T02:00:16",
+    "title": "Fight"
+   },
+   {
+    "alert_id": "A-002",
+    "candidate": {
+     "camera_id": "CAM-A",
+     "candidate_id": "CAM-A-Fight_OneManDown-0003",
+     "detected_at": "2026-01-10T02:00:22",
+     "first_seen": "2026-01-10T02:00:10",
+     "kind": "person_down",
+     "perception": {
+      "box_px": [
+       96,
+       0,
+       288,
+       144
+      ],
+      "cls": "person_down",
+      "frame_size": [
+       384,
+       288
+      ],
+      "id": "Fight_OneManDown-0003",
+      "image": "<run>/CAM-A/data/boards/Fight_OneManDown/f07b8497ef4eac6dec74bcc4774f3f99a1cfd816b84f98f8df273d474f0b2867.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:00:10",
+        "2026-01-10T02:00:20"
+       ]
+      ],
+      "sentence": "A person is lying on the floor in Z1 at t1, t2, and sitting/lying on the ground at t3.",
+      "summary": "A person is seen lying or collapsed on the floor in an indoor hall area.",
+      "verdict": "PERSON_DOWN",
+      "verification": null,
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "shown_first",
+     "zone": "Staff room"
+    },
+    "kind": "attach",
+    "priority": "high",
+    "site_time": "2026-01-10T02:00:22",
+    "title": "Fight, person on the floor"
+   },
+   {
+    "alert_id": "A-002",
+    "candidate": {
+     "camera_id": "CAM-A",
+     "candidate_id": "CAM-A-Fight_OneManDown-0004",
+     "detected_at": "2026-01-10T02:00:22",
+     "first_seen": "2026-01-10T02:00:10",
+     "kind": "person_down",
+     "perception": {
+      "box_px": null,
+      "cls": "person_down",
+      "frame_size": [
+       384,
+       288
+      ],
+      "id": "Fight_OneManDown-0004",
+      "image": "<run>/CAM-A/data/boards/Fight_OneManDown/f07b8497ef4eac6dec74bcc4774f3f99a1cfd816b84f98f8df273d474f0b2867.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:00:10",
+        "2026-01-10T02:00:20"
+       ]
+      ],
+      "sentence": "A person is visible collapsed/lying on the floor across the timestamps in the central hall.",
+      "summary": "A person is seen lying or collapsed on the floor in an indoor hall area.",
+      "verdict": "PERSON_DOWN",
+      "verification": null,
+      "whole_scene": true,
+      "zoom": null
+     },
+     "route": "shown_first",
+     "zone": "Staff room"
+    },
+    "kind": "attach",
+    "priority": "high",
+    "site_time": "2026-01-10T02:00:22",
+    "title": "Fight, person on the floor"
+   },
+   {
+    "alert_id": "A-001",
+    "at": "2026-01-10T02:00:26",
+    "camera_id": "CAM-B",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A person is lying on the floor near the lower right at t2.",
+       "summary": "A person falls onto the floor in the courtyard area at t2.",
+       "verdict": "PERSON_DOWN",
+       "zoom": "Z1"
+      }
+     ],
+     "id": "Rest_FallOnFloor-0001",
+     "pieces": [
+      [
+       "2026-01-10T02:00:10",
+       "2026-01-10T02:00:20"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:00:26",
+    "update_id": "CAM-B-Rest_FallOnFloor-0001@26860000",
+    "update_of": "CAM-B-Rest_FallOnFloor-0001"
+   },
+   {
+    "alert_id": "A-001",
+    "at": "2026-01-10T02:00:26",
+    "camera_id": "CAM-B",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A person is seen down on the floor near the right edge at t2.",
+       "summary": "A person falls onto the floor in the courtyard area at t2.",
+       "verdict": "PERSON_DOWN",
+       "zoom": "V"
+      }
+     ],
+     "id": "Rest_FallOnFloor-0002",
+     "pieces": [
+      [
+       "2026-01-10T02:00:10",
+       "2026-01-10T02:00:20"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:00:26",
+    "update_id": "CAM-B-Rest_FallOnFloor-0002@26860000",
+    "update_of": "CAM-B-Rest_FallOnFloor-0002"
+   },
+   {
+    "alert_id": "A-001",
+    "at": "2026-01-10T02:00:32",
+    "camera_id": "CAM-B",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A person is lying collapsed on the courtyard floor at t3.",
+       "summary": "A person walks into the courtyard and collapses onto the ground at t3.",
+       "verdict": "PERSON_DOWN",
+       "zoom": "Z1"
+      }
+     ],
+     "id": "Rest_FallOnFloor-0001",
+     "pieces": [
+      [
+       "2026-01-10T02:00:20",
+       "2026-01-10T02:00:30"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:00:32",
+    "update_id": "CAM-B-Rest_FallOnFloor-0001@32908000",
+    "update_of": "CAM-B-Rest_FallOnFloor-0001"
+   },
+   {
+    "alert_id": "A-003",
+    "at": "2026-01-10T02:00:40",
+    "camera_id": "CAM-E",
+    "kind": "perception",
+    "perception": {
+     "answers": [],
+     "id": "E-0001",
+     "pieces": [
+      [
+       "2026-01-10T02:00:30",
+       "2026-01-10T02:00:40"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:00:40",
+    "update_id": "CAM-E-E-0001@40000000",
+    "update_of": "CAM-E-E-0001"
+   },
+   {
+    "alert_id": "A-001",
+    "at": "2026-01-10T02:00:44",
+    "camera_id": "CAM-B",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A person is lying collapsed on the floor in Z1 t1 before getting up.",
+       "summary": "A person is seen lying down on the atrium floor at t1, then gets up and walks away by t3.",
+       "verdict": "PERSON_DOWN",
+       "zoom": "Z1"
+      }
+     ],
+     "id": "Rest_FallOnFloor-0001",
+     "pieces": [
+      [
+       "2026-01-10T02:00:30",
+       "2026-01-10T02:00:40"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:00:44",
+    "update_id": "CAM-B-Rest_FallOnFloor-0001@44056000",
+    "update_of": "CAM-B-Rest_FallOnFloor-0001"
+   },
+   {
+    "alert_id": "A-004",
+    "at": "2026-01-10T02:03:20",
+    "camera_id": "CAM-C",
+    "kind": "perception",
+    "perception": {
+     "answers": [],
+     "id": "G509-0001",
+     "pieces": [
+      [
+       "2026-01-10T02:03:10",
+       "2026-01-10T02:03:20"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:03:20",
+    "update_id": "CAM-C-G509-0001@200000000",
+    "update_of": "CAM-C-G509-0001"
+   },
+   {
+    "alert_id": "A-004",
+    "at": "2026-01-10T02:03:24",
+    "camera_id": "CAM-C",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A person wearing a blue shirt is visible walking down the stairs in Z1.",
+       "summary": "A person is walking down the stairs leading into an underpass.",
+       "verdict": "INTRUSION",
+       "zoom": "Z1"
+      }
+     ],
+     "id": "G509-0001",
+     "pieces": [],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:03:24",
+    "update_id": "CAM-C-G509-0001@204344000",
+    "update_of": "CAM-C-G509-0001"
+   },
+   {
+    "alert_id": "A-010",
+    "at": "2026-01-10T02:11:40",
+    "camera_id": "CAM-C",
+    "kind": "perception",
+    "perception": {
+     "answers": [],
+     "id": "G509-0004",
+     "pieces": [
+      [
+       "2026-01-10T02:11:30",
+       "2026-01-10T02:11:40"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:11:40",
+    "update_id": "CAM-C-G509-0004@700000000",
+    "update_of": "CAM-C-G509-0004"
+   },
+   {
+    "alert_id": "A-010",
+    "at": "2026-01-10T02:11:45",
+    "camera_id": "CAM-C",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A person is visible walking on the stairs inside forbidden zone Z1 at t1.",
+       "summary": "A person is detected walking on the stairs in the forbidden zone Z1.",
+       "verdict": "INTRUSION",
+       "zoom": "Z1"
+      }
+     ],
+     "id": "G509-0004",
+     "pieces": [],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:11:45",
+    "update_id": "CAM-C-G509-0004@705265000",
+    "update_of": "CAM-C-G509-0004"
+   },
+   {
+    "alert_id": "A-012",
+    "at": "2026-01-10T02:14:53",
+    "camera_id": "CAM-D",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A black bag is sitting unattended under the table while people walk away.",
+       "summary": "A black bag is left unattended on the floor under a table while people move around in a gymnasium.",
+       "verdict": "OBJECT_LEFT",
+       "zoom": "Z1"
+      }
+     ],
+     "id": "hint-0084",
+     "pieces": [
+      [
+       "2026-01-10T02:14:40",
+       "2026-01-10T02:14:50"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:14:53",
+    "update_id": "CAM-D-hint-0084@893723000",
+    "update_of": "CAM-D-hint-0084"
+   },
+   {
+    "alert_id": "A-013",
+    "at": "2026-01-10T02:16:45",
+    "camera_id": "CAM-D",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A black bag is left unattended on the floor under/near the table as the person walks away.",
+       "summary": "A person walks across a gymnasium floor, leaving a black bag unattended near a table setup.",
+       "verdict": "OBJECT_LEFT",
+       "zoom": "Z1"
+      }
+     ],
+     "id": "hint-0095",
+     "pieces": [
+      [
+       "2026-01-10T02:16:30",
+       "2026-01-10T02:16:40"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:16:45",
+    "update_id": "CAM-D-hint-0095@1005285000",
+    "update_of": "CAM-D-hint-0095"
+   },
+   {
+    "alert_id": "A-013",
+    "at": "2026-01-10T02:17:23",
+    "camera_id": "CAM-D",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A black bag is left unattended on the floor under a folding table.",
+       "summary": "In an indoor gym venue with people moving about, an unattended bag is left on the floor near a table.",
+       "verdict": "OBJECT_LEFT",
+       "zoom": "Z3"
+      }
+     ],
+     "id": "hint-0095",
+     "pieces": [
+      [
+       "2026-01-10T02:17:10",
+       "2026-01-10T02:17:20"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:17:23",
+    "update_id": "CAM-D-hint-0095@1043369000",
+    "update_of": "CAM-D-hint-0095"
+   },
+   {
+    "alert_id": "A-014",
+    "at": "2026-01-10T02:17:50",
+    "camera_id": "CAM-C",
+    "kind": "perception",
+    "perception": {
+     "answers": [],
+     "id": "G509-0005",
+     "pieces": [
+      [
+       "2026-01-10T02:17:40",
+       "2026-01-10T02:17:50"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:17:50",
+    "update_id": "CAM-C-G509-0005@1070000000",
+    "update_of": "CAM-C-G509-0005"
+   },
+   {
+    "alert_id": "A-014",
+    "at": "2026-01-10T02:17:54",
+    "camera_id": "CAM-C",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A person is partially visible on the upper stairs in Z1 t1.",
+       "summary": "A person is walking up an outdoor staircase through restricted zones.",
+       "verdict": "INTRUSION",
+       "zoom": "Z1"
+      }
+     ],
+     "id": "G509-0005",
+     "pieces": [],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:17:54",
+    "update_id": "CAM-C-G509-0005@1074697000",
+    "update_of": "CAM-C-G509-0005"
+   },
+   {
+    "alert_id": "A-015",
+    "at": "2026-01-10T02:19:03",
+    "camera_id": "CAM-D",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A black bag is left unattended on the floor under the table in Z1.",
+       "summary": "A black bag has been left unattended on the floor near the tables while people walk through the area.",
+       "verdict": "OBJECT_LEFT",
+       "zoom": "Z1"
+      }
+     ],
+     "id": "hint-0110",
+     "pieces": [
+      [
+       "2026-01-10T02:18:50",
+       "2026-01-10T02:19:00"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:19:03",
+    "update_id": "CAM-D-hint-0110@1143184000",
+    "update_of": "CAM-D-hint-0110"
+   }
+  ]
+ },
+ "replay": {
+  "alerts": [
+   {
+    "candidate": {
+     "camera_id": "CAM-B",
+     "candidate_id": "CAM-B-Rest_FallOnFloor-0001",
+     "detected_at": "2026-01-10T02:00:13",
+     "first_seen": "2026-01-10T02:00:00",
+     "kind": "person_down",
+     "perception": {
+      "box_px": [
+       96,
+       72,
+       288,
+       216
+      ],
+      "cls": "person_down",
+      "frame_size": [
+       384,
+       288
+      ],
+      "id": "Rest_FallOnFloor-0001",
+      "image": "<run>/CAM-B/data/boards/Rest_FallOnFloor/618cbf1d7db297591f6137879e1d161a503e1a9b12e2307b7d8077d0c6eaa44e.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:00:00",
+        "2026-01-10T02:00:10"
+       ]
+      ],
+      "sentence": "A person collapses and lies on the floor at t3.",
+      "summary": "A person walks across the lobby area before collapsing onto the floor.",
+      "verdict": "PERSON_DOWN",
+      "verification": null,
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "shown_first",
+     "zone": "Lobby"
+    },
+    "created": "2026-01-10T02:01:00",
+    "evidence": [],
+    "id": "A-001",
+    "linked_to": null,
+    "priority": "high",
+    "reason": "Perception: A person collapses and lies on the floor at t3. The agent is checking the site context.",
+    "route": "shown_first",
+    "state": "checking",
+    "title": "Person on the floor",
+    "trace": [],
+    "verdict": "escalate"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-A",
+     "candidate_id": "CAM-A-Fight_OneManDown-0001",
+     "detected_at": "2026-01-10T02:00:16",
+     "first_seen": "2026-01-10T02:00:00",
+     "kind": "fight",
+     "perception": {
+      "box_px": [
+       96,
+       144,
+       288,
+       288
+      ],
+      "cls": "fight",
+      "frame_size": [
+       384,
+       288
+      ],
+      "id": "Fight_OneManDown-0001",
+      "image": "<run>/CAM-A/data/boards/Fight_OneManDown/f3654d71add332be37cda96f063a23692fb35866bc2ff087d1f925f95e2399e3.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:00:00",
+        "2026-01-10T02:00:10"
+       ]
+      ],
+      "sentence": "Two individuals are engaging in a physical altercation in the upper right area at t3.",
+      "summary": "A physical fight occurs between two individuals in the lobby area at timestamp t3.",
+      "verdict": "FIGHT",
+      "verification": null,
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "shown_first",
+     "zone": "Staff room"
+    },
+    "created": "2026-01-10T02:01:00",
+    "evidence": [],
+    "id": "A-002",
+    "linked_to": null,
+    "priority": "high",
+    "reason": "Perception: Two individuals are engaging in a physical altercation in the upper right area at t3. The agent is checking the site context.",
+    "route": "shown_first",
+    "state": "checking",
+    "title": "Fight",
+    "trace": [],
+    "verdict": "escalate"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-E",
+     "candidate_id": "CAM-E-E-0001",
+     "detected_at": "2026-01-10T02:00:33",
+     "first_seen": "2026-01-10T02:00:20",
+     "kind": "after_hours_activity",
+     "perception": {
+      "box_px": [
+       96,
+       72,
+       288,
+       216
+      ],
+      "cls": "intrusion",
+      "frame_size": [
+       384,
+       288
+      ],
+      "id": "E-0001",
+      "image": "<run>/CAM-E/data/boards/X/abc.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:00:20",
+        "2026-01-10T02:00:30"
+       ]
+      ],
+      "sentence": "Something moves in the forbidden zone.",
+      "summary": "A room with a table.",
+      "verdict": "INTRUSION",
+      "verification": "not_confirmed",
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "agent_first",
+     "zone": "Loading bay"
+    },
+    "created": "2026-01-10T02:01:00",
+    "evidence": [
+     "<work>/clips/CAM-E_20260110-020000_020033.mp4"
+    ],
+    "id": "A-003",
+    "linked_to": null,
+    "priority": "high",
+    "reason": "Movement in a closed zone in Loading bay at 02:00:20 with no badge swipe in the last 10 minutes and no roster entry. Clips from neighbouring cameras attached.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Movement in a closed zone",
+    "trace": [
+     {
+      "args": {},
+      "ok": true,
+      "result": [
+       {
+        "doors": [],
+        "id": "CAM-A",
+        "neighbors": [],
+        "zone": "Staff room"
+       },
+       {
+        "doors": [],
+        "id": "CAM-B",
+        "neighbors": [],
+        "zone": "Lobby"
+       },
+       {
+        "doors": [],
+        "id": "CAM-C",
+        "neighbors": [],
+        "zone": "Stairs"
+       },
+       {
+        "doors": [],
+        "id": "CAM-D",
+        "neighbors": [],
+        "zone": "Waiting area"
+       },
+       {
+        "doors": [
+         "Door 9"
+        ],
+        "id": "CAM-E",
+        "neighbors": [],
+        "zone": "Loading bay"
+       }
+      ],
+      "site_time": "02:01:00",
+      "tool": "list_cameras"
+     },
+     {
+      "args": {
+       "camera_id": "CAM-E",
+       "end": "02:00:33",
+       "start": "02:00:00"
+      },
+      "ok": true,
+      "result": {
+       "camera_id": "CAM-E",
+       "end": "02:00:33",
+       "path": "<work>/clips/CAM-E_20260110-020000_020033.mp4",
+       "start": "02:00:00"
+      },
+      "site_time": "02:01:00",
+      "tool": "get_clip"
+     },
+     {
+      "args": {
+       "door": "Door 9",
+       "end": "02:00:33",
+       "start": "01:50:20"
+      },
+      "ok": true,
+      "result": {
+       "count": 0,
+       "rows": []
+      },
+      "site_time": "02:01:00",
+      "tool": "access_log"
+     },
+     {
+      "args": {
+       "at": "02:00:20"
+      },
+      "ok": true,
+      "result": {
+       "count": 1,
+       "rows": [
+        {
+         "end": "02:08",
+         "note": "Booked until 02:08",
+         "role": "Contractor",
+         "start": "02:00",
+         "who": "Stair repair",
+         "zones": "Stairs"
+        }
+       ]
+      },
+      "site_time": "02:01:00",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-C",
+     "candidate_id": "CAM-C-G509-0001",
+     "detected_at": "2026-01-10T02:03:13",
+     "first_seen": "2026-01-10T02:03:00",
+     "kind": "after_hours_person",
+     "perception": {
+      "box_px": [
+       480,
+       536,
+       1440,
+       804
+      ],
+      "cls": "intrusion",
+      "frame_size": [
+       1920,
+       1072
+      ],
+      "id": "G509-0001",
+      "image": "<run>/CAM-C/data/boards/G509/ef30f0fbfffdfe4fa4ce9be74219ab82a6aa3b28b2a89cc4c3d0e84b3c6333cf.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:03:00",
+        "2026-01-10T02:03:10"
+       ]
+      ],
+      "sentence": "A person is visible inside the forbidden zone Z1 at t2 and t3.",
+      "summary": "A person enters forbidden zones Z1 and Z2 while walking down the stairs.",
+      "verdict": "INTRUSION",
+      "verification": "confirmed",
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "agent_first",
+     "zone": "Stairs"
+    },
+    "created": "2026-01-10T02:06:40",
+    "evidence": [
+     "<work>/clips/CAM-C_20260110-020240_020313.mp4"
+    ],
+    "id": "A-004",
+    "linked_to": null,
+    "priority": "low",
+    "reason": "Expected activity in Stairs: roster: Stair repair, Contractor, 02:00 to 02:08.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Person in a closed zone",
+    "trace": [
+     {
+      "args": {},
+      "ok": true,
+      "result": [
+       {
+        "doors": [],
+        "id": "CAM-A",
+        "neighbors": [],
+        "zone": "Staff room"
+       },
+       {
+        "doors": [],
+        "id": "CAM-B",
+        "neighbors": [],
+        "zone": "Lobby"
+       },
+       {
+        "doors": [],
+        "id": "CAM-C",
+        "neighbors": [],
+        "zone": "Stairs"
+       },
+       {
+        "doors": [],
+        "id": "CAM-D",
+        "neighbors": [],
+        "zone": "Waiting area"
+       },
+       {
+        "doors": [
+         "Door 9"
+        ],
+        "id": "CAM-E",
+        "neighbors": [],
+        "zone": "Loading bay"
+       }
+      ],
+      "site_time": "02:06:40",
+      "tool": "list_cameras"
+     },
+     {
+      "args": {
+       "camera_id": "CAM-C",
+       "end": "02:03:13",
+       "start": "02:02:40"
+      },
+      "ok": true,
+      "result": {
+       "camera_id": "CAM-C",
+       "end": "02:03:13",
+       "path": "<work>/clips/CAM-C_20260110-020240_020313.mp4",
+       "start": "02:02:40"
+      },
+      "site_time": "02:06:40",
+      "tool": "get_clip"
+     },
+     {
+      "args": {
+       "at": "02:03:00"
+      },
+      "ok": true,
+      "result": {
+       "count": 1,
+       "rows": [
+        {
+         "end": "02:08",
+         "note": "Booked until 02:08",
+         "role": "Contractor",
+         "start": "02:00",
+         "who": "Stair repair",
+         "zones": "Stairs"
+        }
+       ]
+      },
+      "site_time": "02:06:40",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "dismiss"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-E",
+     "candidate_id": "CAM-E-E-0001#2",
+     "detected_at": "2026-01-10T02:03:20",
+     "first_seen": "2026-01-10T02:03:10",
+     "follow_up_of": "CAM-E-E-0001",
+     "kind": "after_hours_activity",
+     "perception": {
+      "box_px": [
+       96,
+       72,
+       288,
+       216
+      ],
+      "cls": "intrusion",
+      "frame_size": [
+       384,
+       288
+      ],
+      "id": "E-0001",
+      "image": "<run>/CAM-E/data/boards/X/abc.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:03:10",
+        "2026-01-10T02:03:20"
+       ]
+      ],
+      "sentence": "A person walks in the forbidden zone.",
+      "summary": "A room with a table.",
+      "verdict": "INTRUSION",
+      "verification": "not_confirmed",
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "agent_first",
+     "zone": "Loading bay"
+    },
+    "created": "2026-01-10T02:06:40",
+    "evidence": [
+     "<work>/clips/CAM-E_20260110-020250_020320.mp4"
+    ],
+    "follows": "A-003",
+    "id": "A-005",
+    "linked_to": null,
+    "priority": "high",
+    "reason": "Movement in a closed zone in Loading bay at 02:03:10 with no badge swipe in the last 10 minutes and no roster entry. Clips from neighbouring cameras attached.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Movement in a closed zone",
+    "trace": [
+     {
+      "args": {},
+      "ok": true,
+      "result": [
+       {
+        "doors": [],
+        "id": "CAM-A",
+        "neighbors": [],
+        "zone": "Staff room"
+       },
+       {
+        "doors": [],
+        "id": "CAM-B",
+        "neighbors": [],
+        "zone": "Lobby"
+       },
+       {
+        "doors": [],
+        "id": "CAM-C",
+        "neighbors": [],
+        "zone": "Stairs"
+       },
+       {
+        "doors": [],
+        "id": "CAM-D",
+        "neighbors": [],
+        "zone": "Waiting area"
+       },
+       {
+        "doors": [
+         "Door 9"
+        ],
+        "id": "CAM-E",
+        "neighbors": [],
+        "zone": "Loading bay"
+       }
+      ],
+      "site_time": "02:06:40",
+      "tool": "list_cameras"
+     },
+     {
+      "args": {
+       "camera_id": "CAM-E",
+       "end": "02:03:20",
+       "start": "02:02:50"
+      },
+      "ok": true,
+      "result": {
+       "camera_id": "CAM-E",
+       "end": "02:03:20",
+       "path": "<work>/clips/CAM-E_20260110-020250_020320.mp4",
+       "start": "02:02:50"
+      },
+      "site_time": "02:06:40",
+      "tool": "get_clip"
+     },
+     {
+      "args": {
+       "door": "Door 9",
+       "end": "02:03:20",
+       "start": "01:53:10"
+      },
+      "ok": true,
+      "result": {
+       "count": 0,
+       "rows": []
+      },
+      "site_time": "02:06:40",
+      "tool": "access_log"
+     },
+     {
+      "args": {
+       "at": "02:03:10"
+      },
+      "ok": true,
+      "result": {
+       "count": 1,
+       "rows": [
+        {
+         "end": "02:08",
+         "note": "Booked until 02:08",
+         "role": "Contractor",
+         "start": "02:00",
+         "who": "Stair repair",
+         "zones": "Stairs"
+        }
+       ]
+      },
+      "site_time": "02:06:40",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-E",
+     "candidate_id": "CAM-E-E-0001#3",
+     "detected_at": "2026-01-10T02:03:23",
+     "first_seen": "2026-01-10T02:03:10",
+     "follow_up_of": "CAM-E-E-0001",
+     "kind": "after_hours_person",
+     "perception": {
+      "box_px": [
+       96,
+       72,
+       288,
+       216
+      ],
+      "cls": "intrusion",
+      "frame_size": [
+       384,
+       288
+      ],
+      "id": "E-0001",
+      "image": "<run>/CAM-E/data/boards/X/abc.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:03:10",
+        "2026-01-10T02:03:20"
+       ]
+      ],
+      "sentence": "A person walks in the forbidden zone.",
+      "summary": "A room with a table.",
+      "verdict": "INTRUSION",
+      "verification": "confirmed",
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "agent_first",
+     "zone": "Loading bay"
+    },
+    "created": "2026-01-10T02:06:40",
+    "evidence": [
+     "<work>/clips/CAM-E_20260110-020250_020323.mp4"
+    ],
+    "follows": "A-003",
+    "id": "A-006",
+    "linked_to": null,
+    "priority": "high",
+    "reason": "Person after hours in Loading bay at 02:03:10 with no badge swipe in the last 10 minutes and no roster entry. Clips from neighbouring cameras attached.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Person in a closed zone",
+    "trace": [
+     {
+      "args": {},
+      "ok": true,
+      "result": [
+       {
+        "doors": [],
+        "id": "CAM-A",
+        "neighbors": [],
+        "zone": "Staff room"
+       },
+       {
+        "doors": [],
+        "id": "CAM-B",
+        "neighbors": [],
+        "zone": "Lobby"
+       },
+       {
+        "doors": [],
+        "id": "CAM-C",
+        "neighbors": [],
+        "zone": "Stairs"
+       },
+       {
+        "doors": [],
+        "id": "CAM-D",
+        "neighbors": [],
+        "zone": "Waiting area"
+       },
+       {
+        "doors": [
+         "Door 9"
+        ],
+        "id": "CAM-E",
+        "neighbors": [],
+        "zone": "Loading bay"
+       }
+      ],
+      "site_time": "02:06:40",
+      "tool": "list_cameras"
+     },
+     {
+      "args": {
+       "camera_id": "CAM-E",
+       "end": "02:03:23",
+       "start": "02:02:50"
+      },
+      "ok": true,
+      "result": {
+       "camera_id": "CAM-E",
+       "end": "02:03:23",
+       "path": "<work>/clips/CAM-E_20260110-020250_020323.mp4",
+       "start": "02:02:50"
+      },
+      "site_time": "02:06:40",
+      "tool": "get_clip"
+     },
+     {
+      "args": {
+       "door": "Door 9",
+       "end": "02:03:23",
+       "start": "01:53:10"
+      },
+      "ok": true,
+      "result": {
+       "count": 0,
+       "rows": []
+      },
+      "site_time": "02:06:40",
+      "tool": "access_log"
+     },
+     {
+      "args": {
+       "at": "02:03:10"
+      },
+      "ok": true,
+      "result": {
+       "count": 1,
+       "rows": [
+        {
+         "end": "02:08",
+         "note": "Booked until 02:08",
+         "role": "Contractor",
+         "start": "02:00",
+         "who": "Stair repair",
+         "zones": "Stairs"
+        }
+       ]
+      },
+      "site_time": "02:06:40",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-C",
+     "candidate_id": "CAM-C-G509-0002",
+     "detected_at": "2026-01-10T02:05:23",
+     "first_seen": "2026-01-10T02:05:10",
+     "kind": "after_hours_person",
+     "perception": {
+      "box_px": [
+       480,
+       536,
+       1440,
+       804
+      ],
+      "cls": "intrusion",
+      "frame_size": [
+       1920,
+       1072
+      ],
+      "id": "G509-0002",
+      "image": "<run>/CAM-C/data/boards/G509/4b252f4025f8b0312a6cfe29bd955b0715b2f09c1536ba9caf8beec23cd0dfd8.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:05:10",
+        "2026-01-10T02:05:20"
+       ]
+      ],
+      "sentence": "A person is visible inside the forbidden zone Z3 at t1.",
+      "summary": "A person is walking down the outdoor staircase into the underpass.",
+      "verdict": "INTRUSION",
+      "verification": "confirmed",
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "agent_first",
+     "zone": "Stairs"
+    },
+    "created": "2026-01-10T02:06:40",
+    "evidence": [
+     "<work>/clips/CAM-C_20260110-020450_020523.mp4"
+    ],
+    "id": "A-007",
+    "linked_to": null,
+    "priority": "low",
+    "reason": "Expected activity in Stairs: roster: Stair repair, Contractor, 02:00 to 02:08.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Person in a closed zone",
+    "trace": [
+     {
+      "args": {},
+      "ok": true,
+      "result": [
+       {
+        "doors": [],
+        "id": "CAM-A",
+        "neighbors": [],
+        "zone": "Staff room"
+       },
+       {
+        "doors": [],
+        "id": "CAM-B",
+        "neighbors": [],
+        "zone": "Lobby"
+       },
+       {
+        "doors": [],
+        "id": "CAM-C",
+        "neighbors": [],
+        "zone": "Stairs"
+       },
+       {
+        "doors": [],
+        "id": "CAM-D",
+        "neighbors": [],
+        "zone": "Waiting area"
+       },
+       {
+        "doors": [
+         "Door 9"
+        ],
+        "id": "CAM-E",
+        "neighbors": [],
+        "zone": "Loading bay"
+       }
+      ],
+      "site_time": "02:06:40",
+      "tool": "list_cameras"
+     },
+     {
+      "args": {
+       "camera_id": "CAM-C",
+       "end": "02:05:23",
+       "start": "02:04:50"
+      },
+      "ok": true,
+      "result": {
+       "camera_id": "CAM-C",
+       "end": "02:05:23",
+       "path": "<work>/clips/CAM-C_20260110-020450_020523.mp4",
+       "start": "02:04:50"
+      },
+      "site_time": "02:06:40",
+      "tool": "get_clip"
+     },
+     {
+      "args": {
+       "at": "02:05:10"
+      },
+      "ok": true,
+      "result": {
+       "count": 1,
+       "rows": [
+        {
+         "end": "02:08",
+         "note": "Booked until 02:08",
+         "role": "Contractor",
+         "start": "02:00",
+         "who": "Stair repair",
+         "zones": "Stairs"
+        }
+       ]
+      },
+      "site_time": "02:06:40",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "dismiss"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-D",
+     "candidate_id": "CAM-D-hint-0033",
+     "detected_at": "2026-01-10T02:06:10",
+     "first_seen": "2026-01-10T02:05:30",
+     "kind": "unattended_object",
+     "perception": {
+      "box_px": null,
+      "cls": "object_hint",
+      "frame_size": [
+       1920,
+       1080
+      ],
+      "id": "hint-0033",
+      "image": "<run>/CAM-D/data/boards/G299/74c73cd75331003713105ca1de934b6ecaf923508305ad3a85a0d9856f6564f4.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:05:30",
+        "2026-01-10T02:05:40"
+       ]
+      ],
+      "sentence": "A backpack is left unattended on the bleacher bench as the person walks away.",
+      "summary": "A person leaves a backpack on the bleacher seating area of a gymnasium and walks away.",
+      "verdict": "OBJECT_LEFT",
+      "verification": null,
+      "whole_scene": false,
+      "zoom": "Z2"
+     },
+     "route": "agent_first",
+     "zone": "Waiting area"
+    },
+    "created": "2026-01-10T02:06:40",
+    "evidence": [
+     "<work>/clips/CAM-D_20260110-020510_020610.mp4"
+    ],
+    "id": "A-008",
+    "linked_to": null,
+    "priority": "medium",
+    "reason": "Unrecognised event type 'unattended_object'; passed to a person.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Unattended object",
+    "trace": [
+     {
+      "args": {},
+      "ok": true,
+      "result": [
+       {
+        "doors": [],
+        "id": "CAM-A",
+        "neighbors": [],
+        "zone": "Staff room"
+       },
+       {
+        "doors": [],
+        "id": "CAM-B",
+        "neighbors": [],
+        "zone": "Lobby"
+       },
+       {
+        "doors": [],
+        "id": "CAM-C",
+        "neighbors": [],
+        "zone": "Stairs"
+       },
+       {
+        "doors": [],
+        "id": "CAM-D",
+        "neighbors": [],
+        "zone": "Waiting area"
+       },
+       {
+        "doors": [
+         "Door 9"
+        ],
+        "id": "CAM-E",
+        "neighbors": [],
+        "zone": "Loading bay"
+       }
+      ],
+      "site_time": "02:06:40",
+      "tool": "list_cameras"
+     },
+     {
+      "args": {
+       "camera_id": "CAM-D",
+       "end": "02:06:10",
+       "start": "02:05:10"
+      },
+      "ok": true,
+      "result": {
+       "camera_id": "CAM-D",
+       "end": "02:06:10",
+       "path": "<work>/clips/CAM-D_20260110-020510_020610.mp4",
+       "start": "02:05:10"
+      },
+      "site_time": "02:06:40",
+      "tool": "get_clip"
+     }
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-C",
+     "candidate_id": "CAM-C-G509-0003",
+     "detected_at": "2026-01-10T02:06:37",
+     "first_seen": "2026-01-10T02:06:20",
+     "kind": "after_hours_person",
+     "perception": {
+      "box_px": [
+       480,
+       536,
+       1440,
+       804
+      ],
+      "cls": "intrusion",
+      "frame_size": [
+       1920,
+       1072
+      ],
+      "id": "G509-0003",
+      "image": "<run>/CAM-C/data/boards/G509/2b0b51a410f89f605559185bff7b295e007e54d7ea83fa039c81a26ddcec8812.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:06:20",
+        "2026-01-10T02:06:30"
+       ]
+      ],
+      "sentence": "A person is visible at the bottom edge of Z1 at instant t2.",
+      "summary": "A person walks down the outdoor pedestrian underpass stairs.",
+      "verdict": "INTRUSION",
+      "verification": "confirmed",
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "agent_first",
+     "zone": "Stairs"
+    },
+    "created": "2026-01-10T02:06:40",
+    "evidence": [
+     "<work>/clips/CAM-C_20260110-020600_020637.mp4"
+    ],
+    "id": "A-009",
+    "linked_to": null,
+    "priority": "low",
+    "reason": "Expected activity in Stairs: roster: Stair repair, Contractor, 02:00 to 02:08.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Person in a closed zone",
+    "trace": [
+     {
+      "args": {},
+      "ok": true,
+      "result": [
+       {
+        "doors": [],
+        "id": "CAM-A",
+        "neighbors": [],
+        "zone": "Staff room"
+       },
+       {
+        "doors": [],
+        "id": "CAM-B",
+        "neighbors": [],
+        "zone": "Lobby"
+       },
+       {
+        "doors": [],
+        "id": "CAM-C",
+        "neighbors": [],
+        "zone": "Stairs"
+       },
+       {
+        "doors": [],
+        "id": "CAM-D",
+        "neighbors": [],
+        "zone": "Waiting area"
+       },
+       {
+        "doors": [
+         "Door 9"
+        ],
+        "id": "CAM-E",
+        "neighbors": [],
+        "zone": "Loading bay"
+       }
+      ],
+      "site_time": "02:06:40",
+      "tool": "list_cameras"
+     },
+     {
+      "args": {
+       "camera_id": "CAM-C",
+       "end": "02:06:37",
+       "start": "02:06:00"
+      },
+      "ok": true,
+      "result": {
+       "camera_id": "CAM-C",
+       "end": "02:06:37",
+       "path": "<work>/clips/CAM-C_20260110-020600_020637.mp4",
+       "start": "02:06:00"
+      },
+      "site_time": "02:06:40",
+      "tool": "get_clip"
+     },
+     {
+      "args": {
+       "at": "02:06:20"
+      },
+      "ok": true,
+      "result": {
+       "count": 1,
+       "rows": [
+        {
+         "end": "02:08",
+         "note": "Booked until 02:08",
+         "role": "Contractor",
+         "start": "02:00",
+         "who": "Stair repair",
+         "zones": "Stairs"
+        }
+       ]
+      },
+      "site_time": "02:06:40",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "dismiss"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-C",
+     "candidate_id": "CAM-C-G509-0004",
+     "detected_at": "2026-01-10T02:11:34",
+     "first_seen": "2026-01-10T02:11:20",
+     "kind": "after_hours_person",
+     "perception": {
+      "box_px": [
+       480,
+       536,
+       1440,
+       804
+      ],
+      "cls": "intrusion",
+      "frame_size": [
+       1920,
+       1072
+      ],
+      "id": "G509-0004",
+      "image": "<run>/CAM-C/data/boards/G509/8abd2318fd1c86b2ebc3c846d62095791635c08b9fa25283eb4dc6c224b4cf2f.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:11:20",
+        "2026-01-10T02:11:30"
+       ]
+      ],
+      "sentence": "A person is visible walking on the stairs in forbidden zone Z1.",
+      "summary": "Unauthorized individuals are detected entering and moving along the staircase area in the designated forbidden zones.",
+      "verdict": "INTRUSION",
+      "verification": "confirmed",
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "agent_first",
+     "zone": "Stairs"
+    },
+    "created": "2026-01-10T02:20:00",
+    "evidence": [
+     "<work>/clips/CAM-C_20260110-021100_021134.mp4"
+    ],
+    "id": "A-010",
+    "linked_to": null,
+    "priority": "high",
+    "reason": "Person after hours in Stairs at 02:11:20 with no badge swipe in the last 10 minutes and no roster entry. Clips from neighbouring cameras attached.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Person in a closed zone",
+    "trace": [
+     {
+      "args": {},
+      "ok": true,
+      "result": [
+       {
+        "doors": [],
+        "id": "CAM-A",
+        "neighbors": [],
+        "zone": "Staff room"
+       },
+       {
+        "doors": [],
+        "id": "CAM-B",
+        "neighbors": [],
+        "zone": "Lobby"
+       },
+       {
+        "doors": [],
+        "id": "CAM-C",
+        "neighbors": [],
+        "zone": "Stairs"
+       },
+       {
+        "doors": [],
+        "id": "CAM-D",
+        "neighbors": [],
+        "zone": "Waiting area"
+       },
+       {
+        "doors": [
+         "Door 9"
+        ],
+        "id": "CAM-E",
+        "neighbors": [],
+        "zone": "Loading bay"
+       }
+      ],
+      "site_time": "02:20:00",
+      "tool": "list_cameras"
+     },
+     {
+      "args": {
+       "camera_id": "CAM-C",
+       "end": "02:11:34",
+       "start": "02:11:00"
+      },
+      "ok": true,
+      "result": {
+       "camera_id": "CAM-C",
+       "end": "02:11:34",
+       "path": "<work>/clips/CAM-C_20260110-021100_021134.mp4",
+       "start": "02:11:00"
+      },
+      "site_time": "02:20:00",
+      "tool": "get_clip"
+     },
+     {
+      "args": {
+       "at": "02:11:20"
+      },
+      "ok": true,
+      "result": {
+       "count": 0,
+       "rows": []
+      },
+      "site_time": "02:20:00",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-D",
+     "candidate_id": "CAM-D-hint-0066",
+     "detected_at": "2026-01-10T02:11:40",
+     "first_seen": "2026-01-10T02:11:00",
+     "kind": "unattended_object",
+     "perception": {
+      "box_px": null,
+      "cls": "object_hint",
+      "frame_size": [
+       1920,
+       1080
+      ],
+      "id": "hint-0066",
+      "image": "<run>/CAM-D/data/boards/G299/e23ac4089d03b75fde692818e650b6076100f20d285b171d76a0e3d8713d662b.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:11:00",
+        "2026-01-10T02:11:10"
+       ]
+      ],
+      "sentence": "A bag remains unattended on the bleachers while a nearby person walks away across t1, t2, and t3.",
+      "summary": "An unattended bag is left sitting on the bleachers in a gymnasium while individuals walk past.",
+      "verdict": "OBJECT_LEFT",
+      "verification": null,
+      "whole_scene": false,
+      "zoom": "Z2"
+     },
+     "route": "agent_first",
+     "zone": "Waiting area"
+    },
+    "created": "2026-01-10T02:20:00",
+    "evidence": [
+     "<work>/clips/CAM-D_20260110-021040_021140.mp4"
+    ],
+    "id": "A-011",
+    "linked_to": null,
+    "priority": "medium",
+    "reason": "Unrecognised event type 'unattended_object'; passed to a person.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Unattended object",
+    "trace": [
+     {
+      "args": {},
+      "ok": true,
+      "result": [
+       {
+        "doors": [],
+        "id": "CAM-A",
+        "neighbors": [],
+        "zone": "Staff room"
+       },
+       {
+        "doors": [],
+        "id": "CAM-B",
+        "neighbors": [],
+        "zone": "Lobby"
+       },
+       {
+        "doors": [],
+        "id": "CAM-C",
+        "neighbors": [],
+        "zone": "Stairs"
+       },
+       {
+        "doors": [],
+        "id": "CAM-D",
+        "neighbors": [],
+        "zone": "Waiting area"
+       },
+       {
+        "doors": [
+         "Door 9"
+        ],
+        "id": "CAM-E",
+        "neighbors": [],
+        "zone": "Loading bay"
+       }
+      ],
+      "site_time": "02:20:00",
+      "tool": "list_cameras"
+     },
+     {
+      "args": {
+       "camera_id": "CAM-D",
+       "end": "02:11:40",
+       "start": "02:10:40"
+      },
+      "ok": true,
+      "result": {
+       "camera_id": "CAM-D",
+       "end": "02:11:40",
+       "path": "<work>/clips/CAM-D_20260110-021040_021140.mp4",
+       "start": "02:10:40"
+      },
+      "site_time": "02:20:00",
+      "tool": "get_clip"
+     }
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-D",
+     "candidate_id": "CAM-D-hint-0084",
+     "detected_at": "2026-01-10T02:14:40",
+     "first_seen": "2026-01-10T02:14:00",
+     "kind": "unattended_object",
+     "perception": {
+      "box_px": null,
+      "cls": "object_hint",
+      "frame_size": [
+       1920,
+       1080
+      ],
+      "id": "hint-0084",
+      "image": "<run>/CAM-D/data/boards/G299/c5eb127af6cd76228ca42a284749786413e9b6100390b7bf4dc91c92f98e6328.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:14:00",
+        "2026-01-10T02:14:10"
+       ]
+      ],
+      "sentence": "A black bag is left unattended on the floor near a table across t1, t2, and t3.",
+      "summary": "People are walking around inside a gymnasium with tables set up, and a bag is left unattended on the floor near a table.",
+      "verdict": "OBJECT_LEFT",
+      "verification": null,
+      "whole_scene": false,
+      "zoom": "Z2"
+     },
+     "route": "agent_first",
+     "zone": "Waiting area"
+    },
+    "created": "2026-01-10T02:20:00",
+    "evidence": [
+     "<work>/clips/CAM-D_20260110-021340_021440.mp4"
+    ],
+    "id": "A-012",
+    "linked_to": null,
+    "priority": "medium",
+    "reason": "Unrecognised event type 'unattended_object'; passed to a person.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Unattended object",
+    "trace": [
+     {
+      "args": {},
+      "ok": true,
+      "result": [
+       {
+        "doors": [],
+        "id": "CAM-A",
+        "neighbors": [],
+        "zone": "Staff room"
+       },
+       {
+        "doors": [],
+        "id": "CAM-B",
+        "neighbors": [],
+        "zone": "Lobby"
+       },
+       {
+        "doors": [],
+        "id": "CAM-C",
+        "neighbors": [],
+        "zone": "Stairs"
+       },
+       {
+        "doors": [],
+        "id": "CAM-D",
+        "neighbors": [],
+        "zone": "Waiting area"
+       },
+       {
+        "doors": [
+         "Door 9"
+        ],
+        "id": "CAM-E",
+        "neighbors": [],
+        "zone": "Loading bay"
+       }
+      ],
+      "site_time": "02:20:00",
+      "tool": "list_cameras"
+     },
+     {
+      "args": {
+       "camera_id": "CAM-D",
+       "end": "02:14:40",
+       "start": "02:13:40"
+      },
+      "ok": true,
+      "result": {
+       "camera_id": "CAM-D",
+       "end": "02:14:40",
+       "path": "<work>/clips/CAM-D_20260110-021340_021440.mp4",
+       "start": "02:13:40"
+      },
+      "site_time": "02:20:00",
+      "tool": "get_clip"
+     }
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-D",
+     "candidate_id": "CAM-D-hint-0095",
+     "detected_at": "2026-01-10T02:16:30",
+     "first_seen": "2026-01-10T02:15:50",
+     "kind": "unattended_object",
+     "perception": {
+      "box_px": null,
+      "cls": "object_hint",
+      "frame_size": [
+       1920,
+       1080
+      ],
+      "id": "hint-0095",
+      "image": "<run>/CAM-D/data/boards/G299/d6ac9dc78bec2bcc5e97aaae6c2a4992854328059420f471f67e4ffc6b2ebc7a.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:15:50",
+        "2026-01-10T02:16:00"
+       ],
+       [
+        "2026-01-10T02:16:10",
+        "2026-01-10T02:16:20"
+       ]
+      ],
+      "sentence": "A black bag has been left unattended on the floor near the tables across all time steps.",
+      "summary": "A black bag remains unattended on the floor of a gymnasium near foldable tables while people walk around.",
+      "verdict": "OBJECT_LEFT",
+      "verification": null,
+      "whole_scene": false,
+      "zoom": "Z2"
+     },
+     "route": "agent_first",
+     "zone": "Waiting area"
+    },
+    "created": "2026-01-10T02:20:00",
+    "evidence": [
+     "<work>/clips/CAM-D_20260110-021530_021630.mp4"
+    ],
+    "id": "A-013",
+    "linked_to": null,
+    "priority": "medium",
+    "reason": "Unrecognised event type 'unattended_object'; passed to a person.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Unattended object",
+    "trace": [
+     {
+      "args": {},
+      "ok": true,
+      "result": [
+       {
+        "doors": [],
+        "id": "CAM-A",
+        "neighbors": [],
+        "zone": "Staff room"
+       },
+       {
+        "doors": [],
+        "id": "CAM-B",
+        "neighbors": [],
+        "zone": "Lobby"
+       },
+       {
+        "doors": [],
+        "id": "CAM-C",
+        "neighbors": [],
+        "zone": "Stairs"
+       },
+       {
+        "doors": [],
+        "id": "CAM-D",
+        "neighbors": [],
+        "zone": "Waiting area"
+       },
+       {
+        "doors": [
+         "Door 9"
+        ],
+        "id": "CAM-E",
+        "neighbors": [],
+        "zone": "Loading bay"
+       }
+      ],
+      "site_time": "02:20:00",
+      "tool": "list_cameras"
+     },
+     {
+      "args": {
+       "camera_id": "CAM-D",
+       "end": "02:16:30",
+       "start": "02:15:30"
+      },
+      "ok": true,
+      "result": {
+       "camera_id": "CAM-D",
+       "end": "02:16:30",
+       "path": "<work>/clips/CAM-D_20260110-021530_021630.mp4",
+       "start": "02:15:30"
+      },
+      "site_time": "02:20:00",
+      "tool": "get_clip"
+     }
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-C",
+     "candidate_id": "CAM-C-G509-0005",
+     "detected_at": "2026-01-10T02:17:43",
+     "first_seen": "2026-01-10T02:17:30",
+     "kind": "after_hours_person",
+     "perception": {
+      "box_px": [
+       480,
+       536,
+       1440,
+       804
+      ],
+      "cls": "intrusion",
+      "frame_size": [
+       1920,
+       1072
+      ],
+      "id": "G509-0005",
+      "image": "<run>/CAM-C/data/boards/G509/c27425edf92664b3a0318dd5f5105ed03e477f26effc836a27e2b87f4005c6f7.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:17:30",
+        "2026-01-10T02:17:40"
+       ]
+      ],
+      "sentence": "A person is visible walking on the stairs in forbidden zone Z1.",
+      "summary": "A person is observed walking up the stairway located within forbidden zones Z1 and Z2.",
+      "verdict": "INTRUSION",
+      "verification": "confirmed",
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "agent_first",
+     "zone": "Stairs"
+    },
+    "created": "2026-01-10T02:20:00",
+    "evidence": [
+     "<work>/clips/CAM-C_20260110-021710_021743.mp4"
+    ],
+    "id": "A-014",
+    "linked_to": null,
+    "priority": "high",
+    "reason": "Person after hours in Stairs at 02:17:30 with no badge swipe in the last 10 minutes and no roster entry. Clips from neighbouring cameras attached.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Person in a closed zone",
+    "trace": [
+     {
+      "args": {},
+      "ok": true,
+      "result": [
+       {
+        "doors": [],
+        "id": "CAM-A",
+        "neighbors": [],
+        "zone": "Staff room"
+       },
+       {
+        "doors": [],
+        "id": "CAM-B",
+        "neighbors": [],
+        "zone": "Lobby"
+       },
+       {
+        "doors": [],
+        "id": "CAM-C",
+        "neighbors": [],
+        "zone": "Stairs"
+       },
+       {
+        "doors": [],
+        "id": "CAM-D",
+        "neighbors": [],
+        "zone": "Waiting area"
+       },
+       {
+        "doors": [
+         "Door 9"
+        ],
+        "id": "CAM-E",
+        "neighbors": [],
+        "zone": "Loading bay"
+       }
+      ],
+      "site_time": "02:20:00",
+      "tool": "list_cameras"
+     },
+     {
+      "args": {
+       "camera_id": "CAM-C",
+       "end": "02:17:43",
+       "start": "02:17:10"
+      },
+      "ok": true,
+      "result": {
+       "camera_id": "CAM-C",
+       "end": "02:17:43",
+       "path": "<work>/clips/CAM-C_20260110-021710_021743.mp4",
+       "start": "02:17:10"
+      },
+      "site_time": "02:20:00",
+      "tool": "get_clip"
+     },
+     {
+      "args": {
+       "at": "02:17:30"
+      },
+      "ok": true,
+      "result": {
+       "count": 0,
+       "rows": []
+      },
+      "site_time": "02:20:00",
+      "tool": "roster"
+     }
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "candidate": {
+     "camera_id": "CAM-D",
+     "candidate_id": "CAM-D-hint-0110",
+     "detected_at": "2026-01-10T02:19:00",
+     "first_seen": "2026-01-10T02:18:20",
+     "kind": "unattended_object",
+     "perception": {
+      "box_px": null,
+      "cls": "object_hint",
+      "frame_size": [
+       1920,
+       1080
+      ],
+      "id": "hint-0110",
+      "image": "<run>/CAM-D/data/boards/G299/a2042e570d641c8a5aa6abd4c5569f24d24ccd5bdf168590c3ba548b2836fbe3.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:18:20",
+        "2026-01-10T02:18:30"
+       ],
+       [
+        "2026-01-10T02:18:30",
+        "2026-01-10T02:18:40"
+       ],
+       [
+        "2026-01-10T02:18:40",
+        "2026-01-10T02:18:50"
+       ]
+      ],
+      "sentence": "A black bag sits unattended on the gym floor.",
+      "summary": "People walk around an indoor gymnasium while a bag remains unattended on the floor.",
+      "verdict": "OBJECT_LEFT",
+      "verification": null,
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "agent_first",
+     "zone": "Waiting area"
+    },
+    "created": "2026-01-10T02:20:00",
+    "evidence": [
+     "<work>/clips/CAM-D_20260110-021800_021900.mp4"
+    ],
+    "id": "A-015",
+    "linked_to": null,
+    "priority": "medium",
+    "reason": "Unrecognised event type 'unattended_object'; passed to a person.",
+    "route": "agent_first",
+    "state": "checked",
+    "title": "Unattended object",
+    "trace": [
+     {
+      "args": {},
+      "ok": true,
+      "result": [
+       {
+        "doors": [],
+        "id": "CAM-A",
+        "neighbors": [],
+        "zone": "Staff room"
+       },
+       {
+        "doors": [],
+        "id": "CAM-B",
+        "neighbors": [],
+        "zone": "Lobby"
+       },
+       {
+        "doors": [],
+        "id": "CAM-C",
+        "neighbors": [],
+        "zone": "Stairs"
+       },
+       {
+        "doors": [],
+        "id": "CAM-D",
+        "neighbors": [],
+        "zone": "Waiting area"
+       },
+       {
+        "doors": [
+         "Door 9"
+        ],
+        "id": "CAM-E",
+        "neighbors": [],
+        "zone": "Loading bay"
+       }
+      ],
+      "site_time": "02:20:00",
+      "tool": "list_cameras"
+     },
+     {
+      "args": {
+       "camera_id": "CAM-D",
+       "end": "02:19:00",
+       "start": "02:18:00"
+      },
+      "ok": true,
+      "result": {
+       "camera_id": "CAM-D",
+       "end": "02:19:00",
+       "path": "<work>/clips/CAM-D_20260110-021800_021900.mp4",
+       "start": "02:18:00"
+      },
+      "site_time": "02:20:00",
+      "tool": "get_clip"
+     }
+    ],
+    "verdict": "escalate"
+   }
+  ],
+  "lines": [
+   "[02:01:00] A-001 CAM-B Person on the floor: shown first, ESCALATE - Person down on CAM-B. Safety events are never dismissed by the agent; send the nearest guard.",
+   "[02:01:00] A-001 CAM-B: CAM-B-Rest_FallOnFloor-0002 attached (Person on the floor)",
+   "[02:01:00] A-002 CAM-A Fight: shown first, ESCALATE - Fight on CAM-A. Safety events are never dismissed by the agent; send the nearest guard.",
+   "[02:01:00] A-002 CAM-A: CAM-A-Fight_OneManDown-0002 attached (Fight)",
+   "[02:01:00] A-002 CAM-A: CAM-A-Fight_OneManDown-0003 attached (Fight, person on the floor)",
+   "[02:01:00] A-002 CAM-A: CAM-A-Fight_OneManDown-0004 attached (Fight, person on the floor)",
+   "[02:01:00] A-001 CAM-B: update CAM-B-Rest_FallOnFloor-0001@26860000",
+   "[02:01:00] A-001 CAM-B: update CAM-B-Rest_FallOnFloor-0002@26860000",
+   "[02:01:00] A-001 CAM-B: update CAM-B-Rest_FallOnFloor-0001@32908000",
+   "[02:01:00] A-003 CAM-E Movement in a closed zone: agent first, ESCALATE - Movement in a closed zone in Loading bay at 02:00:20 with no badge swipe in the last 10 minutes and no roster entry. Clips from neighbouring cameras attached.",
+   "[02:01:00] A-003 CAM-E: update CAM-E-E-0001@40000000",
+   "[02:01:00] A-001 CAM-B: update CAM-B-Rest_FallOnFloor-0001@44056000",
+   "[02:06:40] A-004 CAM-C Person in a closed zone: agent first, DISMISS - Expected activity in Stairs: roster: Stair repair, Contractor, 02:00 to 02:08.",
+   "[02:06:40] A-004 CAM-C: update CAM-C-G509-0001@200000000",
+   "[02:06:40] A-005 CAM-E Movement in a closed zone: agent first, ESCALATE - Movement in a closed zone in Loading bay at 02:03:10 with no badge swipe in the last 10 minutes and no roster entry. Clips from neighbouring cameras attached.",
+   "[02:06:40] A-006 CAM-E Person in a closed zone: agent first, ESCALATE - Person after hours in Loading bay at 02:03:10 with no badge swipe in the last 10 minutes and no roster entry. Clips from neighbouring cameras attached.",
+   "[02:06:40] A-004 CAM-C: update CAM-C-G509-0001@204344000",
+   "[02:06:40] A-007 CAM-C Person in a closed zone: agent first, DISMISS - Expected activity in Stairs: roster: Stair repair, Contractor, 02:00 to 02:08.",
+   "[02:06:40] A-008 CAM-D Unattended object: agent first, ESCALATE - Unrecognised event type 'unattended_object'; passed to a person.",
+   "[02:06:40] A-009 CAM-C Person in a closed zone: agent first, DISMISS - Expected activity in Stairs: roster: Stair repair, Contractor, 02:00 to 02:08.",
+   "[02:20:00] A-010 CAM-C Person in a closed zone: agent first, ESCALATE - Person after hours in Stairs at 02:11:20 with no badge swipe in the last 10 minutes and no roster entry. Clips from neighbouring cameras attached.",
+   "[02:20:00] A-010 CAM-C: update CAM-C-G509-0004@700000000",
+   "[02:20:00] A-011 CAM-D Unattended object: agent first, ESCALATE - Unrecognised event type 'unattended_object'; passed to a person.",
+   "[02:20:00] A-010 CAM-C: update CAM-C-G509-0004@705265000",
+   "[02:20:00] A-012 CAM-D Unattended object: agent first, ESCALATE - Unrecognised event type 'unattended_object'; passed to a person.",
+   "[02:20:00] A-012 CAM-D: update CAM-D-hint-0084@893723000",
+   "[02:20:00] A-013 CAM-D Unattended object: agent first, ESCALATE - Unrecognised event type 'unattended_object'; passed to a person.",
+   "[02:20:00] A-013 CAM-D: update CAM-D-hint-0095@1005285000",
+   "[02:20:00] A-013 CAM-D: update CAM-D-hint-0095@1043369000",
+   "[02:20:00] A-014 CAM-C Person in a closed zone: agent first, ESCALATE - Person after hours in Stairs at 02:17:30 with no badge swipe in the last 10 minutes and no roster entry. Clips from neighbouring cameras attached.",
+   "[02:20:00] A-014 CAM-C: update CAM-C-G509-0005@1070000000",
+   "[02:20:00] A-014 CAM-C: update CAM-C-G509-0005@1074697000",
+   "[02:20:00] A-015 CAM-D Unattended object: agent first, ESCALATE - Unrecognised event type 'unattended_object'; passed to a person.",
+   "[02:20:00] A-015 CAM-D: update CAM-D-hint-0110@1143184000"
+  ],
+  "updates": [
+   {
+    "agent_verdict": "escalate",
+    "alert_id": "A-001",
+    "context": [],
+    "evidence": [
+     "<work>/clips/CAM-B_20260110-020000_020013.mp4"
+    ],
+    "kind": "agent",
+    "linked_to": null,
+    "links": [],
+    "overrides": [],
+    "priority": "high",
+    "reason": "Person down on CAM-B. Safety events are never dismissed by the agent; send the nearest guard.",
+    "site_time": "2026-01-10T02:01:00",
+    "state": "checked",
+    "trace": [
+     {
+      "args": {},
+      "ok": true,
+      "result": [
+       {
+        "doors": [],
+        "id": "CAM-A",
+        "neighbors": [],
+        "zone": "Staff room"
+       },
+       {
+        "doors": [],
+        "id": "CAM-B",
+        "neighbors": [],
+        "zone": "Lobby"
+       },
+       {
+        "doors": [],
+        "id": "CAM-C",
+        "neighbors": [],
+        "zone": "Stairs"
+       },
+       {
+        "doors": [],
+        "id": "CAM-D",
+        "neighbors": [],
+        "zone": "Waiting area"
+       },
+       {
+        "doors": [
+         "Door 9"
+        ],
+        "id": "CAM-E",
+        "neighbors": [],
+        "zone": "Loading bay"
+       }
+      ],
+      "site_time": "02:01:00",
+      "tool": "list_cameras"
+     },
+     {
+      "args": {
+       "camera_id": "CAM-B",
+       "end": "02:00:13",
+       "start": "01:59:40"
+      },
+      "ok": true,
+      "result": {
+       "camera_id": "CAM-B",
+       "end": "02:00:13",
+       "path": "<work>/clips/CAM-B_20260110-020000_020013.mp4",
+       "start": "01:59:40"
+      },
+      "site_time": "02:01:00",
+      "tool": "get_clip"
+     }
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "alert_id": "A-001",
+    "candidate": {
+     "camera_id": "CAM-B",
+     "candidate_id": "CAM-B-Rest_FallOnFloor-0002",
+     "detected_at": "2026-01-10T02:00:13",
+     "first_seen": "2026-01-10T02:00:00",
+     "kind": "person_down",
+     "perception": {
+      "box_px": null,
+      "cls": "person_down",
+      "frame_size": [
+       384,
+       288
+      ],
+      "id": "Rest_FallOnFloor-0002",
+      "image": "<run>/CAM-B/data/boards/Rest_FallOnFloor/618cbf1d7db297591f6137879e1d161a503e1a9b12e2307b7d8077d0c6eaa44e.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:00:00",
+        "2026-01-10T02:00:10"
+       ]
+      ],
+      "sentence": "A person falls down on the floor in the main scene view at t3.",
+      "summary": "A person walks across the lobby area before collapsing onto the floor.",
+      "verdict": "PERSON_DOWN",
+      "verification": null,
+      "whole_scene": true,
+      "zoom": null
+     },
+     "route": "shown_first",
+     "zone": "Lobby"
+    },
+    "kind": "attach",
+    "priority": "high",
+    "site_time": "2026-01-10T02:01:00",
+    "title": "Person on the floor"
+   },
+   {
+    "agent_verdict": "escalate",
+    "alert_id": "A-002",
+    "context": [],
+    "evidence": [
+     "<work>/clips/CAM-A_20260110-020000_020016.mp4"
+    ],
+    "kind": "agent",
+    "linked_to": null,
+    "links": [],
+    "overrides": [],
+    "priority": "high",
+    "reason": "Fight on CAM-A. Safety events are never dismissed by the agent; send the nearest guard.",
+    "site_time": "2026-01-10T02:01:00",
+    "state": "checked",
+    "trace": [
+     {
+      "args": {},
+      "ok": true,
+      "result": [
+       {
+        "doors": [],
+        "id": "CAM-A",
+        "neighbors": [],
+        "zone": "Staff room"
+       },
+       {
+        "doors": [],
+        "id": "CAM-B",
+        "neighbors": [],
+        "zone": "Lobby"
+       },
+       {
+        "doors": [],
+        "id": "CAM-C",
+        "neighbors": [],
+        "zone": "Stairs"
+       },
+       {
+        "doors": [],
+        "id": "CAM-D",
+        "neighbors": [],
+        "zone": "Waiting area"
+       },
+       {
+        "doors": [
+         "Door 9"
+        ],
+        "id": "CAM-E",
+        "neighbors": [],
+        "zone": "Loading bay"
+       }
+      ],
+      "site_time": "02:01:00",
+      "tool": "list_cameras"
+     },
+     {
+      "args": {
+       "camera_id": "CAM-A",
+       "end": "02:00:16",
+       "start": "01:59:40"
+      },
+      "ok": true,
+      "result": {
+       "camera_id": "CAM-A",
+       "end": "02:00:16",
+       "path": "<work>/clips/CAM-A_20260110-020000_020016.mp4",
+       "start": "01:59:40"
+      },
+      "site_time": "02:01:00",
+      "tool": "get_clip"
+     }
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "alert_id": "A-002",
+    "candidate": {
+     "camera_id": "CAM-A",
+     "candidate_id": "CAM-A-Fight_OneManDown-0002",
+     "detected_at": "2026-01-10T02:00:16",
+     "first_seen": "2026-01-10T02:00:00",
+     "kind": "fight",
+     "perception": {
+      "box_px": null,
+      "cls": "fight",
+      "frame_size": [
+       384,
+       288
+      ],
+      "id": "Fight_OneManDown-0002",
+      "image": "<run>/CAM-A/data/boards/Fight_OneManDown/f3654d71add332be37cda96f063a23692fb35866bc2ff087d1f925f95e2399e3.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:00:00",
+        "2026-01-10T02:00:10"
+       ]
+      ],
+      "sentence": "A physical fight between two people is visible in the lobby floor area at t3.",
+      "summary": "A physical fight occurs between two individuals in the lobby area at timestamp t3.",
+      "verdict": "FIGHT",
+      "verification": null,
+      "whole_scene": true,
+      "zoom": null
+     },
+     "route": "shown_first",
+     "zone": "Staff room"
+    },
+    "kind": "attach",
+    "priority": "high",
+    "site_time": "2026-01-10T02:01:00",
+    "title": "Fight"
+   },
+   {
+    "alert_id": "A-002",
+    "candidate": {
+     "camera_id": "CAM-A",
+     "candidate_id": "CAM-A-Fight_OneManDown-0003",
+     "detected_at": "2026-01-10T02:00:22",
+     "first_seen": "2026-01-10T02:00:10",
+     "kind": "person_down",
+     "perception": {
+      "box_px": [
+       96,
+       0,
+       288,
+       144
+      ],
+      "cls": "person_down",
+      "frame_size": [
+       384,
+       288
+      ],
+      "id": "Fight_OneManDown-0003",
+      "image": "<run>/CAM-A/data/boards/Fight_OneManDown/f07b8497ef4eac6dec74bcc4774f3f99a1cfd816b84f98f8df273d474f0b2867.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:00:10",
+        "2026-01-10T02:00:20"
+       ]
+      ],
+      "sentence": "A person is lying on the floor in Z1 at t1, t2, and sitting/lying on the ground at t3.",
+      "summary": "A person is seen lying or collapsed on the floor in an indoor hall area.",
+      "verdict": "PERSON_DOWN",
+      "verification": null,
+      "whole_scene": false,
+      "zoom": "Z1"
+     },
+     "route": "shown_first",
+     "zone": "Staff room"
+    },
+    "kind": "attach",
+    "priority": "high",
+    "site_time": "2026-01-10T02:01:00",
+    "title": "Fight, person on the floor"
+   },
+   {
+    "alert_id": "A-002",
+    "candidate": {
+     "camera_id": "CAM-A",
+     "candidate_id": "CAM-A-Fight_OneManDown-0004",
+     "detected_at": "2026-01-10T02:00:22",
+     "first_seen": "2026-01-10T02:00:10",
+     "kind": "person_down",
+     "perception": {
+      "box_px": null,
+      "cls": "person_down",
+      "frame_size": [
+       384,
+       288
+      ],
+      "id": "Fight_OneManDown-0004",
+      "image": "<run>/CAM-A/data/boards/Fight_OneManDown/f07b8497ef4eac6dec74bcc4774f3f99a1cfd816b84f98f8df273d474f0b2867.jpg",
+      "pieces": [
+       [
+        "2026-01-10T02:00:10",
+        "2026-01-10T02:00:20"
+       ]
+      ],
+      "sentence": "A person is visible collapsed/lying on the floor across the timestamps in the central hall.",
+      "summary": "A person is seen lying or collapsed on the floor in an indoor hall area.",
+      "verdict": "PERSON_DOWN",
+      "verification": null,
+      "whole_scene": true,
+      "zoom": null
+     },
+     "route": "shown_first",
+     "zone": "Staff room"
+    },
+    "kind": "attach",
+    "priority": "high",
+    "site_time": "2026-01-10T02:01:00",
+    "title": "Fight, person on the floor"
+   },
+   {
+    "alert_id": "A-001",
+    "at": "2026-01-10T02:00:26",
+    "camera_id": "CAM-B",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A person is lying on the floor near the lower right at t2.",
+       "summary": "A person falls onto the floor in the courtyard area at t2.",
+       "verdict": "PERSON_DOWN",
+       "zoom": "Z1"
+      }
+     ],
+     "id": "Rest_FallOnFloor-0001",
+     "pieces": [
+      [
+       "2026-01-10T02:00:10",
+       "2026-01-10T02:00:20"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:01:00",
+    "update_id": "CAM-B-Rest_FallOnFloor-0001@26860000",
+    "update_of": "CAM-B-Rest_FallOnFloor-0001"
+   },
+   {
+    "alert_id": "A-001",
+    "at": "2026-01-10T02:00:26",
+    "camera_id": "CAM-B",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A person is seen down on the floor near the right edge at t2.",
+       "summary": "A person falls onto the floor in the courtyard area at t2.",
+       "verdict": "PERSON_DOWN",
+       "zoom": "V"
+      }
+     ],
+     "id": "Rest_FallOnFloor-0002",
+     "pieces": [
+      [
+       "2026-01-10T02:00:10",
+       "2026-01-10T02:00:20"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:01:00",
+    "update_id": "CAM-B-Rest_FallOnFloor-0002@26860000",
+    "update_of": "CAM-B-Rest_FallOnFloor-0002"
+   },
+   {
+    "alert_id": "A-001",
+    "at": "2026-01-10T02:00:32",
+    "camera_id": "CAM-B",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A person is lying collapsed on the courtyard floor at t3.",
+       "summary": "A person walks into the courtyard and collapses onto the ground at t3.",
+       "verdict": "PERSON_DOWN",
+       "zoom": "Z1"
+      }
+     ],
+     "id": "Rest_FallOnFloor-0001",
+     "pieces": [
+      [
+       "2026-01-10T02:00:20",
+       "2026-01-10T02:00:30"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:01:00",
+    "update_id": "CAM-B-Rest_FallOnFloor-0001@32908000",
+    "update_of": "CAM-B-Rest_FallOnFloor-0001"
+   },
+   {
+    "alert_id": "A-003",
+    "at": "2026-01-10T02:00:40",
+    "camera_id": "CAM-E",
+    "kind": "perception",
+    "perception": {
+     "answers": [],
+     "id": "E-0001",
+     "pieces": [
+      [
+       "2026-01-10T02:00:30",
+       "2026-01-10T02:00:40"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:01:00",
+    "update_id": "CAM-E-E-0001@40000000",
+    "update_of": "CAM-E-E-0001"
+   },
+   {
+    "alert_id": "A-001",
+    "at": "2026-01-10T02:00:44",
+    "camera_id": "CAM-B",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A person is lying collapsed on the floor in Z1 t1 before getting up.",
+       "summary": "A person is seen lying down on the atrium floor at t1, then gets up and walks away by t3.",
+       "verdict": "PERSON_DOWN",
+       "zoom": "Z1"
+      }
+     ],
+     "id": "Rest_FallOnFloor-0001",
+     "pieces": [
+      [
+       "2026-01-10T02:00:30",
+       "2026-01-10T02:00:40"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:01:00",
+    "update_id": "CAM-B-Rest_FallOnFloor-0001@44056000",
+    "update_of": "CAM-B-Rest_FallOnFloor-0001"
+   },
+   {
+    "alert_id": "A-004",
+    "at": "2026-01-10T02:03:20",
+    "camera_id": "CAM-C",
+    "kind": "perception",
+    "perception": {
+     "answers": [],
+     "id": "G509-0001",
+     "pieces": [
+      [
+       "2026-01-10T02:03:10",
+       "2026-01-10T02:03:20"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:06:40",
+    "update_id": "CAM-C-G509-0001@200000000",
+    "update_of": "CAM-C-G509-0001"
+   },
+   {
+    "alert_id": "A-004",
+    "at": "2026-01-10T02:03:24",
+    "camera_id": "CAM-C",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A person wearing a blue shirt is visible walking down the stairs in Z1.",
+       "summary": "A person is walking down the stairs leading into an underpass.",
+       "verdict": "INTRUSION",
+       "zoom": "Z1"
+      }
+     ],
+     "id": "G509-0001",
+     "pieces": [],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:06:40",
+    "update_id": "CAM-C-G509-0001@204344000",
+    "update_of": "CAM-C-G509-0001"
+   },
+   {
+    "alert_id": "A-010",
+    "at": "2026-01-10T02:11:40",
+    "camera_id": "CAM-C",
+    "kind": "perception",
+    "perception": {
+     "answers": [],
+     "id": "G509-0004",
+     "pieces": [
+      [
+       "2026-01-10T02:11:30",
+       "2026-01-10T02:11:40"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:20:00",
+    "update_id": "CAM-C-G509-0004@700000000",
+    "update_of": "CAM-C-G509-0004"
+   },
+   {
+    "alert_id": "A-010",
+    "at": "2026-01-10T02:11:45",
+    "camera_id": "CAM-C",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A person is visible walking on the stairs inside forbidden zone Z1 at t1.",
+       "summary": "A person is detected walking on the stairs in the forbidden zone Z1.",
+       "verdict": "INTRUSION",
+       "zoom": "Z1"
+      }
+     ],
+     "id": "G509-0004",
+     "pieces": [],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:20:00",
+    "update_id": "CAM-C-G509-0004@705265000",
+    "update_of": "CAM-C-G509-0004"
+   },
+   {
+    "alert_id": "A-012",
+    "at": "2026-01-10T02:14:53",
+    "camera_id": "CAM-D",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A black bag is sitting unattended under the table while people walk away.",
+       "summary": "A black bag is left unattended on the floor under a table while people move around in a gymnasium.",
+       "verdict": "OBJECT_LEFT",
+       "zoom": "Z1"
+      }
+     ],
+     "id": "hint-0084",
+     "pieces": [
+      [
+       "2026-01-10T02:14:40",
+       "2026-01-10T02:14:50"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:20:00",
+    "update_id": "CAM-D-hint-0084@893723000",
+    "update_of": "CAM-D-hint-0084"
+   },
+   {
+    "alert_id": "A-013",
+    "at": "2026-01-10T02:16:45",
+    "camera_id": "CAM-D",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A black bag is left unattended on the floor under/near the table as the person walks away.",
+       "summary": "A person walks across a gymnasium floor, leaving a black bag unattended near a table setup.",
+       "verdict": "OBJECT_LEFT",
+       "zoom": "Z1"
+      }
+     ],
+     "id": "hint-0095",
+     "pieces": [
+      [
+       "2026-01-10T02:16:30",
+       "2026-01-10T02:16:40"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:20:00",
+    "update_id": "CAM-D-hint-0095@1005285000",
+    "update_of": "CAM-D-hint-0095"
+   },
+   {
+    "alert_id": "A-013",
+    "at": "2026-01-10T02:17:23",
+    "camera_id": "CAM-D",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A black bag is left unattended on the floor under a folding table.",
+       "summary": "In an indoor gym venue with people moving about, an unattended bag is left on the floor near a table.",
+       "verdict": "OBJECT_LEFT",
+       "zoom": "Z3"
+      }
+     ],
+     "id": "hint-0095",
+     "pieces": [
+      [
+       "2026-01-10T02:17:10",
+       "2026-01-10T02:17:20"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:20:00",
+    "update_id": "CAM-D-hint-0095@1043369000",
+    "update_of": "CAM-D-hint-0095"
+   },
+   {
+    "alert_id": "A-014",
+    "at": "2026-01-10T02:17:50",
+    "camera_id": "CAM-C",
+    "kind": "perception",
+    "perception": {
+     "answers": [],
+     "id": "G509-0005",
+     "pieces": [
+      [
+       "2026-01-10T02:17:40",
+       "2026-01-10T02:17:50"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:20:00",
+    "update_id": "CAM-C-G509-0005@1070000000",
+    "update_of": "CAM-C-G509-0005"
+   },
+   {
+    "alert_id": "A-014",
+    "at": "2026-01-10T02:17:54",
+    "camera_id": "CAM-C",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A person is partially visible on the upper stairs in Z1 t1.",
+       "summary": "A person is walking up an outdoor staircase through restricted zones.",
+       "verdict": "INTRUSION",
+       "zoom": "Z1"
+      }
+     ],
+     "id": "G509-0005",
+     "pieces": [],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:20:00",
+    "update_id": "CAM-C-G509-0005@1074697000",
+    "update_of": "CAM-C-G509-0005"
+   },
+   {
+    "alert_id": "A-015",
+    "at": "2026-01-10T02:19:03",
+    "camera_id": "CAM-D",
+    "kind": "perception",
+    "perception": {
+     "answers": [
+      {
+       "sentence": "A black bag is left unattended on the floor under the table in Z1.",
+       "summary": "A black bag has been left unattended on the floor near the tables while people walk through the area.",
+       "verdict": "OBJECT_LEFT",
+       "zoom": "Z1"
+      }
+     ],
+     "id": "hint-0110",
+     "pieces": [
+      [
+       "2026-01-10T02:18:50",
+       "2026-01-10T02:19:00"
+      ]
+     ],
+     "verification": null
+    },
+    "site_time": "2026-01-10T02:20:00",
+    "update_id": "CAM-D-hint-0110@1143184000",
+    "update_of": "CAM-D-hint-0110"
+   }
+  ]
+ },
+ "stub": {
+  "cards": [
+   {
+    "agent_s": null,
+    "camera": "CAM-B",
+    "card": "A-001",
+    "cost_usd": null,
+    "dismissed_by": null,
+    "follow_ups": [],
+    "guard_visible": "2026-01-10T02:00:13",
+    "kind": "person_down",
+    "kinds": [
+     "person_down"
+    ],
+    "matched_labels": [],
+    "perception_ids": [
+     "CAM-B-Rest_FallOnFloor-0001",
+     "CAM-B-Rest_FallOnFloor-0002"
+    ],
+    "perception_time": "2026-01-10T02:00:13",
+    "priority": "high",
+    "reason": "Person down on CAM-B. Safety events are never dismissed by the agent; send the nearest guard.",
+    "route": "shown_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:00:13",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:00:00",
+        "2026-01-10T02:00:10"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:13"
+     },
+     {
+      "at": "2026-01-10T02:00:13",
+      "row": "attach",
+      "spans": [
+       [
+        "2026-01-10T02:00:00",
+        "2026-01-10T02:00:10"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:13"
+     },
+     {
+      "at": "2026-01-10T02:00:26",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:00:10",
+        "2026-01-10T02:00:20"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:26"
+     },
+     {
+      "at": "2026-01-10T02:00:26",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:00:10",
+        "2026-01-10T02:00:20"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:26"
+     },
+     {
+      "at": "2026-01-10T02:00:32",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:00:20",
+        "2026-01-10T02:00:30"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:32"
+     },
+     {
+      "at": "2026-01-10T02:00:44",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:00:30",
+        "2026-01-10T02:00:40"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:44"
+     }
+    ],
+    "title": "Person on the floor",
+    "tools": [
+     "list_cameras",
+     "get_clip"
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "agent_s": null,
+    "camera": "CAM-A",
+    "card": "A-002",
+    "cost_usd": null,
+    "dismissed_by": null,
+    "follow_ups": [],
+    "guard_visible": "2026-01-10T02:00:16",
+    "kind": "fight",
+    "kinds": [
+     "fight",
+     "person_down"
+    ],
+    "matched_labels": [
+     "CAM-A-1"
+    ],
+    "perception_ids": [
+     "CAM-A-Fight_OneManDown-0001",
+     "CAM-A-Fight_OneManDown-0002",
+     "CAM-A-Fight_OneManDown-0003",
+     "CAM-A-Fight_OneManDown-0004"
+    ],
+    "perception_time": "2026-01-10T02:00:16",
+    "priority": "high",
+    "reason": "Fight on CAM-A. Safety events are never dismissed by the agent; send the nearest guard.",
+    "route": "shown_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:00:16",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:00:00",
+        "2026-01-10T02:00:10"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:16"
+     },
+     {
+      "at": "2026-01-10T02:00:16",
+      "row": "attach",
+      "spans": [
+       [
+        "2026-01-10T02:00:00",
+        "2026-01-10T02:00:10"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:16"
+     },
+     {
+      "at": "2026-01-10T02:00:22",
+      "row": "attach",
+      "spans": [
+       [
+        "2026-01-10T02:00:10",
+        "2026-01-10T02:00:20"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:22"
+     },
+     {
+      "at": "2026-01-10T02:00:22",
+      "row": "attach",
+      "spans": [
+       [
+        "2026-01-10T02:00:10",
+        "2026-01-10T02:00:20"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:22"
+     }
+    ],
+    "title": "Fight, person on the floor",
+    "tools": [
+     "list_cameras",
+     "get_clip"
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "agent_s": null,
+    "camera": "CAM-E",
+    "card": "A-003",
+    "cost_usd": null,
+    "dismissed_by": null,
+    "follow_ups": [
+     {
+      "agent_s": null,
+      "alert": "A-005",
+      "candidate_id": "CAM-E-E-0001#2",
+      "cost_usd": null,
+      "dismissed_by": null,
+      "guard_visible": "2026-01-10T02:03:20",
+      "perception_time": "2026-01-10T02:03:20",
+      "priority": "high",
+      "reason": "Movement in a closed zone in Loading bay at 02:03:10 with no badge swipe in the last 10 minutes and no roster entry. Clips from neighbouring cameras attached.",
+      "tools": [
+       "list_cameras",
+       "get_clip",
+       "access_log",
+       "roster"
+      ],
+      "verdict": "escalate"
+     },
+     {
+      "agent_s": null,
+      "alert": "A-006",
+      "candidate_id": "CAM-E-E-0001#3",
+      "cost_usd": null,
+      "dismissed_by": null,
+      "guard_visible": "2026-01-10T02:03:23",
+      "perception_time": "2026-01-10T02:03:23",
+      "priority": "high",
+      "reason": "Person after hours in Loading bay at 02:03:10 with no badge swipe in the last 10 minutes and no roster entry. Clips from neighbouring cameras attached.",
+      "tools": [
+       "list_cameras",
+       "get_clip",
+       "access_log",
+       "roster"
+      ],
+      "verdict": "escalate"
+     }
+    ],
+    "guard_visible": "2026-01-10T02:00:33",
+    "kind": "after_hours_activity",
+    "kinds": [
+     "after_hours_activity",
+     "after_hours_person"
+    ],
+    "matched_labels": [
+     "CAM-E-1"
+    ],
+    "perception_ids": [
+     "CAM-E-E-0001"
+    ],
+    "perception_time": "2026-01-10T02:00:33",
+    "priority": "high",
+    "reason": "Movement in a closed zone in Loading bay at 02:00:20 with no badge swipe in the last 10 minutes and no roster entry. Clips from neighbouring cameras attached.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:00:33",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:00:20",
+        "2026-01-10T02:00:30"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:33"
+     },
+     {
+      "at": "2026-01-10T02:00:40",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:00:30",
+        "2026-01-10T02:00:40"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:00:40"
+     },
+     {
+      "at": "2026-01-10T02:03:20",
+      "row": "follow_up",
+      "spans": [
+       [
+        "2026-01-10T02:03:10",
+        "2026-01-10T02:03:20"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:03:20"
+     },
+     {
+      "at": "2026-01-10T02:03:23",
+      "row": "follow_up",
+      "spans": [
+       [
+        "2026-01-10T02:03:10",
+        "2026-01-10T02:03:20"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:03:23"
+     }
+    ],
+    "title": "Movement in a closed zone",
+    "tools": [
+     "list_cameras",
+     "get_clip",
+     "access_log",
+     "roster"
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "agent_s": null,
+    "camera": "CAM-C",
+    "card": "A-004",
+    "cost_usd": null,
+    "dismissed_by": "agent",
+    "follow_ups": [],
+    "guard_visible": null,
+    "kind": "after_hours_person",
+    "kinds": [
+     "after_hours_person"
+    ],
+    "matched_labels": [
+     "CAM-C-1"
+    ],
+    "perception_ids": [
+     "CAM-C-G509-0001"
+    ],
+    "perception_time": "2026-01-10T02:03:13",
+    "priority": "low",
+    "reason": "Expected activity in Stairs: roster: Stair repair, Contractor, 02:00 to 02:08.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:03:13",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:03:00",
+        "2026-01-10T02:03:10"
+       ]
+      ],
+      "verdict": "dismiss",
+      "visible": null
+     },
+     {
+      "at": "2026-01-10T02:03:20",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:03:10",
+        "2026-01-10T02:03:20"
+       ]
+      ],
+      "verdict": "dismiss",
+      "visible": null
+     },
+     {
+      "at": "2026-01-10T02:03:24",
+      "row": "update",
+      "spans": [],
+      "verdict": "dismiss",
+      "visible": null
+     }
+    ],
+    "title": "Person in a closed zone",
+    "tools": [
+     "list_cameras",
+     "get_clip",
+     "roster"
+    ],
+    "verdict": "dismiss"
+   },
+   {
+    "agent_s": null,
+    "camera": "CAM-C",
+    "card": "A-007",
+    "cost_usd": null,
+    "dismissed_by": "agent",
+    "follow_ups": [],
+    "guard_visible": null,
+    "kind": "after_hours_person",
+    "kinds": [
+     "after_hours_person"
+    ],
+    "matched_labels": [],
+    "perception_ids": [
+     "CAM-C-G509-0002"
+    ],
+    "perception_time": "2026-01-10T02:05:23",
+    "priority": "low",
+    "reason": "Expected activity in Stairs: roster: Stair repair, Contractor, 02:00 to 02:08.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:05:23",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:05:10",
+        "2026-01-10T02:05:20"
+       ]
+      ],
+      "verdict": "dismiss",
+      "visible": null
+     }
+    ],
+    "title": "Person in a closed zone",
+    "tools": [
+     "list_cameras",
+     "get_clip",
+     "roster"
+    ],
+    "verdict": "dismiss"
+   },
+   {
+    "agent_s": null,
+    "camera": "CAM-D",
+    "card": "A-008",
+    "cost_usd": null,
+    "dismissed_by": null,
+    "follow_ups": [],
+    "guard_visible": "2026-01-10T02:06:10",
+    "kind": "unattended_object",
+    "kinds": [
+     "unattended_object"
+    ],
+    "matched_labels": [
+     "CAM-D-1"
+    ],
+    "perception_ids": [
+     "CAM-D-hint-0033"
+    ],
+    "perception_time": "2026-01-10T02:06:10",
+    "priority": "medium",
+    "reason": "Unrecognised event type 'unattended_object'; passed to a person.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:06:10",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:05:30",
+        "2026-01-10T02:05:40"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:06:10"
+     }
+    ],
+    "title": "Unattended object",
+    "tools": [
+     "list_cameras",
+     "get_clip"
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "agent_s": null,
+    "camera": "CAM-C",
+    "card": "A-009",
+    "cost_usd": null,
+    "dismissed_by": "agent",
+    "follow_ups": [],
+    "guard_visible": null,
+    "kind": "after_hours_person",
+    "kinds": [
+     "after_hours_person"
+    ],
+    "matched_labels": [],
+    "perception_ids": [
+     "CAM-C-G509-0003"
+    ],
+    "perception_time": "2026-01-10T02:06:37",
+    "priority": "low",
+    "reason": "Expected activity in Stairs: roster: Stair repair, Contractor, 02:00 to 02:08.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:06:37",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:06:20",
+        "2026-01-10T02:06:30"
+       ]
+      ],
+      "verdict": "dismiss",
+      "visible": null
+     }
+    ],
+    "title": "Person in a closed zone",
+    "tools": [
+     "list_cameras",
+     "get_clip",
+     "roster"
+    ],
+    "verdict": "dismiss"
+   },
+   {
+    "agent_s": null,
+    "camera": "CAM-C",
+    "card": "A-010",
+    "cost_usd": null,
+    "dismissed_by": null,
+    "follow_ups": [],
+    "guard_visible": "2026-01-10T02:11:34",
+    "kind": "after_hours_person",
+    "kinds": [
+     "after_hours_person"
+    ],
+    "matched_labels": [
+     "CAM-C-2"
+    ],
+    "perception_ids": [
+     "CAM-C-G509-0004"
+    ],
+    "perception_time": "2026-01-10T02:11:34",
+    "priority": "high",
+    "reason": "Person after hours in Stairs at 02:11:20 with no badge swipe in the last 10 minutes and no roster entry. Clips from neighbouring cameras attached.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:11:34",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:11:20",
+        "2026-01-10T02:11:30"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:11:34"
+     },
+     {
+      "at": "2026-01-10T02:11:40",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:11:30",
+        "2026-01-10T02:11:40"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:11:40"
+     },
+     {
+      "at": "2026-01-10T02:11:45",
+      "row": "update",
+      "spans": [],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:11:45"
+     }
+    ],
+    "title": "Person in a closed zone",
+    "tools": [
+     "list_cameras",
+     "get_clip",
+     "roster"
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "agent_s": null,
+    "camera": "CAM-D",
+    "card": "A-011",
+    "cost_usd": null,
+    "dismissed_by": null,
+    "follow_ups": [],
+    "guard_visible": "2026-01-10T02:11:40",
+    "kind": "unattended_object",
+    "kinds": [
+     "unattended_object"
+    ],
+    "matched_labels": [],
+    "perception_ids": [
+     "CAM-D-hint-0066"
+    ],
+    "perception_time": "2026-01-10T02:11:40",
+    "priority": "medium",
+    "reason": "Unrecognised event type 'unattended_object'; passed to a person.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:11:40",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:11:00",
+        "2026-01-10T02:11:10"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:11:40"
+     }
+    ],
+    "title": "Unattended object",
+    "tools": [
+     "list_cameras",
+     "get_clip"
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "agent_s": null,
+    "camera": "CAM-D",
+    "card": "A-012",
+    "cost_usd": null,
+    "dismissed_by": null,
+    "follow_ups": [],
+    "guard_visible": "2026-01-10T02:14:40",
+    "kind": "unattended_object",
+    "kinds": [
+     "unattended_object"
+    ],
+    "matched_labels": [],
+    "perception_ids": [
+     "CAM-D-hint-0084"
+    ],
+    "perception_time": "2026-01-10T02:14:40",
+    "priority": "medium",
+    "reason": "Unrecognised event type 'unattended_object'; passed to a person.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:14:40",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:14:00",
+        "2026-01-10T02:14:10"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:14:40"
+     },
+     {
+      "at": "2026-01-10T02:14:53",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:14:40",
+        "2026-01-10T02:14:50"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:14:53"
+     }
+    ],
+    "title": "Unattended object",
+    "tools": [
+     "list_cameras",
+     "get_clip"
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "agent_s": null,
+    "camera": "CAM-D",
+    "card": "A-013",
+    "cost_usd": null,
+    "dismissed_by": null,
+    "follow_ups": [],
+    "guard_visible": "2026-01-10T02:16:30",
+    "kind": "unattended_object",
+    "kinds": [
+     "unattended_object"
+    ],
+    "matched_labels": [],
+    "perception_ids": [
+     "CAM-D-hint-0095"
+    ],
+    "perception_time": "2026-01-10T02:16:30",
+    "priority": "medium",
+    "reason": "Unrecognised event type 'unattended_object'; passed to a person.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:16:30",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:15:50",
+        "2026-01-10T02:16:00"
+       ],
+       [
+        "2026-01-10T02:16:10",
+        "2026-01-10T02:16:20"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:16:30"
+     },
+     {
+      "at": "2026-01-10T02:16:45",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:16:30",
+        "2026-01-10T02:16:40"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:16:45"
+     },
+     {
+      "at": "2026-01-10T02:17:23",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:17:10",
+        "2026-01-10T02:17:20"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:17:23"
+     }
+    ],
+    "title": "Unattended object",
+    "tools": [
+     "list_cameras",
+     "get_clip"
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "agent_s": null,
+    "camera": "CAM-C",
+    "card": "A-014",
+    "cost_usd": null,
+    "dismissed_by": null,
+    "follow_ups": [],
+    "guard_visible": "2026-01-10T02:17:43",
+    "kind": "after_hours_person",
+    "kinds": [
+     "after_hours_person"
+    ],
+    "matched_labels": [],
+    "perception_ids": [
+     "CAM-C-G509-0005"
+    ],
+    "perception_time": "2026-01-10T02:17:43",
+    "priority": "high",
+    "reason": "Person after hours in Stairs at 02:17:30 with no badge swipe in the last 10 minutes and no roster entry. Clips from neighbouring cameras attached.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:17:43",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:17:30",
+        "2026-01-10T02:17:40"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:17:43"
+     },
+     {
+      "at": "2026-01-10T02:17:50",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:17:40",
+        "2026-01-10T02:17:50"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:17:50"
+     },
+     {
+      "at": "2026-01-10T02:17:54",
+      "row": "update",
+      "spans": [],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:17:54"
+     }
+    ],
+    "title": "Person in a closed zone",
+    "tools": [
+     "list_cameras",
+     "get_clip",
+     "roster"
+    ],
+    "verdict": "escalate"
+   },
+   {
+    "agent_s": null,
+    "camera": "CAM-D",
+    "card": "A-015",
+    "cost_usd": null,
+    "dismissed_by": null,
+    "follow_ups": [],
+    "guard_visible": "2026-01-10T02:19:00",
+    "kind": "unattended_object",
+    "kinds": [
+     "unattended_object"
+    ],
+    "matched_labels": [],
+    "perception_ids": [
+     "CAM-D-hint-0110"
+    ],
+    "perception_time": "2026-01-10T02:19:00",
+    "priority": "medium",
+    "reason": "Unrecognised event type 'unattended_object'; passed to a person.",
+    "route": "agent_first",
+    "shown": [
+     {
+      "at": "2026-01-10T02:19:00",
+      "row": "release",
+      "spans": [
+       [
+        "2026-01-10T02:18:20",
+        "2026-01-10T02:18:30"
+       ],
+       [
+        "2026-01-10T02:18:30",
+        "2026-01-10T02:18:40"
+       ],
+       [
+        "2026-01-10T02:18:40",
+        "2026-01-10T02:18:50"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:19:00"
+     },
+     {
+      "at": "2026-01-10T02:19:03",
+      "row": "update",
+      "spans": [
+       [
+        "2026-01-10T02:18:50",
+        "2026-01-10T02:19:00"
+       ]
+      ],
+      "verdict": "escalate",
+      "visible": "2026-01-10T02:19:03"
+     }
+    ],
+    "title": "Unattended object",
+    "tools": [
+     "list_cameras",
+     "get_clip"
+    ],
+    "verdict": "escalate"
+   }
+  ],
+  "events": [
+   {
+    "camera": "CAM-A",
+    "cards": [
+     "A-002"
+    ],
+    "correct": true,
+    "event": "CAM-A-1",
+    "first_seen": "02:00:02",
+    "reached_a_person": true,
+    "real": true,
+    "time_to_alert_s": 14.0,
+    "type": "fight",
+    "verdict": "escalate"
+   },
+   {
+    "camera": "CAM-C",
+    "cards": [
+     "A-004"
+    ],
+    "correct": true,
+    "event": "CAM-C-1",
+    "first_seen": "02:03:05",
+    "reached_a_person": false,
+    "real": false,
+    "time_to_alert_s": null,
+    "type": "after_hours_person",
+    "verdict": "dismiss"
+   },
+   {
+    "camera": "CAM-E",
+    "cards": [
+     "A-003"
+    ],
+    "correct": true,
+    "event": "CAM-E-1",
+    "first_seen": "02:03:12",
+    "reached_a_person": true,
+    "real": true,
+    "time_to_alert_s": 8.0,
+    "type": "after_hours_vehicle",
+    "verdict": "escalate"
+   },
+   {
+    "camera": "CAM-D",
+    "cards": [
+     "A-008"
+    ],
+    "correct": true,
+    "event": "CAM-D-1",
+    "first_seen": "02:05:35",
+    "reached_a_person": true,
+    "real": true,
+    "time_to_alert_s": 35.0,
+    "type": "unattended_object",
+    "verdict": "escalate"
+   },
+   {
+    "camera": "CAM-B",
+    "cards": [],
+    "correct": true,
+    "event": "CAM-B-1",
+    "first_seen": "02:06:40",
+    "reached_a_person": false,
+    "real": false,
+    "time_to_alert_s": null,
+    "type": "person_down",
+    "verdict": "no alert"
+   },
+   {
+    "camera": "CAM-C",
+    "cards": [
+     "A-010"
+    ],
+    "correct": true,
+    "event": "CAM-C-2",
+    "first_seen": "02:11:30",
+    "reached_a_person": true,
+    "real": true,
+    "time_to_alert_s": 4.0,
+    "type": "after_hours_person",
+    "verdict": "escalate"
+   }
+  ],
+  "summary": {
+   "agent_cost_usd": null,
+   "alerts_reduction_pct": 36.8,
+   "alerts_sent_to_a_person": 12,
+   "cameras_without_perception_output": [],
+   "candidates": 19,
+   "cards": 13,
+   "cards_reaching_a_person": 10,
+   "follow_ups": 2,
+   "median_time_to_alert_s": 14.0,
+   "missed_urgent_events": 0,
+   "perception_alerts": 12,
+   "perception_alerts_not_released": 1,
+   "perception_cost_usd": 0.0,
+   "real_events_kept_pct": 100.0,
+   "reduction_vs_perception_pct": 16.7,
+   "total_cost_usd": 0.0,
+   "unmatched_cards": 8,
+   "updates": 15,
+   "urgent_events_kept_pct": 100.0
+  },
+  "unmatched": [
+   {
+    "camera": "CAM-B",
+    "card": "A-001",
+    "perception_time": "2026-01-10T02:00:13",
+    "reason": "Person down on CAM-B. Safety events are never dismissed by the agent; send the nearest guard.",
+    "route": "shown_first",
+    "title": "Person on the floor",
+    "verdict": "escalate"
+   },
+   {
+    "camera": "CAM-C",
+    "card": "A-007",
+    "perception_time": "2026-01-10T02:05:23",
+    "reason": "Expected activity in Stairs: roster: Stair repair, Contractor, 02:00 to 02:08.",
+    "route": "agent_first",
+    "title": "Person in a closed zone",
+    "verdict": "dismiss"
+   },
+   {
+    "camera": "CAM-C",
+    "card": "A-009",
+    "perception_time": "2026-01-10T02:06:37",
+    "reason": "Expected activity in Stairs: roster: Stair repair, Contractor, 02:00 to 02:08.",
+    "route": "agent_first",
+    "title": "Person in a closed zone",
+    "verdict": "dismiss"
+   },
+   {
+    "camera": "CAM-D",
+    "card": "A-011",
+    "perception_time": "2026-01-10T02:11:40",
+    "reason": "Unrecognised event type 'unattended_object'; passed to a person.",
+    "route": "agent_first",
+    "title": "Unattended object",
+    "verdict": "escalate"
+   },
+   {
+    "camera": "CAM-D",
+    "card": "A-012",
+    "perception_time": "2026-01-10T02:14:40",
+    "reason": "Unrecognised event type 'unattended_object'; passed to a person.",
+    "route": "agent_first",
+    "title": "Unattended object",
+    "verdict": "escalate"
+   },
+   {
+    "camera": "CAM-D",
+    "card": "A-013",
+    "perception_time": "2026-01-10T02:16:30",
+    "reason": "Unrecognised event type 'unattended_object'; passed to a person.",
+    "route": "agent_first",
+    "title": "Unattended object",
+    "verdict": "escalate"
+   },
+   {
+    "camera": "CAM-C",
+    "card": "A-014",
+    "perception_time": "2026-01-10T02:17:43",
+    "reason": "Person after hours in Stairs at 02:17:30 with no badge swipe in the last 10 minutes and no roster entry. Clips from neighbouring cameras attached.",
+    "route": "agent_first",
+    "title": "Person in a closed zone",
+    "verdict": "escalate"
+   },
+   {
+    "camera": "CAM-D",
+    "card": "A-015",
+    "perception_time": "2026-01-10T02:19:00",
+    "reason": "Unrecognised event type 'unattended_object'; passed to a person.",
+    "route": "agent_first",
+    "title": "Unattended object",
+    "verdict": "escalate"
+   }
+  ]
+ }
+}

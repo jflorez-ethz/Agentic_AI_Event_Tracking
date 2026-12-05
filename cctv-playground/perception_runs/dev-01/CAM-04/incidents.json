@@ -1,0 +1,1123 @@
+[
+ {
+  "id": "CAM-04-20180311-0001",
+  "cls": "person_down",
+  "camera": "CAM-04",
+  "cells": [
+   5,
+   6,
+   9,
+   10
+  ],
+  "opened_us": 390000000,
+  "last_end_us": 510000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 39,
+    "rule": "model",
+    "start_us": 390000000,
+    "end_us": 400000000,
+    "cells": [
+     9,
+     5,
+     6,
+     10
+    ],
+    "source": "model",
+    "clock": {
+     "window_end_us": 400000000,
+     "local_decision_us": 400000000,
+     "sent_us": 403053000,
+     "response_us": 405586000,
+     "incident_us": 405586000
+    },
+    "key": "CAM-04|dev-01|390000000|v3",
+    "board": {
+     "path": "data/boards/CAM-04/1ea3ac41b75fe1dc93d44922601d0715d9395ae09bdfced578503b8fced168db.jpg",
+     "sha256": "1ea3ac41b75fe1dc93d44922601d0715d9395ae09bdfced578503b8fced168db",
+     "window": 39,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "finding": {
+      "verdict": "PERSON_DOWN",
+      "region": "Z1",
+      "reason": "A person is lying prone face down on the floor at t3."
+     }
+    }
+   },
+   {
+    "window": 40,
+    "rule": "model",
+    "start_us": 400000000,
+    "end_us": 410000000,
+    "cells": [
+     6,
+     5,
+     9,
+     10
+    ],
+    "source": "model",
+    "clock": {
+     "window_end_us": 410000000,
+     "local_decision_us": 410000000,
+     "sent_us": 410000000,
+     "response_us": 413038000,
+     "incident_us": 413038000
+    },
+    "key": "CAM-04|dev-01|400000000|v3",
+    "board": {
+     "path": "data/boards/CAM-04/7f5e9d5a7e888fe096328d3b271e6afc84dbb6b9b2bc192c61a1c2813198e2eb.jpg",
+     "sha256": "7f5e9d5a7e888fe096328d3b271e6afc84dbb6b9b2bc192c61a1c2813198e2eb",
+     "window": 40,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "finding": {
+      "verdict": "PERSON_DOWN",
+      "region": "Z1",
+      "reason": "A person is lying face down on the floor at timestamp t1."
+     }
+    }
+   },
+   {
+    "window": 44,
+    "rule": "model",
+    "start_us": 440000000,
+    "end_us": 450000000,
+    "cells": [
+     9,
+     5,
+     6,
+     10
+    ],
+    "source": "model",
+    "clock": {
+     "window_end_us": 450000000,
+     "local_decision_us": 450000000,
+     "sent_us": 450000000,
+     "response_us": 453054000,
+     "incident_us": 453054000
+    },
+    "key": "CAM-04|dev-01|440000000|v3",
+    "board": {
+     "path": "data/boards/CAM-04/43564d841ff98b62c05b02c67ebef98309c9e4a4e251f563752f7934a7821341.jpg",
+     "sha256": "43564d841ff98b62c05b02c67ebef98309c9e4a4e251f563752f7934a7821341",
+     "window": 44,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "finding": {
+      "verdict": "PERSON_DOWN",
+      "region": "Z1",
+      "reason": "A person collapses to their knees onto the floor inside the room."
+     }
+    }
+   },
+   {
+    "window": 45,
+    "rule": "model",
+    "start_us": 450000000,
+    "end_us": 460000000,
+    "cells": [
+     9,
+     5,
+     6,
+     10
+    ],
+    "source": "model",
+    "clock": {
+     "window_end_us": 460000000,
+     "local_decision_us": 460000000,
+     "sent_us": 460000000,
+     "response_us": 461635000,
+     "incident_us": 461635000
+    },
+    "key": "CAM-04|dev-01|450000000|v3",
+    "board": {
+     "path": "data/boards/CAM-04/8a1a9a9b4ff199d501aa55f9963cdc08a2877e0572db90e49160089c886c267d.jpg",
+     "sha256": "8a1a9a9b4ff199d501aa55f9963cdc08a2877e0572db90e49160089c886c267d",
+     "window": 45,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "finding": {
+      "verdict": "PERSON_DOWN",
+      "region": "Z1",
+      "reason": "A person is crouching/kneeling low on the floor next to the desk."
+     }
+    }
+   },
+   {
+    "window": 49,
+    "rule": "model",
+    "start_us": 490000000,
+    "end_us": 500000000,
+    "cells": [
+     9,
+     5,
+     6,
+     10
+    ],
+    "source": "model",
+    "clock": {
+     "window_end_us": 500000000,
+     "local_decision_us": 500000000,
+     "sent_us": 500000000,
+     "response_us": 503199000,
+     "incident_us": 503199000
+    },
+    "key": "CAM-04|dev-01|490000000|v3",
+    "board": {
+     "path": "data/boards/CAM-04/d4f0c71252103ea6d2eb2d470f3d6a2b55faa373c1dbe867f0a717032386a105.jpg",
+     "sha256": "d4f0c71252103ea6d2eb2d470f3d6a2b55faa373c1dbe867f0a717032386a105",
+     "window": 49,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "finding": {
+      "verdict": "PERSON_DOWN",
+      "region": "Z1",
+      "reason": "A person collapses and is seen lying prone on the floor at t3."
+     }
+    }
+   },
+   {
+    "window": 50,
+    "rule": "model",
+    "start_us": 500000000,
+    "end_us": 510000000,
+    "cells": [
+     10,
+     5,
+     6,
+     9
+    ],
+    "source": "model",
+    "clock": {
+     "window_end_us": 510000000,
+     "local_decision_us": 510000000,
+     "sent_us": 510000000,
+     "response_us": 512265000,
+     "incident_us": 512265000
+    },
+    "key": "CAM-04|dev-01|500000000|v3",
+    "board": {
+     "path": "data/boards/CAM-04/860895ad88bc223a273186de329c92a37e2bd5c8c225ab8a6cd82539ba924110.jpg",
+     "sha256": "860895ad88bc223a273186de329c92a37e2bd5c8c225ab8a6cd82539ba924110",
+     "window": 50,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "finding": {
+      "verdict": "PERSON_DOWN",
+      "region": "Z1",
+      "reason": "A person is lying on the floor in Z1 t1."
+     }
+    }
+   }
+  ],
+  "pre_alert_at_us": null,
+  "verification": null,
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   5,
+   6,
+   9,
+   10
+  ],
+  "full_frame": false,
+  "source": "model",
+  "follows": null,
+  "clock": {
+   "window_end_us": 400000000,
+   "local_decision_us": 400000000,
+   "sent_us": 403053000,
+   "response_us": 405586000,
+   "incident_us": 405586000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "alert",
+    "at_us": 405586000,
+    "key": "CAM-04|dev-01|390000000|v3",
+    "at_wall": "2018-03-11T13:56:45.586"
+   },
+   {
+    "kind": "update",
+    "at_us": 413038000,
+    "key": "CAM-04|dev-01|400000000|v3",
+    "at_wall": "2018-03-11T13:56:53.038"
+   },
+   {
+    "kind": "update",
+    "at_us": 453054000,
+    "key": "CAM-04|dev-01|440000000|v3",
+    "at_wall": "2018-03-11T13:57:33.054"
+   },
+   {
+    "kind": "update",
+    "at_us": 461635000,
+    "key": "CAM-04|dev-01|450000000|v3",
+    "at_wall": "2018-03-11T13:57:41.635"
+   },
+   {
+    "kind": "update",
+    "at_us": 503199000,
+    "key": "CAM-04|dev-01|490000000|v3",
+    "at_wall": "2018-03-11T13:58:23.199"
+   },
+   {
+    "kind": "update",
+    "at_us": 512265000,
+    "key": "CAM-04|dev-01|500000000|v3",
+    "at_wall": "2018-03-11T13:58:32.265"
+   }
+  ],
+  "answers": [
+   {
+    "key": "CAM-04|dev-01|390000000|v3",
+    "window": 39,
+    "verdict": "PERSON_DOWN",
+    "region": "Z1",
+    "reason": "A person is lying prone face down on the floor at t3.",
+    "summary": "A person enters the room, bends down, and collapses prone onto the tiled floor.",
+    "sent_us": 403053000,
+    "response_us": 405586000,
+    "board": {
+     "path": "data/boards/CAM-04/1ea3ac41b75fe1dc93d44922601d0715d9395ae09bdfced578503b8fced168db.jpg",
+     "sha256": "1ea3ac41b75fe1dc93d44922601d0715d9395ae09bdfced578503b8fced168db",
+     "window": 39,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:56:45.586"
+   },
+   {
+    "key": "CAM-04|dev-01|400000000|v3",
+    "window": 40,
+    "verdict": "PERSON_DOWN",
+    "region": "Z1",
+    "reason": "A person is lying face down on the floor at timestamp t1.",
+    "summary": "A person is observed lying collapsed on the floor at t1 before standing up and moving around at t2 and t3.",
+    "sent_us": 410000000,
+    "response_us": 413038000,
+    "board": {
+     "path": "data/boards/CAM-04/7f5e9d5a7e888fe096328d3b271e6afc84dbb6b9b2bc192c61a1c2813198e2eb.jpg",
+     "sha256": "7f5e9d5a7e888fe096328d3b271e6afc84dbb6b9b2bc192c61a1c2813198e2eb",
+     "window": 40,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:56:53.038"
+   },
+   {
+    "key": "CAM-04|dev-01|440000000|v3",
+    "window": 44,
+    "verdict": "PERSON_DOWN",
+    "region": "Z1",
+    "reason": "A person collapses to their knees onto the floor inside the room.",
+    "summary": "A person collapses onto the floor in an indoor room.",
+    "sent_us": 450000000,
+    "response_us": 453054000,
+    "board": {
+     "path": "data/boards/CAM-04/43564d841ff98b62c05b02c67ebef98309c9e4a4e251f563752f7934a7821341.jpg",
+     "sha256": "43564d841ff98b62c05b02c67ebef98309c9e4a4e251f563752f7934a7821341",
+     "window": 44,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:57:33.054"
+   },
+   {
+    "key": "CAM-04|dev-01|450000000|v3",
+    "window": 45,
+    "verdict": "PERSON_DOWN",
+    "region": "Z1",
+    "reason": "A person is crouching/kneeling low on the floor next to the desk.",
+    "summary": "A person is crouching or kneeling low on the tiled floor near a computer desk.",
+    "sent_us": 460000000,
+    "response_us": 461635000,
+    "board": {
+     "path": "data/boards/CAM-04/8a1a9a9b4ff199d501aa55f9963cdc08a2877e0572db90e49160089c886c267d.jpg",
+     "sha256": "8a1a9a9b4ff199d501aa55f9963cdc08a2877e0572db90e49160089c886c267d",
+     "window": 45,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:57:41.635"
+   },
+   {
+    "key": "CAM-04|dev-01|490000000|v3",
+    "window": 49,
+    "verdict": "PERSON_DOWN",
+    "region": "Z1",
+    "reason": "A person collapses and is seen lying prone on the floor at t3.",
+    "summary": "A person inside a room collapses onto the floor.",
+    "sent_us": 500000000,
+    "response_us": 503199000,
+    "board": {
+     "path": "data/boards/CAM-04/d4f0c71252103ea6d2eb2d470f3d6a2b55faa373c1dbe867f0a717032386a105.jpg",
+     "sha256": "d4f0c71252103ea6d2eb2d470f3d6a2b55faa373c1dbe867f0a717032386a105",
+     "window": 49,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:58:23.199"
+   },
+   {
+    "key": "CAM-04|dev-01|500000000|v3",
+    "window": 50,
+    "verdict": "PERSON_DOWN",
+    "region": "Z1",
+    "reason": "A person is lying on the floor in Z1 t1.",
+    "summary": "A person is observed lying on the floor indoors at t1, but appears standing upright near the door in t2 and t3.",
+    "sent_us": 510000000,
+    "response_us": 512265000,
+    "board": {
+     "path": "data/boards/CAM-04/860895ad88bc223a273186de329c92a37e2bd5c8c225ab8a6cd82539ba924110.jpg",
+     "sha256": "860895ad88bc223a273186de329c92a37e2bd5c8c225ab8a6cd82539ba924110",
+     "window": 50,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:58:32.265"
+   }
+  ],
+  "board": {
+   "path": "data/boards/CAM-04/1ea3ac41b75fe1dc93d44922601d0715d9395ae09bdfced578503b8fced168db.jpg",
+   "sha256": "1ea3ac41b75fe1dc93d44922601d0715d9395ae09bdfced578503b8fced168db",
+   "window": 39,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 60,
+  "cls_label": "Personne au sol",
+  "frame_size": [
+   640,
+   360
+  ],
+  "anchor_box_px": [
+   160,
+   90,
+   480,
+   270
+  ],
+  "object": null,
+  "opened_wall": "2018-03-11T13:56:30.000",
+  "pre_alert_at_wall": null,
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": "2018-03-11T13:56:40.000",
+   "local_decision_wall": "2018-03-11T13:56:40.000",
+   "sent_wall": "2018-03-11T13:56:43.053",
+   "response_wall": "2018-03-11T13:56:45.586",
+   "incident_wall": "2018-03-11T13:56:45.586",
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ },
+ {
+  "id": "CAM-04-20180311-0002",
+  "cls": "person_down",
+  "camera": "CAM-04",
+  "cells": [],
+  "opened_us": 390000000,
+  "last_end_us": 510000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 39,
+    "rule": "model",
+    "start_us": 390000000,
+    "end_us": 400000000,
+    "cells": [],
+    "source": "model",
+    "clock": {
+     "window_end_us": 400000000,
+     "local_decision_us": 400000000,
+     "sent_us": 403053000,
+     "response_us": 405586000,
+     "incident_us": 405586000
+    },
+    "full_frame": true,
+    "key": "CAM-04|dev-01|390000000|v3",
+    "board": {
+     "path": "data/boards/CAM-04/1ea3ac41b75fe1dc93d44922601d0715d9395ae09bdfced578503b8fced168db.jpg",
+     "sha256": "1ea3ac41b75fe1dc93d44922601d0715d9395ae09bdfced578503b8fced168db",
+     "window": 39,
+     "zoom": null
+    },
+    "confirmation": {
+     "finding": {
+      "verdict": "PERSON_DOWN",
+      "region": "V",
+      "reason": "A person collapses and lies flat on the floor."
+     }
+    }
+   },
+   {
+    "window": 40,
+    "rule": "model",
+    "start_us": 400000000,
+    "end_us": 410000000,
+    "cells": [],
+    "source": "model",
+    "clock": {
+     "window_end_us": 410000000,
+     "local_decision_us": 410000000,
+     "sent_us": 410000000,
+     "response_us": 413038000,
+     "incident_us": 413038000
+    },
+    "full_frame": true,
+    "key": "CAM-04|dev-01|400000000|v3",
+    "board": {
+     "path": "data/boards/CAM-04/7f5e9d5a7e888fe096328d3b271e6afc84dbb6b9b2bc192c61a1c2813198e2eb.jpg",
+     "sha256": "7f5e9d5a7e888fe096328d3b271e6afc84dbb6b9b2bc192c61a1c2813198e2eb",
+     "window": 40,
+     "zoom": null
+    },
+    "confirmation": {
+     "finding": {
+      "verdict": "PERSON_DOWN",
+      "region": "V",
+      "reason": "A person is lying prone on the floor in the center of the room at t1."
+     }
+    }
+   },
+   {
+    "window": 45,
+    "rule": "model",
+    "start_us": 450000000,
+    "end_us": 460000000,
+    "cells": [],
+    "source": "model",
+    "clock": {
+     "window_end_us": 460000000,
+     "local_decision_us": 460000000,
+     "sent_us": 460000000,
+     "response_us": 461635000,
+     "incident_us": 461635000
+    },
+    "full_frame": true,
+    "key": "CAM-04|dev-01|450000000|v3",
+    "board": {
+     "path": "data/boards/CAM-04/8a1a9a9b4ff199d501aa55f9963cdc08a2877e0572db90e49160089c886c267d.jpg",
+     "sha256": "8a1a9a9b4ff199d501aa55f9963cdc08a2877e0572db90e49160089c886c267d",
+     "window": 45,
+     "zoom": null
+    },
+    "confirmation": {
+     "finding": {
+      "verdict": "PERSON_DOWN",
+      "region": "V",
+      "reason": "A person is seen low on the floor next to the desk across the time sequence."
+     }
+    }
+   },
+   {
+    "window": 50,
+    "rule": "model",
+    "start_us": 500000000,
+    "end_us": 510000000,
+    "cells": [],
+    "source": "model",
+    "clock": {
+     "window_end_us": 510000000,
+     "local_decision_us": 510000000,
+     "sent_us": 510000000,
+     "response_us": 512265000,
+     "incident_us": 512265000
+    },
+    "full_frame": true,
+    "key": "CAM-04|dev-01|500000000|v3",
+    "board": {
+     "path": "data/boards/CAM-04/860895ad88bc223a273186de329c92a37e2bd5c8c225ab8a6cd82539ba924110.jpg",
+     "sha256": "860895ad88bc223a273186de329c92a37e2bd5c8c225ab8a6cd82539ba924110",
+     "window": 50,
+     "zoom": null
+    },
+    "confirmation": {
+     "finding": {
+      "verdict": "PERSON_DOWN",
+      "region": "V",
+      "reason": "A person is lying on the floor in V t1."
+     }
+    }
+   }
+  ],
+  "pre_alert_at_us": null,
+  "verification": null,
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [],
+  "full_frame": true,
+  "source": "model",
+  "follows": null,
+  "clock": {
+   "window_end_us": 400000000,
+   "local_decision_us": 400000000,
+   "sent_us": 403053000,
+   "response_us": 405586000,
+   "incident_us": 405586000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "alert",
+    "at_us": 405586000,
+    "key": "CAM-04|dev-01|390000000|v3",
+    "at_wall": "2018-03-11T13:56:45.586"
+   },
+   {
+    "kind": "update",
+    "at_us": 413038000,
+    "key": "CAM-04|dev-01|400000000|v3",
+    "at_wall": "2018-03-11T13:56:53.038"
+   },
+   {
+    "kind": "update",
+    "at_us": 461635000,
+    "key": "CAM-04|dev-01|450000000|v3",
+    "at_wall": "2018-03-11T13:57:41.635"
+   },
+   {
+    "kind": "update",
+    "at_us": 512265000,
+    "key": "CAM-04|dev-01|500000000|v3",
+    "at_wall": "2018-03-11T13:58:32.265"
+   }
+  ],
+  "answers": [
+   {
+    "key": "CAM-04|dev-01|390000000|v3",
+    "window": 39,
+    "verdict": "PERSON_DOWN",
+    "region": "V",
+    "reason": "A person collapses and lies flat on the floor.",
+    "summary": "A person enters the room, bends down, and collapses prone onto the tiled floor.",
+    "sent_us": 403053000,
+    "response_us": 405586000,
+    "board": {
+     "path": "data/boards/CAM-04/1ea3ac41b75fe1dc93d44922601d0715d9395ae09bdfced578503b8fced168db.jpg",
+     "sha256": "1ea3ac41b75fe1dc93d44922601d0715d9395ae09bdfced578503b8fced168db",
+     "window": 39,
+     "zoom": null
+    },
+    "response_wall": "2018-03-11T13:56:45.586"
+   },
+   {
+    "key": "CAM-04|dev-01|400000000|v3",
+    "window": 40,
+    "verdict": "PERSON_DOWN",
+    "region": "V",
+    "reason": "A person is lying prone on the floor in the center of the room at t1.",
+    "summary": "A person is observed lying collapsed on the floor at t1 before standing up and moving around at t2 and t3.",
+    "sent_us": 410000000,
+    "response_us": 413038000,
+    "board": {
+     "path": "data/boards/CAM-04/7f5e9d5a7e888fe096328d3b271e6afc84dbb6b9b2bc192c61a1c2813198e2eb.jpg",
+     "sha256": "7f5e9d5a7e888fe096328d3b271e6afc84dbb6b9b2bc192c61a1c2813198e2eb",
+     "window": 40,
+     "zoom": null
+    },
+    "response_wall": "2018-03-11T13:56:53.038"
+   },
+   {
+    "key": "CAM-04|dev-01|450000000|v3",
+    "window": 45,
+    "verdict": "PERSON_DOWN",
+    "region": "V",
+    "reason": "A person is seen low on the floor next to the desk across the time sequence.",
+    "summary": "A person is crouching or kneeling low on the tiled floor near a computer desk.",
+    "sent_us": 460000000,
+    "response_us": 461635000,
+    "board": {
+     "path": "data/boards/CAM-04/8a1a9a9b4ff199d501aa55f9963cdc08a2877e0572db90e49160089c886c267d.jpg",
+     "sha256": "8a1a9a9b4ff199d501aa55f9963cdc08a2877e0572db90e49160089c886c267d",
+     "window": 45,
+     "zoom": null
+    },
+    "response_wall": "2018-03-11T13:57:41.635"
+   },
+   {
+    "key": "CAM-04|dev-01|500000000|v3",
+    "window": 50,
+    "verdict": "PERSON_DOWN",
+    "region": "V",
+    "reason": "A person is lying on the floor in V t1.",
+    "summary": "A person is observed lying on the floor indoors at t1, but appears standing upright near the door in t2 and t3.",
+    "sent_us": 510000000,
+    "response_us": 512265000,
+    "board": {
+     "path": "data/boards/CAM-04/860895ad88bc223a273186de329c92a37e2bd5c8c225ab8a6cd82539ba924110.jpg",
+     "sha256": "860895ad88bc223a273186de329c92a37e2bd5c8c225ab8a6cd82539ba924110",
+     "window": 50,
+     "zoom": null
+    },
+    "response_wall": "2018-03-11T13:58:32.265"
+   }
+  ],
+  "board": {
+   "path": "data/boards/CAM-04/1ea3ac41b75fe1dc93d44922601d0715d9395ae09bdfced578503b8fced168db.jpg",
+   "sha256": "1ea3ac41b75fe1dc93d44922601d0715d9395ae09bdfced578503b8fced168db",
+   "window": 39,
+   "zoom": null
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 60,
+  "cls_label": "Personne au sol",
+  "frame_size": [
+   640,
+   360
+  ],
+  "anchor_box_px": null,
+  "object": null,
+  "opened_wall": "2018-03-11T13:56:30.000",
+  "pre_alert_at_wall": null,
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": "2018-03-11T13:56:40.000",
+   "local_decision_wall": "2018-03-11T13:56:40.000",
+   "sent_wall": "2018-03-11T13:56:43.053",
+   "response_wall": "2018-03-11T13:56:45.586",
+   "incident_wall": "2018-03-11T13:56:45.586",
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ },
+ {
+  "id": "CAM-04-20180311-0003",
+  "cls": "person_down",
+  "camera": "CAM-04",
+  "cells": [
+   5,
+   6,
+   9,
+   10
+  ],
+  "opened_us": 580000000,
+  "last_end_us": 600000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 58,
+    "rule": "model",
+    "start_us": 580000000,
+    "end_us": 590000000,
+    "cells": [
+     9,
+     5,
+     6,
+     10
+    ],
+    "source": "model",
+    "clock": {
+     "window_end_us": 590000000,
+     "local_decision_us": 590000000,
+     "sent_us": 590000000,
+     "response_us": 593312000,
+     "incident_us": 593312000
+    },
+    "key": "CAM-04|dev-01|580000000|v3",
+    "board": {
+     "path": "data/boards/CAM-04/e517fbcd01526c6766eb984b4cdbb463e3afe5fdac971ac48988c4409f09083a.jpg",
+     "sha256": "e517fbcd01526c6766eb984b4cdbb463e3afe5fdac971ac48988c4409f09083a",
+     "window": 58,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "finding": {
+      "verdict": "PERSON_DOWN",
+      "region": "Z1",
+      "reason": "A person falls from a chair and lies collapsed on the floor."
+     }
+    }
+   },
+   {
+    "window": 59,
+    "rule": "model",
+    "start_us": 590000000,
+    "end_us": 600000000,
+    "cells": [
+     13,
+     9,
+     10,
+     14
+    ],
+    "source": "model",
+    "clock": {
+     "window_end_us": 600000000,
+     "local_decision_us": 600000000,
+     "sent_us": 600000000,
+     "response_us": 602693000,
+     "incident_us": 602693000
+    },
+    "key": "CAM-04|dev-01|590000000|v3",
+    "board": {
+     "path": "data/boards/CAM-04/fc2ddd6610a81c49301cd8af0efb94acfedd0e935602d80cbe730e7617b68b80.jpg",
+     "sha256": "fc2ddd6610a81c49301cd8af0efb94acfedd0e935602d80cbe730e7617b68b80",
+     "window": 59,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "finding": {
+      "verdict": "PERSON_DOWN",
+      "region": "Z1",
+      "reason": "A person is lying on the floor indoors across all timestamps."
+     }
+    }
+   }
+  ],
+  "pre_alert_at_us": null,
+  "verification": null,
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   5,
+   6,
+   9,
+   10
+  ],
+  "full_frame": false,
+  "source": "model",
+  "follows": null,
+  "clock": {
+   "window_end_us": 590000000,
+   "local_decision_us": 590000000,
+   "sent_us": 590000000,
+   "response_us": 593312000,
+   "incident_us": 593312000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "alert",
+    "at_us": 593312000,
+    "key": "CAM-04|dev-01|580000000|v3",
+    "at_wall": "2018-03-11T13:59:53.312"
+   },
+   {
+    "kind": "update",
+    "at_us": 602693000,
+    "key": "CAM-04|dev-01|590000000|v3",
+    "at_wall": "2018-03-11T14:00:02.693"
+   }
+  ],
+  "answers": [
+   {
+    "key": "CAM-04|dev-01|580000000|v3",
+    "window": 58,
+    "verdict": "PERSON_DOWN",
+    "region": "Z1",
+    "reason": "A person falls from a chair and lies collapsed on the floor.",
+    "summary": "A person sitting on a chair collapses onto the floor.",
+    "sent_us": 590000000,
+    "response_us": 593312000,
+    "board": {
+     "path": "data/boards/CAM-04/e517fbcd01526c6766eb984b4cdbb463e3afe5fdac971ac48988c4409f09083a.jpg",
+     "sha256": "e517fbcd01526c6766eb984b4cdbb463e3afe5fdac971ac48988c4409f09083a",
+     "window": 58,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T13:59:53.312"
+   },
+   {
+    "key": "CAM-04|dev-01|590000000|v3",
+    "window": 59,
+    "verdict": "PERSON_DOWN",
+    "region": "Z1",
+    "reason": "A person is lying on the floor indoors across all timestamps.",
+    "summary": "A person is collapsed/lying down on the tiled floor of an office or study room.",
+    "sent_us": 600000000,
+    "response_us": 602693000,
+    "board": {
+     "path": "data/boards/CAM-04/fc2ddd6610a81c49301cd8af0efb94acfedd0e935602d80cbe730e7617b68b80.jpg",
+     "sha256": "fc2ddd6610a81c49301cd8af0efb94acfedd0e935602d80cbe730e7617b68b80",
+     "window": 59,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-11T14:00:02.693"
+   }
+  ],
+  "board": {
+   "path": "data/boards/CAM-04/e517fbcd01526c6766eb984b4cdbb463e3afe5fdac971ac48988c4409f09083a.jpg",
+   "sha256": "e517fbcd01526c6766eb984b4cdbb463e3afe5fdac971ac48988c4409f09083a",
+   "window": 58,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 60,
+  "cls_label": "Personne au sol",
+  "frame_size": [
+   640,
+   360
+  ],
+  "anchor_box_px": [
+   160,
+   90,
+   480,
+   270
+  ],
+  "object": null,
+  "opened_wall": "2018-03-11T13:59:40.000",
+  "pre_alert_at_wall": null,
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": "2018-03-11T13:59:50.000",
+   "local_decision_wall": "2018-03-11T13:59:50.000",
+   "sent_wall": "2018-03-11T13:59:50.000",
+   "response_wall": "2018-03-11T13:59:53.312",
+   "incident_wall": "2018-03-11T13:59:53.312",
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ },
+ {
+  "id": "CAM-04-20180311-0004",
+  "cls": "person_down",
+  "camera": "CAM-04",
+  "cells": [],
+  "opened_us": 580000000,
+  "last_end_us": 610000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 58,
+    "rule": "model",
+    "start_us": 580000000,
+    "end_us": 590000000,
+    "cells": [],
+    "source": "model",
+    "clock": {
+     "window_end_us": 590000000,
+     "local_decision_us": 590000000,
+     "sent_us": 590000000,
+     "response_us": 593312000,
+     "incident_us": 593312000
+    },
+    "full_frame": true,
+    "key": "CAM-04|dev-01|580000000|v3",
+    "board": {
+     "path": "data/boards/CAM-04/e517fbcd01526c6766eb984b4cdbb463e3afe5fdac971ac48988c4409f09083a.jpg",
+     "sha256": "e517fbcd01526c6766eb984b4cdbb463e3afe5fdac971ac48988c4409f09083a",
+     "window": 58,
+     "zoom": null
+    },
+    "confirmation": {
+     "finding": {
+      "verdict": "PERSON_DOWN",
+      "region": "V",
+      "reason": "A person falls onto the floor next to a white chair."
+     }
+    }
+   },
+   {
+    "window": 59,
+    "rule": "model",
+    "start_us": 590000000,
+    "end_us": 600000000,
+    "cells": [],
+    "source": "model",
+    "clock": {
+     "window_end_us": 600000000,
+     "local_decision_us": 600000000,
+     "sent_us": 600000000,
+     "response_us": 602693000,
+     "incident_us": 602693000
+    },
+    "full_frame": true,
+    "key": "CAM-04|dev-01|590000000|v3",
+    "board": {
+     "path": "data/boards/CAM-04/fc2ddd6610a81c49301cd8af0efb94acfedd0e935602d80cbe730e7617b68b80.jpg",
+     "sha256": "fc2ddd6610a81c49301cd8af0efb94acfedd0e935602d80cbe730e7617b68b80",
+     "window": 59,
+     "zoom": null
+    },
+    "confirmation": {
+     "finding": {
+      "verdict": "PERSON_DOWN",
+      "region": "V",
+      "reason": "A person is seen lying collapsed on the floor in the room view."
+     }
+    }
+   },
+   {
+    "window": 60,
+    "rule": "model",
+    "start_us": 600000000,
+    "end_us": 610000000,
+    "cells": [],
+    "source": "model",
+    "clock": {
+     "window_end_us": 610000000,
+     "local_decision_us": 610000000,
+     "sent_us": 610000000,
+     "response_us": 613989000,
+     "incident_us": 613989000
+    },
+    "full_frame": true,
+    "key": "CAM-04|dev-01|600000000|v3",
+    "board": {
+     "path": "data/boards/CAM-04/5a2aebecfd627b378af8074b9a925a38be7167465fd84726853067dff2d13307.jpg",
+     "sha256": "5a2aebecfd627b378af8074b9a925a38be7167465fd84726853067dff2d13307",
+     "window": 60,
+     "zoom": null
+    },
+    "confirmation": {
+     "finding": {
+      "verdict": "PERSON_DOWN",
+      "region": "V",
+      "reason": "A person is lying on the floor at t1 before getting up."
+     }
+    }
+   }
+  ],
+  "pre_alert_at_us": null,
+  "verification": null,
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [],
+  "full_frame": true,
+  "source": "model",
+  "follows": null,
+  "clock": {
+   "window_end_us": 590000000,
+   "local_decision_us": 590000000,
+   "sent_us": 590000000,
+   "response_us": 593312000,
+   "incident_us": 593312000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "alert",
+    "at_us": 593312000,
+    "key": "CAM-04|dev-01|580000000|v3",
+    "at_wall": "2018-03-11T13:59:53.312"
+   },
+   {
+    "kind": "update",
+    "at_us": 602693000,
+    "key": "CAM-04|dev-01|590000000|v3",
+    "at_wall": "2018-03-11T14:00:02.693"
+   },
+   {
+    "kind": "update",
+    "at_us": 613989000,
+    "key": "CAM-04|dev-01|600000000|v3",
+    "at_wall": "2018-03-11T14:00:13.989"
+   }
+  ],
+  "answers": [
+   {
+    "key": "CAM-04|dev-01|580000000|v3",
+    "window": 58,
+    "verdict": "PERSON_DOWN",
+    "region": "V",
+    "reason": "A person falls onto the floor next to a white chair.",
+    "summary": "A person sitting on a chair collapses onto the floor.",
+    "sent_us": 590000000,
+    "response_us": 593312000,
+    "board": {
+     "path": "data/boards/CAM-04/e517fbcd01526c6766eb984b4cdbb463e3afe5fdac971ac48988c4409f09083a.jpg",
+     "sha256": "e517fbcd01526c6766eb984b4cdbb463e3afe5fdac971ac48988c4409f09083a",
+     "window": 58,
+     "zoom": null
+    },
+    "response_wall": "2018-03-11T13:59:53.312"
+   },
+   {
+    "key": "CAM-04|dev-01|590000000|v3",
+    "window": 59,
+    "verdict": "PERSON_DOWN",
+    "region": "V",
+    "reason": "A person is seen lying collapsed on the floor in the room view.",
+    "summary": "A person is collapsed/lying down on the tiled floor of an office or study room.",
+    "sent_us": 600000000,
+    "response_us": 602693000,
+    "board": {
+     "path": "data/boards/CAM-04/fc2ddd6610a81c49301cd8af0efb94acfedd0e935602d80cbe730e7617b68b80.jpg",
+     "sha256": "fc2ddd6610a81c49301cd8af0efb94acfedd0e935602d80cbe730e7617b68b80",
+     "window": 59,
+     "zoom": null
+    },
+    "response_wall": "2018-03-11T14:00:02.693"
+   },
+   {
+    "key": "CAM-04|dev-01|600000000|v3",
+    "window": 60,
+    "verdict": "PERSON_DOWN",
+    "region": "V",
+    "reason": "A person is lying on the floor at t1 before getting up.",
+    "summary": "A person is seen lying collapsed on the floor in the room at t1, then gets up and moves a chair in t2 and t3.",
+    "sent_us": 610000000,
+    "response_us": 613989000,
+    "board": {
+     "path": "data/boards/CAM-04/5a2aebecfd627b378af8074b9a925a38be7167465fd84726853067dff2d13307.jpg",
+     "sha256": "5a2aebecfd627b378af8074b9a925a38be7167465fd84726853067dff2d13307",
+     "window": 60,
+     "zoom": null
+    },
+    "response_wall": "2018-03-11T14:00:13.989"
+   }
+  ],
+  "board": {
+   "path": "data/boards/CAM-04/e517fbcd01526c6766eb984b4cdbb463e3afe5fdac971ac48988c4409f09083a.jpg",
+   "sha256": "e517fbcd01526c6766eb984b4cdbb463e3afe5fdac971ac48988c4409f09083a",
+   "window": 58,
+   "zoom": null
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 60,
+  "cls_label": "Personne au sol",
+  "frame_size": [
+   640,
+   360
+  ],
+  "anchor_box_px": null,
+  "object": null,
+  "opened_wall": "2018-03-11T13:59:40.000",
+  "pre_alert_at_wall": null,
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": "2018-03-11T13:59:50.000",
+   "local_decision_wall": "2018-03-11T13:59:50.000",
+   "sent_wall": "2018-03-11T13:59:50.000",
+   "response_wall": "2018-03-11T13:59:53.312",
+   "incident_wall": "2018-03-11T13:59:53.312",
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ }
+]

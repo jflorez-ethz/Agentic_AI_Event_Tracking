@@ -1,0 +1,516 @@
+[
+ {
+  "id": "Fight_OneManDown-0001",
+  "cls": "fight",
+  "camera": "Fight_OneManDown",
+  "cells": [
+   9,
+   10,
+   13,
+   14
+  ],
+  "opened_us": 0,
+  "last_end_us": 10000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 0,
+    "rule": "model",
+    "start_us": 0,
+    "end_us": 10000000,
+    "cells": [
+     14,
+     9,
+     10,
+     13
+    ],
+    "source": "model",
+    "clock": {
+     "window_end_us": 10000000,
+     "local_decision_us": 10000000,
+     "sent_us": 10000000,
+     "response_us": 16137000,
+     "incident_us": 16137000
+    },
+    "key": "Fight_OneManDown|pilot|0|v3",
+    "board": {
+     "path": "data/boards/Fight_OneManDown/f3654d71add332be37cda96f063a23692fb35866bc2ff087d1f925f95e2399e3.jpg",
+     "sha256": "f3654d71add332be37cda96f063a23692fb35866bc2ff087d1f925f95e2399e3",
+     "window": 0,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "finding": {
+      "reason": "Two individuals are engaging in a physical altercation in the upper right area at t3.",
+      "region": "Z1",
+      "verdict": "FIGHT"
+     }
+    }
+   }
+  ],
+  "pre_alert_at_us": null,
+  "verification": null,
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   9,
+   10,
+   13,
+   14
+  ],
+  "full_frame": false,
+  "source": "model",
+  "follows": null,
+  "clock": {
+   "window_end_us": 10000000,
+   "local_decision_us": 10000000,
+   "sent_us": 10000000,
+   "response_us": 16137000,
+   "incident_us": 16137000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "alert",
+    "at_us": 16137000,
+    "key": "Fight_OneManDown|pilot|0|v3",
+    "at_wall": null
+   }
+  ],
+  "answers": [
+   {
+    "key": "Fight_OneManDown|pilot|0|v3",
+    "window": 0,
+    "verdict": "FIGHT",
+    "region": "Z1",
+    "reason": "Two individuals are engaging in a physical altercation in the upper right area at t3.",
+    "summary": "A physical fight occurs between two individuals in the lobby area at timestamp t3.",
+    "sent_us": 10000000,
+    "response_us": 16137000,
+    "board": {
+     "path": "data/boards/Fight_OneManDown/f3654d71add332be37cda96f063a23692fb35866bc2ff087d1f925f95e2399e3.jpg",
+     "sha256": "f3654d71add332be37cda96f063a23692fb35866bc2ff087d1f925f95e2399e3",
+     "window": 0,
+     "zoom": "Z1"
+    },
+    "response_wall": null
+   }
+  ],
+  "board": {
+   "path": "data/boards/Fight_OneManDown/f3654d71add332be37cda96f063a23692fb35866bc2ff087d1f925f95e2399e3.jpg",
+   "sha256": "f3654d71add332be37cda96f063a23692fb35866bc2ff087d1f925f95e2399e3",
+   "window": 0,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 30,
+  "cls_label": "Bagarre",
+  "frame_size": [
+   384,
+   288
+  ],
+  "anchor_box_px": [
+   96,
+   144,
+   288,
+   288
+  ],
+  "object": null,
+  "opened_wall": null,
+  "pre_alert_at_wall": null,
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": null,
+   "local_decision_wall": null,
+   "sent_wall": null,
+   "response_wall": null,
+   "incident_wall": null,
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ },
+ {
+  "id": "Fight_OneManDown-0002",
+  "cls": "fight",
+  "camera": "Fight_OneManDown",
+  "cells": [],
+  "opened_us": 0,
+  "last_end_us": 10000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 0,
+    "rule": "model",
+    "start_us": 0,
+    "end_us": 10000000,
+    "cells": [],
+    "source": "model",
+    "clock": {
+     "window_end_us": 10000000,
+     "local_decision_us": 10000000,
+     "sent_us": 10000000,
+     "response_us": 16137000,
+     "incident_us": 16137000
+    },
+    "full_frame": true,
+    "key": "Fight_OneManDown|pilot|0|v3",
+    "board": {
+     "path": "data/boards/Fight_OneManDown/f3654d71add332be37cda96f063a23692fb35866bc2ff087d1f925f95e2399e3.jpg",
+     "sha256": "f3654d71add332be37cda96f063a23692fb35866bc2ff087d1f925f95e2399e3",
+     "window": 0,
+     "zoom": null
+    },
+    "confirmation": {
+     "finding": {
+      "reason": "A physical fight between two people is visible in the lobby floor area at t3.",
+      "region": "V",
+      "verdict": "FIGHT"
+     }
+    }
+   }
+  ],
+  "pre_alert_at_us": null,
+  "verification": null,
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [],
+  "full_frame": true,
+  "source": "model",
+  "follows": null,
+  "clock": {
+   "window_end_us": 10000000,
+   "local_decision_us": 10000000,
+   "sent_us": 10000000,
+   "response_us": 16137000,
+   "incident_us": 16137000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "alert",
+    "at_us": 16137000,
+    "key": "Fight_OneManDown|pilot|0|v3",
+    "at_wall": null
+   }
+  ],
+  "answers": [
+   {
+    "key": "Fight_OneManDown|pilot|0|v3",
+    "window": 0,
+    "verdict": "FIGHT",
+    "region": "V",
+    "reason": "A physical fight between two people is visible in the lobby floor area at t3.",
+    "summary": "A physical fight occurs between two individuals in the lobby area at timestamp t3.",
+    "sent_us": 10000000,
+    "response_us": 16137000,
+    "board": {
+     "path": "data/boards/Fight_OneManDown/f3654d71add332be37cda96f063a23692fb35866bc2ff087d1f925f95e2399e3.jpg",
+     "sha256": "f3654d71add332be37cda96f063a23692fb35866bc2ff087d1f925f95e2399e3",
+     "window": 0,
+     "zoom": null
+    },
+    "response_wall": null
+   }
+  ],
+  "board": {
+   "path": "data/boards/Fight_OneManDown/f3654d71add332be37cda96f063a23692fb35866bc2ff087d1f925f95e2399e3.jpg",
+   "sha256": "f3654d71add332be37cda96f063a23692fb35866bc2ff087d1f925f95e2399e3",
+   "window": 0,
+   "zoom": null
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 30,
+  "cls_label": "Bagarre",
+  "frame_size": [
+   384,
+   288
+  ],
+  "anchor_box_px": null,
+  "object": null,
+  "opened_wall": null,
+  "pre_alert_at_wall": null,
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": null,
+   "local_decision_wall": null,
+   "sent_wall": null,
+   "response_wall": null,
+   "incident_wall": null,
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ },
+ {
+  "id": "Fight_OneManDown-0003",
+  "cls": "person_down",
+  "camera": "Fight_OneManDown",
+  "cells": [
+   1,
+   2,
+   5,
+   6
+  ],
+  "opened_us": 10000000,
+  "last_end_us": 20000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 1,
+    "rule": "model",
+    "start_us": 10000000,
+    "end_us": 20000000,
+    "cells": [
+     6,
+     1,
+     2,
+     5
+    ],
+    "source": "model",
+    "clock": {
+     "window_end_us": 20000000,
+     "local_decision_us": 20000000,
+     "sent_us": 20000000,
+     "response_us": 22628000,
+     "incident_us": 22628000
+    },
+    "key": "Fight_OneManDown|pilot|10000000|v3",
+    "board": {
+     "path": "data/boards/Fight_OneManDown/f07b8497ef4eac6dec74bcc4774f3f99a1cfd816b84f98f8df273d474f0b2867.jpg",
+     "sha256": "f07b8497ef4eac6dec74bcc4774f3f99a1cfd816b84f98f8df273d474f0b2867",
+     "window": 1,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "finding": {
+      "reason": "A person is lying on the floor in Z1 at t1, t2, and sitting/lying on the ground at t3.",
+      "region": "Z1",
+      "verdict": "PERSON_DOWN"
+     }
+    }
+   }
+  ],
+  "pre_alert_at_us": null,
+  "verification": null,
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   1,
+   2,
+   5,
+   6
+  ],
+  "full_frame": false,
+  "source": "model",
+  "follows": null,
+  "clock": {
+   "window_end_us": 20000000,
+   "local_decision_us": 20000000,
+   "sent_us": 20000000,
+   "response_us": 22628000,
+   "incident_us": 22628000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "alert",
+    "at_us": 22628000,
+    "key": "Fight_OneManDown|pilot|10000000|v3",
+    "at_wall": null
+   }
+  ],
+  "answers": [
+   {
+    "key": "Fight_OneManDown|pilot|10000000|v3",
+    "window": 1,
+    "verdict": "PERSON_DOWN",
+    "region": "Z1",
+    "reason": "A person is lying on the floor in Z1 at t1, t2, and sitting/lying on the ground at t3.",
+    "summary": "A person is seen lying or collapsed on the floor in an indoor hall area.",
+    "sent_us": 20000000,
+    "response_us": 22628000,
+    "board": {
+     "path": "data/boards/Fight_OneManDown/f07b8497ef4eac6dec74bcc4774f3f99a1cfd816b84f98f8df273d474f0b2867.jpg",
+     "sha256": "f07b8497ef4eac6dec74bcc4774f3f99a1cfd816b84f98f8df273d474f0b2867",
+     "window": 1,
+     "zoom": "Z1"
+    },
+    "response_wall": null
+   }
+  ],
+  "board": {
+   "path": "data/boards/Fight_OneManDown/f07b8497ef4eac6dec74bcc4774f3f99a1cfd816b84f98f8df273d474f0b2867.jpg",
+   "sha256": "f07b8497ef4eac6dec74bcc4774f3f99a1cfd816b84f98f8df273d474f0b2867",
+   "window": 1,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 60,
+  "cls_label": "Personne au sol",
+  "frame_size": [
+   384,
+   288
+  ],
+  "anchor_box_px": [
+   96,
+   0,
+   288,
+   144
+  ],
+  "object": null,
+  "opened_wall": null,
+  "pre_alert_at_wall": null,
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": null,
+   "local_decision_wall": null,
+   "sent_wall": null,
+   "response_wall": null,
+   "incident_wall": null,
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ },
+ {
+  "id": "Fight_OneManDown-0004",
+  "cls": "person_down",
+  "camera": "Fight_OneManDown",
+  "cells": [],
+  "opened_us": 10000000,
+  "last_end_us": 20000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 1,
+    "rule": "model",
+    "start_us": 10000000,
+    "end_us": 20000000,
+    "cells": [],
+    "source": "model",
+    "clock": {
+     "window_end_us": 20000000,
+     "local_decision_us": 20000000,
+     "sent_us": 20000000,
+     "response_us": 22628000,
+     "incident_us": 22628000
+    },
+    "full_frame": true,
+    "key": "Fight_OneManDown|pilot|10000000|v3",
+    "board": {
+     "path": "data/boards/Fight_OneManDown/f07b8497ef4eac6dec74bcc4774f3f99a1cfd816b84f98f8df273d474f0b2867.jpg",
+     "sha256": "f07b8497ef4eac6dec74bcc4774f3f99a1cfd816b84f98f8df273d474f0b2867",
+     "window": 1,
+     "zoom": null
+    },
+    "confirmation": {
+     "finding": {
+      "reason": "A person is visible collapsed/lying on the floor across the timestamps in the central hall.",
+      "region": "V",
+      "verdict": "PERSON_DOWN"
+     }
+    }
+   }
+  ],
+  "pre_alert_at_us": null,
+  "verification": null,
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [],
+  "full_frame": true,
+  "source": "model",
+  "follows": null,
+  "clock": {
+   "window_end_us": 20000000,
+   "local_decision_us": 20000000,
+   "sent_us": 20000000,
+   "response_us": 22628000,
+   "incident_us": 22628000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "alert",
+    "at_us": 22628000,
+    "key": "Fight_OneManDown|pilot|10000000|v3",
+    "at_wall": null
+   }
+  ],
+  "answers": [
+   {
+    "key": "Fight_OneManDown|pilot|10000000|v3",
+    "window": 1,
+    "verdict": "PERSON_DOWN",
+    "region": "V",
+    "reason": "A person is visible collapsed/lying on the floor across the timestamps in the central hall.",
+    "summary": "A person is seen lying or collapsed on the floor in an indoor hall area.",
+    "sent_us": 20000000,
+    "response_us": 22628000,
+    "board": {
+     "path": "data/boards/Fight_OneManDown/f07b8497ef4eac6dec74bcc4774f3f99a1cfd816b84f98f8df273d474f0b2867.jpg",
+     "sha256": "f07b8497ef4eac6dec74bcc4774f3f99a1cfd816b84f98f8df273d474f0b2867",
+     "window": 1,
+     "zoom": null
+    },
+    "response_wall": null
+   }
+  ],
+  "board": {
+   "path": "data/boards/Fight_OneManDown/f07b8497ef4eac6dec74bcc4774f3f99a1cfd816b84f98f8df273d474f0b2867.jpg",
+   "sha256": "f07b8497ef4eac6dec74bcc4774f3f99a1cfd816b84f98f8df273d474f0b2867",
+   "window": 1,
+   "zoom": null
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 60,
+  "cls_label": "Personne au sol",
+  "frame_size": [
+   384,
+   288
+  ],
+  "anchor_box_px": null,
+  "object": null,
+  "opened_wall": null,
+  "pre_alert_at_wall": null,
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": null,
+   "local_decision_wall": null,
+   "sent_wall": null,
+   "response_wall": null,
+   "incident_wall": null,
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ }
+]

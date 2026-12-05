@@ -1,0 +1,392 @@
+[
+ {
+  "id": "Rest_WiggleOnFloor-0001",
+  "cls": "person_down",
+  "camera": "Rest_WiggleOnFloor",
+  "cells": [
+   9,
+   10,
+   13,
+   14
+  ],
+  "opened_us": 0,
+  "last_end_us": 50000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 0,
+    "rule": "model",
+    "start_us": 0,
+    "end_us": 10000000,
+    "cells": [
+     14,
+     9,
+     10,
+     13
+    ],
+    "source": "model",
+    "clock": {
+     "window_end_us": 10000000,
+     "local_decision_us": 10000000,
+     "sent_us": 10000000,
+     "response_us": 13193000,
+     "incident_us": 13193000
+    },
+    "key": "Rest_WiggleOnFloor|pilot|0|v3",
+    "board": {
+     "path": "data/boards/Rest_WiggleOnFloor/c2aa8ec4d4a46b7e9e8787b0140a53210fafdad424efe3cc68c5682d98d3d717.jpg",
+     "sha256": "c2aa8ec4d4a46b7e9e8787b0140a53210fafdad424efe3cc68c5682d98d3d717",
+     "window": 0,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "finding": {
+      "reason": "A person is lying on the floor in the lobby area at t2.",
+      "region": "Z1",
+      "verdict": "PERSON_DOWN"
+     }
+    }
+   },
+   {
+    "window": 3,
+    "rule": "model",
+    "start_us": 30000000,
+    "end_us": 40000000,
+    "cells": [
+     12,
+     8,
+     9,
+     13
+    ],
+    "source": "model",
+    "clock": {
+     "window_end_us": 40000000,
+     "local_decision_us": 40000000,
+     "sent_us": 40000000,
+     "response_us": 43482000,
+     "incident_us": 43482000
+    },
+    "key": "Rest_WiggleOnFloor|pilot|30000000|v3",
+    "board": {
+     "path": "data/boards/Rest_WiggleOnFloor/3c3eab6ca9b1426ff7d90c5eccbaad263c66494502159148e527fb6609512351.jpg",
+     "sha256": "3c3eab6ca9b1426ff7d90c5eccbaad263c66494502159148e527fb6609512351",
+     "window": 3,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "finding": {
+      "reason": "A person is lying on the floor in the central lobby area.",
+      "region": "Z1",
+      "verdict": "PERSON_DOWN"
+     }
+    }
+   },
+   {
+    "window": 4,
+    "rule": "model",
+    "start_us": 40000000,
+    "end_us": 50000000,
+    "cells": [
+     12,
+     8,
+     9,
+     13
+    ],
+    "source": "model",
+    "clock": {
+     "window_end_us": 50000000,
+     "local_decision_us": 50000000,
+     "sent_us": 50000000,
+     "response_us": 53686000,
+     "incident_us": 53686000
+    },
+    "key": "Rest_WiggleOnFloor|pilot|40000000|v3",
+    "board": {
+     "path": "data/boards/Rest_WiggleOnFloor/9db205681ac3e423d26a7e89df6a270c1e760585d85f7ce712a97b2429c2421e.jpg",
+     "sha256": "9db205681ac3e423d26a7e89df6a270c1e760585d85f7ce712a97b2429c2421e",
+     "window": 4,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "finding": {
+      "reason": "A person loses balance and lies on the courtyard floor.",
+      "region": "Z1",
+      "verdict": "PERSON_DOWN"
+     }
+    }
+   }
+  ],
+  "pre_alert_at_us": null,
+  "verification": null,
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   9,
+   10,
+   13,
+   14
+  ],
+  "full_frame": false,
+  "source": "model",
+  "follows": null,
+  "clock": {
+   "window_end_us": 10000000,
+   "local_decision_us": 10000000,
+   "sent_us": 10000000,
+   "response_us": 13193000,
+   "incident_us": 13193000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "alert",
+    "at_us": 13193000,
+    "key": "Rest_WiggleOnFloor|pilot|0|v3",
+    "at_wall": null
+   },
+   {
+    "kind": "update",
+    "at_us": 43482000,
+    "key": "Rest_WiggleOnFloor|pilot|30000000|v3",
+    "at_wall": null
+   },
+   {
+    "kind": "update",
+    "at_us": 53686000,
+    "key": "Rest_WiggleOnFloor|pilot|40000000|v3",
+    "at_wall": null
+   }
+  ],
+  "answers": [
+   {
+    "key": "Rest_WiggleOnFloor|pilot|0|v3",
+    "window": 0,
+    "verdict": "PERSON_DOWN",
+    "region": "Z1",
+    "reason": "A person is lying on the floor in the lobby area at t2.",
+    "summary": "A person is seen lying down on the atrium floor in the second frame.",
+    "sent_us": 10000000,
+    "response_us": 13193000,
+    "board": {
+     "path": "data/boards/Rest_WiggleOnFloor/c2aa8ec4d4a46b7e9e8787b0140a53210fafdad424efe3cc68c5682d98d3d717.jpg",
+     "sha256": "c2aa8ec4d4a46b7e9e8787b0140a53210fafdad424efe3cc68c5682d98d3d717",
+     "window": 0,
+     "zoom": "Z1"
+    },
+    "response_wall": null
+   },
+   {
+    "key": "Rest_WiggleOnFloor|pilot|30000000|v3",
+    "window": 3,
+    "verdict": "PERSON_DOWN",
+    "region": "Z1",
+    "reason": "A person is lying on the floor in the central lobby area.",
+    "summary": "A person is seen collapsed or lying on the floor in the middle of an indoor courtyard/lobby area.",
+    "sent_us": 40000000,
+    "response_us": 43482000,
+    "board": {
+     "path": "data/boards/Rest_WiggleOnFloor/3c3eab6ca9b1426ff7d90c5eccbaad263c66494502159148e527fb6609512351.jpg",
+     "sha256": "3c3eab6ca9b1426ff7d90c5eccbaad263c66494502159148e527fb6609512351",
+     "window": 3,
+     "zoom": "Z1"
+    },
+    "response_wall": null
+   },
+   {
+    "key": "Rest_WiggleOnFloor|pilot|40000000|v3",
+    "window": 4,
+    "verdict": "PERSON_DOWN",
+    "region": "Z1",
+    "reason": "A person loses balance and lies on the courtyard floor.",
+    "summary": "A lone person walking in an indoor courtyard falls to the ground.",
+    "sent_us": 50000000,
+    "response_us": 53686000,
+    "board": {
+     "path": "data/boards/Rest_WiggleOnFloor/9db205681ac3e423d26a7e89df6a270c1e760585d85f7ce712a97b2429c2421e.jpg",
+     "sha256": "9db205681ac3e423d26a7e89df6a270c1e760585d85f7ce712a97b2429c2421e",
+     "window": 4,
+     "zoom": "Z1"
+    },
+    "response_wall": null
+   }
+  ],
+  "board": {
+   "path": "data/boards/Rest_WiggleOnFloor/c2aa8ec4d4a46b7e9e8787b0140a53210fafdad424efe3cc68c5682d98d3d717.jpg",
+   "sha256": "c2aa8ec4d4a46b7e9e8787b0140a53210fafdad424efe3cc68c5682d98d3d717",
+   "window": 0,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 60,
+  "cls_label": "Personne au sol",
+  "frame_size": [
+   384,
+   288
+  ],
+  "anchor_box_px": [
+   96,
+   144,
+   288,
+   288
+  ],
+  "object": null,
+  "opened_wall": null,
+  "pre_alert_at_wall": null,
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": null,
+   "local_decision_wall": null,
+   "sent_wall": null,
+   "response_wall": null,
+   "incident_wall": null,
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ },
+ {
+  "id": "Rest_WiggleOnFloor-0002",
+  "cls": "person_down",
+  "camera": "Rest_WiggleOnFloor",
+  "cells": [
+   0,
+   1,
+   4,
+   5
+  ],
+  "opened_us": 20000000,
+  "last_end_us": 30000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 2,
+    "rule": "model",
+    "start_us": 20000000,
+    "end_us": 30000000,
+    "cells": [
+     5,
+     0,
+     1,
+     4
+    ],
+    "source": "model",
+    "clock": {
+     "window_end_us": 30000000,
+     "local_decision_us": 30000000,
+     "sent_us": 30000000,
+     "response_us": 34367000,
+     "incident_us": 34367000
+    },
+    "key": "Rest_WiggleOnFloor|pilot|20000000|v3",
+    "board": {
+     "path": "data/boards/Rest_WiggleOnFloor/c2b061f7124b26824595f670ffdcb796851645bc72b15ac2bcf129b8b9fdfe86.jpg",
+     "sha256": "c2b061f7124b26824595f670ffdcb796851645bc72b15ac2bcf129b8b9fdfe86",
+     "window": 2,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "finding": {
+      "reason": "A person collapses to their knees at t2 and lies prone face-down on the floor at t3.",
+      "region": "Z1",
+      "verdict": "PERSON_DOWN"
+     }
+    }
+   }
+  ],
+  "pre_alert_at_us": null,
+  "verification": null,
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   0,
+   1,
+   4,
+   5
+  ],
+  "full_frame": false,
+  "source": "model",
+  "follows": null,
+  "clock": {
+   "window_end_us": 30000000,
+   "local_decision_us": 30000000,
+   "sent_us": 30000000,
+   "response_us": 34367000,
+   "incident_us": 34367000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "alert",
+    "at_us": 34367000,
+    "key": "Rest_WiggleOnFloor|pilot|20000000|v3",
+    "at_wall": null
+   }
+  ],
+  "answers": [
+   {
+    "key": "Rest_WiggleOnFloor|pilot|20000000|v3",
+    "window": 2,
+    "verdict": "PERSON_DOWN",
+    "region": "Z1",
+    "reason": "A person collapses to their knees at t2 and lies prone face-down on the floor at t3.",
+    "summary": "A person is observed collapsing and lying prone on the tiled floor of an indoor atrium.",
+    "sent_us": 30000000,
+    "response_us": 34367000,
+    "board": {
+     "path": "data/boards/Rest_WiggleOnFloor/c2b061f7124b26824595f670ffdcb796851645bc72b15ac2bcf129b8b9fdfe86.jpg",
+     "sha256": "c2b061f7124b26824595f670ffdcb796851645bc72b15ac2bcf129b8b9fdfe86",
+     "window": 2,
+     "zoom": "Z1"
+    },
+    "response_wall": null
+   }
+  ],
+  "board": {
+   "path": "data/boards/Rest_WiggleOnFloor/c2b061f7124b26824595f670ffdcb796851645bc72b15ac2bcf129b8b9fdfe86.jpg",
+   "sha256": "c2b061f7124b26824595f670ffdcb796851645bc72b15ac2bcf129b8b9fdfe86",
+   "window": 2,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 60,
+  "cls_label": "Personne au sol",
+  "frame_size": [
+   384,
+   288
+  ],
+  "anchor_box_px": [
+   0,
+   0,
+   192,
+   144
+  ],
+  "object": null,
+  "opened_wall": null,
+  "pre_alert_at_wall": null,
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": null,
+   "local_decision_wall": null,
+   "sent_wall": null,
+   "response_wall": null,
+   "incident_wall": null,
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ }
+]
