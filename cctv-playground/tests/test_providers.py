@@ -832,3 +832,19 @@ def test_review_o_opens_the_default_clip(site_dir, tmp_path, monkeypatch, capsys
     review.open_clip(run_dir, alert)
     assert opened and Path(opened[0][1]) == run_dir / alert["evidence"][0] and Path(opened[0][1]).is_file()
     assert "evidence clip missing" not in capsys.readouterr().out
+
+
+def test_card_rows_name_the_provider(tools):
+    """The card row of run_log.jsonl (not only its follow-ups) carries the agent's provider and models."""
+    from agentlab import run_log
+
+    alert = {"id": "A-001", "verdict": "escalate", "priority": "high", "reason": "r", "trace": [], "evidence": [],
+             "route": "agent_first", "title": "Person in a closed zone",
+             "candidate": {"candidate_id": "C-1", "camera_id": "G509", "kind": "after_hours_person",
+                           "detected_at": "2026-01-10T02:00:14", "first_seen": "2026-01-10T02:00:12"}}
+    stats = {"C-1": {"seconds": 6, "cost_usd": 0.008, "provider": "gemini", "models_used": ["gemini-3.6-flash"]}}
+    [row] = run_log.card_rows([alert], stats)
+    assert (row["agent_provider"], row["agent_models"], row["agent_budget_stop"]) == \
+        ("gemini", ["gemini-3.6-flash"], False)
+    [row] = run_log.card_rows([alert], None)
+    assert "agent_provider" not in row

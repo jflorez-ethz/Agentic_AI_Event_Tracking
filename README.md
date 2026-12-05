@@ -1,15 +1,99 @@
-# Security, Augmented — integration
+# Security, Augmented
 
-This repository holds two parts, merged on the `integration` branch:
+A CCTV assistant for security guards. It watches camera feeds, sends only the moments that matter to a vision model, checks each alert against what the site knows, and puts a short card with a video clip in front of a guard. A person always decides. Nothing is dismissed automatically when it could be a fall or a fight.
 
-1. **Perception chain** (Chris and Christian, branch `perception-prototype`): `src/security_augmented/`, `tests/`, `experiments/`. The general evaluation was run on the frozen tag `v1-gel`; see `experiments/cv_filter/JOURNAL.md`.
-2. **Agent and guard screen** (Joshua, branch `agent-integration`): everything under `cctv-playground/`; see `cctv-playground/README.md`.
+School project, delivered on 11 December 2026. Everything below was tested on recorded public datasets, not on a live site.
 
-## Part 1 — Perception chain (perception-prototype)
+## How it works
+
+```
+camera ─► 1. motion filter ─► 2. Gemini looks at a summary image ─► 3. agent checks with the site ─► 4. guard's screen
+          (local, free)          (one call per 10 s window kept)       (roster, badges, procedures)      (card + clip)
+```
+
+1. **Motion filter (local, free).** The video is cut into 10-second windows. A filter on a 4×4 grid keeps only the windows where something moves or changes. It runs on an ordinary laptop CPU. A local rule raises a pre-alert at once when someone enters a forbidden area. Code: `src/security_augmented/`.
+2. **Analysis by Gemini.** Each kept window becomes one summary image (three zoomed regions and the whole scene, each at three moments). Gemini (`gemini-3.6-flash`) answers with up to three findings: person down, fight, abandoned object, intrusion. Findings at the same place within 60 s become one incident. Code: `src/security_augmented/hybrid.py`; design: `experiments/cv_filter/ARCHITECTURE.md`.
+3. **Agent that checks with the site.** The incidents go to an agent layer (`cctv-playground/`, by Joshua). Alerts of one event become one card. Falls, fights and objects are shown to the guard at once; a rule in code stops any model from dismissing them. Alerts in a closed zone are checked first by an agent (Claude Haiku, or Gemini): it reads the roster, the badge log and the procedures, can look at the video again, and explains its verdict.
+4. **Guard's screen.** `cctv-playground/review.py` shows each card with its reason and a video clip (`[o]` opens it). The guard approves or dismisses, and every decision is logged.
+
+## Key results, with their limits
+
+Measured on videos the system had never seen, with pass/fail criteria written before the run (full report: [`experiments/cv_filter/GENERAL_EVAL_RESULTS.md`](experiments/cv_filter/GENERAL_EVAL_RESULTS.md)):
+
+| What | Result | Verdict |
+|---|---|---|
+| Person down (falls), 60 events | 58 flagged in time (97 %), median 6.5 s | **success** |
+| Fight, 60 events | 43 flagged in time (72 %) | **failure**: often read as "person on the ground", or too brief for the three moments on the image |
+| Cost on quiet cameras | 0.63 USD per camera-hour at 2027 prices, review included, against 1.56 USD for a human operator | **success** |
+| False alerts on quiet cameras | 0.93 per hour (threshold 2) | undetermined: interval too wide |
+| Abandoned object, intrusion | 1 case, demo only | **not evaluated** |
+| Busy cameras (crowds) | one camera only | undetermined; filtering saves almost nothing there |
+| Night, infrared, fire | — | not tested / not covered |
+
+The agent layer, measured by Joshua ([`cctv-playground/README.md`](cctv-playground/README.md)): on a 7-camera development site it found 8 of 10 real events (the chain alone found 7), with a median time to alert of 11.5 s. On the never-seen evaluation, linking halved the number of cards without losing a fall. Its object check found 10 of 12 abandoned bags (ABODA) but filtered almost none.
+
+**End-to-end rehearsal (5 December 2026, G509 bus station, demo zone):** one card, "Person in a closed zone", escalated at high priority with the right explanation. **About 20 s from the event to the guard's screen** (19.8 s and 20.4 s on two agent runs), within the team's 30 s target, for 0.017 USD in total. The 33 s clip opens on the screen. Details: `experiments/cv_filter/ARCHITECTURE.md` §13.4.
+
+**Limits to say with these numbers:** public datasets only; the forbidden zone of the demo is fictitious; part of the ground truth was annotated by an AI (checked by a person on a sample: 9 of 10 right); Gemini may have seen these public datasets during training.
+
+## Run the rehearsal
+
+From the repository root, on `main` (tag `v1-final`):
+
+```bash
+# environments (once)
+uv sync --all-extras                                                    # the perception chain, in .venv
+uv venv cctv-playground/.venv && uv pip install --python cctv-playground/.venv/bin/python \
+    -r cctv-playground/requirements.txt -r cctv-playground/requirements-agent.txt
+
+# replay only the agent and the guard's screen on the recorded G509 run (no new video analysis; about 0.01 USD)
+PROVIDER=gemini bash rehearsal/g509/replay_agent.sh         # or PROVIDER=auto: Claude if its key works, else Gemini
+
+# the whole chain again: video analysis by Gemini (asks you to type "send"; at most 0.10 USD), agent, screen
+bash rehearsal/g509/rehearse.sh
+```
+
+The G509 video is not in git (MEVA dataset, `data/meva/videos/`). Free checks: `.venv/bin/python -m pytest -q` (528 tests), `.venv/bin/python experiments/cv_filter/i1_check.py`, `cd cctv-playground && .venv/bin/python -m pytest -q` (773 tests).
+
+**API keys**, in the shell or in `cctv-playground/.env` (never committed):
+
+| Key | Used by |
+|---|---|
+| `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) | the video analysis; the agent when it runs on Gemini |
+| `ANTHROPIC_API_KEY` | the agent on Claude (its default and evaluated setting) |
+
+Free key check: `cd cctv-playground && .venv/bin/python scripts/check_provider.py --provider gemini` (or `claude`).
+
+## Versions (git tags)
+
+| Tag | What it is |
+|---|---|
+| `v1-gel` | the perception chain **as evaluated** (general evaluation of 3 December) |
+| `agent-v1` | Joshua's agent layer **as evaluated** (frozen 4 December) |
+| `v1-integration-provider-3` | the version of the end-to-end rehearsal (5 December) |
+| `v1-final` | this delivery (`main`) |
+
+**How the delivery differs from the evaluated versions:**
+- **Perception chain:** only the English translation of its texts and labels (commit `3dd4f12`). There is no change of logic, and the 528 tests and the filter check are unchanged.
+- **Agent layer:** besides the option to choose the model (Claude or Gemini, `--provider`), it has three things added for the rehearsal: a spending cap per run, a clip on every card, and a fix to the free key check. It also has Joshua's site rules, which are off unless `--site-rules` is given; his test shows that replays without them give the same results as before. Its default (Claude) is the evaluated setting. The rehearsal ran the agent on Gemini, which was not evaluated.
+
+## Where things are
+
+| Path | What |
+|---|---|
+| `src/security_augmented/`, `tests/` | the perception chain and its tests |
+| `experiments/cv_filter/` | design (`ARCHITECTURE.md`), project journal (`JOURNAL.md`), alert format (`ALERT_FORMAT.md`), evaluation scripts and results, handoff for validation (`JULIAN_HANDOFF.md`) |
+| `data/eval/run/` | the general evaluation's recorded answers and call journals (text only) |
+| `cctv-playground/` | the agent layer and the guard's screen ([README](cctv-playground/README.md)) |
+| `rehearsal/g509/` | the rehearsal site, zone and scripts |
+
+## Appendix
+
+### A. Earlier prototype (November): the investigation CLI
 
 Supply a local video to run an automatic investigation. The CLI scans it at a nominal 2 FPS, dispatches work through three LangGraph roles, and writes a cited timeline and report. Questions are optional and run locally. The included WalkSplit replay works offline.
 
-### Open the delivered demonstration
+#### Open the delivered demonstration
 
 From the repository root with Python 3.12, FFmpeg and ffprobe on PATH. The existing environment uses `.venv/bin/python`. For a fresh environment, install the project with `python -m pip install -e '.[dev,graph]'`. Encoded Gemini clips require FFmpeg with libvpx-vp9. Install Pillow for the optional evaluation sheets with `python -m pip install Pillow`.
 
@@ -22,7 +106,7 @@ From the repository root with Python 3.12, FFmpeg and ffprobe on PATH. The exist
 
 The first answer returns the 10–14.52 s movement and its source citations. The second records insufficient evidence for person continuity. Use `--interactive` to ask more questions. Saved mode reads a trusted local workflow artifact and checks the supplied video identity. The output is JSON on stdout. [Replay report](experiments/mvp_evaluation/delivery_replay/report.md)
 
-### Guard report
+#### Guard report
 
 Each CLI run also writes `report.html` next to `report.md`. It is a plain-language page for a security guard:
 
@@ -37,7 +121,7 @@ It contains no technical identifiers and links to `report.md`. To regenerate it 
 .venv/bin/python -m security_augmented.guard_report experiments/<run>/run [experiments/<run2>/run ...]
 ```
 
-### Run a new investigation
+#### Run a new investigation
 
 A live run requires a Gemini API key privately configured as `GEMINI_API_KEY` or `GOOGLE_API_KEY`, authorization for the footage and observation text, and a fresh output directory. This command uses the budgets of the archived WalkSplit evaluation. Run it only after approval.
 
@@ -68,7 +152,7 @@ jq '.analysis.evidence[] | select(.phase == "targeted" and .modality == "frames"
 
 `report.md` is the human-readable report. `analysis.json` holds observations, evidence from initial and targeted inspections, coverage, timeline, unresolved events, completion metadata, tool transitions and request diagnostics. Use the saved-analysis command above with the new output path. A completed CLI process can produce a partial investigation. For a longer video, check the reported initial-scan endpoint against its duration. The bounded initial scan covers at most the first 30 seconds under this command.
 
-### How evidence moves through the system
+#### How evidence moves through the system
 
 1. FFmpeg decodes source frames. Video Perception examines sampled images or a targeted interval and returns observations tied to those inputs.
 2. Investigation receives a bounded set of observations. It can search additional stored evidence and allocate candidate slots to individual checks or open-ended relational tasks over compatible observations. Search and relational task creation are optional.
@@ -77,7 +161,7 @@ jq '.analysis.evidence[] | select(.phase == "targeted" and .modality == "frames"
 
 `--movement-only` selects the existing baseline for live comparisons. The separate temporal-coverage A/B experiment has offline request captures. No live A/B result was available for deciding whether to change Investigation's planning context.
 
-### Reproduce the evaluation offline
+#### Reproduce the evaluation offline
 
 ```bash
 .venv/bin/python -m pytest -q tests
@@ -89,7 +173,7 @@ delivery_dir=$(mktemp -d)
 
 The replay decodes the actual WalkSplit video, checks the archived source frames, passes archived normalized perception results through the production validation path, and supplies each recorded Gemini decision only when its role and regenerated context match. The two-video assessment checks the pixels behind the final citations and provides review sheets. The first live end-to-end run reached a partial investigation. Independent human adjudication and a live evaluation of the adaptive inspection choice remain outstanding. [Live-run audit and source frames](experiments/mvp_live.UAJd48/audit.md). [Evaluation results and limitations](docs/mvp-delivery.md) · [Two-video visual assessment](experiments/mvp_evaluation/delivery_review/README.md)
 
-## Part 2 — Group project and agent (agent-integration)
+### B. Group project overview
 
 Joshua's code and documentation are in `cctv-playground/` (`cctv-playground/README.md`). The project overview below is the README of his branch.
 

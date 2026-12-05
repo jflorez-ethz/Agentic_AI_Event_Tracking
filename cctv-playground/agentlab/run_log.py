@@ -180,6 +180,8 @@ def card_rows(alerts: list[dict], stats: dict | None, join: dict | None = None) 
                                                                           for u in card.get("updates", [])]),
             "perception_time_us": own["perception_time_us"], "guard_visible_us": own["guard_visible_us"],
             "explained_by": own["explained_by"], "rule_id": own["rule_id"],
+            # the agent's provider and models of the card's own triage (agent runs that record them only)
+            **{k: own[k] for k in ("agent_provider", "agent_models", "agent_budget_stop") if k in own},
         })
     return rows
 

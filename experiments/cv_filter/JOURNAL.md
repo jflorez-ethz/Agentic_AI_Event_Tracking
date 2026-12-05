@@ -2,6 +2,8 @@
 
 Mis à jour le 3 décembre 2026, 22 h : **analyse des échecs de l'évaluation générale** (`GENERAL_EVAL_RESULTS.md`) ; travail intégré à la branche d'équipe `perception-prototype`. Évaluation : personne au sol RÉUSSITE (58/60), bagarre ÉCHEC (43/60), coût calme RÉUSSITE (0,63 $/h en 2027), fausses alertes indéterminées ; 1,91 $ dépensés.
 
+**Updated 5 December 2026, night: rehearsal checked on screen by Christian; `integration` merged into `main` for the delivery, tag `v1-final`; README rewritten as the delivery's front page; `JULIAN_HANDOFF.md` for validation (section 5, "Delivery").**
+
 **Updated 5 December 2026, evening: end-to-end rehearsal done (G509, agent on Gemini, card to the guard in 19 s, within the 30 s team target, 0.0169 USD); every card now gets a clip; tag `v1-integration-provider-3` (section 5, "End-to-end rehearsal"; ARCHITECTURE.md 13.4).**
 
 **Updated 5 December 2026, late afternoon: the first real Gemini replay of the agent stopped on "the client has been closed" (a bug in the free key check, not the key); fixed, with a start-up check that every chosen model is listed for the key and `cctv-playground/scripts/check_provider.py`; tag `v1-integration-provider-2` (section 5, "Gemini key check fix").**
@@ -91,6 +93,7 @@ Chaque chiffre renvoie au document ou au commit qui le contient. Les documents r
 | 05/12 | tag `v1-integration-provider` | **G509 rehearsal (Christian) and agent provider choice**; no change to our chain | Chain: 5 Gemini calls, 0.0088 USD, 1 intrusion, all fields present, card at 16:13:13 for an event at 16:13:00. Agent: `401 invalid x-api-key` on Haiku, card passed to a person without clip. Fixed in `cctv-playground/`: `--provider auto\|claude\|gemini` (auto: free key check, Claude else Gemini), per-role models, env and YAML, budget 0.30 USD per run, clip when the agent does not finish. Joshua's suite 757 passed (723 + 34 new); our suite 528 passed | `cctv-playground/README.md` "Choosing the model", ALERT_FORMAT.md §12.5 |
 | 05/12 | tag `v1-integration-provider-2` | **Gemini key check fix** (in English): `PROVIDER=gemini replay_agent.sh` stopped on `RuntimeError: Cannot send a request, as the client has been closed` with a valid key; cause in the free key check; start-up model availability check; `scripts/check_provider.py`; no paid call | Joshua's suite 769 passed (757 + 12 new); our suite 528 passed; `i1_check` OK; G509 fallback demo identical | `cctv-playground/README.md` "Choosing the model" |
 | 05/12 | tag `v1-integration-provider-3` | **End-to-end rehearsal (Christian), agent on Gemini; default clip on every card** | 1 card A-001 G509, escalate, high, right explanation; event 16:13:00, guard 16:13:19 (19 s, within the 30 s team target); agent 0.0081 USD, total 0.0169 USD. Defect: "evidence clip missing" (agent finished without a clip), fixed. Joshua's suite 772 passed; ours 528 passed | ARCHITECTURE.md 13.4 |
+| 05/12 | `main`, tag `v1-final` | **Rehearsal checked on screen; delivery**: `integration` merged into `main` (merge commit); README as front page; `JULIAN_HANDOFF.md` | Card A-001, Gemini agent, escalate, high, clip 33 s opens with [o] (person at about 16:13:05); delay 19.8 s (run 144731) and 20.4 s (run 141931) from the microsecond fields, 19 s by the wall clock; 0.0169 USD. Joshua's suite 773 passed; ours 528 passed | README.md, JULIAN_HANDOFF.md |
 
 ---
 
@@ -254,6 +257,15 @@ Pour rejouer : `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini
 - Le plafond ne joue pas : au plus 3 éligibles en 20 minutes.
 - `hybrid_dry_run.json` (acceptation de l'étape 1) date d'avant la branche objet et n'a pas été relancé : ses comptes de fenêtres V3 ne changent pas, mais sur G509 la fenêtre 18 porte maintenant aussi des zooms objet (voir `alert_example_G509.json`).
 - **Conclusion : l'automate est testé, la validation est ouverte.** Il faut des scènes d'abandon réelles, par exemple des scénarios filmés avec consentement (ARCHITECTURE.md 7.4, point 4).
+
+**Delivery (5 December 2026, night, in English)**:
+- **Rehearsal checked on screen by Christian** at `v1-integration-provider-3`, run `cctv-playground/runs/triage/20261205-144731` (*local only*): card A-001 on G509, agent on Gemini, escalate, high. The 33 s clip opens with `[o]`, and the person appears at about 16:13:05. Agent 0.0081 USD, total 0.0169 USD. **The rehearsal is finished and validated.**
+- **Delay, exact figures.** The "19 s" comes from the wall-clock fields of the run log, where the release time is cut to the second (16:13:13 for 16:13:13.891). From the microsecond fields (`guard_visible_us` − 180 s): **19.8 s** on the run checked on screen (agent 5.9 s) and **20.4 s** on the earlier run (agent 6.5 s). Both are within the team's 30 s target. ARCHITECTURE.md 13.4 and the README give both; JULIAN_HANDOFF.md §6 says to use the `_us` fields.
+- **Branch `main`.** The local `main` (`047d548`, an old commit of our line, with no remote, already contained in `integration`) was moved to `group/main` (`79a4a45`). `group/main` is an ancestor of `integration` (`git merge-base --is-ancestor`), and has nothing that `integration` lacks. `git merge --no-ff integration`: no conflict, and the tree is identical to `integration`.
+- **Run-log fix:** `agent_provider` / `agent_models` / `agent_budget_stop` were written only on follow-up rows of `run_log.jsonl`, not on card rows, although the README said "each agent row". They are now copied to the card row (`agentlab/run_log.py`), with a test. The rehearsal runs predate this; their provider is in `run.json` and `audit.jsonl`.
+- **README** rewritten as the delivery's front page (in English): how it works, key results and limits, rehearsal commands, keys, tags. The November investigation CLI and the group overview are kept as appendices. **Versions, exactly:** the chain differs from `v1-gel` only by the translation (`3dd4f12`). The agent layer differs from `agent-v1` by more than the model choice: Joshua's site rules (off unless `--site-rules`, golden-tested unchanged), the perception-join tools, and the rehearsal additions (cap, clip, key-check fix).
+- **`JULIAN_HANDOFF.md`:** the version to validate (`v1-final`), where the results and run records are, how to rerun each part, what is measured and what is not, and how to join Joshua's run log to our registry for the delay to the screen.
+- **Checks on `main`:** ours 528 passed; `i1_check` OK; G509 demo identical, pre-alert at 190 s; Joshua's suite 773 passed.
 
 **End-to-end rehearsal (5 December 2026, evening, in English)** — run by Christian at `v1-integration-provider-2`, no paid call by Opus:
 - **Result** (`cctv-playground/runs/triage/20261205-141931`, `PROVIDER=gemini bash rehearsal/g509/replay_agent.sh`). One card, A-001 "Person in a closed zone" on G509. Agent on Gemini (`gemini-3.6-flash`): verdict escalate, priority high, right explanation (a person in a blue shirt with a backpack on the stairs, empty roster). Event at 16:13:00, card visible to the guard at 16:13:19: **19 s, within the team's 30 s target** (Joshua's KPI 3), of which 6.5 s agent time (replay clock, chain answer at its archived latency). Agent cost 0.0081 USD, total 0.0169 USD (chain 0.0088). Details in ARCHITECTURE.md 13.4.
@@ -551,7 +563,8 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, sections 11, 13 et
 | 3 | ~~Pilote (lot 3)~~ **fait** : 152 appels, 0,23 $, critères techniques passés ; 1 bug corrigé | Christian ; Opus | fait le 3 déc. |
 | G | ~~Gel `v1-gel`~~ **fait** | Opus | fait le 3 déc. |
 | E | ~~Évaluation générale~~ **faite** : personne au sol réussite, bagarre échec, coût calme réussite, fausses alertes indéterminées | Opus ; Christian | fait le 3 déc. |
-| 5 | ~~End-to-end rehearsal~~ **done on 5 Dec** (G509, Gemini agent, 19 s, 0.0169 USD; ARCHITECTURE.md 13.4); to check on screen: the clip of the replayed card (`v1-integration-provider-3`) | Christian | now |
+| 5 | ~~End-to-end rehearsal~~ **done and checked on screen, 5 Dec** (G509, Gemini agent, 19.8–20.4 s, 0.0169 USD; ARCHITECTURE.md 13.4) | Christian | done |
+| 5 ter | **Validation by Julian** of `v1-final` (`JULIAN_HANDOFF.md`) | Julian | before 11 Dec |
 | 5 bis | Agent side: ~~`--provider`~~ **done** (tag `v1-integration-provider`). Chain side (`--provider` for the boards): still to do, on a branch, as proposed in section 5 | Opus | later |
 | 6 | **Vidéo de 5 minutes et rendu**, avec les verdicts de l'évaluation, échecs compris | équipe | ven. 11 déc. |
 
