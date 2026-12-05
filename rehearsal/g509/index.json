@@ -1,0 +1,13 @@
+{
+ "name": "G509 rehearsal (MEVA bus station, demo zone, not validated)",
+ "start": "2018-03-11T16:10:00",
+ "duration_s": 300,
+ "cameras": [
+  {"id": "G509", "zone": "Bus station stairs", "file": "../../data/meva/videos/2018-03-11.16-10-00.16-15-00.bus.G509.r13.avi",
+   "start": "2018-03-11T16:10:00", "duration_s": 300, "fps": 30, "width": 1920, "height": 1072,
+   "source": "MEVA 2018-03-11.16-10-00.16-15-00.bus.G509.r13.avi (first 5 minutes of the fallback demo)"}
+ ],
+ "labels": [],
+ "context": {"access_log": "context/access_log.csv", "roster": "context/roster.csv",
+             "procedures": "../../cctv-playground/context/real/procedures.md"}
+}

@@ -1,6 +1,7 @@
 # Format de l'alerte : contrat entre la chaîne et l'écran opérateur
 
 Version 3, 2 décembre 2026 : branche objet abandonné (étape 2). La version 2 date de `cb61553`, la version 1 de `fb8e1d7`.
+**5 December 2026 (in English): section 12 maps these fields to the agent layer's adapter (Joshua, `cctv-playground/`), on the `integration` branch. The contract itself is unchanged.**
 Destinataire : Joshua (écran opérateur, étape 4 d'ARCHITECTURE.md).
 Ce document décrit **ce que le code produit aujourd'hui**, champ par champ. Chaque champ ajouté depuis la version 1 a son test dans `tests/test_alert_contract.py`.
 
@@ -291,3 +292,50 @@ Lecture :
 4. Pré-alerte, alerte, mise à jour, étiquette, acquittement et fermeture sont des événements distincts à l'écran.
 5. L'écran appelle `displayed` à l'affichage réel et `card_opened` à l'ouverture de la fiche. Sans eux, ni le délai d'alerte ni le coût humain ne se mesurent.
 6. L'état de la caméra (`status_json`) s'affiche à part : un badge « analyse indisponible » ne rétablit aucune couverture.
+
+## 12. Mapping to the agent layer's adapter (integration branch, 5 December 2026)
+
+Written in English. The agent layer (Joshua, `cctv-playground/`) does not import our code: it reads the files of a perception run, `cctv-playground/perception_runs/<run>/<camera>/`, through one adapter, `cctv_playground/perception.py`. Its list of fields is `cctv_playground/perception_fields.py` (repeated in `cctv-playground/docs/perception-fields.md`); `cctv-playground/scripts/check_perception_run.py` checks a folder against it. A field that is not in that list is not read and can change freely.
+
+### 12.1 Files
+
+| Our producer | File in the run folder | Needed by the adapter |
+|---|---|---|
+| `registry.to_json()` | `incidents.json` | always |
+| `registry.status_json()` | `status.json` | optional; only `secondary[kind=object_hint]` is read |
+| `hybrid.calls_json(plan(...))` | `calls.json` (a list, or `{"calls": [...]}`) | when `status.json` holds an object hint |
+| written by `run_perception.py`, not by our chain | `run.json` | optional: `origin`, `cost_usd` |
+| `hybrid.store_boards(result, boards, <camera folder>)` | `data/boards/<camera>/<sha256>.jpg` under the camera folder | optional, never checked |
+
+Our own scripts do not write this layout. It is written by `cctv-playground/scripts/run_perception.py`, which runs our chain unchanged (`chain.run`, `hybrid.plan`, `hybrid.replay`, `HybridGemini`, `send_common`), and by `cctv-playground/scripts/never_seen.py import` for the general evaluation run.
+
+### 12.2 Fields of an incident
+
+| Our field (sections 3 to 8) | Adapter field (candidate `perception.*` or candidate) | Use in the agent layer |
+|---|---|---|
+| `id` | `perception.id`; candidate id `<camera>-<id>`; run log `perception_alert_ids` | identity, join with the run log |
+| `cls` | `kind`: `person_down` → `person_down`, `fight` → `fight`, `object_left` → `unattended_object`; `intrusion` → `after_hours_person` if the current label is `confirmed`, else `after_hours_activity`; any other class keeps its name | route: intrusions go to the agent first; every other kind is shown to the guard at once (a rule in code forbids dismissing falls, fights and objects) |
+| `clock.incident_us` | release time of the first candidate | no candidate is released before it; an intrusion waits for its first `label` notification, at most 15 s (our request limit) |
+| `evidence[].start_us`, `end_us`, `clock.incident_us`, `key`, `window` | `perception.pieces`, `first_seen`; updates and follow-ups | a later piece is an update, or a follow-up `<id>#n` after 120 s (our silence period) |
+| `answers[].verdict`, `region`, `reason`, `summary`, `key`, `window`, `response_us` | `perception.verdict`, `zoom`, `sentence`, `summary` | shown to the agent; `reason` and `summary` go through a gender-neutral wording filter; an answer is known at its `response_us` or at the piece with the same `key` |
+| `notifications[kind=label].at_us`, `.label` | `perception.verification` | **meaning differs:** the adapter calls it "the person check". For us `confirmed` means Gemini reported INTRUSION on the zoom that shows the R1 piece (section 4); the RF-DETR detector result is in `evidence[].confirmation`, which the adapter does not read |
+| `board.path`, `board.zoom` | `perception.image`, `perception.zoom` | `path` is read **relative to the camera folder**. Our registry writes `data/boards/<camera>/<sha256>.jpg`, relative to whatever root `store_boards` was given: `run_perception.py` passes the camera folder, so it resolves. For our own runs (root = repository) the path does not resolve from a run folder |
+| `anchor_box_px`, `frame_size`, `full_frame` | `perception.box_px`, `frame_size`, `whole_scene` | links two alerts of one event |
+| `pre_alert_at_us` | not read | the adapter releases an intrusion at its first label (at most 15 s after `clock.incident_us`), **not** at our pre-alert; see 12.4 |
+| `state`, `acknowledged_*`, `closed_*`, `follows`, `cls_label`, `deadline_s`, `verification`, `source`, `anchor`, `cells`, `object`, `clock.displayed_us` and the other screen times, `*_wall` | not read | the agent layer keeps its own alert store, decisions and audit log (`review.py`); the guard's times are in its run log (`guard_visible_us`, `shown[]`), joined by `perception_alert_ids` |
+
+### 12.3 Status and calls (object hints)
+
+| Our field | Adapter use |
+|---|---|
+| `status.secondary[kind=object_hint].key`, `t_us` | always: identity and time the hint is known; run log `perception_hint_keys` |
+| `...verdict`, `region`, `reason`, `summary`, `board.path`, `window` | optional: shown on the hint card |
+| `calls[].key`, `start_us`, `end_us` (and optional `frame_size`) | always for a hint: a hint holds no span of its own; it is released 30 s after its piece ends, then a second look (Claude Sonnet 5.5) checks the video |
+| `status.degraded`, `technical`, `not_judged`, `not_shown` | not read: the camera status banner of section 11, rule 6, has no counterpart in the agent layer yet |
+
+### 12.4 Checked on 5 December 2026
+
+- Our general evaluation run (175 units, 268 incidents, 65 object hints), with each unit's `incidents` and `status` copied unchanged into the adapter's layout: **every incident field passes**. The 65 problems are all object hints without `calls.json`: our evaluation keeps its calls in its manifest. Through `never_seen.py import`, which writes `calls.json`, the folder passes with no problem.
+- `cctv-playground/perception_runs/dev-01` (written by `run_perception.py`) passes.
+- Since `3dd4f12`, `cls_label` is in English (`"Intrusion into a forbidden area"`, ...); the example in section 9 shows the French label it had when it was produced. The adapter does not read it.
+- **Pre-alert timing differs.** Our rule is that the screen shows a zone pre-alert at `pre_alert_at_us` whatever the label (section 11, rule 1). The agent layer instead holds an intrusion until its first label (at most 15 s), then sends it to the triage agent before the guard sees it. On the G509 demo that is a pre-alert at 190 s in our chain, and a guard card no earlier than the first answer (about 194 s with a 4 s answer) plus the agent's own time. To be said in the rehearsal and the video; not changed now.
