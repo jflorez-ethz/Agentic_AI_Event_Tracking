@@ -90,9 +90,10 @@ type Standing = "high" | "medium" | "low" | "explained" | "not_confirmed";
 interface Check { label: string; mark: Mark; word: string; note: string }
 interface Alert {
   id: string; follow_up: boolean; kind: string; title: string; hint: boolean;
-  first_seen: number; detected_at: number;
+  first_seen: number; detected_at: number; piece_s: number | null;
   person_check: "confirmed" | "not_confirmed" | "unverified" | null;
-  sentence: string | null;                 // cleaned; null when a code is left
+  sentence: string | null;                 // for the strip: the camera's summary, cleaned; null when a code is left
+  saw: string | null;                      // for the panel: what the camera saw in that piece
   path: "shown" | "agent" | "hint" | "rule"; // shown at once; checked by the agent first; object hint; explained by a rule
   standing: Standing; resolved_at: number;   // what it becomes, and when
   agent: { s: number; tools: string[]; failed: boolean; context_at: number | null } | null;
@@ -112,7 +113,7 @@ interface Card {
   procedure: { lead: string; text: string };
   alerts: Alert[];                           // the card's own alert, then its follow-ups
   attached: { at: number; sentence: string | null }[];
-  updates: { at: number; sentence: string | null }[];
+  updates: { at: number; sentence: string | null; report: boolean }[];  // report: the camera's answer, not only a new piece
   media: { still: { at: number; ok: boolean; reason: string | null };
            clip: { from: number; to: number | null; ok: boolean; reason: string | null };
            credit: string | null };
@@ -396,3 +397,9 @@ Choices taken where the brief and the notes are silent, or where two sources dif
 15. **Looking back pauses the replay.** The front stays where it is, so no alert can arrive unseen behind the band.
 16. **A new high alert** is one that became High since the guard's last logged action. "Hide this notice" is kept in the browser.
 17. **Low priority.** A priority rule may set a closed-zone alert to low. It is drawn without colour, with a hollow mark and the word "Low".
+18. **Two sentences from the camera.** The strip shows the camera's summary of the scene (decision 9). "The camera saw" in the panel, a joined camera alert and a camera update show the camera's sentence about that piece, as the artboards do.
+19. **Camera updates.** An update row is either a new piece or the camera's answer about one. "This camera's last report" is the last answer. Only an answer with a verdict has a sentence. Updates in the same second are one log entry; more than five entries become one line with the number of rows.
+20. **The video word of an object hint follows the agent's verdict.** The agent may dismiss a hint only when the object is gone or its owner is back. So a hint sent to the guard reads "Object there", and a hint it did not confirm reads "Object gone".
+21. **A camera that no source lists is still shown,** with no credit line and no images. Leaving a camera out of the settings file must never make its alerts disappear.
+22. **Acknowledge stays until a close.** An acknowledged card stays in the second bay when a follow-up joins it. An acknowledge from before a close, or from before "Not right", does not carry over.
+23. **Test-first in step 2.** The run model and the state function were drafted before their tests were run. Each test was then checked by breaking the line it covers (31 breaks, all caught after three tests were added).
