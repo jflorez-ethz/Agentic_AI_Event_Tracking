@@ -21,9 +21,12 @@ Where a choice comes from, highest first:
 A model name applies to the provider it belongs to (claude-* or gemini-*): with --provider auto, a
 --triage-model gemini-3.8-flash is used only if the choice falls on Gemini.
 
-provider auto (the default) checks the Anthropic key first, with a free call (list one model); if it is
-missing or refused, it checks the Gemini key the same way and uses Gemini; if neither works it stops
-before any alert is read. provider claude or gemini checks that provider only. Keys: ANTHROPIC_API_KEY;
+provider auto (the default) checks the Anthropic key first, with free calls only (list the models the key
+can use), and checks that the three chosen models are in that list; if the key is missing or refused, or a
+model is not listed, it checks Gemini the same way and uses Gemini; if neither works it stops before any
+alert is read, saying which key or model failed. provider claude or gemini checks that provider only.
+The check's client is closed at the end and never reused; scripts/check_provider.py runs the same check
+on its own. Keys: ANTHROPIC_API_KEY;
 GEMINI_API_KEY or GOOGLE_API_KEY. They are read from the shell or from cctv-playground/.env, never printed.
 """
 from __future__ import annotations
@@ -178,45 +181,97 @@ def _short(err: Exception) -> str:
     return f"{type(err).__name__}: {err}"[:200]
 
 
-def check_anthropic(key: str) -> str | None:
-    """None when the key works, else why not. One free call: list one model."""
+# The key checks build their own client, keep it in a variable for the whole check, and close it at the end.
+# It is never reused: the run builds its own clients (video_client, brain_model). Never write
+# genai.Client(...).models.list(...): `models` keeps only the client's inner connection, so the temporary
+# Client is garbage-collected at once, its __del__ closes that connection, and the request fails with
+# "Cannot send a request, as the client has been closed" (5 December 2026, G509 rehearsal replay).
+
+def _close(client) -> None:
+    try:
+        client.close()
+    except Exception:  # noqa: BLE001 - closing our own check client must never hide the check's answer
+        pass
+
+
+def missing_models(wanted: dict[str, str] | None, available: set[str]) -> str | None:
+    """None when every chosen model is in the list the key can use, else a message for a person.
+
+    wanted: role -> model. A dated id in the list (claude-haiku-5-5-20261001) counts for its short name."""
+    import difflib
+
+    missing = [(role, m) for role, m in (wanted or {}).items()
+               if m not in available and not any(a.startswith(m + "-") for a in available)]
+    if not missing:
+        return None
+    parts = []
+    for role, m in missing:
+        near = difflib.get_close_matches(m, sorted(available), n=3, cutoff=0.85)
+        parts.append(f"{m} ({role.replace('_', ' ')})" + (f", did you mean {', '.join(near)}?" if near else ""))
+    return (f"model not available to this key: {'; '.join(parts)} "
+            f"({len(available)} models listed). Check the name or choose another with --{missing[0][0].replace('_', '-')}-model.")
+
+
+def anthropic_models(client) -> set[str]:
+    """Every model id this key can use (free; the list is paged automatically)."""
+    return {m.id for m in client.models.list(limit=100)}
+
+
+def gemini_models(client) -> set[str]:
+    """Every model name this key can use, without the models/ prefix (free; paged automatically)."""
+    return {m.name.removeprefix("models/") for m in client.models.list(config={"page_size": 100})}
+
+
+def check_anthropic(key: str, wanted: dict[str, str] | None = None) -> str | None:
+    """None when the key works and every wanted model is listed, else why not. Free: lists models only."""
     if not key:
         return "ANTHROPIC_API_KEY is not set"
+    client = None
     try:
         import anthropic
 
-        anthropic.Anthropic(api_key=key, max_retries=0, timeout=15.0).models.list(limit=1)
+        client = anthropic.Anthropic(api_key=key, max_retries=0, timeout=15.0)
+        available = anthropic_models(client)
     except Exception as err:  # noqa: BLE001 - any failure means this provider cannot be used
         return _short(err)
-    return None
+    finally:
+        if client is not None:
+            _close(client)
+    return missing_models(wanted, available)
 
 
-def check_gemini(key: str) -> str | None:
-    """None when the key works, else why not. One free call: list one model."""
+def check_gemini(key: str, wanted: dict[str, str] | None = None) -> str | None:
+    """None when the key works and every wanted model is listed, else why not. Free: lists models only."""
     if not key:
         return "GEMINI_API_KEY (or GOOGLE_API_KEY) is not set"
+    client = None
     try:
         from google import genai
 
-        next(iter(genai.Client(api_key=key).models.list(config={"page_size": 1})), None)
+        client = genai.Client(api_key=key)
+        available = gemini_models(client)
     except Exception as err:  # noqa: BLE001
         return _short(err)
-    return None
+    finally:
+        if client is not None:
+            _close(client)
+    return missing_models(wanted, available)
 
 
-CHECKS: dict[str, Callable[[], str | None]] = {
-    "claude": lambda: check_anthropic(anthropic_key()),
-    "gemini": lambda: check_gemini(gemini_key()),
+CHECKS: dict[str, Callable[..., str | None]] = {
+    "claude": lambda wanted=None: check_anthropic(anthropic_key(), wanted),
+    "gemini": lambda wanted=None: check_gemini(gemini_key(), wanted),
 }
 
 
-def choose(req: Request, checks: dict[str, Callable[[], str | None]] | None = None) -> Choice:
-    """Check the keys (free) and pick the provider. Raises ProviderError before any processing."""
+def choose(req: Request, checks: dict[str, Callable[..., str | None]] | None = None) -> Choice:
+    """Check the keys and the chosen models (free) and pick the provider. Raises ProviderError before any
+    processing. Each check is given the provider's models (role -> name)."""
     checks = checks or CHECKS
     order = PROVIDERS if req.provider == "auto" else (req.provider,)
     refused: dict[str, str] = {}
     for p in order:
-        why = checks[p]()
+        why = checks[p](dict(req.models[p]))
         if why is None:
             m = req.models[p]
             refused[p] = "ok"
@@ -228,6 +283,9 @@ def choose(req: Request, checks: dict[str, Callable[[], str | None]] | None = No
     if req.provider == "auto":
         raise ProviderError(f"No model provider can be used ({detail}). Set ANTHROPIC_API_KEY or GEMINI_API_KEY "
                             "in the shell or in cctv-playground/.env. Nothing was processed.")
+    if refused[req.provider].startswith("model not available"):
+        raise ProviderError(f"--provider {req.provider}: the key works but a chosen model is missing ({detail}). "
+                            "Nothing was processed.")
     raise ProviderError(f"--provider {req.provider}: the key does not work ({detail}). Nothing was processed.")
 
 

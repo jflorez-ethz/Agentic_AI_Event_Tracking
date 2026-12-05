@@ -29,8 +29,20 @@ models.ALLOW_MODEL_REQUESTS = False  # a test that reaches a real model fails in
 
 CANDIDATE = {"candidate_id": "CAM-B-1", "camera_id": "CAM-B", "zone": "Dock", "kind": "after_hours_person",
              "first_seen": "2026-01-10T02:00:12", "detected_at": "2026-01-10T02:00:14"}
-OK = lambda: None  # noqa: E731 - a key check that passes
-NO = lambda why: (lambda: why)  # noqa: E731 - a key check that is refused
+OK = lambda wanted=None: None  # noqa: E731 - a key check that passes
+NO = lambda why: (lambda wanted=None: why)  # noqa: E731 - a key check that is refused
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    """No test in this file may open a connection: a request that would leave the machine fails here."""
+    import socket
+
+    def refuse(self, *a, **kw):
+        raise AssertionError("a test tried to open a network connection")
+
+    monkeypatch.setattr(socket.socket, "connect", refuse)
+    monkeypatch.setattr(socket.socket, "connect_ex", refuse)
 
 
 @pytest.fixture(autouse=True)
@@ -157,7 +169,7 @@ def test_auto_stops_when_no_key_works():
 
 @pytest.mark.parametrize("forced, other", [("claude", "gemini"), ("gemini", "claude")])
 def test_forced_provider_never_falls_back(forced, other):
-    checks = {forced: NO("refused"), other: lambda: pytest.fail("the other provider was checked")}
+    checks = {forced: NO("refused"), other: lambda wanted=None: pytest.fail("the other provider was checked")}
     with pytest.raises(providers.ProviderError, match=f"--provider {forced}: the key does not work"):
         providers.choose(providers.resolve({"provider": forced}, env={}), checks)
 
@@ -193,9 +205,12 @@ def test_anthropic_check_lists_one_model(monkeypatch):
             calls.append(("client", kw["api_key"]))
             self.models = FakeModels()
 
+        def close(self):
+            calls.append("closed")
+
     monkeypatch.setattr(anthropic, "Anthropic", FakeClient)
     assert providers.check_anthropic("sk-test") is None
-    assert calls == [("client", "sk-test"), {"limit": 1}]
+    assert calls == [("client", "sk-test"), {"limit": 100}, "closed"]
     assert providers.check_anthropic("") == "ANTHROPIC_API_KEY is not set"
 
 
@@ -226,11 +241,207 @@ def test_gemini_check_lists_one_model(monkeypatch):
 
         def list(self, config):
             seen.append(config)
-            return iter(["gemini-3.6-flash"])
+            return iter([])
+
+        def close(self):
+            seen.append("closed")
 
     monkeypatch.setattr(genai, "Client", FakeClient)
     assert providers.check_gemini("g-key") is None
-    assert seen == ["g-key", {"page_size": 1}]
+    assert seen == ["g-key", {"page_size": 100}, "closed"]
+
+
+# --- a closed client refuses every request (the 5 December rehearsal bug) -------------------------
+class _Connection:
+    """The inner connection of a client: refuses any request once closed, like httpx."""
+
+    def __init__(self):
+        self.closed = False
+
+    def send(self):
+        if self.closed:
+            raise RuntimeError("Cannot send a request, as the client has been closed.")
+
+
+class _Model:
+    def __init__(self, name):
+        self.name = self.id = name
+
+
+class _ModelsResource:
+    """Holds only the connection, not the client: exactly what google.genai's Client.models does."""
+
+    def __init__(self, conn, names):
+        self._conn, self._names = conn, names
+
+    def list(self, **kw):
+        self._conn.send()
+        return iter([_Model(n) for n in self._names])
+
+    def generate_content(self, **kw):
+        self._conn.send()
+        return "answer"
+
+
+def closing_client(names):
+    """A fake SDK client class that closes its connection when closed or garbage-collected and refuses any
+    request after that, as the real google.genai Client does; and the list of the connections it made.
+    Nothing here keeps a client alive, or the bug would be hidden."""
+    conns: list[_Connection] = []
+
+    class Client:
+        def __init__(self, *a, **kw):
+            self._conn = _Connection()
+            self.models = _ModelsResource(self._conn, list(names))
+            conns.append(self._conn)
+
+        def close(self):
+            self._conn.closed = True
+
+        def __del__(self):
+            self.close()
+
+    return Client, conns
+
+
+GEMINI_ALL = ["models/gemini-3.6-flash", "models/gemini-3.8-flash", "models/gemini-4-hydrogen"]
+CLAUDE_ALL = ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"]
+
+
+def test_gemini_check_works_with_a_client_that_closes_when_collected(monkeypatch):
+    from google import genai
+
+    Client, conns = closing_client(GEMINI_ALL)
+    monkeypatch.setattr(genai, "Client", Client)
+    assert providers.check_gemini("g-key", providers.DEFAULTS["gemini"]) is None
+    assert len(conns) == 1 and conns[0].closed  # the check's own client, closed at the end
+
+
+def test_anthropic_check_works_with_a_client_that_closes_when_collected(monkeypatch):
+    import anthropic
+
+    Client, conns = closing_client(CLAUDE_ALL)
+    monkeypatch.setattr(anthropic, "Anthropic", Client)
+    assert providers.check_anthropic("sk-key", providers.DEFAULTS["claude"]) is None
+    assert len(conns) == 1 and conns[0].closed
+
+
+@pytest.mark.parametrize("provider", ["gemini", "claude"])
+def test_every_role_gets_an_open_client_after_the_key_check(provider, monkeypatch):
+    """The start-up check closes its own client; the video check and the second look (one shared client)
+    then get a new, open one, which still works after garbage collection."""
+    import gc
+
+    import anthropic
+    from google import genai
+
+    Client, conns = closing_client(GEMINI_ALL + CLAUDE_ALL)
+    monkeypatch.setattr(genai, "Client", Client)
+    monkeypatch.setattr(anthropic, "Anthropic", Client)
+    monkeypatch.setenv("GEMINI_API_KEY", "g-key")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-key")
+    monkeypatch.setattr(providers, "load_keys", lambda: None)
+
+    choice = providers.start({"provider": provider}, out=lambda line: None)  # the real CHECKS, fake SDK
+    assert choice.provider == provider and conns[0].closed
+
+    if provider == "gemini":
+        brain = providers.brain_model("gemini", choice.triage)  # Pydantic AI's own client (real SDK)
+    agent = AgentTriage(choice=choice)
+    for kind, role_model in (("after_hours_person", choice.video), ("unattended_object", choice.second_look)):
+        checker = agent._default_checker(kind, "t")
+        gc.collect()
+        assert checker.client.models.generate_content(model=role_model) == "answer"
+    assert len(conns) == 2 and not conns[1].closed  # one client for the video check and the second look
+    if provider == "gemini":
+        gc.collect()
+        assert not brain.client._api_client._async_httpx_client.is_closed
+
+
+def test_gemini_brain_keeps_its_client_open():
+    """The triage brain on Gemini (Pydantic AI) owns its google.genai client: still open after collection."""
+    import gc
+
+    model = providers.brain_model("gemini", "gemini-3.6-flash")
+    gc.collect()
+    api = model.client._api_client
+    assert not api._httpx_client.is_closed and not api._async_httpx_client.is_closed
+
+
+def test_real_gemini_sdk_check_without_network(monkeypatch):
+    """The real google.genai client, with the HTTP transport answering locally: no request leaves the
+    machine. Before the fix this failed with 'the client has been closed' before reaching the transport."""
+    import httpx
+
+    sent = []
+
+    def handle(self, request):
+        sent.append(str(request.url))
+        return httpx.Response(200, json={"models": [{"name": n} for n in GEMINI_ALL]}, request=request)
+
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", handle)
+    assert providers.check_gemini("g-key", providers.DEFAULTS["gemini"]) is None
+    assert len(sent) == 1 and "models" in sent[0]
+    why = providers.check_gemini("g-key", {"second_look": "gemini-4-hydrogn"})
+    assert why.startswith("model not available to this key: gemini-4-hydrogn (second look)")
+    assert "did you mean gemini-4-hydrogen?" in why
+
+
+def test_real_anthropic_sdk_check_without_network(monkeypatch):
+    """The same with the real anthropic client (it sends through httpx2)."""
+    import httpx2
+
+    sent = []
+
+    def handle(self, request):
+        sent.append(str(request.url))
+        return httpx2.Response(200, json={"data": [{"id": n, "type": "model", "display_name": n,
+                                                   "created_at": "2026-01-01T00:00:00Z"} for n in CLAUDE_ALL],
+                                         "has_more": False, "first_id": CLAUDE_ALL[0], "last_id": CLAUDE_ALL[-1]},
+                              request=request)
+
+    monkeypatch.setattr(httpx2.HTTPTransport, "handle_request", handle)
+    assert providers.check_anthropic("sk-key", providers.DEFAULTS["claude"]) is None
+    assert len(sent) == 1 and "/v1/models" in sent[0]
+
+
+# --- every chosen model must be listed for the key -------------------------------------------------
+def test_missing_model_names_the_role_and_a_close_name():
+    why = providers.missing_models({"triage": "gemini-3.6-flash", "second_look": "gemini-4-hydrogn"},
+                                   {"gemini-3.6-flash", "gemini-4-hydrogen"})
+    assert why == ("model not available to this key: gemini-4-hydrogn (second look), did you mean "
+                   "gemini-4-hydrogen? (2 models listed). Check the name or choose another with "
+                   "--second-look-model.")
+    assert providers.missing_models({"triage": "claude-haiku-5-5"}, {"claude-haiku-5-5-20261001"}) is None
+    assert providers.missing_models(providers.DEFAULTS["gemini"], {n[7:] for n in GEMINI_ALL}) is None
+
+
+def test_forced_provider_with_a_missing_model_stops_with_a_clear_message(monkeypatch):
+    from google import genai
+
+    Client, _ = closing_client(["models/gemini-3.6-flash"])  # no gemini-4-hydrogen for this key
+    monkeypatch.setattr(genai, "Client", Client)
+    monkeypatch.setenv("GEMINI_API_KEY", "g-key")
+    with pytest.raises(providers.ProviderError) as err:
+        providers.choose(providers.resolve({"provider": "gemini"}, env={}))
+    msg = str(err.value)
+    assert msg.startswith("--provider gemini: the key works but a chosen model is missing")
+    assert "gemini-4-hydrogen (second look)" in msg and "Nothing was processed" in msg
+
+
+def test_auto_falls_back_when_a_claude_model_is_missing(monkeypatch):
+    import anthropic
+    from google import genai
+
+    Claude, _ = closing_client(["claude-haiku-5-5"])  # no claude-sonnet-5-5 for this key
+    Gemini, _ = closing_client(GEMINI_ALL)
+    monkeypatch.setattr(anthropic, "Anthropic", Claude)
+    monkeypatch.setattr(genai, "Client", Gemini)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-key")
+    monkeypatch.setenv("GEMINI_API_KEY", "g-key")
+    c = providers.choose(providers.resolve({}, env={}))
+    assert c.provider == "gemini"
+    assert c.key_check["claude"].startswith("model not available to this key: claude-sonnet-5-5 (second look)")
 
 
 def test_gemini_key_names(monkeypatch):
@@ -494,3 +705,55 @@ def test_rehearsal_site_points_at_the_g509_video():
     assert cam.path == (ROOT.parent / "data" / "meva" / "videos"
                         / "2018-03-11.16-10-00.16-15-00.bus.G509.r13.avi").resolve()
     assert cam.start.isoformat() == "2018-03-11T16:10:00" and cam.duration_s == 300
+
+
+# --- scripts/check_provider.py: the free check Christian runs with his own key ----------------------
+def _check_provider_module():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("check_provider", ROOT / "scripts" / "check_provider.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_check_provider_ready_and_not_ready(monkeypatch):
+    from google import genai
+
+    mod = _check_provider_module()
+    monkeypatch.setattr(providers, "load_keys", lambda: None)
+    monkeypatch.setenv("GEMINI_API_KEY", "g-key")
+
+    Client, conns = closing_client(GEMINI_ALL)
+    monkeypatch.setattr(genai, "Client", Client)
+    lines: list[str] = []
+    assert mod.main(["--provider", "gemini"], out=lines.append) == 0
+    text = "\n".join(lines)
+    assert "[ ok ] key accepted (3 models listed)" in text and "second look  gemini-4-hydrogen" in text
+    assert lines[-1].startswith("READY. Models: provider gemini") and all(c.closed for c in conns)
+    assert "g-key" not in text  # the key is never printed
+
+    Client, _ = closing_client(["models/gemini-3.6-flash"])
+    monkeypatch.setattr(genai, "Client", Client)
+    lines = []
+    assert mod.main(["--provider", "gemini"], out=lines.append) == 1
+    text = "\n".join(lines)
+    assert "[FAIL] second look  gemini-4-hydrogen" in text and lines[-1].startswith("NOT READY")
+
+
+def test_check_provider_auto_reports_both_and_names_the_one_used(monkeypatch):
+    import anthropic
+    from google import genai
+
+    mod = _check_provider_module()
+    monkeypatch.setattr(providers, "load_keys", lambda: None)
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.setenv("GEMINI_API_KEY", "g-key")
+    monkeypatch.setattr(anthropic, "Anthropic", lambda **kw: pytest.fail("no key: no client"))
+    Client, _ = closing_client(GEMINI_ALL)
+    monkeypatch.setattr(genai, "Client", Client)
+    lines: list[str] = []
+    assert mod.main([], out=lines.append) == 0
+    text = "\n".join(lines)
+    assert "[FAIL] key: ANTHROPIC_API_KEY is not set" in text
+    assert lines[-1].startswith("READY. Models: provider gemini")
