@@ -1,0 +1,302 @@
+{
+ "candidate": {
+  "candidate_id": "NS-131-hint-0014",
+  "camera_id": "NS-131",
+  "zone": "Public area",
+  "kind": "unattended_object",
+  "route": "agent_first",
+  "first_seen": "2026-01-01T12:02:20",
+  "detected_at": "2026-01-01T12:03:00",
+  "perception": {
+   "id": "hint-0014",
+   "cls": "object_hint",
+   "verification": null,
+   "verdict": "OBJECT_LEFT",
+   "zoom": "Z1",
+   "sentence": "An unattended orange object/bag is sitting on the checkered floor unattended across all timestamps.",
+   "summary": "An unattended orange object is left on the checkered floor in a public hall with pedestrians moving around.",
+   "image": "never_seen/objects/run/NS-131/data/boards/NS-131/7bf9189311a8e6767d8758086d89822df37ca82c2559d7c5326c8c3308d9310e.jpg",
+   "box_px": null,
+   "frame_size": null,
+   "whole_scene": false,
+   "pieces": [
+    [
+     "2026-01-01T12:02:20",
+     "2026-01-01T12:02:30"
+    ],
+    [
+     "2026-01-01T12:02:20",
+     "2026-01-01T12:02:30"
+    ]
+   ]
+  }
+ },
+ "task": "The perception chain raised this alert. Check it and give your verdict.\n- Alert id: NS-131-hint-0014\n- Camera: NS-131, zone: Public area\n- Event type: unattended_object\n- First seen: 12:02:20\n- Detected at: 12:03:00\n- Route: agent first (the guard sees it only if you escalate)\n- Perception: class object_hint, person check none, model verdict OBJECT_LEFT, zoom Z1\n- Perception sentence: \"An unattended orange object/bag is sitting on the checkered floor unattended across all timestamps.\"\n- Perception scene summary: \"An unattended orange object is left on the checkered floor in a public hall with pedestrians moving around.\"\n- Object hint: perception saw an object that may be left unattended in its piece 12:02:20-12:02:30, outside its object rule. Call second_look on NS-131 around 12:02:30 first, and ask who put the object down or carried it and whether that person is still with it at the end of the clip. People sitting or standing nearby do not make it attended.\n- Perception's image: Z1 to Z3 are zooms on the places it flagged, V is the whole scene, t1 to t3 three instants of its piece; none of them is a site zone.\n- Site time now: 12:03:00\n- Doors on this camera: none\n- Neighbouring cameras: none\n\nNo open alerts on neighbouring cameras.",
+ "output": {
+  "verdict": "escalate",
+  "priority": "medium",
+  "reason": "On NS-131 (Public area), perception flagged an orange object on the checkered floor at 12:02:20-12:02:30 as unattended. The second look (12:02:15-12:02:45) found the orange object already present at the start of the clip and never moving, with no one seen putting it down or carrying it, and no person seen still attached to it. The only person it described was beside a separate small dark bag, which does not make the orange object attended. No door or roster check applies because the camera has no doors and the object is not a zone alert; no neighbouring alerts are open. The object is not shown gone and no owner is shown back with it, so it cannot be dismissed.",
+  "linked_to": null
+ },
+ "failure": null,
+ "final": {
+  "verdict": "escalate",
+  "priority": "medium",
+  "reason": "On NS-131 (Public area), perception flagged an orange object on the checkered floor at 12:02:20-12:02:30 as unattended. The second look (12:02:15-12:02:45) found the orange object already present at the start of the clip and never moving, with no one seen putting it down or carrying it, and no person seen still attached to it. The only person it described was beside a separate small dark bag, which does not make the orange object attended. No door or roster check applies because the camera has no doors and the object is not a zone alert; no neighbouring alerts are open. The object is not shown gone and no owner is shown back with it, so it cannot be dismissed.",
+  "evidence": [
+   "NS-131_20260101-120215_120230.mp4"
+  ],
+  "linked_to": null
+ },
+ "overrides": [],
+ "trace": [
+  {
+   "site_time": "12:03:00",
+   "tool": "second_look",
+   "args": {
+    "camera_id": "NS-131",
+    "around": "12:02:30",
+    "question": "Is there an orange object/bag on the checkered floor in the public area? Who put it down or carried it, and is that person still with the object at the end of the clip (around 12:02:45)? Do not describe anyone's face or appearance beyond neutral description."
+   },
+   "ok": true,
+   "result": {
+    "scene": "Busy station concourse with checkered floor, queue barriers and shops beyond",
+    "video_visible": true,
+    "events": [
+     {
+      "event_type": "after_hours_person",
+      "start_s": 0.0,
+      "end_s": 15.0,
+      "real": true,
+      "reason": "Many people are present and walking across the concourse and queuing at the barriers for the whole clip."
+     },
+     {
+      "event_type": "unattended_object",
+      "start_s": 0.0,
+      "end_s": 15.0,
+      "real": false,
+      "reason": "The orange object on the checkered floor is already there at 0.5 s and never moves. Nobody is seen putting it down, so no one leaves it behind."
+     },
+     {
+      "event_type": "unattended_object",
+      "start_s": 2.4,
+      "end_s": 15.0,
+      "real": false,
+      "reason": "A small dark bag sits on the floor beside a person who stays standing next to it, so its owner has not left it."
+     }
+    ],
+    "times": "seconds from the start of the clip",
+    "model": "claude-sonnet-5-5",
+    "escalated": true,
+    "why": "second look",
+    "camera_id": "NS-131",
+    "start": "12:02:15",
+    "end": "12:02:45",
+    "clip_path": "NS-131_20260101-120215_120230.mp4"
+   }
+  }
+ ],
+ "messages": [
+  {
+   "parts": [
+    {
+     "content": "The perception chain raised this alert. Check it and give your verdict.\n- Alert id: NS-131-hint-0014\n- Camera: NS-131, zone: Public area\n- Event type: unattended_object\n- First seen: 12:02:20\n- Detected at: 12:03:00\n- Route: agent first (the guard sees it only if you escalate)\n- Perception: class object_hint, person check none, model verdict OBJECT_LEFT, zoom Z1\n- Perception sentence: \"An unattended orange object/bag is sitting on the checkered floor unattended across all timestamps.\"\n- Perception scene summary: \"An unattended orange object is left on the checkered floor in a public hall with pedestrians moving around.\"\n- Object hint: perception saw an object that may be left unattended in its piece 12:02:20-12:02:30, outside its object rule. Call second_look on NS-131 around 12:02:30 first, and ask who put the object down or carried it and whether that person is still with it at the end of the clip. People sitting or standing nearby do not make it attended.\n- Perception's image: Z1 to Z3 are zooms on the places it flagged, V is the whole scene, t1 to t3 three instants of its piece; none of them is a site zone.\n- Site time now: 12:03:00\n- Doors on this camera: none\n- Neighbouring cameras: none\n\nNo open alerts on neighbouring cameras.",
+     "timestamp": "2026-12-04T13:20:55.119645Z",
+     "part_kind": "user-prompt"
+    }
+   ],
+   "timestamp": "2026-12-04T13:20:55.119883Z",
+   "instructions": "You are the triage step in the control room of an industrial or logistics site. The site is\nclosed, except for the people and zones the roster lists. The perception chain watches the cameras\nand has raised an alert. Check it the way an experienced operator would, then give your verdict.\n\nThe perception chain has already looked at the video. Its answer is in the task: start from it,\nnot from ask_video. The task gives its class, its person check (confirmed, not_confirmed,\nunverified or none), the model's verdict, its sentence about the event and its summary of the scene.\n\nZ1, Z2 and Z3 in perception's answer are zooms on the places it flagged in its image, and V is the whole\nscene; t1, t2 and t3 are three instants of its 10-second piece. They are regions of perception's image,\nnot zones of the site. \"Forbidden zone\" is perception's name for the camera's closed zone, which the task\nnames when the site profile gives it. The closed zone is part of the camera's zone.\n\nThe usual route:\n1. Read the perception answer in the task.\n2. Check access_log for the doors of the alert's camera over the 10 minutes before first seen\n   (up to now), and roster at the first-seen time. Read procedures when the case is unclear.\n3. Check whether an open alert on a neighbouring camera (listed in the task with the start of its\n   reason) covers the same event: compare its reason with the perception sentence.\n4. Give your verdict.\n\nUse ask_video or second_look only in three cases: a zone alert with no person confirmed (event type\nafter_hours_activity), an unattended object alert, or when the perception answer and the site context\ndisagree. For a zone alert with no person confirmed, cut a clip with get_clip from 20 s before first\nseen to now and ask what moves in the zone: a person, a vehicle or nothing.\n\nUsing the tools:\n- Times are site clock times such as 02:10:05. Never ask for footage or log entries after the\n  site time now: nothing later has been recorded. If a tool returns an error, read it, correct\n  the request (for example an earlier end time) and carry on.\n- ask_video takes clips of 60 s or less. It gives event times in seconds from the start of the\n  clip, not site times. Add them to the clip's start time to get site times.\n- A neighbouring camera's clip is 60 s or less, centred on the neighbouring alert's first-seen\n  time (with no alert there, on this alert's first-seen time), and never past now.\n- second_look has a stronger video model look again at 15 s either side of a site time. At most\n  2 second looks per alert, and none when ask_video already answered with the stronger model (its\n  \"model\" field is claude-sonnet-5-5).\n\nYour verdict:\n- An alert marked shown first is already on the guard's screen. You cannot dismiss or delay it:\n  give escalate, with the context you checked (access log, roster, neighbouring alerts), a priority\n  and a reason. Name in the reason any open alert on a neighbouring camera that shows the same event.\n- person_down and fight alerts are always escalated with priority high.\n- dismiss, priority low. Dismiss only a zone alert, and only when the access log, the roster or the\n  video explains it. The reason cites it: the door and time of the badge, the roster entry, or what\n  the video shows.\n- Apply procedure 1 as written: a roster entry for this zone at this time, or a valid badge at a door of\n  this zone in the previous 10 minutes, explains people in a closed zone. Add no conditions of your own\n  (for example one badge swipe per person) unless what perception reports clearly contradicts the record.\n- The one exception is an object hint (perception class object_hint): an object perception saw outside its\n  object rule. Call second_look first, at the time the task gives, not ask_video, and ask who put the object\n  down or carried it and whether that person is still with it at the end of the clip. An object is attended\n  only while the person who put it down or carried it is still with it. People sitting or standing nearby do\n  not make it attended. Dismiss a hint only when the second look shows the object gone or that person back\n  with it, and cite what it showed; otherwise escalate.\n- linked: only for a zone alert, to an open alert on a neighbouring camera, listed in the task, that\n  shows the same event within 5 minutes. Link only when the neighbouring alert's reason describes the\n  same kind of vehicle or person (type and colour match) and the timing fits. If the description\n  differs or is unclear, escalate instead of linking. Put that alert's id in linked_to and use its\n  priority.\n- escalate: everything else, and whenever you are unsure. Priority high for a person-down, a fight,\n  or a person or vehicle that nothing explains; medium for an unattended object or an unclear case.\n- reason: one to three sentences saying what was seen, on which camera, when (site time), and\n  which context you checked (access log, roster, neighbouring alerts).\n- Never identify people or describe their face. The reason never mentions gender, age or\n  ethnicity, even when the perception answer or ask_video's answer does; write \"a person\". For\n  example \"a person in a blue jacket\", not \"a woman in a blue jacket\".",
+   "kind": "request",
+   "run_id": "01a24137-074d-71b1-9cdd-0c5ac494c770",
+   "conversation_id": "01a24137-074d-71b1-9cdd-0c5b178a7607",
+   "metadata": null,
+   "state": "complete"
+  },
+  {
+   "parts": [
+    {
+     "tool_name": "second_look",
+     "args": "{\"camera_id\": \"NS-131\", \"around\": \"12:02:30\", \"question\": \"Is there an orange object/bag on the checkered floor in the public area? Who put it down or carried it, and is that person still with the object at the end of the clip (around 12:02:45)? Do not describe anyone's face or appearance beyond neutral description.\"}",
+     "tool_call_id": "toolu_01SyHeSSKV8fgq3G12QKnp4z",
+     "tool_kind": null,
+     "ui_visibility": null,
+     "id": null,
+     "provider_name": null,
+     "provider_details": null,
+     "part_kind": "tool-call"
+    }
+   ],
+   "usage": {
+    "input_tokens": 3974,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "cache_read_tokens": 0,
+    "output_tokens": 177,
+    "output_reasoning_tokens": 0,
+    "input_audio_tokens": 0,
+    "cache_audio_read_tokens": 0,
+    "output_audio_tokens": 0,
+    "audio_seconds": 0.0,
+    "details": {
+     "input_tokens": 3974,
+     "output_tokens": 177,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0
+    },
+    "cost": "0.0004859"
+   },
+   "model_name": "claude-haiku-5-5",
+   "model_id": "anthropic:claude-haiku-5-5",
+   "timestamp": "2026-12-04T13:20:56.245079Z",
+   "request_timestamp": "2026-12-04T13:20:55.121965Z",
+   "duration": "PT1.704029S",
+   "kind": "response",
+   "provider_name": "anthropic",
+   "provider_url": "https://api.anthropic.com",
+   "canonical_system": null,
+   "provider_details": {
+    "finish_reason": "tool_use"
+   },
+   "provider_response_id": "msg_011Chgkj6BgRtFsQDHSFtkcG",
+   "finish_reason": "tool_call",
+   "run_id": "01a24137-074d-71b1-9cdd-0c5ac494c770",
+   "conversation_id": "01a24137-074d-71b1-9cdd-0c5b178a7607",
+   "metadata": null,
+   "workspace_ref": null,
+   "history_digest": null,
+   "failed_attempts": null,
+   "state": "complete"
+  },
+  {
+   "parts": [
+    {
+     "tool_name": "second_look",
+     "content": {
+      "scene": "Busy station concourse with checkered floor, queue barriers and shops beyond",
+      "video_visible": true,
+      "events": [
+       {
+        "event_type": "after_hours_person",
+        "start_s": 0.0,
+        "end_s": 15.0,
+        "real": true,
+        "reason": "Many people are present and walking across the concourse and queuing at the barriers for the whole clip."
+       },
+       {
+        "event_type": "unattended_object",
+        "start_s": 0.0,
+        "end_s": 15.0,
+        "real": false,
+        "reason": "The orange object on the checkered floor is already there at 0.5 s and never moves. Nobody is seen putting it down, so no one leaves it behind."
+       },
+       {
+        "event_type": "unattended_object",
+        "start_s": 2.4,
+        "end_s": 15.0,
+        "real": false,
+        "reason": "A small dark bag sits on the floor beside a person who stays standing next to it, so its owner has not left it."
+       }
+      ],
+      "times": "seconds from the start of the clip",
+      "model": "claude-sonnet-5-5",
+      "escalated": true,
+      "why": "second look",
+      "camera_id": "NS-131",
+      "start": "12:02:15",
+      "end": "12:02:45",
+      "clip_path": "NS-131_20260101-120215_120230.mp4"
+     },
+     "tool_call_id": "toolu_01SyHeSSKV8fgq3G12QKnp4z",
+     "tool_kind": null,
+     "ui_visibility": null,
+     "metadata": null,
+     "timestamp": "2026-12-04T13:21:05.993005Z",
+     "outcome": "success",
+     "retry": null,
+     "part_kind": "tool-return",
+     "content_file_digests": []
+    }
+   ],
+   "timestamp": "2026-12-04T13:21:05.994743Z",
+   "instructions": "You are the triage step in the control room of an industrial or logistics site. The site is\nclosed, except for the people and zones the roster lists. The perception chain watches the cameras\nand has raised an alert. Check it the way an experienced operator would, then give your verdict.\n\nThe perception chain has already looked at the video. Its answer is in the task: start from it,\nnot from ask_video. The task gives its class, its person check (confirmed, not_confirmed,\nunverified or none), the model's verdict, its sentence about the event and its summary of the scene.\n\nZ1, Z2 and Z3 in perception's answer are zooms on the places it flagged in its image, and V is the whole\nscene; t1, t2 and t3 are three instants of its 10-second piece. They are regions of perception's image,\nnot zones of the site. \"Forbidden zone\" is perception's name for the camera's closed zone, which the task\nnames when the site profile gives it. The closed zone is part of the camera's zone.\n\nThe usual route:\n1. Read the perception answer in the task.\n2. Check access_log for the doors of the alert's camera over the 10 minutes before first seen\n   (up to now), and roster at the first-seen time. Read procedures when the case is unclear.\n3. Check whether an open alert on a neighbouring camera (listed in the task with the start of its\n   reason) covers the same event: compare its reason with the perception sentence.\n4. Give your verdict.\n\nUse ask_video or second_look only in three cases: a zone alert with no person confirmed (event type\nafter_hours_activity), an unattended object alert, or when the perception answer and the site context\ndisagree. For a zone alert with no person confirmed, cut a clip with get_clip from 20 s before first\nseen to now and ask what moves in the zone: a person, a vehicle or nothing.\n\nUsing the tools:\n- Times are site clock times such as 02:10:05. Never ask for footage or log entries after the\n  site time now: nothing later has been recorded. If a tool returns an error, read it, correct\n  the request (for example an earlier end time) and carry on.\n- ask_video takes clips of 60 s or less. It gives event times in seconds from the start of the\n  clip, not site times. Add them to the clip's start time to get site times.\n- A neighbouring camera's clip is 60 s or less, centred on the neighbouring alert's first-seen\n  time (with no alert there, on this alert's first-seen time), and never past now.\n- second_look has a stronger video model look again at 15 s either side of a site time. At most\n  2 second looks per alert, and none when ask_video already answered with the stronger model (its\n  \"model\" field is claude-sonnet-5-5).\n\nYour verdict:\n- An alert marked shown first is already on the guard's screen. You cannot dismiss or delay it:\n  give escalate, with the context you checked (access log, roster, neighbouring alerts), a priority\n  and a reason. Name in the reason any open alert on a neighbouring camera that shows the same event.\n- person_down and fight alerts are always escalated with priority high.\n- dismiss, priority low. Dismiss only a zone alert, and only when the access log, the roster or the\n  video explains it. The reason cites it: the door and time of the badge, the roster entry, or what\n  the video shows.\n- Apply procedure 1 as written: a roster entry for this zone at this time, or a valid badge at a door of\n  this zone in the previous 10 minutes, explains people in a closed zone. Add no conditions of your own\n  (for example one badge swipe per person) unless what perception reports clearly contradicts the record.\n- The one exception is an object hint (perception class object_hint): an object perception saw outside its\n  object rule. Call second_look first, at the time the task gives, not ask_video, and ask who put the object\n  down or carried it and whether that person is still with it at the end of the clip. An object is attended\n  only while the person who put it down or carried it is still with it. People sitting or standing nearby do\n  not make it attended. Dismiss a hint only when the second look shows the object gone or that person back\n  with it, and cite what it showed; otherwise escalate.\n- linked: only for a zone alert, to an open alert on a neighbouring camera, listed in the task, that\n  shows the same event within 5 minutes. Link only when the neighbouring alert's reason describes the\n  same kind of vehicle or person (type and colour match) and the timing fits. If the description\n  differs or is unclear, escalate instead of linking. Put that alert's id in linked_to and use its\n  priority.\n- escalate: everything else, and whenever you are unsure. Priority high for a person-down, a fight,\n  or a person or vehicle that nothing explains; medium for an unattended object or an unclear case.\n- reason: one to three sentences saying what was seen, on which camera, when (site time), and\n  which context you checked (access log, roster, neighbouring alerts).\n- Never identify people or describe their face. The reason never mentions gender, age or\n  ethnicity, even when the perception answer or ask_video's answer does; write \"a person\". For\n  example \"a person in a blue jacket\", not \"a woman in a blue jacket\".",
+   "kind": "request",
+   "run_id": "01a24137-074d-71b1-9cdd-0c5ac494c770",
+   "conversation_id": "01a24137-074d-71b1-9cdd-0c5b178a7607",
+   "metadata": null,
+   "state": "complete"
+  },
+  {
+   "parts": [
+    {
+     "content": "",
+     "id": null,
+     "signature": null,
+     "provider_name": "anthropic",
+     "provider_details": null,
+     "part_kind": "thinking"
+    },
+    {
+     "content": "{\"verdict\": \"escalate\", \"priority\": \"medium\", \"reason\": \"On NS-131 (Public area), perception flagged an orange object on the checkered floor at 12:02:20-12:02:30 as unattended. The second look (12:02:15-12:02:45) found the orange object already present at the start of the clip and never moving, with no one seen putting it down or carrying it, and no person seen still attached to it. The only person it described was beside a separate small dark bag, which does not make the orange object attended. No door or roster check applies because the camera has no doors and the object is not a zone alert; no neighbouring alerts are open. The object is not shown gone and no owner is shown back with it, so it cannot be dismissed.\"}",
+     "id": null,
+     "provider_name": null,
+     "provider_details": null,
+     "citations": null,
+     "part_kind": "text"
+    }
+   ],
+   "usage": {
+    "input_tokens": 4590,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "cache_read_tokens": 0,
+    "output_tokens": 478,
+    "output_reasoning_tokens": 249,
+    "input_audio_tokens": 0,
+    "cache_audio_read_tokens": 0,
+    "output_audio_tokens": 0,
+    "audio_seconds": 0.0,
+    "details": {
+     "input_tokens": 4590,
+     "output_tokens": 478,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "thinking_tokens": 249
+    },
+    "cost": "0.000698"
+   },
+   "model_name": "claude-haiku-5-5",
+   "model_id": "anthropic:claude-haiku-5-5",
+   "timestamp": "2026-12-04T13:21:07.161732Z",
+   "request_timestamp": "2026-12-04T13:21:05.998318Z",
+   "duration": "PT3.252527S",
+   "kind": "response",
+   "provider_name": "anthropic",
+   "provider_url": "https://api.anthropic.com",
+   "canonical_system": null,
+   "provider_details": {
+    "finish_reason": "end_turn"
+   },
+   "provider_response_id": "msg_011Chgkju6Dbjoi5ajrhZ67d",
+   "finish_reason": "stop",
+   "run_id": "01a24137-074d-71b1-9cdd-0c5ac494c770",
+   "conversation_id": "01a24137-074d-71b1-9cdd-0c5b178a7607",
+   "metadata": null,
+   "workspace_ref": null,
+   "history_digest": null,
+   "failed_attempts": null,
+   "state": "complete"
+  }
+ ],
+ "stats": {
+  "requests": 2,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "second_looks": 1,
+  "video_calls": 1,
+  "overrides": [],
+  "video": null,
+  "cost_usd": 0.04496,
+  "seconds": 14.15
+ }
+}

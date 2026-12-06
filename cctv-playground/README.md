@@ -4,6 +4,10 @@ Test bench for the agent layer of *Security, Augmented*: an agent checks each CC
 
 Member 4 (agent layer). Earlier name: fake-cctv. How the replay kit works: [docs/kit.md](docs/kit.md).
 
+**Start here:** the guard screen is the part to open first. It runs on a fresh clone and needs no key and no videos. See [The guard screen](#the-guard-screen-5-dec-2026) and its walk-through, [Try it in five minutes](#try-it-in-five-minutes).
+
+![The guard screen: the inbox with one alert open](docs/screenshots/guard-screen-inbox.png)
+
 ## With the real perception chain (4 Dec 2026)
 
 Since 4 December the alerts come from Member 2's perception chain (branch `perception-prototype`, frozen tag `v1-gel`), not from the stand-in detector. The two parts share files only: the chain writes its alerts to a folder and this layer reads them, so neither imports the other's code. The agent layer is frozen at tag `agent-v1`. Design: [docs/design/2026-12-04-perception-join-design.md](docs/design/2026-12-04-perception-join-design.md).
@@ -178,9 +182,156 @@ Limits:
 - A broad opening-hours rule explains real intrusions during those hours. That is what opening hours mean. The alert is kept, marked as explained, and a person can reopen it.
 - A rule with a video question is credited when the agent dismisses after a video check. The code cannot read whether the video answered yes: that rests on the agent.
 - Rules are not applied to later movement on a card that is already open.
-- There is no screen for rules yet. Today's screen lists an explained alert with the alerts closed by the agent, with the rule in its reason.
+- The screen for rules is the Site rules view of the guard screen (next section). The earlier screen (`app.py`) lists an explained alert with the alerts closed by the agent, with the rule in its reason.
 - The tester replays the alerts the recorded run triaged. It does not replay linking, so it cannot show a card that a rule would open or close.
 - The assistant and the form rewrite the rule file when they save. Comment lines at the top are kept; comments further down are lost.
+
+## The guard screen (5 Dec 2026)
+
+A screen for a control-room guard, running on this machine only. It replays one recorded agent run on a clock: the inbox, the alert panel, the shift log. A person acknowledges and closes alerts, and writes, tests and switches on site rules. Design and plan: [screen/design/guard-screen-build-brief.md](screen/design/guard-screen-build-brief.md), [docs/plans/2026-12-05-guard-screen-plan.md](docs/plans/2026-12-05-guard-screen-plan.md).
+
+- All of it is in `screen/`: a small Python server (`screen/server/`), a React front end (`screen/web/`), its tests (`screen/tests/`, `screen/web/tests/`).
+- The guard views call no model. The server answers on `127.0.0.1` only and never sends the key or a file path to the browser.
+- The recorded run is never changed. A session works on a copy under `runs/screen/`, and rule changes go to `runs/screen/rules.working.yaml`. `site_rules.real.yaml` is never written.
+- A fresh clone has no `runs/` and no videos. The screen then shows the sample under `screen/sample/` (the text files of both runs, no images), with labelled placeholders for the camera images.
+- Runs and footage sources are set in `screen/settings.yaml`. A source with `used: false` leaves its cameras and their alerts out; `show_images: false` hides its images only.
+
+```
+# first start on a fresh clone, from cctv-playground/: needs Python 3.13 or later (the team uses 3.14) and Node 20 or later
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt -r requirements-agent.txt -r requirements-screen.txt
+cd screen/web && npm install && npm run build && cd ../..
+python -m screen.server                            # prints: Guard screen: http://127.0.0.1:8787 (or the next free port)
+python -m screen.server --no-model                 # the same, with both paid buttons switched off
+
+# a normal start
+python -m screen.server
+
+# after a change to the front end
+cd screen/web && npm run build && cd ../..
+```
+
+The never-seen run's videos are `.avi` files outside this folder, so the screen cannot play them as they are. One command converts them to mp4 inside `never_seen/videos/` (git-ignored) and writes an index there that the screen uses instead. It needs ffmpeg (`brew install ffmpeg`), asks before it overwrites anything, and prints what it wrote. The four MEVA videos are scaled down to 960 px wide.
+
+```
+# the never-seen videos, playable on the screen: free, takes a few minutes
+.venv/bin/python screen/tools/convert_videos.py
+```
+
+Useful addresses: `http://127.0.0.1:8787/?t=13:59:55&open=A-009` opens the inbox at that replay time with a card open; `&theme=dark` and `&bar=open` choose the dark theme and the camera lanes; `?run=20261204-141838` opens the never-seen run.
+
+### The real videos and the keys
+
+The repository holds no videos, no recorded runs and no keys. A fresh clone shows the sample with placeholders, which is enough for the walk-through below. For more:
+
+- **Real camera pictures** need the site videos (`site_real/cams/`), the recorded runs (`runs/triage/`) and, for the never-seen run, its videos and the convert command above. They are shared privately inside the team, because of the datasets' terms.
+- **The two paid buttons** need `ANTHROPIC_API_KEY` in `.env` (copy `.env.example`). A new perception run needs `GOOGLE_API_KEY` as well.
+- **Team members: if you need the real videos or a key, ask Joshua (agent layer) or Chris (perception).**
+- Anyone else can get the footage from its source: MEVA (mevadata.org, CC BY 4.0), CAUCAFall (Mendeley Data, doi:10.17632/7w7fccy7ky, CC BY 4.0) and ABODA (github.com/kevinlin311tw/ABODA, no licence file, research use).
+- Never commit `.env`, a video or a camera frame, and never paste a key into a chat.
+
+### Try it in five minutes
+
+This works on a fresh clone. Without the videos and the recorded runs on the machine, the screen plays the sample and shows labelled placeholders where the camera images go, as in the pictures below. Every number below was checked on that sample on 6 December.
+
+**1. Start.** Run `python -m screen.server` and open `http://127.0.0.1:8787`.
+
+- The screen asks "Who is on shift?". Type any name and press "Start the shift".
+- You see an empty inbox, the clock at 13:50:00 and the label "Replay, not live".
+
+**2. Watch alerts arrive.** Open `http://127.0.0.1:8787/?t=13:59:40` and press Play.
+
+- At 13:59:42 the card A-009 appears: "Unattended object", medium, CAM-05 Waiting area.
+- At 13:59:53 the card A-010 appears: "Person on the floor", high, CAM-04 Staff room. A red band announces it on every view, with a short tone.
+- Press Pause at 13:59:55. The queue reads "Not acknowledged 7: 5 high, 1 medium, 1 explained by records". The older fall, A-008, has waited 3 min 10 s and is marked "Overdue".
+- An address with `?t=` jumps straight to a time. The band then counts every high alert up to that time as new.
+
+![The inbox at 13:59:55 with the card A-009 open](docs/screenshots/guard-screen-inbox.png)
+
+**3. Handle one alert.** Open A-009.
+
+- Press "Acknowledge". The strip moves to "Acknowledged, not closed". The alert is not closed.
+- Press "Close with a reason", keep "A real incident", choose a reason, type a note and press "Close this alert".
+- The panel shows "Closed by NAME at TIME" with the reason, then the report. The report holds the facts from the run files and your note under "Guard's note". No model wrote any of it.
+- "Shift log" now lists the acknowledge and the close with your name.
+- The pictures on the card: with the videos on the machine, the clip waits at the alert's moment and shows a picture before you press Play. This card has a clip and no still, so the first picture is taken from the clip, with the line "A frame from the clip at 13:58:50." A card with neither shows the camera's own recording at the alert's time.
+- Without a picture, the card says why: the footage source is switched off, "Images" is off, the video file is not on this machine, or the file is outside the project folder or in a format a browser cannot play.
+
+![After a close: the line, the next alert and the report](docs/screenshots/guard-screen-closed.png)
+
+**4. Open an explained alert.** Open A-001 at the bottom of the queue.
+
+- It is marked "Explained by records", by rule R-001: the roster lists a booking for the Hall.
+- It stays in the queue until a person answers it: "Confirm and close", or "Not right, treat as an alert".
+
+**5. Write a rule and see what it changes.** Open A-003, a high alert in the car park, and press "Suggest a rule from this alert".
+
+- Step 1 has the form filled in: the Car park, both closed-zone kinds, Sunday 12:00 to 15:00.
+- Step 3 tests the draft on the recorded alerts and warns: "It explains 2 alerts that the recorded run sent to the guard: A-003, A-007." Alerts sent to the guard go from 8 to 6, and explained alerts from 3 to 5.
+- Step 4 asks for a tick, because the test warned. Press "Switch on R-004", then "Reset session and replay", and confirm.
+- The replay starts again and waits, paused, at 13:51:32 in the inbox, with A-003 marked "Explained by records, by rule R-004".
+- Open `http://127.0.0.1:8787/?t=13:59:55`. The queue now reads "3 high, 1 medium, 3 explained by records". No alert has disappeared: there are 7 cards, as before.
+- The oldest row of the shift log lists the active rules, R-004 among them.
+- To undo it: "Reset to starter rules" in Site rules, then "Reset session" in the replay bar.
+
+![Step 3 of New rule: the test and its warning](docs/screenshots/guard-screen-rule-test.png)
+
+![The inbox with rule R-004 on: the two car-park alerts are explained, not hidden](docs/screenshots/guard-screen-after-rule.png)
+
+![The shift log](docs/screenshots/guard-screen-shift-log.png)
+
+**6. Look back.** Click an earlier mark on the timeline at the bottom.
+
+- A band says "Looking back at" that time, and the screen shows what it showed then.
+- Acknowledge, Close and rule changes are off, and nothing is logged. "Return to the front" brings you back.
+
+**7. Watch the cameras.** Press "Cameras" in the header, or open `http://127.0.0.1:8787/?t=13:59:55#/cameras`.
+
+- One tile per camera, each with its id, area, the replay time and the credit of its footage. All seven fit the window without scrolling.
+- A camera with an open alert shows its mark and word, for example CAM-05: "Medium, Unattended object, A-009". Click the tile, or Tab to it and press Enter, and the card opens in the Inbox.
+- On a fresh clone each tile says "No image. The video file of this camera is not on this machine." With the videos on the machine, the tiles play muted and follow Play, Pause, the speeds, Next alert, the timeline and looking back, within half a second of the clock.
+- "Images" in the header hides every picture at once.
+
+![The Cameras view. The pictures in this screenshot are generated test patterns, not camera footage.](docs/screenshots/guard-screen-cameras.png)
+
+**8. The end.** At 14:04:00 the replay bar says "End of the recording" and offers "Replay from the start".
+
+**Other things to open**
+
+- `http://127.0.0.1:8787/?t=13:59:55&open=A-008&theme=dark&bar=open`: the dark theme, with one lane per camera in the replay bar.
+- `http://127.0.0.1:8787/?run=20261204-141838&t=12:03:30`: the never-seen run. It has 17 strips (1 high, 15 medium, 1 not confirmed by the agent), and Site rules is off, because that run has no site records.
+
+![The dark theme with the camera lanes open](docs/screenshots/guard-screen-dark.png)
+
+### Paid features, tests and limits
+
+Two things on the screen call a model, each only after a person presses its button, and each says its cost first. Both need `ANTHROPIC_API_KEY` in `.env`:
+
+- **The report draft** in the close form ("Draft the report"), about 1 cent. Without it the report goes out with its facts alone.
+- **The assistant's conversation** in Site rules, New rule ("Ask the assistant"), about half a cent for a conversation. The form next to it does the same with no model.
+
+`python -m screen.server --no-model` refuses both before a key is loaded. The browser tests always start their server this way.
+
+A paid call is logged by the existing cost log, `runs/usage.jsonl`, like every other model call of this repository. It is the one file the screen's server writes outside `runs/screen/`.
+
+```
+# tests
+pytest tests -q                                    # the 726 existing tests
+pytest screen/tests -q                             # 380 tests of the screen's server: no model, no video, the sample only
+cd screen/web
+npm test                                           # Vitest, 237 tests: the state function and the other pure parts
+PLAYWRIGHT_BROWSERS_PATH=0 npx playwright install chromium    # once
+npm run test:browser                               # Playwright: flows, accessibility, contrast, no overlap and no empty scroll at 6 window sizes, nothing from the web
+npm run test:overlap:full                          # the full no-overlap run: 18 widths at 2 heights and 4 laptop sizes, 2 themes, every screen and state
+```
+
+Limits:
+
+- It replays a recorded run. There are no live alerts, no login and no new agent run.
+- It is a local demo. The server answers only on this machine and only to its own page, and it has had no security review. Do not open its port to a network.
+- A rule with a question for the video changes nothing on the replay: its effect needs a new agent run (`evaluate.py --triage agent --site-rules ...`, paid, about $0.05).
+- Site rules are off for a run without site records (the never-seen run).
+- The run read from the sample never shows footage, even when the files are on the machine.
 
 ## Earlier setup, with the stand-in detector (22 Nov 2026)
 
@@ -287,7 +438,7 @@ Python 3.14 or later and ffmpeg. The clips aren't in the repo (too large); their
 
 ```
 pip install -r requirements.txt -r requirements-agent.txt
-pytest -q                                          # 723 tests, no API key needed
+pytest tests -q                                    # 726 tests, no API key needed
 python scripts/make_real_site.py                   # needs the clips under clips/
 python scripts/build_site.py site.real.yaml --out site_real
 python evaluate.py --triage agent --index site_real/index.json   # paid, about $0.20; ANTHROPIC_API_KEY in .env

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New rule 2: draft</title>
+<!-- Reference artboard. Fonts load from the web here; the built screen bundles them. -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../guard-screen.css">
+</head>
+<body>
+
+<div class="gs light">
+<header class="frame head1">
+<div><strong style="display: block; font-size: 16px">Demo site (real clips)</strong><span class="fsub">Sunday 11 March 2018, closed all day</span></div>
+<nav aria-label="Views" style="display: flex; flex-wrap: wrap; gap: 6px">
+<a class="fbtn" href="#">Inbox<span class="cnt num">6<span class="sr"> not acknowledged</span></span></a>
+<a class="fbtn" href="#">Shift log</a>
+<a class="fbtn" href="#" aria-current="page">Site rules</a>
+</nav>
+<div class="right">
+<span class="live">Replay, not live</span>
+<button class="fbtn" aria-haspopup="menu" aria-expanded="false" aria-label="Recorded run 20261204-121359-r1. Choose another run"><span class="fsub">Run</span><span class="num">20261204-121359-r1</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<span class="sc num clock" aria-label="Replay time 14:00:40">14:00:40</span>
+<button class="fbtn" aria-label="On shift: name placeholder. Change the name"><span class="fsub">On shift</span>[name]</button>
+<button class="fbtn on" role="switch" aria-checked="true"><span class="fsub">Images</span>On</button>
+<button class="fbtn on" role="switch" aria-checked="true"><span class="fsub">Sound</span>On</button>
+<div role="group" aria-label="Colours" class="seg"><button class="fbtn on" aria-pressed="true">Light</button><button class="fbtn" aria-pressed="false">Dark</button></div>
+</div>
+</header>
+
+<main class="stage col">
+<div class="vhead"><div><h1>New rule: read the draft</h1></div>
+<nav class="tabs" aria-label="Site rules"><a class="tab" href="#">Rules</a><a class="tab" href="#" aria-current="page">New rule</a><a class="tab" href="#">Wishes <span class="num">0</span></a></nav></div>
+<ol class="stepper" aria-label="New rule, four steps"><li><span class="n done"><svg width="12" height="12" viewBox="0 0 12 12" role="img" aria-label="Done"><path d="M2 6.5l2.6 2.6L10 3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span>Describe<span class="sr">, done</span></span></li><li aria-current="step"><span class="n">2</span>Draft</li><li><span class="n">3</span>Test</li><li><span class="n">4</span>Switch on</li></ol>
+<div class="split"><div class="wide">
+<section class="card draft" aria-labelledby="d2"><div class="rhead"><span class="rid num">R-004</span><h2 id="d2">Car park: open on Sunday afternoon</h2><span class="status draft">Draft</span></div>
+<dl class="kv">
+<dt>What it does</dt><dd>Explains the alert: it is marked as explained by this rule, with the records cited, and the agent is not called. A person can still reopen it. <a href="#" style="white-space: nowrap">Edit<span class="sr"> what it does</span></a></dd>
+<dt>Alerts</dt><dd>Person in a closed zone and movement in a closed zone. <a href="#" style="white-space: nowrap">Edit<span class="sr"> alerts</span></a></dd>
+<dt>Where</dt><dd>Area Car park. <a href="#" style="white-space: nowrap">Edit<span class="sr"> where</span></a></dd>
+<dt>Only when</dt><dd>On Sunday, from 13:00 to 15:00. <a href="#" style="white-space: nowrap">Edit<span class="sr"> only when</span></a></dd>
+<dt>Words on the card</dt><dd><label class="sr" for="w2">Words on the card</label><input id="w2" class="inp" value="The car park is open on Sunday from 13:00 to 15:00."></dd>
+</dl>
+<div class="note2" style="margin-top: 12px"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg><p><strong>Checked: this rule is allowed.</strong> It explains closed-zone alerts only.</p></div>
+<div class="btns" style="margin-top: 12px"><button class="btn main auto">Test on the recorded alerts</button><button class="btn auto">Back</button><button class="btn auto">Keep as a draft and leave</button></div>
+</section>
+</div><div class="side">
+<section class="card" aria-labelledby="nx2"><h2 id="nx2">What comes next</h2>
+<ul class="ul"><li><strong>Test.</strong> Code runs the rule on the 11 recorded alerts of run 20261204-121359-r1. No model call.</li>
+<li><strong>Switch on.</strong> Writes the working copy of the rule file, with your name in the shift log.</li></ul></section>
+<div class="limit"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="14" height="9" rx="1"/><path d="M7 10V7a4 4 0 018 0v3"/></svg><div><h3>What no rule can do</h3>
+<p>A fall, a fight and an unattended object can never be explained by a rule. No rule can hide one or lower its priority.</p>
+<p style="margin-top: 4px">No rule can close or hide any alert. A rule marks an alert as explained, and a person closes it.</p></div></div>
+</div></div>
+</main>
+<footer class="frame foot folded" aria-label="Replay controls and run timeline">
+<div class="ctl">
+<button class="fbtn solid" aria-label="Pause the replay"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1h3.5v12H1zM7.5 1H11v12H7.5z" fill="currentColor"/></svg>Pause</button>
+<button class="fbtn on" aria-label="Replay speed, 1 times. Change the speed">1&times;</button>
+<button class="fbtn" aria-label="Go to the next alert">Next alert</button>
+</div>
+<div class="mid">
+<p class="sr">Run timeline, 13:50 to 14:04, folded to one line. 7 cards so far, one still ahead. The replay is at 14:00:40.</p>
+<div aria-hidden="true" class="tape"><span class="base"></span><span class="done" style="width: 76.2%"></span><span class="mk" style="left: 1.3%; top: 4px"><svg width="15" height="15" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.6" fill="#14181B" stroke="#F3F5F6" stroke-width="2"/></svg></span><span class="mk" style="left: 11.9%; top: 4px"><svg width="15" height="15" viewBox="0 0 12 12"><path d="M6 1l5.2 9.6H.8z" fill="#E5484D" stroke="#FFB3A7" stroke-width=".9"/></svg></span><span class="mk" style="left: 13.1%; top: 4px"><svg width="15" height="15" viewBox="0 0 12 12"><path d="M6 1l5.2 9.6H.8z" fill="#E5484D" stroke="#FFB3A7" stroke-width=".9"/></svg></span><span class="mk" style="left: 34.5%; top: 4px"><svg width="15" height="15" viewBox="0 0 12 12"><path d="M6 1l5.2 9.6H.8z" fill="#E5484D" stroke="#FFB3A7" stroke-width=".9"/></svg></span><span class="mk" style="left: 48.2%; top: 4px"><svg width="15" height="15" viewBox="0 0 12 12"><path d="M6 1l5.2 9.6H.8z" fill="#E5484D" stroke="#FFB3A7" stroke-width=".9"/></svg></span><span class="mk" style="left: 69.3%; top: 2px"><svg width="19" height="19" viewBox="0 0 12 12"><path d="M6 .8L11.2 6 6 11.2.8 6z" fill="#F2B01E" stroke="#14181B" stroke-width="1"/></svg></span><span class="mk" style="left: 70.6%; top: 4px"><svg width="15" height="15" viewBox="0 0 12 12"><path d="M6 1l5.2 9.6H.8z" fill="#E5484D" stroke="#FFB3A7" stroke-width=".9"/></svg></span><span class="mk" style="left: 90.1%; top: 4px"><svg width="15" height="15" viewBox="0 0 12 12"><path d="M6 1.6l4.6 8.4H1.4z" fill="none" stroke="#C9D0D6" stroke-width="1.3" stroke-dasharray="2 1.4"/></svg></span><span class="now" style="left: 76.2%; top: 0; bottom: 18px"></span><span class="axis" style="top: 26px"><span style="left: 0">13:50</span><span style="left: 14.29%; transform: translateX(-50%)">13:52</span><span style="left: 28.57%; transform: translateX(-50%)">13:54</span><span style="left: 42.86%; transform: translateX(-50%)">13:56</span><span style="left: 57.14%; transform: translateX(-50%)">13:58</span><span style="left: 71.43%; transform: translateX(-50%)">14:00</span><span style="left: 85.71%; transform: translateX(-50%)">14:02</span><span style="right: 0">14:04</span></span></div>
+</div>
+<div class="ctl">
+
+<button class="fbtn" aria-expanded="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>Show cameras</button>
+<button class="fbtn" aria-label="Reset session: clear the session log and start this recording again">Reset session</button>
+</div>
+</footer>
+</div>
+</body>
+</html>

@@ -15,6 +15,7 @@ import pytest
 import yaml
 from pydantic_ai import ModelResponse, TextPart, ToolCallPart, ToolReturnPart, models
 from pydantic_ai.models.function import AgentInfo, FunctionModel
+from pydantic_ai.usage import RequestUsage
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -263,6 +264,71 @@ def test_conversation_is_saved_and_its_cost_logged(tmp_path):
     assert [(r["tag"], r["provider"], r["model"]) for r in rows] == [("rules_assistant", "anthropic", "claude-haiku-5-5")]
     assert rows[0]["requests"] == 2 and saved["cost_usd"] == rows[0]["cost_usd"]
     assert "The conversation is saved in" in desk.screen
+
+
+def priced(*steps):
+    """Like `scripted`, but every answer carries a token count of its own: a step is (tool name, args, input tokens,
+    output tokens). The tokens are read back from the model's answers, so the test does not guess them."""
+    def fn(messages, info: AgentInfo) -> ModelResponse:
+        i = sum(1 for m in messages if isinstance(m, ModelResponse))
+        name, args, tokens_in, tokens_out = steps[min(i, len(steps) - 1)]
+        part = TextPart(args) if name == "TEXT" else ToolCallPart(name, args)
+        return ModelResponse(parts=[part], usage=RequestUsage(input_tokens=tokens_in, output_tokens=tokens_out))
+    return FunctionModel(fn)
+
+
+def logged_rows() -> list[dict]:
+    return [json.loads(line) for line in usage.USAGE_LOG.read_text().splitlines()]
+
+
+def test_a_later_turn_counts_only_its_own_answers(tmp_path):
+    desk = Desk(tmp_path)
+    model = priced(("TEXT", "First answer.", 1000, 100), ("TEXT", "Second answer.", 3000, 300))
+    with desk.session.agent.override(model=model):
+        desk.session.turn("People are in the hall.")
+        assert (desk.session.requests, len(logged_rows())) == (1, 1)
+        desk.session.turn("Is that all?")
+    first, second = logged_rows()
+    assert desk.session.requests == 2                                  # not 3: turn 1's answer is not counted again
+    assert (first["requests"], first["input_tokens"], first["output_tokens"]) == (1, 1000, 100)
+    assert (second["requests"], second["input_tokens"], second["output_tokens"]) == (1, 3000, 300)
+    assert second["cost_usd"] == usage.cost_usd("claude-haiku-5-5", 3000, 300)
+    assert desk.session.cost_usd == round(first["cost_usd"] + second["cost_usd"], 6)
+
+
+def test_a_later_turn_with_a_tool_call_counts_its_two_answers(tmp_path):
+    desk = Desk(tmp_path)
+    model = priced(("TEXT", "First answer.", 1000, 100), ("current_rules", {}, 2000, 50),
+                   ("TEXT", "Second answer.", 2500, 200))
+    with desk.session.agent.override(model=model):
+        desk.session.turn("People are in the hall.")
+        desk.session.turn("What rules are there?")
+    first, second = logged_rows()
+    assert (second["requests"], second["input_tokens"], second["output_tokens"]) == (2, 2000 + 2500, 50 + 200)
+    assert desk.session.requests == 3
+    assert desk.session.cost_usd == round(first["cost_usd"] + second["cost_usd"], 6)
+
+
+def test_a_failed_later_turn_still_counts_the_answers_it_made(tmp_path):
+    desk = Desk(tmp_path)
+    calls = []
+
+    def fn(messages, info: AgentInfo) -> ModelResponse:
+        calls.append(1)
+        if len(calls) == 1:
+            return ModelResponse(parts=[TextPart("First answer.")], usage=RequestUsage(input_tokens=1000, output_tokens=100))
+        if len(calls) == 2:
+            return ModelResponse(parts=[ToolCallPart("current_rules", {})],
+                                 usage=RequestUsage(input_tokens=2000, output_tokens=50))
+        raise RuntimeError("the model is down")
+
+    with desk.session.agent.override(model=FunctionModel(fn)):
+        desk.session.turn("People are in the hall.")
+        reply = desk.session.turn("What rules are there?")
+    assert reply.startswith("The assistant could not answer (RuntimeError")
+    second = logged_rows()[1]
+    assert (second["requests"], second["input_tokens"], second["output_tokens"]) == (1, 2000, 50)
+    assert desk.session.requests == 2
 
 
 def test_a_model_failure_saves_nothing_and_ends_the_turn(tmp_path):

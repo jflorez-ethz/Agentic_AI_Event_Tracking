@@ -1,0 +1,2033 @@
+{
+ "run": {
+  "id": "20261204-141838",
+  "name": "Never-seen footage",
+  "line": "No site records: site rules are off for this run",
+  "start": "2026-01-01T12:00:00",
+  "duration_s": 600,
+  "site_records": false,
+  "rules_on": false
+ },
+ "targets_s": {
+  "person_down": 60,
+  "fight": 30,
+  "unattended_object": 60
+ },
+ "nearby_window_s": 600,
+ "cameras": [
+  {
+   "id": "NS-121",
+   "area": "Public area",
+   "doors": [],
+   "neighbors": [],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+  },
+  {
+   "id": "NS-122",
+   "area": "Public area",
+   "doors": [],
+   "neighbors": [],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+  },
+  {
+   "id": "NS-123",
+   "area": "Public area",
+   "doors": [],
+   "neighbors": [],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+  },
+  {
+   "id": "NS-124",
+   "area": "Public area",
+   "doors": [],
+   "neighbors": [],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+  },
+  {
+   "id": "NS-125",
+   "area": "Public area",
+   "doors": [],
+   "neighbors": [],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+  },
+  {
+   "id": "NS-126",
+   "area": "Public area",
+   "doors": [],
+   "neighbors": [],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+  },
+  {
+   "id": "NS-127",
+   "area": "Public area",
+   "doors": [],
+   "neighbors": [],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+  },
+  {
+   "id": "NS-128",
+   "area": "Public area",
+   "doors": [],
+   "neighbors": [],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+  },
+  {
+   "id": "NS-129",
+   "area": "Public area",
+   "doors": [],
+   "neighbors": [],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+  },
+  {
+   "id": "NS-130",
+   "area": "Public area",
+   "doors": [],
+   "neighbors": [],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+  },
+  {
+   "id": "NS-131",
+   "area": "Public area",
+   "doors": [],
+   "neighbors": [],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+  },
+  {
+   "id": "NS-140",
+   "area": "Public area",
+   "doors": [],
+   "neighbors": [],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+  },
+  {
+   "id": "NS-141",
+   "area": "Public area",
+   "doors": [],
+   "neighbors": [],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+  },
+  {
+   "id": "NS-142",
+   "area": "Public area",
+   "doors": [],
+   "neighbors": [],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+  },
+  {
+   "id": "NS-143",
+   "area": "Public area",
+   "doors": [],
+   "neighbors": [],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+  }
+ ],
+ "cards": [
+  {
+   "id": "A-001",
+   "camera": "NS-125",
+   "area": "Public area",
+   "group": "risk",
+   "appears_at": 34,
+   "target_s": 30,
+   "procedure": {
+    "lead": "What to do.",
+    "text": "Send the nearest guard to Public area now. The guard decides whether to call emergency services."
+   },
+   "alerts": [
+    {
+     "id": "A-001",
+     "follow_up": false,
+     "kind": "fight",
+     "title": "Fight",
+     "hint": false,
+     "first_seen": 20,
+     "detected_at": 34,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "In an indoor lobby area, two individuals interact and one appears to strike or push the other.",
+     "saw": "One person pushes or strikes another person standing near them.",
+     "path": "shown",
+     "standing": "high",
+     "resolved_at": 34,
+     "agent": {
+      "s": 3.12,
+      "tools": [],
+      "failed": false,
+      "context_at": 38
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "none",
+       "word": "No roster",
+       "note": "Nothing to check: this run has no site records."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "not_checked",
+       "word": "Not checked",
+       "note": "The agent did not look at the clip again."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": "Shown at once, before any check. The agent added this 3.1 s later. No model can lower or close a fight.",
+     "video": null
+    }
+   ],
+   "attached": [],
+   "updates": [],
+   "media": {
+    "still": {
+     "at": 20,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 20,
+     "to": null,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+   }
+  },
+  {
+   "id": "A-002",
+   "camera": "NS-124",
+   "area": "Public area",
+   "group": "object",
+   "appears_at": 58,
+   "target_s": 60,
+   "procedure": {
+    "lead": "What to do.",
+    "text": "A guard checks the object in Public area in person. It is not moved before it is checked."
+   },
+   "alerts": [
+    {
+     "id": "A-002",
+     "follow_up": false,
+     "kind": "unattended_object",
+     "title": "Unattended object",
+     "hint": true,
+     "first_seen": 10,
+     "detected_at": 50,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "A pedestrian walks past a blue structure on the paved walkway, leaving a black bag unattended.",
+     "saw": "A black bag remains unattended on the ledge near the blue structure after the pedestrian walks away.",
+     "path": "hint",
+     "standing": "medium",
+     "resolved_at": 58,
+     "agent": {
+      "s": 8.31,
+      "tools": [
+       "second_look"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "none",
+       "word": "No roster",
+       "note": "Nothing to check: this run has no site records."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "found",
+       "word": "Object there",
+       "note": "Second look at the clip, 12:00:05 to 12:00:35: a person set a black bag beside the blue box, stood briefly, then walked away without it; the bag is still there at the end."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": {
+      "tool": "second_look",
+      "text": "A person set a black bag beside the blue box, stood briefly, then walked away without it; the bag is still there at the end.",
+      "from": 5,
+      "to": 35
+     }
+    }
+   ],
+   "attached": [],
+   "updates": [],
+   "media": {
+    "still": {
+     "at": 10,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 5,
+     "to": 35,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+   }
+  },
+  {
+   "id": "A-003",
+   "camera": "NS-141",
+   "area": "Public area",
+   "group": "object",
+   "appears_at": 66,
+   "target_s": 60,
+   "procedure": {
+    "lead": "What to do.",
+    "text": "A guard checks the object in Public area in person. It is not moved before it is checked."
+   },
+   "alerts": [
+    {
+     "id": "A-003",
+     "follow_up": false,
+     "kind": "unattended_object",
+     "title": "Unattended object",
+     "hint": true,
+     "first_seen": 10,
+     "detected_at": 50,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "People leave a waiting area room, leaving a black bag unattended on the floor.",
+     "saw": "A black bag is left unattended on the floor after the occupants leave the seating area.",
+     "path": "hint",
+     "standing": "medium",
+     "resolved_at": 66,
+     "agent": {
+      "s": 16.44,
+      "tools": [
+       "second_look"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "none",
+       "word": "No roster",
+       "note": "Nothing to check: this run has no site records."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "found",
+       "word": "Object there",
+       "note": "Second look at the clip, 12:00:05 to 12:00:35: a black bag already on the floor at the right wall when the clip starts; the people near it, including the person in the denim jacket, all leave by 16 s and it stays alone to the end."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": {
+      "tool": "second_look",
+      "text": "A black bag already on the floor at the right wall when the clip starts; the people near it, including the person in the denim jacket, all leave by 16 s and it stays alone to the end.",
+      "from": 5,
+      "to": 35
+     }
+    }
+   ],
+   "attached": [],
+   "updates": [
+    {
+     "at": 52,
+     "sentence": "A black bag is left unattended on a bench/chair near the wall.",
+     "report": true
+    },
+    {
+     "at": 82,
+     "sentence": "A dark bag is left unattended near the seating benches.",
+     "report": true
+    },
+    {
+     "at": 94,
+     "sentence": "A black bag is left unattended on the floor near the benches.",
+     "report": true
+    }
+   ],
+   "media": {
+    "still": {
+     "at": 10,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 5,
+     "to": 35,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+   }
+  },
+  {
+   "id": "A-005",
+   "camera": "NS-129",
+   "area": "Public area",
+   "group": "object",
+   "appears_at": 77,
+   "target_s": 60,
+   "procedure": {
+    "lead": "What to do.",
+    "text": "A guard checks the object in Public area in person. It is not moved before it is checked."
+   },
+   "alerts": [
+    {
+     "id": "A-005",
+     "follow_up": false,
+     "kind": "unattended_object",
+     "title": "Unattended object",
+     "hint": true,
+     "first_seen": 30,
+     "detected_at": 70,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "A person leaves a purple bag unattended on a classroom desk before walking out.",
+     "saw": "A purple bag is left unattended on a desk as the person walks away.",
+     "path": "hint",
+     "standing": "medium",
+     "resolved_at": 77,
+     "agent": {
+      "s": 7.9,
+      "tools": [
+       "second_look"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "none",
+       "word": "No roster",
+       "note": "Nothing to check: this run has no site records."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "found",
+       "word": "Object there",
+       "note": "Second look at the clip, 12:00:25 to 12:00:55: a person set a purple bag on a desk around 6.6 s, walked out of view by 15.9 s, and the bag remained alone until the end."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": {
+      "tool": "second_look",
+      "text": "A person set a purple bag on a desk around 6.6 s, walked out of view by 15.9 s, and the bag remained alone until the end.",
+      "from": 25,
+      "to": 55
+     }
+    }
+   ],
+   "attached": [],
+   "updates": [],
+   "media": {
+    "still": {
+     "at": 30,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 25,
+     "to": 55,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+   }
+  },
+  {
+   "id": "A-004",
+   "camera": "NS-125",
+   "area": "Public area",
+   "group": "object",
+   "appears_at": 81,
+   "target_s": 60,
+   "procedure": {
+    "lead": "What to do.",
+    "text": "A guard checks the object in Public area in person. It is not moved before it is checked."
+   },
+   "alerts": [
+    {
+     "id": "A-004",
+     "follow_up": false,
+     "kind": "unattended_object",
+     "title": "Unattended object",
+     "hint": true,
+     "first_seen": 30,
+     "detected_at": 70,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "Pedestrians walk around a building entrance where a small package or bag has been left unattended on the steps.",
+     "saw": "A small white box or bag is left unattended on the steps.",
+     "path": "hint",
+     "standing": "medium",
+     "resolved_at": 81,
+     "agent": {
+      "s": 11.5,
+      "tools": [
+       "second_look"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "none",
+       "word": "No roster",
+       "note": "Nothing to check: this run has no site records."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "found",
+       "word": "Object there",
+       "note": "Second look at the clip, 12:00:25 to 12:00:55: a person carrying a white box sets it down near the stairs around 13 s, lingers, then walks away at the end while the box stays on the floor."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": {
+      "tool": "second_look",
+      "text": "A person carrying a white box sets it down near the stairs around 13 s, lingers, then walks away at the end while the box stays on the floor.",
+      "from": 25,
+      "to": 55
+     }
+    }
+   ],
+   "attached": [],
+   "updates": [
+    {
+     "at": 73,
+     "sentence": "A bag/box is left unattended on the floor near the steps while people walk away.",
+     "report": true
+    },
+    {
+     "at": 83,
+     "sentence": "A white box or bag is left unattended on the floor while a person leaves the area.",
+     "report": true
+    },
+    {
+     "at": 94,
+     "sentence": "A box is left unattended on the curved steps.",
+     "report": true
+    },
+    {
+     "at": 102,
+     "sentence": "A bag or package is left unattended on the floor near the steps.",
+     "report": true
+    },
+    {
+     "at": 114,
+     "sentence": "A white bag or box remains unattended on the floor after a person exits through the glass door.",
+     "report": true
+    }
+   ],
+   "media": {
+    "still": {
+     "at": 30,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 25,
+     "to": 55,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+   }
+  },
+  {
+   "id": "A-007",
+   "camera": "NS-130",
+   "area": "Public area",
+   "group": "object",
+   "appears_at": 86,
+   "target_s": 60,
+   "procedure": {
+    "lead": "What to do.",
+    "text": "A guard checks the object in Public area in person. It is not moved before it is checked."
+   },
+   "alerts": [
+    {
+     "id": "A-007",
+     "follow_up": false,
+     "kind": "unattended_object",
+     "title": "Unattended object",
+     "hint": true,
+     "first_seen": 40,
+     "detected_at": 80,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "A black bag is left unattended on a desk in an empty classroom.",
+     "saw": "A black bag sits unattended on top of a classroom desk.",
+     "path": "hint",
+     "standing": "medium",
+     "resolved_at": 86,
+     "agent": {
+      "s": 6.7,
+      "tools": [
+       "second_look"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "none",
+       "word": "No roster",
+       "note": "Nothing to check: this run has no site records."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "found",
+       "word": "Object there",
+       "note": "Second look at the clip, 12:00:35 to 12:01:05: a person carried the black bag in and set it on the front desk, then left at about 13 s; the bag remains alone until the end."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": {
+      "tool": "second_look",
+      "text": "A person carried the black bag in and set it on the front desk, then left at about 13 s; the bag remains alone until the end.",
+      "from": 35,
+      "to": 65
+     }
+    }
+   ],
+   "attached": [],
+   "updates": [],
+   "media": {
+    "still": {
+     "at": 40,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 35,
+     "to": 65,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+   }
+  },
+  {
+   "id": "A-006",
+   "camera": "NS-121",
+   "area": "Public area",
+   "group": "object",
+   "appears_at": 88,
+   "target_s": 60,
+   "procedure": {
+    "lead": "What to do.",
+    "text": "A guard checks the object in Public area in person. It is not moved before it is checked."
+   },
+   "alerts": [
+    {
+     "id": "A-006",
+     "follow_up": false,
+     "kind": "unattended_object",
+     "title": "Unattended object",
+     "hint": true,
+     "first_seen": 40,
+     "detected_at": 80,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "A black bag is left unattended on the floor of a hallway while individuals run away.",
+     "saw": "A black bag sits unattended on the floor while a person runs away.",
+     "path": "hint",
+     "standing": "medium",
+     "resolved_at": 88,
+     "agent": {
+      "s": 8.12,
+      "tools": [
+       "second_look"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "none",
+       "word": "No roster",
+       "note": "Nothing to check: this run has no site records."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "found",
+       "word": "Object there",
+       "note": "Second look at the clip, 12:00:35 to 12:01:05: the person in the striped shirt set his backpack down at about 8 s and left with the other person; it remains alone on the floor until the end."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": {
+      "tool": "second_look",
+      "text": "The person in the striped shirt set his backpack down at about 8 s and left with the other person; it remains alone on the floor until the end.",
+      "from": 35,
+      "to": 65
+     }
+    }
+   ],
+   "attached": [],
+   "updates": [],
+   "media": {
+    "still": {
+     "at": 40,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 35,
+     "to": 65,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+   }
+  },
+  {
+   "id": "A-008",
+   "camera": "NS-131",
+   "area": "Public area",
+   "group": "object",
+   "appears_at": 90,
+   "target_s": 60,
+   "procedure": {
+    "lead": "What to do.",
+    "text": "A guard checks the object in Public area in person. It is not moved before it is checked."
+   },
+   "alerts": [
+    {
+     "id": "A-008",
+     "follow_up": false,
+     "kind": "unattended_object",
+     "title": "Unattended object",
+     "hint": true,
+     "first_seen": 40,
+     "detected_at": 80,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "An unattended orange object is observed sitting on the patterned floor in a crowded hall.",
+     "saw": "An orange object is left unattended on the checkerboard floor.",
+     "path": "hint",
+     "standing": "medium",
+     "resolved_at": 90,
+     "agent": {
+      "s": 10.35,
+      "tools": [
+       "second_look"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "none",
+       "word": "No roster",
+       "note": "Nothing to check: this run has no site records."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "found",
+       "word": "Object there",
+       "note": "Second look at the clip, 12:00:35 to 12:01:05: the orange object on the floor is already there in the first frame and never moves. Nobody is seen putting it down or carrying it, so it looks like a fixed bin or cone."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": {
+      "tool": "second_look",
+      "text": "The orange object on the floor is already there in the first frame and never moves. Nobody is seen putting it down or carrying it, so it looks like a fixed bin or cone.",
+      "from": 35,
+      "to": 65
+     }
+    }
+   ],
+   "attached": [],
+   "updates": [],
+   "media": {
+    "still": {
+     "at": 40,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 35,
+     "to": 65,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+   }
+  },
+  {
+   "id": "A-009",
+   "camera": "NS-123",
+   "area": "Public area",
+   "group": "object",
+   "appears_at": 97,
+   "target_s": 60,
+   "procedure": {
+    "lead": "What to do.",
+    "text": "A guard checks the object in Public area in person. It is not moved before it is checked."
+   },
+   "alerts": [
+    {
+     "id": "A-009",
+     "follow_up": false,
+     "kind": "unattended_object",
+     "title": "Unattended object",
+     "hint": true,
+     "first_seen": 50,
+     "detected_at": 90,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "A dark bag is left unattended on the tiled pedestrian walkway while people move past it.",
+     "saw": "A dark bag is left unattended on the pavement while pedestrians walk away.",
+     "path": "hint",
+     "standing": "medium",
+     "resolved_at": 97,
+     "agent": {
+      "s": 7.37,
+      "tools": [
+       "second_look"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "none",
+       "word": "No roster",
+       "note": "Nothing to check: this run has no site records."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "found",
+       "word": "Object there",
+       "note": "Second look at the clip, 12:00:45 to 12:01:15: a person carrying a dark bag set it down around 12 s, stayed briefly, then walked away without it; the bag remains alone at the end."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": {
+      "tool": "second_look",
+      "text": "A person carrying a dark bag set it down around 12 s, stayed briefly, then walked away without it; the bag remains alone at the end.",
+      "from": 45,
+      "to": 75
+     }
+    }
+   ],
+   "attached": [],
+   "updates": [
+    {
+     "at": 91,
+     "sentence": "A dark bag is left unattended on the pavement.",
+     "report": true
+    }
+   ],
+   "media": {
+    "still": {
+     "at": 50,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 45,
+     "to": 75,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+   }
+  },
+  {
+   "id": "A-010",
+   "camera": "NS-127",
+   "area": "Public area",
+   "group": "object",
+   "appears_at": 99,
+   "target_s": 60,
+   "procedure": {
+    "lead": "What to do.",
+    "text": "A guard checks the object in Public area in person. It is not moved before it is checked."
+   },
+   "alerts": [
+    {
+     "id": "A-010",
+     "follow_up": false,
+     "kind": "unattended_object",
+     "title": "Unattended object",
+     "hint": true,
+     "first_seen": 50,
+     "detected_at": 90,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "A person leaves a purple backpack on a desk and walks away, leaving the backpack unattended.",
+     "saw": "A purple backpack is left unattended on a desk while the person walks away.",
+     "path": "hint",
+     "standing": "medium",
+     "resolved_at": 99,
+     "agent": {
+      "s": 9.95,
+      "tools": [
+       "second_look"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "none",
+       "word": "No roster",
+       "note": "Nothing to check: this run has no site records."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "found",
+       "word": "Object there",
+       "note": "Second look at the clip, 12:00:45 to 12:01:15: a person set a purple bag on the left desk around 12 s, then walked out of frame by 23 s; the bag remains alone until the end."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": {
+      "tool": "second_look",
+      "text": "A person set a purple bag on the left desk around 12 s, then walked out of frame by 23 s; the bag remains alone until the end.",
+      "from": 45,
+      "to": 75
+     }
+    }
+   ],
+   "attached": [],
+   "updates": [],
+   "media": {
+    "still": {
+     "at": 50,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 45,
+     "to": 75,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+   }
+  },
+  {
+   "id": "A-012",
+   "camera": "NS-128",
+   "area": "Public area",
+   "group": "object",
+   "appears_at": 108,
+   "target_s": 60,
+   "procedure": {
+    "lead": "What to do.",
+    "text": "A guard checks the object in Public area in person. It is not moved before it is checked."
+   },
+   "alerts": [
+    {
+     "id": "A-012",
+     "follow_up": false,
+     "kind": "unattended_object",
+     "title": "Unattended object",
+     "hint": true,
+     "first_seen": 60,
+     "detected_at": 100,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "An unattended case remains sitting on a desk inside an empty classroom.",
+     "saw": "A bag or instrument case is left unattended on a table in an empty room.",
+     "path": "hint",
+     "standing": "medium",
+     "resolved_at": 108,
+     "agent": {
+      "s": 8.97,
+      "tools": [
+       "second_look"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "none",
+       "word": "No roster",
+       "note": "Nothing to check: this run has no site records."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "found",
+       "word": "Object there",
+       "note": "Second look at the clip, 12:00:55 to 12:01:25: a person carried the instrument case in, set it on the table, then left the frame at about 10 s; the case remains alone until the end."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": {
+      "tool": "second_look",
+      "text": "A person carried the instrument case in, set it on the table, then left the frame at about 10 s; the case remains alone until the end.",
+      "from": 55,
+      "to": 85
+     }
+    }
+   ],
+   "attached": [],
+   "updates": [
+    {
+     "at": 107,
+     "sentence": "An unattended bag or case remains sitting on top of a desk.",
+     "report": true
+    }
+   ],
+   "media": {
+    "still": {
+     "at": 60,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 55,
+     "to": 85,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+   }
+  },
+  {
+   "id": "A-011",
+   "camera": "NS-126",
+   "area": "Public area",
+   "group": "object",
+   "appears_at": 114,
+   "target_s": 60,
+   "procedure": {
+    "lead": "What to do.",
+    "text": "A guard checks the object in Public area in person. It is not moved before it is checked."
+   },
+   "alerts": [
+    {
+     "id": "A-011",
+     "follow_up": false,
+     "kind": "unattended_object",
+     "title": "Unattended object",
+     "hint": true,
+     "first_seen": 60,
+     "detected_at": 100,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "A person leaves a bag unattended on the floor near the entrance doors.",
+     "saw": "A dark bag or backpack is left on the floor unattended near the mat after a person walks away.",
+     "path": "hint",
+     "standing": "not_confirmed",
+     "resolved_at": 114,
+     "agent": {
+      "s": 14.41,
+      "tools": [
+       "second_look"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "none",
+       "word": "No roster",
+       "note": "Nothing to check: this run has no site records."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "nothing",
+       "word": "Object gone",
+       "note": "Second look at the clip, 12:00:55 to 12:01:25: the person puts the dark bag on the floor near the mat and leaves, but a person returns around 25-27 s and picks it up, so nothing is left at the end."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": "By the agent, in 14.4 s. No rule applied.",
+     "video": {
+      "tool": "second_look",
+      "text": "The person puts the dark bag on the floor near the mat and leaves, but a person returns around 25-27 s and picks it up, so nothing is left at the end.",
+      "from": 55,
+      "to": 85
+     }
+    }
+   ],
+   "attached": [],
+   "updates": [],
+   "media": {
+    "still": {
+     "at": 60,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 55,
+     "to": 85,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+   }
+  },
+  {
+   "id": "A-013",
+   "camera": "NS-142",
+   "area": "Public area",
+   "group": "object",
+   "appears_at": 120,
+   "target_s": 60,
+   "procedure": {
+    "lead": "What to do.",
+    "text": "A guard checks the object in Public area in person. It is not moved before it is checked."
+   },
+   "alerts": [
+    {
+     "id": "A-013",
+     "follow_up": false,
+     "kind": "unattended_object",
+     "title": "Unattended object",
+     "hint": true,
+     "first_seen": 70,
+     "detected_at": 110,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "People are standing and looking at their phones in a waiting area while a black bag is left unattended on the floor.",
+     "saw": "A black bag is left unattended on the floor behind standing individuals.",
+     "path": "hint",
+     "standing": "medium",
+     "resolved_at": 120,
+     "agent": {
+      "s": 10.89,
+      "tools": [
+       "second_look"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "none",
+       "word": "No roster",
+       "note": "Nothing to check: this run has no site records."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "found",
+       "word": "Object there",
+       "note": "Second look at the clip, 12:01:05 to 12:01:35: a black bag lies on the floor at the right edge from the start; the long-haired person stands beside it and is never seen putting it down or leaving it."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": {
+      "tool": "second_look",
+      "text": "A black bag lies on the floor at the right edge from the start; the long-haired person stands beside it and is never seen putting it down or leaving it.",
+      "from": 65,
+      "to": 95
+     }
+    }
+   ],
+   "attached": [],
+   "updates": [],
+   "media": {
+    "still": {
+     "at": 70,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 65,
+     "to": 95,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+   }
+  },
+  {
+   "id": "A-014",
+   "camera": "NS-126",
+   "area": "Public area",
+   "group": "object",
+   "appears_at": 182,
+   "target_s": 60,
+   "procedure": {
+    "lead": "What to do.",
+    "text": "A guard checks the object in Public area in person. It is not moved before it is checked."
+   },
+   "alerts": [
+    {
+     "id": "A-014",
+     "follow_up": false,
+     "kind": "unattended_object",
+     "title": "Unattended object",
+     "hint": true,
+     "first_seen": 130,
+     "detected_at": 170,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "A bag is left unattended on the floor near an entrance while a person walks away.",
+     "saw": "A bag is left unattended on the floor near the entrance.",
+     "path": "hint",
+     "standing": "medium",
+     "resolved_at": 182,
+     "agent": {
+      "s": 12.57,
+      "tools": [
+       "second_look"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "none",
+       "word": "No roster",
+       "note": "Nothing to check: this run has no site records."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "found",
+       "word": "Object there",
+       "note": "Second look at the clip, 12:02:05 to 12:02:35: a person crouches near the stairs and sets a bag on the floor at about 3 s, then walks off at about 8 s without it; the bag is still there at the end, with nobody attending it, well clear of the doors."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": {
+      "tool": "second_look",
+      "text": "A person crouches near the stairs and sets a bag on the floor at about 3 s, then walks off at about 8 s without it; the bag is still there at the end, with nobody attending it, well clear of the doors.",
+      "from": 125,
+      "to": 155
+     }
+    }
+   ],
+   "attached": [],
+   "updates": [],
+   "media": {
+    "still": {
+     "at": 130,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 125,
+     "to": 155,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+   }
+  },
+  {
+   "id": "A-015",
+   "camera": "NS-131",
+   "area": "Public area",
+   "group": "object",
+   "appears_at": 194,
+   "target_s": 60,
+   "procedure": {
+    "lead": "What to do.",
+    "text": "A guard checks the object in Public area in person. It is not moved before it is checked."
+   },
+   "alerts": [
+    {
+     "id": "A-015",
+     "follow_up": false,
+     "kind": "unattended_object",
+     "title": "Unattended object",
+     "hint": true,
+     "first_seen": 140,
+     "detected_at": 180,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "An unattended orange object is left on the checkered floor in a public hall with pedestrians moving around.",
+     "saw": "An unattended orange object/bag is sitting on the checkered floor unattended.",
+     "path": "hint",
+     "standing": "medium",
+     "resolved_at": 194,
+     "agent": {
+      "s": 14.15,
+      "tools": [
+       "second_look"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "none",
+       "word": "No roster",
+       "note": "Nothing to check: this run has no site records."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "found",
+       "word": "Object there",
+       "note": "Second look at the clip, 12:02:15 to 12:02:45: the orange object on the checkered floor is already there at 0.5 s and never moves. Nobody is seen putting it down, so no one leaves it behind."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": {
+      "tool": "second_look",
+      "text": "The orange object on the checkered floor is already there at 0.5 s and never moves. Nobody is seen putting it down, so no one leaves it behind.",
+      "from": 135,
+      "to": 165
+     }
+    }
+   ],
+   "attached": [],
+   "updates": [],
+   "media": {
+    "still": {
+     "at": 140,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 135,
+     "to": 165,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+   }
+  },
+  {
+   "id": "A-016",
+   "camera": "NS-141",
+   "area": "Public area",
+   "group": "object",
+   "appears_at": 204,
+   "target_s": 60,
+   "procedure": {
+    "lead": "What to do.",
+    "text": "A guard checks the object in Public area in person. It is not moved before it is checked."
+   },
+   "alerts": [
+    {
+     "id": "A-016",
+     "follow_up": false,
+     "kind": "unattended_object",
+     "title": "Unattended object",
+     "hint": true,
+     "first_seen": 150,
+     "detected_at": 190,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "A person leaves a black backpack unattended on the floor in a waiting area before walking away.",
+     "saw": "A black backpack is left unattended on the floor as the person walks away.",
+     "path": "hint",
+     "standing": "medium",
+     "resolved_at": 204,
+     "agent": {
+      "s": 14.94,
+      "tools": [
+       "second_look"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "none",
+       "word": "No roster",
+       "note": "Nothing to check: this run has no site records."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "found",
+       "word": "Object there",
+       "note": "Second look at the clip, 12:02:25 to 12:02:55: a person in a dark jacket takes off a black backpack and puts it on the left bench at about 10 s. They stay near it until about 21 s, then walk off across the room, leaving it there. At 29 s they are well away from it and it is still on the bench."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": {
+      "tool": "second_look",
+      "text": "A person in a dark jacket takes off a black backpack and puts it on the left bench at about 10 s. They stay near it until about 21 s, then walk off across the room, leaving it there. At 29 s they are well away from it and it is still on the bench.",
+      "from": 145,
+      "to": 175
+     }
+    }
+   ],
+   "attached": [],
+   "updates": [],
+   "media": {
+    "still": {
+     "at": 150,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 145,
+     "to": 175,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+   }
+  },
+  {
+   "id": "A-017",
+   "camera": "NS-142",
+   "area": "Public area",
+   "group": "object",
+   "appears_at": 207,
+   "target_s": 60,
+   "procedure": {
+    "lead": "What to do.",
+    "text": "A guard checks the object in Public area in person. It is not moved before it is checked."
+   },
+   "alerts": [
+    {
+     "id": "A-017",
+     "follow_up": false,
+     "kind": "unattended_object",
+     "title": "Unattended object",
+     "hint": true,
+     "first_seen": 150,
+     "detected_at": 190,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "A person walks through the seating area and leaves a backpack unattended on the floor.",
+     "saw": "A black backpack is left unattended on the floor after the owner walks away.",
+     "path": "hint",
+     "standing": "medium",
+     "resolved_at": 207,
+     "agent": {
+      "s": 17.55,
+      "tools": [
+       "second_look"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "none",
+       "word": "No roster",
+       "note": "Nothing to check: this run has no site records."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "found",
+       "word": "Object there",
+       "note": "Second look at the clip, 12:02:25 to 12:02:55: a black backpack sits on the floor at right, beside the blonde person at the start; she walks out of frame about 8 s and it stays alone until the end."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": {
+      "tool": "second_look",
+      "text": "A black backpack sits on the floor at right, beside the blonde person at the start; she walks out of frame about 8 s and it stays alone until the end.",
+      "from": 145,
+      "to": 175
+     }
+    }
+   ],
+   "attached": [],
+   "updates": [],
+   "media": {
+    "still": {
+     "at": 150,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 145,
+     "to": 175,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+   }
+  },
+  {
+   "id": "A-018",
+   "camera": "NS-143",
+   "area": "Public area",
+   "group": "object",
+   "appears_at": 244,
+   "target_s": 60,
+   "procedure": {
+    "lead": "What to do.",
+    "text": "A guard checks the object in Public area in person. It is not moved before it is checked."
+   },
+   "alerts": [
+    {
+     "id": "A-018",
+     "follow_up": false,
+     "kind": "unattended_object",
+     "title": "Unattended object",
+     "hint": true,
+     "first_seen": 190,
+     "detected_at": 230,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "A person leaves a black bag on the floor near the seating area and walks out of the scene.",
+     "saw": "A black bag is left unattended on the floor as the owner walks away.",
+     "path": "hint",
+     "standing": "medium",
+     "resolved_at": 244,
+     "agent": {
+      "s": 14.92,
+      "tools": [
+       "second_look"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "none",
+       "word": "No roster",
+       "note": "Nothing to check: this run has no site records."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "found",
+       "word": "Object there",
+       "note": "Second look at the clip, 12:03:05 to 12:03:35: the black bag is already on the floor at the start and nobody is seen putting it down. The person passes it without touching it."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": {
+      "tool": "second_look",
+      "text": "The black bag is already on the floor at the start and nobody is seen putting it down. The person passes it without touching it.",
+      "from": 185,
+      "to": 215
+     }
+    }
+   ],
+   "attached": [],
+   "updates": [
+    {
+     "at": 264,
+     "sentence": "A black bag is left unattended on the floor near the bench.",
+     "report": true
+    },
+    {
+     "at": 276,
+     "sentence": "A black bag is left unattended on the floor near the chairs with no one around.",
+     "report": true
+    }
+   ],
+   "media": {
+    "still": {
+     "at": 190,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 185,
+     "to": 215,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+   }
+  },
+  {
+   "id": "A-019",
+   "camera": "NS-140",
+   "area": "Public area",
+   "group": "object",
+   "appears_at": 251,
+   "target_s": 60,
+   "procedure": {
+    "lead": "What to do.",
+    "text": "A guard checks the object in Public area in person. It is not moved before it is checked."
+   },
+   "alerts": [
+    {
+     "id": "A-019",
+     "follow_up": false,
+     "kind": "unattended_object",
+     "title": "Unattended object",
+     "hint": true,
+     "first_seen": 200,
+     "detected_at": 240,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "A black backpack is sitting unattended on the floor in an empty waiting room area.",
+     "saw": "A black backpack is left unattended on the floor near the seating area.",
+     "path": "hint",
+     "standing": "medium",
+     "resolved_at": 251,
+     "agent": {
+      "s": 11.29,
+      "tools": [
+       "second_look"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "none",
+       "word": "No roster",
+       "note": "Nothing to check: this run has no site records."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "found",
+       "word": "Object there",
+       "note": "Second look at the clip, 12:03:15 to 12:03:45: the black backpack is already on the floor at 0.9 s, so nobody is seen putting it down or carrying it in; the two arriving people stay near it."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": {
+      "tool": "second_look",
+      "text": "The black backpack is already on the floor at 0.9 s, so nobody is seen putting it down or carrying it in; the two arriving people stay near it.",
+      "from": 195,
+      "to": 225
+     }
+    }
+   ],
+   "attached": [],
+   "updates": [],
+   "media": {
+    "still": {
+     "at": 200,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 195,
+     "to": 225,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+   }
+  }
+ ]
+}

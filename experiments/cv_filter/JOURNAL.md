@@ -2,6 +2,8 @@
 
 Mis à jour le 3 décembre 2026, 22 h : **analyse des échecs de l'évaluation générale** (`GENERAL_EVAL_RESULTS.md`) ; travail intégré à la branche d'équipe `perception-prototype`. Évaluation : personne au sol RÉUSSITE (58/60), bagarre ÉCHEC (43/60), coût calme RÉUSSITE (0,63 $/h en 2027), fausses alertes indéterminées ; 1,91 $ dépensés.
 
+**Updated 6 December 2026: Joshua's guard screen (`group/guard-screen`) merged into `main`, no conflict; `v1-final` unchanged; screen Python and web tests not run here (section 5, "Guard screen merge").**
+
 **Updated 5 December 2026, night: rehearsal checked on screen by Christian; `integration` merged into `main` for the delivery, tag `v1-final`; README rewritten as the delivery's front page; `JULIAN_HANDOFF.md` for validation (section 5, "Delivery").**
 
 **Updated 5 December 2026, evening: end-to-end rehearsal done (G509, agent on Gemini, card to the guard in 19 s, within the 30 s team target, 0.0169 USD); every card now gets a clip; tag `v1-integration-provider-3` (section 5, "End-to-end rehearsal"; ARCHITECTURE.md 13.4).**
@@ -257,6 +259,12 @@ Pour rejouer : `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini
 - Le plafond ne joue pas : au plus 3 éligibles en 20 minutes.
 - `hybrid_dry_run.json` (acceptation de l'étape 1) date d'avant la branche objet et n'a pas été relancé : ses comptes de fenêtres V3 ne changent pas, mais sur G509 la fenêtre 18 porte maintenant aussi des zooms objet (voir `alert_example_G509.json`).
 - **Conclusion : l'automate est testé, la validation est ouverte.** Il faut des scènes d'abandon réelles, par exemple des scénarios filmés avec consentement (ARCHITECTURE.md 7.4, point 4).
+
+**Guard screen merge (6 December 2026, in English)** — Joshua's branch `group/guard-screen` (head `13d2f50`, 6 Dec 17:32, 46 commits from `fcad25a`) merged into `main` with `--no-ff`; no paid call:
+- **What it adds:** the guard screen in `cctv-playground/screen/` (FastAPI server, React web app, sample runs, Python and Playwright tests, design artboards), its plan and screenshots in `cctv-playground/docs/`, `requirements-screen.txt` (fastapi, uvicorn, httpx) and `.gitignore` entries. Outside `screen/`, one code change: `agentlab/rules_assistant.py` counts only the current turn's model answers when logging tokens (the captured messages start with the earlier turns), with tests in `tests/test_rules_assistant.py`. Nothing in `src/` or `tests/`.
+- **Merge:** only `cctv-playground/README.md` was changed on both sides; git merged it without conflict, and the result keeps both our "Choosing the model" section and Joshua's screen walk-through.
+- **Checks:** `cctv-playground/tests` 776 passed (773 before, plus the 3 new rules-assistant tests). **Not run:** the screen's Python tests (`screen/tests`, need `requirements-screen.txt`, not installed in `.venv`: the install was not allowed in this session) and its web tests (`screen/web`, npm and Playwright). Our `src/` suite was not rerun: nothing under `src/` or `tests/` changed.
+- **`v1-final` still points to `7bf123c`**: the version Julian validates does not include the screen.
 
 **Delivery (5 December 2026, night, in English)**:
 - **Rehearsal checked on screen by Christian** at `v1-integration-provider-3`, run `cctv-playground/runs/triage/20261205-144731` (*local only*): card A-001 on G509, agent on Gemini, escalate, high. The 33 s clip opens with `[o]`, and the person appears at about 16:13:05. Agent 0.0081 USD, total 0.0169 USD. **The rehearsal is finished and validated.**
@@ -541,7 +549,7 @@ Disque : 30,70 Go libres (et non 37), 22,7 Go utilisables ; environ 16 Go gardé
 - **Délai de réponse de Gemini avec la question v3** : mesuré au pilote, médiane 3,4 s, p99 6,5 s, maximum 7,2 s sur 152 appels : la limite de 15 s reste (11.3).
 - **Fragmentation des incidents** (pilote) : un constat sur V et un sur un zoom pour le même événement font 2 incidents (5.1) ; une bagarre suivie d'une chute en fait 4. Conforme aux règles, gardée au gel. Sur la base normale, elle peut gonfler les fausses alertes ; l'évaluation publie les comptes de 5.4.
 - **Ancre sur petite image** (CAVIAR, UCF, Le2i) : le zoom couvre toute la grille ; l'ancre est le bloc autour de sa cellule propre, pas forcément l'endroit du constat. Peut couper un incident en deux.
-- **Écran opérateur** : non construit.
+- **Écran opérateur** : built by Joshua and merged on 6 December; its tests have not been run in this repository yet.
 - **Échantillons** : petits et choisis à la main (28 appels Gemini). Ce ne sont pas des taux.
 - **Vérité annotée par IA** (3 décembre) : 44 des 48 bagarres UCF, les classes des 23 incidents CHAD et tout ABODA viennent de Claude, qui a aidé à concevoir le système. Précision des temps UCF d'environ ± 4 s. Le contrôle de Christian (10 vidéos) dira si le taux d'erreur dépasse 2 sur 10.
 - **Objet abandonné non évaluable sur ABODA** : 1 seul dépôt sur 12 reste 60 s sans propriétaire dans la vidéo. Sans scènes filmées, la classe sera « non évaluée ».
@@ -559,7 +567,7 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, sections 11, 13 et
 | 2 bis | ~~Contrôle de lumière~~ **fait** : 0 question objet sur G509 | Opus | fait |
 | P0 | ~~Scripts du pilote et de l'évaluation générale, scoreur~~ **faits** ; essais à blanc avec faux client | Opus | fait le 3 déc. |
 | D | ~~Données neuves, vérité terrain, contrôle et corrections~~ **faits** (9 sur 10 au contrôle de Christian) | Opus ; Christian | fait le 3 déc. |
-| 4 | **Écran opérateur minimal**, au contrat ALERT_FORMAT.md | Joshua | en parallèle |
+| 4 | ~~Écran opérateur minimal~~ **guard screen merged into `main`, 6 Dec** (`group/guard-screen`); its own tests still to run here | Joshua | done |
 | 3 | ~~Pilote (lot 3)~~ **fait** : 152 appels, 0,23 $, critères techniques passés ; 1 bug corrigé | Christian ; Opus | fait le 3 déc. |
 | G | ~~Gel `v1-gel`~~ **fait** | Opus | fait le 3 déc. |
 | E | ~~Évaluation générale~~ **faite** : personne au sol réussite, bagarre échec, coût calme réussite, fausses alertes indéterminées | Opus ; Christian | fait le 3 déc. |

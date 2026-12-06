@@ -1,0 +1,50 @@
+# Guard screen settings: the one place to switch runs and footage sources.
+# Paths are relative to cctv-playground/. Nothing here is derived from file paths at run time.
+port: 8791
+data_dir: runs/screen           # sessions and the working copy of the rules; never committed
+runs:
+  - id: 20261204-121359-r1
+    name: Demo site (real clips)
+    folder: runs/triage/20261204-121359-r1
+    index: site_real/index.json
+    sample: screen/sample/20261204-121359-r1   # used when the live folder or index is missing
+    site_records: context/real                 # roster, badge log, procedures
+    rules: site_rules.real.yaml
+    site_profile: site_profile.real.yaml
+    perception: perception_runs/dev-01         # status.json per camera
+    default: true
+  - id: 20261204-141838
+    name: Never-seen footage
+    folder: runs/triage/20261204-141838
+    index: never_seen/objects/index.json
+    sample: screen/sample/20261204-141838
+    site_records: null                         # no site records: site rules are off
+  - id: status-fixture
+    name: Camera status (test fixture)
+    folder: runs/triage/20261204-121359-r1
+    index: site_real/index.json
+    sample: screen/sample/20261204-121359-r1
+    site_records: context/real
+    rules: site_rules.real.yaml
+    site_profile: site_profile.real.yaml
+    perception: screen/tests/fixtures/perception-status   # CAM-06 degraded and CAM-07 not judged, for the camera status
+assistant_example: runs/rules/20261204-185059/conversation.json   # else screen/sample/assistant-example.json
+sources:                        # one entry per footage source; used: false leaves its cameras and their alerts out
+  meva:
+    used: true
+    show_images: true
+    credit: "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+    cameras: [CAM-01, CAM-02, CAM-03, CAM-05, CAM-06, CAM-07, NS-140, NS-141, NS-142, NS-143]
+  caucafall:
+    used: true
+    show_images: true
+    credit: "Footage: CAUCAFall dataset, Universidad del Cauca, Mendeley Data, doi:10.17632/7w7fccy7ky, CC BY 4.0."
+    cameras: [CAM-04]
+  aboda:
+    used: true
+    show_images: true
+    credit: "Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use."
+    cameras: [NS-121, NS-122, NS-123, NS-124, NS-125, NS-126, NS-127, NS-128, NS-129, NS-130, NS-131]
+targets_s: { person_down: 60, fight: 30, unattended_object: 60 }
+nearby_window_s: 600
+sample_only: true

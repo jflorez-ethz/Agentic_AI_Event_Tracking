@@ -1,0 +1,161 @@
+/* Additions to guard-screen.css. Colours come from its variables only. */
+.gs .site-name{display:block;font-size:16px}
+.gs .views{display:flex;flex-wrap:wrap;gap:6px}
+.gs .grow{flex:1 1 auto}
+/* camera pictures and clips: a box that keeps 16 by 9 whatever the file is */
+.gs .shot{aspect-ratio:16/9;background:var(--ph-bg);border:1px solid var(--ph-edge)}
+.gs .shot img,.gs .shot video{display:block;width:100%;height:100%;object-fit:contain}
+.gs .fine.flush{margin-top:0!important}
+/* a dialog sits centred over a backdrop made from the frame colour */
+.gs .backdrop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--frame) 60%,transparent)}
+.gs .backdrop .dialog{width:min(460px,100%);max-height:100%;overflow:auto}
+/* the tape answers a press or a drag, so the pointer says so */
+.gs .tape{cursor:pointer;touch-action:pan-y;user-select:none}
+/* the one line of an empty shift log spans the whole row */
+.gs .logt li.none{display:block;color:var(--sub)}
+/* a long name on shift wraps inside its button instead of pushing the header past the window */
+.gs .head1 .right{max-width:100%}
+.gs .fbtn.who{max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere;padding-top:4px;padding-bottom:4px}
+/* The header is one row from 1260 px. Below 1700 px, where the design's gaps no longer fit, the gaps, the buttons' padding and the type are tighter. */
+@media (max-width:1699px){
+  .gs .head1{gap:8px 12px;padding:8px 12px}
+  .gs .head1 .right{gap:8px 6px}
+  .gs .head1 .fbtn{padding-left:8px;padding-right:8px;gap:4px;font-size:14px}
+  .gs .head1 .fsub{font-size:12.5px}
+  .gs .head1 .fbtn .cnt{font-size:12.5px}
+  .gs .head1 .views{gap:2px}
+  .gs .head1 .clock{font-size:24px}
+  .gs .head1 .live{font-size:12.5px;padding:3px 7px}
+}
+/* from 1340 px the window does not scroll: a long shift log scrolls inside the stage */
+.gs.fit .stage.col{overflow:auto}
+/* The long views (shift log, site rules) are one column. As a flex column the stage measured a box that holds a container
+   (the log table, a card) at no width at all, so below 1340 px, where the stage takes its height from its content, the table
+   was 1680 px high with three rows in it and the wishes had 103 px of empty space at the end. A one-column grid gives every
+   box its real width before it measures its height. */
+.gs .stage.col{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:14px}
+/* the design's floor of 760 px made a short view taller than its content in a window lower than 760 px */
+.gs.fit{min-height:0}
+/* the run menu: its own layer under the header, so it never pushes the header or the page */
+.gs .head1{position:relative;z-index:30}
+.gs .runmenu{display:inline-flex}
+.gs .runmenu .menu{position:absolute;top:calc(100% + 4px);right:24px;z-index:40;width:max-content;max-width:min(520px,calc(100vw - 24px))}
+.gs .menu p.fsub{padding:4px 12px 6px}
+.gs .menu button strong,.gs .menu button .fsub{overflow-wrap:anywhere}
+@media (max-width:700px){.gs .runmenu .menu{right:12px;left:12px;width:auto;max-width:none}}
+/* The alert panel is a column: a body that scrolls (the head, the closed block and the two columns) and, while the close form is open,
+   a bar with its buttons. The bar is outside the scrolling part, so nothing scrolls under it. Where the page scrolls as a whole
+   (not `side`, see the layout block further down) the body does not scroll and the buttons stay in the form. */
+.gs .detail.pane{padding:0;gap:0;overflow:hidden}
+.gs .pane>.dbody{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px;padding:16px 24px 18px;overflow:auto;container:pane/inline-size}
+.gs .pane>.dbar{flex:none;display:flex;flex-direction:column;gap:8px;padding:10px 24px 12px;border-top:1px solid var(--rule);background:var(--panel)}
+.gs .pane>.dbar:empty{display:none}
+.gs .pane>.dbar .hint{font-size:14px;color:var(--text)}
+/* The line beside a button that is off (ui/Why.tsx): it says what is missing, in the colour of a small note. */
+.gs .btns>.why{flex:0 1 auto;min-width:0;overflow-wrap:anywhere}
+@media (max-width:700px){.gs .pane>.dbody{padding:14px 14px 16px}}
+/* The Inbox has two layouts. App puts the class `side` on the screen's box (useSideBySide in ui/layout.ts) from 1100 px wide while the
+   stage keeps at least 320 px of height.
+   - Side by side: the queue and the panel sit beside each other, and each scrolls inside while the window stays still. The queue gives
+     the open panel room for its two columns (780 px) and keeps 880 px when there is room for both, and never goes below 420 px. With
+     no card open the queue keeps up to 880 px and the empty block sits beside it.
+   - Otherwise the page scrolls as a whole: the queue is drawn alone, and an open card takes the stage alone, with "Back to the queue"
+     above its head.
+   The design's own rules for below 1340 px (stacking) are overruled here for the Inbox, as specific and later. */
+.gs.fit.onbox.side{height:100vh}
+.gs.fit.onbox.side .stage{flex-wrap:nowrap;overflow:hidden}
+.gs.onbox.side .board{flex:0 0 clamp(420px,calc(100% - 380px),880px);overflow:auto}
+.gs.onbox.side .stage.haspanel>.board{flex-basis:clamp(420px,calc(100% - 780px),880px)}
+.gs.onbox.side .detail{flex:1 1 0}
+.gs.onbox.side .detail.none{overflow:auto}
+.gs.fit.onbox:not(.side){height:auto}
+.gs.fit.onbox:not(.side) .stage{flex-wrap:wrap;overflow:visible}
+.gs.onbox:not(.side) .board{flex:1 1 100%;overflow:visible}
+.gs.onbox:not(.side) .detail{flex:1 1 100%;overflow:visible}
+.gs.onbox:not(.side) .detail.pane{overflow:visible}
+.gs.onbox:not(.side) .pane>.dbody{overflow:visible;flex:0 0 auto}
+.gs .dback{display:flex}
+.gs .atitle:focus{outline:none}
+.gs .atitle:focus-visible{outline:3px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 5px var(--halo)}
+/* The panel's two columns: one column, or two when the panel's own width has room for them (a left column of 340 to 400 px,
+   a gap of 24 px and a right column of at least 320 px). This replaces the design's rule on the window's width. */
+.gs .two{flex-direction:column}
+.gs .two>.left,.gs .two>.right{flex:1 1 auto;max-width:none;width:100%}
+@container pane (min-width:700px){
+.gs .two{flex-direction:row;column-gap:24px}
+.gs .two>.left{flex:0 0 clamp(340px,42cqw,400px);width:auto}
+.gs .two>.right{flex:1 1 0;width:auto}
+}
+/* the report folds: its heading is the button */
+.gs .rfold{margin:0!important;font-size:17px!important}
+.gs .rfold button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:var(--target-min);padding:4px 0;border:0;background:transparent;color:inherit;font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.gs .rbody{display:flex;flex-direction:column;gap:12px}
+.gs .rbody[hidden]{display:none}
+/* The text for screen readers is placed outside the flow. Inside a box that scrolls it kept its place below the fold and reached past the end of
+   the screen (the window scrolled by 59 px at 1440x900 with A-009 open), because only a positioned box holds what is placed inside it. */
+.gs .stage,.gs .board,.gs .detail,.gs .dbody{position:relative}
+/* after a close: what was done, its report and the way to the next alert, directly under the head of the panel */
+.gs .closedblock{display:flex;flex-direction:column;gap:12px}
+.gs .closedline{padding:10px 14px;border:2px solid var(--text);border-radius:var(--radius-box);background:var(--inset);font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.gs .closedline:focus{outline:3px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 5px var(--halo)}
+.gs .closedrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.gs .closedrow .closedline{flex:1 1 320px;min-width:0}
+.gs .closedrow .btns{flex:0 1 auto;min-width:0;max-width:100%}
+/* "Replay, not live" in full where the header has room for it in one row; below 1300 px the short "Not live" (a screen reader always hears the whole) */
+.gs .live .live-short{display:none}
+@media (max-width:1299px){.gs .live .live-long{display:none}.gs .live .live-short{display:inline}}
+/* With "Cameras" in the views (addition 1, item 6) the header needs about 45 px more. Below 1340 px its buttons have 5 px at
+   their sides instead of 8 and its three blocks 8 px between them instead of 12, so it stays one row from 1260 px with every word still shown. */
+@media (max-width:1339px){.gs .head1 .fbtn{padding-left:5px;padding-right:5px}.gs .head1{column-gap:8px}}
+/* On the Shift log the head (title, sentence, filters) and the table share one column: the table stops at 1360 px (design), the head did
+   not, so above 1392 px the filters ended up to 500 px to the right of the table's edge. Both stop at 1360 px. Only the Shift log: the
+   Site rules views have no such table and keep their full-width head. */
+.gs .stage.log .vhead{max-width:1360px}
+/* The space a band leaves while an alert is open (ui/steady.ts sets its height): the stage, and so the open alert, does not move up. */
+.gs>.hold{flex:none;height:0}
+/* With an alert open in the Inbox, ui/steady.ts alone keeps it in place: the browser's own scroll anchoring would scroll the window a
+   second time when a band appears where the page scrolls as a whole. */
+.gs.onbox:has(>main.haspanel){overflow-anchor:none}
+/* The end of the recording (frame/ReplayBar.tsx): the line and "Replay from the start" sit with the replay buttons. The one-line bar gives the tape
+   less width while they are there, so the bar stays one row down to 1260 px. */
+.gs .foot .ctl.end{flex-wrap:nowrap;gap:6px 12px}
+.gs .foot .ctl.end .fsub{white-space:nowrap}
+.gs .foot.folded.atend .mid{flex-basis:200px}
+/* Play, off at the end of the recording, looks like the other buttons that are off: the solid fill would leave its grey words at 1.4 to 1. */
+.gs .foot .fbtn.solid[aria-disabled=true]{background:transparent;color:var(--frame-sub);border-color:var(--frame-edge)}
+/* The Cameras view (cameras/Cameras.tsx): one tile per camera. App puts `oncams` on the screen's box, and `wallfit` while the tiles fit the
+   window as a wall (each row an equal share of the stage, the picture taking what the words leave); otherwise the tiles flow and the page
+   scrolls. A tile with an open alert carries the strip's mark and word; its title is a button stretched over the whole tile. */
+/* flowing, the stage is a plain block: as a flex column, Chrome gave the grid of 16:9 tiles the height of another layout pass
+   (2456 px for 1653 px of rows at 1260x700 with fifteen cameras) */
+.gs .stage.cams{display:block;padding:12px 16px;color:var(--page-text)}
+.gs.wallfit .stage.cams{display:flex;flex-direction:column}
+.gs .cams .wall{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));align-content:start}
+.gs.fit.oncams.wallfit{height:100vh}
+/* the rows are an equal share, never less than the words of a tile need; should a tile need more, the stage scrolls and nothing is cut */
+.gs.fit.oncams.wallfit .stage{overflow:auto}
+.gs.fit.oncams.wallfit .cams .wall{flex:1 1 auto;min-height:0;align-content:stretch}
+.gs.fit.oncams:not(.wallfit){height:auto}
+.gs.fit.oncams:not(.wallfit) .stage{overflow:visible}
+.gs .tile{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0;min-height:0;padding:6px 8px 7px;border:1px solid var(--strip-edge);border-radius:var(--radius-box);background:var(--strip);color:var(--text)}
+.gs .tile>*{flex:none}
+.gs .tile.has{border-width:2px;padding:5px 7px 6px}
+.gs .tile.has.hi{border-color:var(--high-edge)}
+.gs .tile.has.me{border-color:var(--med-edge)}
+.gs .tile.has.ex{border-style:dashed;border-color:var(--dash)}
+.gs .tile .thead{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;line-height:1.3}
+.gs .tile .tarea{color:var(--sub);font-size:14px}
+.gs .tile .tclock{margin-left:auto;font-size:14px}
+.gs .tile .talert{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-height:26px;line-height:1.25}
+.gs .tile .talert .open{font-size:14.5px}
+/* the whole tile answers a click on its card: the picture box is placed (position relative), so the click area goes above it */
+.gs .tile .talert .open:after{z-index:1}
+.gs .tile .tnone{font-size:13.5px;color:var(--sub)}
+.gs .tile .view{position:relative;aspect-ratio:16/9;min-height:0;background:var(--ph-bg);border:1px solid var(--ph-edge)}
+.gs .tile .view video{display:block;width:100%;height:100%;object-fit:contain}
+.gs .tile .view .ph{aspect-ratio:auto;height:100%;border:0;font-size:13.5px;padding:8px}
+.gs.wallfit .tile .view{aspect-ratio:auto;flex:1 1 0;contain:size}
+.gs.wallfit .tile .view .ph{overflow:auto}
+.gs .tile .tnote{font-size:13.5px;font-weight:600;line-height:1.3}
+.gs .tile .tcredit{font-size:12.5px;line-height:1.35}
+.gs .tile .thead,.gs .tile .talert,.gs .tile .tnote,.gs .tile .tcredit{overflow-wrap:anywhere}

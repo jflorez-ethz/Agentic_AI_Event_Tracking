@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift log, with a new high alert</title>
+<!-- Reference artboard. Fonts load from the web here; the built screen bundles them. -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../guard-screen.css">
+</head>
+<body>
+
+<div class="gs light">
+<header class="frame head1">
+<div><strong style="display: block; font-size: 16px">Demo site (real clips)</strong><span class="fsub">Sunday 11 March 2018, closed all day</span></div>
+<nav aria-label="Views" style="display: flex; flex-wrap: wrap; gap: 6px">
+<a class="fbtn" href="#">Inbox<span class="cnt num">7<span class="sr"> not acknowledged</span></span></a>
+<a class="fbtn" href="#" aria-current="page">Shift log</a>
+<a class="fbtn" href="#">Site rules</a>
+</nav>
+<div class="right">
+<span class="live">Replay, not live</span>
+<button class="fbtn" aria-haspopup="menu" aria-expanded="false" aria-label="Recorded run 20261204-121359-r1. Choose another run"><span class="fsub">Run</span><span class="num">20261204-121359-r1</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<span class="sc num clock" aria-label="Replay time 14:02:40">14:02:40</span>
+<button class="fbtn" aria-label="On shift: name placeholder. Change the name"><span class="fsub">On shift</span>[name]</button>
+<button class="fbtn on" role="switch" aria-checked="true"><span class="fsub">Images</span>On</button>
+<button class="fbtn on" role="switch" aria-checked="true"><span class="fsub">Sound</span>On</button>
+<div role="group" aria-label="Colours" class="seg"><button class="fbtn on" aria-pressed="true">Light</button><button class="fbtn" aria-pressed="false">Dark</button></div>
+</div>
+</header>
+<div class="band high" role="alert">
+<svg width="22" height="22" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l5.2 9.6H.8z" fill="currentColor"/></svg>
+<p class="msg"><strong>New high alert, 3 s ago.</strong> Person in a closed zone, CAM-07 Stairwell door.</p>
+<div class="acts"><a class="bbtn solid" href="#">Open A-011</a><button class="bbtn">Hide this notice</button></div>
+</div>
+<main class="stage col">
+<div class="vhead"><div><h1>Shift log</h1>
+<p>This session, newest first: what the cameras, the agent and the rules did, what you did, and every rule change. The local server saves it. Reset session clears it.</p></div>
+<div role="group" aria-label="Show" class="filters"><button class="chip" aria-pressed="true">All</button><button class="chip" aria-pressed="false">Alerts</button><button class="chip" aria-pressed="false">Your actions</button><button class="chip" aria-pressed="false">Rule changes</button><button class="chip" aria-pressed="false">Cameras</button></div></div>
+<p class="small" style="color: var(--on-page)">Camera updates are not listed here. Each card keeps its own in its log.</p>
+<ol class="logt" aria-label="Shift log, newest first">
+<li class="hd" aria-hidden="true"><span>Time</span><span>What kind</span><span>What happened</span><span>Who</span></li>
+<li><span class="num">14:02:37</span><span class="kind"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l5.2 9.6H.8z" fill="currentColor"/></svg>Alert</span><span class="what"><a href="#">A-011</a> shown: person in a closed zone, CAM-07 Stairwell door. High. The agent read the badge log and the roster first, 4.4 s.</span><span class="who2">Agent</span></li>
+<li><span class="num">[time]</span><span class="kind">Rule</span><span class="what"><strong>R-004 switched on:</strong> Car park: open on Sunday afternoon. It applies to alerts that arrive from now on.</span><span class="who2">[name]</span></li>
+<li><span class="num">[time]</span><span class="kind">Rule</span><span class="what"><strong>R-004 created</strong> as a draft, from alert <a href="#">A-003</a>.</span><span class="who2">[name]</span></li>
+<li><span class="num">[time]</span><span class="kind">Closed</span><span class="what"><a href="#">A-009</a> closed as a real incident. Reason: [reason].</span><span class="who2">[name]</span></li>
+<li><span class="num">[time]</span><span class="kind">Acknowledged</span><span class="what"><a href="#">A-009</a> acknowledged.</span><span class="who2">[name]</span></li>
+<li><span class="num">[time]</span><span class="kind">Opened</span><span class="what"><a href="#">A-009</a> opened.</span><span class="who2">[name]</span></li>
+<li><span class="num">13:59:53</span><span class="kind"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l5.2 9.6H.8z" fill="currentColor"/></svg>Alert</span><span class="what"><a href="#">A-010</a> shown at once: person on the floor, CAM-04 Staff room. High.</span><span class="who2">Camera</span></li>
+<li><span class="num">13:59:42</span><span class="kind"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8L11.2 6 6 11.2.8 6z" fill="currentColor"/></svg>Alert</span><span class="what"><a href="#">A-009</a> shown: unattended object, CAM-05 Waiting area. Medium. The agent took a second look at the clip first, 12.7 s.</span><span class="who2">Agent</span></li>
+<li><span class="num">13:56:45</span><span class="kind"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l5.2 9.6H.8z" fill="currentColor"/></svg>Alert</span><span class="what"><a href="#">A-008</a> shown at once: person on the floor, CAM-04 Staff room. High.</span><span class="who2">Camera</span></li>
+<li><span class="num">13:54:50</span><span class="kind"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l5.2 9.6H.8z" fill="currentColor"/></svg>Alert</span><span class="what"><a href="#">A-007</a> shown: person in a closed zone, CAM-02 Car park. High.</span><span class="who2">Agent</span></li>
+<li><span class="num">13:54:31</span><span class="kind"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 1.8h7l3 3v9.4H3z"/><path d="M5.4 9.2l2 2 3.4-3.8"/></svg>Explained</span><span class="what">A-006 joined <a href="#">A-001</a>, explained by rule R-001.</span><span class="who2">Rule R-001</span></li>
+<li><span class="num">13:53:09</span><span class="kind">Follow-up</span><span class="what">A-005 joined <a href="#">A-002</a>: person in a closed zone, CAM-01 Drop-off loop.</span><span class="who2">Agent</span></li>
+<li><span class="num">13:52:24</span><span class="kind"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 1.8h7l3 3v9.4H3z"/><path d="M5.4 9.2l2 2 3.4-3.8"/></svg>Explained</span><span class="what">A-004 joined <a href="#">A-001</a>, explained by rule R-001.</span><span class="who2">Rule R-001</span></li>
+<li><span class="num">13:51:43</span><span class="kind"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l5.2 9.6H.8z" fill="currentColor"/></svg>Alert</span><span class="what"><a href="#">A-003</a> shown: movement in a closed zone, CAM-02 Car park. High.</span><span class="who2">Agent</span></li>
+<li><span class="num">13:51:40</span><span class="kind"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l5.2 9.6H.8z" fill="currentColor"/></svg>Alert</span><span class="what"><a href="#">A-002</a> shown: movement in a closed zone, CAM-01 Drop-off loop. High.</span><span class="who2">Agent</span></li>
+<li><span class="num">13:50:11</span><span class="kind"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 1.8h7l3 3v9.4H3z"/><path d="M5.4 9.2l2 2 3.4-3.8"/></svg>Explained</span><span class="what"><a href="#">A-001</a> shown, explained by rule R-001: person in a closed zone, CAM-03 Hall. Roster: Hall booking, 13:00 to 15:00.</span><span class="who2">Rule R-001</span></li>
+<li><span class="num">13:50:00</span><span class="kind">Session</span><span class="what"><strong>Session started</strong> on run 20261204-121359-r1. Active rules: R-001 Hall: people during a booked event. R-002 Lobby and waiting area: open to visitors on Sunday afternoon. R-003 Drop-off loop: the guard arriving by car.</span><span class="who2">[name]</span></li>
+</ol>
+</main>
+<footer class="frame foot folded" aria-label="Replay controls and run timeline">
+<div class="ctl">
+<button class="fbtn solid" aria-label="Pause the replay"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1h3.5v12H1zM7.5 1H11v12H7.5z" fill="currentColor"/></svg>Pause</button>
+<button class="fbtn on" aria-label="Replay speed, 1 times. Change the speed">1&times;</button>
+<button class="fbtn" aria-label="Go to the next alert">Next alert</button>
+</div>
+<div class="mid">
+<p class="sr">Run timeline, 13:50 to 14:04, folded to one line. 8 cards so far. The replay is at 14:02:40.</p>
+<div aria-hidden="true" class="tape"><span class="base"></span><span class="done" style="width: 90.5%"></span><span class="mk" style="left: 1.3%; top: 4px"><svg width="15" height="15" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.6" fill="#14181B" stroke="#F3F5F6" stroke-width="2"/></svg></span><span class="mk" style="left: 11.9%; top: 4px"><svg width="15" height="15" viewBox="0 0 12 12"><path d="M6 1l5.2 9.6H.8z" fill="#E5484D" stroke="#FFB3A7" stroke-width=".9"/></svg></span><span class="mk" style="left: 13.1%; top: 4px"><svg width="15" height="15" viewBox="0 0 12 12"><path d="M6 1l5.2 9.6H.8z" fill="#E5484D" stroke="#FFB3A7" stroke-width=".9"/></svg></span><span class="mk" style="left: 34.5%; top: 4px"><svg width="15" height="15" viewBox="0 0 12 12"><path d="M6 1l5.2 9.6H.8z" fill="#E5484D" stroke="#FFB3A7" stroke-width=".9"/></svg></span><span class="mk" style="left: 48.2%; top: 4px"><svg width="15" height="15" viewBox="0 0 12 12"><path d="M6 1l5.2 9.6H.8z" fill="#E5484D" stroke="#FFB3A7" stroke-width=".9"/></svg></span><span class="mk" style="left: 69.3%; top: 2px"><svg width="19" height="19" viewBox="0 0 12 12"><path d="M6 .8L11.2 6 6 11.2.8 6z" fill="#F2B01E" stroke="#14181B" stroke-width="1"/></svg></span><span class="mk" style="left: 70.6%; top: 4px"><svg width="15" height="15" viewBox="0 0 12 12"><path d="M6 1l5.2 9.6H.8z" fill="#E5484D" stroke="#FFB3A7" stroke-width=".9"/></svg></span><span class="mk" style="left: 90.1%; top: 4px"><svg width="15" height="15" viewBox="0 0 12 12"><path d="M6 1l5.2 9.6H.8z" fill="#E5484D" stroke="#FFB3A7" stroke-width=".9"/></svg></span><span class="now" style="left: 90.5%; top: 0; bottom: 18px"></span><span class="axis" style="top: 26px"><span style="left: 0">13:50</span><span style="left: 14.29%; transform: translateX(-50%)">13:52</span><span style="left: 28.57%; transform: translateX(-50%)">13:54</span><span style="left: 42.86%; transform: translateX(-50%)">13:56</span><span style="left: 57.14%; transform: translateX(-50%)">13:58</span><span style="left: 71.43%; transform: translateX(-50%)">14:00</span><span style="left: 85.71%; transform: translateX(-50%)">14:02</span><span style="right: 0">14:04</span></span></div>
+</div>
+<div class="ctl">
+
+<button class="fbtn" aria-expanded="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>Show cameras</button>
+<button class="fbtn" aria-label="Reset session: clear the session log and start this recording again">Reset session</button>
+</div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,1566 @@
+{
+ "run": {
+  "id": "20261204-121359-r1",
+  "name": "Demo site (real clips)",
+  "line": "Sunday 11 March 2018, closed all day",
+  "start": "2018-03-11T13:50:00",
+  "duration_s": 840,
+  "site_records": true,
+  "rules_on": true
+ },
+ "targets_s": {
+  "person_down": 60,
+  "fight": 30,
+  "unattended_object": 60
+ },
+ "nearby_window_s": 600,
+ "cameras": [
+  {
+   "id": "CAM-01",
+   "area": "Drop-off loop",
+   "doors": [
+    "Main gate"
+   ],
+   "neighbors": [
+    "CAM-02"
+   ],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+  },
+  {
+   "id": "CAM-02",
+   "area": "Car park",
+   "doors": [],
+   "neighbors": [
+    "CAM-01",
+    "CAM-03"
+   ],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+  },
+  {
+   "id": "CAM-03",
+   "area": "Hall",
+   "doors": [
+    "Hall door"
+   ],
+   "neighbors": [
+    "CAM-02"
+   ],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+  },
+  {
+   "id": "CAM-04",
+   "area": "Staff room",
+   "doors": [],
+   "neighbors": [],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: CAUCAFall dataset, Universidad del Cauca, Mendeley Data, doi:10.17632/7w7fccy7ky, CC BY 4.0."
+  },
+  {
+   "id": "CAM-05",
+   "area": "Waiting area",
+   "doors": [],
+   "neighbors": [],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+  },
+  {
+   "id": "CAM-06",
+   "area": "Lobby",
+   "doors": [],
+   "neighbors": [],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+  },
+  {
+   "id": "CAM-07",
+   "area": "Stairwell door",
+   "doors": [
+    "Stairwell door"
+   ],
+   "neighbors": [],
+   "degraded": [],
+   "not_judged": [],
+   "video": {
+    "ok": false,
+    "reason": "missing",
+    "start": null,
+    "duration": null
+   },
+   "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+  }
+ ],
+ "cards": [
+  {
+   "id": "A-001",
+   "camera": "CAM-03",
+   "area": "Hall",
+   "group": "zone",
+   "appears_at": 11,
+   "target_s": null,
+   "procedure": {
+    "lead": "Procedure 2.",
+    "text": "The guard on duty checks Hall and decides on dispatch. The system never contacts the police."
+   },
+   "alerts": [
+    {
+     "id": "A-001",
+     "follow_up": false,
+     "kind": "after_hours_person",
+     "title": "Person in a closed zone",
+     "hint": false,
+     "first_seen": 0,
+     "detected_at": 11,
+     "piece_s": 10,
+     "person_check": "confirmed",
+     "sentence": "In an indoor gym area, people are observed moving around near the bleachers in the closed zone.",
+     "saw": "People are present inside the closed zone.",
+     "path": "rule",
+     "standing": "explained",
+     "resolved_at": 11,
+     "agent": null,
+     "rule": {
+      "id": "R-001",
+      "name": "Hall: people during a booked event",
+      "words": "People in the Hall during a booked event are expected.",
+      "cited": "Roster: Hall booking (event of about 20 people), Event booking, 13:00 to 15:00, for Hall.",
+      "reads": "the roster"
+     },
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "found",
+       "word": "Listed",
+       "note": "Hall booking (event of about 20 people), Event booking, 13:00 to 15:00, for Hall."
+      },
+      {
+       "label": "Badge log",
+       "mark": "not_checked",
+       "word": "Not checked",
+       "note": "Rule R-001 does not read the badge log."
+      },
+      {
+       "label": "Video",
+       "mark": "not_checked",
+       "word": "Not checked",
+       "note": "No rule and no agent looked at the clip."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": "By rule R-001, without an agent call. The rule reads the roster only.",
+     "video": null
+    },
+    {
+     "id": "A-004",
+     "follow_up": true,
+     "kind": "after_hours_person",
+     "title": "Person in a closed zone",
+     "hint": false,
+     "first_seen": 130,
+     "detected_at": 144,
+     "piece_s": 10,
+     "person_check": "confirmed",
+     "sentence": "People are present inside a gymnasium court.",
+     "saw": "Individuals are visible inside the closed zone.",
+     "path": "rule",
+     "standing": "explained",
+     "resolved_at": 144,
+     "agent": null,
+     "rule": {
+      "id": "R-001",
+      "name": "Hall: people during a booked event",
+      "words": "People in the Hall during a booked event are expected.",
+      "cited": "Roster: Hall booking (event of about 20 people), Event booking, 13:00 to 15:00, for Hall.",
+      "reads": "the roster"
+     },
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "found",
+       "word": "Listed",
+       "note": "Hall booking (event of about 20 people), Event booking, 13:00 to 15:00, for Hall."
+      },
+      {
+       "label": "Badge log",
+       "mark": "not_checked",
+       "word": "Not checked",
+       "note": "Rule R-001 does not read the badge log."
+      },
+      {
+       "label": "Video",
+       "mark": "not_checked",
+       "word": "Not checked",
+       "note": "No rule and no agent looked at the clip."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": "By rule R-001, without an agent call. The rule reads the roster only.",
+     "video": null
+    },
+    {
+     "id": "A-006",
+     "follow_up": true,
+     "kind": "after_hours_person",
+     "title": "Person in a closed zone",
+     "hint": false,
+     "first_seen": 260,
+     "detected_at": 271,
+     "piece_s": 10,
+     "person_check": "confirmed",
+     "sentence": "Multiple individuals are observed present inside the closed zone.",
+     "saw": "Multiple people are present inside the closed zone.",
+     "path": "rule",
+     "standing": "explained",
+     "resolved_at": 271,
+     "agent": null,
+     "rule": {
+      "id": "R-001",
+      "name": "Hall: people during a booked event",
+      "words": "People in the Hall during a booked event are expected.",
+      "cited": "Roster: Hall booking (event of about 20 people), Event booking, 13:00 to 15:00, for Hall.",
+      "reads": "the roster"
+     },
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "found",
+       "word": "Listed",
+       "note": "Hall booking (event of about 20 people), Event booking, 13:00 to 15:00, for Hall."
+      },
+      {
+       "label": "Badge log",
+       "mark": "not_checked",
+       "word": "Not checked",
+       "note": "Rule R-001 does not read the badge log."
+      },
+      {
+       "label": "Video",
+       "mark": "not_checked",
+       "word": "Not checked",
+       "note": "No rule and no agent looked at the clip."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": "By rule R-001, without an agent call. The rule reads the roster only.",
+     "video": null
+    }
+   ],
+   "attached": [],
+   "updates": [
+    {
+     "at": 20,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 22,
+     "sentence": "People are present inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 30,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 31,
+     "sentence": "A person is visible inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 40,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 42,
+     "sentence": "People are present inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 50,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 53,
+     "sentence": "People are present inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 60,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 63,
+     "sentence": "People are visible inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 70,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 72,
+     "sentence": "People are visible walking inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 80,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 83,
+     "sentence": "People are visible walking inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 90,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 93,
+     "sentence": "Multiple individuals are present inside the gymnasium area designated as the closed zone.",
+     "report": true
+    },
+    {
+     "at": 100,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 102,
+     "sentence": "People are present inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 110,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 113,
+     "sentence": "People are present in the closed zone.",
+     "report": true
+    },
+    {
+     "at": 120,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 124,
+     "sentence": "People are visible inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 130,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 131,
+     "sentence": "People are visible inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 150,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 152,
+     "sentence": "People are present inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 160,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 162,
+     "sentence": "People are present inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 170,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 173,
+     "sentence": "People are present inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 180,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 183,
+     "sentence": "People are present inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 190,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 192,
+     "sentence": "People are present inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 200,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 201,
+     "sentence": "People are present inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 210,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 211,
+     "sentence": "People are present inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 220,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 222,
+     "sentence": "A person is visible inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 230,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 231,
+     "sentence": "People are present inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 240,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 243,
+     "sentence": "People are present inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 250,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 252,
+     "sentence": "People are present inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 260,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 262,
+     "sentence": "Multiple individuals are present inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 280,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 284,
+     "sentence": "People are present inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 290,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 291,
+     "sentence": "People are present inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 300,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 302,
+     "sentence": "Multiple people are present in the closed zone, which is a designated forbidden zone.",
+     "report": true
+    },
+    {
+     "at": 310,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 312,
+     "sentence": "People are present inside the closed zone.",
+     "report": true
+    }
+   ],
+   "media": {
+    "still": {
+     "at": 0,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 0,
+     "to": null,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+   }
+  },
+  {
+   "id": "A-002",
+   "camera": "CAM-01",
+   "area": "Drop-off loop",
+   "group": "zone",
+   "appears_at": 83,
+   "target_s": null,
+   "procedure": {
+    "lead": "Procedure 2.",
+    "text": "The guard on duty checks Drop-off loop and decides on dispatch. The system never contacts the police."
+   },
+   "alerts": [
+    {
+     "id": "A-002",
+     "follow_up": false,
+     "kind": "after_hours_activity",
+     "title": "Movement in a closed zone",
+     "hint": false,
+     "first_seen": 70,
+     "detected_at": 83,
+     "piece_s": 10,
+     "person_check": "not_confirmed",
+     "sentence": "No intrusions, fights, collapsed individuals, or unattended objects are observed.",
+     "saw": "No intrusions, fights, collapsed individuals, or unattended objects are observed.",
+     "path": "agent",
+     "standing": "high",
+     "resolved_at": 100,
+     "agent": {
+      "s": 17.34,
+      "tools": [
+       "access_log",
+       "roster",
+       "get_clip",
+       "ask_video"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "nothing",
+       "word": "No entry",
+       "note": "Nobody is listed for the Drop-off loop at 13:51:10."
+      },
+      {
+       "label": "Badge log",
+       "mark": "nothing",
+       "word": "No badge",
+       "note": "Main gate: no badge from 13:41:10 to 13:51:23."
+      },
+      {
+       "label": "Video",
+       "mark": "found",
+       "word": "Vehicle",
+       "note": "The agent asked the clip, 13:50:50 to 13:51:23: a vehicle appears on the distant access road around 17.5 s and drives toward the camera, passing through the scene until it leaves the lower-left road by 32 s."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": {
+      "tool": "ask_video",
+      "text": "A vehicle appears on the distant access road around 17.5 s and drives toward the camera, passing through the scene until it leaves the lower-left road by 32 s.",
+      "from": 50,
+      "to": 83
+     }
+    },
+    {
+     "id": "A-005",
+     "follow_up": true,
+     "kind": "after_hours_person",
+     "title": "Person in a closed zone",
+     "hint": false,
+     "first_seen": 170,
+     "detected_at": 183,
+     "piece_s": 10,
+     "person_check": "confirmed",
+     "sentence": "Intrusion detected in the closed zone where individuals are present near parked cars.",
+     "saw": "People are visible standing next to vehicles in the closed zone.",
+     "path": "agent",
+     "standing": "high",
+     "resolved_at": 189,
+     "agent": {
+      "s": 6.55,
+      "tools": [
+       "access_log",
+       "roster",
+       "procedures"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "nothing",
+       "word": "No entry",
+       "note": "Nobody is listed for the Drop-off loop at 13:52:50."
+      },
+      {
+       "label": "Badge log",
+       "mark": "nothing",
+       "word": "No badge",
+       "note": "Main gate: no badge from 13:42:50 to 13:53:03."
+      },
+      {
+       "label": "Video",
+       "mark": "not_checked",
+       "word": "Not checked",
+       "note": "The agent did not look at the clip."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": null
+    }
+   ],
+   "attached": [],
+   "updates": [
+    {
+     "at": 90,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 92,
+     "sentence": null,
+     "report": true
+    },
+    {
+     "at": 140,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 144,
+     "sentence": null,
+     "report": true
+    },
+    {
+     "at": 150,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 152,
+     "sentence": null,
+     "report": true
+    },
+    {
+     "at": 170,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 173,
+     "sentence": null,
+     "report": true
+    },
+    {
+     "at": 180,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 190,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 193,
+     "sentence": "People are present near vehicles inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 200,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 202,
+     "sentence": "A person is visible standing near the parked white vehicle in the closed zone.",
+     "report": true
+    },
+    {
+     "at": 210,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 214,
+     "sentence": "A person is visible walking along the walkway in the closed zone.",
+     "report": true
+    },
+    {
+     "at": 220,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 223,
+     "sentence": "A person is visible walking along the pathway in the upper region of the closed zone.",
+     "report": true
+    },
+    {
+     "at": 250,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 252,
+     "sentence": "A person is walking along the path within the closed zone.",
+     "report": true
+    },
+    {
+     "at": 260,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 262,
+     "sentence": "A person is visible walking along the pathway inside the closed zone.",
+     "report": true
+    },
+    {
+     "at": 270,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 273,
+     "sentence": "A person is visible entering the bottom-left area of the closed zone.",
+     "report": true
+    },
+    {
+     "at": 280,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 283,
+     "sentence": "People are visible standing by the vehicle within the closed zone.",
+     "report": true
+    },
+    {
+     "at": 290,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 292,
+     "sentence": "People are visible standing and walking around parked cars in the closed zone.",
+     "report": true
+    },
+    {
+     "at": 300,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 304,
+     "sentence": null,
+     "report": true
+    }
+   ],
+   "media": {
+    "still": {
+     "at": 70,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 50,
+     "to": 83,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+   }
+  },
+  {
+   "id": "A-003",
+   "camera": "CAM-02",
+   "area": "Car park",
+   "group": "zone",
+   "appears_at": 92,
+   "target_s": null,
+   "procedure": {
+    "lead": "Procedure 2.",
+    "text": "The guard on duty checks Car park and decides on dispatch. The system never contacts the police."
+   },
+   "alerts": [
+    {
+     "id": "A-003",
+     "follow_up": false,
+     "kind": "after_hours_activity",
+     "title": "Movement in a closed zone",
+     "hint": false,
+     "first_seen": 80,
+     "detected_at": 92,
+     "piece_s": 10,
+     "person_check": "not_confirmed",
+     "sentence": "No intruders, fights, fallen individuals, or unattended objects are observed in the area.",
+     "saw": "No intruders, fights, fallen individuals, or unattended objects are observed in the area.",
+     "path": "agent",
+     "standing": "high",
+     "resolved_at": 103,
+     "agent": {
+      "s": 11.99,
+      "tools": [
+       "roster",
+       "get_clip",
+       "ask_video"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "nothing",
+       "word": "No entry",
+       "note": "Nobody is listed for the Car park at 13:51:20."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "found",
+       "word": "Vehicle",
+       "note": "The agent asked the clip, 13:51:00 to 13:51:32: a dark red pickup truck enters from the right road at about 29 s and moves left past the parked cars in the car park by 31 s, still moving at clip end."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": {
+      "tool": "ask_video",
+      "text": "A dark red pickup truck enters from the right road at about 29 s and moves left past the parked cars in the car park by 31 s, still moving at clip end.",
+      "from": 60,
+      "to": 92
+     }
+    }
+   ],
+   "attached": [],
+   "updates": [
+    {
+     "at": 100,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 102,
+     "sentence": null,
+     "report": true
+    },
+    {
+     "at": 110,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 113,
+     "sentence": null,
+     "report": true
+    },
+    {
+     "at": 120,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 124,
+     "sentence": null,
+     "report": true
+    }
+   ],
+   "media": {
+    "still": {
+     "at": 80,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 60,
+     "to": 92,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+   }
+  },
+  {
+   "id": "A-007",
+   "camera": "CAM-02",
+   "area": "Car park",
+   "group": "zone",
+   "appears_at": 283,
+   "target_s": null,
+   "procedure": {
+    "lead": "Procedure 2.",
+    "text": "The guard on duty checks Car park and decides on dispatch. The system never contacts the police."
+   },
+   "alerts": [
+    {
+     "id": "A-007",
+     "follow_up": false,
+     "kind": "after_hours_person",
+     "title": "Person in a closed zone",
+     "hint": false,
+     "first_seen": 270,
+     "detected_at": 283,
+     "piece_s": 10,
+     "person_check": "confirmed",
+     "sentence": "A person is detected walking in the restricted area of the parking lot.",
+     "saw": "A person is present inside the closed zone near the parked vehicles.",
+     "path": "agent",
+     "standing": "high",
+     "resolved_at": 290,
+     "agent": {
+      "s": 7.19,
+      "tools": [
+       "roster",
+       "access_log",
+       "procedures"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "nothing",
+       "word": "No entry",
+       "note": "Nobody is listed for the Car park at 13:54:30."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "not_checked",
+       "word": "Not checked",
+       "note": "The agent did not look at the clip."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": null
+    }
+   ],
+   "attached": [],
+   "updates": [
+    {
+     "at": 290,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 292,
+     "sentence": null,
+     "report": true
+    },
+    {
+     "at": 300,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 302,
+     "sentence": null,
+     "report": true
+    }
+   ],
+   "media": {
+    "still": {
+     "at": 270,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 270,
+     "to": null,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+   }
+  },
+  {
+   "id": "A-008",
+   "camera": "CAM-04",
+   "area": "Staff room",
+   "group": "risk",
+   "appears_at": 405,
+   "target_s": 60,
+   "procedure": {
+    "lead": "Procedure 3.",
+    "text": "Send the nearest guard to Staff room now. The guard decides whether to call emergency services."
+   },
+   "alerts": [
+    {
+     "id": "A-008",
+     "follow_up": false,
+     "kind": "person_down",
+     "title": "Person on the floor",
+     "hint": false,
+     "first_seen": 390,
+     "detected_at": 405,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "A person enters the room, bends down, and collapses prone onto the tiled floor.",
+     "saw": "A person is lying prone face down on the floor.",
+     "path": "shown",
+     "standing": "high",
+     "resolved_at": 405,
+     "agent": {
+      "s": 3.07,
+      "tools": [],
+      "failed": false,
+      "context_at": 409
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "not_checked",
+       "word": "Not checked",
+       "note": "The agent did not read the roster."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "not_checked",
+       "word": "Not checked",
+       "note": "The agent did not look at the clip again."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": "Shown at once, before any check. The agent added this 3.1 s later. No model can lower or close a fall.",
+     "video": null
+    }
+   ],
+   "attached": [
+    {
+     "at": 405,
+     "kind": "person_down",
+     "sentence": "A person collapses and lies flat on the floor."
+    }
+   ],
+   "updates": [
+    {
+     "at": 413,
+     "sentence": "A person is lying face down on the floor.",
+     "report": true
+    },
+    {
+     "at": 413,
+     "sentence": "A person is lying prone on the floor in the center of the room.",
+     "report": true
+    },
+    {
+     "at": 453,
+     "sentence": "A person collapses to their knees onto the floor inside the room.",
+     "report": true
+    },
+    {
+     "at": 461,
+     "sentence": "A person is crouching/kneeling low on the floor next to the desk.",
+     "report": true
+    },
+    {
+     "at": 461,
+     "sentence": "A person is seen low on the floor next to the desk.",
+     "report": true
+    },
+    {
+     "at": 503,
+     "sentence": "A person collapses and is seen lying prone on the floor.",
+     "report": true
+    },
+    {
+     "at": 512,
+     "sentence": null,
+     "report": true
+    },
+    {
+     "at": 512,
+     "sentence": null,
+     "report": true
+    }
+   ],
+   "media": {
+    "still": {
+     "at": 390,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 390,
+     "to": null,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: CAUCAFall dataset, Universidad del Cauca, Mendeley Data, doi:10.17632/7w7fccy7ky, CC BY 4.0."
+   }
+  },
+  {
+   "id": "A-009",
+   "camera": "CAM-05",
+   "area": "Waiting area",
+   "group": "object",
+   "appears_at": 582,
+   "target_s": 60,
+   "procedure": {
+    "lead": "Procedure 7.",
+    "text": "A guard checks the object in Waiting area in person. It is not moved before it is checked."
+   },
+   "alerts": [
+    {
+     "id": "A-009",
+     "follow_up": false,
+     "kind": "unattended_object",
+     "title": "Unattended object",
+     "hint": true,
+     "first_seen": 530,
+     "detected_at": 570,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "People are sitting and moving around in a waiting room, where a bag is left unattended.",
+     "saw": "A bag is left unattended on the floor behind the central seating area as a person walks away.",
+     "path": "hint",
+     "standing": "medium",
+     "resolved_at": 582,
+     "agent": {
+      "s": 12.69,
+      "tools": [
+       "second_look"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "not_checked",
+       "word": "Not checked",
+       "note": "The agent did not read the roster."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "found",
+       "word": "Object there",
+       "note": "Second look at the clip, 13:58:45 to 13:59:15: a person in a blue jacket pulls a black bag in from the right, leaves it by the bench and exits; it is still there at the end."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": {
+      "tool": "second_look",
+      "text": "A person in a blue jacket pulls a black bag in from the right, leaves it by the bench and exits; it is still there at the end.",
+      "from": 525,
+      "to": 555
+     }
+    }
+   ],
+   "attached": [],
+   "updates": [],
+   "media": {
+    "still": {
+     "at": 530,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 525,
+     "to": 555,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+   }
+  },
+  {
+   "id": "A-010",
+   "camera": "CAM-04",
+   "area": "Staff room",
+   "group": "risk",
+   "appears_at": 593,
+   "target_s": 60,
+   "procedure": {
+    "lead": "Procedure 3.",
+    "text": "Send the nearest guard to Staff room now. The guard decides whether to call emergency services."
+   },
+   "alerts": [
+    {
+     "id": "A-010",
+     "follow_up": false,
+     "kind": "person_down",
+     "title": "Person on the floor",
+     "hint": false,
+     "first_seen": 580,
+     "detected_at": 593,
+     "piece_s": 10,
+     "person_check": null,
+     "sentence": "A person sitting on a chair collapses onto the floor.",
+     "saw": "A person falls from a chair and lies collapsed on the floor.",
+     "path": "shown",
+     "standing": "high",
+     "resolved_at": 593,
+     "agent": {
+      "s": 2.82,
+      "tools": [],
+      "failed": false,
+      "context_at": 596
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "not_checked",
+       "word": "Not checked",
+       "note": "The agent did not read the roster."
+      },
+      {
+       "label": "Badge log",
+       "mark": "none",
+       "word": "No door",
+       "note": "Nothing to check: this camera has no door."
+      },
+      {
+       "label": "Video",
+       "mark": "not_checked",
+       "word": "Not checked",
+       "note": "The agent did not look at the clip again."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": "Shown at once, before any check. The agent added this 2.8 s later. No model can lower or close a fall.",
+     "video": null
+    }
+   ],
+   "attached": [
+    {
+     "at": 593,
+     "kind": "person_down",
+     "sentence": "A person falls onto the floor next to a white chair."
+    }
+   ],
+   "updates": [
+    {
+     "at": 602,
+     "sentence": "A person is lying on the floor indoors.",
+     "report": true
+    },
+    {
+     "at": 602,
+     "sentence": "A person is seen lying collapsed on the floor in the room view.",
+     "report": true
+    },
+    {
+     "at": 613,
+     "sentence": "A person is lying on the floor before getting up.",
+     "report": true
+    }
+   ],
+   "media": {
+    "still": {
+     "at": 580,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 580,
+     "to": null,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: CAUCAFall dataset, Universidad del Cauca, Mendeley Data, doi:10.17632/7w7fccy7ky, CC BY 4.0."
+   }
+  },
+  {
+   "id": "A-011",
+   "camera": "CAM-07",
+   "area": "Stairwell door",
+   "group": "zone",
+   "appears_at": 753,
+   "target_s": null,
+   "procedure": {
+    "lead": "Procedure 2.",
+    "text": "The guard on duty checks Stairwell door and decides on dispatch. The system never contacts the police."
+   },
+   "alerts": [
+    {
+     "id": "A-011",
+     "follow_up": false,
+     "kind": "after_hours_person",
+     "title": "Person in a closed zone",
+     "hint": false,
+     "first_seen": 740,
+     "detected_at": 753,
+     "piece_s": 10,
+     "person_check": "confirmed",
+     "sentence": "A person is observed entering the closed zone.",
+     "saw": "A person enters the closed zone.",
+     "path": "agent",
+     "standing": "high",
+     "resolved_at": 757,
+     "agent": {
+      "s": 4.38,
+      "tools": [
+       "access_log",
+       "roster"
+      ],
+      "failed": false,
+      "context_at": null
+     },
+     "rule": null,
+     "marks": {
+      "always_alert": null,
+      "priority": null,
+      "instruction": null,
+      "look": null
+     },
+     "checks": [
+      {
+       "label": "Roster",
+       "mark": "nothing",
+       "word": "No entry",
+       "note": "Nobody is listed for the Stairwell door at 14:02:20."
+      },
+      {
+       "label": "Badge log",
+       "mark": "nothing",
+       "word": "No badge",
+       "note": "Stairwell door: no badge from 13:52:20 to 14:02:33."
+      },
+      {
+       "label": "Video",
+       "mark": "not_checked",
+       "word": "Not checked",
+       "note": "The agent did not look at the clip."
+      }
+     ],
+     "extra_checks": [],
+     "checked_intro": null,
+     "video": null
+    }
+   ],
+   "attached": [],
+   "updates": [
+    {
+     "at": 760,
+     "sentence": null,
+     "report": false
+    },
+    {
+     "at": 767,
+     "sentence": "A person wearing a black jacket with a yellow hood is visible inside the closed zone.",
+     "report": true
+    }
+   ],
+   "media": {
+    "still": {
+     "at": 740,
+     "ok": false,
+     "reason": "missing"
+    },
+    "clip": {
+     "from": 740,
+     "to": null,
+     "ok": false,
+     "reason": "missing",
+     "start": null,
+     "own": false
+    },
+    "credit": "Footage: MEVA dataset, Kitware Inc. and IARPA, mevadata.org, CC BY 4.0."
+   }
+  }
+ ]
+}
