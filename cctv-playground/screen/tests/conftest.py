@@ -29,6 +29,21 @@ def keep_logs_out_of_runs(tmp_path, monkeypatch):
     monkeypatch.setattr(usage, "USAGE_LOG", tmp_path / "usage.jsonl")
 
 
+@pytest.fixture(autouse=True)
+def own_address(monkeypatch):
+    """The server answers only at 127.0.0.1 or localhost on its own port, so a test client talks to
+    http://127.0.0.1:<the app's port> unless the test names another address."""
+    plain = TestClient.__init__
+
+    def at_own_address(self, app, base_url=None, *args, **kwargs):
+        if base_url is None:
+            port = getattr(app.state, "port", None) or app.state.settings.port
+            base_url = f"http://127.0.0.1:{port}"
+        plain(self, app, base_url, *args, **kwargs)
+
+    monkeypatch.setattr(TestClient, "__init__", at_own_address)
+
+
 @pytest.fixture
 def settings(tmp_path):
     return load_settings(ROOT / "screen/tests/fixtures/settings.test.yaml", data_dir=tmp_path / "data")

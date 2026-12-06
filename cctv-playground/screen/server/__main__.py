@@ -27,9 +27,10 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def build_app(settings, *, no_model: bool = False):
-    """With no_model the two paid routes refuse before a key is loaded: the browser tests start the server so."""
-    return create_app(settings, models=not no_model)
+def build_app(settings, *, no_model: bool = False, port: int | None = None):
+    """With no_model the two paid routes refuse before a key is loaded: the browser tests start the server so.
+    port is the port the server really takes, so that the app answers there and only there."""
+    return create_app(settings, models=not no_model, port=port)
 
 
 def free_port(start: int) -> int | None:
@@ -58,7 +59,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"No free port from {wanted} to {wanted + PORT_TRIES - 1}. Stop what is using them, or ask for another port.", file=sys.stderr)
         return 1
     print(f"Guard screen: http://{HOST}:{port}", flush=True)
-    uvicorn.run(build_app(settings, no_model=args.no_model), host=HOST, port=port, log_level="warning")
+    uvicorn.run(build_app(settings, no_model=args.no_model, port=port), host=HOST, port=port, log_level="warning")
     return 0
 
 

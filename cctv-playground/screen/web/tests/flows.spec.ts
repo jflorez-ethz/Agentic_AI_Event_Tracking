@@ -1894,6 +1894,19 @@ test.describe("site rules", () => {
     await expect(logRow(page, "R-003 dropped:").locator(".who2")).toHaveText("Guard on duty");
   });
 
+  test("the server takes only JSON from its own page, and a rule drop (a DELETE) from the page still works", async ({ page }) => {
+    await rules(page, "/#/rules/R-003");
+    const sent = page.waitForRequest((r) => r.method() === "DELETE" && r.url().includes("/api/rules/R-003"));
+    await page.getByRole("button", { name: "Drop", exact: true }).click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "Drop R-003" }).click();
+    const request = await sent;
+    expect(request.headers()["content-type"]).toBe("application/json");
+    expect((await request.response())?.status()).toBe(200);
+    await expect(page.locator("main h1")).toHaveText("Site rules");
+    await expect(page.locator(".rhead .rid")).toHaveText(["R-001", "R-002"]);
+    await expect(page.getByText("Send the request as JSON.")).toHaveCount(0);
+  });
+
   test("Reset to starter rules asks first, puts the rules back and the shift log says so", async ({ page }) => {
     await rules(page);
     await ruleCard(page, "R-001").getByRole("button", { name: "Switch off" }).click();

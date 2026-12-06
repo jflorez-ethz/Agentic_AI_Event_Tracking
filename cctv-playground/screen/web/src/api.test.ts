@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ApiError, ServerDown, addWish, checkRule, closeCard, dropRule, getRules, resetRules, saveRule, suggestRule, testRule, draftReport, getReportFacts, postEvent, reportFront, resetSession, setOnShift, startSession } from "./api";
+import { ApiError, ServerDown, addWish, askAssistant, checkRule, closeCard, dropRule, getRules, resetRules, saveRule, suggestRule, testRule, draftReport, getReportFacts, postEvent, reportFront, resetSession, setOnShift, startSession } from "./api";
 
 function answer(status: number, body: unknown) {
   return vi.fn(async (_url: string, _init?: RequestInit) => new Response(typeof body === "string" ? body : JSON.stringify(body), { status }));
@@ -137,5 +137,33 @@ describe("a rule suggested from an alert", () => {
   it("gives the server's sentence when the alert cannot start a rule", async () => {
     vi.stubGlobal("fetch", answer(409, { error: "A-001 is already explained by rule R-001." }));
     await expect(suggestRule("r1", "A-001", "2018-03-11T13:59:55")).rejects.toMatchObject({ status: 409, message: "A-001 is already explained by rule R-001." });
+  });
+});
+
+describe("only JSON leaves the page (the server refuses a POST or DELETE that is not JSON)", () => {
+  it("every call that changes something says content-type application/json, the rule drop included", async () => {
+    const fetcher = answer(200, { front: null, events: [], rules: {}, rule: {}, report: null });
+    vi.stubGlobal("fetch", fetcher);
+    const at = "2018-03-11T13:59:55";
+    await startSession("r1", "Guard on duty");
+    await resetSession("r1");
+    await setOnShift("r1", "Guard on duty", at);
+    await reportFront("r1", at);
+    await postEvent("r1", "opened", "A-009", at);
+    await closeCard("r1", "A-009", "real", "x", "", at);
+    await draftReport("r1", "A-009");
+    await checkRule("r1", {});
+    await testRule("r1", { only: "R-001" });
+    await saveRule("r1", {}, at);
+    await dropRule("r1", "R-004", at);
+    await resetRules("r1", at);
+    await addWish("r1", "Detect smoke", "perception");
+    await suggestRule("r1", "A-003", at);
+    await askAssistant("r1", "hello", at);
+    const writes = fetcher.mock.calls.map(([url, init]) => [String(url).split("?")[0], (init as RequestInit).method,
+      new Headers((init as RequestInit).headers).get("content-type")]);
+    expect(writes).toHaveLength(15);
+    for (const [url, method, kind] of writes) expect([url, method, kind]).toEqual([url, method === "DELETE" ? "DELETE" : "POST", "application/json"]);
+    expect(writes.filter(([, method]) => method === "DELETE")).toEqual([["/api/rules/R-004", "DELETE", "application/json"]]);
   });
 });

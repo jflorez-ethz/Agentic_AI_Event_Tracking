@@ -11,6 +11,7 @@ from .config import ROOT, RunConfig, Settings
 from . import actions, assistant, report, working
 from .errors import Refused
 from .model import run_line
+from .own_page import OwnPageOnly
 from .runfiles import RunFiles, load_run
 from .session import Session
 
@@ -31,13 +32,18 @@ def _run_summary(settings: Settings, config: RunConfig) -> dict:
 
 
 def create_app(settings: Settings, *, report_writer=None, assistant_factory=None, assistant_model=None,
-               models: bool = True) -> FastAPI:
-    """report_writer is the writer of the report draft (a test passes a fake; None builds the real one once a
+               models: bool = True, port: int | None = None) -> FastAPI:
+    """port is the port the server really listens on (default: the settings' port). The app answers only at
+    127.0.0.1 or localhost on that port, and only to its own page (own_page.py).
+
+    report_writer is the writer of the report draft (a test passes a fake; None builds the real one once a
     draft is asked for). assistant_model is the model of the rules assistant (a test passes a FunctionModel; None
     loads the key and uses the real one once a turn is asked for). assistant_factory is its old name."""
     model_of_assistant = assistant_model if assistant_model is not None else assistant_factory
     app = FastAPI(title="Guard screen", docs_url=None, redoc_url=None, openapi_url=None)
     app.state.settings = settings
+    app.state.port = settings.port if port is None else port
+    app.add_middleware(OwnPageOnly, port=app.state.port)     # before any route runs
 
     @app.exception_handler(Refused)
     def refused(_request, err: Refused) -> JSONResponse:

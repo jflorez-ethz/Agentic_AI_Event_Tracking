@@ -475,7 +475,7 @@ def test_the_never_seen_run_has_site_rules_off_and_every_changing_rule_route_is_
         client.post("/api/rules/test", json={"run": NEVER_SEEN, "rule": rule}),
         client.post("/api/rules/save", json={"run": NEVER_SEEN, "rule": rule, "replay_time": at}),
         client.post("/api/rules/suggest", json={"run": NEVER_SEEN, "card": "A-003", "replay_time": at}),
-        client.delete("/api/rules/R-001", params={"run": NEVER_SEEN, "replay_time": at}),
+        client.delete("/api/rules/R-001", params={"run": NEVER_SEEN, "replay_time": at}, headers={"content-type": "application/json"}),
         client.post("/api/rules/reset", json={"run": NEVER_SEEN, "replay_time": at}),
         client.post("/api/rules/wish", json={"run": NEVER_SEEN, "text": "Detect smoke", "needs": "perception"}),
     ]

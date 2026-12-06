@@ -375,13 +375,13 @@ def test_the_routes_answer_as_the_brief_says_and_never_show_a_path(settings, cli
     assert len(saved.json()["rules"]["rules"]) == 4 and saved.json()["rules"]["starter"] is False
     refused = post("/api/rules/save", rule=car_park(kinds=["fight"]), replay_time=DAY + "13:55:00")
     assert refused.status_code == 400 and refused.json()["error"].startswith("This rule is not allowed.")
-    behind = client.delete("/api/rules/R-004", params={"run": BASE, "replay_time": DAY + "13:50:00"})
+    behind = client.delete("/api/rules/R-004", params={"run": BASE, "replay_time": DAY + "13:50:00"}, headers={"content-type": "application/json"})
     answers.append(behind.text)
     assert behind.status_code == 409
-    dropped = client.delete("/api/rules/R-004", params={"run": BASE, "replay_time": DAY + "13:56:00"})
+    dropped = client.delete("/api/rules/R-004", params={"run": BASE, "replay_time": DAY + "13:56:00"}, headers={"content-type": "application/json"})
     answers.append(dropped.text)
     assert dropped.status_code == 200 and dropped.json()["events"][-1]["type"] == "rule_dropped"
-    assert client.delete("/api/rules/R-009", params={"run": BASE, "replay_time": DAY + "13:56:00"}).status_code == 404
+    assert client.delete("/api/rules/R-009", params={"run": BASE, "replay_time": DAY + "13:56:00"}, headers={"content-type": "application/json"}).status_code == 404
     reset = post("/api/rules/reset", replay_time=DAY + "13:57:00")
     assert reset.json()["events"][-1]["type"] == "rules_reset" and reset.json()["rules"]["starter"] is True
     wish = post("/api/rules/wish", text="Detect smoke", needs="perception")
@@ -550,5 +550,5 @@ def test_a_rule_cannot_be_suggested_from_a_card_that_is_not_on_screen_yet(settin
 
 def test_dropping_a_rule_without_a_time_is_a_plain_sentence(client):
     client.post("/api/session/start", json={"run": BASE, "name": "Guard on duty"})
-    answer = client.delete("/api/rules/R-003", params={"run": BASE})
+    answer = client.delete("/api/rules/R-003", params={"run": BASE}, headers={"content-type": "application/json"})
     assert (answer.status_code, answer.json()) == (400, {"error": "The request lacks the field replay_time."})

@@ -20,12 +20,16 @@ export class ServerDown extends Error {
   }
 }
 
+// The server takes a POST or a DELETE only as JSON (so that a page of another website cannot send one as plain text),
+// so every call that changes something says content-type application/json, a DELETE with no body included.
+const JSON_TYPE = { "content-type": "application/json" };
+
 async function call<T>(url: string, body?: unknown, method?: "DELETE", signal?: AbortSignal): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(url, method ? { method, signal }
+    response = await fetch(url, method ? { method, headers: JSON_TYPE, signal }
       : body === undefined ? { signal }
-      : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal });
+      : { method: "POST", headers: JSON_TYPE, body: JSON.stringify(body), signal });
   } catch {
     throw new ServerDown();
   }
