@@ -104,6 +104,9 @@
 /* "Replay, not live" in full where the header has room for it in one row; below 1300 px the short "Not live" (a screen reader always hears the whole) */
 .gs .live .live-short{display:none}
 @media (max-width:1299px){.gs .live .live-long{display:none}.gs .live .live-short{display:inline}}
+/* With "Cameras" in the views (addition 1, item 6) the header needs about 45 px more. Below 1340 px its buttons have 5 px at
+   their sides instead of 8 and its three blocks 8 px between them instead of 12, so it stays one row from 1260 px with every word still shown. */
+@media (max-width:1339px){.gs .head1 .fbtn{padding-left:5px;padding-right:5px}.gs .head1{column-gap:8px}}
 /* On the Shift log the head (title, sentence, filters) and the table share one column: the table stops at 1360 px (design), the head did
    not, so above 1392 px the filters ended up to 500 px to the right of the table's edge. Both stop at 1360 px. Only the Shift log: the
    Site rules views have no such table and keep their full-width head. */
@@ -120,3 +123,39 @@
 .gs .foot.folded.atend .mid{flex-basis:200px}
 /* Play, off at the end of the recording, looks like the other buttons that are off: the solid fill would leave its grey words at 1.4 to 1. */
 .gs .foot .fbtn.solid[aria-disabled=true]{background:transparent;color:var(--frame-sub);border-color:var(--frame-edge)}
+/* The Cameras view (cameras/Cameras.tsx): one tile per camera. App puts `oncams` on the screen's box, and `wallfit` while the tiles fit the
+   window as a wall (each row an equal share of the stage, the picture taking what the words leave); otherwise the tiles flow and the page
+   scrolls. A tile with an open alert carries the strip's mark and word; its title is a button stretched over the whole tile. */
+/* flowing, the stage is a plain block: as a flex column, Chrome gave the grid of 16:9 tiles the height of another layout pass
+   (2456 px for 1653 px of rows at 1260x700 with fifteen cameras) */
+.gs .stage.cams{display:block;padding:12px 16px;color:var(--page-text)}
+.gs.wallfit .stage.cams{display:flex;flex-direction:column}
+.gs .cams .wall{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));align-content:start}
+.gs.fit.oncams.wallfit{height:100vh}
+/* the rows are an equal share, never less than the words of a tile need; should a tile need more, the stage scrolls and nothing is cut */
+.gs.fit.oncams.wallfit .stage{overflow:auto}
+.gs.fit.oncams.wallfit .cams .wall{flex:1 1 auto;min-height:0;align-content:stretch}
+.gs.fit.oncams:not(.wallfit){height:auto}
+.gs.fit.oncams:not(.wallfit) .stage{overflow:visible}
+.gs .tile{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0;min-height:0;padding:6px 8px 7px;border:1px solid var(--strip-edge);border-radius:var(--radius-box);background:var(--strip);color:var(--text)}
+.gs .tile>*{flex:none}
+.gs .tile.has{border-width:2px;padding:5px 7px 6px}
+.gs .tile.has.hi{border-color:var(--high-edge)}
+.gs .tile.has.me{border-color:var(--med-edge)}
+.gs .tile.has.ex{border-style:dashed;border-color:var(--dash)}
+.gs .tile .thead{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;line-height:1.3}
+.gs .tile .tarea{color:var(--sub);font-size:14px}
+.gs .tile .tclock{margin-left:auto;font-size:14px}
+.gs .tile .talert{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-height:26px;line-height:1.25}
+.gs .tile .talert .open{font-size:14.5px}
+/* the whole tile answers a click on its card: the picture box is placed (position relative), so the click area goes above it */
+.gs .tile .talert .open:after{z-index:1}
+.gs .tile .tnone{font-size:13.5px;color:var(--sub)}
+.gs .tile .view{position:relative;aspect-ratio:16/9;min-height:0;background:var(--ph-bg);border:1px solid var(--ph-edge)}
+.gs .tile .view video{display:block;width:100%;height:100%;object-fit:contain}
+.gs .tile .view .ph{aspect-ratio:auto;height:100%;border:0;font-size:13.5px;padding:8px}
+.gs.wallfit .tile .view{aspect-ratio:auto;flex:1 1 0;contain:size}
+.gs.wallfit .tile .view .ph{overflow:auto}
+.gs .tile .tnote{font-size:13.5px;font-weight:600;line-height:1.3}
+.gs .tile .tcredit{font-size:12.5px;line-height:1.35}
+.gs .tile .thead,.gs .tile .talert,.gs .tile .tnote,.gs .tile .tcredit{overflow-wrap:anywhere}

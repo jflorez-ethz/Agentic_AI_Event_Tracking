@@ -48,9 +48,13 @@ export interface Card {
   };
 }
 
+/** The camera's own recording for the Cameras view: start is the second of the run of its first picture. */
+export interface CameraVideo { ok: boolean; reason: string | null; start: number | null; duration: number | null }
+
 export interface Camera {
   id: string; area: string; doors: string[]; neighbors: string[];
   degraded: [number, number][]; not_judged: [number, number][];
+  video?: CameraVideo; credit?: string | null;
 }
 
 export interface RunModel {

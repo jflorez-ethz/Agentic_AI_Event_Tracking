@@ -576,6 +576,15 @@ export const states: ScreenState[] = [
   { name: "looking-back-lanes", path: "/?look=13:53:20&open=A-002&bar=open#/inbox", before: (page) => fresh(page, { front: "13:59:55" }) },
   { name: "second-run-lanes", path: `/?run=${NEVER_SEEN}&t=12:03:30&open=A-015&bar=open#/inbox`, before: (page) => fresh(page, { run: NEVER_SEEN, front: "12:03:30" }) },
   { name: "lanes-long-content", path: "/?t=13:59:55&open=A-001&bar=open#/inbox", before: then(started, (page) => longContent(page, true)) },
+  // ---- the Cameras view (addition 1, item 6): the sample has no footage, so each tile says why ----
+  { name: "cameras", path: "/?t=13:59:55#/cameras", before: started },
+  { name: "cameras-quiet", path: "/?t=13:50:05#/cameras", before: started },
+  { name: "cameras-never-seen", path: `/?run=${NEVER_SEEN}&t=12:03:30#/cameras`, before: (page) => fresh(page, { run: NEVER_SEEN, front: "12:03:30" }) },
+  { name: "cameras-images-off", path: "/?t=13:59:55#/cameras", before: then(started, imagesOff) },
+  { name: "cameras-status", path: "/?run=status-fixture&t=13:59:55#/cameras", before: withRun("status-fixture") },
+  { name: "cameras-lanes", path: "/?t=13:59:55&bar=open#/cameras", before: started },
+  { name: "cameras-looking-back", path: "/?look=13:53:20#/cameras", before: (page) => fresh(page, { front: "13:59:55" }) },
+  { name: "cameras-long-content", path: "/?t=13:59:55#/cameras", before: then(started, (page) => longContent(page, true)) },
 ];
 
 /** The path of a state with `theme=<theme>` in its query (before the hash). */

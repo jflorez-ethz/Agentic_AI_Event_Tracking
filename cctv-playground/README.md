@@ -234,7 +234,14 @@ This works on a fresh clone. Without the videos and the recorded runs on the mac
 - A band says "Looking back at" that time, and the screen shows what it showed then.
 - Acknowledge, Close and rule changes are off, and nothing is logged. "Return to the front" brings you back.
 
-**7. The end.** At 14:04:00 the replay bar says "End of the recording" and offers "Replay from the start".
+**7. Watch the cameras.** Press "Cameras" in the header, or open `http://127.0.0.1:8787/?t=13:59:55#/cameras`.
+
+- One tile per camera, each with its id, area, the replay time and the credit of its footage. All seven fit the window without scrolling.
+- A camera with an open alert shows its mark and word, for example CAM-05: "Medium, Unattended object, A-009". Click the tile, or Tab to it and press Enter, and the card opens in the Inbox.
+- On a fresh clone each tile says "No image. The video file of this camera is not on this machine." With the videos on the machine, the tiles play muted and follow Play, Pause, the speeds, Next alert, the timeline and looking back, within half a second of the clock.
+- "Images" in the header hides every picture at once.
+
+**8. The end.** At 14:04:00 the replay bar says "End of the recording" and offers "Replay from the start".
 
 **Other things to open**
 

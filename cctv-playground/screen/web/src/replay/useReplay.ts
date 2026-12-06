@@ -22,6 +22,8 @@ export interface Replay {
   returnToFront(): void;   // ends a look; the replay stays as it was (paused)
   previousAlert(): void;   // looks at the first appearance of the card before the time now shown; nothing when there is none
   restart(): void;         // the front goes back to the run start, no look, playing: only for a new session
+  /** The time the screen shows, with its fraction, at this very moment: the look, or the front as it grows between ticks. */
+  exactNow(): number;
 }
 
 /**
@@ -36,6 +38,8 @@ export function useReplay(model: RunModel | null, start?: { t?: number; paused?:
   const look = start?.look ?? null;
 
   const exact = useRef(first);              // the front with its fraction; the state holds the whole second
+  const stamped = useRef(0);                // the wall time (performance.now) at which `exact` was last set
+  const ticking = useRef(false);            // the timer that grows the front is running
   const [front, setFront] = useState(Math.floor(first));
   const [playing, setPlaying] = useState(start?.paused === false && first < duration);
   const [speed, chooseSpeed] = useState<Speed>(1);
@@ -51,6 +55,7 @@ export function useReplay(model: RunModel | null, start?: { t?: number; paused?:
   if (runId !== seenRun) {
     setSeenRun(runId);
     exact.current = first;
+    stamped.current = performance.now();
     setFront(Math.floor(first));
     setView(look !== null ? lookTarget(first, look) : null);
     setPlaying(false);
@@ -60,14 +65,17 @@ export function useReplay(model: RunModel | null, start?: { t?: number; paused?:
   useEffect(() => {
     if (!playing) return;
     let last = performance.now();
+    stamped.current = last;
+    ticking.current = true;
     const timer = window.setInterval(() => {
       const at = performance.now();
       exact.current = advance(exact.current, at - last, speed, duration);
       last = at;
+      stamped.current = at;
       setFront(Math.floor(exact.current));
       if (exact.current >= duration) setPlaying(false);
     }, TICK_MS);
-    return () => window.clearInterval(timer);
+    return () => { ticking.current = false; window.clearInterval(timer); };
   }, [playing, speed, duration]);
 
   const play = useCallback(() => {
@@ -80,6 +88,7 @@ export function useReplay(model: RunModel | null, start?: { t?: number; paused?:
   const jumpTo = useCallback((s: number) => {
     if (!(s > exact.current)) return;
     exact.current = Math.min(s, duration);
+    stamped.current = performance.now();
     setFront(Math.floor(exact.current));
     setView(null);
     if (exact.current >= duration) setPlaying(false);
@@ -98,10 +107,20 @@ export function useReplay(model: RunModel | null, start?: { t?: number; paused?:
   }, [lookAt]);
   const restart = useCallback(() => {
     exact.current = 0;
+    stamped.current = performance.now();
     setFront(0);
     setView(null);
     setPlaying(duration > 0);
   }, [duration]);
 
-  return { front, view, now: view ?? front, playing, speed, play, pause, nextSpeed, setSpeed: chooseSpeed, jumpTo, lookAt, returnToFront, previousAlert, restart };
+  // between two ticks the front grows at the speed the running timer uses; before that timer starts it stands still
+  const moving = useRef({ speed, duration });
+  moving.current = { speed, duration };
+  const exactNow = useCallback(() => {
+    if (viewNow.current !== null) return viewNow.current;
+    if (!ticking.current) return exact.current;
+    return advance(exact.current, performance.now() - stamped.current, moving.current.speed, moving.current.duration);
+  }, []);
+
+  return { front, view, now: view ?? front, playing, speed, play, pause, nextSpeed, setSpeed: chooseSpeed, jumpTo, lookAt, returnToFront, previousAlert, restart, exactNow };
 }

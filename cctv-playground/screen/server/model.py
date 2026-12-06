@@ -189,6 +189,15 @@ def _card(run: RunFiles, book: RuleBook, row: dict, settings: Settings) -> dict:
     }
 
 
+def _camera_video(run: RunFiles, settings: Settings, camera: str) -> dict:
+    """The camera's own recording for the Cameras view, and the credit line of its footage source."""
+    found, start, duration = media.camera_video(run, settings, camera)
+    ok = not isinstance(found, str)
+    source = settings.source_of(camera)
+    return {"video": {"ok": ok, "reason": None if ok else found, "start": start, "duration": duration},
+            "credit": source.credit if source else None}
+
+
 def run_line(run: RunFiles) -> str:
     """The line under the site name: the date and whether the site is closed, or why site rules are off."""
     if run.records is None:
@@ -214,6 +223,6 @@ def build_model(run: RunFiles, events: list[dict], settings: Settings) -> dict:
                 "site_records": run.records is not None, "rules_on": run.records is not None},
         "targets_s": dict(settings.targets_s), "nearby_window_s": settings.nearby_window_s,
         "cameras": [{"id": c.id, "area": c.zone, "doors": list(c.doors), "neighbors": list(c.neighbors),
-                     **camera_status[c.id]} for c in run.site.cameras],
+                     **camera_status[c.id], **_camera_video(run, settings, c.id)} for c in run.site.cameras],
         "cards": cards,
     }

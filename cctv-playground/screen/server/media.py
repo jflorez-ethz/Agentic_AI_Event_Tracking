@@ -17,6 +17,7 @@ from .runfiles import RunFiles
 
 REASONS = ("hidden", "source_off", "missing", "unplayable")
 KINDS = ("still", "clip")
+CAMERA = "camera"   # a camera's own recording, for the Cameras view
 PICTURES = (".jpg", ".jpeg", ".png")
 CLIPS = (".mp4",)
 # formats of pictures and videos a browser cannot show here: a file of one of these is "unplayable", not "missing"
@@ -92,23 +93,48 @@ def _index_entry(index: Path, camera: str) -> dict | None:
     return next((c for c in cameras or [] if isinstance(c, dict) and c.get("id") == camera), None)
 
 
-def _own_clip(run: RunFiles, settings: Settings, camera: str) -> tuple[Found, float | None]:
-    """The camera's own recording, and where it starts on the run's clock. From the index of the converted videos
-    when the run has one on this machine (screen/tools/convert_videos.py writes it); else from the live index: its
-    entry there, else its entry in the index in use (the sample's index keeps the file names). No index is no file."""
+def _own_entry(run: RunFiles, camera: str) -> tuple[Path, dict] | None:
+    """The index that names the camera's own recording, and the camera's entry in it. From the index of the converted
+    videos when the run has one on this machine (screen/tools/convert_videos.py writes it); else from the live index:
+    the camera's entry there, else its entry in the index in use (the sample's index keeps the file names)."""
     videos = run.config.videos
     if videos is not None and videos.is_file():
         entry = _index_entry(videos, camera)
         if entry is not None:
-            return _first([_look(settings, videos.parent, entry.get("file"), CLIPS, OTHER_CLIPS)]), _seconds(run, entry.get("start"))
+            return videos, entry
     live = run.config.live_index
     if not live.is_file():
-        return "missing", None
+        return None
     entry = _index_entry(live, camera) or _index_entry(run.config.index, camera)
-    if entry is None:
+    return (live, entry) if entry is not None else None
+
+
+def _own_clip(run: RunFiles, settings: Settings, camera: str) -> tuple[Found, float | None]:
+    """The camera's own recording, and where it starts on the run's clock. No index is no file."""
+    found = _own_entry(run, camera)
+    if found is None:
         return "missing", None
-    found = _first([_look(settings, live.parent, entry.get("file"), CLIPS, OTHER_CLIPS)])
-    return found, _seconds(run, entry.get("start"))
+    index, entry = found
+    return _first([_look(settings, index.parent, entry.get("file"), CLIPS, OTHER_CLIPS)]), _seconds(run, entry.get("start"))
+
+
+def camera_video(run: RunFiles, settings: Settings, camera: str) -> tuple[Found, float | None, float | None]:
+    """For the Cameras view: the camera's own recording, or why there is none; its start on the run's clock and its
+    length in seconds (None when there is no file). A run read from the sample has no footage (decision 24)."""
+    reason = _source_reason(settings, camera)
+    if reason:
+        return reason, None, None
+    if run.config.from_sample:
+        return "missing", None, None
+    found, start = _own_clip(run, settings, camera)
+    if not isinstance(found, Path):
+        return found, None, None
+    _index, entry = _own_entry(run, camera)  # type: ignore[misc]
+    try:
+        duration = round(float(entry.get("duration_s")), 3)
+    except (TypeError, ValueError):
+        duration = None
+    return found, start, duration
 
 
 # the recorder names a clip CAM-05_20180311-135845_135915.mp4: the camera, the day and time it starts, the time it ends

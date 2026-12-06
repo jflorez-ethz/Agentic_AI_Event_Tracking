@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { RunSummary } from "./api";
 import { readAddress, readLook } from "./address";
+import { Cameras } from "./cameras/Cameras";
 import { Bands } from "./frame/Bands";
 import { Header, type View } from "./frame/Header";
 import { NamePrompt } from "./frame/NamePrompt";
@@ -25,6 +26,7 @@ type Theme = "light" | "dark";
 function viewOfHash(hash: string): View {
   if (hash.startsWith("#/log")) return "log";
   if (hash.startsWith("#/rules")) return "rules";
+  if (hash.startsWith("#/cameras")) return "cameras";
   return "inbox";
 }
 
@@ -133,6 +135,14 @@ export function App() {
     return () => window.clearInterval(timer);
   }, [replay.playing, started, reportFront]);
 
+  // a test aid: the replay time with its fraction, to measure how close the camera tiles are to the clock
+  const { exactNow } = replay;
+  useEffect(() => {
+    (window as unknown as { __guardScreenClock?: () => number }).__guardScreenClock = exactNow;
+  }, [exactNow]);
+  // the Cameras view fits the window (a wall of tiles) or flows (the page scrolls): it says which
+  const [wallFit, setWallFit] = useState(false);
+
   const duration = model?.run.duration_s ?? 0;
   const { jumpTo: moveFront } = replay;
   const jumpTo = useCallback((s: number) => {
@@ -149,6 +159,12 @@ export function App() {
     window.history.replaceState(null, "", url);
     if (!lookingNow.current) log("opened", card, frontNow.current);   // while looking back only the panel changes
   }, [log]);
+
+  // a click on a camera tile with an open alert: that card, opened in the Inbox
+  const openFromWall = useCallback((card: string) => {
+    window.location.hash = "#/inbox";
+    openCard(card);
+  }, [openCard]);
 
   // the queue beside the panel, or the page scrolling as a whole with an open card alone on the stage (ui/layout.ts)
   const screen = useRef<HTMLDivElement>(null);
@@ -277,7 +293,7 @@ export function App() {
   const startCommand = settings?.start_command ?? FALLBACK_START_COMMAND;
 
   return (
-    <div className={`gs ${theme} fit${view === "inbox" ? ` onbox${side ? " side" : ""}` : ""}`} ref={screen}>
+    <div className={`gs ${theme} fit${view === "inbox" ? ` onbox${side ? " side" : ""}` : ""}${view === "cameras" ? ` oncams${wallFit ? " wallfit" : ""}` : ""}`} ref={screen}>
       {model && state && atFront && (
         <Header
           run={model.run}
@@ -312,6 +328,9 @@ export function App() {
             <Inbox model={model} state={state} onOpen={openCard} onBack={closeView} side={side} onAcknowledge={acknowledge} acknowledged={acknowledged} closing={closing} jumpTo={jumpTo} images={images} />
           ) : view === "log" ? (
             <ShiftLog model={model} events={events} t={replay.now} onOpen={openCard} />
+          ) : view === "cameras" ? (
+            <Cameras model={model} state={state} run={model.run.id} images={images} box={screen} onFit={setWallFit} onOpen={openFromWall}
+              replay={{ now: replay.now, playing: replay.playing, speed: replay.speed, looking, exactNow }} />
           ) : (
             <Rules model={model} hash={hash} front={front} looking={looking} onReturn={replay.returnToFront} onOpen={openCard}
               queue={session.queue} onWritten={session.reload} events={events} onShift={session.onShift} onResetAndReplay={resetAndReplay} />

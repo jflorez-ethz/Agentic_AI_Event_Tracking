@@ -4119,7 +4119,7 @@ test.describe("the header in one row", () => {
           visible: (e.textContent ?? "").replace(/\s+/g, " ").trim(),
           name: (e.getAttribute("aria-label") ?? e.textContent ?? "").replace(/\s+/g, " ").trim(),
         })));
-        expect(pairs.length).toBe(9);
+        expect(pairs.length).toBe(10);   // addition 1, item 6: the Cameras link is the tenth
         for (const p of pairs) expect(p.name.startsWith(p.visible), `"${p.name}" does not start with "${p.visible}"`).toBe(true);
       });
     });

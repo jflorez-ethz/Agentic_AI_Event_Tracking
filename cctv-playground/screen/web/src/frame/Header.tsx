@@ -3,12 +3,13 @@ import type { RunSummary } from "../api";
 import type { RunModel } from "../state/types";
 import { Menu } from "../ui/Menu";
 
-export type View = "inbox" | "log" | "rules";
+export type View = "inbox" | "log" | "rules" | "cameras";
 
 const VIEWS: { view: View; label: string }[] = [
   { view: "inbox", label: "Inbox" },
   { view: "log", label: "Shift log" },
   { view: "rules", label: "Site rules" },
+  { view: "cameras", label: "Cameras" },
 ];
 
 interface Props {

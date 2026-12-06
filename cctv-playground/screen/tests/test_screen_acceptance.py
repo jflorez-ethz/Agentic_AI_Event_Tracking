@@ -145,7 +145,9 @@ def test_no_answer_of_a_whole_session_holds_the_key_or_a_path(app_client, settin
 # --- check 16: with every source off ----------------------------------------------------------------------------
 def without_media(model: dict) -> dict:
     cards = [{k: v for k, v in c.items() if k != "media"} for c in model["cards"]]
-    return {**model, "cards": cards}
+    # addition 1, item 6: a camera's own recording (the Cameras view) is an image too
+    cameras = [{k: v for k, v in c.items() if k != "video"} for c in model["cameras"]]
+    return {**model, "cards": cards, "cameras": cameras}
 
 
 def test_with_every_source_off_the_screen_answers_as_before_except_for_the_images(settings, tmp_path):

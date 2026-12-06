@@ -9,7 +9,7 @@ type Item = Omit<PanelState["figures"]["still"], "fromClip"> & { seek?: number |
 /** The footage has no sound. The captions rule wants a captions track, so the browser makes one: a single cue that says so. */
 const NO_SOUND = "WEBVTT\n\n00:00:00.000 --> 00:00:05.000\nThis recording has no sound.\n";
 
-function Captions() {
+export function Captions() {
   const [src, setSrc] = useState<string | null>(null);
   useEffect(() => {
     const url = URL.createObjectURL(new Blob([NO_SOUND], { type: "text/vtt" }));

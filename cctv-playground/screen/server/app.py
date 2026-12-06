@@ -1,9 +1,12 @@
 """The guard screen's local server: every route, built by create_app."""
 from __future__ import annotations
 
+import re
+from pathlib import Path
+
 from fastapi import FastAPI, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from . import media
@@ -19,6 +22,28 @@ DIST = ROOT / "screen" / "web" / "dist"
 START_COMMAND = "python -m screen.server"
 NOT_BUILT = "The front end is not built yet. Run: cd screen/web && npm install && npm run build"
 NO_MODEL = "This server was started with --no-model, so it calls no model."
+# An open range of a video ("bytes=N-") is answered with this much at most. A browser opens at most six connections to one
+# server, and a video holds its connection for as long as its answer lasts, so with whole answers the seventh camera of
+# the Cameras view never loaded. With pieces each video gives its connection back and asks again for the next piece.
+PIECE = 2 * 1024 * 1024
+_OPEN_RANGE = re.compile(r"^bytes=(\d+)-$")
+
+
+def media_answer(found: Path, request: Request):
+    """A picture or a video from disk. An open range of a video is answered with one piece (PIECE); anything else as asked."""
+    match = _OPEN_RANGE.match(request.headers.get("range", "").strip())
+    if found.suffix.lower() != ".mp4" or not match:
+        return FileResponse(found)
+    size = found.stat().st_size
+    start = int(match[1])
+    if start >= size:
+        return Response(status_code=416, headers={"content-range": f"bytes */{size}"})
+    end = min(size - 1, start + PIECE - 1)
+    with found.open("rb") as f:
+        f.seek(start)
+        data = f.read(end - start + 1)
+    return Response(data, status_code=206, media_type="video/mp4",
+                    headers={"content-range": f"bytes {start}-{end}/{size}", "accept-ranges": "bytes"})
 
 
 def _run_summary(settings: Settings, config: RunConfig) -> dict:
@@ -278,16 +303,23 @@ def create_app(settings: Settings, *, report_writer=None, assistant_factory=None
         return assistant.example(settings)
 
     @app.get("/api/media/{camera}")
-    def get_media(camera: str, run: str | None = None, card: str | None = None, kind: str | None = None,
+    def get_media(request: Request, camera: str, run: str | None = None, card: str | None = None, kind: str | None = None,
                   images: str | None = None):
-        """A card's still or clip. When there is no file the answer is 404 with the reason, never a path."""
+        """A card's still or clip, or a camera's own recording (kind camera). When there is no file the answer is 404
+        with the reason, never a path."""
         if images == "off":
             return JSONResponse({"reason": "hidden"}, status_code=404)
         files = run_of(run)
-        if kind not in media.KINDS:
-            raise Refused("Ask for kind still or kind clip.", 404)
+        if kind not in (*media.KINDS, media.CAMERA):
+            raise Refused("Ask for kind still, clip or camera.", 404)
         if camera not in {c.id for c in files.site.cameras}:
             raise Refused(f"There is no camera {camera} in this run.", 404)
+        if kind == media.CAMERA:
+            # the camera's own recording, for the Cameras view: no card is needed
+            found = media.camera_video(files, settings, camera)[0]
+            if isinstance(found, str):
+                return JSONResponse({"reason": found}, status_code=404)
+            return media_answer(found, request)
         if not card:
             raise Refused("Say which card the image is for.", 404)
         if not any(r["card"] == card and r["camera"] == camera for r in files.cards):
@@ -296,7 +328,7 @@ def create_app(settings: Settings, *, report_writer=None, assistant_factory=None
         found = media.find(files, settings, card, kind)
         if isinstance(found, str):
             return JSONResponse({"reason": found}, status_code=404)
-        return FileResponse(found)
+        return media_answer(found, request)
 
     if (DIST / "index.html").is_file():
         app.mount("/", StaticFiles(directory=DIST, html=True), name="front-end")
