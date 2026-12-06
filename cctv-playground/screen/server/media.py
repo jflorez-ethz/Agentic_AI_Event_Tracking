@@ -93,8 +93,14 @@ def _index_entry(index: Path, camera: str) -> dict | None:
 
 
 def _own_clip(run: RunFiles, settings: Settings, camera: str) -> tuple[Found, float | None]:
-    """The camera's own recording, under the live index, and where it starts on the run's clock. Its entry there,
-    else its entry in the index in use (the sample's index keeps the file names). No live index is no file."""
+    """The camera's own recording, and where it starts on the run's clock. From the index of the converted videos
+    when the run has one on this machine (screen/tools/convert_videos.py writes it); else from the live index: its
+    entry there, else its entry in the index in use (the sample's index keeps the file names). No index is no file."""
+    videos = run.config.videos
+    if videos is not None and videos.is_file():
+        entry = _index_entry(videos, camera)
+        if entry is not None:
+            return _first([_look(settings, videos.parent, entry.get("file"), CLIPS, OTHER_CLIPS)]), _seconds(run, entry.get("start"))
     live = run.config.live_index
     if not live.is_file():
         return "missing", None

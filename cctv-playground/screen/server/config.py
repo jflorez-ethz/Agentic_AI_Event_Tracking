@@ -35,6 +35,7 @@ class RunConfig:
     site_profile: Path | None
     perception: Path | None
     default: bool
+    videos: Path | None = None  # an index of the camera videos made playable (screen/tools/convert_videos.py), used when there
 
 
 @dataclass(frozen=True)
@@ -69,7 +70,7 @@ DEFAULT_SETTINGS = ROOT / "screen" / "settings.yaml"
 
 _SOURCE_KEYS = {"used", "show_images", "credit", "cameras"}
 _RUN_KEYS = {"id", "name", "folder", "index", "sample", "site_records", "rules", "site_profile",
-             "perception", "default"}
+             "perception", "default", "videos"}
 
 
 def _stop(sentence: str) -> SystemExit:
@@ -124,6 +125,7 @@ def load_settings(path: Path | None = None, *, root: Path | None = None,
             site_profile=under_root(entry.get("site_profile")),
             perception=under_root(entry.get("perception")),
             default=bool(entry.get("default", False)),
+            videos=under_root(entry.get("videos")),
         ))
     defaults = [r.id for r in runs if r.default]
     if not defaults:

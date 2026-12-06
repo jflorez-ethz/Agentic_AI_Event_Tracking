@@ -172,6 +172,13 @@ python -m screen.server
 cd screen/web && npm run build && cd ../..
 ```
 
+The never-seen run's videos are `.avi` files outside this folder, so the screen cannot play them as they are. One command converts them to mp4 inside `never_seen/videos/` (git-ignored) and writes an index there that the screen uses instead. It needs ffmpeg (`brew install ffmpeg`), asks before it overwrites anything, and prints what it wrote. The four MEVA videos are scaled down to 960 px wide.
+
+```
+# the never-seen videos, playable on the screen: free, takes a few minutes
+.venv/bin/python screen/tools/convert_videos.py
+```
+
 Useful addresses: `http://127.0.0.1:8787/?t=13:59:55&open=A-009` opens the inbox at that replay time with a card open; `&theme=dark` and `&bar=open` choose the dark theme and the camera lanes; `?run=20261204-141838` opens the never-seen run.
 
 ### Try it in five minutes

@@ -19,6 +19,7 @@ runs:
     index: never_seen/objects/index.json
     sample: screen/sample/20261204-141838
     site_records: null                         # no site records: site rules are off
+    videos: never_seen/videos/index.json       # the videos as mp4, made by screen/tools/convert_videos.py; used when there
 assistant_example: runs/rules/20261204-185059/conversation.json   # else screen/sample/assistant-example.json
 sources:                        # one entry per footage source; used: false leaves its cameras and their alerts out
   meva:
