@@ -1,5 +1,8 @@
 import type { PanelState, PartStep } from "../state/types";
 import { Tick } from "../ui/Icon";
+import type { Answering } from "./closing";
+import { CloseForm } from "./CloseForm";
+import { NotRightForm } from "./NotRightForm";
 import { Nums } from "./Nums";
 import { RuleText } from "./RuleText";
 
@@ -12,21 +15,39 @@ const BUTTONS: Record<Button, { label: string; key: string; main: boolean; can: 
   not_right: { label: "Not right, treat as an alert", key: "N", main: false, can: "notRight" },
 };
 
-interface Actions { onAcknowledge: () => void }
+interface Actions { onAcknowledge: () => void; answering: Answering }
 
-/** One button of a step. A button that cannot be used now is dashed and says so to a screen reader. Only Acknowledge does anything yet. */
+/** One button of a step. A button that cannot be used now is dashed and says so to a screen reader. */
 function PartButton({ button, can, actions }: { button: Button; can: PanelState["can"]; actions: Actions }) {
   const { label, key, main, can: allowed } = BUTTONS[button];
   const on = can[allowed];
-  const act = () => { if (on && button === "acknowledge") actions.onAcknowledge(); };
+  const { answering } = actions;
+  const act = () => {
+    if (!on) return;
+    if (button === "acknowledge") actions.onAcknowledge();
+    else if (button === "close") answering.openClose();
+    else if (button === "confirm") answering.confirm();
+    else answering.openNotRight();
+  };
   return (
-    <button className={`btn${on && main ? " main" : ""}`} aria-disabled={on ? undefined : true} onClick={act}>
+    <button className={`btn${on && main ? " main" : ""}`} aria-disabled={on ? undefined : true} data-answer={button} onClick={act}>
       {label}<span className="key" aria-hidden="true">{key}</span>
     </button>
   );
 }
 
-function Step({ step, number, can, actions }: { step: PartStep; number: number; can: PanelState["can"]; actions: Actions }) {
+/** The form that opens in place of a step's buttons: the close form on the close step, Not right on the answer step. */
+function formOf(step: PartStep, panel: PanelState, answering: Answering) {
+  const { form } = answering;
+  if (!form) return null;
+  if (form.kind === "close" && step.buttons.includes("close")) return <CloseForm panel={panel} answering={answering} what={form.what} />;
+  if (form.kind === "not_right" && step.buttons.includes("not_right")) return <NotRightForm answering={answering} />;
+  return null;
+}
+
+function Step({ step, number, panel, actions }: { step: PartStep; number: number; panel: PanelState; actions: Actions }) {
+  const form = formOf(step, panel, actions.answering);
+  const { can } = panel;
   return (
     <li className="step">
       {step.done
@@ -35,14 +56,14 @@ function Step({ step, number, can, actions }: { step: PartStep; number: number; 
       <span>
         <strong>{step.lead}</strong>{" "}
         {step.rule ? <RuleText text={step.text} rule={step.rule} /> : <Nums text={step.text} />}
-        {step.buttons.map((button) => <PartButton key={button} button={button} can={can} actions={actions} />)}
+        {form ?? step.buttons.map((button) => <PartButton key={button} button={button} can={can} actions={actions} />)}
       </span>
     </li>
   );
 }
 
-export function YourPart({ panel, onAcknowledge }: { panel: PanelState; onAcknowledge: () => void }) {
-  const actions = { onAcknowledge };
+export function YourPart({ panel, onAcknowledge, answering }: { panel: PanelState; onAcknowledge: () => void; answering: Answering }) {
+  const actions = { onAcknowledge, answering };
   const { part } = panel;
   return (
     <section className="part" aria-labelledby="p1">
@@ -51,8 +72,9 @@ export function YourPart({ panel, onAcknowledge }: { panel: PanelState; onAcknow
       {part.instructions.map((text) => <p key={text} className="proc">{text}</p>)}
       {part.notes.map((text) => <p key={text} className="fine">{text}</p>)}
       <ol className="steps">
-        {part.steps.map((step, i) => <Step key={i} step={step} number={i + 1} can={panel.can} actions={actions} />)}
+        {part.steps.map((step, i) => <Step key={i} step={step} number={i + 1} panel={panel} actions={actions} />)}
       </ol>
+      {answering.refusal && !answering.form && <p className="hint" role="alert">{answering.refusal}</p>}
       {panel.closeBlocked && <p className="fine">{panel.closeBlocked}</p>}
       {part.fine && <p className="fine">{part.fine}</p>}
       {part.off && <p className="fine">{part.off}</p>}

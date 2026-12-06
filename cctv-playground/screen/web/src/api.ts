@@ -63,6 +63,8 @@ export interface SettingsAnswer {
   runs: RunSummary[];
   sources: Record<string, SourceInfo>;
   start_command: string;
+  reasons: { real: string[]; false_alarm: string[] };   // the lists of the close form
+  reason_other: string;                                  // the reason that needs a note
 }
 
 export async function getSettings(): Promise<SettingsAnswer> {
@@ -96,3 +98,33 @@ export const setOnShift = (run: string, name: string, replayTime: string) => cal
 export const reportFront = (run: string, replayTime: string) => call<Written>("/api/session/front", { run, replay_time: replayTime });
 export const postEvent = (run: string, type: "opened" | "acknowledged", card: string, replayTime: string) =>
   call<Written>("/api/events", { run, type, card, replay_time: replayTime });
+
+/** What the guard answers when closing a card. */
+export type CloseWhat = "real" | "false_alarm" | "confirm" | "not_right";
+
+export const closeCard = (run: string, card: string, what: CloseWhat, reason: string, note: string, replayTime: string) =>
+  call<Written & { report: string | null }>(`/api/cards/${encodeURIComponent(card)}/close`, { run, what, reason, note, replay_time: replayTime });
+
+/** The text a model wrote for the report, and the checker's result. */
+export interface ReportDraft {
+  title: string; summary: string; timeline: { time: string; what: string }[];
+  context_checked: string[]; open_points: string[]; flags: string[]; checks: string;
+}
+
+/** The facts of a card's report, as laid out in the report template. */
+export interface ReportFacts {
+  card: string; title: string;
+  fields: [string, string | null][];
+  timeline: [string, string][];
+  context_checked: string[];
+  action: string | null;
+  draft: ReportDraft | null;
+  reviewed_by: string | null;
+}
+
+export const getReportFacts = (run: string, card: string) =>
+  call<ReportFacts>(`/api/cards/${encodeURIComponent(card)}/report-facts?run=${encodeURIComponent(run)}`);
+
+/** The one paid call: it asks a model to write the report text. Only a press on "Draft the report" sends it. */
+export const draftReport = (run: string, card: string) =>
+  call<ReportDraft>(`/api/cards/${encodeURIComponent(card)}/report-draft`, { run, confirm_paid: true });

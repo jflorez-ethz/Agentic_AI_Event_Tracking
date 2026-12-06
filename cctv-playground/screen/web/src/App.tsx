@@ -6,6 +6,7 @@ import { ReplayBar } from "./frame/ReplayBar";
 import { Inbox } from "./inbox/Inbox";
 import { useReplay } from "./replay/useReplay";
 import { useSession } from "./session/useSession";
+import { TYPING } from "./ui/typing";
 import { recall, remember } from "./settings";
 import { stateAt } from "./state/stateAt";
 import { clock } from "./state/time";
@@ -21,8 +22,6 @@ function viewOfHash(hash: string): View {
 const STAGE_TITLE: Record<View, string> = { inbox: "Inbox", log: "Shift log", rules: "Site rules" };
 const FALLBACK_START_COMMAND = "python -m screen.server";
 const REPORT_EVERY_MS = 5000;
-/** Where the key A means nothing: a field, a list, a text area, or any dialog. */
-const TYPING = "input, select, textarea, [contenteditable=''], [contenteditable='true'], [role='dialog'], [role='alertdialog']";
 
 function Alert({ children, action, label }: { children: React.ReactNode; action: () => void; label: string }) {
   return (
@@ -121,6 +120,17 @@ export function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const { close: closeCard, onShift, settings: serverSettings } = session;
+  const closing = useMemo(() => ({
+    onShift,
+    reasons: serverSettings?.reasons ?? { real: [], false_alarm: [] },
+    other: serverSettings?.reason_other ?? "",
+    events,
+    close: (card: string, what: "real" | "false_alarm" | "confirm" | "not_right", reason: string, note: string) =>
+      closeCard(card, what, reason, note, frontNow.current),
+    changeName: () => setChanging(true),
+  }), [onShift, serverSettings, events, closeCard]);
+
   const startShift = useCallback(async (name: string) => {
     const refusal = await session.start(name);
     if (refusal === null) replay.play();
@@ -162,7 +172,7 @@ export function App() {
       {model && state && atFront && (
         <>
           {view === "inbox" ? (
-            <Inbox model={model} state={state} onOpen={openCard} onAcknowledge={acknowledge} jumpTo={jumpTo} images={images} />
+            <Inbox model={model} state={state} onOpen={openCard} onAcknowledge={acknowledge} closing={closing} jumpTo={jumpTo} images={images} />
           ) : (
             <main className="stage"><h1 className="sr">{STAGE_TITLE[view]}</h1></main>
           )}

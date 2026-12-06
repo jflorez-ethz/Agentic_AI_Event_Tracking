@@ -1,0 +1,38 @@
+import { useEffect, useRef, useState } from "react";
+import type { Answering } from "./closing";
+
+/** The small form of an explained card: why the explanation is not right. The card then moves up as an alert. */
+export function NotRightForm({ answering }: { answering: Answering }) {
+  const field = useRef<HTMLTextAreaElement>(null);
+  const [why, setWhy] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [refusal, setRefusal] = useState<string | null>(null);
+  const ready = why.trim() !== "" && !busy;
+
+  useEffect(() => { field.current?.focus(); }, []);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!ready) return;
+    setBusy(true);
+    setRefusal(null);
+    const sentence = await answering.submitNotRight(why.trim());
+    setBusy(false);
+    setRefusal(sentence);
+  };
+
+  return (
+    <form className="form" style={{ marginTop: 10 }} aria-label="Not right" onSubmit={submit}>
+      <div className="field">
+        <label htmlFor="nr">Why is it not right?</label>
+        <span className="hint" id="nr-hint">In your own words. It is kept in the shift log.</span>
+        <textarea id="nr" ref={field} className="inp" rows={2} value={why} aria-describedby="nr-hint" onChange={(e) => setWhy(e.target.value)} />
+      </div>
+      {refusal && <p className="hint" role="alert">{refusal}</p>}
+      <div className="btns">
+        <button type="submit" className="btn main auto" aria-disabled={ready ? undefined : true}>Treat as an alert</button>
+        <button type="button" className="btn auto" onClick={answering.cancel}>Cancel</button>
+      </div>
+    </form>
+  );
+}

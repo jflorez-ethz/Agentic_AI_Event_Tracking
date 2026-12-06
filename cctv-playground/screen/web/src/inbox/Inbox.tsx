@@ -1,6 +1,6 @@
 import { clock } from "../state/time";
 import type { RunModel, ScreenState } from "../state/types";
-import { Panel } from "./Panel";
+import { Panel, type ClosingProps } from "./Panel";
 import { Queue } from "./Queue";
 
 interface Props {
@@ -8,6 +8,7 @@ interface Props {
   state: ScreenState;
   onOpen: (card: string) => void;
   onAcknowledge: () => void;
+  closing: ClosingProps;
   jumpTo: (s: number) => void;
   images: boolean;
 }
@@ -31,14 +32,14 @@ function NoneOpen({ model, state, jumpTo }: Pick<Props, "model" | "state" | "jum
   );
 }
 
-export function Inbox({ model, state, onOpen, onAcknowledge, jumpTo, images }: Props) {
+export function Inbox({ model, state, onOpen, onAcknowledge, closing, jumpTo, images }: Props) {
   const panel = state.panel;
   return (
     <main className="stage">
       <h1 className="sr">Inbox</h1>
       <Queue model={model} state={state} onOpen={onOpen} />
       {panel ? (
-        <Panel panel={panel} run={model.run.id} images={images} nearbyMinutes={Math.round(model.nearby_window_s / 60)} onOpen={onOpen} onAcknowledge={onAcknowledge} />
+        <Panel key={panel.card} panel={panel} closing={closing} run={model.run.id} images={images} nearbyMinutes={Math.round(model.nearby_window_s / 60)} onOpen={onOpen} onAcknowledge={onAcknowledge} />
       ) : (
         <NoneOpen model={model} state={state} jumpTo={jumpTo} />
       )}

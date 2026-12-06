@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Page, Route } from "@playwright/test";
 import { fresh } from "./session";
 
 export interface ScreenState {
@@ -93,6 +93,38 @@ async function acknowledgedA009(page: Page): Promise<void> {
   await page.request.post("/api/session/front", { data: { run: "20261204-121359-r1", replay_time: "2018-03-11T13:59:55" } });
 }
 
+const SENT = "Guard sent, handled on site";
+/** A-009 acknowledged at 14:00:40, with the front there. */
+const ackedA009 = (page: Page) => fresh(page, { front: "14:00:40", events: [{ type: "acknowledged", card: "A-009", at: "14:00:40" }] });
+const closeForm = async (page: Page) => {
+  await page.getByRole("button", { name: "Close with a reason" }).click();
+  await page.getByRole("form", { name: "Close this alert" }).waitFor();
+};
+/** The route of the report draft, answered by the test: a draft, a refusal, or no answer for a while. */
+/** Requests that a state left unanswered. They are aborted before the next visit: a route that is removed while a request
+ *  waits on it would let that request go on to the server. */
+const unanswered: Route[] = [];
+const draftAnswer = (status: number, json: unknown, never = false) => async (page: Page) => {
+  await page.route("**/report-draft", async (route) => {
+    // "never": the request is left unanswered, as a model that is still writing
+    if (never) unanswered.push(route);
+    else await route.fulfill({ status, json });
+  });
+};
+export const DRAFTED = {
+  title: "Unattended bag in the waiting area",
+  summary: "A person left a black bag by the bench at 13:58:59. The guard was asked to check it.",
+  timeline: [{ time: "13:58:50", what: "The camera first saw it." }],
+  context_checked: ["A second look at the clip, 13:58:45 to 13:59:15."],
+  open_points: ["Whose bag it is."],
+  flags: [],
+  checks: "All times and cameras match the evidence.",
+};
+const draftIt = async (page: Page) => {
+  await closeForm(page);
+  await page.getByRole("button", { name: "Draft the report" }).click();
+};
+
 // Every screen and state that the browser tests walk through. Later steps add to this list.
 // Each starts with a fresh session, so no state depends on another.
 export const states: ScreenState[] = [
@@ -129,6 +161,28 @@ export const states: ScreenState[] = [
       await page.locator(".band.off").waitFor();
     } },
   { name: "strip-agent-adding-context", path: "/#/inbox", before: (page) => fresh(page, { front: "13:59:54" }) },
+  // closing: the form, the report beside it, a closed card, and the explained card's two answers
+  { name: "alert-close-form", path: "/?t=14:00:40&open=A-009#/inbox", before: ackedA009, setup: closeForm },
+  { name: "alert-close-form-other", path: "/?t=14:00:40&open=A-009#/inbox", before: ackedA009,
+    setup: async (page) => { await closeForm(page); await page.getByLabel("Reason", { exact: true }).selectOption("Other, see the note"); } },
+  { name: "alert-closed", path: "/?t=14:00:40&open=A-009#/inbox",
+    before: (page) => fresh(page, { front: "14:00:40", events: [{ type: "acknowledged", card: "A-009", at: "14:00:40" }],
+      closes: [{ card: "A-009", what: "real", reason: SENT, at: "14:00:40" }] }) },
+  { name: "report-false-alarm", path: "/?t=14:00:40&open=A-009#/inbox", before: ackedA009,
+    setup: async (page) => { await closeForm(page); await page.getByRole("radio", { name: /A false alarm/ }).check(); } },
+  { name: "report-after-draft", path: "/?t=14:00:40&open=A-009#/inbox",
+    before: async (page) => { await ackedA009(page); await draftAnswer(200, DRAFTED)(page); }, setup: draftIt },
+  { name: "report-draft-running", path: "/?t=14:00:40&open=A-009#/inbox",
+    before: async (page) => { await ackedA009(page); await draftAnswer(200, DRAFTED, true)(page); },
+    setup: async (page) => { await draftIt(page); await page.getByRole("status").filter({ hasText: "The model is writing" }).waitFor(); } },
+  { name: "report-draft-failed", path: "/?t=14:00:40&open=A-009#/inbox",
+    before: async (page) => { await ackedA009(page); await draftAnswer(502, { error: "The report text was not drafted. RuntimeError: The service did not answer." })(page); },
+    setup: draftIt },
+  { name: "alert-not-right-form", path: "/?t=13:59:55&open=A-001#/inbox", before: started,
+    setup: async (page) => { await page.getByRole("button", { name: "Not right, treat as an alert" }).click(); await page.getByLabel("Why is it not right?").waitFor(); } },
+  { name: "alert-not-right", path: "/?t=13:59:55&open=A-001#/inbox",
+    before: (page) => fresh(page, { front: "13:59:55", closes: [{ card: "A-001", what: "not_right", reason: "Nobody booked the hall today.", at: "13:59:55" }] }) },
+  { name: "alert-close-same-camera", path: "/?run=20261204-141838&t=12:03:30&open=A-015#/inbox", before: withRun("20261204-141838"), setup: closeForm },
 ];
 
 /** The path of a state with `theme=<theme>` in its query (before the hash). */
@@ -146,6 +200,7 @@ export async function ready(page: Page): Promise<void> {
 
 /** Go to a state: its `before`, the page, then its `setup`. A route set by an earlier state is dropped first. */
 export async function visit(page: Page, state: ScreenState, theme: string): Promise<void> {
+  for (const route of unanswered.splice(0)) await route.abort().catch(() => undefined);
   await page.unrouteAll({ behavior: "ignoreErrors" });
   // leave the last page first: the same address with the same hash would only be a jump inside it, not a new load
   await page.goto("about:blank");

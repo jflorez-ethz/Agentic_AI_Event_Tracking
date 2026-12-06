@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  ApiError, ServerDown, getSession, getSettings, postEvent, reportFront as sendFront, setOnShift, startSession,
-  type SessionAnswer, type SettingsAnswer, type Written,
+  ApiError, ServerDown, closeCard, getSession, getSettings, postEvent, reportFront as sendFront, setOnShift, startSession,
+  type CloseWhat, type SessionAnswer, type SettingsAnswer, type Written,
 } from "../api";
 import { toIso, toS } from "../state/time";
 import type { RunModel, SessionEvent } from "../state/types";
@@ -27,6 +27,11 @@ export interface SessionHook {
   reportFront(s: number): void;
   /** Write opened or acknowledged for a card at the front `s`. Nothing happens while the shift has not started. */
   log(type: "opened" | "acknowledged", card: string, s: number): void;
+  /**
+   * Close a card (or answer an explained one) at the front `s`, through the same queue as the other calls.
+   * Resolves to null when it was written, else to the server's sentence, which the form shows.
+   */
+  close(card: string, what: CloseWhat, reason: string, note: string, s: number): Promise<string | null>;
   reload(): void;
   clearError(): void;
 }
@@ -156,9 +161,22 @@ export function useSession(wantedRun: string | null): SessionHook {
     });
   }, [enqueue, failed, merge]);
 
+  const close = useCallback((card: string, what: CloseWhat, reason: string, note: string, s: number) => enqueue(async () => {
+    const current = latest.current;
+    if (!current?.started) return "Start the shift first.";
+    try {
+      const answer = await closeCard(current.run, card, what, reason, note, toIso(current.model, s));
+      asked.current = Math.max(asked.current, s);
+      merge(answer);
+      return null;
+    } catch (err) {
+      return failed(err, false);
+    }
+  }), [enqueue, failed, merge]);
+
   return {
     settings, model: session?.model ?? null, events: session?.events ?? NO_EVENTS, started: session?.started ?? false,
     onShift: session?.on_shift ?? null, front: session && session.front ? toS(session.model, session.front) : null,
-    error, down, start, setName, reportFront, log, reload, clearError,
+    error, down, start, setName, reportFront, log, close, reload, clearError,
   };
 }

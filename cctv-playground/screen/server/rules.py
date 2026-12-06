@@ -14,10 +14,12 @@ inbox never change.
 from __future__ import annotations
 
 from datetime import datetime
+from pathlib import Path
 
-from cctv_playground.site_rules import NO_RULE, SiteRules, load_rules
+from cctv_playground.alerts import AlertStore
+from cctv_playground.site_rules import NO_RULE, SiteRules, load_rules, may_be_explained
 
-from .runfiles import RunFiles
+from .runfiles import RunFiles, read_lines
 
 SETS = ("session_start", "rules_reset")
 ADDS = ("rule_switched_on",)
@@ -104,3 +106,26 @@ class RuleBook:
             return book.finish(decision, candidate, fields)
         except Exception:  # noqa: BLE001 - an error in the rule code changes nothing
             return dict(fields)
+
+
+def write_explained(run: RunFiles, events: list[dict], copy: Path, until_s: int) -> list[str]:
+    """One update row in the session's copy for each alert that a rule explains and that has arrived by second
+    `until_s`, once per alert (brief, section 5.4). The row is what SiteRules itself would have stored: verdict
+    dismiss, explained_by rule, the rule and the record it cites. With it the copy holds the alert as explained,
+    so review.decide allows confirm and reopen. Returns the alert ids written."""
+    if run.records is None:
+        return []
+    book = RuleBook(run, events)
+    done = {u.get("alert_id") for u in read_lines(copy / "updates.jsonl") if u.get("by_screen")}
+    store, written = AlertStore(copy), []
+    for alert_id, row in run.recorded.items():
+        cand = row["candidate"]
+        if alert_id in done or run.s(cand["detected_at"]) > until_s:
+            continue
+        decision = book.decide(cand)
+        if decision.get("action") != "explain" or not may_be_explained(cand) or not decision.get("record"):
+            continue
+        store.update(alert_id, "agent", {**decision["record"], "by_screen": True},
+                     datetime.fromisoformat(cand["detected_at"]))
+        written.append(alert_id)
+    return written

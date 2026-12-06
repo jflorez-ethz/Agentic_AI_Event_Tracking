@@ -294,7 +294,7 @@ def test_the_name_on_shift_changes_and_later_lines_carry_it(client, settings):
     assert (body["on_shift"], body["front"]) == ("Second guard", DAY + "13:59:56")
     assert [(e["type"], e["name"], e["was"], e["by"], e["replay_time"]) for e in body["events"]] == [
         ("on_shift_changed", "Second guard", NAME, "Second guard", DAY + "13:59:56")]
-    ack = event(client, "acknowledged", "A-001", DAY + "13:59:57").json()["events"][0]
+    ack = event(client, "acknowledged", "A-009", DAY + "13:59:57").json()["events"][0]  # a sent alert
     assert ack["by"] == "Second guard"
     assert client.get("/api/session").json()["on_shift"] == "Second guard"
     bad = client.post("/api/session/on-shift", json={"run": BASE, "name": "", "replay_time": DAY + "13:59:58"})

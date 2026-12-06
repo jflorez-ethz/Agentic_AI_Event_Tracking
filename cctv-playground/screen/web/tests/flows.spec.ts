@@ -617,3 +617,324 @@ test.describe("the session", () => {
     await expect(strip(page, "A-010").locator(".rec")).toHaveText("Shown at once. The agent is adding context.");
   });
 });
+
+// ---- closing --------------------------------------------------------------------------------------------
+
+test.describe("closing", () => {
+  const SENT = "Guard sent, handled on site";
+  const OTHER = "Other, see the note";
+  const form = (page: Page) => page.getByRole("form", { name: "Close this alert" });
+  const closeButton = (page: Page) => form(page).getByRole("button", { name: "Close this alert" });
+  const notRightForm = (page: Page) => page.getByRole("form", { name: "Not right" });
+  const report = (page: Page) => panel(page).locator("section.report");
+  const closedLines = async (page: Page) => (await lines(page, "closed")) as any[];
+
+  /** A fresh session with A-009 shown and acknowledged at 14:00:40, and the page open on it. */
+  async function a009(page: Page, closes: Parameters<typeof fresh>[1] = {}) {
+    await fresh(page, { front: "14:00:40", events: [{ type: "acknowledged", card: "A-009", at: "14:00:40" }], ...closes });
+    await page.goto("/?t=14:00:40&open=A-009#/inbox");
+    await ready(page);
+  }
+  async function a001(page: Page) {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55&open=A-001#/inbox");
+    await ready(page);
+  }
+
+  // A test that presses "Draft the report" answers the route itself. This one is the net under all of them: the
+  // route that calls a model is never reached from a test.
+  test.beforeEach(async ({ page }) => {
+    await page.route("**/report-draft", (route) => route.abort());
+  });
+
+  test("a real incident: the button is off until a reason is chosen, then A-009 leaves the queue", async ({ page }) => {
+    await a009(page);
+    await expect(strip(page, "A-009")).toHaveCount(1);
+    await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+    await expect(form(page)).toBeVisible();
+    await expect(form(page).getByRole("radio", { name: /A real incident\. Logs the action: a guard checks the object in Waiting area in person\./ })).toBeChecked();
+    await expect(form(page).getByRole("radio", { name: /A false alarm\. No action is logged\./ })).not.toBeChecked();
+    await expect(form(page).locator("fieldset legend")).toHaveText("What was it?");
+    await expect(form(page).getByLabel("Reason", { exact: true }).locator("option")).toHaveText(["Choose a reason", SENT, "Emergency services called", "Passed to the supervisor", OTHER]);
+    await expect(form(page).locator("label[for]").filter({ hasText: /^Note/ })).toHaveText("Note (optional)");
+    await expect(form(page)).toContainText(`Closed by ${NAME}, the name on shift. Change the name`);
+    await expect(form(page).locator("p.fine")).toHaveText("Closing writes one decision to the session log. It cannot be changed afterwards.");
+    await expect(closeButton(page)).toHaveAttribute("aria-disabled", "true");
+    await closeButton(page).click({ force: true });             // nothing happens
+    expect(await closedLines(page)).toEqual([]);
+    await form(page).getByLabel("Reason", { exact: true }).selectOption(SENT);
+    await expect(closeButton(page)).not.toHaveAttribute("aria-disabled", "true");
+    await closeButton(page).click();
+    await expect(strip(page, "A-009")).toHaveCount(0);
+    await expect(panel(page).locator(".pills .pill")).toHaveText(`Closed by ${NAME} at 14:00:40`);
+    await expect(panel(page).getByRole("button", { name: "Close with a reason" })).toHaveCount(0);
+    await expect(form(page)).toHaveCount(0);
+    const written = await closedLines(page);
+    expect(written).toHaveLength(1);
+    expect([written[0].what, written[0].reason, written[0].card, written[0].by]).toEqual(["real", SENT, "A-009", NAME]);
+    expect(written[0].decisions.map((d: any) => [d.alert, d.decision])).toEqual([["A-009", "approve"]]);
+  });
+
+  test("a false alarm with the reason Other needs a note, and then there is no report", async ({ page }) => {
+    await a009(page);
+    await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+    await form(page).getByRole("radio", { name: /A false alarm/ }).check();
+    await expect(form(page).getByLabel("Reason", { exact: true }).locator("option")).toHaveText(["Choose a reason", "Checked: nothing there", "Checked: authorised person or owner", "Camera mistake", OTHER]);
+    await expect(report(page)).toContainText("No report for a false alarm. Your reason is kept in the shift log.");
+    await form(page).getByLabel("Reason", { exact: true }).selectOption(OTHER);
+    await expect(form(page).locator("label[for]").filter({ hasText: /^Note/ })).toHaveText("Note");
+    await expect(closeButton(page)).toHaveAttribute("aria-disabled", "true");
+    await form(page).getByLabel("Note").fill("A cleaner's bag.");
+    await expect(closeButton(page)).not.toHaveAttribute("aria-disabled", "true");
+    await closeButton(page).click();
+    await expect(strip(page, "A-009")).toHaveCount(0);
+    await expect(report(page).locator("p")).toHaveText("No report for a false alarm. Your reason is kept in the shift log.");
+    await expect(report(page).locator("h3")).toHaveText("Report draft");
+    const [line] = await closedLines(page);
+    expect([line.what, line.reason, line.note]).toEqual(["false_alarm", OTHER, "A cleaner's bag."]);
+    expect(line.decisions.map((d: any) => d.decision)).toEqual(["dismiss"]);
+  });
+
+  test("Confirm and close closes A-001 at once", async ({ page }) => {
+    await a001(page);
+    await panel(page).getByRole("button", { name: "Confirm and close" }).click();
+    await expect(strip(page, "A-001")).toHaveCount(0);
+    const [line] = await closedLines(page);
+    expect([line.card, line.what, line.reason]).toEqual(["A-001", "confirm", "Explanation confirmed"]);
+    expect(line.decisions.map((d: any) => d.decision)).toEqual(["confirm", "confirm", "confirm"]);
+    await expect(panel(page).locator(".pills .pill")).toHaveText(`Closed by ${NAME} at 13:59:55`);
+    await expect(report(page).locator("p")).toHaveText("No report for a false alarm. Your reason is kept in the shift log.");
+    await expect(panel(page).getByRole("button", { name: "Confirm and close" })).toHaveCount(0);
+  });
+
+  test("Not right asks for a reason, then A-001 is a high alert that can be closed", async ({ page }) => {
+    await a001(page);
+    await panel(page).getByRole("button", { name: "Not right, treat as an alert" }).click();
+    await expect(notRightForm(page)).toBeVisible();
+    await expect(notRightForm(page).getByLabel("Why is it not right?")).toBeFocused();
+    await expect(notRightForm(page)).toContainText("In your own words. It is kept in the shift log.");
+    const treat = notRightForm(page).getByRole("button", { name: "Treat as an alert" });
+    await expect(treat).toHaveAttribute("aria-disabled", "true");
+    await notRightForm(page).getByRole("button", { name: "Cancel" }).click();
+    await expect(notRightForm(page)).toHaveCount(0);
+    await expect(panel(page).getByRole("button", { name: "Not right, treat as an alert" })).toBeFocused();
+    await panel(page).getByRole("button", { name: "Not right, treat as an alert" }).click();
+    await notRightForm(page).getByLabel("Why is it not right?").fill("Nobody booked the hall today.");
+    await expect(treat).not.toHaveAttribute("aria-disabled", "true");
+    await treat.click();
+    await expect(notRightForm(page)).toHaveCount(0);
+    const zone = page.locator("h3.grp", { hasText: "Closed zones" }).locator("xpath=following-sibling::*[1]");
+    await expect(zone.locator(".cid", { hasText: "A-001" })).toHaveCount(1);
+    await expect(strip(page, "A-001")).toContainText("High");
+    await expect(strip(page, "A-001").locator(".w strong")).toHaveText("0 s");
+    await expect(panel(page).getByRole("button", { name: "Close with a reason" })).toBeVisible();
+    await expect(form(page)).toHaveCount(0);
+    // a reopened card has no answer chosen at first
+    await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+    await expect(form(page).getByRole("radio", { name: /A real incident/ })).not.toBeChecked();
+    await expect(form(page).getByRole("radio", { name: /A false alarm/ })).not.toBeChecked();
+    await form(page).getByRole("radio", { name: /A real incident/ }).check();
+    await form(page).getByLabel("Reason", { exact: true }).selectOption("Passed to the supervisor");
+    await closeButton(page).click();
+    await expect(strip(page, "A-001")).toHaveCount(0);
+    expect((await lines(page, "reopened")).map((e: any) => [e.card, e.reason])).toEqual([["A-001", "Nobody booked the hall today."]]);
+    expect((await closedLines(page)).map((e: any) => [e.card, e.what])).toEqual([["A-001", "real"]]);
+  });
+
+  test("the keys C and N", async ({ page }) => {
+    await a009(page);
+    await page.keyboard.press("c");
+    await expect(form(page)).toBeVisible();
+    await expect(form(page).getByRole("radio", { name: /A real incident/ })).toBeFocused();
+    // no key acts while a field has the focus
+    const note = form(page).getByLabel("Note");
+    await note.focus();
+    await page.keyboard.type("c n");
+    await expect(note).toHaveValue("c n");
+    await form(page).getByLabel("Reason", { exact: true }).focus();
+    await page.keyboard.press("n");
+    await page.waitForTimeout(300);
+    expect(await closedLines(page)).toEqual([]);
+    expect(await lines(page, "reopened")).toEqual([]);
+    await page.keyboard.press("Control+c");
+    await expect(form(page)).toBeVisible();
+
+    await a001(page);
+    await page.keyboard.press("n");
+    await expect(notRightForm(page)).toBeVisible();
+    const why = notRightForm(page).getByLabel("Why is it not right?");
+    await expect(why).toBeFocused();
+    await expect(why).toHaveValue("");                        // the key N is not typed into the field
+    await page.keyboard.type("no c here");
+    await expect(why).toHaveValue("no c here");
+    await page.waitForTimeout(300);
+    expect(await closedLines(page)).toEqual([]);
+    await notRightForm(page).getByRole("button", { name: "Cancel" }).click();
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await page.keyboard.press("c");
+    await expect(strip(page, "A-001")).toHaveCount(0);
+    expect((await closedLines(page)).map((e: any) => [e.card, e.what])).toEqual([["A-001", "confirm"]]);
+  });
+
+  test("A-015 and A-008 on the same camera are closed with one press", async ({ page }) => {
+    const run = "20261204-141838";
+    await fresh(page, { run });
+    await page.goto(`/?run=${run}&t=12:03:30&open=A-015#/inbox`);
+    await ready(page);
+    await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+    const same = form(page).getByRole("checkbox", { name: "Close A-008 with the same reason" });
+    await expect(same).not.toBeChecked();
+    await form(page).getByLabel("Reason", { exact: true }).selectOption(SENT);
+    await same.check();
+    await closeButton(page).click();
+    await expect(strip(page, "A-015")).toHaveCount(0);
+    await expect(strip(page, "A-008")).toHaveCount(0);
+    const written = ((await (await page.request.get(`/api/session?run=${run}`)).json()).events as any[]).filter((e) => e.type === "closed");
+    expect(written.map((e) => [e.card, e.what, e.reason])).toEqual([["A-015", "real", SENT], ["A-008", "real", SENT]]);
+  });
+
+  test("a keyboard-only pass: open A-009, acknowledge, open the form, choose a reason and close", async ({ page }) => {
+    await fresh(page, { front: "14:00:40" });
+    await page.goto("/?t=14:00:40#/inbox");
+    await ready(page);
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await tabTo(page, (name) => name.startsWith("Open A-009"));
+    await page.keyboard.press("Enter");
+    await expect(panel(page).locator("h2.atitle")).toHaveText("Unattended object");
+    await page.keyboard.press("a");
+    await expect(page.locator('ol[aria-label="Acknowledged, not closed"] .cid')).toHaveText("A-009");
+    await page.keyboard.press("c");
+    await expect(form(page).getByRole("radio", { name: /A real incident/ })).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(form(page).getByLabel("Reason", { exact: true })).toBeFocused();
+    await page.keyboard.type("Guard sent");
+    await expect(form(page).getByLabel("Reason", { exact: true })).toHaveValue(SENT);
+    await tabTo(page, (name) => name === "Close this alert");
+    await page.keyboard.press("Enter");
+    await expect(strip(page, "A-009")).toHaveCount(0);
+    expect((await closedLines(page)).map((e: any) => [e.card, e.what, e.reason])).toEqual([["A-009", "real", SENT]]);
+  });
+
+  test("the facts of A-009 are on screen while the form is open", async ({ page }) => {
+    await fresh(page, { front: "14:00:40" });
+    await page.goto("/?t=14:00:40&open=A-009#/inbox");
+    await ready(page);
+    await expect(report(page)).toHaveCount(0);                 // not before the form is open
+    await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+    await expect(report(page).locator("h3").first()).toHaveText("Report draft");
+    await expect(report(page)).toContainText("Incident report A-009: Unattended object. The facts below come from the run files. No model wrote any of it.");
+    const fields = report(page).locator("dl.kv").first();
+    await expect(fields.locator("dt")).toHaveText(["Incident id", "Site", "Camera and zone", "Event type", "First seen (site time)", "Priority", "Agent verdict", "Decision"]);
+    await expect(fields.locator("dd")).toHaveText(["CAM-05-hint-0053", "Demo site (real clips)", "CAM-05, Waiting area", "Unattended object", "13:58:50", "Medium", "Sent to the guard", "Set when you close"]);
+    await expect(report(page).locator("dl.kv.times dt")).toHaveText(["13:58:50", "13:59:30", "13:59:42"]);
+    await expect(report(page).locator("dl.kv.times dd")).toHaveText(["Camera first saw it.", "Sent to the agent.", "Shown to the guard."]);
+    await expect(report(page)).toContainText("Second look at the clip, 13:58:45 to 13:59:15.");
+    await expect(report(page)).toContainText("Set when you close: the logged action, or none.");
+    await expect(report(page).locator(".slot")).toHaveText(["Empty. The report can go out with the facts alone.", "Filled in after a draft: every time and camera in the text is compared with the facts."]);
+    await expect(report(page)).toContainText(`Reviewed by: ${NAME}. Draft: needs sign-off by the reviewer.`);
+    await expect(report(page)).toContainText("Calls a model through the local server, about 1 cent. A checker then compares the text with the facts.");
+    // an acknowledge changes the timeline, and a close the decision and the action
+    await form(page).getByLabel("Reason", { exact: true }).selectOption(SENT);
+    await closeButton(page).click();
+    await expect(report(page).locator("dl.kv").first().locator("dd").last()).toHaveText(`A real incident, closed by ${NAME}`);
+    await expect(report(page)).toContainText("A guard checks the object in Waiting area in person. It is not moved before it is checked.");
+    await expect(report(page).locator("dl.kv.times dd").last()).toHaveText(`Closed by ${NAME}: ${SENT}.`);
+    await expect(report(page).getByRole("button", { name: /Draft/ })).toHaveCount(0);
+  });
+
+  const DRAFT = {
+    title: "Unattended bag", summary: "A person left a black bag by the bench at 13:58:59. The guard was asked to check it.",
+    timeline: [], context_checked: [], open_points: [], flags: [], checks: "All times and cameras match the evidence.",
+  };
+
+  test("the draft: its summary and checks are shown, and the button says Draft it again", async ({ page }) => {
+    await a009(page);
+    const asked: any[] = [];
+    await page.route("**/report-draft", async (route) => { asked.push(route.request().postDataJSON()); await route.fulfill({ json: DRAFT }); });
+    await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+    await report(page).getByRole("button", { name: "Draft the report" }).click();
+    await expect(report(page).locator(".slot").first()).toHaveText(DRAFT.summary);
+    await expect(report(page).locator("h4", { hasText: "Checks" }).locator("xpath=..")).toContainText(DRAFT.checks);
+    await expect(report(page).getByRole("button", { name: "Draft it again" })).toBeVisible();
+    await expect(report(page)).toContainText("About 1 cent each time.");
+    expect(asked).toEqual([{ run: "20261204-121359-r1", confirm_paid: true }]);
+    // the draft stays while the answer is switched to a false alarm and back
+    await form(page).getByRole("radio", { name: /A false alarm/ }).check();
+    await expect(report(page)).toContainText("No report for a false alarm.");
+    await form(page).getByRole("radio", { name: /A real incident/ }).check();
+    await expect(report(page).locator(".slot").first()).toHaveText(DRAFT.summary);
+  });
+
+  test("a failed draft shows the server's sentence, the facts stay, and Try again asks again", async ({ page }) => {
+    await a009(page);
+    let calls = 0;
+    await page.route("**/report-draft", async (route) => {
+      calls += 1;
+      await route.fulfill(calls === 1
+        ? { status: 502, json: { error: "The report text was not drafted. RuntimeError: The service did not answer." } }
+        : { json: DRAFT });
+    });
+    await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+    await report(page).getByRole("button", { name: "Draft the report" }).click();
+    const warn = report(page).locator(".warn");
+    await expect(warn).toHaveAttribute("role", "alert");
+    await expect(warn).toHaveText("The report text was not drafted. RuntimeError: The service did not answer. The report keeps its facts. You can close the alert now and draft later.");
+    await expect(warn.locator("strong")).toHaveText("The report text was not drafted.");
+    await expect(report(page).locator("dl.kv").first()).toContainText("CAM-05-hint-0053");
+    await report(page).getByRole("button", { name: "Try again" }).click();
+    await expect(report(page).locator(".slot").first()).toHaveText(DRAFT.summary);
+    await expect(warn).toHaveCount(0);
+    expect(calls).toBe(2);
+  });
+
+  test("while the model is writing, a status line is shown and the button is off", async ({ page }) => {
+    await a009(page);
+    let release = () => {};
+    const held = new Promise<void>((resolve) => { release = resolve; });
+    await page.route("**/report-draft", async (route) => { await held; await route.fulfill({ json: DRAFT }); });
+    await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+    await report(page).getByRole("button", { name: "Draft the report" }).click();
+    const status = report(page).getByRole("status");
+    await expect(status).toHaveText("The model is writing the report text. This calls a model, about 1 cent.");
+    await expect(report(page).getByRole("button", { name: "Draft the report" })).toHaveAttribute("aria-disabled", "true");
+    release();
+    await expect(status).toHaveCount(0);
+    await expect(report(page).locator(".slot").first()).toHaveText(DRAFT.summary);
+  });
+
+  test("a refused close shows the server's sentence in the form, and the form stays", async ({ page }) => {
+    await a009(page);
+    await page.route("**/api/cards/*/close", (route) => route.fulfill({ status: 409, json: { error: "A-009 is already closed." } }));
+    await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+    await form(page).getByLabel("Reason", { exact: true }).selectOption(SENT);
+    await closeButton(page).click();
+    await expect(form(page).getByRole("alert")).toHaveText("A-009 is already closed.");
+    await expect(form(page)).toBeVisible();
+    await expect(strip(page, "A-009")).toHaveCount(1);
+    expect(await closedLines(page)).toEqual([]);
+  });
+
+  test("Cancel closes the form and gives the focus back to the button", async ({ page }) => {
+    await a009(page);
+    await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+    await form(page).getByRole("button", { name: "Cancel" }).click();
+    await expect(form(page)).toHaveCount(0);
+    await expect(report(page)).toHaveCount(0);
+    await expect(panel(page).getByRole("button", { name: "Close with a reason" })).toBeFocused();
+  });
+
+  test("Change the name in the form opens the name dialog and keeps the form", async ({ page }) => {
+    await a009(page);
+    await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+    await form(page).getByLabel("Reason", { exact: true }).selectOption(SENT);
+    await form(page).getByRole("link", { name: "Change the name" }).click();
+    await expect(nameDialog(page)).toBeVisible();
+    await nameDialog(page).getByLabel("Name").fill("Second guard");
+    await page.keyboard.press("Enter");
+    await expect(nameDialog(page)).toHaveCount(0);
+    await expect(form(page)).toContainText("Closed by Second guard, the name on shift.");
+    await expect(form(page).getByLabel("Reason", { exact: true })).toHaveValue(SENT);
+    await closeButton(page).click();
+    expect((await closedLines(page)).map((e: any) => e.by)).toEqual(["Second guard"]);
+  });
+});

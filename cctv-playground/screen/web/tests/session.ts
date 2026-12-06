@@ -8,6 +8,8 @@ interface Fresh {
   front?: string;
   /** Events to write in order. `at` is a site time like `front`. */
   events?: { type: string; card: string; at: string }[];
+  /** Closes to make after the events, in order: a card, the answer (real, false_alarm, confirm or not_right), the reason, a note. */
+  closes?: { card: string; what: string; reason?: string; note?: string; at: string }[];
 }
 
 async function ok(answer: { ok(): boolean; status(): number; text(): Promise<string> }, what: string) {
@@ -30,5 +32,9 @@ export async function fresh(page: Page, opts: Fresh = {}): Promise<void> {
   }
   for (const e of opts.events ?? []) {
     await ok(await page.request.post("/api/events", { data: { run, type: e.type, card: e.card, replay_time: site(e.at) } }), "event");
+  }
+  for (const c of opts.closes ?? []) {
+    const data = { run, what: c.what, reason: c.reason ?? "", note: c.note ?? "", replay_time: site(c.at) };
+    await ok(await page.request.post(`/api/cards/${c.card}/close`, { data }), "close");
   }
 }

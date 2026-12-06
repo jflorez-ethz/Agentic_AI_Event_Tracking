@@ -17,7 +17,7 @@ from pathlib import Path
 from .config import Settings
 from .errors import Refused
 from .model import build_model
-from .rules import active_of, listed, starter_events, starter_rules
+from .rules import active_of, listed, starter_events, starter_rules, write_explained
 from .runfiles import RunFiles
 
 NAME_SENTENCE = "Give a name of 1 to 80 characters to start the shift."
@@ -142,6 +142,8 @@ class Session:
             due = sorted((c["appears_at"], c["id"]) for c in self.model()["cards"]
                          if c["id"] not in seen and self.run.iso(c["appears_at"]) <= until)
             new = [self._write(self._line("displayed", self.run.iso(at), None, card=card)) for at, card in due]
+            # an alert that a rule explains must look explained in the copy before a person answers it
+            write_explained(self.run, self.events(), self.copy, self.run.s(until))
             self._keep(front=until)
             return new
 

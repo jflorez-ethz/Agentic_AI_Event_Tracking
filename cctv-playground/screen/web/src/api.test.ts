@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ApiError, ServerDown, postEvent, reportFront, resetSession, setOnShift, startSession } from "./api";
+import { ApiError, ServerDown, closeCard, draftReport, getReportFacts, postEvent, reportFront, resetSession, setOnShift, startSession } from "./api";
 
 function answer(status: number, body: unknown) {
   return vi.fn(async (_url: string, _init?: RequestInit) => new Response(typeof body === "string" ? body : JSON.stringify(body), { status }));
@@ -49,5 +49,28 @@ describe("the calls to the server", () => {
     expect(error).toBeInstanceOf(ServerDown);
     expect(error).not.toBeInstanceOf(ApiError);
     expect(error.message).toBe("The local server is not answering.");
+  });
+});
+
+describe("the calls of the close form and the report", () => {
+  it("sends a close, asks for the facts, and sends confirm_paid with a draft", async () => {
+    const fetcher = answer(200, { front: "2018-03-11T14:00:40", events: [], report: null });
+    vi.stubGlobal("fetch", fetcher);
+    await closeCard("r1", "A-009", "real", "Guard sent, handled on site", "", "2018-03-11T14:00:40");
+    await getReportFacts("r1", "A-009");
+    await draftReport("r1", "A-009");
+    const sent = fetcher.mock.calls.map(([url, init]) => [url, (init as RequestInit | undefined)?.method, (init as RequestInit | undefined)?.body && JSON.parse((init as RequestInit).body as string)]);
+    expect(sent).toEqual([
+      ["/api/cards/A-009/close", "POST", { run: "r1", what: "real", reason: "Guard sent, handled on site", note: "", replay_time: "2018-03-11T14:00:40" }],
+      ["/api/cards/A-009/report-facts?run=r1", undefined, undefined],
+      ["/api/cards/A-009/report-draft", "POST", { run: "r1", confirm_paid: true }],
+    ]);
+  });
+
+  it("throws the server's sentence when the close is refused", async () => {
+    vi.stubGlobal("fetch", answer(409, { error: "A-009 is already closed." }));
+    const error = await closeCard("r1", "A-009", "real", "x", "", "2018-03-11T14:00:40").catch((e) => e);
+    expect(error).toBeInstanceOf(ApiError);
+    expect(error.message).toBe("A-009 is already closed.");
   });
 });

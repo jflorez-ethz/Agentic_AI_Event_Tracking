@@ -1,17 +1,33 @@
-import type { PanelState } from "../state/types";
+import { useEffect, useRef, useState } from "react";
+import type { PanelState, SessionEvent } from "../state/types";
+import { isShortcut } from "../ui/typing";
 import { AlertLog } from "./AlertLog";
 import { Checked } from "./Checked";
 import { Figures } from "./Figures";
 import { Lifeline } from "./Lifeline";
 import { Nearby } from "./Nearby";
+import type { Answering, Form } from "./closing";
 import { Nums } from "./Nums";
 import { PriorityIcon, cellClass } from "./Priority";
+import { Report } from "./Report";
 import { RuleBox } from "./RuleBox";
 import { SuggestRule } from "./SuggestRule";
 import { YourPart } from "./YourPart";
 
+/** What the panel needs to answer an alert: the name on shift, the reasons, the session's lines and the two calls. */
+export interface ClosingProps {
+  onShift: string | null;
+  reasons: { real: string[]; false_alarm: string[] };
+  other: string;
+  events: SessionEvent[];
+  /** Resolves to null when written, else to the server's sentence. */
+  close: (card: string, what: "real" | "false_alarm" | "confirm" | "not_right", reason: string, note: string) => Promise<string | null>;
+  changeName: () => void;
+}
+
 interface Props {
   panel: PanelState;
+  closing: ClosingProps;
   run: string;
   images: boolean;
   nearbyMinutes: number;
@@ -19,8 +35,71 @@ interface Props {
   onAcknowledge: () => void;
 }
 
-/** The alert panel: one card, every word of it from the state function. */
-export function Panel({ panel, run, images, nearbyMinutes, onOpen, onAcknowledge }: Props) {
+const CHANGES_FACTS = ["acknowledged", "closed", "reopened"];
+
+/** The alert panel: one card, every word of it from the state function. The panel of a card is made new for each card. */
+export function Panel({ panel, closing, run, images, nearbyMinutes, onOpen, onAcknowledge }: Props) {
+  const card = panel.card;
+  const [form, setForm] = useState<Form | null>(null);
+  const [refusal, setRefusal] = useState<string | null>(null);
+  const mine = closing.events.filter((e) => e.card === card);
+  const reopened = mine.some((e) => e.type === "reopened");
+  const closedWhat = [...mine].reverse().find((e) => e.type === "closed")?.what ?? null;
+
+  const open = (next: Form) => { setRefusal(null); setForm(next); };
+  const answering: Answering = {
+    form, refusal, onShift: closing.onShift, reasons: closing.reasons, other: closing.other,
+    setWhat: (what) => setForm((f) => (f?.kind === "close" ? { kind: "close", what } : f)),
+    openClose: () => open({ kind: "close", what: reopened ? null : "real" }),
+    openNotRight: () => open({ kind: "not_right" }),
+    confirm: () => { setRefusal(null); void closing.close(card, "confirm", "", "").then((sentence) => setRefusal(sentence)); },
+    submitClose: async (what, reason, note, same) => {
+      const sentence = await closing.close(card, what, reason, note);
+      if (sentence) return sentence;
+      setForm(null);
+      if (same && panel.sameCamera) setRefusal(await closing.close(panel.sameCamera, what, reason, note));
+      return null;
+    },
+    submitNotRight: async (why) => {
+      const sentence = await closing.close(card, "not_right", why, "");
+      if (!sentence) setForm(null);
+      return sentence;
+    },
+    cancel: () => {
+      const kind = form?.kind;
+      setForm(null);
+      // the button that opened the form comes back; the focus goes to it
+      requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-answer="${kind === "close" ? "close" : "not_right"}"]`)?.focus());
+    },
+    changeName: closing.changeName,
+  };
+
+  // an answer that is no longer possible (the card was closed, or the replay looks back) closes its form
+  const allowed = form?.kind === "close" ? panel.can.close : form?.kind === "not_right" ? panel.can.notRight : true;
+  useEffect(() => { if (!allowed) setForm(null); }, [allowed]);
+
+  // C closes or confirms, N says it is not right: only with no field or dialog focused, and only where the button is on
+  const live = useRef({ can: panel.can, form, answering });
+  live.current = { can: panel.can, form, answering };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const key = e.key.toLowerCase();
+      if ((key !== "c" && key !== "n") || !isShortcut(e)) return;
+      const { can, form: shown, answering: now } = live.current;
+      if (shown) return;
+      if (key === "c" && can.confirm) { e.preventDefault(); now.confirm(); }
+      else if (key === "c" && can.close) { e.preventDefault(); now.openClose(); }
+      else if (key === "n" && can.notRight) { e.preventDefault(); now.openNotRight(); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const version = mine.filter((e) => CHANGES_FACTS.includes(e.type)).length;
+  const reportMode = panel.mode === "closed"
+    ? (closedWhat ? { closed: closedWhat } : null)
+    : form?.kind === "close" && panel.can.close ? { form: form.what } : null;
+
   return (
     <article className="detail" aria-labelledby="t1">
       <div className="dhead">
@@ -41,11 +120,12 @@ export function Panel({ panel, run, images, nearbyMinutes, onOpen, onAcknowledge
       </div>
       <div className="two">
         <div className="left">
-          <YourPart panel={panel} onAcknowledge={onAcknowledge} />
+          <YourPart panel={panel} onAcknowledge={onAcknowledge} answering={answering} />
           <Checked panel={panel} />
           <Nearby nearby={panel.nearby} minutes={nearbyMinutes} onOpen={onOpen} />
         </div>
         <div className="right">
+          {reportMode && <Report run={run} card={card} mode={reportMode} version={version} />}
           <Figures panel={panel} run={run} images={images} />
           {panel.rule && <RuleBox rule={panel.rule} />}
           <AlertLog log={panel.log} />

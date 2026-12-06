@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 from fastapi import FastAPI, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import media
 from .config import ROOT, RunConfig, Settings
+from . import actions, report
 from .errors import Refused
 from .model import run_line
 from .runfiles import RunFiles, load_run
@@ -15,6 +17,7 @@ from .session import Session
 DIST = ROOT / "screen" / "web" / "dist"
 START_COMMAND = "python -m screen.server"
 NOT_BUILT = "The front end is not built yet. Run: cd screen/web && npm install && npm run build"
+NO_MODEL = "This server was started with --no-model, so it calls no model."
 
 
 def _run_summary(settings: Settings, config: RunConfig) -> dict:
@@ -27,8 +30,9 @@ def _run_summary(settings: Settings, config: RunConfig) -> dict:
     }
 
 
-def create_app(settings: Settings, *, report_writer=None, assistant_factory=None) -> FastAPI:
-    """report_writer and assistant_factory are kept for later steps and do nothing yet."""
+def create_app(settings: Settings, *, report_writer=None, assistant_factory=None, models: bool = True) -> FastAPI:
+    """report_writer is the writer of the report draft (a test passes a fake; None builds the real one once a
+    draft is asked for). assistant_factory is kept for a later step and does nothing yet."""
     app = FastAPI(title="Guard screen", docs_url=None, redoc_url=None, openapi_url=None)
     app.state.settings = settings
 
@@ -53,6 +57,7 @@ def create_app(settings: Settings, *, report_writer=None, assistant_factory=None
             "sources": {name: {"used": s.used, "show_images": s.show_images, "credit": s.credit}
                         for name, s in settings.sources.items()},
             "start_command": START_COMMAND,
+            "reasons": actions.REASONS, "reason_other": actions.OTHER,
         }
 
     app.state.sessions = {}
@@ -134,8 +139,40 @@ def create_app(settings: Settings, *, report_writer=None, assistant_factory=None
         asked = session.time_of(at)
         if moment > asked:
             raise Refused(f"{card_id} is not on the screen yet at {asked[11:19]}.", 409)
+        if kind == "acknowledged":
+            actions.check_acknowledge(session, card_id, asked)
         new = session.append(kind, asked, card=card_id)
         return {"front": session.front, "events": new}
+
+    @app.post("/api/cards/{card_id}/close")
+    async def close_card(card_id: str, request: Request) -> dict:
+        """The close form, or an explained alert's answer: one decision per alert of the card, on the copy."""
+        body = await body_of(request, "run", "what", "replay_time")
+        session = session_of(text_of(body, "run"))
+        what = text_of(body, "what")
+        reason = body.get("reason") if isinstance(body.get("reason"), str) else ""
+        note = body.get("note") if isinstance(body.get("note"), str) else ""
+        new = actions.close_card(session, card_id, what, reason, note, text_of(body, "replay_time"))
+        text = report.final(session, card_id) if what == "real" and any(e["type"] == "closed" for e in new) else None
+        return {"front": session.front, "events": new, "report": text}
+
+    @app.get("/api/cards/{card_id}/report-facts")
+    def report_facts(card_id: str, run: str | None = None) -> dict:
+        return report.facts(session_of(run), card_id)
+
+    @app.post("/api/cards/{card_id}/report-draft")
+    async def report_draft(card_id: str, request: Request) -> dict:
+        """The one paid path of the report: it calls a model, so it needs confirm_paid: true, exactly."""
+        body = await body_of(request, "run")
+        if body.get("confirm_paid") is not True:
+            raise Refused(f"Drafting the report calls a model and costs {report.COST}. Send confirm_paid: true to go on.")
+        if not models:  # a server started with --no-model: refused before a key is loaded or a writer is built
+            raise Refused(f"{report.NOT_DRAFTED} {NO_MODEL}", 502)
+        session = session_of(text_of(body, "run"))
+        lines = len(session.events())
+        # run_sync starts its own event loop, so it runs in a worker thread, not in the server's loop
+        answer = await run_in_threadpool(report.draft, session, card_id, report_writer)
+        return {**answer, "front": session.front, "events": session.events()[lines:]}
 
     @app.get("/api/media/{camera}")
     def get_media(camera: str, run: str | None = None, card: str | None = None, kind: str | None = None,
