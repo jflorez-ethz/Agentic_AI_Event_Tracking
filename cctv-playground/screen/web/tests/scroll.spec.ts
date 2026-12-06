@@ -53,3 +53,52 @@ test("the scroll check finds a box placed outside the flow that reaches past the
   expect(found.pageScrolls).toBe(true);
   expect(found.emptyEnds).toEqual([expect.stringContaining("placed outside the flow reaches")]);
 });
+
+// ---- one scroll bar at a time (item 2) ----------------------------------------------------------------------------------------------------
+
+test("the scroll check finds nothing nested when only the page scrolls, or only the panel scrolls", async ({ page }) => {
+  // 1260x700: the page scrolls as a whole, the queue and the panel are as tall as their content
+  await page.setViewportSize({ width: 1260, height: 700 });
+  await visit(page, state("alert-close-form"), "light");
+  expect(await checkScroll(page)).toMatchObject({ pageScrolls: true, nested: [] });
+  // 1440x900: the page fits, the panel scrolls inside
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await visit(page, state("alert-close-form"), "light");
+  expect(await checkScroll(page)).toMatchObject({ pageScrolls: false, nested: [] });
+  expect(await page.locator("article.detail").evaluate((el) => el.scrollHeight > el.clientHeight + 1)).toBe(true);
+});
+
+test("the scroll check finds a box that scrolls inside while the page scrolls too", async ({ page }) => {
+  await page.setViewportSize({ width: 1260, height: 700 });
+  await visit(page, state("alert-object"), "light");
+  const before = await checkScroll(page);
+  expect(before.pageScrolls).toBe(true);
+  expect(before.nested).toEqual([]);
+  // the panel is held to 300 px and scrolls inside, and the page is still taller than the window
+  await page.addStyleTag({ content: "article.detail{max-height:300px!important;overflow:auto!important}" });
+  const found = await checkScroll(page);
+  expect(found.pageScrolls).toBe(true);
+  expect(found.nested).toHaveLength(1);
+  expect(found.nested[0]).toContain('class="detail"');
+});
+
+test("the scroll check names every box that scrolls inside while the page scrolls, one entry each", async ({ page }) => {
+  await page.setViewportSize({ width: 1260, height: 700 });
+  await visit(page, state("alert-object"), "light");
+  await page.addStyleTag({ content: "article.detail,section.board{max-height:300px!important;overflow:auto!important}" });
+  const found = await checkScroll(page);
+  expect(found.nested).toHaveLength(2);
+  expect(found.nested.join(" ")).toContain('class="board"');
+  expect(found.nested.join(" ")).toContain('class="detail"');
+});
+
+test("the scroll check finds the page that grows because the panel's hidden text reaches past it", async ({ page }) => {
+  // the fault of item 2: at 1512x982 with the close form open the page was 1222 px tall while the panel scrolled inside
+  await page.setViewportSize({ width: 1512, height: 982 });
+  await visit(page, state("alert-close-form"), "light");
+  expect(await checkScroll(page)).toMatchObject({ pageScrolls: false, nested: [], emptyEnds: [] });
+  await page.addStyleTag({ content: ".gs .stage,.gs .board,.gs .detail{position:static!important}" });
+  const found = await checkScroll(page);
+  expect(found.pageScrolls).toBe(true);
+  expect(found.nested.join(" ")).toContain('class="detail"');
+});

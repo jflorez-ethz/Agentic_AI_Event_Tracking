@@ -132,6 +132,8 @@ async function acknowledgedA009(page: Page): Promise<void> {
 const SENT = "Guard sent, handled on site";
 /** A-009 acknowledged at 14:00:40, with the front there. */
 const ackedA009 = (page: Page) => fresh(page, { front: "14:00:40", events: [{ type: "acknowledged", card: "A-009", at: "14:00:40" }] });
+/** A note of about 600 characters: a guard who writes down everything that was seen and done. */
+const LONG_NOTE = Array.from({ length: 12 }, (_, i) => `Step ${i + 1}: the guard walked to the waiting area, looked at the bag by the bench and wrote down what was seen.`).join(" ");
 const closeForm = async (page: Page) => {
   await page.getByRole("button", { name: "Close with a reason" }).click();
   await page.getByRole("form", { name: "Close this alert" }).waitFor();
@@ -338,6 +340,13 @@ export const states: ScreenState[] = [
   { name: "alert-close-form", path: "/?t=14:00:40&open=A-009#/inbox", before: ackedA009, setup: closeForm },
   { name: "alert-close-form-other", path: "/?t=14:00:40&open=A-009#/inbox", before: ackedA009,
     setup: async (page) => { await closeForm(page); await page.getByLabel("Reason", { exact: true }).selectOption("Other, see the note"); } },
+  // the close form with a long note: the panel grows, and at the laptop sizes only one thing scrolls (item 2 of the fix batch)
+  { name: "alert-close-form-laptop", path: "/?t=14:00:40&open=A-009#/inbox", before: ackedA009,
+    setup: async (page) => {
+      await closeForm(page);
+      await page.getByLabel("Reason", { exact: true }).selectOption("Other, see the note");
+      await page.getByLabel(/^Note/).fill(LONG_NOTE);
+    } },
   { name: "alert-closed", path: "/?t=14:00:40&open=A-009#/inbox",
     before: (page) => fresh(page, { front: "14:00:40", events: [{ type: "acknowledged", card: "A-009", at: "14:00:40" }],
       closes: [{ card: "A-009", what: "real", reason: SENT, at: "14:00:40" }] }) },

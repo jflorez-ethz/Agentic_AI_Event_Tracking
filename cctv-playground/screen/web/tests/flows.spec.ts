@@ -3223,3 +3223,46 @@ test.describe("no empty space to scroll", () => {
     });
   }
 });
+
+test.describe("one scroll bar at a time", () => {
+  for (const size of LAPTOPS) {
+    test.describe(size.name, () => {
+      test.use({ viewport: { width: size.width, height: size.height } });
+      // A-009 acknowledged at 14:00:40, then the close form opened with the button
+      const opened = async (page: Page) => {
+        await fresh(page, { front: "14:00:40", events: [{ type: "acknowledged", card: "A-009", at: "14:00:40" }] });
+        await page.goto("/?t=14:00:40&open=A-009#/inbox");
+        await ready(page);
+        await page.getByRole("button", { name: "Close with a reason" }).click();
+        await expect(page.getByRole("form", { name: "Close this alert" })).toBeVisible();
+      };
+
+      test("with the close form open the page and the panel do not both scroll", async ({ page }) => {
+        await opened(page);
+        const found = await checkScroll(page);
+        expect(found.nested).toEqual([]);
+        expect(found.emptyEnds).toEqual([]);
+        if (size.height >= 900) {
+          // the window fits the stage: the page stays still, the panel scrolls inside and ends inside the window
+          expect(found.pageScrolls, "the page scrolls").toBe(false);
+          const panel = await page.locator("article.detail").evaluate((el) => {
+            const box = el.getBoundingClientRect();
+            return { scrolls: el.scrollHeight > el.clientHeight + 1, bottom: box.bottom, top: box.top, doc: document.documentElement.scrollHeight, win: window.innerHeight };
+          });
+          expect(panel.scrolls, "the panel scrolls inside").toBe(true);
+          expect(panel.bottom).toBeLessThanOrEqual(panel.win);
+          expect(panel.top).toBeGreaterThanOrEqual(0);
+          expect(panel.doc).toBe(panel.win);
+        }
+      });
+
+      test("with the close form open and a long note the page and the panel do not both scroll", async ({ page }) => {
+        await visit(page, states.find((s) => s.name === "alert-close-form-laptop")!, "light");
+        await expect(page.getByLabel(/^Note/)).toHaveValue(/Step 12/);
+        const found = await checkScroll(page);
+        expect(found.nested).toEqual([]);
+        expect(found.emptyEnds).toEqual([]);
+      });
+    });
+  }
+});

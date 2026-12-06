@@ -5,7 +5,7 @@ export interface ScrollResult {
   pageScrolls: boolean;
   /** Where a scroll ends well after the last thing that is drawn: empty space to scroll through. */
   emptyEnds: string[];
-  /** Things that scroll inside while the page scrolls too (filled in by item 2). */
+  /** Things inside main that scroll while the page scrolls too: only one thing may scroll at a time. One entry for each. */
   nested: string[];
   /** The height the page needs: the frame (header, bands, replay bar) plus main down to the last thing that is drawn in it. */
   pageNeeds: number;
@@ -22,6 +22,10 @@ export const EMPTY_MAX = 40;
  *  - Every element that scrolls (overflow-y auto or scroll, and content taller than the box): its scroll end (scrollHeight
  *    minus its bottom padding) must be no more than 40 px after the bottom of the last visible content inside it, measured
  *    in its own scroll coordinates.
+ *
+ *  - Only one thing scrolls at a time: when the page scrolls, no element inside main (main itself too) may scroll as well.
+ *    A box placed over the page (position fixed, a dialog) is a layer of its own and is not looked at, and neither is a text
+ *    field (textarea): a long note scrolls inside its own rows.
  *
  * Visible content is text that is drawn (not .sr, not the 1px clip pattern), img, svg, video, canvas, input, select, textarea
  * and button boxes, and any box with a border or a background of its own. Hidden things do not count.
@@ -87,6 +91,7 @@ export async function checkScroll(page: Page): Promise<ScrollResult> {
     }
 
     const emptyEnds: string[] = [];
+    const nested: string[] = [];
     let pageNeeds = doc.scrollHeight;
     const pageScrolls = doc.scrollHeight > window.innerHeight + 1;
 
@@ -116,6 +121,11 @@ export async function checkScroll(page: Page): Promise<ScrollResult> {
       if (cs.overflowY !== "auto" && cs.overflowY !== "scroll") continue;
       if (!shown(el)) continue;
       if (el.scrollHeight <= el.clientHeight + 1) continue;
+      // a second scroll bar: something inside main scrolls while the page scrolls too (a box over the page is a layer of its own)
+      // (the text of a note field that scrolls inside its own two rows is the field's, not a region of the screen)
+      if (pageScrolls && main && main.contains(el) && el.tagName !== "TEXTAREA" && !(el.closest(".backdrop") || getComputedStyle(el).position === "fixed")) {
+        nested.push(`${name(el)} scrolls (${el.scrollHeight} px in ${el.clientHeight} px) while the page scrolls too`);
+      }
       const last = bottomOf(el, el);
       if (last === -Infinity) continue;
       const r = el.getBoundingClientRect();
@@ -124,6 +134,6 @@ export async function checkScroll(page: Page): Promise<ScrollResult> {
       if (end - inScroll > max) emptyEnds.push(`${name(el)} scrolls to ${Math.round(end)} px and its content ends at ${Math.round(inScroll)} px`);
     }
 
-    return { pageScrolls, emptyEnds, nested: [] as string[], pageNeeds: Math.round(pageNeeds) };
+    return { pageScrolls, emptyEnds, nested, pageNeeds: Math.round(pageNeeds) };
   }, EMPTY_MAX);
 }
