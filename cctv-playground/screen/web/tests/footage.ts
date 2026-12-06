@@ -8,7 +8,7 @@ import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { Page } from "@playwright/test";
 
-export type Facts = { ok: boolean; reason: string | null; start?: number | null };
+export type Facts = { ok: boolean; reason: string | null; start?: number | null; own?: boolean };
 
 /** The session's model says what the card's still and clip are; everything else comes from the server. */
 export async function mediaFacts(page: Page, card: string, still: Facts, clip: Facts & { from?: number; to?: number | null }) {

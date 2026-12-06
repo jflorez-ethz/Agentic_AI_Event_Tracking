@@ -182,3 +182,31 @@ test("a panel with a frame of the clip and the clip: no overlap, no empty scroll
   }
   expect(faults).toEqual([]);
 });
+
+test.describe("item 3: neither still nor clip: the camera's own recording at the alert's time", () => {
+  test.skip(!haveFfmpeg(), "ffmpeg makes the test clip");
+
+  test("the fight of the never-seen run shows a frame and the clip of the camera's recording at 12:00:20", async ({ page }) => {
+    // as after item 5: the camera's own recording, converted, starts with the run at 12:00:00
+    await mediaFacts(page, "A-001", { ok: false, reason: "missing" }, { ok: true, reason: null, start: 0, own: true });
+    await serveRamp(page, 60);
+    await go(page, "/?run=20261204-141838&t=12:03:30&open=A-001#/inbox");
+    const still = "article.detail .figs figure:first-child";
+    await expect(page.locator(`${still} .frame-note`)).toHaveText("A frame from the camera's own recording at 12:00:20.");
+    await expect(page.locator(`${still} img`)).toHaveAttribute("alt", "NS-125 at 12:00:20, the place the camera flagged, a frame from the camera's own recording");
+    const t = timeOfGrey(await greyOf(page, `${still} img`));
+    expect(t).toBeGreaterThan(18.5);
+    expect(t).toBeLessThan(21.5);
+    const video = "article.detail .figs video";
+    await settled(page, video);
+    expect(await page.locator(video).evaluate((v: HTMLVideoElement) => v.currentTime)).toBeCloseTo(20, 1);
+    await expect(page.locator("article.detail .figs figure:last-child figcaption strong")).toHaveText("The camera's own recording.");
+    await expect(page.locator("article.detail .fine.flush").last()).toHaveText("Footage: ABODA dataset, github.com/kevinlin311tw/ABODA, shown for research use.");
+  });
+
+  test("before it is converted, the fight's places say the video cannot be played", async ({ page }) => {
+    await mediaFacts(page, "A-001", { ok: false, reason: "missing" }, { ok: false, reason: "unplayable" });
+    await go(page, "/?run=20261204-141838&t=12:03:30&open=A-001#/inbox");
+    await expect(page.locator("article.detail .figs .ph")).toHaveText([MISSING, UNPLAYABLE]);
+  });
+});

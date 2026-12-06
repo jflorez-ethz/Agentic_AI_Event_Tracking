@@ -130,7 +130,7 @@ def _named_start(run: RunFiles, path: Path) -> float | None:
     return _seconds(run, datetime.strptime(match[1], "%Y%m%d-%H%M%S").isoformat())
 
 
-def _clip(run: RunFiles, settings: Settings, camera: str, alerts: list[dict]) -> tuple[Found, float | None]:
+def _clip(run: RunFiles, settings: Settings, camera: str, alerts: list[dict]) -> tuple[Found, float | None, bool]:
     folder = run.config.live_folder
     agent_rows = {u.get("alert_id"): u for u in run.updates if u.get("kind") == "agent"}
     choices: list[Found | None] = []
@@ -140,22 +140,34 @@ def _clip(run: RunFiles, settings: Settings, camera: str, alerts: list[dict]) ->
                 choices.append(_look(settings, folder, stored, CLIPS, OTHER_CLIPS))
     found = _first(choices)
     if isinstance(found, Path):
-        return found, _named_start(run, found)
+        return found, _named_start(run, found), False
     own, start = _own_clip(run, settings, camera)
     if isinstance(own, Path):
-        return own, start
-    return ("unplayable" if "unplayable" in (found, own) else "missing"), None
+        return own, start, True
+    return ("unplayable" if "unplayable" in (found, own) else "missing"), None, False
+
+
+def _clip_of_card(run: RunFiles, settings: Settings, card_id: str) -> tuple[Found, float | None, bool]:
+    row, alerts = _alerts_of(run, card_id)
+    reason = _source_reason(settings, row["camera"])
+    if reason:
+        return reason, None, False
+    if run.config.from_sample:
+        return "missing", None, False
+    return _clip(run, settings, row["camera"], alerts)
 
 
 def clip_and_start(run: RunFiles, settings: Settings, card_id: str) -> tuple[Found, float | None]:
     """The card's clip, or why there is none, and the second of the run its first picture shows (None: not known)."""
-    row, alerts = _alerts_of(run, card_id)
-    reason = _source_reason(settings, row["camera"])
-    if reason:
-        return reason, None
-    if run.config.from_sample:
-        return "missing", None
-    return _clip(run, settings, row["camera"], alerts)
+    found, start, _own = _clip_of_card(run, settings, card_id)
+    return found, start
+
+
+def clip_facts(run: RunFiles, settings: Settings, card_id: str) -> dict:
+    """For the run model: where the clip starts on the run's clock, and whether it is the camera's own recording
+    (no clip was made for the alert, so the screen shows the camera's recording at the alert's time)."""
+    _found, start, own = _clip_of_card(run, settings, card_id)
+    return {"start": start, "own": own}
 
 
 def find(run: RunFiles, settings: Settings, card_id: str, kind: str) -> Found:

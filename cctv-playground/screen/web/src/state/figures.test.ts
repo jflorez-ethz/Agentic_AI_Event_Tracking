@@ -1,6 +1,7 @@
 // Addition 1, items 1 to 3: where in the clip the alert's moment is, and what fills the still's place.
 import { describe, expect, test } from "vitest";
 import baseJson from "./fixtures/base-starter.json";
+import neverSeenJson from "./fixtures/never-seen.json";
 import { frameNote, panelAt } from "./panel";
 import { toS } from "./time";
 import type { RunModel } from "./types";
@@ -45,7 +46,7 @@ describe("the still's place, filled from the clip (item 2)", () => {
   test("a card with a clip and no still takes a frame of the clip at the time the camera flagged", () => {
     const m = fresh();
     clipOk(m, "A-009", at(m, "13:58:45"));
-    expect(figuresOf(m, "A-009").still.fromClip).toEqual({ seek: 5, moment: "13:58:50", first: "13:58:45" });
+    expect(figuresOf(m, "A-009").still.fromClip).toEqual({ seek: 5, moment: "13:58:50", first: "13:58:45", own: false });
   });
 
   test("with a still there, or a source that is off, or no clip, nothing is taken from the clip", () => {
@@ -64,12 +65,30 @@ describe("the still's place, filled from the clip (item 2)", () => {
     const m = fresh();
     media(m, "A-009").still = { ...media(m, "A-009").still, ok: false, reason: "unplayable" };
     clipOk(m, "A-009", null);
-    expect(figuresOf(m, "A-009").still.fromClip).toEqual({ seek: null, moment: "13:58:50", first: null });
+    expect(figuresOf(m, "A-009").still.fromClip).toEqual({ seek: null, moment: "13:58:50", first: null, own: false });
   });
 
   test("the words under the frame say where it is from", () => {
-    expect(frameNote({ seek: 5, moment: "13:58:50", first: "13:58:45" }, 5)).toBe("A frame from the clip at 13:58:50.");
-    expect(frameNote({ seek: 90, moment: "13:58:50", first: "13:57:20" }, 0)).toBe("A frame from the clip at 13:57:20, its first picture.");
-    expect(frameNote({ seek: null, moment: "13:58:50", first: null }, 0)).toBe("A frame from the start of the clip.");
+    expect(frameNote({ seek: 5, moment: "13:58:50", first: "13:58:45", own: false }, 5)).toBe("A frame from the clip at 13:58:50.");
+    expect(frameNote({ seek: 90, moment: "13:58:50", first: "13:57:20", own: false }, 0)).toBe("A frame from the clip at 13:57:20, its first picture.");
+    expect(frameNote({ seek: null, moment: "13:58:50", first: null, own: false }, 0)).toBe("A frame from the start of the clip.");
+  });
+});
+
+describe("a card with neither still nor clip: the camera's own recording (item 3)", () => {
+  test("the fight of the never-seen run takes its frame from the camera's recording at the time the camera flagged", () => {
+    const m = structuredClone(neverSeenJson) as unknown as RunModel;
+    const c = m.cards.find((x) => x.id === "A-001")!;
+    c.media.clip = { ...c.media.clip, ok: true, reason: null, start: 0, own: true };
+    const f = panelAt(m, [], toS(m, "2026-01-01T12:03:30"), "A-001")!.figures;
+    expect(f.still.fromClip).toEqual({ seek: 20, moment: "12:00:20", first: "12:00:00", own: true });
+    expect(f.clip.seek).toBe(20);
+    expect(f.clip.lead).toBe("The camera's own recording.");
+  });
+
+  test("the words under the frame name the camera's recording", () => {
+    expect(frameNote({ seek: 20, moment: "12:00:20", first: "12:00:00", own: true }, 20)).toBe("A frame from the camera's own recording at 12:00:20.");
+    expect(frameNote({ seek: 900, moment: "12:15:00", first: "11:59:50", own: true }, 0)).toBe("A frame from the camera's own recording at 11:59:50, its first picture.");
+    expect(frameNote({ seek: null, moment: "12:00:20", first: null, own: true }, 0)).toBe("A frame from the start of the camera's own recording.");
   });
 });

@@ -28,8 +28,9 @@ export interface Alert {
   video: { tool: "ask_video" | "second_look"; from: number | null; to: number | null; text: string } | null;
 }
 
-/** A frame of the clip in the still's place: seek into the clip (null: not known), the moment, the clip's first time. */
-export interface FromClip { seek: number | null; moment: string; first: string | null }
+/** A frame of the clip in the still's place: seek into the clip (null: not known), the moment, the clip's first time,
+ *  and whether the clip is the camera's own recording (no clip was made for the alert). */
+export interface FromClip { seek: number | null; moment: string; first: string | null; own: boolean }
 
 export interface MediaItem { ok: boolean; reason: string | null }
 export interface Card {
@@ -42,7 +43,7 @@ export interface Card {
   media: {
     still: MediaItem & { at: number };
     /** start: the second of the run the clip's first picture shows; null when it is not known */
-    clip: MediaItem & { from: number; to: number | null; start?: number | null };
+    clip: MediaItem & { from: number; to: number | null; start?: number | null; own?: boolean };
     credit: string | null;
   };
 }

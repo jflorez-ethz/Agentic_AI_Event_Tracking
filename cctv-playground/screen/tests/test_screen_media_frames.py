@@ -64,3 +64,31 @@ def test_the_start_is_given_beside_the_file(tmp_path, settings):
     set_evidence(folder, "A-009", [name])
     found, start = media.clip_and_start(run_of(own), own, "A-009")
     assert found == (folder / name).resolve() and start == 525
+
+
+# ---- item 3: a card with neither still nor clip uses the camera's own recording ---------------------------------
+
+def test_a_clip_says_whether_it_is_the_cameras_own_recording(tmp_path, settings):
+    own, folder = make_root(tmp_path, settings)
+    name = "evidence/x/CAM-05_20180311-135845_135915.mp4"
+    (folder / name).parent.mkdir(parents=True)
+    (folder / name).write_bytes(b"clip")
+    set_evidence(folder, "A-009", [name])
+    assert clip_of(own, "A-009")["own"] is False
+    # no clip of its own: the camera's recording, at the camera's start
+    index = own.root / "site" / "index.json"
+    (own.root / "site" / "cams").mkdir(parents=True)
+    (own.root / "site" / "cams" / "CAM-05.mp4").write_bytes(b"camera")
+    index.write_text(json.dumps({"name": "x", "start": "2018-03-11T13:50:00", "duration_s": 840, "cameras": [
+        {"id": "CAM-05", "zone": "Waiting area", "file": "cams/CAM-05.mp4", "start": "2018-03-11T13:50:00", "duration_s": 840}]}),
+        encoding="utf-8")
+    own = replace(own, runs=(replace(own.run(BASE), live_index=index), own.run(NEVER_SEEN)))
+    set_evidence(folder, "A-009", [])
+    clip = clip_of(own, "A-009")
+    assert clip["ok"] is True and clip["own"] is True and clip["start"] == 0
+
+
+def test_with_no_file_the_clip_is_not_the_cameras_own(settings):
+    for run_id in (BASE, NEVER_SEEN):
+        for card in model_of(settings, run_id)["cards"]:
+            assert card["media"]["clip"]["own"] is False, card["id"]

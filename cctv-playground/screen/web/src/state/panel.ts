@@ -194,9 +194,10 @@ const FILLED = ["missing", "unplayable"];
 
 /** The line under a frame taken from the clip. `used`: the seconds into the clip it was taken at. */
 export function frameNote(from: FromClip, used: number): string {
-  if (from.seek !== null && used === from.seek) return `A frame from the clip at ${from.moment}.`;
-  if (from.first !== null) return `A frame from the clip at ${from.first}, its first picture.`;
-  return "A frame from the start of the clip.";
+  const clip = from.own ? "the camera's own recording" : "the clip";
+  if (from.seek !== null && used === from.seek) return `A frame from ${clip} at ${from.moment}.`;
+  if (from.first !== null) return `A frame from ${clip} at ${from.first}, its first picture.`;
+  return `A frame from the start of ${clip}.`;
 }
 
 /** How far into a clip a moment of the run is: null when the clip's start is not known or is after the moment. */
@@ -227,7 +228,7 @@ function figures(model: RunModel, c: CardAt, t: number): PanelState["figures"] {
       label: `${card.camera} at ${clock(model, m.still.at)}, the place the camera flagged`, lead: stillLead, text: said, ok: m.still.ok, reason: m.still.reason,
       // no still but a clip that plays: a frame of the clip, at the time the camera flagged, takes its place
       fromClip: !m.still.ok && FILLED.includes(m.still.reason ?? "missing") && m.clip.ok
-        ? { seek: momentIn(m.clip, m.still.at), moment: clock(model, m.still.at), first: m.clip.start === null || m.clip.start === undefined ? null : clock(model, m.clip.start) }
+        ? { seek: momentIn(m.clip, m.still.at), moment: clock(model, m.still.at), first: m.clip.start === null || m.clip.start === undefined ? null : clock(model, m.clip.start), own: m.clip.own ?? false }
         : null,
     },
     clip: { label: clipLabel, lead: clipLead, text: clipText, ok: m.clip.ok, reason: m.clip.reason, seek: momentIn(m.clip, m.still.at) },

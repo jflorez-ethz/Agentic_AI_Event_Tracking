@@ -182,8 +182,9 @@ def _card(run: RunFiles, book: RuleBook, row: dict, settings: Settings) -> dict:
         "media": {"still": {"at": first["first_seen"], **found["still"]},
                   "clip": {"from": clip.get("from") if clip.get("from") is not None else first["first_seen"],
                            "to": clip.get("to"), **found["clip"],
-                           # the second of the run the clip's first picture shows; None when not known
-                           "start": media.clip_and_start(run, settings, cid)[1]},
+                           # start: the second of the run the clip's first picture shows (None: not known);
+                           # own: it is the camera's own recording, as no clip was made for the alert
+                           **media.clip_facts(run, settings, cid)},
                   "credit": source.credit if source else None},
     }
 

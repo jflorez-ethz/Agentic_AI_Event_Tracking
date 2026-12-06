@@ -48,7 +48,7 @@ function FrameOfClip({ item, clipSrc }: { item: Item; clipSrc: string }) {
   const note = frameNote(from, frame.used);
   return (
     <>
-      <div className="shot"><img src={frame.url} alt={frame.used === from.seek ? `${item.label}, a frame from the clip` : note} /></div>
+      <div className="shot"><img src={frame.url} alt={frame.used === from.seek ? `${item.label}, a frame from ${from.own ? "the camera's own recording" : "the clip"}` : note} /></div>
       <p className="fine flush frame-note">{note}</p>
     </>
   );
