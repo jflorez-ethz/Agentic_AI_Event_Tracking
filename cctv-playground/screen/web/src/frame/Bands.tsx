@@ -3,7 +3,7 @@ import { clock } from "../state/time";
 import type { CameraNote, NewHigh, RunModel } from "../state/types";
 import { Triangle } from "../ui/Icon";
 import { cameraSentence } from "./cameraBand";
-import { bandFor, shownHigh } from "./newHigh";
+import { bandFor, shownHigh, spokenFor } from "./newHigh";
 
 interface Props {
   model: RunModel | null;
@@ -46,13 +46,16 @@ export function Bands({ model, down, error, startCommand, onRetry, onHideError, 
   // The time of the newest alert the guard hid: alerts at or before it are not named again, a newer one brings the band back.
   const [hiddenAt, setHiddenAt] = useState<number | null>(null);
   const words = model && !look ? bandFor(newHigh, hiddenAt, front, sound) : null;
+  const spoken = model && !look ? spokenFor(newHigh, hiddenAt, front, sound, (s) => clock(model, s)) : null;
   const hide = () => setHiddenAt(Math.max(...shownHigh(newHigh, hiddenAt, front).map((n) => n.at)));
   return (
     <>
       {words && (
         <div className="band high" role="alert">
           <Triangle size={22} />
-          <p className="msg"><strong>{words.strong}</strong> {words.text}</p>
+          {/* The band says "2 s ago", which changes every second: screen readers get the alert's own time instead. */}
+          <p className="sr">{spoken}</p>
+          <p className="msg" aria-hidden="true"><strong>{words.strong}</strong> {words.text}</p>
           <div className="acts">
             <a className="bbtn solid" href="#/inbox" onClick={() => onOpen(words.open)}>{words.label}</a>
             <button className="bbtn" onClick={hide}>Hide this notice</button>

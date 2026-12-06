@@ -298,6 +298,50 @@ def test_card_state_follows_the_rules_of_the_state_function(settings):
     assert (state["standing"], state["reopened"]) == ("high", True)
 
 
+def test_an_acknowledged_pre_alert_that_the_agent_then_explains_is_in_the_first_bay_again(settings):
+    """Every explained alert is in the first bay until a person answers it (acceptance check 8)."""
+    run = run_of(settings)
+    s = session_at(settings)
+    r1 = next(r for r in s.events()[0]["rules"] if r["id"] == "R-001")
+    s.append("rule_switched_off", run.iso(0), rule_id="R-001", name=r1["name"])   # so the agent explains A-001
+    s.advance(DAY + "13:50:12")
+    actions.check_acknowledge(s, "A-001", DAY + "13:50:12")                        # a pre-alert may be acknowledged
+    s.append("acknowledged", DAY + "13:50:12", card="A-001")
+    at = lambda clock: s.run.s(DAY + clock)                                        # noqa: E731
+    during = actions.card_state(s.model(), s.events(), "A-001", at("13:50:14"))
+    assert (during["standing"], during["acknowledged"]) == ("checking", True)
+    after = actions.card_state(s.model(), s.events(), "A-001", at("13:59:55"))
+    assert (after["standing"], after["acknowledged"]) == ("explained", False)
+    actions.close_card(s, "A-001", "confirm", "", "", DAY + "13:59:55")            # and a person still answers it
+    # a pre-alert that becomes High keeps its acknowledge
+    s2 = session_at(dataclass_with(settings, "second"), "13:51:30")
+    s2.append("acknowledged", DAY + "13:51:30", card="A-002")
+    kept = actions.card_state(s2.model(), s2.events(), "A-002", s2.run.s(DAY + "13:59:55"))
+    assert (kept["standing"], kept["acknowledged"]) == ("high", True)
+
+
+def dataclass_with(settings, name: str):
+    import dataclasses
+    return dataclasses.replace(settings, data_dir=settings.data_dir / name)
+
+
+def test_a_decide_that_fails_part_way_is_written_down_and_the_card_is_closed(settings, monkeypatch):
+    s = session_at(settings, "13:59:55")
+    real = review.decide
+
+    def flaky(run_dir, ref, *args, **kwargs):
+        if ref == "A-005":
+            raise RuntimeError("disk full")
+        return real(run_dir, ref, *args, **kwargs)
+
+    monkeypatch.setattr(actions.review, "decide", flaky)
+    actions.close_card(s, "A-002", "real", SENT, "", DAY + "13:59:55")
+    assert (last(s)["type"], last(s)["alerts"]) == ("closed", ["A-002", "A-005"])
+    assert [d["decision"] for d in last(s)["decisions"]] == ["approve", None]
+    assert "disk full" in last(s)["decisions"][1]["why"]
+    assert decisions(s) == [("A-002", "approve", SENT)]          # what was decided is what the line says
+
+
 def test_acknowledging_is_not_a_decision(settings):
     s = session_at(settings, "13:59:50")
     s.append("acknowledged", DAY + "13:59:50", card="A-009")

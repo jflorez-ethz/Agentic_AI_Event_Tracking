@@ -145,6 +145,58 @@ Limits:
 - The tester replays the alerts the recorded run triaged. It does not replay linking, so it cannot show a card that a rule would open or close.
 - The assistant and the form rewrite the rule file when they save. Comment lines at the top are kept; comments further down are lost.
 
+## The guard screen (5 Dec 2026)
+
+A screen for a control-room guard, running on this machine only. It replays one recorded agent run on a clock: the inbox, the alert panel, the shift log. A person acknowledges and closes alerts, and writes, tests and switches on site rules. Design and plan: [screen/design/guard-screen-build-brief.md](screen/design/guard-screen-build-brief.md), [docs/plans/2026-12-05-guard-screen-plan.md](docs/plans/2026-12-05-guard-screen-plan.md).
+
+- All of it is in `screen/`: a small Python server (`screen/server/`), a React front end (`screen/web/`), its tests (`screen/tests/`, `screen/web/tests/`).
+- The guard views call no model. The server answers on `127.0.0.1` only and never sends the key or a file path to the browser.
+- The recorded run is never changed. A session works on a copy under `runs/screen/`, and rule changes go to `runs/screen/rules.working.yaml`. `site_rules.real.yaml` is never written.
+- A fresh clone has no `runs/` and no videos. The screen then shows the sample under `screen/sample/` (the text files of both runs, no images), with labelled placeholders for the camera images.
+- Runs and footage sources are set in `screen/settings.yaml`. A source with `used: false` leaves its cameras and their alerts out; `show_images: false` hides its images only.
+
+```
+# first start: needs Node 20 or later
+pip install -r requirements-screen.txt             # fastapi, uvicorn, httpx, into the same environment
+cd screen/web && npm install && npm run build && cd ../..
+python -m screen.server                            # prints: Guard screen: http://127.0.0.1:8787 (or the next free port)
+
+# a normal start
+python -m screen.server
+
+# after a change to the front end
+cd screen/web && npm run build && cd ../..
+```
+
+Useful addresses: `http://127.0.0.1:8787/?t=13:59:55&open=A-009` opens the inbox at that replay time with a card open; `&theme=dark` and `&bar=open` choose the dark theme and the camera lanes; `?run=20261204-141838` opens the never-seen run.
+
+Two things on the screen call a model, each only after a person presses its button, and each says its cost first. Both need `ANTHROPIC_API_KEY` in `.env`:
+
+- **The report draft** in the close form ("Draft the report"), about 1 cent. Without it the report goes out with its facts alone.
+- **The assistant's conversation** in Site rules, New rule ("Ask the assistant"), about half a cent for a conversation. The form next to it does the same with no model.
+
+`python -m screen.server --no-model` refuses both before a key is loaded. The browser tests always start their server this way.
+
+A paid call is logged by the existing cost log, `runs/usage.jsonl`, like every other model call of this repository. It is the one file the screen's server writes outside `runs/screen/`.
+
+```
+# tests
+pytest tests -q                                    # the 723 existing tests
+pytest screen/tests -q                             # the screen's server: no model, no video, the sample only
+cd screen/web
+npm test                                           # Vitest: the state function and the other pure parts
+PLAYWRIGHT_BROWSERS_PATH=0 npx playwright install chromium    # once
+npm run test:browser                               # Playwright: flows, accessibility, contrast, no overlap at 4 widths, nothing from the web
+npm run test:overlap:full                          # the full no-overlap run: 18 widths, 2 heights, 2 themes, every screen and state
+```
+
+Limits:
+
+- It replays a recorded run. There are no live alerts, no login and no new agent run.
+- A rule with a question for the video changes nothing on the replay: its effect needs a new agent run (`evaluate.py --triage agent --site-rules ...`, paid, about $0.05).
+- Site rules are off for a run without site records (the never-seen run).
+- The run read from the sample never shows footage, even when the files are on the machine.
+
 ## Earlier setup, with the stand-in detector (22 Nov 2026)
 
 ```

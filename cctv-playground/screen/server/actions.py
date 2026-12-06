@@ -87,9 +87,12 @@ def card_state(model: dict, events: list[dict], card_id: str, t: int) -> dict:
         standing = "checking"
     else:
         standing = max(standings, key=lambda s: RANK[s])
+    # An acknowledge is for a sent alert or a pre-alert being checked. A card that is explained, or not confirmed,
+    # is never "acknowledged": it waits in the first bay until a person answers it.
+    can_ack = standing == "checking" or standing in SENT
     return {"arrived": [a["id"] for a in arrived], "open": [a["id"] for a in still_open], "pending": pending,
             "resolved": resolved, "standing": standing,
-            "acknowledged": bool(still_open) and any(e["type"] == "acknowledged" and n > last_turn for n, e in mine),
+            "acknowledged": can_ack and any(e["type"] == "acknowledged" and n > last_turn for n, e in mine),
             "reopened": any(a["id"] in reopened_ids for a in still_open),
             "closed": bool(arrived) and not still_open}
 
@@ -113,6 +116,20 @@ def _on_screen(session: Session, card_id: str, replay_time: str) -> tuple[str, d
     return at, state
 
 
+def require_on_screen(session: Session, card_id: str, replay_time: str | None = None) -> None:
+    """Refuse a request about a card that does not exist or has not arrived at that time (the front, when none
+    is given). A card that is closed is still on screen for this: its report can be read."""
+    if not session.started:
+        raise Refused("Start the shift first.", 409)
+    at = session.time_of(replay_time if replay_time is not None else session.front)
+    try:
+        state = card_state(session.model(), session.events(), card_id, session.run.s(at))
+    except KeyError:
+        raise Refused(f"There is no card {card_id} in this run.", 404) from None
+    if not state["arrived"]:
+        raise Refused(f"{card_id} is not on the screen yet at {at[11:19]}.", 409)
+
+
 def check_acknowledge(session: Session, card_id: str, replay_time: str) -> None:
     """Acknowledge is for a sent alert, or a pre-alert being checked, that is open and not acknowledged yet."""
     _, state = _on_screen(session, card_id, replay_time)
@@ -123,53 +140,56 @@ def check_acknowledge(session: Session, card_id: str, replay_time: str) -> None:
 
 
 def close_card(session: Session, card_id: str, what: str, reason: str, note: str, replay_time: str) -> list[dict]:
-    """Close a card (or, with "not_right", turn an explained card into an alert). Returns the new session lines."""
-    if what not in WHAT:
-        raise Refused(f"The screen does not know the answer “{what}”.")
-    at, state = _on_screen(session, card_id, replay_time)
-    if state["standing"] == "checking" or state["pending"]:
-        raise Refused("Close is off until the agent's result is in.", 409)
-    if state["standing"] in SENT and what not in ("real", "false_alarm"):
-        raise Refused(f"{card_id} is an alert: close it as a real incident or as a false alarm.")
-    if state["standing"] in NOT_AN_ALERT and what not in ("confirm", "not_right"):
-        raise Refused(f"{card_id} is {NOT_AN_ALERT[state['standing']]}: confirm it, or say it is not right.")
+    """Close a card (or, with "not_right", turn an explained card into an alert). Returns the new session lines.
+    The whole close holds the session's lock, so no other request can move the front between the decisions on
+    the copy and the line that records them."""
+    with session._lock:
+        if what not in WHAT:
+            raise Refused(f"The screen does not know the answer “{what}”.")
+        at, state = _on_screen(session, card_id, replay_time)
+        if state["standing"] == "checking" or state["pending"]:
+            raise Refused("Close is off until the agent's result is in.", 409)
+        if state["standing"] in SENT and what not in ("real", "false_alarm"):
+            raise Refused(f"{card_id} is an alert: close it as a real incident or as a false alarm.")
+        if state["standing"] in NOT_AN_ALERT and what not in ("confirm", "not_right"):
+            raise Refused(f"{card_id} is {NOT_AN_ALERT[state['standing']]}: confirm it, or say it is not right.")
 
-    reason, note = str(reason or "").strip(), str(note or "").strip()
-    if what == "confirm":
-        reason, note = CONFIRMED, ""
-    elif what == "not_right":
-        if not reason:
-            raise Refused("Say in your own words why this is not right.")
-        note = ""
-    else:
-        if not reason:
-            raise Refused("Choose a reason to close this alert.")
-        if reason not in REASONS[what]:
-            raise Refused(f"That reason is not on the list for {WHAT_WORDS[what]}.")
-        if reason == OTHER and not note:
-            raise Refused(f"Write a note for the reason “{OTHER}”.")
-
-    new = session.advance(at)  # the lines that are due first, and the update row of any alert a rule explained
-    stored = {a["id"]: a for a in AlertStore(session.copy).all()}
-    decided = review.decisions(session.copy)
-    said = f"{reason}: {note}" if note else reason
-    decisions = []
-    for alert_id in state["resolved"]:
-        verdict = "escalate" if stored[alert_id]["verdict"] == "escalate" else "dismiss"
-        decision = DECISION.get((what, verdict))
-        if alert_id in decided:
-            decisions.append({"alert": alert_id, "decision": None,
-                              "why": f"already decided ({decided[alert_id]['decision']})"})
-        elif decision is None:
-            decisions.append({"alert": alert_id, "decision": None, "why": "it is already an alert"})
+        reason, note = str(reason or "").strip(), str(note or "").strip()
+        if what == "confirm":
+            reason, note = CONFIRMED, ""
+        elif what == "not_right":
+            if not reason:
+                raise Refused("Say in your own words why this is not right.")
+            note = ""
         else:
-            try:
-                entry = review.decide(session.copy, alert_id, decision, said, session.on_shift or "")
-                decisions.append({"alert": alert_id, "decision": decision, "audit_ts": entry["ts"]})
-            except ValueError as err:  # what happened is written down, and the close goes on
-                decisions.append({"alert": alert_id, "decision": None, "why": str(err)})
-    if what == "not_right":
-        return new + session.append("reopened", at, card=card_id, alerts=state["resolved"], reason=reason,
-                                    decisions=decisions)
-    return new + session.append("closed", at, card=card_id, alerts=state["resolved"], what=what, reason=reason,
-                                note=note, decisions=decisions)
+            if not reason:
+                raise Refused("Choose a reason to close this alert.")
+            if reason not in REASONS[what]:
+                raise Refused(f"That reason is not on the list for {WHAT_WORDS[what]}.")
+            if reason == OTHER and not note:
+                raise Refused(f"Write a note for the reason “{OTHER}”.")
+
+        new = session.advance(at)  # the lines that are due first, and the update row of any alert a rule explained
+        stored = {a["id"]: a for a in AlertStore(session.copy).all()}
+        decided = review.decisions(session.copy)
+        said = f"{reason}: {note}" if note else reason
+        decisions = []
+        for alert_id in state["resolved"]:
+            verdict = "escalate" if stored[alert_id]["verdict"] == "escalate" else "dismiss"
+            decision = DECISION.get((what, verdict))
+            if alert_id in decided:
+                decisions.append({"alert": alert_id, "decision": None,
+                                  "why": f"already decided ({decided[alert_id]['decision']})"})
+            elif decision is None:
+                decisions.append({"alert": alert_id, "decision": None, "why": "it is already an alert"})
+            else:
+                try:
+                    entry = review.decide(session.copy, alert_id, decision, said, session.on_shift or "")
+                    decisions.append({"alert": alert_id, "decision": decision, "audit_ts": entry["ts"]})
+                except Exception as err:  # noqa: BLE001 - what happened is written down, and the close goes on
+                    decisions.append({"alert": alert_id, "decision": None, "why": str(err)})
+        if what == "not_right":
+            return new + session.append("reopened", at, card=card_id, alerts=state["resolved"], reason=reason,
+                                        decisions=decisions)
+        return new + session.append("closed", at, card=card_id, alerts=state["resolved"], what=what, reason=reason,
+                                    note=note, decisions=decisions)

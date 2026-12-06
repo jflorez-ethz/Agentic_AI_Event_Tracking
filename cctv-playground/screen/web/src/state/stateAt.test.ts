@@ -189,6 +189,19 @@ describe("edges", () => {
     expect(stateAt(base, again, at("13:54:31")).cards["A-001"].open).toEqual(["A-006"]);
   });
 
+  test("an acknowledged pre-alert that the agent then explains is back in the first bay, as explained", () => {
+    const events = [ev("acknowledged", "13:50:12", { card: "A-001" })]; // R-001 is off: the agent checks A-001 until 13:50:16
+    expect(stateAt(noR001, events, at("13:50:14")).cards["A-001"].bay).toBe("ack");
+    const s = stateAt(noR001, events, at("13:59:55"));
+    expect([s.cards["A-001"].bay, s.cards["A-001"].standing, s.cards["A-001"].acknowledged]).toEqual(["open", "explained", null]);
+    expect(s.groups.find((g) => g.key === "explained")!.strips.map((x) => x.card)).toEqual(["A-001"]);
+    expect(s.summary).toBe("5 high, 1 medium, 1 explained by records");
+    expect(s.acknowledged).toEqual([]);
+    // a pre-alert that becomes High keeps its acknowledge
+    const high = stateAt(base, [ev("acknowledged", "13:51:30", { card: "A-002" })], at("13:59:55"));
+    expect([high.cards["A-002"].bay, high.cards["A-002"].standing]).toEqual(["ack", "high"]);
+  });
+
   test("an acknowledge from before a close does not carry over when the card opens again", () => {
     const events = [ev("acknowledged", "13:51:00", { card: "A-001" }),
       ev("closed", "13:51:00", { card: "A-001", alerts: ["A-001"], what: "confirm", reason: "Explanation confirmed" })];

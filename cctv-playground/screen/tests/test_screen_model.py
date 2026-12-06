@@ -99,3 +99,31 @@ def test_a_source_that_is_off_leaves_its_cameras_out(settings):
     m = model_of(off)
     assert "CAM-04" not in [c["id"] for c in m["cameras"]]
     assert [c["id"] for c in m["cards"]] == ["A-001", "A-002", "A-003", "A-007", "A-009", "A-011"]
+
+
+def test_a_card_appears_when_the_first_of_its_alerts_arrives(settings):
+    for run_id in (BASE, NEVER_SEEN):
+        for c in model_of(settings, run_id)["cards"]:
+            arrivals = [a["resolved_at"] if a["path"] == "hint" else a["detected_at"] for a in c["alerts"]]
+            assert c["appears_at"] == min(arrivals)
+
+
+def test_a_recorded_dismissal_of_a_fall_is_never_trusted(settings, tmp_path):
+    """No model can dismiss or lower a fall, a fight or an unattended object. The screen does not rely on the
+    recorded run for that: a fall whose stored verdict says "dismiss, low" is still shown as high."""
+    import dataclasses
+    import shutil
+    base = settings.run(BASE)
+    folder = tmp_path / "tampered"
+    shutil.copytree(base.folder, folder)
+    rows = [json.loads(line) for line in (folder / "run_log.jsonl").read_text().splitlines()]
+    for row in rows:
+        if row["card"] in ("A-008", "A-010"):
+            row["verdict"], row["priority"] = "dismiss", "low"
+    (folder / "run_log.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    tampered = dataclasses.replace(settings, runs=tuple(
+        dataclasses.replace(r, folder=folder) if r.id == BASE else r for r in settings.runs))
+    m = model_of(tampered)
+    for card_id in ("A-008", "A-010"):
+        a = alert(m, card_id)
+        assert (a["path"], a["standing"], a["resolved_at"]) == ("shown", "high", a["detected_at"])

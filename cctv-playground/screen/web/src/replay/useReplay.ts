@@ -16,6 +16,7 @@ export interface Replay {
   play(): void;          // while looking back it returns to the front first
   pause(): void;
   nextSpeed(): void;     // 1 -> 4 -> 16 -> 1
+  setSpeed(speed: Speed): void; // one of the three, from the speed group of the unfolded bar
   jumpTo(s: number): void; // moves the front forward only (a smaller value is ignored) and ends a look
   lookAt(s: number): void; // looks at `s` when it is before the front, and pauses; at or after the front it is returnToFront()
   returnToFront(): void;   // ends a look; the replay stays as it was (paused)
@@ -37,7 +38,7 @@ export function useReplay(model: RunModel | null, start?: { t?: number; paused?:
   const exact = useRef(first);              // the front with its fraction; the state holds the whole second
   const [front, setFront] = useState(Math.floor(first));
   const [playing, setPlaying] = useState(start?.paused === false && first < duration);
-  const [speed, setSpeed] = useState<Speed>(1);
+  const [speed, chooseSpeed] = useState<Speed>(1);
   const [view, setView] = useState<number | null>(null);
   const viewNow = useRef(view);
   viewNow.current = view;
@@ -53,7 +54,7 @@ export function useReplay(model: RunModel | null, start?: { t?: number; paused?:
     setFront(Math.floor(first));
     setView(look !== null ? lookTarget(first, look) : null);
     setPlaying(false);
-    setSpeed(1);
+    chooseSpeed(1);
   }
 
   useEffect(() => {
@@ -75,7 +76,7 @@ export function useReplay(model: RunModel | null, start?: { t?: number; paused?:
     setPlaying(true);
   }, [duration]);
   const pause = useCallback(() => setPlaying(false), []);
-  const nextSpeed = useCallback(() => setSpeed((s) => NEXT_SPEED[s]), []);
+  const nextSpeed = useCallback(() => chooseSpeed((s) => NEXT_SPEED[s]), []);
   const jumpTo = useCallback((s: number) => {
     if (!(s > exact.current)) return;
     exact.current = Math.min(s, duration);
@@ -102,5 +103,5 @@ export function useReplay(model: RunModel | null, start?: { t?: number; paused?:
     setPlaying(duration > 0);
   }, [duration]);
 
-  return { front, view, now: view ?? front, playing, speed, play, pause, nextSpeed, jumpTo, lookAt, returnToFront, previousAlert, restart };
+  return { front, view, now: view ?? front, playing, speed, play, pause, nextSpeed, setSpeed: chooseSpeed, jumpTo, lookAt, returnToFront, previousAlert, restart };
 }

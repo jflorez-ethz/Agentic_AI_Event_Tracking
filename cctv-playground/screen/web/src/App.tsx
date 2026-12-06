@@ -233,6 +233,7 @@ export function App() {
           clock={clock(model, replay.now)}
           onShift={session.onShift}
           onName={() => setChanging(true)}
+          nameOff={looking}
           images={images}
           sound={sound}
           theme={theme}

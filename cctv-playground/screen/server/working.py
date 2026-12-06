@@ -416,6 +416,9 @@ def suggest(session, card_id: str, replay_time: str) -> list[dict]:
     _need_rules(session.run)
     with session._lock:
         card = _card_of(session, card_id)
+        _can_change(session, replay_time)  # first: behind the front nothing is looked up and nothing is written
+        from . import actions  # here, not at the top: actions imports the session, which imports this module
+        actions.require_on_screen(session, card_id, replay_time)
         try:
             made = _suggested(session, card)
         except Refused:

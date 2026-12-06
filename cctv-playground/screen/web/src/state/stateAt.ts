@@ -101,8 +101,11 @@ export function cardAt(card: Card, all: Timed[], t: number): CardAt | null {
     ? resolved.reduce((a, b) => (b.alert.resolved_at >= a.alert.resolved_at ? b : a)).alert
     : (open.length ? open[open.length - 1] : arrived[arrived.length - 1]);
 
+  // An acknowledge is for a sent alert or a pre-alert being checked. A card that is explained, or not confirmed,
+  // is never "acknowledged": it waits in the first bay until a person answers it.
+  const canAck = standing === "checking" || SENT.includes(standing);
   const acks = events.filter((e) => e.type === "acknowledged" && e.n > lastTurn);
-  const ack = open.length && acks.length ? acks[acks.length - 1] : null;
+  const ack = open.length && canAck && acks.length ? acks[acks.length - 1] : null;
   const bay = !open.length ? "closed" : ack ? "ack" : "open";
   const waiting = open.length && standing !== "checking" ? t - since : null;
   const overdue = bay === "open" && SENT.includes(standing) && card.target_s !== null && waiting !== null && waiting > card.target_s;

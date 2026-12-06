@@ -536,3 +536,19 @@ def test_the_test_adds_the_sentence_that_follows_the_warning_about_alerts_sent_t
     assert working.test(settings, run, rule=car_park())["after_warning"] == {SENT: REACH}
     assert working.test(settings, run, only="R-001")["after_warning"] == {}
     assert working.test(settings, run)["after_warning"] == {}
+
+
+def test_a_rule_cannot_be_suggested_from_a_card_that_is_not_on_screen_yet(settings):
+    from .test_screen_actions import session_at
+    s = session_at(settings, "13:51:00")                      # A-003 arrives at 13:51:32
+    lines = len(s.events())
+    with pytest.raises(Refused) as err:
+        working.suggest(s, "A-003", DAY + "13:51:00")
+    assert (err.value.sentence, err.value.status) == ("A-003 is not on the screen yet at 13:51:00.", 409)
+    assert len(s.events()) == lines
+
+
+def test_dropping_a_rule_without_a_time_is_a_plain_sentence(client):
+    client.post("/api/session/start", json={"run": BASE, "name": "Guard on duty"})
+    answer = client.delete("/api/rules/R-003", params={"run": BASE})
+    assert (answer.status_code, answer.json()) == (400, {"error": "The request lacks the field replay_time."})

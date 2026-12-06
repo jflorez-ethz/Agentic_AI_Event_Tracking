@@ -3,7 +3,10 @@ import type { Replay } from "../replay/useReplay";
 import { tapeSentence } from "../state/stateAt";
 import type { RunModel, ScreenState } from "../state/types";
 import { Chevron, PauseIcon, PlayIcon } from "../ui/Icon";
+import { Lanes } from "./Lanes";
 import { Tape } from "./Tape";
+
+const SPEEDS = [1, 4, 16] as const;
 
 interface Props {
   model: RunModel;
@@ -27,40 +30,69 @@ export function ReplayBar({ model, state, atFront, replay, onReset, bar, onBar }
     else if (move.move === "look") replay.lookAt(move.to);
     else if (move.move === "return") replay.returnToFront();
   };
+  const play = looking ? (
+    <button className="fbtn solid" onClick={replay.returnToFront}>Return to the front</button>
+  ) : replay.playing ? (
+    <button className="fbtn solid" aria-label="Pause the replay" onClick={replay.pause}><PauseIcon />Pause</button>
+  ) : (
+    <button className="fbtn solid" aria-label="Play the replay" onClick={replay.play}><PlayIcon />Play</button>
+  );
+  const previous = (
+    <button
+      className="fbtn"
+      aria-label="Go to the previous alert"
+      aria-disabled={state.previousAt === null ? "true" : undefined}
+      onClick={replay.previousAlert}
+    >Previous alert</button>
+  );
+  const nextButton = (
+    <button
+      className="fbtn"
+      aria-label="Go to the next alert"
+      aria-disabled={!looking && next === null ? "true" : undefined}
+      onClick={goNext}
+    >Next alert</button>
+  );
+  const fold = (
+    <button className="fbtn" aria-expanded={bar === "open"} onClick={onBar}>
+      <Chevron up={bar === "folded"} />{bar === "open" ? "Fold to one line" : "Show cameras"}
+    </button>
+  );
+  const reset = <button className="fbtn" aria-label="Reset session: clear the session log and start this recording again" onClick={onReset}>Reset session</button>;
+
+  if (bar === "open") {
+    return (
+      <footer className="frame foot" aria-label="Replay controls and run timeline">
+        <div className="transport">
+          <div className="ctl">{previous}{play}{nextButton}</div>
+          <div role="group" aria-label="Replay speed" className="ctl">
+            <span className="fsub">Speed</span>
+            {SPEEDS.map((n) => (
+              <button key={n} className={`fbtn${replay.speed === n ? " on" : ""}`} aria-pressed={replay.speed === n} onClick={() => replay.setSpeed(n)}>{n}&times;</button>
+            ))}
+          </div>
+          <div className="ctl">{fold}{reset}</div>
+        </div>
+        <Lanes
+          model={model} state={state} atFront={atFront} view={replay.view}
+          total={model.run.duration_s} front={replay.front} onJump={replay.jumpTo} onLook={replay.lookAt}
+        />
+      </footer>
+    );
+  }
   return (
-    <footer className={`frame foot${bar === "folded" ? " folded" : ""}`} aria-label="Replay controls and run timeline">
+    <footer className="frame foot folded" aria-label="Replay controls and run timeline">
       <div className="ctl">
-        {looking ? (
-          <button className="fbtn solid" onClick={replay.returnToFront}>Return to the front</button>
-        ) : replay.playing ? (
-          <button className="fbtn solid" aria-label="Pause the replay" onClick={replay.pause}><PauseIcon />Pause</button>
-        ) : (
-          <button className="fbtn solid" aria-label="Play the replay" onClick={replay.play}><PlayIcon />Play</button>
-        )}
+        {play}
         <button className="fbtn on" aria-label={`Replay speed, ${replay.speed} times. Change the speed`} onClick={replay.nextSpeed}>{replay.speed}&times;</button>
-        <button
-          className="fbtn"
-          aria-label="Go to the previous alert"
-          aria-disabled={state.previousAt === null ? "true" : undefined}
-          onClick={replay.previousAlert}
-        >Previous alert</button>
-        <button
-          className="fbtn"
-          aria-label="Go to the next alert"
-          aria-disabled={!looking && next === null ? "true" : undefined}
-          onClick={goNext}
-        >Next alert</button>
+        {previous}
+        {nextButton}
       </div>
       <div className="mid">
         <p className="sr">{tapeSentence(model, state, true, replay.front)}</p>
         <Tape model={model} marks={atFront.marks} front={replay.front} view={replay.view} onJump={replay.jumpTo} onLook={replay.lookAt} />
       </div>
-      <div className="ctl">
-        <button className="fbtn" aria-expanded={bar === "open"} onClick={onBar}>
-          <Chevron up={bar === "folded"} />{bar === "open" ? "Fold to one line" : "Show cameras"}
-        </button>
-        <button className="fbtn" aria-label="Reset session: clear the session log and start this recording again" onClick={onReset}>Reset session</button>
-      </div>
+      <div className="ctl">{fold}{reset}</div>
     </footer>
   );
 }

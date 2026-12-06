@@ -225,7 +225,9 @@ def create_app(settings: Settings, *, report_writer=None, assistant_factory=None
         return {**changed(session, new), "rule": working.draft_from(session, card)}
 
     @app.delete("/api/rules/{rule_id}")
-    def drop_rule(rule_id: str, replay_time: str, run: str | None = None) -> dict:
+    def drop_rule(rule_id: str, replay_time: str | None = None, run: str | None = None) -> dict:
+        if replay_time is None:
+            raise Refused("The request lacks the field replay_time.")
         session = session_of(run)
         return changed(session, working.drop(session, rule_id, replay_time))
 

@@ -19,3 +19,13 @@ def test_the_committed_fixtures_are_current():
         assert path.is_file(), f"{name} is missing: run .venv/bin/python screen/tools/make_fixtures.py"
         assert path.read_text(encoding="utf-8") == make_fixtures.text(model), \
             f"{name} is out of date: run .venv/bin/python screen/tools/make_fixtures.py"
+
+
+def test_the_shared_state_cases_are_current():
+    """The same session lines go to actions.card_state here and to stateAt in the front-end tests."""
+    path = make_fixtures.OUT / make_fixtures.CASES
+    cases = make_fixtures.state_cases()
+    assert len(cases) >= 15 and all(case["cards"] for case in cases)
+    assert path.is_file(), "state-cases.json is missing: run .venv/bin/python screen/tools/make_fixtures.py"
+    assert path.read_text(encoding="utf-8") == make_fixtures.text(cases), \
+        "state-cases.json is out of date: run .venv/bin/python screen/tools/make_fixtures.py"

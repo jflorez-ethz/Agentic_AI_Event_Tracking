@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import threading
 from datetime import datetime
@@ -23,12 +24,16 @@ from .runfiles import RunFiles
 
 NAME_SENTENCE = "Give a name of 1 to 80 characters to start the shift."
 NO_TIME = "That is not a time the screen can read."
+ONE_LINE = "A name is one line of plain text, 1 to 80 characters."
+_NOT_PLAIN = re.compile(r"[\x00-\x1f\x7f-\x9f\u2028\u2029]")  # line breaks and control characters
 
 
 def clean_name(name: object) -> str:
     text = name.strip() if isinstance(name, str) else ""
     if not 1 <= len(text) <= 80:
         raise Refused(NAME_SENTENCE)
+    if _NOT_PLAIN.search(text):  # the name goes into every line, the decisions and the report
+        raise Refused(ONE_LINE)
     return text
 
 

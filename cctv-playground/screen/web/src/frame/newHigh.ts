@@ -30,3 +30,20 @@ export function bandFor(newHigh: NewHigh[], hiddenAt: number | null, front: numb
   }
   return { strong: `${shown.length} new high alerts.`, text: `The newest, ${ago} ago: ${what}${end}`, open: newest.card, label: "Open the newest" };
 }
+
+/**
+ * What a screen reader gets from the band. The band shows "2 s ago", which changes every second while the replay plays; a
+ * screen reader that read it again each second would never stop. So the spoken words name the alert's own time instead, and
+ * they change only when a new alert arrives. `clockOf` writes a second of the run as a clock time.
+ */
+export function spokenFor(newHigh: NewHigh[], hiddenAt: number | null, front: number, soundOn: boolean, clockOf: (s: number) => string): string | null {
+  const shown = shownHigh(newHigh, hiddenAt, front);
+  if (!shown.length) return null;
+  const newest = shown.reduce((a, b) => (b.at > a.at ? b : a));
+  const what = `${newest.title}, ${newest.camera} ${newest.area}.`;
+  const end = soundOn ? "" : " The sound is off.";
+  const at = clockOf(newest.at);
+  return shown.length === 1
+    ? `New high alert at ${at}. ${what}${end}`
+    : `${shown.length} new high alerts. The newest came at ${at}: ${what}${end}`;
+}

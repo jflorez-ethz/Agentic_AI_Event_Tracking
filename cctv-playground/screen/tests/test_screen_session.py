@@ -482,3 +482,10 @@ def test_the_never_seen_run_has_site_rules_off_and_every_changing_rule_route_is_
     assert [c.status_code for c in calls] == [409] * len(calls)
     assert all(c.json()["error"].startswith("Site rules are off for this run.") for c in calls)
     assert hashes(folder_of(settings, NEVER_SEEN)) == before
+
+
+def test_a_name_with_a_line_break_or_a_control_character_is_refused(client):
+    for name in ("Guard\non duty", "Guard\x07", "Guard\u2028on duty"):
+        answer = client.post("/api/session/start", json={"run": BASE, "name": name})
+        assert (answer.status_code, answer.json()) == (400, {"error": "A name is one line of plain text, 1 to 80 characters."})
+    assert client.get("/api/session", params={"run": BASE}).json()["started"] is False

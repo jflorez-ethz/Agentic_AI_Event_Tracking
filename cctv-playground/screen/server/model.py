@@ -89,6 +89,13 @@ def _alert(run: RunFiles, book: RuleBook, stored: dict, timing: dict, agent_row:
     else:
         path = "shown" if shown_first else "hint" if hint else "agent"
         fields = {"verdict": verdict, "priority": priority}
+        if shown_first:
+            # A fall, a fight, or a kind this code does not know: never dismissed and never below its floor,
+            # whatever the recorded run says. The pipeline enforces this too; the screen does not rely on it.
+            floor = PRIORITY_FLOOR.get(kind, UNKNOWN_FLOOR)
+            verdict = "escalate"
+            fields = {"verdict": "escalate",
+                      "priority": max(priority if priority in RANK else floor, floor, key=RANK.get)}
         rows, video = ck.agent_checks(trace, camera.zone, doors, has_records, hint=hint, shown_first=shown_first,
                                       sent=verdict != "dismiss")
         agent = {"s": agent_s, "tools": list(timing.get("tools") or []), "failed": bool(failed),
@@ -166,7 +173,8 @@ def _card(run: RunFiles, book: RuleBook, row: dict, settings: Settings) -> dict:
     found = media.info(run, settings, cid)
     return {
         "id": cid, "camera": camera.id, "area": camera.zone, "group": _group(kinds),
-        "appears_at": first["resolved_at"] if first["path"] == "hint" else first["detected_at"],
+        # on screen from the first of its alerts: an object hint once the agent has looked, any other at once
+        "appears_at": min(a["resolved_at"] if a["path"] == "hint" else a["detected_at"] for a in alerts),
         "target_s": min(targets) if targets else None,
         "procedure": {"lead": f"Procedure {number}." if number else "What to do.",
                       "text": proposed_action(first["kind"], camera.zone)},

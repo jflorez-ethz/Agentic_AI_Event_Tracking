@@ -375,3 +375,12 @@ def test_the_draft_answer_carries_its_session_line(settings):
     body = ask(client).json()
     assert [(e["type"], e["card"], e["by"]) for e in body["events"]] == [("report_drafted", "A-009", NAME)]
     assert body["front"] == DAY + "14:00:40"
+
+
+def test_the_report_of_a_card_that_is_not_on_screen_yet_is_refused(api):
+    client, fake = api                                         # the front is at 14:00:40; A-011 arrives at 14:02:33
+    facts = client.get("/api/cards/A-011/report-facts", params={"run": BASE})
+    assert (facts.status_code, facts.json()) == (409, {"error": "A-011 is not on the screen yet at 14:00:40."})
+    draft = ask(client, card="A-011")
+    assert (draft.status_code, draft.json()) == (409, {"error": "A-011 is not on the screen yet at 14:00:40."})
+    assert fake.calls == 0

@@ -1,4 +1,5 @@
-import { expect, test, type Page, type Route } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Locator, type Page, type Route } from "@playwright/test";
 import { fresh } from "./session";
 import { guardLines, ready, states, visit } from "./states";
 
@@ -323,6 +324,40 @@ test.describe("the alert panel", () => {
     await page.reload();
     await ready(page);
     await expect(panel(page).locator(".figs .ph").first()).toHaveText(MISSING);
+  });
+
+  test("a real clip has a captions track made in the browser, and the accessibility check passes on it", async ({ page }) => {
+    const PIXEL = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==", "base64");
+    await page.route("**/api/session**", async (route) => {
+      if (route.request().method() !== "GET") return route.fallback();
+      const response = await route.fetch();
+      const body = await response.json();
+      const card = body.model.cards.find((c: any) => c.id === "A-009");
+      card.media.still.ok = true; card.media.still.reason = null;
+      card.media.clip.ok = true; card.media.clip.reason = null;
+      await route.fulfill({ response, json: body });
+    });
+    await page.route("**/api/media/**", (route) => route.fulfill({ status: 200, contentType: "image/png", body: PIXEL }));
+    await go(page, "/?t=13:59:55&open=A-009#/inbox");
+    const video = panel(page).locator(".figs video");
+    await expect(video).toHaveCount(1);
+    const track = video.locator("track");
+    await expect(track).toHaveCount(1);
+    await expect(track).toHaveAttribute("kind", "captions");
+    await expect(track).toHaveAttribute("srclang", "en");
+    await expect(track).toHaveAttribute("label", "No sound");
+    await expect(track).toHaveAttribute("default", "");
+    await expect(track).toHaveAttribute("src", /^blob:/);
+    const vtt = await track.evaluate(async (el: HTMLTrackElement) => (await fetch(el.src)).text());
+    expect(vtt).toBe("WEBVTT\n\n00:00:00.000 --> 00:00:05.000\nThis recording has no sound.\n");
+    const result = await new AxeBuilder({ page }).analyze();
+    expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    // the object address is freed when the component goes: the card of a clip that is not on this machine replaces it
+    const address = (await track.getAttribute("src"))!;
+    expect(await page.evaluate((url) => fetch(url).then(() => "alive", () => "freed"), address)).toBe("alive");
+    await strip(page, "A-010").click();
+    await expect(panel(page).locator("h2")).toHaveText("Person on the floor");
+    expect(await page.evaluate((url) => fetch(url).then(() => "alive", () => "freed"), address)).toBe("freed");
   });
 
   test("the headings and the open strip", async ({ page }) => {
@@ -958,6 +993,21 @@ test.describe("looking back", () => {
     await page.goto(path);
     await ready(page);
   }
+
+  test("the name on shift cannot be changed while looking back: no line is written", async ({ page }) => {
+    await load(page, "/?look=13:53:20#/inbox");
+    await expect(band(page)).toBeVisible();
+    const name = page.getByRole("button", { name: /^On shift Guard on duty/ });
+    await expect(name).toHaveAttribute("aria-disabled", "true");
+    const before = (await (await page.request.get("/api/session")).json()).events.length;
+    await name.click({ force: true });
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    expect((await (await page.request.get("/api/session")).json()).events.length).toBe(before);
+    await returnBar(page).click();
+    await expect(name).not.toHaveAttribute("aria-disabled", "true");
+    await name.click();
+    await expect(page.getByRole("dialog", { name: "Who is on shift?" })).toBeVisible();
+  });
 
   /** What the queue shows: the card ids and the waiting times of the first bay, in order. */
   const queue = (page: Page) => page.locator(`${FIRST_BAY} .strip`).evaluateAll((rows) =>
@@ -2889,5 +2939,256 @@ test.describe("the second run", () => {
     await expect(checkRow(page, "Badge log")).toContainText("No door");
     await page.getByRole("button", { name: "Close with a reason" }).click();
     await expect(page.getByRole("form", { name: "Close this alert" })).toContainText("Close A-008 with the same reason");
+  });
+});
+
+// ---- step 13: the unfolded replay bar, with a lane for each camera -------------------------------------------------------------------
+test.describe("camera lanes", () => {
+  const FIXTURE = "status-fixture";
+  const NS = "20261204-141838";
+  const bar = (page: Page) => page.locator("footer");
+  const toggle = (page: Page) => bar(page).locator("button[aria-expanded]");
+  const lanes = (page: Page) => bar(page).locator(".lanes .lane:not(.head):not(.play)");
+  const lane = (page: Page, camera: string) => lanes(page).filter({ has: page.locator("strong", { hasText: camera }) });
+  const group = (page: Page) => bar(page).getByRole("group", { name: "Replay speed" });
+  /** The numbers of a style value such as "11.9%". */
+  const pct = async (loc: Locator, prop: "left" | "width") => parseFloat(await loc.evaluate((el, p) => (el as HTMLElement).style.getPropertyValue(p), prop));
+  const near = (got: number, want: number) => expect(Math.abs(got - want), `${got} should be within 0.1 of ${want}`).toBeLessThanOrEqual(0.1001);
+
+  async function open(page: Page, path: string, run?: string) {
+    await fresh(page, run ? { run } : {});
+    await page.goto(path);
+    await ready(page);
+    await bar(page).locator(".lanes").waitFor();
+  }
+
+  test("Show cameras unfolds the bar: seven lanes, Fold to one line folds it, both are remembered", async ({ page }) => {
+    await go(page, "/?t=13:59:55#/inbox");
+    await expect(bar(page).locator(".lanes")).toHaveCount(0);
+    await expect(toggle(page)).toHaveText("Show cameras");
+    await toggle(page).click();
+    await expect(toggle(page)).toHaveText("Fold to one line");
+    await expect(toggle(page)).toHaveAttribute("aria-expanded", "true");
+    await expect(bar(page)).not.toHaveClass(/\bfolded\b/);
+    await expect(lanes(page)).toHaveCount(7);
+    await expect(lanes(page).locator("> span:first-child strong")).toHaveText(["CAM-01", "CAM-02", "CAM-03", "CAM-04", "CAM-05", "CAM-06", "CAM-07"]);
+    await expect(lanes(page).locator(".area")).toHaveText(
+      [" Drop-off loop", " Car park", " Hall", " Staff room", " Waiting area", " Lobby", " Stairwell door"].map((t) => t.trim()),
+    );
+    await expect(bar(page).locator(".tape")).toHaveCount(0);
+    await page.reload();
+    await ready(page);
+    await expect(toggle(page)).toHaveAttribute("aria-expanded", "true");
+    await expect(lanes(page)).toHaveCount(7);
+    await toggle(page).click();
+    await expect(toggle(page)).toHaveAttribute("aria-expanded", "false");
+    await expect(bar(page)).toHaveClass(/\bfolded\b/);
+    await expect(bar(page).locator(".tape")).toHaveCount(1);
+    await page.reload();
+    await ready(page);
+    await expect(toggle(page)).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("the transport: three rows of the artboard, and the head row of the lanes", async ({ page }) => {
+    await open(page, "/?t=13:59:55&open=A-009&bar=open#/inbox");
+    const rows = bar(page).locator(".transport > .ctl");
+    await expect(rows).toHaveCount(3);
+    await expect(rows.nth(0).getByRole("button")).toHaveText(["Previous alert", "Play", "Next alert"]);
+    await expect(group(page).locator(".fsub")).toHaveText("Speed");
+    await expect(rows.nth(2).getByRole("button")).toHaveText(["Fold to one line", "Reset session"]);
+    await expect(bar(page).locator(".lane.head > span")).toHaveText(["Camera", /13:50.*14:04/, "Analysis"]);
+    await expect(bar(page).locator(".lane.head .axis span")).toHaveText(["13:50", "13:52", "13:54", "13:56", "13:58", "14:00", "14:02", "14:04"]);
+    await expect(bar(page).locator(".lane.play")).toHaveCount(1);
+    await expect(bar(page).locator(".lanes")).toHaveAttribute("aria-hidden", "true");
+  });
+
+  test("at 13:59:55 with A-009 open: the bars, leads, marks and ticks sit where the artboard puts them", async ({ page }) => {
+    await open(page, "/?t=13:59:55&open=A-009&bar=open#/inbox");
+    await expect(page.locator("footer .lane.cur strong")).toHaveText("CAM-05");
+    await expect(bar(page).locator(".lane.cur")).toHaveCount(1);
+    const cam1 = lane(page, "CAM-01");
+    await expect(cam1.locator(".bar")).toHaveCount(1);
+    near(await pct(cam1.locator(".bar"), "left"), 11.9);
+    near(await pct(cam1.locator(".bar"), "width"), 24.3);
+    await expect(cam1.locator(".tick")).toHaveCount(1);
+    near(await pct(cam1.locator(".tick"), "left"), 22.5);
+    await expect(cam1.locator(".mk")).toHaveCount(1);
+    near(await pct(cam1.locator(".mk"), "left"), 11.9);
+    const cam3 = lane(page, "CAM-03");
+    await expect(cam3.locator(".bar.dashed")).toHaveCount(1);
+    await expect(cam3.locator(".tick")).toHaveCount(2);
+    const cam5 = lane(page, "CAM-05");
+    await expect(cam5.locator(".lead")).toHaveCount(1);
+    near(await pct(cam5.locator(".lead"), "left"), 63.1);
+    near(await pct(cam5.locator(".lead"), "width"), 6.2);
+    near(await pct(cam5.locator(".mk"), "left"), 69.3);
+    await expect(cam5.locator(".mk")).toHaveAttribute("data-shape", "diamond");
+    const box = await cam5.locator(".mk svg").boundingBox();
+    expect([box!.width, box!.height]).toEqual([18, 18]);
+    const cam7 = lane(page, "CAM-07");
+    await expect(cam7.locator(".mk")).toHaveCount(1);
+    await expect(cam7.locator(".mk")).toHaveAttribute("data-shape", "dashed");
+    near(await pct(cam7.locator(".mk"), "left"), 90.1);
+    await expect(lanes(page).locator(".an")).toHaveText(Array(7).fill("On"));
+    await expect(lane(page, "CAM-06").locator(".mk, .bar, .gap, .tick, .lead")).toHaveCount(0);
+    // the children of a track come in the order of the artboard: gaps, bars, leads, marks, ticks
+    const order = await cam1.locator(".track").evaluate((t) => Array.from(t.children).map((c) => c.classList[0]));
+    expect(order).toEqual(["bar", "mk", "tick"]);
+    // the now line stands at the front: 595 of 840 seconds
+    near(await pct(bar(page).locator(".lane.play .now"), "left"), 70.8);
+    await expect(bar(page).locator(".lane.play .now.look")).toHaveCount(0);
+  });
+
+  test("the screen reader sentence names every camera and ends with the analysis", async ({ page }) => {
+    await open(page, "/?t=13:59:55&open=A-009&bar=open#/inbox");
+    const words = (await bar(page).locator("p.sr").textContent())!;
+    expect(words.startsWith("Run timeline by camera, 13:50 to 14:04.")).toBe(true);
+    for (const part of ["CAM-01: 1 high.", "CAM-02: 2 high.", "CAM-03: 1 explained by records.", "CAM-05: 1 medium.", "CAM-06: none.", "CAM-07: 1 ahead."]) expect(words).toContain(part);
+    expect(words.endsWith("Analysis is on for all 7 cameras.")).toBe(true);
+  });
+
+  test("the speed group: 1x is pressed, 16x runs the clock faster", async ({ page }) => {
+    await open(page, "/?t=13:50:05&bar=open#/inbox");
+    const buttons = group(page).getByRole("button");
+    await expect(buttons).toHaveText(["1×", "4×", "16×"]);
+    await expect(buttons.nth(0)).toHaveAttribute("aria-pressed", "true");
+    await expect(buttons.nth(0)).toHaveClass(/\bon\b/);
+    await expect(buttons.nth(2)).toHaveAttribute("aria-pressed", "false");
+    await buttons.nth(2).click();
+    await expect(buttons.nth(2)).toHaveAttribute("aria-pressed", "true");
+    await expect(buttons.nth(2)).toHaveClass(/\bon\b/);
+    await expect(buttons.nth(0)).toHaveAttribute("aria-pressed", "false");
+    await expect(buttons.nth(0)).not.toHaveClass(/\bon\b/);
+    await bar(page).getByRole("button", { name: "Play the replay" }).click();
+    await page.waitForTimeout(1500);
+    const seconds = (hms: string) => hms.split(":").reduce((n, p) => n * 60 + Number(p), 0);
+    const now = seconds((await page.locator("header .clock").textContent())!);
+    expect(now - seconds("13:50:05")).toBeGreaterThanOrEqual(16);       // at 1 times it would be one or two
+    await bar(page).getByRole("button", { name: "Pause the replay" }).click();
+  });
+
+  test("Previous alert and Next alert work from the unfolded bar, and the dashed line is on the lanes while looking back", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?bar=open&t=13:59:55#/inbox");
+    await ready(page);
+    const clockNow = page.locator("header .clock");
+    await bar(page).getByRole("button", { name: "Go to the previous alert" }).click();
+    await expect(clockNow).toHaveText("13:59:53");
+    await expect(bar(page).locator(".lane.play .now.look")).toHaveCount(1);
+    near(await pct(bar(page).locator(".lane.play .now.look"), "left"), (593 / 840) * 100);
+    near(await pct(bar(page).locator(".lane.play .now:not(.look)"), "left"), 70.8);
+    await expect(bar(page).getByRole("button", { name: "Return to the front" })).toBeVisible();
+    await expect(bar(page).locator("p.sr")).toContainText("You are looking back at 13:59:53. The replay front is at 13:59:55.");
+    await bar(page).getByRole("button", { name: "Go to the previous alert" }).click();
+    await expect(clockNow).toHaveText("13:59:42");
+    await bar(page).getByRole("button", { name: "Go to the next alert" }).click();
+    await expect(clockNow).toHaveText("13:59:53");
+    await bar(page).getByRole("button", { name: "Return to the front" }).click();
+    await expect(clockNow).toHaveText("13:59:55");
+    await expect(bar(page).locator(".lane.play .now.look")).toHaveCount(0);
+  });
+
+  test("a press on a lane does what it does on the tape: ahead moves the front, behind looks back, a mark looks at its time", async ({ page }) => {
+    await fresh(page, { front: "13:55:00" });
+    await page.goto("/?bar=open&t=13:55:00#/inbox");
+    await ready(page);
+    const clockNow = page.locator("header .clock");
+    const track = lane(page, "CAM-06").locator(".track");
+    const box = (await track.boundingBox())!;
+    await track.click({ position: { x: (box.width * 756.5) / 840, y: 8 } });   // second 756, 14:02:36
+    const seconds = (hms: string) => hms.split(":").reduce((n, p) => n * 60 + Number(p), 0);
+    expect(seconds((await clockNow.textContent())!)).toBeGreaterThan(seconds("14:01:00"));
+    await expect(bar(page).getByRole("button", { name: "Return to the front" })).toHaveCount(0);
+    // behind the front: looking back at 13:52:00 (second 120 of 840)
+    await track.click({ position: { x: (box.width * 120.5) / 840, y: 8 } });
+    await expect(clockNow).toHaveText("13:52:00");
+    await expect(bar(page).getByRole("button", { name: "Return to the front" })).toBeVisible();
+    // a mark of CAM-01 looks at its own time: the first of its marks, 13:51:40
+    await lane(page, "CAM-01").locator(".mk").first().click();
+    await expect(clockNow).toHaveText("13:51:40");
+  });
+
+  test("on the camera status fixture CAM-06 and CAM-07 show a gap and their state", async ({ page }) => {
+    await open(page, `/?run=${FIXTURE}&t=13:59:55&bar=open#/inbox`, FIXTURE);
+    const cam6 = lane(page, "CAM-06"), cam7 = lane(page, "CAM-07");
+    await expect(cam6.locator(".gap")).toHaveCount(1);
+    near(await pct(cam6.locator(".gap"), "left"), 52.0);
+    await expect(cam6.locator(".an")).toHaveText("Degraded");
+    await expect(cam7.locator(".gap")).toHaveCount(1);
+    near(await pct(cam7.locator(".gap"), "left"), 64.0);
+    await expect(cam7.locator(".an")).toHaveText("Not judged");
+    await expect(lane(page, "CAM-01").locator(".an")).toHaveText("On");
+    const words = (await bar(page).locator("p.sr").textContent())!;
+    expect(words.endsWith("CAM-06 is degraded and CAM-07 is not judged. Analysis is on for the other 5 cameras.")).toBe(true);
+    // the first child of a track is the gap, before the bars and the marks
+    expect(await cam7.locator(".track").evaluate((t) => t.children[0].className)).toBe("gap");
+  });
+
+  test("bar=open in the address unfolds the bar whatever was remembered", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("gs.bar", "folded"));
+    await open(page, "/?t=13:59:55&bar=open#/inbox");
+    await expect(toggle(page)).toHaveAttribute("aria-expanded", "true");
+    await expect(lanes(page)).toHaveCount(7);
+  });
+
+  test("the band's Show cameras unfolds the lanes", async ({ page }) => {
+    await fresh(page, { run: FIXTURE });
+    await page.goto(`/?run=${FIXTURE}&t=13:59:55#/inbox`);
+    await ready(page);
+    await expect(bar(page).locator(".lanes")).toHaveCount(0);
+    await page.locator(".band.cam").getByRole("button", { name: "Show cameras" }).click();
+    await expect(lanes(page)).toHaveCount(7);
+  });
+
+  test("on the never-seen run the lanes list its 15 cameras and no two marks of a lane are closer than 14 px", async ({ page }) => {
+    await open(page, `/?run=${NS}&t=12:03:30&bar=open#/inbox`, NS);
+    const count = await lanes(page).count();
+    expect(count).toBe(15);
+    const faults = await lanes(page).evaluateAll((rows) => rows.flatMap((row) => {
+      const xs = Array.from(row.querySelectorAll(".mk")).map((m) => m.getBoundingClientRect()).map((r) => r.left + r.width / 2).sort((a, b) => a - b);
+      return xs.flatMap((x, i) => (i > 0 && x - xs[i - 1] < 13.9 ? [`${row.querySelector("strong")?.textContent}: ${(x - xs[i - 1]).toFixed(1)} px`] : []));
+    }));
+    expect(faults).toEqual([]);
+  });
+});
+
+// ---- step 13: the new-alert notice and screen readers --------------------------------------------------------------------------------
+test.describe("the new-alert notice and screen readers", () => {
+  const band = (page: Page) => page.locator(".band.high");
+  /** The text a screen reader reads from the band: everything that is not inside an aria-hidden element. */
+  const spoken = (page: Page) => band(page).evaluate((root) => {
+    const read = (node: Node): string => {
+      if (node.nodeType === Node.TEXT_NODE) return node.textContent ?? "";
+      if (!(node instanceof Element) || node.getAttribute("aria-hidden") === "true") return "";
+      return Array.from(node.childNodes).map(read).join(" ");
+    };
+    return read(root).replace(/\s+/g, " ").trim();
+  });
+
+  test("the band's spoken text names the alert's own time and does not change while the replay plays", async ({ page }) => {
+    await fresh(page, { front: "13:59:45", events: [{ type: "opened", card: "A-009", at: "13:59:45" }] });
+    await page.request.post("/api/session/front", { data: { run: "20261204-121359-r1", replay_time: "2018-03-11T13:59:55" } });
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    await expect(band(page)).toHaveAttribute("role", "alert");
+    const first = await spoken(page);
+    expect(first).toContain("New high alert at 13:59:53. Person on the floor, CAM-04 Staff room.");
+    expect(first).not.toMatch(/ago/);
+    // what a person sees is the same as before: the seconds since the alert
+    await expect(band(page).locator(".msg strong")).toHaveText("New high alert, 2 s ago.");
+    await page.locator("footer").getByRole("button", { name: "Play the replay" }).click();
+    await expect(band(page).locator(".msg strong")).toHaveText("New high alert, 4 s ago.", { timeout: 6000 });
+    expect(await spoken(page)).toBe(first);
+  });
+
+  test("with several new alerts the spoken text names the count and the newest one's time, and stays the same", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    const first = await spoken(page);
+    expect(first).toContain("5 new high alerts. The newest came at 13:59:53: Person on the floor, CAM-04 Staff room.");
+    await page.locator("footer").getByRole("button", { name: "Play the replay" }).click();
+    await expect(band(page).locator(".msg")).toHaveText(/The newest, [3-9] s ago:/, { timeout: 6000 });
+    expect(await spoken(page)).toBe(first);
   });
 });

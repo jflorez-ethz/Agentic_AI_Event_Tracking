@@ -41,6 +41,11 @@ def _card_of(session: Session, card_id: str) -> tuple[dict, dict]:
     raise Refused(f"There is no card {card_id} in this run.", 404)
 
 
+def _on_screen(session: Session, card_id: str) -> None:
+    from . import actions  # here, not at the top: actions and this module both hang on the session
+    actions.require_on_screen(session, card_id)
+
+
 def _clock(session: Session, seconds: int) -> str:
     return session.run.iso(seconds)[11:19]
 
@@ -104,6 +109,7 @@ def _answer(draft: dict, flags: list[str]) -> dict:
 def facts(session: Session, card_id: str) -> dict:
     """The facts of the card's own alert, as the template lays them out."""
     _card, alert = _card_of(session, card_id)
+    _on_screen(session, card_id)
     found = report_writer.collect_facts(session.copy, card_id)
     decision = found["decision"]
     decided = DECIDED[decision["decision"]].format(by=decision["reviewer"]) if decision else None
@@ -167,21 +173,23 @@ def tidy(text: str, session: Session) -> str:
 def draft(session: Session, card_id: str, writer=None) -> dict:
     """Draft the report text with one model call, check it against the facts, store it and log it."""
     _card, _alert = _card_of(session, card_id)
+    _on_screen(session, card_id)
     if report_writer.collect_facts(session.copy, card_id)["verdict"] != "escalate":
         raise Refused("A report is drafted only for a real incident.", 409)
     if writer is None:
         _load_key(session)
         writer = report_writer.build_writer()
     keeper = _Keeper(writer)
+    # The model writes outside the session's lock: it takes seconds, and the rest of the screen goes on meanwhile.
+    try:
+        report_writer.write_report(session.copy, card_id, writer=keeper, force=True)
+        if keeper.output is None:
+            raise RuntimeError("The model returned no text.")
+        entry = [e for e in audit.read(session.copy) if e["type"] == "report" and e["alert_id"] == card_id][-1]
+        kept = {"draft": keeper.output.model_dump(), "flags": list(entry["flags"])}
+    except Exception as err:  # noqa: BLE001 - the provider's error is the reason; it is cut and cleaned
+        raise Refused(f"{NOT_DRAFTED} {_reason(err, session)}".rstrip(), 502) from None
     with session._lock:
-        try:
-            report_writer.write_report(session.copy, card_id, writer=keeper, force=True)
-            if keeper.output is None:
-                raise RuntimeError("The model returned no text.")
-            entry = [e for e in audit.read(session.copy) if e["type"] == "report" and e["alert_id"] == card_id][-1]
-            kept = {"draft": keeper.output.model_dump(), "flags": list(entry["flags"])}
-        except Exception as err:  # noqa: BLE001 - the provider's error is the reason; it is cut and cleaned
-            raise Refused(f"{NOT_DRAFTED} {_reason(err, session)}".rstrip(), 502) from None
         folder = session.folder / "drafts"
         folder.mkdir(exist_ok=True)
         (folder / f"{card_id}.json").write_text(json.dumps(kept), encoding="utf-8")

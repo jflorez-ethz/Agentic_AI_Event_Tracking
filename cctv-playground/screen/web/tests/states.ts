@@ -40,7 +40,7 @@ function sentencesOf(node: unknown, out: unknown[] = []): unknown[] {
  * The inbox with the longest title and sentence of both runs on every card, and 30 strips in the queue.
  * The copies get new ids and appear at 0, so all of them are on screen at once.
  */
-export async function longContent(page: Page): Promise<void> {
+export async function longContent(page: Page, longAreas = false): Promise<void> {
   const models = await allModels(page);
   const title = longest(models.flatMap((m) => m.cards.flatMap((c: any) => c.alerts.map((a: any) => a.title))));
   const sentence = longest(models.flatMap((m) => sentencesOf(m)));
@@ -49,6 +49,11 @@ export async function longContent(page: Page): Promise<void> {
     const response = await route.fetch();
     const body = await response.json();
     const cards: any[] = body.model.cards;
+    if (longAreas) {   // the unfolded bar: the longest area name of the run, doubled, on every camera
+      const area = `${longest(body.model.cameras.map((c: any) => c.area))}, ${longest(body.model.cameras.map((c: any) => c.area))}`;
+      for (const camera of body.model.cameras) camera.area = area;
+      for (const card of cards) card.area = area;
+    }
     const longTitle = `${title}, ${title}`, longSentence = `${sentence} ${sentence}`;
     cards[0].alerts[0].title = longTitle;
     const originals = [...cards];
@@ -168,6 +173,15 @@ const SAVE_FAILED = "The rule file could not be written: the disk is full. The r
 async function bothRuns(page: Page): Promise<void> {
   await fresh(page, { run: NEVER_SEEN, front: "12:03:30" });
   await fresh(page, { run: BASE_RUN, front: "13:59:55" });
+}
+
+/** R-001 switched off from the run start, so the agent explains A-001. The front moves to 13:59:55 last. */
+async function r001Off(page: Page): Promise<void> {
+  await fresh(page);
+  const rules = await (await page.request.get(`/api/rules?run=${BASE_RUN}`)).json();
+  const r001 = rules.rules.find((r: any) => r.rule.id === "R-001").rule;
+  await page.request.post("/api/rules/save", { data: { run: BASE_RUN, rule: { ...r001, status: "off" }, replay_time: "2018-03-11T13:50:00" } });
+  await moveFront("13:59:55")(page);
 }
 
 /** The settings answer lists the first run only: the header shows the run as text. */
@@ -478,13 +492,23 @@ export const states: ScreenState[] = [
   { name: "new-rule-long-content", path: "/?t=13:59:55#/rules/new/4?rule=R-004",
     before: (page) => draftFresh(page, { ...STAFF_ROOM, name: LONG, words: LONG, areas: ["Car park"], kinds: ["after_hours_person", "after_hours_activity"] }),
     setup: async (page) => { await page.getByText("It explains 2 alerts that the recorded run sent to the guard").first().waitFor(); } },
+  { name: "alert-explained-agent", path: "/?t=13:59:55&open=A-001#/inbox", before: r001Off },
+  // ---- the unfolded replay bar, with a lane for each camera (step 13) ----
+  { name: "inbox-dark-lanes", path: "/?t=13:59:55&open=A-009&bar=open&theme=dark#/inbox", before: started },
+  { name: "quiet-lanes", path: "/?t=13:50:05&bar=open#/inbox", before: started },
+  { name: "camera-status-lanes", path: "/?run=status-fixture&t=13:59:55&open=A-009&bar=open#/inbox", before: withRun("status-fixture") },
+  { name: "looking-back-lanes", path: "/?look=13:53:20&open=A-002&bar=open#/inbox", before: (page) => fresh(page, { front: "13:59:55" }) },
+  { name: "second-run-lanes", path: `/?run=${NEVER_SEEN}&t=12:03:30&open=A-015&bar=open#/inbox`, before: (page) => fresh(page, { run: NEVER_SEEN, front: "12:03:30" }) },
+  { name: "lanes-long-content", path: "/?t=13:59:55&open=A-001&bar=open#/inbox", before: then(started, (page) => longContent(page, true)) },
 ];
 
 /** The path of a state with `theme=<theme>` in its query (before the hash). */
 export function withTheme(path: string, theme: string): string {
   const [before, hash] = path.split("#");
-  const sep = before.includes("?") ? "&" : "?";
-  return `${before}${sep}theme=${theme}${hash === undefined ? "" : `#${hash}`}`;
+  // a state may name a theme in its own address (inbox-dark-lanes): the theme that is being walked replaces it
+  const bare = before.replace(/([?&])theme=[^&]*&?/, "$1").replace(/[?&]$/, "");
+  const sep = bare.includes("?") ? "&" : "?";
+  return `${bare}${sep}theme=${theme}${hash === undefined ? "" : `#${hash}`}`;
 }
 
 /** Wait until the screen has drawn its settings and the fonts are in. */

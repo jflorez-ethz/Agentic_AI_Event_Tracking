@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { PanelState } from "../state/types";
 
 type Item = PanelState["figures"]["still"];
@@ -8,6 +8,19 @@ const WORDS = {
   source_off: "No image. The footage source of this camera is switched off in the settings file.",
   missing: "No image. The video file of this camera is not on this machine. Everything else on the card is from the run files.",
 };
+
+/** The footage has no sound. The captions rule wants a captions track, so the browser makes one: a single cue that says so. */
+const NO_SOUND = "WEBVTT\n\n00:00:00.000 --> 00:00:05.000\nThis recording has no sound.\n";
+
+function Captions() {
+  const [src, setSrc] = useState<string | null>(null);
+  useEffect(() => {
+    const url = URL.createObjectURL(new Blob([NO_SOUND], { type: "text/vtt" }));
+    setSrc(url);
+    return () => URL.revokeObjectURL(url);
+  }, []);
+  return src === null ? null : <track kind="captions" srcLang="en" label="No sound" default src={src} />;
+}
 
 function Words({ text }: { text: string }) {
   return <div className="ph" style={{ aspectRatio: "auto", minHeight: 96 }}>{text}</div>;
@@ -22,7 +35,7 @@ function Figure({ item, kind, src, images }: FigureProps) {
   if (!images) shown = <Words text={WORDS.hidden} />;
   else if (!item.ok || failed) shown = <Words text={item.reason === "source_off" && !failed ? WORDS.source_off : WORDS.missing} />;
   else if (kind === "still") shown = <div className="shot"><img src={src} alt={item.label} onError={() => setFailed(true)} /></div>;
-  else shown = <div className="shot"><video src={src} controls preload="none" aria-label={item.label} onError={() => setFailed(true)} /></div>;
+  else shown = <div className="shot"><video src={src} controls preload="none" aria-label={item.label} onError={() => setFailed(true)}><Captions /></video></div>;
   return (
     <figure>
       {shown}
