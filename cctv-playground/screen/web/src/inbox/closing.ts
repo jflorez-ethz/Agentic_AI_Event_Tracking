@@ -50,3 +50,9 @@ export interface Answering {
   cancel: () => void;
   changeName: () => void;
 }
+
+/** The card the "Next alert" button of a closed card opens: the first strip of the first bay, else of "Acknowledged, not closed". */
+export function nextAlert(state: { groups: { strips: { card: string; title: string }[] }[]; acknowledged: { card: string; title: string }[] }): { card: string; text: string } | null {
+  const first = state.groups.flatMap((g) => g.strips)[0] ?? state.acknowledged[0];
+  return first ? { card: first.card, text: `Next alert: ${first.card}, ${first.title}` } : null;
+}

@@ -2251,7 +2251,11 @@ test.describe("new rule", () => {
           const name = (el?.closest("label")?.textContent ?? el?.textContent ?? "").trim();
           return name.startsWith(words);
         }, words);
-        if (here) return;
+        if (here) {
+          // a person waits until the control is on: a step's button stays off until the rule's test has answered
+          await page.waitForFunction(() => document.activeElement?.getAttribute("aria-disabled") !== "true");
+          return;
+        }
         await page.keyboard.press("Tab");
       }
       throw new Error(`The keyboard did not reach ${words}`);
@@ -3336,6 +3340,177 @@ test.describe("the report shows the note and only a real summary", () => {
         await opened(page, [{ card: "A-009", what: "false_alarm", reason: "Camera mistake", note: "A shadow.", at: "14:00:40" }]);
         await expect(report(page)).toHaveText(/No report for a false alarm\. Your reason is kept in the shift log\./);
         await expect(report(page).locator("h4")).toHaveCount(0);
+      });
+    });
+  }
+});
+
+// ---- after "Close this alert": the panel goes to its top and says what was done -------------------------------
+
+test.describe("after Close this alert", () => {
+  const SENT = "Guard sent, handled on site";
+  const form = (page: Page) => page.getByRole("form", { name: "Close this alert" });
+  const closedLine = (page: Page) => panel(page).getByRole("status").filter({ hasText: /^Closed by|^Closed at/ });
+  const report = (page: Page) => panel(page).locator("section.report");
+  const nextCard = async (page: Page) => {
+    const first = page.locator(`${FIRST_BAY} li.strip`).first();
+    const card = (await first.locator(".cid").textContent())!.trim();
+    const title = (await first.locator("button.open").textContent())!.trim();
+    return { card, title, name: `Next alert: ${card}, ${title}` };
+  };
+  /** Where the panel and the window are scrolled to. */
+  const scrolled = (page: Page) => page.evaluate(() => {
+    const box = document.querySelector("article.detail")!;
+    const top = box.getBoundingClientRect().top;
+    return { panel: box.scrollTop, window: window.scrollY, top, inside: top >= 0 && top < window.innerHeight };
+  });
+  const scrollDown = (page: Page) => page.evaluate(() => {
+    document.querySelector("article.detail")!.scrollTop = 100000;
+    window.scrollTo(0, 100000);
+  });
+
+  async function a009(page: Page) {
+    await fresh(page, { front: "14:00:40", events: [{ type: "acknowledged", card: "A-009", at: "14:00:40" }] });
+    await page.goto("/?t=14:00:40&open=A-009#/inbox");
+    await ready(page);
+    await page.waitForSelector("section.board .strip");
+  }
+
+  test.beforeEach(async ({ page }) => {
+    await page.route("**/report-draft", (route) => route.abort());     // the net: no model is reached from a test
+  });
+
+  for (const size of LAPTOPS) {
+    test.describe(size.name, () => {
+      test.use({ viewport: { width: size.width, height: size.height } });
+
+      test("a real incident: the panel goes to its top, the line has the focus, the report is under it, Next alert opens the next card", async ({ page }) => {
+        await a009(page);
+        const next = await nextCard(page);
+        await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+        await form(page).getByLabel("Reason", { exact: true }).selectOption(SENT);
+        await scrollDown(page);
+        const before = await scrolled(page);
+        expect(before.panel + before.window, "the panel and the page are scrolled before the close").toBeGreaterThan(0);
+        await form(page).getByRole("button", { name: "Close this alert" }).click();
+
+        const line = closedLine(page);
+        await expect(line).toHaveText(`Closed by ${NAME} at 14:00:40: ${SENT}.`);
+        await expect(line).toBeFocused();
+        await expect(line).toHaveAttribute("tabindex", "-1");
+        const after = await scrolled(page);
+        expect(after.panel, "the panel is at its top").toBe(0);
+        expect(after.inside, `the panel's top is at ${after.top}`).toBe(true);
+        await expect(line).toBeInViewport();
+
+        // the block sits directly under the head, the report directly under the line, and the report is drawn once
+        // the row holds the line and, to its right (or under it when the panel is narrow), the Next alert button; the report follows the row
+        const row = line.locator("xpath=..");
+        expect(await row.evaluate((el) => el.previousElementSibling === null && el.parentElement?.previousElementSibling?.classList.contains("dhead"))).toBe(true);
+        expect(await row.evaluate((el) => el.nextElementSibling?.matches("section.report"))).toBe(true);
+        expect(await line.evaluate((el) => el.previousElementSibling === null && el.nextElementSibling?.classList.contains("btns"))).toBe(true);
+        await expect(report(page)).toHaveCount(1);
+        await expect(report(page).locator("dl.kv").first().locator("dd").nth(7)).toHaveText(`A real incident, closed by ${NAME}`);
+        const where = await page.evaluate(() => {
+          const row = document.querySelector("article.detail .closedrow")!.getBoundingClientRect();
+          const report = document.querySelector("article.detail section.report")!.getBoundingClientRect();
+          const button = document.querySelector("article.detail .closedrow button")!.getBoundingClientRect();
+          const panel = document.querySelector("article.detail")!.getBoundingClientRect();
+          return { gap: report.top - row.bottom, button, panel, win: window.innerHeight, winW: window.innerWidth };
+        });
+        expect(where.gap).toBeGreaterThanOrEqual(0);
+        expect(where.gap, "the report is directly under the row").toBeLessThanOrEqual(40);
+        // the Next alert button is in reach: inside the window and inside the panel, without scrolling
+        expect(where.button.top).toBeGreaterThanOrEqual(Math.max(0, where.panel.top));
+        expect(where.button.bottom).toBeLessThanOrEqual(Math.min(where.win, where.panel.bottom));
+        expect(where.button.left).toBeGreaterThanOrEqual(where.panel.left);
+        expect(where.button.right).toBeLessThanOrEqual(Math.min(where.winW, where.panel.right));
+        await expect(panel(page).getByRole("button", { name: next.name, exact: true })).toBeInViewport({ ratio: 1 });
+        await expect(panel(page).locator("section.report")).not.toHaveCount(2);
+
+        // Next alert: its words are the strip it opens, and it opens that card like a click on the strip
+        const button = panel(page).getByRole("button", { name: next.name, exact: true });
+        await expect(button).toHaveText(next.name);
+        await expect(button).not.toHaveAttribute("aria-disabled", "true");
+        await expect(panel(page)).not.toContainText("No other alert is waiting.");
+        await button.scrollIntoViewIfNeeded();
+        await button.click();
+        await expect(panel(page).locator("h2.atitle")).toHaveText(next.title);
+        await expect(panel(page).locator(".dhead .who")).toContainText(next.card);
+        await expect(strip(page, next.card).getByRole("button").first()).toHaveAttribute("aria-current", "true");
+        const opened = await lines(page, "opened");
+        expect(opened[opened.length - 1].card).toBe(next.card);
+        await expect(closedLine(page)).toHaveCount(0);
+      });
+
+      test("a false alarm: the same block, with the short No report block under the line", async ({ page }) => {
+        await a009(page);
+        await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+        await form(page).getByRole("radio", { name: /A false alarm/ }).check();
+        await form(page).getByLabel("Reason", { exact: true }).selectOption("Camera mistake");
+        await scrollDown(page);
+        await form(page).getByRole("button", { name: "Close this alert" }).click();
+        await expect(closedLine(page)).toHaveText(`Closed by ${NAME} at 14:00:40: Camera mistake.`);
+        await expect(closedLine(page)).toBeFocused();
+        expect((await scrolled(page)).panel).toBe(0);
+        expect((await scrolled(page)).inside).toBe(true);
+        await expect(report(page)).toHaveCount(1);
+        expect(await closedLine(page).evaluate((el) => el.parentElement?.nextElementSibling?.matches("section.report"))).toBe(true);
+        await expect(report(page).locator("p")).toHaveText("No report for a false alarm. Your reason is kept in the shift log.");
+        await expect(panel(page).getByRole("button", { name: /^Next alert/ })).toBeVisible();
+      });
+
+      test("a reason with a note gives the note in brackets", async ({ page }) => {
+        await a009(page);
+        await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+        await form(page).getByLabel("Reason", { exact: true }).selectOption("Other, see the note");
+        await form(page).getByLabel("Note").fill("A cleaner moved the bag.");
+        await form(page).getByRole("button", { name: "Close this alert" }).click();
+        await expect(closedLine(page)).toHaveText(`Closed by ${NAME} at 14:00:40: Other, see the note (A cleaner moved the bag).`);
+      });
+
+      test("Confirm and close: the line ends Explanation confirmed.", async ({ page }) => {
+        await fresh(page, { front: "13:59:55" });
+        await page.goto("/?t=13:59:55&open=A-001#/inbox");
+        await ready(page);
+        await page.waitForSelector("section.board .strip");
+        await scrollDown(page);
+        await panel(page).getByRole("button", { name: "Confirm and close" }).click();
+        await expect(closedLine(page)).toHaveText(`Closed by ${NAME} at 13:59:55: Explanation confirmed.`);
+        await expect(closedLine(page)).toBeFocused();
+        expect((await scrolled(page)).panel).toBe(0);
+        expect((await scrolled(page)).inside).toBe(true);
+        expect(await closedLine(page).evaluate((el) => el.parentElement?.nextElementSibling?.matches("section.report"))).toBe(true);
+        await expect(report(page).locator("p")).toHaveText("No report for a false alarm. Your reason is kept in the shift log.");
+      });
+
+      test("with every card closed Next alert is off and says why", async ({ page }) => {
+        const at = "14:00:30";
+        const closes = ["A-001", "A-002", "A-003", "A-007", "A-008", "A-009", "A-010"].map((card) =>
+          card === "A-001" ? { card, what: "confirm", reason: "Explanation confirmed", at } : { card, what: "real", reason: SENT, at });
+        await fresh(page, { front: at, closes });
+        await page.goto("/?t=14:00:30&open=A-009#/inbox");
+        await ready(page);
+        await expect(page.locator("section.board .strip")).toHaveCount(0);
+        await expect(closedLine(page)).toHaveText(`Closed by ${NAME} at ${at}: ${SENT}.`);
+        const button = panel(page).getByRole("button", { name: /^Next alert/ });
+        await expect(button).toHaveText("Next alert");
+        await expect(button).toHaveAttribute("aria-disabled", "true");
+        await expect(panel(page).getByText("No other alert is waiting.")).toBeVisible();
+        const before = (await lines(page, "opened")).length;
+        await button.click({ force: true });
+        await page.waitForTimeout(200);
+        expect((await lines(page, "opened")).length).toBe(before);
+        await expect(panel(page).locator("h2.atitle")).toHaveText("Unattended object");
+      });
+
+      test("a card that was already closed when it is opened shows the block without taking the focus", async ({ page }) => {
+        await fresh(page, { front: "14:00:40", events: [{ type: "acknowledged", card: "A-009", at: "14:00:40" }],
+          closes: [{ card: "A-009", what: "real", reason: SENT, at: "14:00:40" }] });
+        await page.goto("/?t=14:00:40&open=A-009#/inbox");
+        await ready(page);
+        await expect(closedLine(page)).toHaveText(`Closed by ${NAME} at 14:00:40: ${SENT}.`);
+        await expect(closedLine(page)).not.toBeFocused();
       });
     });
   }

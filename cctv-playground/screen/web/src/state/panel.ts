@@ -286,6 +286,9 @@ export function panelFor(model: RunModel, byId: Map<string, CardAt>, c: CardAt, 
     lifeline: lifeline(model, first, t),
     part: { lead: partLead, text: partText, instructions, notes, steps, fine, off: back ? "Off while looking back. Return to the front to act." : null },
     can, closeBlocked: blocked,
+    closedLine: now.bay === "closed" && now.closed
+      ? `Closed ${now.closed.by ? `by ${now.closed.by} ` : ""}at ${at(now.closed.at)}: ${closeReason({ ...now.closed, type: "closed", replay_time: "" })}.`
+      : null,
     checkedIntro: now.reopened ? null : lead.checked_intro,
     checks: [...lead.extra_checks, ...lead.checks],
     nearby: nearby(model, byId, c, t),

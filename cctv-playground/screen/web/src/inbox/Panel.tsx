@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReportDraft } from "../api";
 import type { PanelState, SessionEvent } from "../state/types";
 import { isShortcut } from "../ui/typing";
 import { AlertLog } from "./AlertLog";
 import { Checked } from "./Checked";
+import { ClosedBlock } from "./ClosedBlock";
 import { Figures } from "./Figures";
 import { Lifeline } from "./Lifeline";
 import { Nearby } from "./Nearby";
@@ -34,6 +35,8 @@ interface Props {
   run: string;
   images: boolean;
   nearbyMinutes: number;
+  /** The card that "Next alert" of a closed card opens (the first strip of the queue), or null when none is waiting. */
+  next: { card: string; text: string } | null;
   onOpen: (card: string) => void;
   onAcknowledge: () => void;
 }
@@ -41,10 +44,14 @@ interface Props {
 const CHANGES_FACTS = ["acknowledged", "closed", "reopened"];
 
 /** The alert panel: one card, every word of it from the state function. The panel of a card is made new for each card. */
-export function Panel({ panel, closing, run, images, nearbyMinutes, onOpen, onAcknowledge }: Props) {
+export function Panel({ panel, closing, run, images, nearbyMinutes, next, onOpen, onAcknowledge }: Props) {
   const card = panel.card;
   const [form, setForm] = useState<Form | null>(null);
   const [refusal, setRefusal] = useState<string | null>(null);
+  // set when the guard's own answer closed this card: the panel then goes to its top and the focus to the "Closed by" line
+  const [justClosed, setJustClosed] = useState(false);
+  const box = useRef<HTMLElement>(null);
+  const closedLine = useRef<HTMLParagraphElement>(null);
   const mine = closing.events.filter((e) => e.card === card);
   const reopened = mine.some((e) => e.type === "reopened");
   const closedWhat = [...mine].reverse().find((e) => e.type === "closed")?.what ?? null;
@@ -55,11 +62,15 @@ export function Panel({ panel, closing, run, images, nearbyMinutes, onOpen, onAc
     setWhat: (what) => setForm((f) => (f?.kind === "close" ? { kind: "close", what } : f)),
     openClose: () => open({ kind: "close", what: reopened ? null : "real" }),
     openNotRight: () => open({ kind: "not_right" }),
-    confirm: () => { setRefusal(null); void closing.close(card, "confirm", "", "").then((sentence) => setRefusal(sentence)); },
+    confirm: () => {
+      setRefusal(null);
+      void closing.close(card, "confirm", "", "").then((sentence) => { setRefusal(sentence); if (!sentence) setJustClosed(true); });
+    },
     submitClose: async (what, reason, note, same) => {
       const sentence = await closing.close(card, what, reason, note);
       if (sentence) return sentence;
       setForm(null);
+      setJustClosed(true);
       if (same && panel.sameCamera) setRefusal(await closing.close(panel.sameCamera, what, reason, note));
       return null;
     },
@@ -98,13 +109,24 @@ export function Panel({ panel, closing, run, images, nearbyMinutes, onOpen, onAc
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // after the guard's own close the panel shows its top: its own scroll when it scrolls inside, the window's when the page scrolls
+  useLayoutEffect(() => {
+    if (!justClosed || panel.mode !== "closed") return;
+    setJustClosed(false);
+    closedLine.current?.focus({ preventScroll: true });
+    const el = box.current;
+    if (!el) return;
+    el.scrollTop = 0;
+    if (document.documentElement.scrollHeight > window.innerHeight + 1) el.scrollIntoView({ block: "start" });
+  }, [justClosed, panel.mode]);
+
   const version = mine.filter((e) => CHANGES_FACTS.includes(e.type)).length;
   const reportMode = panel.mode === "closed"
     ? (closedWhat ? { closed: closedWhat } : null)
     : form?.kind === "close" && panel.can.close ? { form: form.what } : null;
 
   return (
-    <article className="detail" aria-labelledby="t1">
+    <article className="detail" aria-labelledby="t1" ref={box}>
       <div className="dhead">
         <div className="who">
           <span className={`tag ${cellClass(panel.standing)} sc`}><PriorityIcon standing={panel.standing} tag />{panel.word}</span>
@@ -121,6 +143,12 @@ export function Panel({ panel, closing, run, images, nearbyMinutes, onOpen, onAc
           <Lifeline steps={panel.lifeline} />
         </div>
       </div>
+      {panel.mode === "closed" && panel.closedLine && (
+        <ClosedBlock
+          line={panel.closedLine} lineRef={closedLine} next={next} onOpen={onOpen}
+          report={reportMode && <Report run={run} card={card} mode={reportMode} version={version} draft={closing.draft} />}
+        />
+      )}
       <div className="two">
         <div className="left">
           <YourPart panel={panel} onAcknowledge={onAcknowledge} answering={answering} />
@@ -128,7 +156,7 @@ export function Panel({ panel, closing, run, images, nearbyMinutes, onOpen, onAc
           <Nearby nearby={panel.nearby} minutes={nearbyMinutes} onOpen={onOpen} />
         </div>
         <div className="right">
-          {reportMode && <Report run={run} card={card} mode={reportMode} version={version} draft={closing.draft} />}
+          {reportMode && panel.mode !== "closed" && <Report run={run} card={card} mode={reportMode} version={version} draft={closing.draft} />}
           <Figures panel={panel} run={run} images={images} />
           {panel.rule && <RuleBox rule={panel.rule} />}
           <AlertLog log={panel.log} />

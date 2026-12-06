@@ -1,5 +1,6 @@
 import { clock } from "../state/time";
 import type { RunModel, ScreenState } from "../state/types";
+import { nextAlert } from "./closing";
 import { Panel, type ClosingProps } from "./Panel";
 import { Queue } from "./Queue";
 
@@ -39,7 +40,7 @@ export function Inbox({ model, state, onOpen, onAcknowledge, closing, jumpTo, im
       <h1 className="sr">Inbox</h1>
       <Queue model={model} state={state} onOpen={onOpen} />
       {panel ? (
-        <Panel key={panel.card} panel={panel} closing={closing} run={model.run.id} images={images} nearbyMinutes={Math.round(model.nearby_window_s / 60)} onOpen={onOpen} onAcknowledge={onAcknowledge} />
+        <Panel key={panel.card} panel={panel} closing={closing} run={model.run.id} images={images} nearbyMinutes={Math.round(model.nearby_window_s / 60)} next={nextAlert(state)} onOpen={onOpen} onAcknowledge={onAcknowledge} />
       ) : (
         <NoneOpen model={model} state={state} jumpTo={jumpTo} />
       )}

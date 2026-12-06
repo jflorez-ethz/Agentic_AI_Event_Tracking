@@ -347,9 +347,39 @@ export const states: ScreenState[] = [
       await page.getByLabel("Reason", { exact: true }).selectOption("Other, see the note");
       await page.getByLabel(/^Note/).fill(LONG_NOTE);
     } },
-  { name: "alert-closed", path: "/?t=14:00:40&open=A-009#/inbox",
+  // a card closed in the page: the panel is at its top, the "Closed by" line has the focus and the report is under it
+  { name: "alert-closed", path: "/?t=14:00:40&open=A-009#/inbox", before: ackedA009,
+    setup: async (page) => {
+      await closeForm(page);
+      await page.getByLabel("Reason", { exact: true }).selectOption(SENT);
+      await page.getByRole("form", { name: "Close this alert" }).getByRole("button", { name: "Close this alert" }).click();
+      await page.getByRole("status").filter({ hasText: /^Closed by/ }).waitFor();
+      await page.locator("section.report dl.kv").first().waitFor();       // the facts of the report are in
+    } },
+  // the same card, opened after it was closed (a page load: nothing takes the focus)
+  { name: "alert-closed-loaded", path: "/?t=14:00:40&open=A-009#/inbox",
     before: (page) => fresh(page, { front: "14:00:40", events: [{ type: "acknowledged", card: "A-009", at: "14:00:40" }],
       closes: [{ card: "A-009", what: "real", reason: SENT, at: "14:00:40" }] }) },
+  // a false alarm: the short No report block under the line
+  { name: "alert-closed-false-alarm", path: "/?t=14:00:40&open=A-009#/inbox", before: ackedA009,
+    setup: async (page) => {
+      await closeForm(page);
+      await page.getByRole("radio", { name: /A false alarm/ }).check();
+      await page.getByLabel("Reason", { exact: true }).selectOption("Camera mistake");
+      await page.getByRole("form", { name: "Close this alert" }).getByRole("button", { name: "Close this alert" }).click();
+      await page.getByRole("status").filter({ hasText: /^Closed by/ }).waitFor();
+    } },
+  // Confirm and close of an explained card
+  { name: "alert-closed-confirmed", path: "/?t=13:59:55&open=A-001#/inbox", before: started,
+    setup: async (page) => {
+      await page.getByRole("button", { name: "Confirm and close" }).click();
+      await page.getByRole("status").filter({ hasText: /^Closed by/ }).waitFor();
+    } },
+  // every card closed: Next alert is off, and says why
+  { name: "alert-closed-none-left", path: "/?t=14:00:30&open=A-009#/inbox",
+    before: (page) => fresh(page, { front: "14:00:30",
+      closes: ["A-001", "A-002", "A-003", "A-007", "A-008", "A-009", "A-010"].map((card) =>
+        card === "A-001" ? { card, what: "confirm", reason: "Explanation confirmed", at: "14:00:30" } : { card, what: "real", reason: SENT, at: "14:00:30" }) }) },
   { name: "report-false-alarm", path: "/?t=14:00:40&open=A-009#/inbox", before: ackedA009,
     setup: async (page) => { await closeForm(page); await page.getByRole("radio", { name: /A false alarm/ }).check(); } },
   { name: "report-after-draft", path: "/?t=14:00:40&open=A-009#/inbox",

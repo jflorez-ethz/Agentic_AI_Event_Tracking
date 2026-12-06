@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { draftFailure, firstSentenceSmall, readyToClose } from "./closing";
+import { draftFailure, firstSentenceSmall, nextAlert, readyToClose } from "./closing";
 
 describe("the words of the close form", () => {
   it("takes the first sentence of the procedure, with a small first letter", () => {
@@ -31,5 +31,24 @@ describe("the words of the close form", () => {
     expect(readyToClose({ ...base, reason: "Other, see the note" })).toBe(false);
     expect(readyToClose({ ...base, reason: "Other, see the note", note: "  " })).toBe(false);
     expect(readyToClose({ ...base, reason: "Other, see the note", note: "A cleaner" })).toBe(true);
+  });
+});
+
+describe("the Next alert button of a closed card", () => {
+  const strip = (card: string, title: string) => ({ card, title });
+  it("opens the first strip of the first bay", () => {
+    const state = { groups: [{ strips: [strip("A-008", "Person on the floor"), strip("A-010", "Unattended object")] }, { strips: [strip("A-002", "Person in a closed zone")] }], acknowledged: [strip("A-009", "Unattended object")] };
+    expect(nextAlert(state)).toEqual({ card: "A-008", text: "Next alert: A-008, Person on the floor" });
+  });
+  it("skips a group with no strip", () => {
+    const state = { groups: [{ strips: [] }, { strips: [strip("A-002", "Person in a closed zone")] }], acknowledged: [] };
+    expect(nextAlert(state)?.card).toBe("A-002");
+  });
+  it("falls back to the first strip of Acknowledged, not closed", () => {
+    const state = { groups: [], acknowledged: [strip("A-009", "Unattended object"), strip("A-011", "Person on the floor")] };
+    expect(nextAlert(state)).toEqual({ card: "A-009", text: "Next alert: A-009, Unattended object" });
+  });
+  it("is null when no card is left", () => {
+    expect(nextAlert({ groups: [], acknowledged: [] })).toBeNull();
   });
 });

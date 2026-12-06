@@ -450,6 +450,25 @@ describe("the panel", () => {
     expect(panelAt(m, [], at("13:59:55"), "A-003")!.part.notes[0]).toContain("Rule R-013 asks the video a question");
   });
 
+  test("a closed card has the words of its Closed by line; an open card has none", () => {
+    const real = [ev("acknowledged", "14:00:10", { card: "A-009" }),
+      ev("closed", "14:00:30", { card: "A-009", what: "real", reason: "Guard sent, handled on site", note: "", by: "Guard on duty" })];
+    expect(panelAt(base, [], at("14:00:40"), "A-009")!.closedLine).toBeNull();
+    expect(panelAt(base, real.slice(0, 1), at("14:00:40"), "A-009")!.closedLine).toBeNull();
+    expect(panelAt(base, real, at("14:00:40"), "A-009")!.closedLine).toBe("Closed by Guard on duty at 14:00:30: Guard sent, handled on site.");
+    // a note goes after the reason, as in the report's timeline; a reason that ends in a full stop is not given two
+    const noted = [ev("closed", "14:00:30", { card: "A-009", what: "false_alarm", reason: "Other, see the note", note: "A cleaner's bag.", by: "Guard on duty" })];
+    expect(panelAt(base, noted, at("14:00:40"), "A-009")!.closedLine).toBe("Closed by Guard on duty at 14:00:30: Other, see the note (A cleaner's bag).");
+    // a confirm of an explained card
+    const confirmed = [ev("closed", "13:59:55", { card: "A-001", alerts: ["A-001", "A-004", "A-006"], what: "confirm", reason: "Explanation confirmed", by: "Guard on duty" })];
+    expect(panelAt(base, confirmed, at("13:59:55"), "A-001")!.closedLine).toBe("Closed by Guard on duty at 13:59:55: Explanation confirmed.");
+    // a line with no name still reads
+    const nameless = [ev("closed", "13:59:55", { card: "A-001", alerts: ["A-001", "A-004", "A-006"], what: "confirm", reason: "Explanation confirmed", by: null })];
+    expect(panelAt(base, nameless, at("13:59:55"), "A-001")!.closedLine).toBe("Closed at 13:59:55: Explanation confirmed.");
+    // looking back to before the close: the card is open again, and so there is no line
+    expect(panelAt(base, real, at("14:00:20"), "A-009", at("14:00:40"))!.closedLine).toBeNull();
+  });
+
   test("an object raised again on a camera offers to close the earlier card with the same reason", () => {
     expect(panelAt(neverSeen, [], atNs("12:03:30"), "A-015")!.sameCamera).toBe("A-008");
     expect(panelAt(neverSeen, [], atNs("12:03:30"), "A-014")!.sameCamera).toBeNull(); // A-011 was not confirmed

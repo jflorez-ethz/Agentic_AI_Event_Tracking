@@ -125,6 +125,8 @@ export interface PanelState {
   part: { lead: string; text: string; instructions: string[]; notes: string[]; steps: PartStep[]; fine: string | null; off: string | null };
   can: { acknowledge: boolean; close: boolean; confirm: boolean; notRight: boolean };
   closeBlocked: string | null;
+  /** "Closed by NAME at HH:MM:SS: REASON." for a closed card (the reason is "Explanation confirmed" for a confirm), else null. */
+  closedLine: string | null;
   checkedIntro: string | null; checks: Check[];
   nearby: { lines: NearbyLine[]; last: string | null; none: string | null };
   figures: {

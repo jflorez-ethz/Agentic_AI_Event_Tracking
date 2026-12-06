@@ -40,3 +40,10 @@
 /* The text for screen readers is placed outside the flow. Inside a box that scrolls it kept its place below the fold and reached past the end of
    the screen (the window scrolled by 59 px at 1440x900 with A-009 open), because only a positioned box holds what is placed inside it. */
 .gs .stage,.gs .board,.gs .detail{position:relative}
+/* after a close: what was done, its report and the way to the next alert, directly under the head of the panel */
+.gs .closedblock{display:flex;flex-direction:column;gap:12px}
+.gs .closedline{padding:10px 14px;border:2px solid var(--text);border-radius:var(--radius-box);background:var(--inset);font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.gs .closedline:focus{outline:3px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 5px var(--halo)}
+.gs .closedrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.gs .closedrow .closedline{flex:1 1 320px;min-width:0}
+.gs .closedrow .btns{flex:0 1 auto;min-width:0;max-width:100%}
