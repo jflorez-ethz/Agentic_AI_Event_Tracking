@@ -861,19 +861,20 @@ test.describe("closing", () => {
     await expect(report(page).locator("h3").first()).toHaveText("Report draft");
     await expect(report(page)).toContainText("Incident report A-009: Unattended object. The facts below come from the run files. No model wrote any of it.");
     const fields = report(page).locator("dl.kv").first();
-    await expect(fields.locator("dt")).toHaveText(["Incident id", "Site", "Camera and zone", "Event type", "First seen (site time)", "Priority", "Agent verdict", "Decision"]);
-    await expect(fields.locator("dd")).toHaveText(["CAM-05-hint-0053", "Demo site (real clips)", "CAM-05, Waiting area", "Unattended object", "13:58:50", "Medium", "Sent to the guard", "Set when you close"]);
+    await expect(fields.locator("dt")).toHaveText(["Incident id", "Site", "Camera and zone", "Event type", "First seen (site time)", "Priority", "Agent verdict", "Decision", "Guard's note"]);
+    await expect(fields.locator("dd")).toHaveText(["CAM-05-hint-0053", "Demo site (real clips)", "CAM-05, Waiting area", "Unattended object", "13:58:50", "Medium", "Sent to the guard", "Set when you close", "Set when you close"]);
     await expect(report(page).locator("dl.kv.times dt")).toHaveText(["13:58:50", "13:59:30", "13:59:42"]);
     await expect(report(page).locator("dl.kv.times dd")).toHaveText(["Camera first saw it.", "Sent to the agent.", "Shown to the guard."]);
     await expect(report(page)).toContainText("Second look at the clip, 13:58:45 to 13:59:15.");
     await expect(report(page)).toContainText("Set when you close: the logged action, or none.");
-    await expect(report(page).locator(".slot")).toHaveText(["Empty. The report can go out with the facts alone.", "Filled in after a draft: every time and camera in the text is compared with the facts."]);
+    await expect(report(page).locator(".slot")).toHaveCount(0);       // no Summary box and no Checks box before a draft
     await expect(report(page)).toContainText(`Reviewed by: ${NAME}. Draft: needs sign-off by the reviewer.`);
-    await expect(report(page)).toContainText("Calls a model through the local server, about 1 cent. A checker then compares the text with the facts.");
+    await expect(report(page)).toContainText("Optional: draft a summary with the model, about 1 cent.");
     // an acknowledge changes the timeline, and a close the decision and the action
     await form(page).getByLabel("Reason", { exact: true }).selectOption(SENT);
     await closeButton(page).click();
-    await expect(report(page).locator("dl.kv").first().locator("dd").last()).toHaveText(`A real incident, closed by ${NAME}`);
+    await expect(report(page).locator("dl.kv").first().locator("dd").nth(7)).toHaveText(`A real incident, closed by ${NAME}`);
+    await expect(report(page).locator("dl.kv").first().locator("dd").nth(8)).toHaveText("No note.");
     await expect(report(page)).toContainText("A guard checks the object in Waiting area in person. It is not moved before it is checked.");
     await expect(report(page).locator("dl.kv.times dd").last()).toHaveText(`Closed by ${NAME}: ${SENT}.`);
     await expect(report(page).getByRole("button", { name: /Draft/ })).toHaveCount(0);
@@ -891,6 +892,7 @@ test.describe("closing", () => {
     await panel(page).getByRole("button", { name: "Close with a reason" }).click();
     await report(page).getByRole("button", { name: "Draft the report" }).click();
     await expect(report(page).locator(".slot").first()).toHaveText(DRAFT.summary);
+    await expect(report(page).locator("h4", { hasText: "Summary, written by the model" })).toBeVisible();
     await expect(report(page).locator("h4", { hasText: "Checks" }).locator("xpath=..")).toContainText(DRAFT.checks);
     await expect(report(page).getByRole("button", { name: "Draft it again" })).toBeVisible();
     await expect(report(page)).toContainText("About 1 cent each time.");
@@ -3262,6 +3264,78 @@ test.describe("one scroll bar at a time", () => {
         const found = await checkScroll(page);
         expect(found.nested).toEqual([]);
         expect(found.emptyEnds).toEqual([]);
+      });
+    });
+  }
+});
+
+// ---- the report: the guard's note and the model's summary ---------------------------------------------------
+
+test.describe("the report shows the note and only a real summary", () => {
+  const SENT = "Guard sent, handled on site";
+  const DRAFT = {
+    title: "Unattended bag", summary: "A person left a black bag by the bench at 13:58:59. The guard was asked to check it.",
+    timeline: [], context_checked: [], open_points: [], flags: [], checks: "All times and cameras match the evidence.",
+  };
+  const report = (page: Page) => panel(page).locator("section.report");
+  const noteRow = (page: Page) => report(page).locator("dl.kv").first().locator("dd").nth(8);
+  for (const size of LAPTOPS) {
+    test.describe(size.name, () => {
+      test.use({ viewport: { width: size.width, height: size.height } });
+      const opened = async (page: Page, closes: Parameters<typeof fresh>[1]["closes"] = []) => {
+        await fresh(page, { front: "14:00:40", events: [{ type: "acknowledged", card: "A-009", at: "14:00:40" }], closes });
+        await page.goto("/?t=14:00:40&open=A-009#/inbox");
+        await ready(page);
+      };
+
+      test("before a draft: no Summary box, no Checks box, no word Empty; the optional line and the button", async ({ page }) => {
+        await page.route("**/report-draft", (route) => route.abort());     // the net: no model is reached from a test
+        await opened(page);
+        await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+        await expect(report(page)).toBeVisible();
+        await expect(report(page).locator("h4", { hasText: "Summary" })).toHaveCount(0);
+        await expect(report(page).locator("h4", { hasText: "Checks" })).toHaveCount(0);
+        await expect(report(page)).not.toContainText("Empty");
+        await expect(report(page)).not.toContainText("Filled in after a draft");
+        await expect(report(page).locator(".slot")).toHaveCount(0);
+        await expect(report(page)).toContainText("Optional: draft a summary with the model, about 1 cent.");
+        await expect(report(page).getByRole("button", { name: "Draft the report" })).toBeVisible();
+        await expect(report(page).locator("dl.kv").first().locator("dt").nth(8)).toHaveText("Guard's note");
+        await expect(noteRow(page)).toHaveText("Set when you close");
+      });
+
+      test("after a draft: the heading, the text, the checks and Draft it again", async ({ page }) => {
+        await page.route("**/report-draft", (route) => route.fulfill({ json: DRAFT }));
+        await opened(page);
+        await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+        await report(page).getByRole("button", { name: "Draft the report" }).click();
+        await expect(report(page).locator("h4", { hasText: /^Summary, written by the model$/ })).toBeVisible();
+        await expect(report(page).locator(".slot")).toHaveText(DRAFT.summary);
+        await expect(report(page).locator("h4", { hasText: /^Checks$/ }).locator("xpath=..")).toContainText(DRAFT.checks);
+        await expect(report(page).getByRole("button", { name: "Draft it again" })).toBeVisible();
+        await expect(report(page)).toContainText("About 1 cent each time.");
+        await expect(report(page)).not.toContainText("Optional: draft a summary");
+      });
+
+      test("after a close with a note the row Guard's note shows it, and the timeline keeps its line", async ({ page }) => {
+        await opened(page, [{ card: "A-009", what: "real", reason: SENT, note: "A cleaner moved the bag.", at: "14:00:40" }]);
+        await expect(report(page)).toBeVisible();
+        await expect(report(page).locator("dl.kv").first().locator("dt").nth(8)).toHaveText("Guard's note");
+        await expect(noteRow(page)).toHaveText("A cleaner moved the bag.");
+        await expect(report(page).locator("dl.kv.times dd").last()).toHaveText(`Closed by ${NAME}: ${SENT} (A cleaner moved the bag).`);
+        await expect(report(page).locator("h4", { hasText: "Summary" })).toHaveCount(0);
+        await expect(report(page)).not.toContainText("Empty");
+      });
+
+      test("after a close without a note the row says No note.", async ({ page }) => {
+        await opened(page, [{ card: "A-009", what: "real", reason: SENT, at: "14:00:40" }]);
+        await expect(noteRow(page)).toHaveText("No note.");
+      });
+
+      test("a false alarm keeps its sentence and shows no report", async ({ page }) => {
+        await opened(page, [{ card: "A-009", what: "false_alarm", reason: "Camera mistake", note: "A shadow.", at: "14:00:40" }]);
+        await expect(report(page)).toHaveText(/No report for a false alarm\. Your reason is kept in the shift log\./);
+        await expect(report(page).locator("h4")).toHaveCount(0);
       });
     });
   }

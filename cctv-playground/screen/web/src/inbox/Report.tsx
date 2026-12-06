@@ -79,29 +79,35 @@ export function Report({ run, card, mode, version, draft: askDraft }: Props) {
               <Row key={label} label={label} value={value ?? "Set when you close"} number={label === "Incident id" || label === "First seen (site time)"} />
             ))}
           </dl>
-          <div>
-            <h4>Summary</h4>
-            {shown ? <p className="slot">{shown.summary}</p> : <p className="slot">Empty. The report can go out with the facts alone.</p>}
-            {failed && (
-              <div className="warn" role="alert" style={{ marginTop: 8 }}>
-                <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="9" /><path d="M11 6v6.5M11 15.4v.8" /></svg>
-                <p><strong>{failed.lead}</strong> {failed.rest ? `${failed.rest} ` : ""}{FAILED_AFTER}</p>
-              </div>
-            )}
-            {running && <p role="status" className="small" style={{ marginTop: 8 }}><Busy /> The model is writing the report text. This calls a model, about 1 cent.</p>}
-            {drafting && (
-              <div className="btns" style={{ marginTop: 8 }}>
-                <button type="button" className="btn auto" aria-disabled={running ? true : undefined} onClick={press}>
-                  {failed ? "Try again" : shown ? "Draft it again" : "Draft the report"}
-                </button>
-                {!failed && (
-                  <span className="small sub" style={{ flex: "1 1 240px" }}>
-                    {shown ? "About 1 cent each time." : "Calls a model through the local server, about 1 cent. A checker then compares the text with the facts."}
-                  </span>
-                )}
-              </div>
-            )}
-          </div>
+          {(shown || failed || running || drafting) && (
+            <div>
+              {shown && (
+                <>
+                  <h4>Summary, written by the model</h4>
+                  <p className="slot">{shown.summary}</p>
+                </>
+              )}
+              {failed && (
+                <div className="warn" role="alert" style={{ marginTop: 8 }}>
+                  <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="9" /><path d="M11 6v6.5M11 15.4v.8" /></svg>
+                  <p><strong>{failed.lead}</strong> {failed.rest ? `${failed.rest} ` : ""}{FAILED_AFTER}</p>
+                </div>
+              )}
+              {running && <p role="status" className="small" style={{ marginTop: 8 }}><Busy /> The model is writing the report text. This calls a model, about 1 cent.</p>}
+              {drafting && (
+                <div className="btns" style={{ marginTop: shown || failed || running ? 8 : 0 }}>
+                  <button type="button" className="btn auto" aria-disabled={running ? true : undefined} onClick={press}>
+                    {failed ? "Try again" : shown ? "Draft it again" : "Draft the report"}
+                  </button>
+                  {!failed && (
+                    <span className="small sub" style={{ flex: "1 1 240px" }}>
+                      {shown ? "About 1 cent each time." : "Optional: draft a summary with the model, about 1 cent."}
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
           <div>
             <h4>Timeline</h4>
             <dl className="kv times num">
@@ -116,12 +122,12 @@ export function Report({ run, card, mode, version, draft: askDraft }: Props) {
             <h4>Action taken</h4>
             <p>{facts.action ?? (closed ? "No action approved." : "Set when you close: the logged action, or none.")}</p>
           </div>
-          <div>
-            <h4>Checks</h4>
-            {shown
-              ? <p>{shown.flags.length ? <Cross /> : <Tick />} {shown.checks}</p>
-              : <p className="slot">Filled in after a draft: every time and camera in the text is compared with the facts.</p>}
-          </div>
+          {shown && (
+            <div>
+              <h4>Checks</h4>
+              <p>{shown.flags.length ? <Cross /> : <Tick />} {shown.checks}</p>
+            </div>
+          )}
           <p className="small sub">Reviewed by: {facts.reviewed_by ?? ""}. Draft: needs sign-off by the reviewer.</p>
         </>
       )}

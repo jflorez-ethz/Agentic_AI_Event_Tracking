@@ -24,7 +24,8 @@ from .session import Session
 COST = "about 1 cent"
 CHECKS_OK = "All times and cameras match the evidence."
 NOT_DRAFTED = "The report text was not drafted."
-NO_CHECK = "Nothing was checked before the alert was shown."
+NO_NOTE = "No note."
+NO_CHECK ="Nothing was checked before the alert was shown."
 DECIDED = {"approve": "A real incident, closed by {by}", "dismiss": "A false alarm, closed by {by}",
            "confirm": "Explanation confirmed by {by}", "reopen": "Not right, treated as an alert by {by}"}
 
@@ -82,6 +83,14 @@ def _timeline(session: Session, card_id: str, alert: dict) -> list[list[str]]:
     return sorted(out, key=lambda row: row[0])        # a stable sort: a tie keeps the order above
 
 
+def _guards_note(session: Session, card_id: str) -> str | None:
+    """None until the card is closed; then the note of its latest closed line, or "No note." when it had none."""
+    closed = [e for e in session.events() if e["type"] == "closed" and e.get("card") == card_id]
+    if not closed:
+        return None
+    return (closed[-1].get("note") or "").strip() or NO_NOTE
+
+
 def _context(alert: dict) -> list[str]:
     said = []
     for check in alert["checks"]:
@@ -121,7 +130,8 @@ def facts(session: Session, card_id: str) -> dict:
                    ["Camera and zone", f"{found['camera']}, {found['zone']}"],
                    ["Event type", kind_title([found["kind"]])], ["First seen (site time)", found["first_seen"]],
                    ["Priority", found["priority"].capitalize()],
-                   ["Agent verdict", _verdict(found, alert, session)], ["Decision", decided]],
+                   ["Agent verdict", _verdict(found, alert, session)], ["Decision", decided],
+                   ["Guard's note", _guards_note(session, card_id)]],
         "timeline": _timeline(session, card_id, alert),
         "context_checked": _context(alert),
         "action": found["action"],

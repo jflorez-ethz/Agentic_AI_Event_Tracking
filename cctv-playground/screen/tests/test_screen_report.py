@@ -95,7 +95,7 @@ def test_the_facts_of_a_sent_object_alert_are_laid_out_as_the_template(settings)
         "fields": [["Incident id", "CAM-05-hint-0053"], ["Site", "Demo site (real clips)"],
                    ["Camera and zone", "CAM-05, Waiting area"], ["Event type", "Unattended object"],
                    ["First seen (site time)", "13:58:50"], ["Priority", "Medium"],
-                   ["Agent verdict", "Sent to the guard"], ["Decision", None]],
+                   ["Agent verdict", "Sent to the guard"], ["Decision", None], ["Guard's note", None]],
         "timeline": [["13:58:50", "Camera first saw it."], ["13:59:30", "Sent to the agent."],
                      ["13:59:42", "Shown to the guard."]],
         "context_checked": ["Second look at the clip, 13:58:45 to 13:59:15."],
@@ -125,6 +125,39 @@ def test_a_false_alarm_in_words(settings):
     facts = report.facts(s, "A-002")
     assert field(facts, "Decision") == f"A false alarm, closed by {NAME}"
     assert facts["timeline"][-1] == ["13:59:55", f"Closed by {NAME}: Camera mistake (A shadow)."]
+
+
+def test_the_guards_note_follows_the_decision_and_is_empty_until_the_close(settings):
+    from screen.server import actions
+    s = session_at(settings, "14:00:40")
+    facts = report.facts(s, "A-009")
+    names = [name for name, _ in facts["fields"]]
+    assert names[names.index("Decision") + 1] == "Guard's note"
+    assert field(facts, "Guard's note") is None
+    s.append("acknowledged", DAY + "14:00:40", card="A-009")
+    assert field(report.facts(s, "A-009"), "Guard's note") is None          # acknowledged is not closed
+
+
+def test_the_guards_note_is_shown_after_a_close_with_a_note(settings):
+    from screen.server import actions
+    s = session_at(settings, "13:59:55")
+    actions.close_card(s, "A-002", "false_alarm", "Other, see the note", "A cleaner's bag.", DAY + "13:59:55")
+    assert field(report.facts(s, "A-002"), "Guard's note") == "A cleaner's bag."
+
+
+def test_the_guards_note_says_no_note_after_a_close_without_one(settings):
+    from screen.server import actions
+    s = session_at(settings, "14:00:40")
+    s.append("acknowledged", DAY + "14:00:40", card="A-009")
+    actions.close_card(s, "A-009", "real", SENT, "", DAY + "14:00:41")
+    assert field(report.facts(s, "A-009"), "Guard's note") == "No note."
+
+
+def test_the_guards_note_says_no_note_after_confirm_and_close(settings):
+    from screen.server import actions
+    s = session_at(settings, "13:59:55")
+    actions.close_card(s, "A-001", "confirm", "", "", DAY + "13:59:56")
+    assert field(report.facts(s, "A-001"), "Guard's note") == "No note."
 
 
 def test_a_confirmed_explanation_in_words(settings):
