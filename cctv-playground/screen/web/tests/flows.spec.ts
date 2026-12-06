@@ -4660,6 +4660,10 @@ for (const size of [...LAPTOPS, parseSize("1920x1080")]) {
         await page.goto(`/?${query}${barQuery}#/inbox`);
         await ready(page);
         await expect(clock(page)).toHaveText(end);
+        // Measure only once the fonts are in: until then the header is two rows (112 px), and with the bar grown at the end
+        // and the new-alert band the stage is under its 320 px floor at 1280x720, so for that moment the page scrolls as a whole.
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForFunction(() => document.fonts.status === "loaded");
       }
 
       test("with the front at the end the bar says End of the recording, and Play is off with that line as its reason", async ({ page }) => {
