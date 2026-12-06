@@ -28,6 +28,9 @@ export interface Alert {
   video: { tool: "ask_video" | "second_look"; from: number | null; to: number | null; text: string } | null;
 }
 
+/** A frame of the clip in the still's place: seek into the clip (null: not known), the moment, the clip's first time. */
+export interface FromClip { seek: number | null; moment: string; first: string | null }
+
 export interface MediaItem { ok: boolean; reason: string | null }
 export interface Card {
   id: string; camera: string; area: string; group: "risk" | "zone" | "object";
@@ -135,7 +138,8 @@ export interface PanelState {
   checkedIntro: string | null; checks: Check[];
   nearby: { lines: NearbyLine[]; last: string | null; none: string | null };
   figures: {
-    still: { label: string; lead: string; text: string; ok: boolean; reason: string | null };
+    /** fromClip: the still's place is filled with a frame of the clip (no still, a clip that plays); else null */
+    still: { label: string; lead: string; text: string; ok: boolean; reason: string | null; fromClip: FromClip | null };
     /** seek: how far into the clip the alert's moment is, in seconds; null when not known or before the clip */
     clip: { label: string; lead: string; text: string; ok: boolean; reason: string | null; seek: number | null };
     credit: string | null;

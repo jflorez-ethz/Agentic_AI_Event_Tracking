@@ -1,7 +1,7 @@
 // Addition 1, items 1 to 3: where in the clip the alert's moment is, and what fills the still's place.
 import { describe, expect, test } from "vitest";
 import baseJson from "./fixtures/base-starter.json";
-import { panelAt } from "./panel";
+import { frameNote, panelAt } from "./panel";
 import { toS } from "./time";
 import type { RunModel } from "./types";
 
@@ -34,5 +34,42 @@ describe("the moment in the clip (item 1)", () => {
     const m = fresh();
     media(m, "A-008").clip = { ...media(m, "A-008").clip, ok: true, reason: null, start: 0 };
     expect(figuresOf(m, "A-008").clip.seek).toBe(media(m, "A-008").still.at);
+  });
+});
+
+describe("the still's place, filled from the clip (item 2)", () => {
+  const clipOk = (m: RunModel, card: string, start: number | null) => {
+    media(m, card).clip = { ...media(m, card).clip, ok: true, reason: null, start };
+  };
+
+  test("a card with a clip and no still takes a frame of the clip at the time the camera flagged", () => {
+    const m = fresh();
+    clipOk(m, "A-009", at(m, "13:58:45"));
+    expect(figuresOf(m, "A-009").still.fromClip).toEqual({ seek: 5, moment: "13:58:50", first: "13:58:45" });
+  });
+
+  test("with a still there, or a source that is off, or no clip, nothing is taken from the clip", () => {
+    const m = fresh();
+    clipOk(m, "A-009", at(m, "13:58:45"));
+    media(m, "A-009").still = { ...media(m, "A-009").still, ok: true, reason: null };
+    expect(figuresOf(m, "A-009").still.fromClip).toBeNull();
+    const off = fresh();
+    media(off, "A-009").still = { ...media(off, "A-009").still, ok: false, reason: "source_off" };
+    media(off, "A-009").clip = { ...media(off, "A-009").clip, ok: true, reason: null, start: 0 };
+    expect(figuresOf(off, "A-009").still.fromClip).toBeNull();
+    expect(figuresOf(fresh(), "A-009").still.fromClip).toBeNull();     // the sample: no clip either
+  });
+
+  test("an unplayable still is filled too, and a clip of unknown start gives no first time", () => {
+    const m = fresh();
+    media(m, "A-009").still = { ...media(m, "A-009").still, ok: false, reason: "unplayable" };
+    clipOk(m, "A-009", null);
+    expect(figuresOf(m, "A-009").still.fromClip).toEqual({ seek: null, moment: "13:58:50", first: null });
+  });
+
+  test("the words under the frame say where it is from", () => {
+    expect(frameNote({ seek: 5, moment: "13:58:50", first: "13:58:45" }, 5)).toBe("A frame from the clip at 13:58:50.");
+    expect(frameNote({ seek: 90, moment: "13:58:50", first: "13:57:20" }, 0)).toBe("A frame from the clip at 13:57:20, its first picture.");
+    expect(frameNote({ seek: null, moment: "13:58:50", first: null }, 0)).toBe("A frame from the start of the clip.");
   });
 });

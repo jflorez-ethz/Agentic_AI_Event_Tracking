@@ -2,7 +2,7 @@
 // Pure, like stateAt: it reads the run model and the session lines up to t, and nothing else.
 import { cardsAt, SENT, STANDING_WORD, ZONE_KINDS, type CardAt } from "./stateAt";
 import { clock, lowerFirst, span, spanTenths, weekday } from "./time";
-import type { Alert, LifeStep, LogEntry, NearbyLine, PanelState, PartStep, RunModel, SessionEvent } from "./types";
+import type { Alert, FromClip, LifeStep, LogEntry, NearbyLine, PanelState, PartStep, RunModel, SessionEvent } from "./types";
 
 const TOOL_WORDS: Record<string, string> = {
   roster: "the roster", access_log: "the badge log", procedures: "the procedures", ask_video: "the clip",
@@ -189,6 +189,16 @@ export function nearby(model: RunModel, byId: Map<string, CardAt>, c: CardAt, t:
 
 // ---- the panel ------------------------------------------------------------------------------------------
 
+/** The reasons for no still that a frame of the clip may stand in for: not a source that is off, not hidden. */
+const FILLED = ["missing", "unplayable"];
+
+/** The line under a frame taken from the clip. `used`: the seconds into the clip it was taken at. */
+export function frameNote(from: FromClip, used: number): string {
+  if (from.seek !== null && used === from.seek) return `A frame from the clip at ${from.moment}.`;
+  if (from.first !== null) return `A frame from the clip at ${from.first}, its first picture.`;
+  return "A frame from the start of the clip.";
+}
+
 /** How far into a clip a moment of the run is: null when the clip's start is not known or is after the moment. */
 export function momentIn(clip: { start?: number | null }, at: number): number | null {
   if (clip.start === null || clip.start === undefined || at < clip.start) return null;
@@ -213,7 +223,13 @@ function figures(model: RunModel, c: CardAt, t: number): PanelState["figures"] {
     clipText = lastUpdate?.sentence ?? "";
   }
   return {
-    still: { label: `${card.camera} at ${clock(model, m.still.at)}, the place the camera flagged`, lead: stillLead, text: said, ok: m.still.ok, reason: m.still.reason },
+    still: {
+      label: `${card.camera} at ${clock(model, m.still.at)}, the place the camera flagged`, lead: stillLead, text: said, ok: m.still.ok, reason: m.still.reason,
+      // no still but a clip that plays: a frame of the clip, at the time the camera flagged, takes its place
+      fromClip: !m.still.ok && FILLED.includes(m.still.reason ?? "missing") && m.clip.ok
+        ? { seek: momentIn(m.clip, m.still.at), moment: clock(model, m.still.at), first: m.clip.start === null || m.clip.start === undefined ? null : clock(model, m.clip.start) }
+        : null,
+    },
     clip: { label: clipLabel, lead: clipLead, text: clipText, ok: m.clip.ok, reason: m.clip.reason, seek: momentIn(m.clip, m.still.at) },
     credit: m.credit,
   };

@@ -3,12 +3,17 @@
  * stand in for the session's media facts and answer the media route themselves, with a tiny clip made by ffmpeg
  * under .test-data (never committed) or with bytes that are no picture at all.
  */
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { checkOverlap } from "./overlap";
+import { checkScroll } from "./scroll";
+import { sizesFrom } from "./sizes";
 import { haveFfmpeg, mediaFacts, serveRamp, timeOfGrey } from "./footage";
 import { fresh } from "./session";
 import { ready } from "./states";
 
 const MISSING = "No image. The video file of this camera is not on this machine. Everything else on the card is from the run files.";
+const HIDDEN = "Camera images are hidden. Switch Images on in the header to see them.";
 const UNPLAYABLE = "No image. The file is on this machine, but it is outside the project folder or in a format a browser cannot play. Everything else on the card is from the run files.";
 
 const panel = (page: Page) => page.locator("article.detail");
@@ -17,7 +22,8 @@ async function go(page: Page, path: string) {
   await fresh(page, { run: new URL(path, "http://x").searchParams.get("run") ?? undefined });
   await page.goto(path);
   await ready(page);
-  await page.waitForSelector("section.board");
+  // a narrow window shows an open card alone on the stage
+  await page.waitForSelector(new URL(path, "http://x").searchParams.get("open") ? "article.detail" : "section.board");
 }
 
 test.describe("item 4: the placeholder says why", () => {
@@ -101,4 +107,78 @@ test.describe("item 1: a clip shows a real picture before Play", () => {
     await settled(page, video);
     expect(await page.locator(video).evaluate((v: HTMLVideoElement) => v.currentTime)).toBe(0);
   });
+});
+
+test.describe("item 2: no still, a clip: a frame of the clip takes the still's place", () => {
+  test.skip(!haveFfmpeg(), "ffmpeg makes the test clip");
+  const FLAGGED = 530;   // A-009: 13:58:50
+  const still = "article.detail .figs figure:first-child";
+
+  test("the frame at the time the camera flagged, with a line that says so", async ({ page }) => {
+    await mediaFacts(page, "A-009", { ok: false, reason: "missing" }, { ok: true, reason: null, start: FLAGGED - 20 });
+    await serveRamp(page, 60);
+    await go(page, "/?t=13:59:55&open=A-009#/inbox");
+    const img = page.locator(`${still} img`);
+    await expect(img).toHaveAttribute("alt", "CAM-05 at 13:58:50, the place the camera flagged, a frame from the clip");
+    await expect(img).toHaveAttribute("src", /^blob:/);
+    await expect(page.locator(`${still} .frame-note`)).toHaveText("A frame from the clip at 13:58:50.");
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(160);
+    const t = timeOfGrey(await greyOf(page, `${still} img`));
+    expect(t).toBeGreaterThan(18.5);
+    expect(t).toBeLessThan(21.5);
+    await expect(page.locator(`${still} .ph`)).toHaveCount(0);
+    await expect(page.locator(`${still} figcaption`)).toHaveText(/^The camera saw \(object hint\)\./);
+  });
+
+  test("the clip's first picture when it starts after that time, and the line says which", async ({ page }) => {
+    await mediaFacts(page, "A-009", { ok: false, reason: "missing" }, { ok: true, reason: null, start: FLAGGED + 5 });
+    await serveRamp(page, 60);
+    await go(page, "/?t=13:59:55&open=A-009#/inbox");
+    await expect(page.locator(`${still} .frame-note`)).toHaveText("A frame from the clip at 13:58:55, its first picture.");
+    await expect(page.locator(`${still} img`)).toHaveAttribute("alt", "A frame from the clip at 13:58:55, its first picture.");
+    expect(timeOfGrey(await greyOf(page, `${still} img`))).toBeLessThan(1.5);
+  });
+
+  test("a clip that cannot be played leaves the still's own words", async ({ page }) => {
+    await mediaFacts(page, "A-009", { ok: false, reason: "missing" }, { ok: true, reason: null, start: FLAGGED - 20 });
+    await page.route("**/api/media/**", (route) => route.fulfill({ status: 200, contentType: "video/mp4", body: Buffer.from("not a clip") }));
+    await go(page, "/?t=13:59:55&open=A-009#/inbox");
+    await expect(page.locator(`${still} .ph`)).toHaveText(MISSING);
+    await expect(page.locator("article.detail .figs figure:last-child .ph")).toHaveText(UNPLAYABLE);
+  });
+
+  test("with Images off nothing is taken and nothing is asked", async ({ page }) => {
+    const asked: string[] = [];
+    page.on("request", (r) => { if (r.url().includes("/api/media")) asked.push(r.url()); });
+    await mediaFacts(page, "A-009", { ok: false, reason: "missing" }, { ok: true, reason: null, start: FLAGGED - 20 });
+    await serveRamp(page, 60);
+    await page.addInitScript(() => localStorage.setItem("gs.images", "off"));
+    await go(page, "/?t=13:59:55&open=A-009#/inbox");
+    await expect(page.locator("article.detail .figs .ph")).toHaveText([HIDDEN, HIDDEN]);
+    await page.waitForTimeout(300);
+    expect(asked).toEqual([]);
+  });
+});
+
+test("a panel with a frame of the clip and the clip: no overlap, no empty scroll, the accessibility check passes", async ({ page }) => {
+  test.skip(!haveFfmpeg(), "ffmpeg makes the test clip");
+  test.setTimeout(120_000);
+  await mediaFacts(page, "A-009", { ok: false, reason: "missing" }, { ok: true, reason: null, start: 510 });
+  await serveRamp(page, 60);
+  const faults: string[] = [];
+  for (const theme of ["light", "dark"]) {
+    for (const { width, height, name } of sizesFrom("fast")) {
+      await page.setViewportSize({ width, height });
+      await go(page, `/?t=13:59:55&open=A-009&theme=${theme}#/inbox`);
+      await expect(page.locator("article.detail .figs .frame-note")).toHaveText("A frame from the clip at 13:58:50.");
+      const res = await checkOverlap(page);
+      for (const item of [...res.overlaps, ...res.clipped, ...res.off]) faults.push(`${theme} ${name}: ${item}`);
+      if (res.pageScrollX) faults.push(`${theme} ${name}: the page scrolls sideways`);
+      const scroll = await checkScroll(page);
+      for (const item of [...scroll.emptyEnds, ...scroll.nested]) faults.push(`${theme} ${name}: ${item}`);
+    }
+    const axe = await new AxeBuilder({ page }).analyze();
+    for (const v of axe.violations) faults.push(`${theme}: ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
+  }
+  expect(faults).toEqual([]);
 });
