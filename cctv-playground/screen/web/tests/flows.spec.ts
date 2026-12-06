@@ -4633,3 +4633,126 @@ test.describe("the open alert does not jump", () => {
     });
   });
 });
+
+// ---- the end of the recording ---------------------------------------------------------------------------
+
+// The replay bar says "End of the recording" once the front has reached the end of the run and the guard is not looking back,
+// and offers "Replay from the start", which asks through the Reset session dialog. The line is also Play's reason.
+for (const size of [...LAPTOPS, parseSize("1920x1080")]) {
+  for (const bar of ["folded", "open"] as const) {
+    test.describe(`the end of the recording, ${bar} bar, ${size.name}`, () => {
+      test.use({ viewport: { width: size.width, height: size.height } });
+
+      const footer = (page: Page) => page.locator("footer");
+      const line = (page: Page) => footer(page).getByText("End of the recording", { exact: true });
+      const again = (page: Page) => footer(page).getByRole("button", { name: "Replay from the start" });
+      const dialog = (page: Page) => page.getByRole("alertdialog", { name: "Reset this session?" });
+      const barQuery = bar === "open" ? "&bar=open" : "";
+      /** The run's end and a second before it, as the clock shows them, read from the model. */
+      async function ends(page: Page) {
+        const { model } = await session(page);
+        const at = (s: number) => new Date(Date.parse(model.run.start + "Z") + s * 1000).toISOString().slice(11, 19);
+        return { end: at(model.run.duration_s), before: at(model.run.duration_s - 1), start: at(0) };
+      }
+      async function atEnd(page: Page, query = "") {
+        const { end } = await ends(page);
+        await fresh(page, { front: end });
+        await page.goto(`/?${query}${barQuery}#/inbox`);
+        await ready(page);
+        await expect(clock(page)).toHaveText(end);
+      }
+
+      test("with the front at the end the bar says End of the recording, and Play is off with that line as its reason", async ({ page }) => {
+        await atEnd(page);
+        await expect(line(page)).toBeVisible();
+        const play = footer(page).getByRole("button", { name: "Play the replay" });
+        await expect(play).toHaveAttribute("aria-disabled", "true");
+        const id = await play.getAttribute("aria-describedby");
+        expect(id).toBeTruthy();
+        await expect(page.locator(`[id="${id}"]`)).toHaveText("End of the recording");
+        await expect(page.locator(`[id="${id}"]`)).toBeVisible();
+        await expect(again(page)).toBeVisible();
+        // the line and the button are inside the bar, and the bar still lies inside the window
+        const box = (await footer(page).boundingBox())!;
+        for (const part of [line(page), again(page)]) {
+          const b = (await part.boundingBox())!;
+          expect(b.x).toBeGreaterThanOrEqual(box.x - 0.5);
+          expect(b.x + b.width).toBeLessThanOrEqual(box.x + box.width + 0.5);
+          expect(b.y).toBeGreaterThanOrEqual(box.y - 0.5);
+          expect(b.y + b.height).toBeLessThanOrEqual(box.y + box.height + 0.5);
+        }
+        expect(box.x + box.width).toBeLessThanOrEqual(size.width + 0.5);
+      });
+
+      test("line and button are on one row, and the one-line bar is no taller than a second before the end", async ({ page }) => {
+        await atEnd(page);
+        await expect(line(page)).toBeVisible();
+        const now = (await footer(page).boundingBox())!;
+        // the line and the button are on one row
+        const [a, b] = [(await line(page).boundingBox())!, (await again(page).boundingBox())!];
+        expect(Math.abs(a.y + a.height / 2 - (b.y + b.height / 2)), JSON.stringify({ a, b })).toBeLessThan(a.height);
+        // a second before the end, on a page that is left first, so it does not report its front over the new session
+        await page.goto("about:blank");
+        const { before } = await ends(page);
+        await fresh(page, { front: before });
+        await page.goto(`/?${barQuery.slice(1)}#/inbox`);
+        await ready(page);
+        await expect(clock(page)).toHaveText(before);
+        const was = (await footer(page).boundingBox())!;
+        // the unfolded bar is a column of rows that grows by the one row of the line; the one-line bar must not wrap
+        if (bar === "folded") expect(now.height, `bar ${was.height} px before the end, ${now.height} px at the end`).toBeLessThanOrEqual(was.height + 1);
+      });
+
+      test("Replay from the start opens the Reset session dialog; Cancel leaves everything as it was", async ({ page }) => {
+        await atEnd(page);
+        const { end } = await ends(page);
+        const written = (await session(page)).events.length;
+        await again(page).click();
+        await expect(dialog(page)).toBeVisible();
+        await expect(dialog(page).getByRole("button")).toHaveText(["Reset session", "Cancel"]);
+        await dialog(page).getByRole("button", { name: "Cancel" }).click();
+        await expect(dialog(page)).toHaveCount(0);
+        await expect(again(page)).toBeFocused();
+        await expect(clock(page)).toHaveText(end);
+        await expect(line(page)).toBeVisible();
+        expect((await session(page)).events.length).toBe(written);
+      });
+
+      test("confirming starts a new session at the start, playing", async ({ page }) => {
+        await atEnd(page);
+        await again(page).click();
+        await dialog(page).getByRole("button", { name: "Reset session" }).click();
+        await expect(dialog(page)).toHaveCount(0);
+        await expect(clock(page)).toHaveText(/^13:50:0\d$/);
+        await expect(footer(page).getByRole("button", { name: "Pause the replay" })).toBeVisible();
+        await expect(line(page)).toHaveCount(0);
+        await expect(again(page)).toHaveCount(0);
+        const now = await session(page);
+        expect(now.events.map((e: any) => e.type)).toEqual(["session_start"]);
+      });
+
+      test("one second before the end there is no line, and Play is on", async ({ page }) => {
+        const { before } = await ends(page);
+        await fresh(page, { front: before });
+        await page.goto(`/?${barQuery.slice(1)}#/inbox`);
+        await ready(page);
+        await expect(clock(page)).toHaveText(before);
+        await expect(footer(page).getByRole("button", { name: "Play the replay" })).not.toHaveAttribute("aria-disabled", "true");
+        await expect(line(page)).toHaveCount(0);
+        await expect(again(page)).toHaveCount(0);
+      });
+
+      test("while looking back from the end there is no line; returning to the front brings it back", async ({ page }) => {
+        const { end } = await ends(page);
+        await fresh(page, { front: end });
+        await page.goto(`/?look=13:53:20${barQuery}#/inbox`);
+        await ready(page);
+        await expect(page.locator(".band.look")).toBeVisible();
+        await expect(line(page)).toHaveCount(0);
+        await expect(again(page)).toHaveCount(0);
+        await footer(page).getByRole("button", { name: "Return to the front" }).click();
+        await expect(line(page)).toBeVisible();
+      });
+    });
+  }
+}

@@ -321,6 +321,9 @@ export const states: ScreenState[] = [
   // the end of the recording: no alert is ahead, so the replay bar's Next alert is off
   { name: "inbox-at-end", path: "/?t=14:02:40#/inbox", before: (page) => fresh(page, { front: "14:02:40" }) },
   { name: "inbox-at-end-lanes", path: "/?t=14:02:40&bar=open#/inbox", before: (page) => fresh(page, { front: "14:02:40" }) },
+  // the front at the end of the base run: the bar says "End of the recording", Play is off, and "Replay from the start" is offered
+  { name: "replay-at-end", path: "/?t=14:04:00#/inbox", before: (page) => fresh(page, { front: "14:04:00" }) },
+  { name: "replay-at-end-lanes", path: "/?t=14:04:00&bar=open#/inbox", before: (page) => fresh(page, { front: "14:04:00" }) },
   { name: "inbox-long-content", path: "/?t=13:59:55#/inbox", before: then(started, longContent) },
   // the alert panel: the four kinds, a hidden image, a run without site records, the longest words
   { name: "alert-object", path: "/?t=13:59:55&open=A-009#/inbox", before: started },

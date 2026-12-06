@@ -113,3 +113,10 @@
 /* With an alert open in the Inbox, ui/steady.ts alone keeps it in place: the browser's own scroll anchoring would scroll the window a
    second time when a band appears where the page scrolls as a whole. */
 .gs.onbox:has(>main.haspanel){overflow-anchor:none}
+/* The end of the recording (frame/ReplayBar.tsx): the line and "Replay from the start" sit with the replay buttons. The one-line bar gives the tape
+   less width while they are there, so the bar stays one row down to 1260 px. */
+.gs .foot .ctl.end{flex-wrap:nowrap;gap:6px 12px}
+.gs .foot .ctl.end .fsub{white-space:nowrap}
+.gs .foot.folded.atend .mid{flex-basis:200px}
+/* Play, off at the end of the recording, looks like the other buttons that are off: the solid fill would leave its grey words at 1.4 to 1. */
+.gs .foot .fbtn.solid[aria-disabled=true]{background:transparent;color:var(--frame-sub);border-color:var(--frame-edge)}
