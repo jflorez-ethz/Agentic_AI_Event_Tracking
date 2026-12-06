@@ -16,8 +16,8 @@ interface Props {
   rules: RulesHook;
   onShift: string | null;
   onOpen: (card: string) => void;
-  /** "Reset session and replay": asks first, then starts the recording again with the rule on. */
-  onReset: () => void;
+  /** "Reset session and replay": asks first, then starts the recording again with the rule on and goes to the first alert it changes. */
+  onReset: (ruleId: string) => void;
 }
 
 /** Step 4, "New rule: switch it on": the words, the warnings, the tick when the test warned, and the switch. */
@@ -82,7 +82,7 @@ export function StepSwitchOn({ model, overview, row, rules, onShift, onOpen, onR
           <li>The rule file is a working copy. The starter rules are kept.</li></ul>
         <h3 style={{ marginTop: 14 }}>See its effect on this recording from the start</h3>
         <div className="btns" style={{ marginTop: 8 }}>
-          <button type="button" className="btn auto" aria-disabled={on ? undefined : "true"} aria-describedby={on ? undefined : "why-reset"} onClick={() => { if (on) onReset(); }}>Reset session and replay</button>
+          <button type="button" className="btn auto" aria-disabled={on ? undefined : "true"} aria-describedby={on ? undefined : "why-reset"} onClick={() => { if (on) onReset(id); }}>Reset session and replay</button>
         </div>
         <p className="fine" id="why-reset">Ready once the rule is on. It starts the recording again at {clock(model, 0)} with {id} on. The session log is cleared and starts with the list of active rules.</p>
       </section>

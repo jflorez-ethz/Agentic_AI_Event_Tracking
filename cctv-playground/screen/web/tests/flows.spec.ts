@@ -2200,8 +2200,9 @@ test.describe("new rule", () => {
     await dialog.getByRole("button", { name: "Reset session" }).click();
     await expect(dialog).toHaveCount(0);
     expect(page.url()).toContain("#/inbox");
-    await expect(clock(page)).toHaveText(/^13:50:0\d$/);
-    await expect(page.locator("footer").getByRole("button", { name: "Pause the replay" })).toBeVisible();     // it plays from the start
+    // the rule's effect at once: the replay is paused where A-003 arrives (the tests of the laptop sizes below look at it closely)
+    await expect(page.locator("footer").getByRole("button", { name: "Play the replay" })).toBeVisible();
+    await expect(strip(page, "A-003").locator(".fact.two")).toContainText("By rule R-004.");
     const first = (await (await page.request.get(`/api/session?run=${RUN}`)).json()).events[0];
     expect(first.rules.map((r: any) => r.id)).toEqual(["R-001", "R-002", "R-003", "R-004"]);
     await page.goto("/?t=13:59:55&open=A-003#/inbox");
@@ -2212,6 +2213,99 @@ test.describe("new rule", () => {
     await goLog(page);
     await expect(page.locator("ol.logt > li:not(.hd)").last().locator(".what")).toContainText("R-004");
   });
+
+  // "Reset session and replay" shows the rule's effect at once: the replay goes to the first alert the rule explains and waits there.
+  const clockAt = (model: any, s: number) => new Date(Date.parse(model.run.start + "Z") + s * 1000).toISOString().slice(11, 19);
+  /** The window of the queue: the page, and the queue's own box where the queue scrolls inside. */
+  const insideWindowAndQueue = (page: Page, id: string) => page.evaluate((id) => {
+    const el = Array.from(document.querySelectorAll<HTMLElement>("section.board .strip")).find((s) => s.querySelector(".cid")?.textContent === id)!;
+    const r = el.getBoundingClientRect();
+    const inWindow = r.top >= 0 && r.bottom <= window.innerHeight && r.left >= 0 && r.right <= window.innerWidth;
+    const board = document.querySelector<HTMLElement>("section.board")!;
+    const scrolls = board.scrollHeight > board.clientHeight + 1 && ["auto", "scroll"].includes(getComputedStyle(board).overflowY);
+    const b = board.getBoundingClientRect();
+    const inQueue = !scrolls || (r.top >= b.top - 0.5 && r.bottom <= b.bottom + 0.5);
+    return { inWindow, inQueue, scrolls, strip: [r.top, r.bottom], window: window.innerHeight, board: [b.top, b.bottom] };
+  }, id);
+
+  // the laptop sizes, and two short windows where the strip of A-003 does not fit in view without scrolling
+  const SHORT = [{ name: "1280x420", width: 1280, height: 420 }, { name: "1440x420", width: 1440, height: 420 }];
+  for (const size of [...LAPTOPS, ...SHORT]) {
+    test.describe(`after Reset session and replay, ${size.name}`, () => {
+      test.use({ viewport: { width: size.width, height: size.height } });
+
+      test("the screen waits at the first alert the rule explains, with its strip in view and the focus on it", async ({ page }) => {
+        await toStep4(page);
+        await page.getByRole("checkbox", { name: /^I have looked at/ }).check();
+        await page.getByRole("button", { name: "Switch on R-004" }).click();
+        await expect(page.locator("section.card.strong .status")).toHaveText("Active");
+        await page.getByRole("button", { name: "Reset session and replay" }).click();
+        const dialog = page.getByRole("alertdialog", { name: "Reset this session?" });
+        await dialog.getByRole("button", { name: "Reset session" }).click();
+        await expect(dialog).toHaveCount(0);
+        // the time A-003 arrives, read from the model of the new session
+        const model = (await session(page, RUN)).model;
+        const mine = model.cards
+          .filter((c: any) => c.alerts.some((a: any) => a.path === "rule" && a.rule?.id === "R-004"))
+          .sort((a: any, b: any) => a.appears_at - b.appears_at)[0];
+        expect(mine.id).toBe("A-003");
+        const at = clockAt(model, mine.appears_at);
+        await expect(page.locator("main h1")).toHaveText("Inbox");
+        expect(page.url()).toContain("#/inbox");
+        await expect(clock(page)).toHaveText(at);
+        await expect(page.locator("footer").getByRole("button", { name: "Play the replay" })).toBeVisible();   // paused there
+        const a3 = strip(page, "A-003");
+        await expect(a3.locator("button.open")).toBeFocused();
+        await expect(a3.locator(".fact.two")).toContainText("By rule R-004.");
+        await expect(page.locator('section.board ol[aria-label="Explained by records"] .strip').filter({ has: page.locator(".cid", { hasText: "A-003" }) })).toHaveCount(1);
+        const where = await insideWindowAndQueue(page, "A-003");
+        expect(where.inWindow, JSON.stringify(where)).toBe(true);
+        expect(where.inQueue, JSON.stringify(where)).toBe(true);
+        // the card is not opened: no panel, no address, no opened line; the cards that came before it were shown
+        await expect(page.locator("article.detail")).toContainText("No alert is open");
+        expect(page.url()).not.toContain("open=");
+        await page.waitForTimeout(1200);
+        await expect(clock(page)).toHaveText(at);                                                           // it stays there
+        const now = await session(page, RUN);
+        expect(now.events.filter((e: any) => e.type === "opened")).toEqual([]);
+        expect(now.events.filter((e: any) => e.type === "displayed").map((e: any) => e.card)).toContain("A-003");
+        // the plain Reset session of the replay bar is unchanged: from the start, playing
+        await page.locator("footer").getByRole("button", { name: "Reset session: clear the session log and start this recording again" }).click();
+        await dialog.getByRole("button", { name: "Reset session" }).click();
+        await expect(dialog).toHaveCount(0);
+        await expect(clock(page)).toHaveText(/^13:50:0\d$/);
+        await expect(page.locator("footer").getByRole("button", { name: "Pause the replay" })).toBeVisible();
+        await expect(page.locator("section.board .strip")).toHaveCount(0);
+      });
+
+      test("a rule that matches nothing: the screen goes to the Inbox at the start, playing", async ({ page }) => {
+        await fresh(page, { front: "13:59:55" });
+        await page.goto("/#/rules/new/1");
+        await ready(page);
+        await page.getByLabel("Name", { exact: true }).fill("Staff room: quiet on Sunday");
+        await page.getByRole("checkbox", { name: "Person in a closed zone" }).check();
+        await page.getByRole("checkbox", { name: "Staff room" }).check();
+        await page.getByRole("checkbox", { name: "Sun", exact: true }).check();
+        await page.getByLabel("From", { exact: true }).fill("13:00");
+        await page.getByLabel("To", { exact: true }).fill("15:00");
+        await page.getByLabel("Words on the card").fill("The staff room is quiet on Sunday afternoon.");
+        await page.getByRole("button", { name: "Go to the draft" }).click();
+        await page.getByRole("button", { name: "Test on the recorded alerts" }).click();
+        await page.getByRole("button", { name: "Go to Switch on" }).click();
+        await page.getByRole("button", { name: "Switch on R-004" }).click();
+        await expect(page.locator("section.card.strong .status")).toHaveText("Active");
+        await page.getByRole("button", { name: "Reset session and replay" }).click();
+        const dialog = page.getByRole("alertdialog", { name: "Reset this session?" });
+        await dialog.getByRole("button", { name: "Reset session" }).click();
+        await expect(dialog).toHaveCount(0);
+        await expect(page.locator("main h1")).toHaveText("Inbox");
+        await expect(clock(page)).toHaveText(/^13:50:0\d$/);
+        await expect(page.locator("footer").getByRole("button", { name: "Pause the replay" })).toBeVisible();
+        const now = await session(page, RUN);
+        expect(now.events.filter((e: any) => e.type === "opened")).toEqual([]);
+      });
+    });
+  }
 
   test("an address with a rule that is not a draft goes to the page of that rule", async ({ page }) => {
     await fresh(page, { front: "13:59:55" });

@@ -32,7 +32,7 @@ interface Props {
   events: SessionEvent[];
   onShift: string | null;
   /** "Reset session and replay": asks first, then starts again and goes to the Inbox. */
-  onResetAndReplay: () => void;
+  onResetAndReplay: (ruleId: string) => void;
 }
 
 const STEP_WORDS = ["describe it", "read the draft", "test it", "switch it on"];

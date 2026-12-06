@@ -20,7 +20,7 @@ interface Props {
   /** The name on shift. */
   onShift: string | null;
   onOpen: (card: string) => void;
-  onReset: () => void;
+  onReset: (ruleId: string) => void;
 }
 
 /** The four steps of a new rule, under one stepper. The draft is in the working copy from the first step on. */

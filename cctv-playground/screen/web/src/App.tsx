@@ -18,7 +18,7 @@ import { isShortcut } from "./ui/typing";
 import { recall, remember } from "./settings";
 import { stateAt } from "./state/stateAt";
 import { clock } from "./state/time";
-import type { CameraNote, NewHigh } from "./state/types";
+import type { CameraNote, NewHigh, RunModel } from "./state/types";
 
 type Theme = "light" | "dark";
 
@@ -51,8 +51,14 @@ export function App() {
   const [bar, setBar] = useState<"folded" | "open">(() => address.bar ?? (recall("gs.bar", "folded") === "open" ? "open" : "folded"));
   const [changing, setChanging] = useState(false);
   const [resetting, setResetting] = useState(false);
-  // "Reset session and replay" of a new rule: after the reset the screen goes to the Inbox
-  const toInbox = useRef(false);
+  // "Reset session and replay" of a new rule: after the reset the screen goes to the Inbox, to the first alert that rule changes
+  const toInbox = useRef<{ rule: string } | null>(null);
+  // the reset is done and the new session's model is awaited (`before` is the model that was on screen), then the replay moves
+  const [landing, setLanding] = useState<{ rule: string; before: RunModel | null } | null>(null);
+  // the card whose strip is shown in the queue, with the focus on it, once the front has reached it
+  const [reveal, setReveal] = useState<{ card: string; at: number } | null>(null);
+  const modelNow = useRef(model);
+  modelNow.current = model;
 
   useEffect(() => {
     const onHash = () => setHash(window.location.hash);
@@ -205,6 +211,7 @@ export function App() {
   const { restart } = replay;
   const confirmReset = useCallback(async () => {
     replay.pause();
+    const before = modelNow.current;
     const refusal = await resetCard();
     if (refusal !== null) return refusal;
     restart();
@@ -214,15 +221,42 @@ export function App() {
     url.searchParams.delete("open");
     window.history.replaceState(null, "", url);
     setResetting(false);
-    if (toInbox.current) {
-      toInbox.current = false;
+    const goal = toInbox.current;
+    if (goal) {
+      toInbox.current = null;
       window.location.hash = "#/inbox";
+      setLanding({ rule: goal.rule, before });
     }
     return null;
   }, [replay, resetCard, restart]);
 
-  const cancelReset = useCallback(() => { toInbox.current = false; setResetting(false); }, []);
-  const resetAndReplay = useCallback(() => { toInbox.current = true; setResetting(true); }, []);
+  const cancelReset = useCallback(() => { toInbox.current = null; setResetting(false); }, []);
+  const resetAndReplay = useCallback((rule: string) => { toInbox.current = { rule }; setResetting(true); }, []);
+
+  // The new session's model has the rule on from the start. The replay goes to the card that rule explains first, the way
+  // "Next alert" moves the front (the cards before it are shown on the way), and waits there. The card is not opened.
+  // A rule that explains no card leaves the replay playing from the start.
+  const { pause: pauseAtCard } = replay;
+  useEffect(() => {
+    if (!landing || !model || model === landing.before) return;
+    setLanding(null);
+    const cards = model.cards.filter((c) => c.alerts.some((a) => a.path === "rule" && a.rule?.id === landing.rule));
+    if (cards.length === 0) return;
+    const first = cards.reduce((a, b) => (b.appears_at < a.appears_at ? b : a));
+    jumpTo(first.appears_at);
+    pauseAtCard();
+    setReveal({ card: first.id, at: first.appears_at });
+  }, [landing, model, jumpTo, pauseAtCard]);
+  // that card's strip is scrolled into view in the queue, inside the window, and the focus goes to its button
+  useEffect(() => {
+    if (!reveal || view !== "inbox" || front < reveal.at) return;
+    const strips = Array.from(document.querySelectorAll<HTMLElement>("main section.board .strip"));
+    const button = strips.find((el) => el.querySelector(".cid")?.textContent === reveal.card)?.querySelector<HTMLElement>("button.open");
+    if (!button) return;
+    setReveal(null);
+    button.focus({ preventScroll: true });
+    button.scrollIntoView({ block: "center" });
+  }, [reveal, view, front, state]);
 
   // Another run from the menu: the address names it (the other aids go), the card and the look are cleared, and the replay that
   // was left is paused. Its front was already reported. The session of the new run loads, and the view stays.
@@ -282,7 +316,7 @@ export function App() {
             <Rules model={model} hash={hash} front={front} looking={looking} onReturn={replay.returnToFront} onOpen={openCard}
               queue={session.queue} onWritten={session.reload} events={events} onShift={session.onShift} onResetAndReplay={resetAndReplay} />
           )}
-          <ReplayBar model={model} state={state} atFront={atFront} replay={{ ...replay, jumpTo }} onReset={() => { toInbox.current = false; setResetting(true); }}
+          <ReplayBar model={model} state={state} atFront={atFront} replay={{ ...replay, jumpTo }} onReset={() => { toInbox.current = null; setResetting(true); }}
             bar={bar} onBar={() => setTheBar(bar === "open" ? "folded" : "open")} />
         </>
       )}
