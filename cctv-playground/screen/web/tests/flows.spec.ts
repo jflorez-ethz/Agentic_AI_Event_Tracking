@@ -1,6 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page, type Route } from "@playwright/test";
+import { checkScroll } from "./scroll";
 import { fresh } from "./session";
+import { LAPTOPS } from "./sizes";
 import { guardLines, ready, states, visit } from "./states";
 
 const FIRST_BAY = 'section.board ol.list:not([aria-label="Acknowledged, not closed"])';
@@ -3191,4 +3193,33 @@ test.describe("the new-alert notice and screen readers", () => {
     await expect(band(page).locator(".msg")).toHaveText(/The newest, [3-9] s ago:/, { timeout: 6000 });
     expect(await spoken(page)).toBe(first);
   });
+});
+
+// A view must never be taller than its content plus the frame (the header, the bands and the replay bar).
+// The window is a laptop's: each size is a block of its own.
+test.describe("no empty space to scroll", () => {
+  const VIEWS: { name: string; path: string; rows?: number; prepare: (page: Page) => Promise<void> }[] = [
+    // the log lists the session start and two alert rows (A-001 at 13:50:11, A-002 at 13:51:23): three rows at 13:51:30
+    { name: "the shift log with three rows", path: "/?t=13:51:30#/log", rows: 3, prepare: (page) => fresh(page, { front: "13:51:30" }) },
+    { name: "the wishes with no wishes", path: "/?t=13:50:05#/rules/wishes", prepare: (page) => fresh(page, { front: "13:50:05" }) },
+    { name: "the quiet Inbox", path: "/?t=13:50:05#/inbox", prepare: (page) => fresh(page, { front: "13:50:05" }) },
+  ];
+  for (const size of LAPTOPS) {
+    test.describe(size.name, () => {
+      test.use({ viewport: { width: size.width, height: size.height } });
+      for (const view of VIEWS) {
+        test(view.name, async ({ page }) => {
+          await view.prepare(page);
+          await page.goto(view.path);
+          await ready(page);
+          if (view.rows !== undefined) await expect(page.locator(".logt li:not(.hd)")).toHaveCount(view.rows);
+          const found = await checkScroll(page);
+          expect(found.emptyEnds).toEqual([]);
+          // where what is drawn fits in the window (always at 1440x900 and 1512x982) the page does not scroll at all
+          if (size.height >= 900) expect(found.pageNeeds).toBeLessThanOrEqual(size.height);
+          if (found.pageNeeds <= size.height) expect(found.pageScrolls, `needs ${found.pageNeeds} px of ${size.height}`).toBe(false);
+        });
+      }
+    });
+  }
 });

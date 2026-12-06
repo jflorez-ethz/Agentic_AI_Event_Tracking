@@ -187,7 +187,7 @@ cd screen/web
 npm test                                           # Vitest: the state function and the other pure parts
 PLAYWRIGHT_BROWSERS_PATH=0 npx playwright install chromium    # once
 npm run test:browser                               # Playwright: flows, accessibility, contrast, no overlap at 4 widths, nothing from the web
-npm run test:overlap:full                          # the full no-overlap run: 18 widths, 2 heights, 2 themes, every screen and state
+npm run test:overlap:full                          # the full no-overlap run: 18 widths at 2 heights and 4 laptop sizes, 2 themes, every screen and state
 ```
 
 Limits:

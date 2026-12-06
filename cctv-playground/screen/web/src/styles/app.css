@@ -18,6 +18,13 @@
 .gs .fbtn.who{max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere;padding-top:4px;padding-bottom:4px}
 /* from 1340 px the window does not scroll: a long shift log scrolls inside the stage */
 .gs.fit .stage.col{overflow:auto}
+/* The long views (shift log, site rules) are one column. As a flex column the stage measured a box that holds a container
+   (the log table, a card) at no width at all, so below 1340 px, where the stage takes its height from its content, the table
+   was 1680 px high with three rows in it and the wishes had 103 px of empty space at the end. A one-column grid gives every
+   box its real width before it measures its height. */
+.gs .stage.col{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:14px}
+/* the design's floor of 760 px made a short view taller than its content in a window lower than 760 px */
+.gs.fit{min-height:0}
 /* the run menu: its own layer under the header, so it never pushes the header or the page */
 .gs .head1{position:relative;z-index:30}
 .gs .runmenu{display:inline-flex}
@@ -30,3 +37,6 @@
 /* at 1080 px high the video row of "What was checked" is two lines longer than on the artboard (the screen shows the recorded sentence),
    so the left column is a little tighter and the open alert still fits without scrolling */
 @media (min-width:1561px) and (max-height:1100px){.gs .two>.left{gap:6px}.gs .tbl>span{padding-top:4px;padding-bottom:4px}.gs .step{padding-top:6px;padding-bottom:6px}.gs .near li{padding-top:4px;padding-bottom:4px}}
+/* The text for screen readers is placed outside the flow. Inside a box that scrolls it kept its place below the fold and reached past the end of
+   the screen (the window scrolled by 59 px at 1440x900 with A-009 open), because only a positioned box holds what is placed inside it. */
+.gs .stage,.gs .board,.gs .detail{position:relative}
