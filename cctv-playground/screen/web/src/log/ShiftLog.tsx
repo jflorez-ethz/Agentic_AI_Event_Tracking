@@ -52,7 +52,7 @@ export function ShiftLog({ model, events, t, onOpen }: Props) {
   const shown = useMemo(() => filterLog(rows, filter), [rows, filter]);
   const cards = useMemo(() => new Set(model.cards.map((c) => c.id)), [model]);
   return (
-    <main className="stage col">
+    <main className="stage col log">
       <div className="vhead">
         <div>
           <h1>Shift log</h1>

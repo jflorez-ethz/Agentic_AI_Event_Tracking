@@ -104,3 +104,7 @@
 /* "Replay, not live" in full where the header has room for it in one row; below 1300 px the short "Not live" (a screen reader always hears the whole) */
 .gs .live .live-short{display:none}
 @media (max-width:1299px){.gs .live .live-long{display:none}.gs .live .live-short{display:inline}}
+/* On the Shift log the head (title, sentence, filters) and the table share one column: the table stops at 1360 px (design), the head did
+   not, so above 1392 px the filters ended up to 500 px to the right of the table's edge. Both stop at 1360 px. Only the Shift log: the
+   Site rules views have no such table and keep their full-width head. */
+.gs .stage.log .vhead{max-width:1360px}

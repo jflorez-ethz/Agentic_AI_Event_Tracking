@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page, type Route } from "@playwright/test";
 import { checkScroll } from "./scroll";
 import { fresh } from "./session";
-import { LAPTOPS } from "./sizes";
+import { LAPTOPS, parse as parseSize } from "./sizes";
 import { guardLines, ready, states, visit } from "./states";
 
 const FIRST_BAY = 'section.board ol.list:not([aria-label="Acknowledged, not closed"])';
@@ -4288,4 +4288,42 @@ test.describe("a reason beside every button that is off", () => {
     await visit(page, states.find((s) => s.name === "alert-closed-none-left")!, "light");
     await expectReason(panel(page).getByRole("button", { name: "Next alert", exact: true }), "No other alert is waiting.");
   });
+});
+
+// The head of the Shift log (title, sentence, filters) and its table share one right edge: both stop at the table's
+// maximum width, 1360 px, and below that both take the full width.
+test.describe("the Shift log's right edge", () => {
+  const SIZES = ["1260x700", "1280x720", "1440x900", "1512x982", "1920x1080", "2560x1080"].map(parseSize);
+  for (const size of SIZES) {
+    test.describe(size.name, () => {
+      test.use({ viewport: { width: size.width, height: size.height } });
+      test("the last filter chip and the table end at the same place", async ({ page }) => {
+        await fresh(page, { front: "13:51:30" });
+        await page.goto("/?t=13:51:30#/log");
+        await ready(page);
+        const edges = await page.evaluate(() => {
+          const chips = document.querySelectorAll('[aria-label="Show"] button');
+          const last = chips[chips.length - 1].getBoundingClientRect();
+          const table = document.querySelector("ol.logt")!.getBoundingClientRect();
+          const head = document.querySelector(".vhead")!.getBoundingClientRect();
+          return { chip: last.right, table: table.right, head: head.right, tableWidth: table.width, headWidth: head.width };
+        });
+        expect(Math.abs(edges.chip - edges.table), JSON.stringify(edges)).toBeLessThanOrEqual(1);
+        expect(Math.abs(edges.head - edges.table), JSON.stringify(edges)).toBeLessThanOrEqual(1);
+        expect(edges.headWidth).toBeLessThanOrEqual(1360.5);
+      });
+
+      test("the Site rules views keep their full-width head: only the Shift log is held to its table", async ({ page }) => {
+        await fresh(page, { front: "13:51:30" });
+        await page.goto("/?t=13:51:30#/rules");
+        await ready(page);
+        const edges = await page.evaluate(() => {
+          const main = document.querySelector("main")!;
+          const pad = parseFloat(getComputedStyle(main).paddingRight);
+          return { head: document.querySelector(".vhead")!.getBoundingClientRect().right, end: main.getBoundingClientRect().right - pad };
+        });
+        expect(Math.abs(edges.head - edges.end), JSON.stringify(edges)).toBeLessThanOrEqual(1);
+      });
+    });
+  }
 });
