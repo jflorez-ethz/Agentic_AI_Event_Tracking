@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { fresh } from "./session";
-import { ready, states, visit } from "./states";
+import { guardLines, ready, states, visit } from "./states";
 
 const FIRST_BAY = 'section.board ol.list:not([aria-label="Acknowledged, not closed"])';
 
@@ -1272,5 +1272,258 @@ test.describe("the report draft goes through the session queue", () => {
       release();                                                       // the held request is always answered
     }
     await expect.poll(() => order).toEqual(["draft asked", "draft answered", "event sent"]);
+  });
+});
+
+test.describe("shift log and notices", () => {
+  const logRows = (page: Page) => page.locator("ol.logt > li:not(.hd)");
+  const chip = (page: Page, name: string) => page.locator('[aria-label="Show"]').getByRole("button", { name, exact: true });
+  const band = (page: Page) => page.locator(".band.high");
+  const hide = (page: Page) => band(page).getByRole("button", { name: "Hide this notice" });
+  const bar = (page: Page) => page.locator("footer");
+  const tones = (page: Page) => page.evaluate(() => (window as any).__tones as number);
+  const panelTitle = (page: Page) => page.locator("article.detail h2.atitle");
+
+  /** A stand-in for AudioContext that counts the tones. Set before the page loads. */
+  async function countTones(page: Page) {
+    await page.addInitScript(() => {
+      const w = window as any;
+      w.__tones = 0;
+      const param = () => ({ value: 0, setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {} });
+      class Stub {
+        currentTime = 0; state = "running"; destination = {};
+        createOscillator() { w.__tones++; return { type: "sine", frequency: param(), connect() {}, disconnect() {}, start() {}, stop() {} }; }
+        createGain() { return { gain: param(), connect() {}, disconnect() {} }; }
+        resume() { return Promise.resolve(); }
+        close() { return Promise.resolve(); }
+      }
+      w.AudioContext = Stub;
+      w.webkitAudioContext = Stub;
+    });
+  }
+  const soundOff = (page: Page) => page.addInitScript(() => localStorage.setItem("gs.sound", "off"));
+
+  test("the shift log at 14:02:40 has the newest row first and the session start last, with the guard's name on its lines", async ({ page }) => {
+    await guardLines()(page);
+    await page.goto("/?t=14:02:40#/log");
+    await ready(page);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("h1")).toHaveText("Shift log");
+    await expect(page.locator("ol.logt")).toHaveAttribute("aria-label", "Shift log, newest first");
+    const first = logRows(page).first();
+    await expect(first.locator(".num")).toHaveText("14:02:37");
+    await expect(first.locator(".kind")).toHaveText("Alert");
+    await expect(first.locator(".who2")).toHaveText("Agent");
+    await expect(first.locator(".what")).toHaveText("A-011 shown: person in a closed zone, CAM-07 Stairwell door. High. The agent read the badge log and the roster first, 4.4 s.");
+    await expect(logRows(page).last().locator(".what")).toHaveText(/^Session started on run 20261204-121359-r1\. Active rules: R-001 /);
+    await expect(logRows(page).last().locator(".what strong")).toHaveText("Session started");
+    for (const kind of ["Opened", "Acknowledged", "Closed"]) {
+      const row = logRows(page).filter({ has: page.locator(".kind", { hasText: kind }) });
+      await expect(row).toHaveCount(1);
+      await expect(row.locator(".who2")).toHaveText("Guard on duty");
+    }
+    await expect(logRows(page).filter({ has: page.locator(".kind", { hasText: "Closed" }) }).locator(".what"))
+      .toHaveText("A-009 closed as a real incident. Reason: Guard sent, handled on site.");
+    await expect(page.locator("ol.logt > li.hd")).toHaveAttribute("aria-hidden", "true");
+    await expect(page.locator('nav[aria-label="Views"] a[aria-current="page"]')).toHaveText("Shift log");
+  });
+
+  test("the filters keep their rows, the pressed chip says so, and an empty filter says it", async ({ page }) => {
+    await guardLines()(page);
+    await page.goto("/?t=14:02:40#/log");
+    await ready(page);
+    await expect(chip(page, "All")).toHaveAttribute("aria-pressed", "true");
+    const all = await logRows(page).count();
+    await chip(page, "Your actions").click();
+    await expect(chip(page, "Your actions")).toHaveAttribute("aria-pressed", "true");
+    await expect(chip(page, "All")).toHaveAttribute("aria-pressed", "false");
+    await expect(logRows(page)).toHaveCount(3);
+    await expect(logRows(page).locator(".who2")).toHaveText(["Guard on duty", "Guard on duty", "Guard on duty"]);
+    await chip(page, "Rule changes").click();
+    await expect(chip(page, "Rule changes")).toHaveAttribute("aria-pressed", "true");
+    await expect(logRows(page)).toHaveCount(1);
+    await expect(logRows(page)).toHaveText("Nothing to show for this filter yet.");
+    await chip(page, "Cameras").click();
+    await expect(logRows(page)).toHaveText("Nothing to show for this filter yet.");
+    await chip(page, "Alerts").click();
+    await expect(logRows(page)).toHaveCount(all - 4);          // every row but the three of the guard and the session start
+    await chip(page, "All").click();
+    await expect(logRows(page)).toHaveCount(all);
+  });
+
+  test("a card id in a row opens that card in the Inbox", async ({ page }) => {
+    await guardLines()(page);
+    await page.goto("/?t=14:02:40#/log");
+    await ready(page);
+    await logRows(page).first().getByRole("link", { name: "A-011" }).click();
+    await expect(page).toHaveURL(/#\/inbox$/);
+    await expect(page.locator('nav[aria-label="Views"] a[aria-current="page"]')).toContainText("Inbox");
+    await expect(panelTitle(page)).toHaveText("Person in a closed zone");
+    expect(page.url()).toContain("open=A-011");
+    await expect(strip(page, "A-011").locator("button.open")).toHaveAttribute("aria-current", "true");
+  });
+
+  test("an alert id that is not a card is not a link", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55#/log");
+    await ready(page);
+    const joined = logRows(page).filter({ hasText: "A-005 joined A-002" });
+    await expect(joined.getByRole("link")).toHaveText("A-002");
+  });
+
+  test("the log is read at the time looked at", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?look=13:51:30#/log");
+    await ready(page);
+    await expect(logRows(page).locator(".num")).toHaveText(["13:51:23", "13:50:11", "13:50:00"]);
+    await page.getByRole("button", { name: "Return to the front, 13:59:55" }).click();
+    await expect(logRows(page).first().locator(".num")).toHaveText("13:59:53");
+  });
+
+  test("one new high alert: the band names it, and Open A-010 opens the card and the band goes", async ({ page }) => {
+    await fresh(page, { front: "13:59:45", events: [{ type: "opened", card: "A-009", at: "13:59:45" }] });
+    await page.request.post("/api/session/front", { data: { run: "20261204-121359-r1", replay_time: "2018-03-11T13:59:55" } });
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    await expect(band(page)).toHaveAttribute("role", "alert");
+    await expect(band(page).locator(".msg strong")).toHaveText("New high alert, 2 s ago.");
+    await expect(band(page).locator(".msg")).toHaveText("New high alert, 2 s ago. Person on the floor, CAM-04 Staff room.");
+    await expect(band(page).getByRole("link", { name: "Open A-010" })).toHaveClass(/bbtn solid/);
+    await band(page).getByRole("link", { name: "Open A-010" }).click();
+    await expect(panelTitle(page)).toHaveText("Person on the floor");
+    await expect(band(page)).toHaveCount(0);
+  });
+
+  test("several new high alerts: the band counts them, Hide this notice hides it until a newer one", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    await expect(band(page).locator(".msg")).toHaveText("5 new high alerts. The newest, 2 s ago: Person on the floor, CAM-04 Staff room.");
+    await expect(band(page).getByRole("link", { name: "Open the newest" })).toBeVisible();
+    await hide(page).click();
+    await expect(band(page)).toHaveCount(0);
+    await bar(page).getByRole("button", { name: "Go to the next alert" }).click();
+    await expect(clock(page)).toHaveText("14:02:33");
+    await expect(band(page)).toHaveCount(0);
+    await bar(page).getByRole("button", { name: "Play the replay" }).click();
+    await expect(band(page).locator(".msg")).toContainText("New high alert", { timeout: 10_000 });
+    await expect(band(page).locator(".msg")).toContainText("Person in a closed zone, CAM-07 Stairwell door.");
+    await bar(page).getByRole("button", { name: "Pause the replay" }).click();
+  });
+
+  test("Open the newest changes the open card only when it is pressed", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55&open=A-009#/inbox");
+    await ready(page);
+    await expect(band(page)).toBeVisible();
+    await expect(panelTitle(page)).toHaveText("Unattended object");
+    await band(page).getByRole("link", { name: "Open the newest" }).click();
+    await expect(panelTitle(page)).toHaveText("Person on the floor");
+    await expect(band(page)).toHaveCount(0);
+  });
+
+  test("the band is on the Shift log and Site rules too, and it is not shown while looking back", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    for (const view of ["log", "rules"]) {
+      await page.goto(`/?t=13:59:55#/${view}`);
+      await ready(page);
+      await expect(band(page).locator(".msg strong")).toHaveText("5 new high alerts.");
+    }
+    await band(page).getByRole("link", { name: "Open the newest" }).click();   // from another view it goes to the Inbox
+    await expect(page).toHaveURL(/#\/inbox$/);
+    await expect(panelTitle(page)).toHaveText("Person on the floor");
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?look=13:53:20#/inbox");
+    await ready(page);
+    await expect(page.locator(".band.look")).toBeVisible();
+    await expect(band(page)).toHaveCount(0);
+    await page.goto("/?look=13:53:20#/log");
+    await ready(page);
+    await expect(band(page)).toHaveCount(0);
+    await page.getByRole("button", { name: /^Return to the front/ }).first().click();
+    await expect(band(page).locator(".msg strong")).toHaveText("5 new high alerts.");
+  });
+
+  test("the bands stand in this order: the new alert, looking back, then the others", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    await expect(band(page)).toBeVisible();
+    await page.route("**/api/**", (route) => route.abort());
+    await page.locator("footer").getByRole("button", { name: "Go to the next alert" }).click();
+    await page.locator(".band.off").waitFor();
+    const classes = await page.locator("header ~ .band").evaluateAll((els) => els.map((e) => e.className));
+    expect(classes[0]).toContain("high");
+    expect(classes[classes.length - 1]).toContain("off");
+  });
+
+  test("a tone plays when an alert becomes high while the replay is at the front, once", async ({ page }) => {
+    await countTones(page);
+    await fresh(page, { front: "13:59:50" });
+    await page.goto("/?t=13:59:50#/inbox");
+    await ready(page);
+    expect(await tones(page)).toBe(0);                          // the alerts already there do not sound
+    await bar(page).getByRole("button", { name: "Play the replay" }).click();
+    await expect(clock(page)).toHaveText("13:59:54", { timeout: 10_000 });
+    await bar(page).getByRole("button", { name: "Pause the replay" }).click();
+    expect(await tones(page)).toBe(1);
+    await page.waitForTimeout(700);
+    expect(await tones(page)).toBe(1);
+  });
+
+  test("with Sound off no tone plays, and the band says so", async ({ page }) => {
+    await countTones(page);
+    await soundOff(page);
+    await fresh(page, { front: "13:59:50" });
+    await page.goto("/?t=13:59:50#/inbox");
+    await ready(page);
+    await bar(page).getByRole("button", { name: "Play the replay" }).click();
+    await expect(clock(page)).toHaveText("13:59:54", { timeout: 10_000 });
+    await bar(page).getByRole("button", { name: "Pause the replay" }).click();
+    expect(await tones(page)).toBe(0);
+    await expect(band(page).locator(".msg")).toHaveText("5 new high alerts. The newest, 1 s ago: Person on the floor, CAM-04 Staff room. The sound is off.");
+    await expect(page.getByRole("switch", { name: /Sound/ })).toHaveAttribute("aria-checked", "false");
+  });
+
+  test("loading the page with the alerts already there gives no tone, and neither does looking back", async ({ page }) => {
+    await countTones(page);
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    await expect(band(page)).toBeVisible();
+    await page.waitForTimeout(1000);
+    expect(await tones(page)).toBe(0);
+    await page.goto("/?look=13:53:20#/inbox");
+    await ready(page);
+    await page.waitForTimeout(500);
+    expect(await tones(page)).toBe(0);
+  });
+
+  test("a new high alert does not take over the open card", async ({ page }) => {
+    await fresh(page, { front: "13:59:50", events: [{ type: "opened", card: "A-009", at: "13:59:50" }] });
+    await page.goto("/?t=13:59:50&open=A-009#/inbox");
+    await ready(page);
+    await expect(panelTitle(page)).toHaveText("Unattended object");
+    await bar(page).getByRole("button", { name: "Play the replay" }).click();
+    await expect(clock(page)).toHaveText("13:59:54", { timeout: 10_000 });
+    await bar(page).getByRole("button", { name: "Pause the replay" }).click();
+    await expect(band(page).locator(".msg strong")).toHaveText("New high alert, 1 s ago.");
+    await expect(panelTitle(page)).toHaveText("Unattended object");
+    expect(page.url()).toContain("open=A-009");
+  });
+
+  test("Reset session starts the notices again", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    await hide(page).click();
+    await expect(band(page)).toHaveCount(0);
+    await bar(page).getByRole("button", { name: /^Reset session/ }).click();
+    await page.getByRole("alertdialog", { name: "Reset this session?" }).getByRole("button", { name: "Reset session" }).click();
+    await expect(page.getByRole("alertdialog")).toHaveCount(0);
+    await bar(page).getByRole("button", { name: /^Replay speed/ }).click();
+    await bar(page).getByRole("button", { name: /^Replay speed/ }).click();   // 16 times: A-002 turns high at 13:51:40
+    await expect(band(page).locator(".msg strong")).toHaveText(/^New high alert, \d+ s ago\.$/, { timeout: 15_000 });
+    await bar(page).getByRole("button", { name: "Pause the replay" }).click();
   });
 });

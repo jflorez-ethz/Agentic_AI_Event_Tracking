@@ -53,7 +53,7 @@ export function Header({ run, count, runCount, view, clock, onShift, onName, ima
           <span className="fsub">Recorded run <span className="num">{run.id}</span></span>
         )}
         <span className="sc num clock" aria-label={`Replay time ${clock}`}>{clock}</span>
-        <button className="fbtn" aria-label={`On shift ${onShift ?? "Not set"}. Change the name`} onClick={onName}>
+        <button className="fbtn who" aria-label={`On shift ${onShift ?? "Not set"}. Change the name`} onClick={onName}>
           <span className="fsub">On shift</span>{" "}{onShift ?? "Not set"}
         </button>
         <button className={`fbtn${images ? " on" : ""}`} role="switch" aria-checked={images} onClick={onImages}>

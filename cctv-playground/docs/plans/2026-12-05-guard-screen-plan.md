@@ -420,3 +420,8 @@ Choices taken where the brief and the notes are silent, or where two sources dif
 38. **The reset dialog** puts the focus on Cancel first, the choice that changes nothing.
 39. **Returning to the front** reports the front once, so a card that appeared in the meantime gets its `displayed` line.
 40. **A report draft waits its turn.** It goes through the same queue as the other calls, so the log stays in order. While a draft is being written, later lines wait for it.
+41. **The shift log lists a pre-alert too.** A closed-zone alert has one row when it is shown as a pre-alert and one when the agent's result is in. The artboard was drawn before pre-alerts were shown at the camera's time.
+42. **Order inside one second of the log:** the later cause is on top. A joined camera alert sits above the alert it joined.
+43. **Hiding the new-alert notice** lasts until the next new high alert, and is forgotten after a reset. The tone plays for a new high alert even when the notice is hidden, never on load, never while looking back.
+44. **Opening a card from the log or from the notice** writes an `opened` line, as a click on a strip does.
+45. **A long name on shift** wraps in the header instead of pushing it past the window.

@@ -11,3 +11,10 @@
 .gs .backdrop .dialog{width:min(460px,100%);max-height:100%;overflow:auto}
 /* the tape answers a press or a drag, so the pointer says so */
 .gs .tape{cursor:pointer;touch-action:pan-y;user-select:none}
+/* the one line of an empty shift log spans the whole row */
+.gs .logt li.none{display:block;color:var(--sub)}
+/* a long name on shift wraps inside its button instead of pushing the header past the window */
+.gs .head1 .right{max-width:100%}
+.gs .fbtn.who{max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere;padding-top:4px;padding-bottom:4px}
+/* from 1340 px the window does not scroll: a long shift log scrolls inside the stage */
+.gs.fit .stage.col{overflow:auto}

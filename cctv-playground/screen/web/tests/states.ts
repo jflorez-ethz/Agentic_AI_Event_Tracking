@@ -78,6 +78,37 @@ async function imagesOff(page: Page): Promise<void> {
   await page.addInitScript(() => localStorage.setItem("gs.images", "off"));
 }
 
+/** The Sound switch off, as the browser would have remembered it. */
+async function soundOff(page: Page): Promise<void> {
+  await page.addInitScript(() => localStorage.setItem("gs.sound", "off"));
+}
+
+/** Move the front of the session on the server. */
+const moveFront = (hms: string) => (page: Page) =>
+  page.request.post("/api/session/front", { data: { run: "20261204-121359-r1", replay_time: `2018-03-11T${hms}` } }).then(() => undefined);
+
+/**
+ * A session in which the guard opened, acknowledged and closed A-009 (14:00:00, 14:00:10, 14:00:30), with the front at `front`.
+ * The three lines are written first, because a line behind the front is refused.
+ */
+export const guardLines = (front = "14:02:40", name = "Guard on duty") => async (page: Page) => {
+  await fresh(page, {
+    name,
+    events: [{ type: "opened", card: "A-009", at: "14:00:00" }, { type: "acknowledged", card: "A-009", at: "14:00:10" }],
+    closes: [{ card: "A-009", what: "real", reason: "Guard sent, handled on site", at: "14:00:30" }],
+  });
+  await moveFront(front)(page);
+};
+
+/** A session with A-009 opened at 13:59:45 and the front at 13:59:55: one new high alert, A-010. */
+const bandOneNewHigh = async (page: Page) => {
+  await fresh(page, { front: "13:59:45", events: [{ type: "opened", card: "A-009", at: "13:59:45" }] });
+  await moveFront("13:59:55")(page);
+};
+
+/** A name of 60 characters, to test the longest case of the "Who" column. */
+export const LONG_NAME = "Maximiliane Alexandra Bartholomew-Christopherson, night crew";
+
 /** Run these in order. */
 const then = (...steps: ((page: Page) => Promise<void>)[]) => async (page: Page) => { for (const step of steps) await step(page); };
 const started = (page: Page) => fresh(page);
@@ -191,6 +222,13 @@ export const states: ScreenState[] = [
       await page.getByRole("button", { name: /^Reset session/ }).click();
       await page.getByRole("alertdialog", { name: "Reset this session?" }).waitFor();
     }, layer: ".dialog" },
+  // the shift log and the new-alert band
+  { name: "shift-log", path: "/?t=14:02:40#/log", before: guardLines() },
+  { name: "shift-log-filter-empty", path: "/?t=14:02:40#/log", before: guardLines(),
+    setup: async (page) => { await page.getByRole("button", { name: "Rule changes" }).click(); await page.getByText("Nothing to show for this filter yet.").waitFor(); } },
+  { name: "band-new-high", path: "/?t=13:59:55#/inbox", before: bandOneNewHigh },
+  { name: "band-several-sound-off", path: "/?t=13:59:55#/inbox", before: then(started, soundOff) },
+  { name: "shift-log-long-content", path: "/?t=13:59:55#/log", before: async (page) => { await fresh(page, { name: LONG_NAME, front: "13:59:55" }); await longContent(page); } },
 ];
 
 /** The path of a state with `theme=<theme>` in its query (before the hash). */

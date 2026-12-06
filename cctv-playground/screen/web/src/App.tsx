@@ -5,13 +5,16 @@ import { Header, type View } from "./frame/Header";
 import { NamePrompt } from "./frame/NamePrompt";
 import { ReplayBar } from "./frame/ReplayBar";
 import { ResetDialog } from "./frame/ResetDialog";
+import { playTone } from "./frame/sound";
 import { Inbox } from "./inbox/Inbox";
+import { ShiftLog } from "./log/ShiftLog";
 import { useReplay } from "./replay/useReplay";
 import { useSession } from "./session/useSession";
 import { TYPING } from "./ui/typing";
 import { recall, remember } from "./settings";
 import { stateAt } from "./state/stateAt";
 import { clock } from "./state/time";
+import type { NewHigh } from "./state/types";
 
 type Theme = "light" | "dark";
 
@@ -24,6 +27,7 @@ function viewOfHash(hash: string): View {
 const STAGE_TITLE: Record<View, string> = { inbox: "Inbox", log: "Shift log", rules: "Site rules" };
 const FALLBACK_START_COMMAND = "python -m screen.server";
 const REPORT_EVERY_MS = 5000;
+const NO_ALERTS: NewHigh[] = [];
 
 export function App() {
   // The address is read once, at load.
@@ -59,6 +63,13 @@ export function App() {
   const lookingNow = useRef(looking);
   lookingNow.current = looking;
 
+  // The sound: one tone when the newest new high alert is later than the last one the tone was played for.
+  // What is on screen when the page loads is not new, so the tone starts from the alerts at the first front.
+  const toneFor = useRef<number | null>(null);
+  if (model && first.current && toneFor.current === null) {
+    toneFor.current = stateAt(model, events, first.current.t).newHigh.reduce((at, n) => Math.max(at, n.at), -1);
+  }
+
   const state = useMemo(
     () => (model ? stateAt(model, events, replay.now, open ?? undefined, replay.front) : null),
     [model, events, replay.now, replay.front, open],
@@ -67,6 +78,15 @@ export function App() {
     () => (model && replay.view !== null ? stateAt(model, events, replay.front, open ?? undefined, replay.front) : state),
     [model, events, replay.view, replay.front, open, state],
   );
+
+  const newHigh = atFront?.newHigh ?? NO_ALERTS;
+  const newest = newHigh.reduce((at, n) => Math.max(at, n.at), -1);
+  useEffect(() => {
+    if (toneFor.current === null) return;
+    if (newest <= toneFor.current) return;
+    toneFor.current = newest;                                       // looking back or Sound off: not played, and not played later
+    if (!looking && sound) playTone();
+  }, [newest, looking, sound]);
 
   // ---- the front goes to the server ----
   const shown = useMemo(() => new Set(events.filter((e) => e.type === "displayed").map((e) => e.card)), [events]);
@@ -156,6 +176,7 @@ export function App() {
     const refusal = await resetCard();
     if (refusal !== null) return refusal;
     restart();
+    toneFor.current = -1;                                           // a new session: its alerts are new again
     setOpen(null);
     const url = new URL(window.location.href);
     url.searchParams.delete("open");
@@ -190,11 +211,14 @@ export function App() {
         onRetry={session.reload} onHideError={session.clearError}
         look={replay.view !== null && replay.view < replay.front ? { view: replay.view, front: replay.front } : null}
         onReturn={replay.returnToFront}
+        newHigh={looking ? NO_ALERTS : newHigh} front={front} sound={sound} onOpen={openCard}
       />
       {model && state && atFront && (
         <>
           {view === "inbox" ? (
             <Inbox model={model} state={state} onOpen={openCard} onAcknowledge={acknowledge} closing={closing} jumpTo={jumpTo} images={images} />
+          ) : view === "log" ? (
+            <ShiftLog model={model} events={events} t={replay.now} onOpen={openCard} />
           ) : (
             <main className="stage"><h1 className="sr">{STAGE_TITLE[view]}</h1></main>
           )}
