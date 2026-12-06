@@ -46,8 +46,9 @@ def test_the_route_answers_missing_for_the_sample(client):
     assert answer.status_code == 404 and answer.json() == {"reason": "missing"}
 
 
-def test_the_reasons_are_the_three_words():
-    assert media.REASONS == ("hidden", "source_off", "missing")
+def test_the_reasons_are_the_four_words():
+    # addition 1, item 4: "unplayable" joined the three words of the build
+    assert media.REASONS == ("hidden", "source_off", "missing", "unplayable")
 
 
 # ---- a source that is switched off ----------------------------------------------------------------------
@@ -105,7 +106,9 @@ def make_root(tmp_path: Path, settings: Settings) -> tuple[Settings, Path]:
     root = tmp_path / "root"
     folder = root / "runs" / "x"
     shutil.copytree(settings.run(BASE).folder, folder)
-    config = replace(settings.run(BASE), folder=folder, live_folder=folder, from_sample=False)
+    # the live index is under the small root too (and not there), so no test reaches the real site_real/
+    config = replace(settings.run(BASE), folder=folder, live_folder=folder, from_sample=False,
+                     live_index=root / "site_real" / "index.json")
     return replace(settings, root=root, runs=(config, settings.run(NEVER_SEEN))), folder
 
 
@@ -221,7 +224,8 @@ def test_a_file_that_is_not_a_clip_or_a_picture_is_not_served(tmp_path, settings
 
 # ---- a stored path that must not be followed -------------------------------------------------------------
 
-def test_a_stored_path_with_dots_an_absolute_path_and_a_symlink_all_answer_missing(tmp_path, settings):
+def test_a_stored_path_with_dots_an_absolute_path_and_a_symlink_are_never_served(tmp_path, settings):
+    # addition 1, item 4: a file that is there but outside the project answers "unplayable"; one that is not there, "missing"
     own, folder = make_root(tmp_path, settings)
     outside = tmp_path / "outside"
     outside.mkdir()
@@ -233,22 +237,22 @@ def test_a_stored_path_with_dots_an_absolute_path_and_a_symlink_all_answer_missi
     app = TestClient(create_app(own))
 
     attempts = [
-        ("clip", "evidence/../../../../outside/stolen.mp4"),
-        ("clip", str(outside / "stolen.mp4")),
-        ("clip", "/outside/stolen.mp4"),
-        ("clip", "evidence/link.mp4"),
-        ("still", "../outside/stolen.jpg"),
-        ("still", str(outside / "stolen.jpg")),
-        ("still", "link.jpg"),
+        ("clip", "evidence/../../../../outside/stolen.mp4", "unplayable"),
+        ("clip", str(outside / "stolen.mp4"), "unplayable"),
+        ("clip", "/outside/stolen.mp4", "missing"),
+        ("clip", "evidence/link.mp4", "unplayable"),
+        ("still", "../outside/stolen.jpg", "unplayable"),
+        ("still", str(outside / "stolen.jpg"), "unplayable"),
+        ("still", "link.jpg", "unplayable"),
     ]
-    for kind, stored in attempts:
+    for kind, stored, reason in attempts:
         if kind == "clip":
             set_evidence(folder, "A-009", [stored])
         else:
             set_image(folder, "A-009", stored)
-        assert media.find(run_of(own), own, "A-009", kind) == "missing", (kind, stored)
+        assert media.find(run_of(own), own, "A-009", kind) == reason, (kind, stored)
         answer = app.get("/api/media/CAM-05", params={"card": "A-009", "kind": kind})
-        assert answer.status_code == 404 and answer.json() == {"reason": "missing"}, (kind, stored)
+        assert answer.status_code == 404 and answer.json() == {"reason": reason}, (kind, stored)
         assert b"outside" not in answer.content
 
 
