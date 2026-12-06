@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, type RefObject } from "react";
 import { clock } from "../state/time";
 import type { RunModel, ScreenState } from "../state/types";
 import { nextAlert } from "./closing";
@@ -14,6 +14,8 @@ interface Props {
   /** The queue stands beside the panel (else an open card takes the stage alone). */
   side: boolean;
   onAcknowledge: () => void;
+  /** The card the guard last acknowledged, until its panel has moved the focus on. */
+  acknowledged: RefObject<string | null>;
   closing: ClosingProps;
   jumpTo: (s: number) => void;
   images: boolean;
@@ -38,7 +40,7 @@ function NoneOpen({ model, state, jumpTo }: Pick<Props, "model" | "state" | "jum
   );
 }
 
-export function Inbox({ model, state, onOpen, onBack, side, onAcknowledge, closing, jumpTo, images }: Props) {
+export function Inbox({ model, state, onOpen, onBack, side, onAcknowledge, acknowledged, closing, jumpTo, images }: Props) {
   const panel = state.panel;
   // where the queue and the panel do not fit side by side, an open card takes the stage and the queue is not drawn
   const alone = !side && panel !== null;
@@ -59,7 +61,7 @@ export function Inbox({ model, state, onOpen, onBack, side, onAcknowledge, closi
       {panel ? (
         <Panel
           key={panel.card} panel={panel} closing={closing} run={model.run.id} images={images} nearbyMinutes={Math.round(model.nearby_window_s / 60)}
-          next={nextAlert(state)} onOpen={onOpen} onAcknowledge={onAcknowledge} inside={side}
+          next={nextAlert(state)} onOpen={onOpen} onAcknowledge={onAcknowledge} acknowledged={acknowledged} inside={side}
           onBack={alone ? () => { cameFrom.current = panel.card; onBack(); } : null}
         />
       ) : (

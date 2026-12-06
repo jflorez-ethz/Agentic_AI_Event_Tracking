@@ -13,7 +13,8 @@ import { Rules } from "./rules/Rules";
 import { useReplay } from "./replay/useReplay";
 import { useSession } from "./session/useSession";
 import { useSideBySide } from "./ui/layout";
-import { TYPING } from "./ui/typing";
+import { useSteadyStage } from "./ui/steady";
+import { isShortcut } from "./ui/typing";
 import { recall, remember } from "./settings";
 import { stateAt } from "./state/stateAt";
 import { clock } from "./state/time";
@@ -146,6 +147,9 @@ export function App() {
   // the queue beside the panel, or the page scrolling as a whole with an open card alone on the stage (ui/layout.ts)
   const screen = useRef<HTMLDivElement>(null);
   const side = useSideBySide(screen);
+  // a band that appears or goes above the stage does not move the open alert (ui/steady.ts): the space a band leaves is held here
+  const hold = useRef<HTMLDivElement>(null);
+  useSteadyStage(screen, hold, view === "inbox" ? state?.panel?.card ?? null : null);
 
   // "Back to the queue" of a card that took the stage: no card is open
   const closeView = useCallback(() => {
@@ -156,14 +160,18 @@ export function App() {
   }, []);
 
   const acknowledgeCard = state?.panel?.can.acknowledge ? state.panel.card : null;
-  const acknowledge = useCallback(() => { if (acknowledgeCard && !lookingNow.current) log("acknowledged", acknowledgeCard, frontNow.current); }, [acknowledgeCard, log]);
+  // the card the guard acknowledged (the button or the key A): once it is acknowledged the panel gives the focus to "Close with a reason"
+  const acknowledged = useRef<string | null>(null);
+  const acknowledge = useCallback(() => {
+    if (!acknowledgeCard || lookingNow.current) return;
+    acknowledged.current = acknowledgeCard;
+    log("acknowledged", acknowledgeCard, frontNow.current);
+  }, [acknowledgeCard, log]);
   const acknowledgeNow = useRef(acknowledge);
   acknowledgeNow.current = acknowledge;
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key.toLowerCase() !== "a" || e.ctrlKey || e.altKey || e.metaKey || e.repeat || e.defaultPrevented) return;
-      if (e.target instanceof Element && e.target.closest(TYPING)) return;
-      if (document.querySelector("[aria-modal='true']")) return;
+      if (e.key.toLowerCase() !== "a" || !isShortcut(e)) return;
       acknowledgeNow.current();
     };
     window.addEventListener("keydown", onKey);
@@ -263,10 +271,11 @@ export function App() {
         newHigh={looking ? NO_ALERTS : newHigh} front={front} sound={sound} onOpen={openCard}
         cameras={state?.cameraNotes ?? NO_CAMERAS} onShowCameras={() => setTheBar("open")}
       />
+      <div className="hold" aria-hidden="true" ref={hold} />
       {model && state && atFront && (
         <>
           {view === "inbox" ? (
-            <Inbox model={model} state={state} onOpen={openCard} onBack={closeView} side={side} onAcknowledge={acknowledge} closing={closing} jumpTo={jumpTo} images={images} />
+            <Inbox model={model} state={state} onOpen={openCard} onBack={closeView} side={side} onAcknowledge={acknowledge} acknowledged={acknowledged} closing={closing} jumpTo={jumpTo} images={images} />
           ) : view === "log" ? (
             <ShiftLog model={model} events={events} t={replay.now} onOpen={openCard} />
           ) : (

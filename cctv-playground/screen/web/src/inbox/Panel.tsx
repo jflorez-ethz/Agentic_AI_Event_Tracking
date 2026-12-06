@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import type { ReportDraft } from "../api";
 import type { PanelState, SessionEvent } from "../state/types";
 import { isShortcut } from "../ui/typing";
@@ -43,12 +43,14 @@ interface Props {
   /** The queue stands beside the panel: the panel scrolls inside and the close form's buttons sit in a bar under its body. */
   inside: boolean;
   onAcknowledge: () => void;
+  /** The card the guard last acknowledged (the button or the key A); this panel clears it once the card is acknowledged. */
+  acknowledged: RefObject<string | null>;
 }
 
 const CHANGES_FACTS = ["acknowledged", "closed", "reopened"];
 
 /** The alert panel: one card, every word of it from the state function. The panel of a card is made new for each card. */
-export function Panel({ panel, closing, run, images, nearbyMinutes, next, onOpen, onBack, inside, onAcknowledge }: Props) {
+export function Panel({ panel, closing, run, images, nearbyMinutes, next, onOpen, onBack, inside, onAcknowledge, acknowledged }: Props) {
   const card = panel.card;
   const [form, setForm] = useState<Form | null>(null);
   const [refusal, setRefusal] = useState<string | null>(null);
@@ -102,7 +104,7 @@ export function Panel({ panel, closing, run, images, nearbyMinutes, next, onOpen
   const allowed = form?.kind === "close" ? panel.can.close : form?.kind === "not_right" ? panel.can.notRight : true;
   useEffect(() => { if (!allowed) setForm(null); }, [allowed]);
 
-  // C closes or confirms, N says it is not right: only with no field or dialog focused, and only where the button is on
+  // C closes or confirms, N says it is not right: only with no field or dialog focused and no answer form open, and only where the button is on
   const live = useRef({ can: panel.can, form, answering });
   live.current = { can: panel.can, form, answering };
   useEffect(() => {
@@ -128,6 +130,13 @@ export function Panel({ panel, closing, run, images, nearbyMinutes, next, onOpen
     window.scrollTo(0, 0);
     if (heading.getBoundingClientRect().bottom > window.innerHeight) shell.current?.scrollIntoView({ block: "start" });
   }, []);
+
+  // after the guard's Acknowledge the focus goes to "Close with a reason", the next step, without scrolling: the panel stays still
+  useLayoutEffect(() => {
+    if (panel.can.acknowledge || acknowledged.current !== card) return;
+    acknowledged.current = null;
+    if (panel.mode !== "closed") shell.current?.querySelector<HTMLElement>('[data-answer="close"]')?.focus({ preventScroll: true });
+  }, [panel.can.acknowledge, panel.mode, acknowledged, card]);
 
   // after the guard's own close the panel shows its top: its own scroll when it scrolls inside, the window's when the page scrolls
   useLayoutEffect(() => {

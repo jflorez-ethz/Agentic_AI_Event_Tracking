@@ -24,7 +24,7 @@ export function NotRightForm({ answering }: { answering: Answering }) {
   };
 
   return (
-    <form className="form" style={{ marginTop: 10 }} aria-label="Not right" onSubmit={submit}>
+    <form data-keys-off="" className="form" style={{ marginTop: 10 }} aria-label="Not right" onSubmit={submit}>
       <div className="field">
         <label htmlFor="nr">Why is it not right?</label>
         <span className="hint" id="nr-hint">In your own words. It is kept in the shift log.</span>

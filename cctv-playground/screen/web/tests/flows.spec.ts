@@ -4327,3 +4327,202 @@ test.describe("the Shift log's right edge", () => {
     });
   }
 });
+
+// ---- the open alert does not jump ----------------------------------------------------------------------------
+// A strip added, moved or removed, or a band that appears or goes, does not move the open alert on screen; the focus follows
+// the guard's answer; and the keys A, C and N do nothing while an answer form is open.
+test.describe("the open alert does not jump", () => {
+  const SENT = "Guard sent, handled on site";
+  const NOTE = "A cleaner stood by the bag.";
+  const SIZES = ["1260x700", "1440x900"].map(parseSize);
+  const form = (page: Page) => page.getByRole("form", { name: "Close this alert" });
+  const notRightForm = (page: Page) => page.getByRole("form", { name: "Not right" });
+  const closeButton = (page: Page) => panel(page).getByRole("button", { name: "Close this alert", exact: true });
+  const closedLine = (page: Page) => panel(page).getByRole("status").filter({ hasText: /^Closed by/ });
+  const highBand = (page: Page) => page.locator(".band.high");
+  const replayButton = (page: Page, name: "Play the replay" | "Pause the replay") => page.locator("footer").getByRole("button", { name });
+  /** A click that leaves the focus where it is (a script's click, not a pointer's). */
+  const press = (locator: Locator) => locator.evaluate((el: HTMLElement) => el.click());
+  /** Where an element is on screen, and how the window, the panel and the queue are scrolled. */
+  const where = (locator: Locator) => locator.evaluate((el) => ({
+    top: el.getBoundingClientRect().top,
+    page: window.scrollY,
+    panel: document.querySelector("article.detail .dbody")?.scrollTop ?? null,
+    side: document.querySelector(".gs")?.classList.contains("side") ?? null,
+    bands: Array.from(document.querySelectorAll(".band")).map((b) => `${b.className} ${Math.round(b.getBoundingClientRect().height)}`),
+    header: document.querySelector("header")?.getBoundingClientRect().height ?? null,
+    hold: document.querySelector(".gs > .hold")?.getBoundingClientRect().height ?? null,
+  }));
+
+  test.beforeEach(async ({ page }) => {
+    await page.route("**/report-draft", (route) => route.abort());     // the net: no model is reached from a test
+  });
+
+  for (const size of SIZES) {
+    test.describe(size.name, () => {
+      test.use({ viewport: { width: size.width, height: size.height } });
+
+      test("a new alert that arrives while the guard types the note moves nothing and keeps the text and the focus", async ({ page }) => {
+        // A-009 acknowledged at 13:59:50: no band yet. A-010 becomes a new high alert at 13:59:53: the band appears and a strip is added.
+        await fresh(page, { front: "13:59:50", events: [{ type: "acknowledged", card: "A-009", at: "13:59:50" }] });
+        await page.goto("/?t=13:59:50&open=A-009#/inbox");
+        await ready(page);
+        await page.waitForSelector("section.board .strip");
+        await expect(highBand(page)).toHaveCount(0);
+        const strips = await page.locator("section.board .strip").count();
+        await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+        const note = form(page).getByLabel("Note");
+        await note.click();
+        await page.keyboard.type(NOTE);
+        const before = await where(note);
+        await press(replayButton(page, "Play the replay"));
+        await expect(highBand(page)).toBeVisible({ timeout: 8000 });
+        await press(replayButton(page, "Pause the replay"));
+        await expect(page.locator("section.board .strip")).toHaveCount(strips + 1);
+        await expect(highBand(page).locator(".msg")).toContainText("Person on the floor");
+        const after = await where(note);
+        expect(Math.abs(after.top - before.top), JSON.stringify({ before, after })).toBeLessThanOrEqual(1);
+        await expect(note).toHaveValue(NOTE);
+        await expect(note).toBeFocused();
+      });
+
+      test("Acknowledge keeps the panel's title in place and gives the focus to Close with a reason; Close gives it to the Closed by line", async ({ page }) => {
+        await fresh(page, { front: "13:59:55" });
+        await page.goto("/?t=13:59:55&open=A-009#/inbox");
+        await ready(page);
+        await page.waitForSelector("section.board .strip");
+        const title = panel(page).locator("h2.atitle");
+        const before = await where(title);
+        await panel(page).getByRole("button", { name: "Acknowledge" }).click();
+        await expect(page.locator('ol[aria-label="Acknowledged, not closed"] .cid')).toHaveText("A-009");
+        const after = await where(title);
+        expect(Math.abs(after.top - before.top), JSON.stringify({ before, after })).toBeLessThanOrEqual(1);
+        await expect(panel(page).getByRole("button", { name: "Close with a reason" })).toBeFocused();
+
+        await page.keyboard.press("Enter");
+        await form(page).getByLabel("Reason", { exact: true }).selectOption(SENT);
+        await closeButton(page).click();
+        await expect(closedLine(page)).toHaveText(`Closed by ${NAME} at 13:59:55: ${SENT}.`);
+        await expect(closedLine(page)).toBeFocused();
+      });
+
+      test("the key A gives the focus to Close with a reason too", async ({ page }) => {
+        await fresh(page, { front: "13:59:55" });
+        await page.goto("/?t=13:59:55&open=A-009#/inbox");
+        await ready(page);
+        await page.waitForSelector("section.board .strip");
+        const title = panel(page).locator("h2.atitle");
+        const before = await where(title);
+        await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+        await page.keyboard.press("a");
+        await expect(page.locator('ol[aria-label="Acknowledged, not closed"] .cid')).toHaveText("A-009");
+        await expect(panel(page).getByRole("button", { name: "Close with a reason" })).toBeFocused();
+        const after = await where(title);
+        expect(Math.abs(after.top - before.top), JSON.stringify({ before, after })).toBeLessThanOrEqual(1);
+      });
+
+      test("Hide this notice holds the space of the band while the card stays open; another card gives it back", async ({ page }) => {
+        await fresh(page, { front: "13:59:55" });
+        await page.goto("/?t=13:59:55&open=A-009#/inbox");
+        await ready(page);
+        await page.waitForSelector("section.board .strip");
+        const title = panel(page).locator("h2.atitle");
+        const queueHead = page.locator("section.board .bhead h2");
+        const before = { title: await where(title), queue: await where(queueHead) };
+        await highBand(page).getByRole("button", { name: "Hide this notice" }).click();
+        await expect(highBand(page)).toHaveCount(0);
+        const after = { title: await where(title), queue: await where(queueHead) };
+        expect(Math.abs(after.title.top - before.title.top), JSON.stringify({ before, after })).toBeLessThanOrEqual(1);
+        expect(Math.abs(after.queue.top - before.queue.top), "the queue stays too").toBeLessThanOrEqual(1);
+        expect(after.title.hold).toBeGreaterThan(40);
+        await strip(page, "A-008").locator("button.open").click();
+        await expect(title).toHaveText("Person on the floor");
+        expect((await where(title)).hold, "the held space is given back").toBe(0);
+      });
+
+      test("A, C and N do nothing while the close form or the Not right form is open, wherever the focus is", async ({ page }) => {
+        // A-009 not acknowledged: the close form can be opened before Acknowledge, so the key A would still act
+        await fresh(page, { front: "13:59:55" });
+        await page.goto("/?t=13:59:55&open=A-009#/inbox");
+        await ready(page);
+        await page.waitForSelector("section.board .strip");
+        await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+        const radio = form(page).getByRole("radio", { name: /A real incident/ });
+        await expect(radio).toBeFocused();
+        const nothingChanged = async () => {
+          await page.waitForTimeout(400);
+          expect(await lines(page, "acknowledged")).toEqual([]);
+          expect(await lines(page, "closed")).toEqual([]);
+          await expect(form(page)).toBeVisible();
+          await expect(radio).toBeChecked();
+          await expect(page.locator('ol[aria-label="Acknowledged, not closed"]')).toHaveCount(0);
+        };
+        for (const key of ["a", "c", "n"]) await page.keyboard.press(key);
+        await nothingChanged();
+        await expect(radio).toBeFocused();
+        // on a button of the form, and on nothing at all
+        await panel(page).getByRole("button", { name: "Cancel" }).focus();
+        for (const key of ["a", "c", "n"]) await page.keyboard.press(key);
+        await nothingChanged();
+        await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+        for (const key of ["a", "c", "n"]) await page.keyboard.press(key);
+        await nothingChanged();
+
+        // the Not right form of A-001, the focus on nothing: C would confirm and close
+        await page.goto("/?t=13:59:55&open=A-001#/inbox");
+        await ready(page);
+        await panel(page).getByRole("button", { name: "Not right, treat as an alert" }).click();
+        await expect(notRightForm(page)).toBeVisible();
+        await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+        for (const key of ["a", "c", "n"]) await page.keyboard.press(key);
+        await page.waitForTimeout(400);
+        expect(await lines(page, "closed")).toEqual([]);
+        expect(await lines(page, "reopened")).toEqual([]);
+        await expect(notRightForm(page)).toBeVisible();
+      });
+    });
+  }
+
+  // below 1100 px an open card takes the stage alone and the page scrolls as a whole: the window is scrolled instead
+  test.describe("1099x700, where the page scrolls as a whole", () => {
+    test.use({ viewport: { width: 1099, height: 700 } });
+
+    test("a new alert that arrives while the guard types the note moves nothing", async ({ page }) => {
+      await fresh(page, { front: "13:59:50", events: [{ type: "acknowledged", card: "A-009", at: "13:59:50" }] });
+      await page.goto("/?t=13:59:50&open=A-009#/inbox");
+      await ready(page);
+      await expect(panel(page).locator("h2.atitle")).toHaveText("Unattended object");
+      await expect(page.locator(".gs")).not.toHaveClass(/\bside\b/);
+      await expect(highBand(page)).toHaveCount(0);
+      await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+      const note = form(page).getByLabel("Note");
+      await note.click();
+      await page.keyboard.type(NOTE);
+      const before = await where(note);
+      expect(before.page, "the page is scrolled down to the note").toBeGreaterThan(0);
+      await press(replayButton(page, "Play the replay"));
+      await expect(highBand(page)).toBeVisible({ timeout: 8000 });
+      await press(replayButton(page, "Pause the replay"));
+      const after = await where(note);
+      expect(Math.abs(after.top - before.top), JSON.stringify({ before, after })).toBeLessThanOrEqual(1);
+      await expect(note).toHaveValue(NOTE);
+      await expect(note).toBeFocused();
+    });
+
+    test("Acknowledge keeps the panel's title in place and gives the focus to Close with a reason", async ({ page }) => {
+      await fresh(page, { front: "13:59:55" });
+      await page.goto("/?t=13:59:55&open=A-009#/inbox");
+      await ready(page);
+      await expect(highBand(page)).toBeVisible();
+      const title = panel(page).locator("h2.atitle");
+      await expect(title).toHaveText("Unattended object");
+      const before = await where(title);
+      await panel(page).getByRole("button", { name: "Acknowledge" }).click();
+      await expect(panel(page).locator(".pills .pill")).toHaveText(`Acknowledged by ${NAME} at 13:59:55`);
+      await expect(highBand(page)).toHaveCount(0);
+      const after = await where(title);
+      expect(Math.abs(after.top - before.top), JSON.stringify({ before, after })).toBeLessThanOrEqual(1);
+      await expect(panel(page).getByRole("button", { name: "Close with a reason" })).toBeFocused();
+    });
+  });
+});

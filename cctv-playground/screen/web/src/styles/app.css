@@ -108,3 +108,8 @@
    not, so above 1392 px the filters ended up to 500 px to the right of the table's edge. Both stop at 1360 px. Only the Shift log: the
    Site rules views have no such table and keep their full-width head. */
 .gs .stage.log .vhead{max-width:1360px}
+/* The space a band leaves while an alert is open (ui/steady.ts sets its height): the stage, and so the open alert, does not move up. */
+.gs>.hold{flex:none;height:0}
+/* With an alert open in the Inbox, ui/steady.ts alone keeps it in place: the browser's own scroll anchoring would scroll the window a
+   second time when a band appears where the page scrolls as a whole. */
+.gs.onbox:has(>main.haspanel){overflow-anchor:none}

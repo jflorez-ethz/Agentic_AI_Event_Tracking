@@ -49,7 +49,7 @@ export function CloseForm({ panel, answering, what }: Props) {
   );
 
   return (
-    <form id={answering.formId} className="form" style={{ marginTop: 10 }} aria-label="Close this alert" onSubmit={submit}>
+    <form id={answering.formId} data-keys-off="" className="form" style={{ marginTop: 10 }} aria-label="Close this alert" onSubmit={submit}>
       <fieldset>
         <legend>What was it?</legend>
         <label className="chk">
