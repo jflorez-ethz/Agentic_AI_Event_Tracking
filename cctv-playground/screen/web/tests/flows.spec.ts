@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page, type Route } from "@playwright/test";
+import { haveFfmpeg, serveRamp } from "./footage";
 import { checkScroll } from "./scroll";
 import { fresh } from "./session";
 import { LAPTOPS, parse as parseSize } from "./sizes";
@@ -293,6 +294,7 @@ test.describe("the alert panel", () => {
   });
 
   test("a file on this machine is drawn from the server, and a picture that fails falls back to the words", async ({ page }) => {
+    test.skip(!haveFfmpeg(), "ffmpeg makes the test clip");
     const PIXEL = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==", "base64");
     const asked: string[] = [];
     await page.route("**/api/session**", async (route) => {
@@ -308,6 +310,8 @@ test.describe("the alert panel", () => {
       asked.push(route.request().url());
       await route.fulfill({ status: 200, contentType: "image/png", body: PIXEL });
     });
+    // addition 1, item 1: the clip now loads before Play, so it must be a clip a browser can play
+    await serveRamp(page, 60, (url) => { if (url.includes("kind=clip")) asked.push(url); return url.includes("kind=clip"); });
     await go(page, "/?t=13:59:55&open=A-009#/inbox");
     const img = panel(page).locator(".figs img");
     await expect(img).toHaveAttribute("alt", "CAM-05 at 13:58:50, the place the camera flagged");
@@ -317,7 +321,7 @@ test.describe("the alert panel", () => {
     await expect(video).toHaveAttribute("aria-label", "CAM-05, 13:58:45 to 13:59:15");
     await expect(video).toHaveAttribute("src", /kind=clip$/);
     await expect(video).toHaveAttribute("controls", "");
-    await expect(video).toHaveAttribute("preload", "none");
+    await expect(video).toHaveAttribute("preload", "metadata");   // addition 1, item 1: a real picture before Play
     await expect(panel(page).locator(".figs .ph")).toHaveCount(0);
     expect(asked.every((url) => !url.includes("/Users/") && !url.includes("images=off"))).toBe(true);
 
@@ -329,6 +333,7 @@ test.describe("the alert panel", () => {
   });
 
   test("a real clip has a captions track made in the browser, and the accessibility check passes on it", async ({ page }) => {
+    test.skip(!haveFfmpeg(), "ffmpeg makes the test clip");
     const PIXEL = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==", "base64");
     await page.route("**/api/session**", async (route) => {
       if (route.request().method() !== "GET") return route.fallback();
@@ -340,6 +345,8 @@ test.describe("the alert panel", () => {
       await route.fulfill({ response, json: body });
     });
     await page.route("**/api/media/**", (route) => route.fulfill({ status: 200, contentType: "image/png", body: PIXEL }));
+    // addition 1, item 1: the clip now loads before Play, so it must be a clip a browser can play
+    await serveRamp(page, 60, (url) => url.includes("kind=clip"));
     await go(page, "/?t=13:59:55&open=A-009#/inbox");
     const video = panel(page).locator(".figs video");
     await expect(video).toHaveCount(1);

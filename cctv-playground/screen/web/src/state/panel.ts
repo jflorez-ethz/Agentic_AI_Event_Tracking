@@ -189,6 +189,12 @@ export function nearby(model: RunModel, byId: Map<string, CardAt>, c: CardAt, t:
 
 // ---- the panel ------------------------------------------------------------------------------------------
 
+/** How far into a clip a moment of the run is: null when the clip's start is not known or is after the moment. */
+export function momentIn(clip: { start?: number | null }, at: number): number | null {
+  if (clip.start === null || clip.start === undefined || at < clip.start) return null;
+  return at - clip.start;
+}
+
 function figures(model: RunModel, c: CardAt, t: number): PanelState["figures"] {
   const { card } = c, first = card.alerts[0], m = card.media;
   let stillLead = first.hint ? "The camera saw (object hint)." : "The camera saw.", said = first.saw ?? "";
@@ -208,7 +214,7 @@ function figures(model: RunModel, c: CardAt, t: number): PanelState["figures"] {
   }
   return {
     still: { label: `${card.camera} at ${clock(model, m.still.at)}, the place the camera flagged`, lead: stillLead, text: said, ok: m.still.ok, reason: m.still.reason },
-    clip: { label: clipLabel, lead: clipLead, text: clipText, ok: m.clip.ok, reason: m.clip.reason },
+    clip: { label: clipLabel, lead: clipLead, text: clipText, ok: m.clip.ok, reason: m.clip.reason, seek: momentIn(m.clip, m.still.at) },
     credit: m.credit,
   };
 }

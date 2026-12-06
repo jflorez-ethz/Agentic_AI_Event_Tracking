@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { PanelState } from "../state/types";
 import { placeholderWords, reasonOfFailure } from "../ui/placeholder";
 
-type Item = PanelState["figures"]["still"];
+type Item = PanelState["figures"]["still"] & { seek?: number | null };
 
 /** The footage has no sound. The captions rule wants a captions track, so the browser makes one: a single cue that says so. */
 const NO_SOUND = "WEBVTT\n\n00:00:00.000 --> 00:00:05.000\nThis recording has no sound.\n";
@@ -15,6 +15,12 @@ function Captions() {
     return () => URL.revokeObjectURL(url);
   }, []);
   return src === null ? null : <track kind="captions" srcLang="en" label="No sound" default src={src} />;
+}
+
+/** Move a paused clip to `seek` seconds when that is inside it; else it stays on its first picture. */
+export function toMoment(video: HTMLVideoElement, seek: number | null) {
+  if (seek === null || !(seek < video.duration) || video.currentTime !== 0) return;
+  video.currentTime = seek;
 }
 
 function Words({ text }: { text: string }) {
@@ -35,7 +41,13 @@ function Figure({ item, kind, src, images }: FigureProps) {
   else if (!item.ok) shown = <Words text={placeholderWords(item.reason)} />;
   else if (failed !== null) shown = <Words text={placeholderWords(failed)} />;
   else if (kind === "still") shown = <div className="shot"><img src={src} alt={item.label} onError={fail} /></div>;
-  else shown = <div className="shot"><video src={src} controls preload="none" aria-label={item.label} onError={fail}><Captions /></video></div>;
+  // the clip shows a real picture at once, the one of the alert's moment when that is inside the clip; it stays paused
+  else shown = (
+    <div className="shot">
+      <video src={src} controls preload="metadata" muted aria-label={item.label} onError={fail}
+        onLoadedMetadata={(e) => toMoment(e.currentTarget, item.seek ?? null)}><Captions /></video>
+    </div>
+  );
   return (
     <figure>
       {shown}

@@ -36,7 +36,12 @@ export interface Card {
   alerts: Alert[];
   attached: { at: number; kind?: string | null; sentence: string | null }[];
   updates: { at: number; sentence: string | null; report: boolean }[]; // report: the camera's answer, not only a new piece
-  media: { still: MediaItem & { at: number }; clip: MediaItem & { from: number; to: number | null }; credit: string | null };
+  media: {
+    still: MediaItem & { at: number };
+    /** start: the second of the run the clip's first picture shows; null when it is not known */
+    clip: MediaItem & { from: number; to: number | null; start?: number | null };
+    credit: string | null;
+  };
 }
 
 export interface Camera {
@@ -131,7 +136,8 @@ export interface PanelState {
   nearby: { lines: NearbyLine[]; last: string | null; none: string | null };
   figures: {
     still: { label: string; lead: string; text: string; ok: boolean; reason: string | null };
-    clip: { label: string; lead: string; text: string; ok: boolean; reason: string | null };
+    /** seek: how far into the clip the alert's moment is, in seconds; null when not known or before the clip */
+    clip: { label: string; lead: string; text: string; ok: boolean; reason: string | null; seek: number | null };
     credit: string | null;
   };
   rule: { id: string; name: string; words: string } | null;

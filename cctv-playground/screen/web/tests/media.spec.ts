@@ -4,7 +4,7 @@
  * under .test-data (never committed) or with bytes that are no picture at all.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { mediaFacts } from "./footage";
+import { haveFfmpeg, mediaFacts, serveRamp, timeOfGrey } from "./footage";
 import { fresh } from "./session";
 import { ready } from "./states";
 
@@ -38,5 +38,67 @@ test.describe("item 4: the placeholder says why", () => {
     await page.reload();
     await ready(page);
     await expect(panel(page).locator(".figs .ph")).toHaveText([MISSING, MISSING]);
+  });
+});
+
+/** The grey of the middle of what a video or a picture shows now, 0 to 255. */
+async function greyOf(page: Page, selector: string): Promise<number> {
+  return page.locator(selector).first().evaluate((el: HTMLVideoElement | HTMLImageElement) => {
+    const w = el instanceof HTMLVideoElement ? el.videoWidth : el.naturalWidth;
+    const h = el instanceof HTMLVideoElement ? el.videoHeight : el.naturalHeight;
+    const canvas = document.createElement("canvas");
+    canvas.width = w; canvas.height = h;
+    const g = canvas.getContext("2d")!;
+    g.drawImage(el, 0, 0);
+    return g.getImageData(Math.floor(w / 2), Math.floor(h / 2), 1, 1).data[0];
+  });
+}
+
+/** Waits until the video has a picture to show and is not moving to another. */
+async function settled(page: Page, selector: string) {
+  await expect.poll(() => page.locator(selector).first().evaluate((v: HTMLVideoElement) => v.readyState >= 2 && !v.seeking)).toBe(true);
+}
+
+test.describe("item 1: a clip shows a real picture before Play", () => {
+  test.skip(!haveFfmpeg(), "ffmpeg makes the test clip");
+  // A-009: the camera flagged at 13:58:50 (530 s into the run)
+  const FLAGGED = 530;
+
+  test("the picture of the alert's moment, paused", async ({ page }) => {
+    await mediaFacts(page, "A-009", { ok: false, reason: "missing" }, { ok: true, reason: null, start: FLAGGED - 20 });
+    await serveRamp(page, 60);
+    await go(page, "/?t=13:59:55&open=A-009#/inbox");
+    const video = "article.detail .figs video";
+    await expect(page.locator(video)).toHaveAttribute("preload", "metadata");
+    await settled(page, video);
+    const state = await page.locator(video).evaluate((v: HTMLVideoElement) => ({ t: v.currentTime, paused: v.paused, muted: v.muted }));
+    expect(state.t).toBeCloseTo(20, 1);
+    expect(state.paused).toBe(true);
+    expect(state.muted).toBe(true);
+    expect(timeOfGrey(await greyOf(page, video))).toBeGreaterThan(18.5);
+    expect(timeOfGrey(await greyOf(page, video))).toBeLessThan(21.5);
+    // nothing plays by itself
+    await page.waitForTimeout(600);
+    expect(await page.locator(video).evaluate((v: HTMLVideoElement) => v.paused && Math.abs(v.currentTime - 20) < 0.05)).toBe(true);
+  });
+
+  test("the first picture when the moment is not inside the clip", async ({ page }) => {
+    // the clip begins 5 s after the moment
+    await mediaFacts(page, "A-009", { ok: false, reason: "missing" }, { ok: true, reason: null, start: FLAGGED + 5 });
+    await serveRamp(page, 60);
+    await go(page, "/?t=13:59:55&open=A-009#/inbox");
+    const video = "article.detail .figs video";
+    await settled(page, video);
+    expect(await page.locator(video).evaluate((v: HTMLVideoElement) => v.currentTime)).toBe(0);
+    expect(timeOfGrey(await greyOf(page, video))).toBeLessThan(1.5);
+  });
+
+  test("the first picture when the moment is after the clip's end", async ({ page }) => {
+    await mediaFacts(page, "A-009", { ok: false, reason: "missing" }, { ok: true, reason: null, start: FLAGGED - 90 });
+    await serveRamp(page, 60);
+    await go(page, "/?t=13:59:55&open=A-009#/inbox");
+    const video = "article.detail .figs video";
+    await settled(page, video);
+    expect(await page.locator(video).evaluate((v: HTMLVideoElement) => v.currentTime)).toBe(0);
   });
 });

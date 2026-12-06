@@ -8,6 +8,8 @@ file's content, and no path leaves this module except as a Path for the route to
 from __future__ import annotations
 
 import json
+import re
+from datetime import datetime
 from pathlib import Path
 
 from .config import Settings
@@ -90,27 +92,39 @@ def _index_entry(index: Path, camera: str) -> dict | None:
     return next((c for c in cameras or [] if isinstance(c, dict) and c.get("id") == camera), None)
 
 
-def own_recording(settings: Settings, index: Path, camera: str) -> Found:
-    """The camera's own recording, as the `file` of its entry in the site index names it (relative to the index)."""
-    entry = _index_entry(index, camera)
-    if entry is None:
-        return "missing"
-    return _first([_look(settings, index.parent, entry.get("file"), CLIPS, OTHER_CLIPS)])
-
-
-def _own_clip(run: RunFiles, settings: Settings, camera: str) -> Found:
-    """The camera's own recording, under the live index. Its entry there, else its entry in the index in use
-    (the sample's index keeps the file names). No live index is the same as no file."""
+def _own_clip(run: RunFiles, settings: Settings, camera: str) -> tuple[Found, float | None]:
+    """The camera's own recording, under the live index, and where it starts on the run's clock. Its entry there,
+    else its entry in the index in use (the sample's index keeps the file names). No live index is no file."""
     live = run.config.live_index
     if not live.is_file():
-        return "missing"
+        return "missing", None
     entry = _index_entry(live, camera) or _index_entry(run.config.index, camera)
     if entry is None:
-        return "missing"
-    return _first([_look(settings, live.parent, entry.get("file"), CLIPS, OTHER_CLIPS)])
+        return "missing", None
+    found = _first([_look(settings, live.parent, entry.get("file"), CLIPS, OTHER_CLIPS)])
+    return found, _seconds(run, entry.get("start"))
 
 
-def _clip(run: RunFiles, settings: Settings, camera: str, alerts: list[dict]) -> Found:
+# the recorder names a clip CAM-05_20180311-135845_135915.mp4: the camera, the day and time it starts, the time it ends
+_NAMED = re.compile(r"_(\d{8}-\d{6})_\d{6}\.[A-Za-z0-9]+$")
+
+
+def _seconds(run: RunFiles, iso: object) -> float | None:
+    """Seconds since the run start of a site time, to the millisecond; None when it is not a time."""
+    try:
+        return round(run.at(str(iso)), 3) if iso else None
+    except ValueError:
+        return None
+
+
+def _named_start(run: RunFiles, path: Path) -> float | None:
+    match = _NAMED.search(path.name)
+    if not match:
+        return None
+    return _seconds(run, datetime.strptime(match[1], "%Y%m%d-%H%M%S").isoformat())
+
+
+def _clip(run: RunFiles, settings: Settings, camera: str, alerts: list[dict]) -> tuple[Found, float | None]:
     folder = run.config.live_folder
     agent_rows = {u.get("alert_id"): u for u in run.updates if u.get("kind") == "agent"}
     choices: list[Found | None] = []
@@ -118,9 +132,24 @@ def _clip(run: RunFiles, settings: Settings, camera: str, alerts: list[dict]) ->
         for holder in (alert, agent_rows.get(alert["id"]) or {}):
             for stored in holder.get("evidence") or []:
                 choices.append(_look(settings, folder, stored, CLIPS, OTHER_CLIPS))
-    if not any(isinstance(c, Path) for c in choices):
-        choices.append(_own_clip(run, settings, camera))
-    return _first(choices)
+    found = _first(choices)
+    if isinstance(found, Path):
+        return found, _named_start(run, found)
+    own, start = _own_clip(run, settings, camera)
+    if isinstance(own, Path):
+        return own, start
+    return ("unplayable" if "unplayable" in (found, own) else "missing"), None
+
+
+def clip_and_start(run: RunFiles, settings: Settings, card_id: str) -> tuple[Found, float | None]:
+    """The card's clip, or why there is none, and the second of the run its first picture shows (None: not known)."""
+    row, alerts = _alerts_of(run, card_id)
+    reason = _source_reason(settings, row["camera"])
+    if reason:
+        return reason, None
+    if run.config.from_sample:
+        return "missing", None
+    return _clip(run, settings, row["camera"], alerts)
 
 
 def find(run: RunFiles, settings: Settings, card_id: str, kind: str) -> Found:
@@ -128,13 +157,15 @@ def find(run: RunFiles, settings: Settings, card_id: str, kind: str) -> Found:
     row, alerts = _alerts_of(run, card_id)
     if kind not in KINDS:
         raise ValueError(kind)
+    if kind == "clip":
+        return clip_and_start(run, settings, card_id)[0]
     reason = _source_reason(settings, row["camera"])
     if reason:
         return reason
     # A run read from the sample stands in for a run that is not on this machine: it has no footage.
     if run.config.from_sample:
         return "missing"
-    return _still(settings, alerts) if kind == "still" else _clip(run, settings, row["camera"], alerts)
+    return _still(settings, alerts)
 
 
 def info(run: RunFiles, settings: Settings, card_id: str) -> dict:
