@@ -403,3 +403,9 @@ Choices taken where the brief and the notes are silent, or where two sources dif
 21. **A camera that no source lists is still shown,** with no credit line and no images. Leaving a camera out of the settings file must never make its alerts disappear.
 22. **Acknowledge stays until a close.** An acknowledged card stays in the second bay when a follow-up joins it. An acknowledge from before a close, or from before "Not right", does not carry over.
 23. **Test-first in step 2.** The run model and the state function were drafted before their tests were run. Each test was then checked by breaking the line it covers (31 breaks, all caught after three tests were added).
+24. **A run read from the sample has no footage.** It answers `missing` for every image, even when the files are on the machine. The sample stands in for a run that is not there, and the tests must give the same result on every machine. The live run folder shows its images.
+25. **Only pictures and clips are served.** The media route serves a `.jpg`, `.jpeg`, `.png` or `.mp4` file whose resolved path is inside `cctv-playground/`, and nothing else.
+26. **A real clip and the captions rule.** A `<video>` fails the captions rule of the accessibility check. The footage has no sound. Step 13 settles how the clip is marked up.
+27. **Reset and the name.** A reset keeps the name on shift. A reset that sends `"name": null` leaves the session not started; the browser tests use it to reach the name prompt.
+28. **Every POST names its run.** A request body without `run` is refused with a plain sentence. `GET` calls use the default run when none is named.
+29. **With `t=` in the address and no session yet,** the replay starts from that time once the shift is started.

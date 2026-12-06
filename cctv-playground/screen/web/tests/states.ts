@@ -1,12 +1,15 @@
 import type { Page } from "@playwright/test";
+import { fresh } from "./session";
 
 export interface ScreenState {
   name: string;
   path: string;
-  /** Runs before the page loads (to answer a request itself). */
+  /** Runs before the page loads: a fresh session, and (to answer a request itself) a route. */
   before?: (page: Page) => Promise<void>;
   /** Runs after the page has drawn. */
   setup?: (page: Page) => Promise<void>;
+  /** A selector. When set, the overlap check looks only at what is inside it (a dialog is its own layer). */
+  layer?: string;
 }
 
 /** The sessions of both sample runs, to find the longest title and sentence. */
@@ -42,6 +45,7 @@ export async function longContent(page: Page): Promise<void> {
   const title = longest(models.flatMap((m) => m.cards.flatMap((c: any) => c.alerts.map((a: any) => a.title))));
   const sentence = longest(models.flatMap((m) => sentencesOf(m)));
   await page.route("**/api/session**", async (route) => {
+    if (route.request().method() !== "GET") return route.fallback(); // only the answer that holds the model
     const response = await route.fetch();
     const body = await response.json();
     const cards: any[] = body.model.cards;
@@ -74,21 +78,57 @@ async function imagesOff(page: Page): Promise<void> {
   await page.addInitScript(() => localStorage.setItem("gs.images", "off"));
 }
 
+/** Run these in order. */
+const then = (...steps: ((page: Page) => Promise<void>)[]) => async (page: Page) => { for (const step of steps) await step(page); };
+const started = (page: Page) => fresh(page);
+const withRun = (run: string) => (page: Page) => fresh(page, { run });
+
+/** The Acknowledge button of the open alert. */
+const acknowledge = (page: Page) => page.getByRole("button", { name: "Acknowledge" }).click();
+const headerName = (page: Page) => page.locator("header").getByRole("button", { name: /^On shift/ });
+
+/** A card acknowledged at 13:59:50, with the front at 13:59:55. The server refuses an event behind the front, so the front moves last. */
+async function acknowledgedA009(page: Page): Promise<void> {
+  await fresh(page, { front: "13:59:50", events: [{ type: "acknowledged", card: "A-009", at: "13:59:50" }] });
+  await page.request.post("/api/session/front", { data: { run: "20261204-121359-r1", replay_time: "2018-03-11T13:59:55" } });
+}
+
 // Every screen and state that the browser tests walk through. Later steps add to this list.
+// Each starts with a fresh session, so no state depends on another.
 export const states: ScreenState[] = [
-  { name: "shell", path: "/#/inbox" },
-  { name: "inbox-1359", path: "/?t=13:59:55#/inbox" },
-  { name: "inbox-quiet", path: "/?t=13:50:05#/inbox" },
-  { name: "inbox-long-content", path: "/?t=13:59:55#/inbox", before: longContent },
+  { name: "shell", path: "/#/inbox", before: started },
+  { name: "inbox-1359", path: "/?t=13:59:55#/inbox", before: started },
+  { name: "inbox-quiet", path: "/?t=13:50:05#/inbox", before: started },
+  { name: "inbox-long-content", path: "/?t=13:59:55#/inbox", before: then(started, longContent) },
   // the alert panel: the four kinds, a hidden image, a run without site records, the longest words
-  { name: "alert-object", path: "/?t=13:59:55&open=A-009#/inbox" },
-  { name: "alert-fall", path: "/?t=14:00:20&open=A-010#/inbox" },
-  { name: "alert-followups", path: "/?t=13:59:55&open=A-002#/inbox" },
-  { name: "alert-explained-rule", path: "/?t=13:59:55&open=A-001#/inbox" },
-  { name: "alert-being-checked", path: "/?t=13:51:30&open=A-002#/inbox" },
-  { name: "alert-images-off", path: "/?t=13:59:55&open=A-009#/inbox", before: imagesOff },
-  { name: "alert-never-seen", path: "/?run=20261204-141838&t=12:03:30&open=A-015#/inbox" },
-  { name: "alert-long-content", path: "/?t=13:59:55&open=A-001#/inbox", before: longContent },
+  { name: "alert-object", path: "/?t=13:59:55&open=A-009#/inbox", before: started },
+  { name: "alert-fall", path: "/?t=14:00:20&open=A-010#/inbox", before: started },
+  { name: "alert-followups", path: "/?t=13:59:55&open=A-002#/inbox", before: started },
+  { name: "alert-explained-rule", path: "/?t=13:59:55&open=A-001#/inbox", before: started },
+  { name: "alert-being-checked", path: "/?t=13:51:30&open=A-002#/inbox", before: started },
+  { name: "alert-images-off", path: "/?t=13:59:55&open=A-009#/inbox", before: then(started, imagesOff) },
+  { name: "alert-never-seen", path: "/?run=20261204-141838&t=12:03:30&open=A-015#/inbox", before: withRun("20261204-141838") },
+  { name: "alert-long-content", path: "/?t=13:59:55&open=A-001#/inbox", before: then(started, longContent) },
+  // the session: who is on shift, an acknowledged alert, the two notices, a strip waiting for the agent
+  { name: "name-prompt", path: "/#/inbox", before: (page) => fresh(page, { name: null }), layer: ".dialog" },
+  { name: "name-change", path: "/?t=13:59:55#/inbox", before: started, setup: async (page) => {
+      await headerName(page).click();
+      await page.getByRole("dialog", { name: "Who is on shift?" }).waitFor();
+    }, layer: ".dialog" },
+  { name: "alert-acknowledged", path: "/?open=A-009#/inbox", before: acknowledgedA009 },
+  { name: "notice-refused", path: "/?t=13:59:55&open=A-009#/inbox",
+    before: async (page) => {
+      await fresh(page);
+      await page.route("**/api/events", (route) => route.fulfill({ status: 409, json: { error: "This is before the front (13:59:55). Nothing was logged." } }));
+    },
+    setup: async (page) => { await acknowledge(page); await page.locator(".band.off").waitFor(); } },
+  { name: "notice-server-down", path: "/?t=13:59:55&open=A-009#/inbox", before: started,
+    setup: async (page) => {
+      await page.route("**/api/**", (route) => route.abort());
+      await acknowledge(page);
+      await page.locator(".band.off").waitFor();
+    } },
+  { name: "strip-agent-adding-context", path: "/#/inbox", before: (page) => fresh(page, { front: "13:59:54" }) },
 ];
 
 /** The path of a state with `theme=<theme>` in its query (before the hash). */
@@ -104,9 +144,11 @@ export async function ready(page: Page): Promise<void> {
   await page.evaluate(() => document.fonts.ready);
 }
 
-/** Go to a state: its `before`, the page, then its `setup`. An answer set by an earlier state is dropped first. */
+/** Go to a state: its `before`, the page, then its `setup`. A route set by an earlier state is dropped first. */
 export async function visit(page: Page, state: ScreenState, theme: string): Promise<void> {
-  await page.unroute("**/api/session**");
+  await page.unrouteAll({ behavior: "ignoreErrors" });
+  // leave the last page first: the same address with the same hash would only be a jump inside it, not a new load
+  await page.goto("about:blank");
   if (state.before) await state.before(page);
   await page.goto(withTheme(state.path, theme));
   await ready(page);

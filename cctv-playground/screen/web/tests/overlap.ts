@@ -16,22 +16,23 @@ export interface OverlapResult {
  * Text kept for screen readers only (class "sr", or the 1px clip pattern) is skipped.
  * One addition: ellipsisOutsideFact, the shortened text that is not inside .fact.two.
  */
-export async function checkOverlap(page: Page): Promise<OverlapResult> {
-  return page.evaluate(() => {
+export async function checkOverlap(page: Page, layer?: string): Promise<OverlapResult> {
+  return page.evaluate((layer) => {
     const srOnly = (el: any) => { for (let e = el, i = 0; e && i < 3; e = e.parentElement, i++) { const cs = getComputedStyle(e);
         if (cs.position === 'absolute' && cs.clip !== 'auto' && e.getBoundingClientRect().width <= 1.5) return true; } return false; };
     const vis = (el: any) => { if (!el || !el.isConnected) return false; if (el.closest('.sr') || srOnly(el)) return false;
       const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none') return false;
       return el.checkVisibility ? el.checkVisibility({checkOpacity: true, checkVisibilityCSS: true}) : true; };
+    const inLayer = (el: any) => !layer || !!el.closest(layer);   // a layer (a dialog) is checked alone
     const boxes: any[] = [];
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let n: any; while ((n = walker.nextNode())) {
-      if (!n.nodeValue.trim()) continue; const el = n.parentElement; if (!vis(el)) continue;
+      if (!n.nodeValue.trim()) continue; const el = n.parentElement; if (!vis(el) || !inLayer(el)) continue;
       const r = document.createRange(); r.selectNodeContents(n);
       for (const q of r.getClientRects()) if (q.width > 1 && q.height > 1)
         boxes.push({kind: 'text', el, t: n.nodeValue.trim().slice(0, 28), x: q.left, y: q.top, r: q.right, b: q.bottom});
     }
-    for (const s of document.querySelectorAll('svg')) { if (!vis(s)) continue; const q = s.getBoundingClientRect();
+    for (const s of document.querySelectorAll('svg')) { if (!vis(s) || !inLayer(s)) continue; const q = s.getBoundingClientRect();
       if (q.width > 1 && q.height > 1) boxes.push({kind: 'icon', el: s, t: '<icon>', x: q.left, y: q.top, r: q.right, b: q.bottom}); }
     const sy = window.scrollY;
     // what is really visible of each box: cut it by every clipping ancestor; a scroll box hides without it being a fault
@@ -62,10 +63,10 @@ export async function checkOverlap(page: Page): Promise<OverlapResult> {
       const w = Math.min(a.r, c.r) - Math.max(a.x, c.x), h = Math.min(a.b, c.b) - Math.max(a.y, c.y);
       if (w > 1.5 && h > 1.5) { const k = a.t + '|' + c.t; if (!seen.has(k)) { seen.add(k); overlaps.push(`"${a.t}" over "${c.t}" at y=${Math.round(a.y + sy)}`); } }
     }
-    const shortened = [...document.querySelectorAll('*')].filter((e: any) => vis(e) && getComputedStyle(e).textOverflow === 'ellipsis' && e.scrollWidth > e.clientWidth + 1);
+    const shortened = [...document.querySelectorAll('*')].filter((e: any) => vis(e) && inLayer(e) && getComputedStyle(e).textOverflow === 'ellipsis' && e.scrollWidth > e.clientWidth + 1);
     const ell = shortened.map((e: any) => e.textContent.trim().slice(0, 40));
     const ellOutside = shortened.filter((e: any) => !e.closest('.fact.two')).map((e: any) => e.textContent.trim().slice(0, 40));
     return {overlaps, clipped: [...new Set(clipped)], off: [...new Set(off)], ellipsis: ell, ellipsisOutsideFact: ellOutside,
             pageScrollX: document.documentElement.scrollWidth > window.innerWidth + 1};
-  });
+  }, layer);
 }

@@ -16,10 +16,11 @@ interface Props {
   images: boolean;
   nearbyMinutes: number;
   onOpen: (card: string) => void;
+  onAcknowledge: () => void;
 }
 
 /** The alert panel: one card, every word of it from the state function. */
-export function Panel({ panel, run, images, nearbyMinutes, onOpen }: Props) {
+export function Panel({ panel, run, images, nearbyMinutes, onOpen, onAcknowledge }: Props) {
   return (
     <article className="detail" aria-labelledby="t1">
       <div className="dhead">
@@ -40,7 +41,7 @@ export function Panel({ panel, run, images, nearbyMinutes, onOpen }: Props) {
       </div>
       <div className="two">
         <div className="left">
-          <YourPart panel={panel} />
+          <YourPart panel={panel} onAcknowledge={onAcknowledge} />
           <Checked panel={panel} />
           <Nearby nearby={panel.nearby} minutes={nearbyMinutes} onOpen={onOpen} />
         </div>

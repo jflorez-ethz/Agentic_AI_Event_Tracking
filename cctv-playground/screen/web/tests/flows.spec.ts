@@ -1,9 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
+import { fresh } from "./session";
 import { ready, states, visit } from "./states";
 
 const FIRST_BAY = 'section.board ol.list:not([aria-label="Acknowledged, not closed"])';
 
+/** A fresh session of the run in the address, then the page. */
 async function go(page: Page, path: string) {
+  await fresh(page, { run: new URL(path, "http://x").searchParams.get("run") ?? undefined });
   await page.goto(path);
   await ready(page);
   await page.waitForSelector("section.board");
@@ -274,6 +277,7 @@ test.describe("the alert panel", () => {
 
   test("a footage source that is off says so", async ({ page }) => {
     await page.route("**/api/session**", async (route) => {
+      if (route.request().method() !== "GET") return route.fallback(); // only the answer that holds the model
       const response = await route.fetch();
       const body = await response.json();
       const card = body.model.cards.find((c: any) => c.id === "A-009");
@@ -289,6 +293,7 @@ test.describe("the alert panel", () => {
     const PIXEL = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==", "base64");
     const asked: string[] = [];
     await page.route("**/api/session**", async (route) => {
+      if (route.request().method() !== "GET") return route.fallback(); // only the answer that holds the model
       const response = await route.fetch();
       const body = await response.json();
       const card = body.model.cards.find((c: any) => c.id === "A-009");
@@ -338,5 +343,277 @@ test.describe("the alert panel", () => {
     await expect(panel(page).locator("h2.atitle")).toContainText(", ");
     const figure = await panel(page).locator(".figs figcaption").first().innerText();
     expect(figure.length).toBeGreaterThan(200);
+  });
+});
+
+// ---- the session ----------------------------------------------------------------------------------------
+
+const NAME = "Guard on duty";
+const START_COMMAND = "python -m screen.server";
+const headerName = (page: Page) => page.locator("header").getByRole("button", { name: /^On shift/ });
+const nameDialog = (page: Page) => page.getByRole("dialog", { name: "Who is on shift?" });
+const acknowledge = (page: Page) => panel(page).getByRole("button", { name: "Acknowledge" });
+const notice = (page: Page) => page.locator(".band.off");
+
+async function session(page: Page, run?: string) {
+  return (await page.request.get(run ? `/api/session?run=${run}` : "/api/session")).json();
+}
+const lines = async (page: Page, type: string) => (await session(page)).events.filter((e: any) => e.type === type);
+const insideDialog = (page: Page) => page.evaluate(() => !!document.activeElement?.closest(".dialog"));
+
+/** Press Tab until the focused control has this name. */
+async function tabTo(page: Page, wanted: (name: string) => boolean) {
+  for (let i = 0; i < 150; i++) {
+    await page.keyboard.press("Tab");
+    const name = await page.evaluate(() => {
+      const el = document.activeElement as HTMLElement | null;
+      return (el?.getAttribute("aria-label") || el?.textContent || "").trim();
+    });
+    if (wanted(name)) return;
+  }
+  throw new Error("The focus never reached the control.");
+}
+
+test.describe("the session", () => {
+  test("a session that has not started asks who is on shift, and Start the shift starts the clock", async ({ page }) => {
+    await fresh(page, { name: null });
+    await page.goto("/#/inbox");
+    await ready(page);
+    const dialog = nameDialog(page);
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAttribute("aria-modal", "true");
+    await expect(dialog.locator("p")).toHaveText("Your name is written with every acknowledge, every close and every rule change.");
+    const field = dialog.getByLabel("Name");
+    await expect(field).toBeFocused();
+    for (let i = 0; i < 5; i++) { await page.keyboard.press("Tab"); expect(await insideDialog(page)).toBe(true); }
+    for (let i = 0; i < 5; i++) { await page.keyboard.press("Shift+Tab"); expect(await insideDialog(page)).toBe(true); }
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeVisible();                  // it cannot be dismissed
+    const start = dialog.getByRole("button", { name: "Start the shift" });
+    await expect(start).toBeDisabled();
+    await expect(start).toHaveAttribute("aria-disabled", "true");
+    await field.focus();
+    await page.keyboard.press("Enter");                  // an empty name starts nothing
+    await expect(dialog).toBeVisible();
+    await field.fill("Guard on duty");
+    await expect(start).toBeEnabled();
+    await page.keyboard.press("Enter");
+    await expect(dialog).toHaveCount(0);
+    await expect(headerName(page)).toHaveText(`On shift ${NAME}`);
+    await expect(headerName(page)).toHaveAttribute("aria-label", /^On shift Guard on duty/);
+    await expect(clock(page)).not.toHaveText("13:50:00");
+    expect((await session(page)).on_shift).toBe(NAME);
+  });
+
+  test("a refused name shows the server's sentence under the field", async ({ page }) => {
+    await fresh(page, { name: null });
+    await page.route("**/api/session/start", (route) => route.fulfill({ status: 400, json: { error: "Give a name of 1 to 80 characters to start the shift." } }));
+    await page.goto("/#/inbox");
+    await ready(page);
+    await nameDialog(page).getByLabel("Name").fill("x");
+    await page.keyboard.press("Enter");
+    await expect(nameDialog(page).getByRole("alert")).toHaveText("Give a name of 1 to 80 characters to start the shift.");
+    await expect(nameDialog(page)).toBeVisible();
+    await expect(notice(page)).toHaveCount(0);
+  });
+
+  test("after a reload the prompt does not come back and the clock shows the front the server kept", async ({ page }) => {
+    await fresh(page, { name: null });
+    await page.goto("/#/inbox");
+    await ready(page);
+    await nameDialog(page).getByLabel("Name").fill(NAME);
+    await page.keyboard.press("Enter");
+    await expect(clock(page)).not.toHaveText("13:50:00");
+    await page.locator("footer").getByRole("button", { name: "Pause the replay" }).click();
+    const stopped = await clock(page).innerText();
+    await expect.poll(async () => (await session(page)).front.slice(11)).toBe(stopped);
+    await page.reload();
+    await ready(page);
+    await expect(nameDialog(page)).toHaveCount(0);
+    await expect(clock(page)).toHaveText(stopped);
+    await expect(headerName(page)).toContainText(NAME);
+    await expect(page.locator("footer").getByRole("button", { name: "Play the replay" })).toBeVisible();
+  });
+
+  test("Acknowledge moves A-009 to the second bay, as the artboard draws it", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55&open=A-009#/inbox");
+    await ready(page);
+    await expect(page.locator(".bhead h2")).toHaveText("Not acknowledged 7");
+    await acknowledge(page).click();
+    await expect(page.locator("section.board h2", { hasText: "Acknowledged, not closed" })).toHaveText("Acknowledged, not closed 1");
+    await expect(page.locator(".bhead h2")).toHaveText("Not acknowledged 6");
+    await expect(page.locator(".bhead > span")).toHaveText("5 high, 1 explained by records");
+    const a9 = strip(page, "A-009");
+    await expect(page.locator('ol[aria-label="Acknowledged, not closed"] .cid')).toHaveText("A-009");
+    await expect(a9.locator(".w strong")).toHaveText("Acknowledged");
+    await expect(a9.locator(".w .fact")).toHaveText("13:59:55, Guard on duty");
+    await expect(panel(page).locator(".pills .pill")).toHaveText("Acknowledged by Guard on duty at 13:59:55");
+    await expect(panel(page).locator(".pills .small")).toHaveText("Not closed");
+    await expect(panel(page).locator("ol.steps li").nth(1)).toContainText("Acknowledged by Guard on duty at 13:59:55");
+    await expect(panel(page).locator("ol.steps li").nth(1).locator(".n.done")).toHaveCount(1);
+    const written = await lines(page, "acknowledged");
+    expect(written.map((e: any) => [e.card, e.by, e.replay_time])).toEqual([["A-009", NAME, "2018-03-11T13:59:55"]]);
+    await expect(nameDialog(page)).toHaveCount(0);
+  });
+
+  test("the key A acknowledges the open card, and does nothing while a field has the focus", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55&open=A-009#/inbox");
+    await ready(page);
+    await headerName(page).click();
+    const field = nameDialog(page).getByLabel("Name");
+    await expect(field).toBeFocused();
+    await field.fill("");
+    await page.keyboard.press("a");
+    await expect(field).toHaveValue("a");
+    await page.keyboard.press("Escape");
+    await expect(nameDialog(page)).toHaveCount(0);
+    await page.waitForTimeout(400);
+    expect(await lines(page, "acknowledged")).toEqual([]);
+    await expect(page.locator(".bhead h2")).toHaveText("Not acknowledged 7");
+    await page.keyboard.press("Control+a");               // a held key is not the shortcut
+    await page.waitForTimeout(300);
+    expect(await lines(page, "acknowledged")).toEqual([]);
+    await page.keyboard.press("a");
+    await expect.poll(async () => (await lines(page, "acknowledged")).map((e: any) => e.card)).toEqual(["A-009"]);
+    await expect(page.locator(".bhead h2")).toHaveText("Not acknowledged 6");
+  });
+
+  test("opening a card writes one opened line, and opening it again writes a second", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    await page.waitForTimeout(300);
+    expect(await lines(page, "opened")).toEqual([]);
+    await strip(page, "A-009").locator("button.open").click();
+    await expect.poll(async () => (await lines(page, "opened")).length).toBe(1);
+    await strip(page, "A-009").locator("button.open").click();
+    await expect.poll(async () => (await lines(page, "opened")).length).toBe(2);
+    // the link "Open A-008" of the Nearby list opens a card too
+    await strip(page, "A-010").locator("button.open").click();
+    await panel(page).getByRole("link", { name: "Open A-008" }).click();
+    await expect.poll(async () => (await lines(page, "opened")).map((e: any) => e.card)).toEqual(["A-009", "A-009", "A-010", "A-008"]);
+    const written = await lines(page, "opened");
+    expect(written.map((e: any) => [e.by, e.replay_time])).toEqual(Array(4).fill([NAME, "2018-03-11T13:59:55"]));
+  });
+
+  test("a page that is not started logs nothing when a card is opened", async ({ page }) => {
+    await fresh(page, { name: null });
+    await page.goto("/?t=13:59:55&open=A-009#/inbox");
+    await ready(page);
+    const asked: string[] = [];
+    page.on("request", (r) => { if (r.method() === "POST") asked.push(r.url()); });
+    await page.waitForTimeout(600);
+    expect(asked).toEqual([]);
+    expect((await session(page)).events).toEqual([]);
+  });
+
+  test("displayed lines: seven at the front 13:59:55, an eighth after Next alert", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    const displayed = async () => (await lines(page, "displayed")) as any[];
+    expect(await displayed()).toHaveLength(7);
+    await page.goto("/#/inbox");
+    await ready(page);
+    await expect(clock(page)).toHaveText("13:59:55");
+    await page.locator("footer").getByRole("button", { name: "Go to the next alert" }).click();
+    await expect.poll(async () => (await displayed()).length).toBe(8);
+    expect((await displayed()).at(-1).replay_time).toBe("2018-03-11T14:02:33");
+  });
+
+  test("the front is reported as the replay plays, and not twice for the same time", async ({ page }) => {
+    await fresh(page);
+    await page.goto("/?t=13:51:00#/inbox");
+    await ready(page);
+    await expect.poll(async () => (await lines(page, "displayed")).map((e: any) => e.card)).toEqual(["A-001"]);
+    await expect.poll(async () => (await session(page)).front).toBe("2018-03-11T13:51:00");
+    // the front stays what the server holds after a later load without t=
+    await page.goto("/#/inbox");
+    await expect(clock(page)).toHaveText("13:51:00");
+  });
+
+  test("a keyboard-only pass opens A-009 and acknowledges it", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());   // the top of the page; no mouse
+    await tabTo(page, (name) => name.startsWith("Open A-009"));
+    await page.keyboard.press("Enter");
+    await expect(panel(page).locator("h2.atitle")).toHaveText("Unattended object");
+    await tabTo(page, (name) => name.startsWith("Acknowledge"));   // the small key letter is part of the button
+    await page.keyboard.press("Enter");
+    await expect(page.locator('ol[aria-label="Acknowledged, not closed"] .cid')).toHaveText("A-009");
+    expect((await lines(page, "opened")).map((e: any) => e.card)).toEqual(["A-009"]);
+    expect((await lines(page, "acknowledged")).map((e: any) => e.card)).toEqual(["A-009"]);
+  });
+
+  test("a refused action shows the server's sentence in a band that can be hidden", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.route("**/api/events", (route) => route.fulfill({ status: 409, json: { error: "This is before the front (13:59:55). Nothing was logged." } }));
+    await page.goto("/?t=13:59:55&open=A-009#/inbox");
+    await ready(page);
+    await expect(notice(page)).toHaveCount(0);
+    await acknowledge(page).click();
+    await expect(notice(page)).toHaveAttribute("role", "alert");
+    await expect(notice(page).locator(".msg")).toHaveText("This is before the front (13:59:55). Nothing was logged.");
+    await expect(page.locator(".bhead h2")).toHaveText("Not acknowledged 7");   // nothing changed on the screen
+    await notice(page).getByRole("button", { name: "Hide this notice" }).click();
+    await expect(notice(page)).toHaveCount(0);
+  });
+
+  test("a server that does not answer shows the band with the start command, and Try again clears it", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55&open=A-009#/inbox");
+    await ready(page);
+    await page.route("**/api/**", (route) => route.abort());
+    await acknowledge(page).click();
+    await expect(notice(page)).toContainText("The local server is not answering.");
+    await expect(notice(page)).toContainText(START_COMMAND);
+    await expect(page.locator(".bhead h2")).toHaveText("Not acknowledged 7");
+    await page.route("**/api/**", (route) => route.abort());   // asking again while it is still down keeps the band
+    await notice(page).getByRole("button", { name: "Try again" }).click();
+    await expect(notice(page)).toContainText("The local server is not answering.");
+    await page.unrouteAll({ behavior: "ignoreErrors" });
+    await notice(page).getByRole("button", { name: "Try again" }).click();
+    await expect(notice(page)).toHaveCount(0);
+    await expect(page.locator(".bhead h2")).toHaveText("Not acknowledged 7");
+  });
+
+  test("the name button opens the dialog with the current name, and the focus comes back to it", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55&open=A-009#/inbox");
+    await ready(page);
+    const button = headerName(page);
+    await expect(button).toHaveText(`On shift ${NAME}`);
+    await button.click();
+    const dialog = nameDialog(page);
+    const field = dialog.getByLabel("Name");
+    await expect(field).toHaveValue(NAME);
+    await expect(field).toBeFocused();
+    await expect(dialog.getByRole("button", { name: "Change the name" })).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Cancel" })).toBeVisible();
+    await page.keyboard.press("Escape");                 // Cancel is there, so Escape closes it
+    await expect(dialog).toHaveCount(0);
+    await expect(button).toBeFocused();
+    await button.click();
+    await dialog.getByRole("button", { name: "Cancel" }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(button).toBeFocused();
+    await button.click();
+    await field.fill("Second guard");
+    await dialog.getByRole("button", { name: "Change the name" }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(button).toHaveText("On shift Second guard");
+    await expect(button).toBeFocused();
+    const written = await lines(page, "on_shift_changed");
+    expect(written.map((e: any) => [e.name, e.was, e.by])).toEqual([["Second guard", NAME, "Second guard"]]);
+    expect((await session(page)).on_shift).toBe("Second guard");
+    await acknowledge(page).click();
+    await expect(panel(page).locator(".pills .pill")).toHaveText("Acknowledged by Second guard at 13:59:55");
+  });
+
+  test("the strip of A-010 says the agent is adding context", async ({ page }) => {
+    await visit(page, states.find((s) => s.name === "strip-agent-adding-context")!, "light");
+    await expect(strip(page, "A-010").locator(".rec")).toHaveText("Shown at once. The agent is adding context.");
   });
 });

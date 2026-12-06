@@ -1,6 +1,45 @@
 // Every call to the local server goes through this file.
 import type { RunModel, SessionEvent } from "./state/types";
 
+/** The server refused the call. `message` is its own plain sentence. */
+export class ApiError extends Error {
+  readonly status: number;
+  constructor(sentence: string, status: number) {
+    super(sentence);
+    this.name = "ApiError";
+    this.status = status;
+  }
+}
+
+/** The server did not answer at all. */
+export class ServerDown extends Error {
+  constructor() {
+    super("The local server is not answering.");
+    this.name = "ServerDown";
+  }
+}
+
+async function call<T>(url: string, body?: unknown): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(url, body === undefined ? undefined
+      : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  } catch {
+    throw new ServerDown();
+  }
+  let answer: unknown = null;
+  try {
+    answer = await response.json();
+  } catch {
+    answer = null;
+  }
+  if (!response.ok) {
+    const sentence = (answer as { error?: unknown } | null)?.error;
+    throw new ApiError(typeof sentence === "string" ? sentence : `The server answered ${response.status}.`, response.status);
+  }
+  return answer as T;
+}
+
 export interface RunSummary {
   id: string;
   name: string;
@@ -27,23 +66,33 @@ export interface SettingsAnswer {
 }
 
 export async function getSettings(): Promise<SettingsAnswer> {
-  const response = await fetch("/api/settings");
-  if (!response.ok) throw new Error(`The server answered ${response.status}.`);
-  return (await response.json()) as SettingsAnswer;
+  return call<SettingsAnswer>("/api/settings");
 }
 
 export interface SessionAnswer {
   run: string;
   started: boolean;
   on_shift: string | null;
-  front: string | null;      // ISO site time, or null before the first action
+  front: string | null;      // ISO site time, or null before the shift starts
   events: SessionEvent[];
   model: RunModel;
 }
 
 /** The run model and the session's lines. Without `run` the default run is used. */
 export async function getSession(run?: string): Promise<SessionAnswer> {
-  const response = await fetch(run ? `/api/session?run=${encodeURIComponent(run)}` : "/api/session");
-  if (!response.ok) throw new Error(`The server answered ${response.status}.`);
-  return (await response.json()) as SessionAnswer;
+  return call<SessionAnswer>(run ? `/api/session?run=${encodeURIComponent(run)}` : "/api/session");
 }
+
+/** The lines the server wrote for one call, and where the front stands now. */
+export interface Written {
+  front: string | null;
+  events: SessionEvent[];
+  on_shift?: string | null;
+}
+
+export const startSession = (run: string, name: string) => call<SessionAnswer>("/api/session/start", { run, name });
+export const resetSession = (run: string, name?: string) => call<SessionAnswer>("/api/session/reset", name === undefined ? { run } : { run, name });
+export const setOnShift = (run: string, name: string, replayTime: string) => call<Written>("/api/session/on-shift", { run, name, replay_time: replayTime });
+export const reportFront = (run: string, replayTime: string) => call<Written>("/api/session/front", { run, replay_time: replayTime });
+export const postEvent = (run: string, type: "opened" | "acknowledged", card: string, replayTime: string) =>
+  call<Written>("/api/events", { run, type, card, replay_time: replayTime });

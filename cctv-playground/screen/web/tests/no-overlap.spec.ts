@@ -16,7 +16,7 @@ for (const state of states) {
           await page.setViewportSize({ width, height });
           await visit(page, state, theme);
           await page.evaluate(() => document.fonts.ready);
-          const res = await checkOverlap(page);
+          const res = await checkOverlap(page, state.layer);
           const where = `${state.name} ${theme} ${width}x${height}`;
           for (const item of res.overlaps) faults.push(`${where}: overlap ${item}`);
           for (const item of res.clipped) faults.push(`${where}: cut text ${item}`);

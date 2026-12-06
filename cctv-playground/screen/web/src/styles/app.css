@@ -6,3 +6,6 @@
 .gs .shot{aspect-ratio:16/9;background:var(--ph-bg);border:1px solid var(--ph-edge)}
 .gs .shot img,.gs .shot video{display:block;width:100%;height:100%;object-fit:contain}
 .gs .fine.flush{margin-top:0!important}
+/* a dialog sits centred over a backdrop made from the frame colour */
+.gs .backdrop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--frame) 60%,transparent)}
+.gs .backdrop .dialog{width:min(460px,100%);max-height:100%;overflow:auto}

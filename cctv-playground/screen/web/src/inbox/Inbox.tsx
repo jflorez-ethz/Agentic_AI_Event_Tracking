@@ -7,6 +7,7 @@ interface Props {
   model: RunModel;
   state: ScreenState;
   onOpen: (card: string) => void;
+  onAcknowledge: () => void;
   jumpTo: (s: number) => void;
   images: boolean;
 }
@@ -30,14 +31,14 @@ function NoneOpen({ model, state, jumpTo }: Pick<Props, "model" | "state" | "jum
   );
 }
 
-export function Inbox({ model, state, onOpen, jumpTo, images }: Props) {
+export function Inbox({ model, state, onOpen, onAcknowledge, jumpTo, images }: Props) {
   const panel = state.panel;
   return (
     <main className="stage">
       <h1 className="sr">Inbox</h1>
       <Queue model={model} state={state} onOpen={onOpen} />
       {panel ? (
-        <Panel panel={panel} run={model.run.id} images={images} nearbyMinutes={Math.round(model.nearby_window_s / 60)} onOpen={onOpen} />
+        <Panel panel={panel} run={model.run.id} images={images} nearbyMinutes={Math.round(model.nearby_window_s / 60)} onOpen={onOpen} onAcknowledge={onAcknowledge} />
       ) : (
         <NoneOpen model={model} state={state} jumpTo={jumpTo} />
       )}
