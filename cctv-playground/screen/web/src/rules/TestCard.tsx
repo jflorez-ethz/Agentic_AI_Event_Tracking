@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { RunModel } from "../state/types";
+import { WHY } from "../ui/Why";
 import { AlertText, BeforeAfter, Note, RuleHead, Running, Warn } from "./Pieces";
 import type { Status, TestAnswer } from "./types";
 
@@ -12,8 +13,8 @@ interface Props {
   answer: TestAnswer | null;
   /** Said when the test could not be run. */
   failed: string | null;
-  /** The button "Test again" is off while the replay looks back, and while a test runs. */
-  again?: { onClick: () => void; off: boolean };
+  /** The button "Test again" is off while the replay looks back, and while a test runs. `why` is the id of the line that says which. */
+  again?: { onClick: () => void; off: boolean; why: string };
   onOpen: (card: string) => void;
   /** The id, and the status, shown in the head of the card (the four steps of a new rule). */
   head?: { id: string; status: Status; word: string };
@@ -30,9 +31,9 @@ export function TestCard({ model, ruleId, alerts, answer, failed, again, onOpen,
       {head ? <RuleHead id={head.id} headingId="tr1" title="Test on the recorded alerts" status={head.status} word={head.word} />
         : <h2 id="tr1">Test on the recorded alerts</h2>}
       {failed ? (
-        <Warn>{failed}</Warn>
+        <Warn id={WHY.failed}>{failed}</Warn>
       ) : !answer || !rule ? (
-        <Running>Testing {ruleId} on {alerts} recorded alerts. Code only, no model call.</Running>
+        <Running id={WHY.running}>Testing {ruleId} on {alerts} recorded alerts. Code only, no model call.</Running>
       ) : (
         <>
           <p>{answer.source}</p>
@@ -71,7 +72,7 @@ export function TestCard({ model, ruleId, alerts, answer, failed, again, onOpen,
           )}
           {again && (
             <div className="btns" style={{ marginTop: 12 }}>
-              <button type="button" className="btn auto" aria-disabled={again.off ? "true" : undefined}
+              <button type="button" className="btn auto" aria-disabled={again.off ? "true" : undefined} aria-describedby={again.off ? again.why : undefined}
                 onClick={() => { if (!again.off) again.onClick(); }}>Test again</button>
             </div>
           )}

@@ -9,6 +9,7 @@ import { RuleEdit } from "./RuleEdit";
 import { RuleOpen } from "./RuleOpen";
 import { RulesList } from "./RulesList";
 import { Wishes } from "./Wishes";
+import { WHY } from "../ui/Why";
 import { routeOf, tabOf } from "./route";
 import { useAssistant } from "./useAssistant";
 import { useRules } from "./useRules";
@@ -126,7 +127,7 @@ export function Rules({ model, hash, front, looking, onReturn, onOpen, queue, on
         )}
         {lookingBox && (
           <section className="card">
-            <Note><strong>Rules cannot be changed while you are looking back.</strong> Return to the front, <span className="num">{clock(model, front)}</span>, to edit, test or switch a rule.</Note>
+            <Note id={WHY.looking}><strong>Rules cannot be changed while you are looking back.</strong> Return to the front, <span className="num">{clock(model, front)}</span>, to edit, test or switch a rule.</Note>
             <div className="btns" style={{ marginTop: 10 }}><button type="button" className="btn auto" onClick={onReturn}>Return to the front</button></div>
           </section>
         )}

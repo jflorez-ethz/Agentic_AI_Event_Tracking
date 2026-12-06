@@ -1,4 +1,5 @@
 import type { RunModel } from "../state/types";
+import { WHY } from "../ui/Why";
 import { AlertText, BeforeAfter, CanDo, Limit, StatusTag } from "./Pieces";
 import { newRuleAddress } from "./route";
 import type { RulesHook } from "./useRules";
@@ -38,7 +39,7 @@ export function RulesList({ model, overview, rules, looking, onOpen, onAskReset 
           </dl>
           <div className="btns" style={{ marginTop: 12 }}>
             <a className="btn auto main" href={rule.status === "draft" ? newRuleAddress(2, rule.id as string) : `#/rules/${rule.id}`}>Open {rule.id}</a>
-            <button type="button" className="btn auto" aria-disabled={off}
+            <button type="button" className="btn auto" aria-disabled={off} aria-describedby={looking ? WHY.looking : undefined}
               onClick={() => { if (!looking) { const change = switched(rule); void rules.save(change.rule, change.title); } }}>
               {rule.status === "active" ? "Switch off" : "Switch on"}
             </button>
@@ -56,7 +57,7 @@ export function RulesList({ model, overview, rules, looking, onOpen, onAskReset 
       <section className="card" aria-labelledby="rf1"><h2 id="rf1">Rule file</h2>
         <p>You are editing a working copy. The starter rules are kept and can be put back.</p>
         <div className="btns" style={{ marginTop: 10 }}>
-          <button type="button" className="btn auto" aria-disabled={off} onClick={() => { if (!looking) onAskReset(); }}>Reset to starter rules</button>
+          <button type="button" className="btn auto" aria-disabled={off} aria-describedby={looking ? WHY.looking : undefined} onClick={() => { if (!looking) onAskReset(); }}>Reset to starter rules</button>
         </div></section>
     </div></div>
   );

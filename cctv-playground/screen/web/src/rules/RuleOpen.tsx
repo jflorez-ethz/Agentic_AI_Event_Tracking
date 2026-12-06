@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { testRule } from "../api";
 import type { RunModel } from "../state/types";
 import { Dash, Tick } from "../ui/Icon";
+import { WHY } from "../ui/Why";
 import { StatusTag } from "./Pieces";
 import { switched } from "./RulesList";
 import { TestCard } from "./TestCard";
@@ -70,13 +71,13 @@ export function RuleOpen({ model, overview, rule: row, rules, looking, onOpen, o
           <dt>Made by</dt><dd>{MADE_BY[rule.source]}</dd>
         </dl>
         <div className="btns" style={{ marginTop: 12 }}>
-          {looking ? <button type="button" className="btn auto" aria-disabled="true">Edit</button>
+          {looking ? <button type="button" className="btn auto" aria-disabled="true" aria-describedby={WHY.looking}>Edit</button>
             : <a className="btn auto" href={`#/rules/${rule.id}/edit`}>Edit</a>}
-          <button type="button" className="btn auto" aria-disabled={off}
+          <button type="button" className="btn auto" aria-disabled={off} aria-describedby={looking ? WHY.looking : undefined}
             onClick={() => { if (!looking) { const change = switched(rule); void rules.save(change.rule, change.title); } }}>
             {rule.status === "active" ? "Switch off" : "Switch on"}
           </button>
-          <button type="button" className="btn auto" aria-disabled={off} onClick={() => { if (!looking) onAskDrop(); }}>Drop</button>
+          <button type="button" className="btn auto" aria-disabled={off} aria-describedby={looking ? WHY.looking : undefined} onClick={() => { if (!looking) onAskDrop(); }}>Drop</button>
         </div>
       </section>
       <section className="card" aria-labelledby="rc1"><h2 id="rc1">Records it checks</h2>
@@ -93,7 +94,7 @@ export function RuleOpen({ model, overview, rule: row, rules, looking, onOpen, o
       </section>
     </div><div className="side" style={{ flexBasis: 560 }}>
       <TestCard model={model} ruleId={rule.id as string} alerts={overview.alerts} answer={answer} failed={failed}
-        again={{ onClick: test, off: looking || (answer === null && failed === null) }} onOpen={onOpen} />
+        again={{ onClick: test, off: looking || (answer === null && failed === null), why: looking ? WHY.looking : WHY.running }} onOpen={onOpen} />
     </div></div>
   );
 }

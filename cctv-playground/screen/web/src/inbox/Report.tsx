@@ -99,10 +99,10 @@ export function Report({ run, card, mode, version, draft: askDraft }: Props) {
                     <p><strong>{failed.lead}</strong> {failed.rest ? `${failed.rest} ` : ""}{FAILED_AFTER}</p>
                   </div>
                 )}
-                {running && <p role="status" className="small" style={{ marginTop: 8 }}><Busy /> The model is writing the report text. This calls a model, about 1 cent.</p>}
+                {running && <p role="status" id="why-draft" className="small" style={{ marginTop: 8 }}><Busy /> The model is writing the report text. This calls a model, about 1 cent.</p>}
                 {drafting && (
                   <div className="btns" style={{ marginTop: shown || failed || running ? 8 : 0 }}>
-                    <button type="button" className="btn auto" aria-disabled={running ? true : undefined} onClick={press}>
+                    <button type="button" className="btn auto" aria-disabled={running ? true : undefined} aria-describedby={running ? "why-draft" : undefined} onClick={press}>
                       {failed ? "Try again" : shown ? "Draft it again" : "Draft the report"}
                     </button>
                     {!failed && (

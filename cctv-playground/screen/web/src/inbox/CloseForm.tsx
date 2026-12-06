@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { PanelState } from "../state/types";
-import { firstSentenceSmall, readyToClose, type Answering } from "./closing";
+import { Why } from "../ui/Why";
+import { closeMissing, firstSentenceSmall, type Answering } from "./closing";
 
 interface Props { panel: PanelState; answering: Answering; what: "real" | "false_alarm" | null }
 
@@ -20,7 +21,8 @@ export function CloseForm({ panel, answering, what }: Props) {
   const list = what ? reasons[what] : [];
   const chosen = list.includes(reason) ? reason : "";      // a reason of the other answer is not carried over
   const needsNote = chosen === other;
-  const ready = readyToClose({ what, reason: chosen, note, other, onShift }) && !busy;
+  const missing = closeMissing({ what, reason: chosen, note, other, onShift });   // the line beside the button while it is off
+  const ready = missing === null && !busy;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,8 +40,10 @@ export function CloseForm({ panel, answering, what }: Props) {
     <>
       {refusal && <p className="hint" role="alert">{refusal}</p>}
       <div className="btns">
-        <button type="submit" form={answering.formId} className="btn main auto" aria-disabled={ready ? undefined : true}>Close this alert</button>
+        <button type="submit" form={answering.formId} className="btn main auto" aria-disabled={ready ? undefined : true}
+          aria-describedby={missing ? "why-close" : undefined}>Close this alert</button>
         <button type="button" className="btn auto" onClick={answering.cancel}>Cancel</button>
+        {missing && <Why id="why-close">{missing}</Why>}
       </div>
     </>
   );

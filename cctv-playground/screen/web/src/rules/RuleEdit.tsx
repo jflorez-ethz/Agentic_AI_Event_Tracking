@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { checkRule, testRule } from "../api";
 import type { RunModel } from "../state/types";
+import { Why, WHY } from "../ui/Why";
 import { Limit, Note, Warn } from "./Pieces";
 import { lookedAt, placesIn, sentToTheGuard } from "./places";
 import { RuleForm } from "./RuleForm";
@@ -96,11 +97,13 @@ export function RuleEdit({ model, overview, rule: row, rules, looking, onOpen }:
             )}
             <div className="btns" style={{ marginTop: 12 }}>
               {tested.answer && (
-                <button type="button" className="btn main auto" aria-disabled={looking || wantsTick ? "true" : undefined} onClick={save}>
+                <button type="button" className="btn main auto" aria-disabled={looking || wantsTick ? "true" : undefined}
+                  aria-describedby={looking ? WHY.looking : wantsTick ? "why-tick" : undefined} onClick={save}>
                   {active ? "Switch on the edited rule" : "Save"}
                 </button>
               )}
               <button type="button" className="btn auto" onClick={back}>Back to the form</button>
+              {!looking && wantsTick && <Why id="why-tick">Tick the box first.</Why>}
             </div>
           </TestCard>
         ) : (
@@ -111,7 +114,7 @@ export function RuleEdit({ model, overview, rule: row, rules, looking, onOpen }:
                   <Warn><strong>This rule is not allowed.</strong> {refused.join(" ")}</Warn>
                 </div>
               )}
-              <button type="submit" className="btn main auto" aria-disabled={off}>Check and test</button>
+              <button type="submit" className="btn main auto" aria-disabled={off} aria-describedby={looking ? WHY.looking : undefined}>Check and test</button>
               <a className="btn auto" href={`#/rules/${rule.id}`}>Cancel</a>
             </RuleForm>
           </section>

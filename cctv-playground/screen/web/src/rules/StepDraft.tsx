@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { checkRule } from "../api";
 import { Tick } from "../ui/Icon";
+import { Why } from "../ui/Why";
 import { Limit, Note, RuleHead, Warn } from "./Pieces";
 import { newRuleAddress, type Part } from "./route";
 import { sentenceOf, type RulesHook } from "./useRules";
@@ -55,6 +56,7 @@ export function StepDraft({ overview, run, row, rules }: Props) {
   };
 
   const ok = check?.ok === true;
+  const refused = check !== null && !ok;
   const plain = check?.plain ?? row.plain;
   const go = async (to: string) => { await pending.current; window.location.hash = to; };
 
@@ -73,15 +75,16 @@ export function StepDraft({ overview, run, row, rules }: Props) {
           <dd><label className="sr" htmlFor="w2">Words on the card</label>
             <input id="w2" className="inp" value={words} onChange={(e) => setWords(e.target.value)} onBlur={saveWords} /></dd>
         </dl>
-        {trouble && <div style={{ marginTop: 12 }}><Warn>{trouble}</Warn></div>}
+        {trouble && <div style={{ marginTop: 12 }}><Warn id="why-trouble">{trouble}</Warn></div>}
         {check && (ok
           ? <Note icon={<Tick />} style={{ marginTop: 12 }}><strong>Checked: this rule is allowed.</strong> {check.allowed}</Note>
           : <div style={{ marginTop: 12 }}><Warn><strong>This rule is not allowed.</strong> {check.problems.join(" ")}</Warn></div>)}
         <div className="btns" style={{ marginTop: 12 }}>
-          <button type="button" className="btn main auto" aria-disabled={ok ? undefined : "true"}
+          <button type="button" className="btn main auto" aria-disabled={ok ? undefined : "true"} aria-describedby={ok ? undefined : refused ? "why-refused" : trouble ? "why-trouble" : undefined}
             onClick={() => { if (ok) void go(newRuleAddress(3, id)); }}>Test on the recorded alerts</button>
           <button type="button" className="btn auto" onClick={() => void go(newRuleAddress(1, id))}>Back</button>
           <button type="button" className="btn auto" onClick={() => void go("#/rules")}>Keep as a draft and leave</button>
+          {refused && <Why id="why-refused">The rule is not allowed. See why above.</Why>}
         </div>
       </section>
     </div><div className="side">

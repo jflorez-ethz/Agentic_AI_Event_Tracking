@@ -7,6 +7,8 @@ import { Lanes } from "./Lanes";
 import { Tape } from "./Tape";
 
 const SPEEDS = [1, 4, 16] as const;
+const NO_PREVIOUS = "No earlier alert.";
+const NO_NEXT = "No alert ahead.";
 
 interface Props {
   model: RunModel;
@@ -37,21 +39,34 @@ export function ReplayBar({ model, state, atFront, replay, onReset, bar, onBar }
   ) : (
     <button className="fbtn solid" aria-label="Play the replay" onClick={replay.play}><PlayIcon />Play</button>
   );
+  // The bar has no room for a line beside a button that is off: the reason is its description (for a screen reader) and its title.
+  const noPrevious = state.previousAt === null;
+  const noNext = !looking && next === null;
   const previous = (
-    <button
-      className="fbtn"
-      aria-label="Go to the previous alert"
-      aria-disabled={state.previousAt === null ? "true" : undefined}
-      onClick={replay.previousAlert}
-    >Previous alert</button>
+    <>
+      <button
+        className="fbtn"
+        aria-label="Go to the previous alert"
+        aria-disabled={noPrevious ? "true" : undefined}
+        aria-describedby={noPrevious ? "why-previous" : undefined}
+        title={noPrevious ? NO_PREVIOUS : undefined}
+        onClick={replay.previousAlert}
+      >Previous alert</button>
+      {noPrevious && <span className="sr" id="why-previous">{NO_PREVIOUS}</span>}
+    </>
   );
   const nextButton = (
-    <button
-      className="fbtn"
-      aria-label="Go to the next alert"
-      aria-disabled={!looking && next === null ? "true" : undefined}
-      onClick={goNext}
-    >Next alert</button>
+    <>
+      <button
+        className="fbtn"
+        aria-label="Go to the next alert"
+        aria-disabled={noNext ? "true" : undefined}
+        aria-describedby={noNext ? "why-next" : undefined}
+        title={noNext ? NO_NEXT : undefined}
+        onClick={goNext}
+      >Next alert</button>
+      {noNext && <span className="sr" id="why-next">{NO_NEXT}</span>}
+    </>
   );
   const fold = (
     <button className="fbtn" aria-expanded={bar === "open"} onClick={onBar}>

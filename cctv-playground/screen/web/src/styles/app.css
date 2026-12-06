@@ -51,6 +51,8 @@
 .gs .pane>.dbar{flex:none;display:flex;flex-direction:column;gap:8px;padding:10px 24px 12px;border-top:1px solid var(--rule);background:var(--panel)}
 .gs .pane>.dbar:empty{display:none}
 .gs .pane>.dbar .hint{font-size:14px;color:var(--text)}
+/* The line beside a button that is off (ui/Why.tsx): it says what is missing, in the colour of a small note. */
+.gs .btns>.why{flex:0 1 auto;min-width:0;overflow-wrap:anywhere}
 @media (max-width:700px){.gs .pane>.dbody{padding:14px 14px 16px}}
 /* The Inbox has two layouts. App puts the class `side` on the screen's box (useSideBySide in ui/layout.ts) from 1100 px wide while the
    stage keeps at least 320 px of height.

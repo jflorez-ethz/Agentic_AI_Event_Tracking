@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Dialog } from "../ui/Dialog";
+import { Why } from "../ui/Why";
 
 interface Props {
   /** "start": the first question of a session, which cannot be dismissed. "change": the header's name button. */
@@ -39,10 +40,11 @@ export function NamePrompt({ mode, current = "", onSubmit, onCancel }: Props) {
           {refusal && <p id="osn-why" className="hint" role="alert">{refusal}</p>}
         </div>
         <div className="btns">
-          <button type="submit" className="btn main auto" aria-disabled={empty ? "true" : undefined}>
+          <button type="submit" className="btn main auto" aria-disabled={empty ? "true" : undefined} aria-describedby={empty ? "why-name" : undefined}>
             {mode === "start" ? "Start the shift" : "Change the name"}
           </button>
           {mode === "change" && onCancel && <button type="button" className="btn auto" onClick={onCancel}>Cancel</button>}
+          {empty && <Why id="why-name">Type a name first.</Why>}
         </div>
       </form>
     </Dialog>

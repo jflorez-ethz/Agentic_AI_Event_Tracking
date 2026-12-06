@@ -24,10 +24,18 @@ export interface Answer {
   onShift: string | null;
 }
 
+/** What is missing before the close button works, as the sentence beside it, or null when nothing is. The first missing thing is named. */
+export function closeMissing(a: Answer): string | null {
+  if (!a.what) return "Choose what it was first.";
+  if (!a.reason) return "Choose a reason first.";
+  if (a.reason === a.other && a.note.trim() === "") return `Write a note first: the reason is \u201c${a.other}\u201d.`;
+  if (!a.onShift) return "Set the name on shift first.";
+  return null;
+}
+
 /** The close button is on when an answer and a reason are chosen, a name is on shift, and Other has a note. */
 export function readyToClose(a: Answer): boolean {
-  if (!a.what || !a.reason || !a.onShift) return false;
-  return a.reason !== a.other || a.note.trim() !== "";
+  return closeMissing(a) === null;
 }
 
 /** The form that is open in "Your part": the close form (with the answer chosen so far), or the Not right form. */

@@ -4021,3 +4021,271 @@ test.describe("the header in one row", () => {
     await expect(page.locator("header").getByRole("button", { name: /^On shift Maximiliane/ })).toBeVisible();
   });
 });
+
+test.describe("a reason beside every button that is off", () => {
+  const SENT = "Guard sent, handled on site";
+  const LOOKING = "Rules cannot be changed while you are looking back.";
+  const AWAY = "Off while looking back. Return to the front to act.";
+
+  /** What a button is, off or on, and the words its aria-describedby names, with where the button and those words are on screen. */
+  const seen = (button: Locator) => button.evaluate((b) => {
+    const ids = (b.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean);
+    const lines = ids.map((id) => document.getElementById(id)).filter((e): e is HTMLElement => e !== null);
+    const box = (e: Element) => { const r = e.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, width: r.width, height: r.height }; };
+    return {
+      off: b.getAttribute("aria-disabled") === "true", ids, title: b.getAttribute("title"),
+      text: lines.map((l) => (l.textContent ?? "").replace(/\s+/g, " ").trim()).join(" "),
+      lines: lines.map(box), button: box(b),
+      width: window.innerWidth, height: window.innerHeight,
+    };
+  });
+
+  /** The button is off, its description holds `text`, and where the line is drawn it stands beside the button (or just under it) and in the window. */
+  async function expectReason(button: Locator, text: string | RegExp, how: { drawn?: boolean } = {}) {
+    const found = await seen(button);
+    expect(found.off, "the button is off").toBe(true);
+    expect(found.ids.length, "aria-describedby names a line").toBeGreaterThan(0);
+    if (typeof text === "string") expect(found.text).toBe(text); else expect(found.text).toMatch(text);
+    if (how.drawn !== false) {
+      for (const line of found.lines) {
+        expect(line.width, "the line is drawn").toBeGreaterThan(8);
+        expect(line.height, "the line is drawn").toBeGreaterThan(8);
+        expect(line.top, "the line is beside the button, or just under it").toBeLessThan(found.button.bottom + 30);
+        expect(line.bottom).toBeGreaterThan(found.button.top - 16);
+        expect(line.left).toBeGreaterThanOrEqual(0);
+        expect(line.right).toBeLessThanOrEqual(found.width + 1);
+      }
+    }
+    return found;
+  }
+
+  /** The button is on: it has no off mark, no description, and the words are gone from the page. */
+  async function expectOn(button: Locator, page: Page, text: string) {
+    await expect(button).not.toHaveAttribute("aria-disabled", "true");
+    await expect(button).not.toHaveAttribute("aria-describedby", /./);
+    await expect(page.getByText(text, { exact: true })).toHaveCount(0);
+  }
+
+  const dialog = (page: Page) => page.getByRole("dialog", { name: "Who is on shift?" });
+  const nameField = (page: Page) => dialog(page).getByLabel("Name", { exact: true });
+
+  test("Start the shift: 'Type a name first.' while the name is empty", async ({ page }) => {
+    await fresh(page, { name: null });
+    await page.goto("/#/inbox");
+    await ready(page);
+    const button = dialog(page).getByRole("button", { name: "Start the shift" });
+    await expectReason(button, "Type a name first.");
+    await nameField(page).fill("Ada");
+    await expectOn(button, page, "Type a name first.");
+    await nameField(page).fill("   ");
+    await expectReason(button, "Type a name first.");
+  });
+
+  test("Change the name: 'Type a name first.' once the field is emptied", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    await page.locator("header").getByRole("button", { name: /^On shift/ }).click();
+    const button = dialog(page).getByRole("button", { name: "Change the name" });
+    await expectOn(button, page, "Type a name first.");
+    await nameField(page).fill("");
+    await expectReason(button, "Type a name first.");
+    await nameField(page).fill("Ada");
+    await expectOn(button, page, "Type a name first.");
+  });
+
+  test.describe("Ask the assistant", () => {
+    const ask = (page: Page) => page.getByRole("button", { name: "Ask the assistant" });
+    const held: Route[] = [];
+    test.afterEach(async () => { for (const route of held.splice(0)) await route.abort().catch(() => undefined); });
+
+    test("'Type what is normal on this site first.' while the box is empty", async ({ page }) => {
+      await fresh(page, { front: "13:59:55" });
+      await page.route("**/api/assistant/turn", (route) => route.abort());    // the net: no model is reached from a test
+      await page.goto("/?t=13:59:55#/rules/new/1");
+      await ready(page);
+      await expectReason(ask(page), "Type what is normal on this site first.");
+      await page.getByLabel("What is normal on this site?").fill("People are in the hall on Sunday, that is normal");
+      await expectOn(ask(page), page, "Type what is normal on this site first.");
+      await page.getByLabel("What is normal on this site?").fill("");
+      await expectReason(ask(page), "Type what is normal on this site first.");
+    });
+
+    test("while the assistant writes, the line that says so is its reason", async ({ page }) => {
+      await fresh(page, { front: "13:59:55" });
+      await page.route("**/api/assistant/turn", (route) => { held.push(route); });
+      await page.goto("/?t=13:59:55#/rules/new/1");
+      await ready(page);
+      await page.getByLabel("What is normal on this site?").fill("People are in the hall on Sunday, that is normal");
+      await ask(page).click();
+      await expectReason(ask(page), /^The assistant is writing a draft\./);
+    });
+
+    test("while looking back, the note of the view is its reason", async ({ page }) => {
+      await fresh(page, { front: "13:59:55" });
+      await page.goto("/?look=13:53:20#/rules/new/1");
+      await ready(page);
+      await expectReason(ask(page), new RegExp(`^${LOOKING}`), { drawn: false });   // the note stands at the top of the view
+    });
+  });
+
+  test.describe("Close this alert", () => {
+    const sizes = [...LAPTOPS, { name: "1000x700", width: 1000, height: 700 }];
+    const closeButton = (page: Page) => panel(page).getByRole("button", { name: "Close this alert", exact: true });
+    const OTHER = "Write a note first: the reason is “Other, see the note”.";
+
+    for (const size of sizes) {
+      test(`${size.name}: the line is beside the button, in the bar or in the form, and follows what is missing`, async ({ page }) => {
+        await page.setViewportSize({ width: size.width, height: size.height });
+        await fresh(page, { front: "14:00:40", events: [{ type: "acknowledged", card: "A-009", at: "14:00:40" }] });
+        await page.route("**/report-draft", (route) => route.abort());
+        await page.goto("/?t=14:00:40&open=A-009#/inbox");
+        await ready(page);
+        await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+        const form = page.getByRole("form", { name: "Close this alert" });
+        await form.waitFor();
+        const button = closeButton(page);
+        await button.scrollIntoViewIfNeeded();
+
+        const found = await expectReason(button, "Choose a reason first.");
+        // the window holds both the button and its line; where the panel scrolls inside they are in the bar, else in the form
+        expect(found.button.bottom).toBeLessThanOrEqual(found.height);
+        expect(found.lines[0].bottom).toBeLessThanOrEqual(found.height);
+        const inBar = await button.evaluate((b) => b.closest(".dbar") !== null);
+        expect(inBar, "the buttons are in the bar of the panel where the panel scrolls inside").toBe(size.width >= 1100);
+        expect(await page.locator(`#${found.ids[0]}`).evaluate((l) => l.closest(".dbar") !== null)).toBe(inBar);
+
+        await form.getByLabel("Reason", { exact: true }).selectOption("Other, see the note");
+        await expectReason(button, OTHER);
+        await form.getByLabel(/^Note/).fill("A cleaner's bag.");
+        await expectOn(button, page, OTHER);
+        await form.getByLabel(/^Note/).fill("");
+        await expectReason(button, OTHER);
+        await form.getByLabel("Reason", { exact: true }).selectOption(SENT);
+        await expectOn(button, page, OTHER);
+        await expect(page.getByText("Choose a reason first.", { exact: true })).toHaveCount(0);
+        await form.getByLabel("Reason", { exact: true }).selectOption("");
+        await expectReason(button, "Choose a reason first.");
+      });
+    }
+  });
+
+  test("Treat as an alert: 'Write why it is not right first.' while the box is empty", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55&open=A-001#/inbox");
+    await ready(page);
+    await panel(page).getByRole("button", { name: "Not right, treat as an alert" }).click();
+    const button = page.getByRole("form", { name: "Not right" }).getByRole("button", { name: "Treat as an alert" });
+    await expectReason(button, "Write why it is not right first.");
+    await page.getByLabel("Why is it not right?").fill("The badge was not used.");
+    await expectOn(button, page, "Write why it is not right first.");
+    await page.getByLabel("Why is it not right?").fill("  ");
+    await expectReason(button, "Write why it is not right first.");
+  });
+
+  test("Switch on R-004: 'Tick the box first.' until the box is ticked", async ({ page }) => {
+    await visit(page, states.find((s) => s.name === "new-rule-4")!, "light");
+    const button = page.getByRole("button", { name: "Switch on R-004" });
+    await page.getByRole("checkbox", { name: /^I have looked at/ }).waitFor();   // the test has answered: the box is there
+    await expectReason(button, "Tick the box first.");
+    await page.getByRole("checkbox", { name: /^I have looked at/ }).check();
+    await expectOn(button, page, "Tick the box first.");
+    await page.getByRole("checkbox", { name: /^I have looked at/ }).uncheck();
+    await expectReason(button, "Tick the box first.");
+    // "Reset session and replay" is ready once the rule is on, and the line under it says so
+    await expectReason(page.getByRole("button", { name: "Reset session and replay" }), /^Ready once the rule is on\./, { drawn: false });
+  });
+
+  test("Go to Switch on: while the test runs, the line that says so is its reason", async ({ page }) => {
+    await visit(page, states.find((s) => s.name === "new-rule-3-running")!, "light");
+    await expectReason(page.getByRole("button", { name: "Go to Switch on" }), /^Testing R-004 on 11 recorded alerts\./);
+  });
+
+  test("Test on the recorded alerts: 'The rule is not allowed. See why above.' for a refused draft", async ({ page }) => {
+    await visit(page, states.find((s) => s.name === "new-rule-2-refused")!, "light");
+    const button = page.getByRole("button", { name: "Test on the recorded alerts" });
+    await expectReason(button, "The rule is not allowed. See why above.");
+    const warn = await page.getByRole("alert").filter({ hasText: "This rule is not allowed." }).evaluate((e) => e.getBoundingClientRect().bottom);
+    expect(warn, "the refusal is above the button").toBeLessThanOrEqual((await seen(button)).button.top);
+    await visit(page, states.find((s) => s.name === "new-rule-2")!, "light");
+    await expectOn(page.getByRole("button", { name: "Test on the recorded alerts" }), page, "The rule is not allowed. See why above.");
+  });
+
+  test.describe("the replay bar", () => {
+    const named = (page: Page, name: string) => page.locator("footer").getByRole("button", { name, exact: true });
+    async function expectSpoken(button: Locator, text: string) {
+      const found = await seen(button);
+      expect(found.off).toBe(true);
+      expect(found.text).toBe(text);
+      expect(found.title).toBe(text);
+      expect(found.lines[0].width, "the description is for a screen reader only: no room for a drawn line").toBeLessThanOrEqual(1);
+    }
+    async function expectQuiet(button: Locator) {
+      await expect(button).not.toHaveAttribute("aria-disabled", "true");
+      await expect(button).not.toHaveAttribute("aria-describedby", /./);
+      await expect(button).not.toHaveAttribute("title", /./);
+    }
+    for (const [what, quiet, end] of [["the folded bar", "inbox-quiet", "inbox-at-end"], ["the unfolded bar", "quiet-lanes", "inbox-at-end-lanes"]]) {
+      test(`${what}: 'No earlier alert.' and 'No alert ahead.' are the description and the title`, async ({ page }) => {
+        await visit(page, states.find((s) => s.name === quiet)!, "light");
+        await expectSpoken(named(page, "Go to the previous alert"), "No earlier alert.");
+        await expectQuiet(named(page, "Go to the next alert"));
+        await visit(page, states.find((s) => s.name === end)!, "light");
+        await expectSpoken(named(page, "Go to the next alert"), "No alert ahead.");
+        await expectQuiet(named(page, "Go to the previous alert"));
+      });
+    }
+  });
+
+  test("the header's name button, while looking back, says why in its description and title", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?look=13:53:20#/inbox");
+    await ready(page);
+    const button = page.locator("header").getByRole("button", { name: /^On shift/ });
+    const found = await seen(button);
+    expect(found.off).toBe(true);
+    expect(found.text).toBe(AWAY);
+    expect(found.title).toBe(AWAY);
+    await expect(button).toHaveAccessibleName("On shift Guard on duty. Change the name");
+  });
+
+  for (const name of ["rules-looking-back", "rule-open-looking-back", "rule-edit-looking-back"]) {
+    test(`${name}: every button that is off points at the note of the view`, async ({ page }) => {
+      await visit(page, states.find((s) => s.name === name)!, "light");
+      const off = page.locator('main button[aria-disabled="true"]');
+      expect(await off.count()).toBeGreaterThan(0);
+      for (const button of await off.all()) {
+        const found = await seen(button);
+        expect(found.text, await button.textContent() ?? "").toMatch(new RegExp(`^${LOOKING}`));
+      }
+      await expect(page.getByText(LOOKING)).toBeVisible();
+    });
+  }
+
+  test("the buttons of the panel: the line of the view is their reason", async ({ page }) => {
+    await visit(page, states.find((s) => s.name === "looking-back")!, "light");
+    const off = panel(page).locator('button[aria-disabled="true"]');
+    expect(await off.count()).toBeGreaterThan(0);
+    for (const button of await off.all()) expect((await seen(button)).text).toBe(AWAY);
+    // a card that is closed: the buttons that were not used are off, and the line under the steps says the card is closed
+    for (const name of ["alert-closed", "alert-closed-confirmed"]) {
+      await visit(page, states.find((s) => s.name === name)!, "light");
+      const dead = panel(page).locator('.part button[aria-disabled="true"]');
+      expect(await dead.count(), name).toBeGreaterThan(0);
+      for (const button of await dead.all()) expect((await seen(button)).text).toBe("This alert is closed.");
+    }
+    await visit(page, states.find((s) => s.name === "alert-being-checked")!, "light");
+    const wait = panel(page).getByRole("button", { name: /^Close with a reason/ });
+    expect((await seen(wait)).text).toBe("Close is off until the agent's result is in.");
+  });
+
+  test("Draft the report: while the model writes, its line is the reason", async ({ page }) => {
+    await visit(page, states.find((s) => s.name === "report-draft-running")!, "light");
+    await expectReason(page.getByRole("button", { name: "Draft the report" }), /^The model is writing the report text\./);
+  });
+
+  test("Next alert of a closed card: 'No other alert is waiting.' with every card closed", async ({ page }) => {
+    await visit(page, states.find((s) => s.name === "alert-closed-none-left")!, "light");
+    await expectReason(panel(page).getByRole("button", { name: "Next alert", exact: true }), "No other alert is waiting.");
+  });
+});

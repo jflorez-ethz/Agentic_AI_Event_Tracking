@@ -75,6 +75,9 @@ function RunControl({ run, runs, onRun }: { run: RunModel["run"]; runs: RunSumma
   );
 }
 
+/** The reason the name cannot be changed. The header has no room for a visible line: a description and the title carry it. */
+const NAME_OFF = "Off while looking back. Return to the front to act.";
+
 export function Header({ run, count, runs, onRun, view, clock, onShift, onName, nameOff, images, sound, theme, onImages, onSound, onTheme }: Props) {
   return (
     <header className="frame head1">
@@ -100,9 +103,11 @@ export function Header({ run, count, runs, onRun, view, clock, onShift, onName, 
         <RunControl run={run} runs={runs} onRun={onRun} />
         <span className="sc num clock" aria-label={`Replay time ${clock}`}>{clock}</span>
         <button className="fbtn who" aria-label={`On shift ${onShift ?? "Not set"}. Change the name`}
-          aria-disabled={nameOff || undefined} onClick={() => { if (!nameOff) onName(); }}>
+          aria-disabled={nameOff || undefined} aria-describedby={nameOff ? "why-who" : undefined} title={nameOff ? NAME_OFF : undefined}
+          onClick={() => { if (!nameOff) onName(); }}>
           <span className="fsub">On shift</span>{" "}{onShift ?? "Not set"}
         </button>
+        {nameOff && <span className="sr" id="why-who">{NAME_OFF}</span>}
         <button className={`fbtn${images ? " on" : ""}`} role="switch" aria-checked={images} onClick={onImages}>
           <span className="fsub">Images</span>{" "}{images ? "On" : "Off"}
         </button>

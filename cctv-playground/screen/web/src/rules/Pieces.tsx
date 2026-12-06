@@ -25,17 +25,17 @@ export function StatusTag({ status, word }: { status: Status; word: string }) {
   return <span className={status === "off" ? "status" : `status ${status}`}>{status === "active" && <Tick />}{word}</span>;
 }
 
-export function Note({ children, icon, style }: { children: ReactNode; icon?: ReactNode; style?: CSSProperties }) {
-  return <div className="note2" style={style}>{icon ?? <Info />}<p>{children}</p></div>;
+export function Note({ children, icon, style, id }: { children: ReactNode; icon?: ReactNode; style?: CSSProperties; id?: string }) {
+  return <div className="note2" style={style}>{icon ?? <Info />}<p id={id}>{children}</p></div>;
 }
 
-export function Warn({ children, role = "alert" }: { children: ReactNode; role?: "alert" | "note" }) {
-  return <div className="warn" role={role}><Warning /><p>{children}</p></div>;
+export function Warn({ children, role = "alert", id }: { children: ReactNode; role?: "alert" | "note"; id?: string }) {
+  return <div className="warn" role={role}><Warning /><p id={id}>{children}</p></div>;
 }
 
 /** The status line of a test that is running. */
-export function Running({ children }: { children: ReactNode }) {
-  return <p role="status"><Busy /> {children}</p>;
+export function Running({ children, id }: { children: ReactNode; id?: string }) {
+  return <p role="status" id={id}><Busy /> {children}</p>;
 }
 
 export function CanDo() {

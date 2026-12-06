@@ -1,4 +1,5 @@
 import type { RunModel } from "../state/types";
+import { WHY } from "../ui/Why";
 import { Limit } from "./Pieces";
 import { newRuleAddress } from "./route";
 import { TestCard, TogetherCard } from "./TestCard";
@@ -22,7 +23,7 @@ export function StepTest({ model, overview, row, onOpen }: Props) {
       <TestCard model={model} ruleId={id} alerts={overview.alerts} answer={answer} failed={failed} onOpen={onOpen} tableApart
         head={{ id, status: row.rule.status, word: row.status_word }}>
         <div className="btns" style={{ marginTop: 12 }}>
-          <button type="button" className="btn main auto" aria-disabled={answer ? undefined : "true"}
+          <button type="button" className="btn main auto" aria-disabled={answer ? undefined : "true"} aria-describedby={answer ? undefined : failed ? WHY.failed : WHY.running}
             onClick={() => { if (answer) go(newRuleAddress(4, id)); }}>Go to Switch on</button>
           <button type="button" className="btn auto" onClick={() => go(newRuleAddress(2, id))}>Back to the draft</button>
           <button type="button" className="btn auto" onClick={() => go("#/rules")}>Keep as a draft and leave</button>

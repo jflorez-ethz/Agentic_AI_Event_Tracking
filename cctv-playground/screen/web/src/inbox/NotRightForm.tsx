@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Why } from "../ui/Why";
 import type { Answering } from "./closing";
 
 /** The small form of an explained card: why the explanation is not right. The card then moves up as an alert. */
@@ -7,7 +8,8 @@ export function NotRightForm({ answering }: { answering: Answering }) {
   const [why, setWhy] = useState("");
   const [busy, setBusy] = useState(false);
   const [refusal, setRefusal] = useState<string | null>(null);
-  const ready = why.trim() !== "" && !busy;
+  const empty = why.trim() === "";
+  const ready = !empty && !busy;
 
   useEffect(() => { field.current?.focus(); }, []);
 
@@ -30,8 +32,9 @@ export function NotRightForm({ answering }: { answering: Answering }) {
       </div>
       {refusal && <p className="hint" role="alert">{refusal}</p>}
       <div className="btns">
-        <button type="submit" className="btn main auto" aria-disabled={ready ? undefined : true}>Treat as an alert</button>
+        <button type="submit" className="btn main auto" aria-disabled={ready ? undefined : true} aria-describedby={empty ? "why-notright" : undefined}>Treat as an alert</button>
         <button type="button" className="btn auto" onClick={answering.cancel}>Cancel</button>
+        {empty && <Why id="why-notright">Write why it is not right first.</Why>}
       </div>
     </form>
   );

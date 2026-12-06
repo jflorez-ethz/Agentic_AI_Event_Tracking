@@ -232,6 +232,15 @@ async function longRules(page: Page): Promise<void> {
   });
 }
 
+/** The check of a rule says no, as a draft that the rules no longer allow. */
+async function refuseCheck(page: Page): Promise<void> {
+  await page.route("**/api/rules/check", async (route) => {
+    const response = await route.fetch();
+    const body = await response.json();
+    await route.fulfill({ response, json: { ...body, ok: false, rule: null, problems: ["A rule cannot explain a person on the floor."] } });
+  });
+}
+
 /** The answer to the test of a rule is held back, as a test that is still running. */
 async function testHeld(page: Page): Promise<void> {
   await page.route("**/api/rules/test", async (route) => { unanswered.push(route); });
@@ -309,6 +318,9 @@ export const states: ScreenState[] = [
   { name: "shell", path: "/#/inbox", before: started },
   { name: "inbox-1359", path: "/?t=13:59:55#/inbox", before: started },
   { name: "inbox-quiet", path: "/?t=13:50:05#/inbox", before: started },
+  // the end of the recording: no alert is ahead, so the replay bar's Next alert is off
+  { name: "inbox-at-end", path: "/?t=14:02:40#/inbox", before: (page) => fresh(page, { front: "14:02:40" }) },
+  { name: "inbox-at-end-lanes", path: "/?t=14:02:40&bar=open#/inbox", before: (page) => fresh(page, { front: "14:02:40" }) },
   { name: "inbox-long-content", path: "/?t=13:59:55#/inbox", before: then(started, longContent) },
   // the alert panel: the four kinds, a hidden image, a run without site records, the longest words
   { name: "alert-object", path: "/?t=13:59:55&open=A-009#/inbox", before: started },
@@ -324,6 +336,12 @@ export const states: ScreenState[] = [
   { name: "name-change", path: "/?t=13:59:55#/inbox", before: started, setup: async (page) => {
       await headerName(page).click();
       await page.getByRole("dialog", { name: "Who is on shift?" }).waitFor();
+    }, layer: ".dialog" },
+  // the name field cleared: "Change the name" is off and says why (item 9 of the fix batch)
+  { name: "name-change-empty", path: "/?t=13:59:55#/inbox", before: started, setup: async (page) => {
+      await headerName(page).click();
+      await page.getByRole("dialog", { name: "Who is on shift?" }).waitFor();
+      await page.getByLabel("Name", { exact: true }).fill("");
     }, layer: ".dialog" },
   { name: "alert-acknowledged", path: "/?open=A-009#/inbox", before: acknowledgedA009 },
   { name: "notice-refused", path: "/?t=13:59:55&open=A-009#/inbox",
@@ -448,6 +466,8 @@ export const states: ScreenState[] = [
       await page.request.post("/api/rules/wish", { data: { run: BASE_RUN, text: "Tell me when the door by the stairs is propped open", needs: "zones" } });
     } },
   { name: "rules-looking-back", path: "/?look=13:53:20#/rules", before: rulesFresh },
+  { name: "rule-open-looking-back", path: "/?look=13:53:20#/rules/R-001", before: rulesFresh },
+  { name: "rule-edit-looking-back", path: "/?look=13:53:20#/rules/R-002/edit", before: rulesFresh },
   { name: "rules-off-for-run", path: `/?run=${NEVER_SEEN}&t=12:03:30#/rules`, before: (page) => fresh(page, { run: NEVER_SEEN }),
     setup: async (page) => { await page.getByText("Site rules are off for this run.").first().waitFor(); } },
   // the second run (step 12): the run menu, the never-seen run's inbox and its close form and log, one run as text
@@ -491,6 +511,10 @@ export const states: ScreenState[] = [
     } },
   { name: "new-rule-2", path: "/?t=13:59:55#/rules/new/2?rule=R-004", before: (page) => draftFresh(page),
     setup: async (page) => { await page.getByText("Checked: this rule is allowed.").waitFor(); } },
+  // the check refuses the kept draft: "Test on the recorded alerts" is off and says why
+  { name: "new-rule-2-refused", path: "/?t=13:59:55#/rules/new/2?rule=R-004",
+    before: async (page) => { await draftFresh(page); await refuseCheck(page); },
+    setup: async (page) => { await page.getByText("This rule is not allowed.").waitFor(); } },
   { name: "new-rule-3", path: "/?t=13:59:55#/rules/new/3?rule=R-004", before: (page) => draftFresh(page),
     setup: async (page) => { await page.getByText("R-004 explains 2 alerts and changes no other.").waitFor(); } },
   { name: "new-rule-3-running", path: "/?t=13:59:55#/rules/new/3?rule=R-004", before: async (page) => { await draftFresh(page); await testHeld(page); },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { draftFailure, firstSentenceSmall, nextAlert, readyToClose } from "./closing";
+import { closeMissing, draftFailure, firstSentenceSmall, nextAlert, readyToClose } from "./closing";
 
 describe("the words of the close form", () => {
   it("takes the first sentence of the procedure, with a small first letter", () => {
@@ -31,6 +31,27 @@ describe("the words of the close form", () => {
     expect(readyToClose({ ...base, reason: "Other, see the note" })).toBe(false);
     expect(readyToClose({ ...base, reason: "Other, see the note", note: "  " })).toBe(false);
     expect(readyToClose({ ...base, reason: "Other, see the note", note: "A cleaner" })).toBe(true);
+  });
+});
+
+describe("the line beside Close this alert while it is off", () => {
+  const base = { what: "real" as const, reason: "Guard sent", note: "", other: "Other, see the note", onShift: "Guard on duty" };
+  it("is empty when the button is on", () => {
+    expect(closeMissing(base)).toBeNull();
+    expect(closeMissing({ ...base, reason: "Other, see the note", note: "A cleaner" })).toBeNull();
+  });
+  it("names the first thing that is missing", () => {
+    expect(closeMissing({ ...base, what: null, reason: "" })).toBe("Choose what it was first.");
+    expect(closeMissing({ ...base, reason: "" })).toBe("Choose a reason first.");
+    expect(closeMissing({ ...base, reason: "Other, see the note" })).toBe("Write a note first: the reason is \u201cOther, see the note\u201d.");
+    expect(closeMissing({ ...base, reason: "Other, see the note", note: "  ", onShift: null })).toBe("Write a note first: the reason is \u201cOther, see the note\u201d.");
+    expect(closeMissing({ ...base, onShift: null })).toBe("Set the name on shift first.");
+  });
+  it("agrees with readyToClose", () => {
+    for (const what of ["real", null] as const) for (const reason of ["", "Guard sent", "Other, see the note"]) for (const note of ["", "x"]) for (const onShift of [null, "G"]) {
+      const a = { what, reason, note, other: "Other, see the note", onShift };
+      expect(closeMissing(a) === null).toBe(readyToClose(a));
+    }
   });
 });
 

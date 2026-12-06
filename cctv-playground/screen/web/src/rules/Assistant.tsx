@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import type { RunModel } from "../state/types";
+import { Why, WHY } from "../ui/Why";
 import { AlertText, Note, RuleHead, Running, Warn } from "./Pieces";
 import { newRuleAddress } from "./route";
 import type { AssistantTurn, Proposal, WishAsk } from "./types";
@@ -144,7 +145,10 @@ export function Assistant({ model, assistant, looking, onOpen }: Props) {
   const { text, turns, proposals, wishes, running, failure, example } = assistant;
   const area = useRef<HTMLTextAreaElement>(null);
   const [saving, setSaving] = useState(false);
-  const off = !text.trim() || running || looking;
+  const empty = !text.trim();
+  const off = empty || running || looking;
+  // what says why the button is off: the line of a running turn, the note of the view while looking back, or the line beside the button
+  const why = !off ? undefined : running ? WHY.running : looking ? WHY.looking : "why-ask";
 
   // the link on the Wishes view asks for the focus in the text area
   useEffect(() => {
@@ -176,11 +180,12 @@ export function Assistant({ model, assistant, looking, onOpen }: Props) {
         {failure !== null && (
           <div style={{ marginTop: 10 }}><Warn><strong>{FAILED}</strong> {rest ? `${rest} ` : ""}{AFTER_FAILED}</Warn></div>
         )}
-        {running && <div style={{ marginTop: 10 }}><Running>The assistant is writing a draft. This calls a model, about half a cent.</Running></div>}
+        {running && <div style={{ marginTop: 10 }}><Running id={WHY.running}>The assistant is writing a draft. This calls a model, about half a cent.</Running></div>}
         <div className="btns" style={{ marginTop: 10 }}>
-          <button type="button" className="btn auto" aria-disabled={off ? "true" : undefined} onClick={assistant.ask}>
+          <button type="button" className="btn auto" aria-disabled={off ? "true" : undefined} aria-describedby={why} onClick={assistant.ask}>
             {failure !== null && !running ? "Try again" : "Ask the assistant"}</button>
           {running && <button type="button" className="btn auto" onClick={assistant.stop}>Stop</button>}
+          {empty && !running && !looking && <Why id="why-ask">Type what is normal on this site first.</Why>}
           {failure === null && !running && <span className="small sub" style={{ flex: "1 1 260px" }}>{COST_LINE}</span>}
         </div>
       </section>
