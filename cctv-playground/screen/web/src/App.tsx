@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { RunSummary } from "./api";
 import { readAddress, readLook } from "./address";
 import { Bands } from "./frame/Bands";
 import { Header, type View } from "./frame/Header";
@@ -29,11 +30,13 @@ const FALLBACK_START_COMMAND = "python -m screen.server";
 const REPORT_EVERY_MS = 5000;
 const NO_ALERTS: NewHigh[] = [];
 const NO_CAMERAS: CameraNote[] = [];
+const NO_RUNS: RunSummary[] = [];
 
 export function App() {
-  // The address is read once, at load.
+  // The address is read once, at load. The run can change later, from the run menu.
   const [address] = useState(() => readAddress(window.location.search));
-  const session = useSession(address.run);
+  const [run, setRun] = useState(address.run);
+  const session = useSession(run);
   const { settings, model, events, started, log, reportFront } = session;
   const [hash, setHash] = useState(() => window.location.hash);
   const view: View = viewOfHash(hash);
@@ -55,11 +58,20 @@ export function App() {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
-  // The replay starts at the server's front, paused; t= in the address moves it there when that is later. Decided once.
-  // look= in the address looks back at that time on load, once the front is known.
-  const first = useRef<{ t: number; look: number | null } | null>(null);
-  if (model && !first.current) {
-    first.current = { t: Math.max(session.front ?? 0, readAddress(window.location.search, model).t ?? 0), look: readLook(window.location.search, model) };
+  // The replay of a run starts at the server's front, paused. For the first run of the page t= in the address moves it there when
+  // that is later, and look= looks back at that time once the front is known. Decided once for each run.
+  const first = useRef<{ run: string; t: number; look: number | null } | null>(null);
+  // The sound: one tone when the newest new high alert is later than the last one the tone was played for.
+  // What is on screen when the page loads, or when another run is chosen, is not new, so the tone starts from the alerts at the first front.
+  const toneFor = useRef<number | null>(null);
+  if (model && first.current?.run !== model.run.id) {
+    const page = first.current === null;
+    first.current = {
+      run: model.run.id,
+      t: page ? Math.max(session.front ?? 0, readAddress(window.location.search, model).t ?? 0) : session.front ?? 0,
+      look: page ? readLook(window.location.search, model) : null,
+    };
+    toneFor.current = stateAt(model, events, first.current.t).newHigh.reduce((at, n) => Math.max(at, n.at), -1);
   }
   const replay = useReplay(model, first.current ?? undefined);
   const front = replay.front;
@@ -68,13 +80,6 @@ export function App() {
   const looking = replay.view !== null;
   const lookingNow = useRef(looking);
   lookingNow.current = looking;
-
-  // The sound: one tone when the newest new high alert is later than the last one the tone was played for.
-  // What is on screen when the page loads is not new, so the tone starts from the alerts at the first front.
-  const toneFor = useRef<number | null>(null);
-  if (model && first.current && toneFor.current === null) {
-    toneFor.current = stateAt(model, events, first.current.t).newHigh.reduce((at, n) => Math.max(at, n.at), -1);
-  }
 
   const state = useMemo(
     () => (model ? stateAt(model, events, replay.now, open ?? undefined, replay.front) : null),
@@ -198,6 +203,20 @@ export function App() {
   const cancelReset = useCallback(() => { toInbox.current = false; setResetting(false); }, []);
   const resetAndReplay = useCallback(() => { toInbox.current = true; setResetting(true); }, []);
 
+  // Another run from the menu: the address names it (the other aids go), the card and the look are cleared, and the replay that
+  // was left is paused. Its front was already reported. The session of the new run loads, and the view stays.
+  const { pause: pauseReplay } = replay;
+  const chooseRun = useCallback((id: string) => {
+    if (id === run) return;
+    pauseReplay();
+    setOpen(null);
+    const url = new URL(window.location.href);
+    url.searchParams.set("run", id);
+    for (const key of ["t", "look", "open"]) url.searchParams.delete(key);
+    window.history.replaceState(null, "", url);
+    setRun(id);
+  }, [run, pauseReplay]);
+
   const setTheBar = useCallback((value: "folded" | "open") => { remember("gs.bar", value); setBar(value); }, []);
 
   const startCommand = settings?.start_command ?? FALLBACK_START_COMMAND;
@@ -208,7 +227,8 @@ export function App() {
         <Header
           run={model.run}
           count={state.count}
-          runCount={settings?.runs.length ?? 1}
+          runs={settings?.runs ?? NO_RUNS}
+          onRun={chooseRun}
           view={view}
           clock={clock(model, replay.now)}
           onShift={session.onShift}

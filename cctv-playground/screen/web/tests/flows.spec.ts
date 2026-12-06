@@ -2566,3 +2566,328 @@ test.describe("the assistant", () => {
     await expect(say(page)).toBeFocused();
   });
 });
+
+// ---- the second run (step 12) -----------------------------------------------------------------------------------
+test.describe("the second run", () => {
+  const BASE = "20261204-121359-r1";
+  const NS = "20261204-141838";
+  const BASE_AT = "2018-03-11T";
+  const NS_AT = "2026-01-01T";
+  const runButton = (page: Page) => page.locator("header").getByRole("button", { name: /^Run 2026/ });
+  const menu = (page: Page) => page.getByRole("menu", { name: "Recorded runs" });
+  const items = (page: Page) => menu(page).getByRole("menuitemradio");
+  const choose = async (page: Page, name: string) => {
+    await runButton(page).click();
+    await menu(page).getByRole("menuitemradio", { name: new RegExp(name) }).click();
+  };
+  const views = (page: Page) => page.locator('nav[aria-label="Views"]');
+  const sessionOf = async (page: Page, run: string) => (await page.request.get(`/api/session?run=${run}`)).json();
+
+  test.beforeEach(async ({ page }) => {
+    // a net: a model call is never answered by a model, and never left waiting
+    await page.route("**/api/assistant/turn", (route) => route.abort());
+    await page.route("**/report-draft", (route) => route.abort());
+  });
+
+  /** Both runs started, the base run at 13:59:55 and the never-seen run at 12:03:30. */
+  async function both(page: Page) {
+    await fresh(page, { run: NS, front: "12:03:30" });
+    await fresh(page, { run: BASE, front: "13:59:55" });
+  }
+
+  test("the run button opens a menu with one item per run", async ({ page }) => {
+    await both(page);
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    const button = runButton(page);
+    await expect(button).toHaveAttribute("aria-haspopup", "menu");
+    await expect(button).toHaveAttribute("aria-expanded", "false");
+    await expect(menu(page)).toHaveCount(0);
+    await button.click();
+    await expect(button).toHaveAttribute("aria-expanded", "true");
+    await expect(menu(page)).toBeVisible();
+    await expect(items(page)).toHaveCount(3);
+    expect(await items(page).evaluateAll((els) => els.map((e) => e.getAttribute("aria-checked")))).toEqual(["true", "false", "false"]);
+    await expect(items(page).nth(0).locator("strong")).toHaveText("Demo site (real clips)");
+    await expect(items(page).nth(0).locator(".fsub")).toHaveText("20261204-121359-r1. 7 cameras, 8 cards, 14 minutes. Site rules on.");
+    await expect(items(page).nth(1).locator("strong")).toHaveText("Never-seen footage");
+    await expect(items(page).nth(1).locator(".fsub")).toHaveText("20261204-141838. 15 cameras, 19 cards, 10 minutes. No site records: site rules off.");
+    await expect(menu(page).locator(".fsub", { hasText: "Each run keeps its own session and its own shift log." })).toBeVisible();
+    await expect(menu(page).getByText("Each run keeps its own session and its own shift log.")).not.toHaveAttribute("role", "menuitem");
+    // the label of the button starts with what it shows
+    expect(await button.getAttribute("aria-label")).toMatch(/^Run 20261204-121359-r1/);
+  });
+
+  test("the keys: Enter opens, the arrows move, End goes to the last, Escape closes", async ({ page }) => {
+    await both(page);
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    await runButton(page).focus();
+    await page.keyboard.press("Enter");
+    await expect(menu(page)).toBeVisible();
+    await expect(items(page).nth(0)).toBeFocused();                 // the checked one
+    await page.keyboard.press("ArrowDown");
+    await expect(items(page).nth(1)).toBeFocused();
+    await page.keyboard.press("End");
+    await expect(items(page).nth(2)).toBeFocused();
+    await page.keyboard.press("ArrowDown");                          // wraps
+    await expect(items(page).nth(0)).toBeFocused();
+    await page.keyboard.press("ArrowUp");                            // wraps
+    await expect(items(page).nth(2)).toBeFocused();
+    await page.keyboard.press("Home");
+    await expect(items(page).nth(0)).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(menu(page)).toHaveCount(0);
+    await expect(runButton(page)).toBeFocused();
+    await expect(runButton(page)).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("Space opens, Tab closes, a click outside closes, and the focus is back on the button each time", async ({ page }) => {
+    await both(page);
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    await runButton(page).focus();
+    await page.keyboard.press("Space");
+    await expect(items(page).nth(0)).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(menu(page)).toHaveCount(0);
+    await expect(runButton(page)).toBeFocused();
+    await runButton(page).click();
+    await expect(menu(page)).toBeVisible();
+    await page.locator("main.stage").click({ position: { x: 5, y: 5 } });
+    await expect(menu(page)).toHaveCount(0);
+    await runButton(page).click();
+    await runButton(page).click();                                  // the button again closes it
+    await expect(menu(page)).toHaveCount(0);
+    await expect(runButton(page)).toBeFocused();
+  });
+
+  test("a key chooses: the checked run again changes nothing, another run switches", async ({ page }) => {
+    await both(page);
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    await runButton(page).focus();
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Enter");                              // the checked run
+    await expect(menu(page)).toHaveCount(0);
+    await expect(clock(page)).toHaveText("13:59:55");
+    await expect(page.locator("header .site-name")).toHaveText("Demo site (real clips)");
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Space");
+    await expect(page.locator("header .site-name")).toHaveText("Never-seen footage");
+    await expect(runButton(page)).toBeFocused();
+  });
+
+  test("choosing Never-seen footage shows its own session, header, clock and queue", async ({ page }) => {
+    await both(page);
+    await page.goto("/?t=13:59:55&open=A-009#/inbox");
+    await ready(page);
+    await expect(clock(page)).toHaveText("13:59:55");
+    await choose(page, "Never-seen footage");
+    await expect(page.locator("header .site-name")).toHaveText("Never-seen footage");
+    await expect(page.locator("header")).toContainText("No site records: site rules are off for this run");
+    await expect(clock(page)).toHaveText("12:03:30");
+    await expect(page.locator("section.board .strip")).toHaveCount(17);
+    await expect(page.locator(".bhead > span")).toHaveText("1 high, 15 medium, 1 not confirmed by the agent");
+    expect(page.url()).toContain(`run=${NS}`);
+    expect(page.url()).not.toContain("t=");
+    expect(page.url()).not.toContain("open=");
+    await expect(runButton(page)).toHaveText(new RegExp(NS));
+    await expect(views(page).getByText("Site rules")).toHaveAttribute("aria-disabled", "true");
+    await expect(menu(page)).toHaveCount(0);
+    await expect(runButton(page)).toBeFocused();
+    // the replay of the run that was left is paused, and so is this one
+    await expect(page.locator("footer").getByRole("button", { name: "Play the replay" })).toBeVisible();
+    await page.waitForTimeout(700);
+    await expect(clock(page)).toHaveText("12:03:30");
+  });
+
+  test("the open card and the looking-back view are cleared, and the view stays", async ({ page }) => {
+    await both(page);
+    await page.goto("/?look=13:53:20&open=A-002#/log");
+    await ready(page);
+    await expect(page.locator(".band.look")).toBeVisible();
+    await choose(page, "Never-seen footage");
+    await expect(page.locator("header .site-name")).toHaveText("Never-seen footage");
+    await expect(page.locator(".band.look")).toHaveCount(0);
+    await expect(clock(page)).toHaveText("12:03:30");
+    expect(page.url()).not.toContain("look=");
+    expect(page.url()).not.toContain("open=");
+    expect(page.url()).toContain("#/log");
+    await expect(views(page).locator("a[aria-current=page]")).toHaveText("Shift log");
+    await expect(page.locator("ol.logt")).toBeVisible();
+    await page.goto(`/?run=${NS}#/inbox`);
+    await ready(page);
+    await expect(page.locator("article.detail")).not.toContainText("A-002");
+  });
+
+  test("each run keeps its own session", async ({ page }) => {
+    await both(page);
+    await page.goto("/?t=13:59:55&open=A-009#/inbox");
+    await ready(page);
+    await page.getByRole("button", { name: "Acknowledge" }).click();
+    await expect(page.locator("h2", { hasText: "Acknowledged, not closed" }).locator(".count")).toHaveText("1");
+    await choose(page, "Never-seen footage");
+    await expect(clock(page)).toHaveText("12:03:30");
+    await expect(page.locator("h2", { hasText: "Acknowledged, not closed" }).locator(".count")).toHaveText("0");
+    await choose(page, "Demo site");
+    await expect(page.locator("header .site-name")).toHaveText("Demo site (real clips)");
+    await expect(clock(page)).toHaveText("13:59:55");
+    await expect(page.locator("h2", { hasText: "Acknowledged, not closed" }).locator(".count")).toHaveText("1");
+    await expect(page.locator('ol[aria-label="Acknowledged, not closed"] .cid')).toHaveText("A-009");
+    const other = await sessionOf(page, NS);
+    expect(other.events.filter((e: any) => e.run && e.run !== NS)).toEqual([]);
+    expect(other.events.filter((e: any) => e.type === "acknowledged")).toEqual([]);
+    expect(other.front).toBe(`${NS_AT}12:03:30`);
+    const mine = await sessionOf(page, BASE);
+    expect(mine.events.filter((e: any) => e.type === "acknowledged").map((e: any) => e.card)).toEqual(["A-009"]);
+    expect(mine.events.every((e: any) => !e.run || e.run === BASE)).toBe(true);
+  });
+
+  test("a run that is not started asks for its own name; the other run's name is not used", async ({ page }) => {
+    await fresh(page, { run: NS, name: null });
+    await fresh(page, { run: BASE, name: "First guard", front: "13:59:55" });
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    await expect(page.getByRole("button", { name: /^On shift First guard/ })).toBeVisible();
+    await choose(page, "Never-seen footage");
+    const dialog = page.getByRole("dialog", { name: "Who is on shift?" });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByLabel("Name")).toHaveValue("");
+    await dialog.getByLabel("Name").fill("Second guard");
+    await dialog.getByRole("button", { name: "Start the shift" }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /^On shift Second guard/ })).toBeVisible();
+    expect((await sessionOf(page, NS)).on_shift).toBe("Second guard");
+    expect((await sessionOf(page, BASE)).on_shift).toBe("First guard");
+    await choose(page, "Demo site");
+    await expect(page.getByRole("button", { name: /^On shift First guard/ })).toBeVisible();
+  });
+
+  test("acceptance 3 on the never-seen run: A-011 stays in the queue until a person closes it", async ({ page }) => {
+    await fresh(page, { run: NS, front: "12:03:30" });
+    await page.goto(`/?run=${NS}#/inbox`);
+    await ready(page);
+    await expect(clock(page)).toHaveText("12:03:30");
+    await expect(strip(page, "A-011")).toContainText("Not confirmed by the agent");
+    // the end of the run: nobody closed it
+    await page.request.post("/api/session/front", { data: { run: NS, replay_time: `${NS_AT}12:10:00` } });
+    await page.reload();
+    await ready(page);
+    await expect(clock(page)).toHaveText("12:10:00");
+    await expect(strip(page, "A-011")).toBeVisible();
+    await strip(page, "A-011").locator("button.open").click();
+    await panel(page).getByRole("button", { name: "Confirm and close" }).click();
+    await expect(strip(page, "A-011")).toHaveCount(0);
+    const closed = (await sessionOf(page, NS)).events.filter((e: any) => e.type === "closed");
+    expect(closed.map((e: any) => [e.card, e.what, e.by])).toEqual([["A-011", "confirm", NAME]]);
+  });
+
+  test("acceptance 3 on the base run: A-002 and A-003 stay in the queue until a person closes them", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    await expect(strip(page, "A-002")).toBeVisible();
+    await expect(strip(page, "A-003")).toBeVisible();
+    await page.request.post("/api/session/front", { data: { run: BASE, replay_time: `${BASE_AT}14:04:00` } });
+    await page.goto("about:blank");
+    await page.goto("/#/inbox");
+    await ready(page);
+    await expect(clock(page)).toHaveText("14:04:00");
+    await expect(strip(page, "A-002")).toBeVisible();
+    await expect(strip(page, "A-003")).toBeVisible();
+    await page.request.post("/api/cards/A-002/close", { data: { run: BASE, what: "real", reason: "Guard sent, handled on site", note: "", replay_time: `${BASE_AT}14:04:00` } });
+    await page.reload();
+    await ready(page);
+    await expect(strip(page, "A-002")).toHaveCount(0);
+    await expect(strip(page, "A-003")).toBeVisible();
+  });
+
+  test("site rules on the never-seen run: the address says why, the item does nothing, and no rule route is called", async ({ page }) => {
+    await fresh(page, { run: NS, front: "12:03:30" });
+    const calls: string[] = [];
+    page.on("request", (r) => { if (r.url().includes("/api/rules")) calls.push(`${r.method()} ${new URL(r.url()).pathname}`); });
+    await page.goto(`/?run=${NS}#/rules`);
+    await ready(page);
+    await expect(page.locator("main")).toContainText("Site rules are off for this run.");
+    await expect(page.getByRole("button", { name: /Suggest a rule/ })).toHaveCount(0);
+    await page.goto(`/?run=${NS}#/rules/new/1`);
+    await expect(page.locator("main")).toContainText("Site rules are off for this run.");
+    const before = page.url();
+    await views(page).getByText("Site rules").click();
+    expect(page.url()).toBe(before);
+    expect(new Set(calls)).toEqual(new Set(["GET /api/rules"]));
+  });
+
+  test("on the never-seen run a card offers no Suggest a rule", async ({ page }) => {
+    await fresh(page, { run: NS, front: "12:03:30" });
+    await page.goto(`/?run=${NS}&t=12:03:30&open=A-015#/inbox`);
+    await ready(page);
+    await expect(panel(page)).toBeVisible();
+    await expect(page.getByText("Suggest a rule")).toHaveCount(0);
+  });
+
+  test("switching to the never-seen run from the rules view shows the off box", async ({ page }) => {
+    await both(page);
+    await page.goto("/?t=13:59:55#/rules");
+    await ready(page);
+    await expect(page.getByRole("heading", { name: "Site rules" }).first()).toBeVisible();
+    await choose(page, "Never-seen footage");
+    await expect(page.locator("main")).toContainText("Site rules are off for this run.");
+    await expect(page.locator("main")).not.toContainText("R-001");
+    expect(page.url()).toContain("#/rules");
+  });
+
+  test("with one run listed the run is plain text and there is no menu button", async ({ page }) => {
+    await page.route("**/api/settings", async (route) => {
+      const response = await route.fetch();
+      const body = await response.json();
+      body.runs = body.runs.slice(0, 1);
+      await route.fulfill({ response, json: body });
+    });
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    await expect(page.locator("header")).toContainText("Recorded run 20261204-121359-r1");
+    await expect(page.locator("header .right .fsub", { hasText: "Recorded run" })).toHaveText("Recorded run 20261204-121359-r1");
+    await expect(page.locator("header button[aria-haspopup]")).toHaveCount(0);
+    await expect(runButton(page)).toHaveCount(0);
+  });
+
+  test("the menu is its own layer: the header keeps its height", async ({ page }) => {
+    await both(page);
+    for (const width of [1280, 768, 360]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("about:blank");
+      await page.goto("/?t=13:59:55#/inbox");
+      await ready(page);
+      const header = page.locator("header");
+      const closed = await header.boundingBox();
+      const main = await page.locator("main.stage").boundingBox();
+      await runButton(page).click();
+      await expect(menu(page)).toBeVisible();
+      const open = await header.boundingBox();
+      expect(open!.height).toBe(closed!.height);
+      expect((await page.locator("main.stage").boundingBox())!.y).toBe(main!.y);
+      const box = await menu(page).boundingBox();
+      expect(box!.y).toBeGreaterThanOrEqual(closed!.y + closed!.height - 1);   // under the button, over the page
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+    }
+  });
+
+  test("the never-seen run's panel at 12:03:30 reads as the artboard does", async ({ page }) => {
+    await fresh(page, { run: NS, front: "12:03:30" });
+    await page.goto(`/?run=${NS}&t=12:03:30&open=A-015#/inbox`);
+    await ready(page);
+    const p = panel(page);
+    await expect(p.locator("p.proc").first()).toContainText("What to do.");
+    await expect(p).toContainText("Target: acknowledge within 60 s");
+    await expect(strip(page, "A-001").locator(".over")).toHaveText("Overdue");
+    await expect(checkRow(page, "Roster")).toContainText("No roster");
+    await expect(checkRow(page, "Badge log")).toContainText("No door");
+    await page.getByRole("button", { name: "Close with a reason" }).click();
+    await expect(page.getByRole("form", { name: "Close this alert" })).toContainText("Close A-008 with the same reason");
+  });
+});

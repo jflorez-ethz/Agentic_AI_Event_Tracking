@@ -164,6 +164,22 @@ const NEVER_SEEN = "20261204-141838";
 const rulesFresh = (page: Page) => fresh(page, { front: "13:59:55" });
 const SAVE_FAILED = "The rule file could not be written: the disk is full. The rules in use have not changed.";
 
+/** Both runs started: the base run at 13:59:55 and the never-seen run at 12:03:30. */
+async function bothRuns(page: Page): Promise<void> {
+  await fresh(page, { run: NEVER_SEEN, front: "12:03:30" });
+  await fresh(page, { run: BASE_RUN, front: "13:59:55" });
+}
+
+/** The settings answer lists the first run only: the header shows the run as text. */
+async function oneRun(page: Page): Promise<void> {
+  await page.route("**/api/settings", async (route) => {
+    const response = await route.fetch();
+    const body = await response.json();
+    body.runs = body.runs.slice(0, 1);
+    await route.fulfill({ response, json: body });
+  });
+}
+
 /** The edit form of R-002 changed into the car-park rule: the check allows it and the test warns. */
 async function carParkEdit(page: Page): Promise<void> {
   await page.getByRole("checkbox", { name: "Lobby" }).uncheck();
@@ -375,6 +391,15 @@ export const states: ScreenState[] = [
   { name: "rules-looking-back", path: "/?look=13:53:20#/rules", before: rulesFresh },
   { name: "rules-off-for-run", path: `/?run=${NEVER_SEEN}&t=12:03:30#/rules`, before: (page) => fresh(page, { run: NEVER_SEEN }),
     setup: async (page) => { await page.getByText("Site rules are off for this run.").first().waitFor(); } },
+  // the second run (step 12): the run menu, the never-seen run's inbox and its close form and log, one run as text
+  { name: "run-menu-open", path: "/?t=13:59:55#/inbox", before: bothRuns,
+    setup: async (page) => { await page.locator("header").getByRole("button", { name: /^Run 2026/ }).click(); await page.getByRole("menu", { name: "Recorded runs" }).waitFor(); },
+    layer: ".menu" },
+  { name: "second-run", path: `/?run=${NEVER_SEEN}&t=12:03:30&open=A-015#/inbox`, before: (page) => fresh(page, { run: NEVER_SEEN, front: "12:03:30" }) },
+  { name: "second-run-close-form", path: `/?run=${NEVER_SEEN}&t=12:03:30&open=A-015#/inbox`, before: (page) => fresh(page, { run: NEVER_SEEN, front: "12:03:30" }), setup: closeForm },
+  { name: "second-run-log", path: `/?run=${NEVER_SEEN}&t=12:03:30#/log`, before: (page) => fresh(page, { run: NEVER_SEEN, front: "12:03:30" }) },
+  { name: "run-as-text", path: "/?t=13:59:55#/inbox", before: async (page) => { await rulesFresh(page); await oneRun(page); },
+    setup: async (page) => { await page.locator("header").getByText("Recorded run").waitFor(); } },
   { name: "rules-save-failed", path: "/?t=13:59:55#/rules",
     before: async (page) => { await rulesFresh(page); await page.route("**/api/rules/save", (route) => route.fulfill({ status: 500, json: { error: SAVE_FAILED } })); },
     setup: async (page) => {

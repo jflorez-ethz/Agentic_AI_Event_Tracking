@@ -26,7 +26,7 @@ export interface Replay {
 /**
  * The replay clock. It starts paused at 0 (or at `start.t`). While playing, the front grows by the wall seconds
  * that passed times the speed, checked every 250 ms and shown as a whole second. It stops at the end of the run.
- * A new run id resets it. `start.look` starts a look back at that time when it is before the front.
+ * A new run id resets it to `start.t`, paused. `start.look` starts a look back at that time when it is before the front.
  */
 export function useReplay(model: RunModel | null, start?: { t?: number; paused?: boolean; look?: number | null }): Replay {
   const runId = model?.run.id ?? null;
@@ -35,7 +35,6 @@ export function useReplay(model: RunModel | null, start?: { t?: number; paused?:
   const look = start?.look ?? null;
 
   const exact = useRef(first);              // the front with its fraction; the state holds the whole second
-  const seen = useRef<string | null>(runId); // the run the front belongs to
   const [front, setFront] = useState(Math.floor(first));
   const [playing, setPlaying] = useState(start?.paused === false && first < duration);
   const [speed, setSpeed] = useState<Speed>(1);
@@ -45,17 +44,17 @@ export function useReplay(model: RunModel | null, start?: { t?: number; paused?:
   const modelNow = useRef(model);
   modelNow.current = model;
 
-  // another run: start again at 0 (the first run of the page starts where the address says, and may look back)
-  useEffect(() => {
-    if (runId === seen.current) return;
-    const firstRun = seen.current === null;
-    seen.current = runId;
-    exact.current = firstRun ? first : 0;
-    setFront(Math.floor(exact.current));
-    setView(firstRun && look !== null ? lookTarget(exact.current, look) : null);
+  // another run: the replay starts again where `start` says (the front of that run's session), paused, with no look.
+  // This is done while drawing, so the screen never shows the new run at the old run's time.
+  const [seenRun, setSeenRun] = useState<string | null>(runId);
+  if (runId !== seenRun) {
+    setSeenRun(runId);
+    exact.current = first;
+    setFront(Math.floor(first));
+    setView(look !== null ? lookTarget(first, look) : null);
     setPlaying(false);
     setSpeed(1);
-  }, [runId, first, look]);
+  }
 
   useEffect(() => {
     if (!playing) return;

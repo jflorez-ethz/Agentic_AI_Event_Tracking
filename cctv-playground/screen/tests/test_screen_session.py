@@ -418,3 +418,67 @@ def test_every_line_has_its_four_keys_first(client, settings):
     for line in log_of(settings):
         assert list(line)[:4] == ["type", "replay_time", "wall_time", "by"]
         datetime.fromisoformat(line["wall_time"])
+
+
+# ---- the second run (step 12) -----------------------------------------------------------------------------------
+def test_two_runs_have_their_own_folders_logs_names_and_fronts(client, settings):
+    start(client, BASE, "First guard")
+    start(client, NEVER_SEEN, "Second guard")
+    assert folder_of(settings) != folder_of(settings, NEVER_SEEN)
+    assert (folder_of(settings) / "session.jsonl").is_file() and (folder_of(settings, NEVER_SEEN) / "session.jsonl").is_file()
+    front(client, DAY + "13:59:55")
+    front(client, DAY2 + "12:03:30", NEVER_SEEN)
+    one = client.get("/api/session", params={"run": BASE}).json()
+    two = client.get("/api/session", params={"run": NEVER_SEEN}).json()
+    assert (one["on_shift"], one["front"]) == ("First guard", DAY + "13:59:55")
+    assert (two["on_shift"], two["front"]) == ("Second guard", DAY2 + "12:03:30")
+    assert {line["run"] for line in log_of(settings) if "run" in line} == {BASE}
+    assert {line["run"] for line in log_of(settings, NEVER_SEEN) if "run" in line} == {NEVER_SEEN}
+    assert {line["by"] for line in log_of(settings) if line["by"]} == {"First guard"}
+    assert {line["by"] for line in log_of(settings, NEVER_SEEN) if line["by"]} == {"Second guard"}
+
+
+def test_a_start_an_event_and_a_reset_in_one_run_leave_the_other_run_as_it_was(client, settings):
+    start(client, NEVER_SEEN, "Second guard")
+    front(client, DAY2 + "12:03:30", NEVER_SEEN)
+    kept = hashes(folder_of(settings, NEVER_SEEN))
+    assert start(client, BASE, "First guard").status_code == 200
+    assert hashes(folder_of(settings, NEVER_SEEN)) == kept
+    front(client, DAY + "13:59:55")
+    assert event(client, "acknowledged", "A-009", DAY + "13:59:55").status_code == 200
+    assert hashes(folder_of(settings, NEVER_SEEN)) == kept
+    assert client.post("/api/session/reset", json={"run": BASE}).status_code == 200
+    assert hashes(folder_of(settings, NEVER_SEEN)) == kept
+    assert client.get("/api/session", params={"run": NEVER_SEEN}).json()["on_shift"] == "Second guard"
+
+
+def test_the_settings_of_one_run_list_one_run(settings):
+    import dataclasses
+    from fastapi.testclient import TestClient
+    from screen.server.app import create_app
+    one = dataclasses.replace(settings, runs=settings.runs[:1])
+    runs = TestClient(create_app(one)).get("/api/settings").json()["runs"]
+    assert [r["id"] for r in runs] == [BASE]
+    assert (runs[0]["name"], runs[0]["cameras"], runs[0]["cards"], runs[0]["minutes"], runs[0]["rules_on"]) == ("Demo site (real clips)", 7, 8, 14, True)
+
+
+def test_the_never_seen_run_has_site_rules_off_and_every_changing_rule_route_is_a_409(client, settings):
+    start(client, NEVER_SEEN)
+    got = client.get("/api/rules", params={"run": NEVER_SEEN})
+    assert got.status_code == 200 and got.json()["rules_on"] is False and got.json()["rules"] == [] and got.json()["why_off"]
+    before = hashes(folder_of(settings, NEVER_SEEN))
+    at = DAY2 + "12:03:30"
+    rule = {"name": "Car park: quiet", "status": "draft", "then": "explain", "kinds": ["after_hours_person"], "areas": ["Car park"],
+            "when": {"days": ["sun"], "from": "13:00", "to": "15:00"}, "words": "The car park is open.", "source": "user"}
+    calls = [
+        client.post("/api/rules/check", json={"run": NEVER_SEEN, "rule": rule}),
+        client.post("/api/rules/test", json={"run": NEVER_SEEN, "rule": rule}),
+        client.post("/api/rules/save", json={"run": NEVER_SEEN, "rule": rule, "replay_time": at}),
+        client.post("/api/rules/suggest", json={"run": NEVER_SEEN, "card": "A-003", "replay_time": at}),
+        client.delete("/api/rules/R-001", params={"run": NEVER_SEEN, "replay_time": at}),
+        client.post("/api/rules/reset", json={"run": NEVER_SEEN, "replay_time": at}),
+        client.post("/api/rules/wish", json={"run": NEVER_SEEN, "text": "Detect smoke", "needs": "perception"}),
+    ]
+    assert [c.status_code for c in calls] == [409] * len(calls)
+    assert all(c.json()["error"].startswith("Site rules are off for this run.") for c in calls)
+    assert hashes(folder_of(settings, NEVER_SEEN)) == before

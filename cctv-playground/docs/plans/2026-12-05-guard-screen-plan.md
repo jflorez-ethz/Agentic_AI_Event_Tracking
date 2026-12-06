@@ -441,3 +441,6 @@ Choices taken where the brief and the notes are silent, or where two sources dif
 59. **"Stop"** drops the answer on the page. The call itself is not undone: a real call that was already sent is still paid.
 60. **The cost shown by the existing assistant.** `rules_assistant.Session.turn` counts the earlier answers of a conversation again from the second turn on, so its `requests` and `cost_usd`, and its rows in `runs/usage.jsonl`, run high in a long conversation. That module is not changed here. The page does not show these numbers.
 61. **A file written outside the folder by mistake.** While step 11 was built, a subagent copied one of its own source files to `/tmp/_a.py` and deleted it in the same session.
+62. **The run menu** hangs under the header as its own layer and closes with Escape, Tab or a press outside; the focus goes back to its button. Choosing a run keeps the view, drops `t`, `look` and `open` from the address, pauses the run that was left, and shows the other run at its own front.
+63. **"What was checked" lists Roster, Badge log, Video,** in the order of the strip's three cells. The artboards order these rows in three different ways.
+64. **A card opened by the address** (`open=`) writes no `opened` line. A click on a strip or on a link does.

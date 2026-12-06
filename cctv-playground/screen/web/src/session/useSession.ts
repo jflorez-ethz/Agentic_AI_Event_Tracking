@@ -80,10 +80,12 @@ export function useSession(wantedRun: string | null): SessionHook {
     return err instanceof ServerDown ? err.message : NOT_ANSWERING;
   }, []);
 
-  const merge = useCallback((answer: Written) => {
+  /** Take the lines a call wrote into the session of `run`. After a switch to another run, the answer of a call for the run that was left is dropped. */
+  const merge = useCallback((answer: Written, run: string) => {
     setDown(false);
-    if (answer.front && latest.current) known.current = Math.max(known.current, toS(latest.current.model, answer.front));
-    setSession((s) => s && mergeWritten(s, answer));
+    if (latest.current?.run !== run) return;
+    if (answer.front) known.current = Math.max(known.current, toS(latest.current.model, answer.front));
+    setSession((s) => (s && s.run === run ? mergeWritten(s, answer) : s));
   }, []);
 
   const load = useCallback(async () => {
@@ -94,6 +96,7 @@ export function useSession(wantedRun: string | null): SessionHook {
       const run = wantedRun ?? (found.runs.find((r) => r.default) ?? found.runs[0])?.id;
       const answer = await getSession(run);
       known.current = asked.current = frontOf(answer);
+      waiting.current = null;
       setSession(answer);
       setDown(false);
     } catch (err) {
@@ -127,7 +130,7 @@ export function useSession(wantedRun: string | null): SessionHook {
     try {
       const answer = await setOnShift(current.run, name, toIso(current.model, at));
       asked.current = Math.max(asked.current, at);
-      merge(answer);
+      merge(answer, current.run);
       return null;
     } catch (err) {
       return failed(err, false);
@@ -144,7 +147,7 @@ export function useSession(wantedRun: string | null): SessionHook {
       const at = waiting.current ?? s;
       waiting.current = null;
       try {
-        merge(await sendFront(current.run, toIso(current.model, at)));
+        merge(await sendFront(current.run, toIso(current.model, at)), current.run);
       } catch (err) {
         asked.current = known.current;
         failed(err, true);
@@ -158,7 +161,7 @@ export function useSession(wantedRun: string | null): SessionHook {
     asked.current = Math.max(asked.current, s);
     void enqueue(async () => {
       try {
-        merge(await postEvent(current.run, type, card, toIso(current.model, s)));
+        merge(await postEvent(current.run, type, card, toIso(current.model, s)), current.run);
       } catch (err) {
         asked.current = known.current;
         failed(err, true);
@@ -172,7 +175,7 @@ export function useSession(wantedRun: string | null): SessionHook {
     try {
       const answer = await closeCard(current.run, card, what, reason, note, toIso(current.model, s));
       asked.current = Math.max(asked.current, s);
-      merge(answer);
+      merge(answer, current.run);
       return null;
     } catch (err) {
       return failed(err, false);
@@ -183,7 +186,7 @@ export function useSession(wantedRun: string | null): SessionHook {
     const current = latest.current;
     if (!current) throw new Error(NOT_ANSWERING);
     const answer = await draftReport(current.run, card);
-    merge({ front: answer.front ?? null, events: answer.events ?? [] });   // an answer without session lines changes nothing
+    merge({ front: answer.front ?? null, events: answer.events ?? [] }, current.run);   // an answer without session lines changes nothing
     return answer;
   }), [enqueue, merge]);
 

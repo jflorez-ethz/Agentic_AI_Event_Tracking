@@ -18,3 +18,10 @@
 .gs .fbtn.who{max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere;padding-top:4px;padding-bottom:4px}
 /* from 1340 px the window does not scroll: a long shift log scrolls inside the stage */
 .gs.fit .stage.col{overflow:auto}
+/* the run menu: its own layer under the header, so it never pushes the header or the page */
+.gs .head1{position:relative;z-index:30}
+.gs .runmenu{display:inline-flex}
+.gs .runmenu .menu{position:absolute;top:calc(100% + 4px);right:24px;z-index:40;width:max-content;max-width:min(520px,calc(100vw - 24px))}
+.gs .menu p.fsub{padding:4px 12px 6px}
+.gs .menu button strong,.gs .menu button .fsub{overflow-wrap:anywhere}
+@media (max-width:700px){.gs .runmenu .menu{right:12px;left:12px;width:auto;max-width:none}}

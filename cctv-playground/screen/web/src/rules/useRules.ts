@@ -45,7 +45,8 @@ export function useRules(
   written: () => void,
 ): RulesHook {
   const run = model.run.id;
-  const [overview, setOverview] = useState<Overview | null>(null);
+  const [found, setOverview] = useState<Overview | null>(null);
+  const overview = found && found.run === run ? found : null;   // the rules of another run are never shown for this one
   const [unread, setUnread] = useState<string | null>(null);
   const [failure, setFailure] = useState<Failure | null>(null);
   const modelNow = useRef(model);
