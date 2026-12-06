@@ -451,7 +451,7 @@ class Session:
                          "why not.]")
         parts += ["[The person says:]", text]
         self.notes, self.pending, self.wishes = [], [], []
-        t0, reply = time.perf_counter(), None
+        t0, reply, earlier = time.perf_counter(), None, len(self.history)
         with capture_run_messages() as messages:
             try:
                 result = self.agent.run_sync("\n".join(parts), deps=self, message_history=self.history,
@@ -462,7 +462,8 @@ class Session:
                 self.pending, self.wishes = [], []
                 reply = (f"The assistant could not answer ({type(err).__name__}: {err}). "[:300]
                          + "Nothing was saved in this turn.")
-        responses = [m for m in messages if isinstance(m, ModelResponse)]
+        # The captured list starts with the earlier turns (message_history): count only this turn's answers.
+        responses = [m for m in messages[earlier:] if isinstance(m, ModelResponse)]
         row = log_call(provider="anthropic", model=self.model_id,
                        input_tokens=sum(m.usage.input_tokens or 0 for m in responses),
                        output_tokens=sum(m.usage.output_tokens or 0 for m in responses),
