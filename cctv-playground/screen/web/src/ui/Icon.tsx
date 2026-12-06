@@ -74,3 +74,18 @@ export function PauseIcon() {
 export function PlayIcon() {
   return <svg width="12" height="14" viewBox="0 0 12 14" {...hidden}><path d="M1.5 1l9.5 6-9.5 6z" fill="currentColor" /></svg>;
 }
+
+/** A note: a circle with an "i". */
+export function Info() {
+  return <svg width="22" height="22" viewBox="0 0 22 22" {...hidden} fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="9" /><path d="M11 10v6M11 6.2v.8" /></svg>;
+}
+
+/** A warning: a circle with an exclamation mark. */
+export function Warning() {
+  return <svg width="22" height="22" viewBox="0 0 22 22" {...hidden} fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="9" /><path d="M11 6v6.5M11 15.4v.8" /></svg>;
+}
+
+/** A padlock: what no rule can do. */
+export function Padlock() {
+  return <svg width="22" height="22" viewBox="0 0 22 22" {...hidden} fill="none" stroke="currentColor" strokeWidth="2"><rect x="4" y="10" width="14" height="9" rx="1" /><path d="M7 10V7a4 4 0 018 0v3" /></svg>;
+}

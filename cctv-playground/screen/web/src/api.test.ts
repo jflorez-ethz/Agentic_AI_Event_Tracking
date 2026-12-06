@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ApiError, ServerDown, closeCard, draftReport, getReportFacts, postEvent, reportFront, resetSession, setOnShift, startSession } from "./api";
+import { ApiError, ServerDown, addWish, checkRule, closeCard, dropRule, getRules, resetRules, saveRule, suggestRule, testRule, draftReport, getReportFacts, postEvent, reportFront, resetSession, setOnShift, startSession } from "./api";
 
 function answer(status: number, body: unknown) {
   return vi.fn(async (_url: string, _init?: RequestInit) => new Response(typeof body === "string" ? body : JSON.stringify(body), { status }));
@@ -84,5 +84,58 @@ describe("the report draft", () => {
     expect(got.front).toBe("2018-03-11T14:00:40");
     expect(got.events.map((e) => [e.type, e.card, e.flags])).toEqual([["report_drafted", "A-009", 0]]);
     expect(got.summary).toBe("s");
+  });
+});
+
+describe("the calls of the site rules", () => {
+  it("sends each call to its own route, and a drop as DELETE", async () => {
+    const fetcher = answer(200, { events: [], rules: {} });
+    vi.stubGlobal("fetch", fetcher);
+    await getRules("r1");
+    await checkRule("r1", { name: "x" });
+    await testRule("r1", { only: "R-001" });
+    await testRule("r1", { rule: { name: "x" } });
+    await saveRule("r1", { name: "x" }, "2018-03-11T13:59:55");
+    await saveRule("r1", { name: "x" }, "2018-03-11T13:59:55", "A-003");
+    await dropRule("r1", "R-004", "2018-03-11T13:59:55");
+    await resetRules("r1", "2018-03-11T13:59:55");
+    await addWish("r1", "Detect smoke", "perception");
+    const sent = fetcher.mock.calls.map(([url, init]) => {
+      const i = init as RequestInit | undefined;
+      return [url, i?.method ?? "GET", i?.body ? JSON.parse(i.body as string) : null];
+    });
+    expect(sent).toEqual([
+      ["/api/rules?run=r1", "GET", null],
+      ["/api/rules/check", "POST", { run: "r1", rule: { name: "x" } }],
+      ["/api/rules/test", "POST", { run: "r1", only: "R-001" }],
+      ["/api/rules/test", "POST", { run: "r1", rule: { name: "x" } }],
+      ["/api/rules/save", "POST", { run: "r1", rule: { name: "x" }, replay_time: "2018-03-11T13:59:55" }],
+      ["/api/rules/save", "POST", { run: "r1", rule: { name: "x" }, replay_time: "2018-03-11T13:59:55", from_alert: "A-003" }],
+      ["/api/rules/R-004?run=r1&replay_time=2018-03-11T13%3A59%3A55", "DELETE", null],
+      ["/api/rules/reset", "POST", { run: "r1", replay_time: "2018-03-11T13:59:55" }],
+      ["/api/rules/wish", "POST", { run: "r1", text: "Detect smoke", needs: "perception" }],
+    ]);
+  });
+
+  it("gives the server's own sentence when a rule change is refused", async () => {
+    vi.stubGlobal("fetch", answer(409, { error: "This is before the front (13:59:55). Nothing was logged." }));
+    await expect(saveRule("r1", {}, "2018-03-11T13:50:00")).rejects.toMatchObject({ status: 409, message: "This is before the front (13:59:55). Nothing was logged." });
+  });
+});
+
+describe("a rule suggested from an alert", () => {
+  it("posts the card and the replay time, and answers the draft", async () => {
+    const fetcher = answer(200, { front: null, events: [], rules: {}, rule: { id: "R-004" } });
+    vi.stubGlobal("fetch", fetcher);
+    const got = await suggestRule("r1", "A-003", "2018-03-11T13:59:55");
+    const [url, init] = fetcher.mock.calls[0];
+    expect([url, (init as RequestInit).method, JSON.parse((init as RequestInit).body as string)])
+      .toEqual(["/api/rules/suggest", "POST", { run: "r1", card: "A-003", replay_time: "2018-03-11T13:59:55" }]);
+    expect(got.rule.id).toBe("R-004");
+  });
+
+  it("gives the server's sentence when the alert cannot start a rule", async () => {
+    vi.stubGlobal("fetch", answer(409, { error: "A-001 is already explained by rule R-001." }));
+    await expect(suggestRule("r1", "A-001", "2018-03-11T13:59:55")).rejects.toMatchObject({ status: 409, message: "A-001 is already explained by rule R-001." });
   });
 });

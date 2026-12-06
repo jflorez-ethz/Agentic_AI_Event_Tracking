@@ -1,4 +1,5 @@
 // Every call to the local server goes through this file.
+import type { CheckAnswer, Overview, Rule, RuleChanged, Suggested, TestAnswer } from "./rules/types";
 import type { RunModel, SessionEvent } from "./state/types";
 
 /** The server refused the call. `message` is its own plain sentence. */
@@ -19,10 +20,11 @@ export class ServerDown extends Error {
   }
 }
 
-async function call<T>(url: string, body?: unknown): Promise<T> {
+async function call<T>(url: string, body?: unknown, method?: "DELETE"): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(url, body === undefined ? undefined
+    response = await fetch(url, method ? { method }
+      : body === undefined ? undefined
       : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   } catch {
     throw new ServerDown();
@@ -128,3 +130,19 @@ export const getReportFacts = (run: string, card: string) =>
 /** The one paid call: it asks a model to write the report text. Only a press on "Draft the report" sends it. The answer also holds the session line it wrote (`report_drafted`). */
 export const draftReport = (run: string, card: string) =>
   call<ReportDraft & Written>(`/api/cards/${encodeURIComponent(card)}/report-draft`, { run, confirm_paid: true });
+
+// ---- site rules: the working copy on the server ------------------------------------------------------------------
+
+export const getRules = (run: string) => call<Overview>(`/api/rules?run=${encodeURIComponent(run)}`);
+export const checkRule = (run: string, rule: Rule | Partial<Rule>) => call<CheckAnswer>("/api/rules/check", { run, rule });
+/** The rule tester, in code: one rule of the working copy alone (`only`), or a rule not yet saved with the active rules. No model call. */
+export const testRule = (run: string, what: { rule: Rule | Partial<Rule> } | { only: string }) => call<TestAnswer>("/api/rules/test", { run, ...what });
+export const saveRule = (run: string, rule: Rule | Partial<Rule>, replayTime: string, fromAlert?: string) =>
+  call<RuleChanged>("/api/rules/save", fromAlert ? { run, rule, replay_time: replayTime, from_alert: fromAlert } : { run, rule, replay_time: replayTime });
+export const dropRule = (run: string, id: string, replayTime: string) =>
+  call<RuleChanged>(`/api/rules/${encodeURIComponent(id)}?run=${encodeURIComponent(run)}&replay_time=${encodeURIComponent(replayTime)}`, undefined, "DELETE");
+export const resetRules = (run: string, replayTime: string) => call<RuleChanged>("/api/rules/reset", { run, replay_time: replayTime });
+export const addWish = (run: string, text: string, needs: "perception" | "zones") => call<{ rules: Overview }>("/api/rules/wish", { run, text, needs });
+/** A draft rule made from the card's own alert. A second call for the same alert answers the same draft. */
+export const suggestRule = (run: string, card: string, replayTime: string) =>
+  call<Suggested>("/api/rules/suggest", { run, card, replay_time: replayTime });

@@ -32,7 +32,10 @@ export function Header({ run, count, runCount, view, clock, onShift, onName, ima
         <span className="fsub">{run.line}</span>
       </div>
       <nav aria-label="Views" className="views">
-        {VIEWS.map(({ view: v, label }) => (
+        {VIEWS.map(({ view: v, label }) => v === "rules" && !run.rules_on ? (
+          // a run without site records has no rules: the item is there, and off
+          <a key={v} className="fbtn" aria-disabled="true">{label}<span className="sr">, off for this run</span></a>
+        ) : (
           <a key={v} className="fbtn" href={`#/${v}`} aria-current={v === view ? "page" : undefined}>
             {label}
             {v === "inbox" && (

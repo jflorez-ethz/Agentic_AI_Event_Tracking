@@ -428,3 +428,11 @@ Choices taken where the brief and the notes are silent, or where two sources dif
 46. **Camera status times.** A status file gives microseconds from the start of the camera's own recording. The screen adds the camera's start in the site index to get site time. A period without an end runs to the end of the run. A broken status file gives no period and no error.
 47. **The band's "Show cameras"** only unfolds the bar. The bar's own button folds and unfolds it. Both are remembered.
 48. **The test settings list a third run,** `status-fixture`: the base sample with the camera-status fixture as its perception folder. The settings file of the screen itself is unchanged.
+49. **One working copy of the rules** per data folder: `runs/screen/rules.working.yaml`. It is written through a temporary file, so a failed write leaves the old file. A session's first line lists the working copy's active rules.
+50. **Which line a rule change writes.** A new rule: `rule_created`. A status that becomes active: `rule_switched_on`. A status that leaves active: `rule_switched_off`. Other fields changed: `rule_edited`. Nothing changed: no line and no write.
+51. **A suggested rule** takes the alert's area, both closed-zone kinds, its weekday, and the hours from one hour before the alert's hour to two hours after it. A second suggestion that would be the same rule answers the first draft. So A-007 gives A-003's draft.
+52. **Reset to starter rules** puts the starter file back as it is. Wishes in the working copy go with it.
+53. **While looking back** the rule views show a box and no form, and the test of an opened rule still runs, because it only reads.
+54. **After "Switch on the edited rule"** the screen shows that rule's own page, where its words are.
+55. **The tick before a warned switch-on** names the alerts and the place: "I have looked at A-003 and A-007. This activity is normal in the car park at that time."
+56. **The full no-overlap run** needs a longer time limit than Playwright's 30 seconds for each test; the npm script sets it.

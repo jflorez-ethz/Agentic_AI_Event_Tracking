@@ -26,7 +26,14 @@ export async function fresh(page: Page, opts: Fresh = {}): Promise<void> {
   const day: string = known.model.run.start.slice(0, 10);
   const site = (at: string) => (at.includes("T") ? at : `${day}T${at}`);
   const name = opts.name === undefined ? "Guard on duty" : opts.name;
-  await ok(await page.request.post("/api/session/reset", { data: { run, name } }), "reset");
+  await ok(await page.request.post("/api/session/reset", { data: { run, name: name ?? "Guard on duty" } }), "reset");
+  // the working copy of the rules is one file for the whole test server: a test that changed it must not leak into the next one
+  const rules = await (await page.request.get(`/api/rules?run=${run}`)).json();
+  if (rules.rules_on && (!rules.starter || rules.wishes.length > 0)) {
+    await ok(await page.request.post("/api/rules/reset", { data: { run, replay_time: known.model.run.start } }), "rules reset");
+    await ok(await page.request.post("/api/session/reset", { data: { run, name: name ?? "Guard on duty" } }), "reset again");   // the log starts clean
+  }
+  if (name === null) await ok(await page.request.post("/api/session/reset", { data: { run, name: null } }), "reset");
   if (opts.front && name !== null) {
     await ok(await page.request.post("/api/session/front", { data: { run, replay_time: site(opts.front) } }), "front");
   }

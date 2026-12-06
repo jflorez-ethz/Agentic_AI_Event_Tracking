@@ -1669,3 +1669,660 @@ test.describe("camera status", () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 });
+
+// ---- site rules (step 10, part A): the list, one rule, its edit form, the dialogs, and every other state ----------------------------------
+test.describe("site rules", () => {
+  const NS = "20261204-141838";
+  const ruleCard = (page: Page, id: string) => page.locator(`section.card[aria-labelledby="r-${id} h-${id}"]`);
+  const logRow = (page: Page, lead: string) => page.locator("ol.logt li", { has: page.locator(".what strong", { hasText: lead }) });
+  const afterCells = (page: Page) => page.locator("table.ba tbody tr td:not(:first-child)");
+  const SAVE_FAILED = "The rule file could not be written: the disk is full. The rules in use have not changed.";
+
+  /** A fresh session at the front 13:59:55, then the page. */
+  async function rules(page: Page, path = "/#/rules", opts: { run?: string; front?: string } = {}) {
+    await fresh(page, { run: opts.run, front: opts.front ?? "13:59:55" });
+    await page.goto(path);
+    await ready(page);
+    await expect(page.locator("main.stage h1")).toHaveCount(1);
+  }
+  const goLog = async (page: Page) => { await page.locator("nav[aria-label=Views]").getByRole("link", { name: "Shift log" }).click(); await expect(page.locator("ol.logt")).toBeVisible(); };
+
+  test("#/rules lists the three starter rules with their words and the table of what they change", async ({ page }) => {
+    await rules(page);
+    await expect(page.locator("main h1")).toHaveText("Site rules");
+    await expect(page.locator(".rhead .rid")).toHaveText(["R-001", "R-002", "R-003"]);
+    await expect(page.locator(".rhead .status")).toHaveText(["Active", "Active", "Active"]);
+    await expect(page.locator('nav[aria-label="Site rules"] a[aria-current="page"]')).toHaveText("Rules");
+    await expect(page.locator('nav[aria-label="Site rules"] a').last()).toHaveText(/^Wishes\s*0$/);
+    const r1 = ruleCard(page, "R-001");
+    await expect(r1.locator("dd").last()).toHaveText("Explains 3 of 11 alerts: A-001, A-004, A-006. Saves 3 agent calls.");
+    await expect(r1.locator("dd").last().getByRole("link")).toHaveText(["A-001", "A-004", "A-006"]);
+    await expect(r1.locator("dt")).toHaveText(["What it does", "Alerts", "Where", "Only when", "On this recording"]);
+    await expect(ruleCard(page, "R-002").locator("dd").last()).toHaveText("Matches no alert of this run.");
+    await expect(ruleCard(page, "R-003").locator("dt")).toContainText(["Question for the video"]);
+    await expect(ruleCard(page, "R-003").locator("dd").nth(4)).toHaveText("“Is the moving object a vehicle?”");
+    await expect(ruleCard(page, "R-003").locator("dd").last()).toHaveText("Matches no alert of this run. It has a video question: the video decides at run time, and the agent is still called.");
+    const cells = (await afterCells(page).allTextContents()).filter((t) => t !== "");
+    expect(cells).toEqual(["8", "8", "3", "3", "0", "3", "3", "0", "3"]);
+    await expect(page.locator("main")).toContainText("Run 20261204-121359-r1: 11 recorded alerts. Tested in code. No model call, no video read.");
+    await expect(page.getByRole("heading", { name: "What no rule can do" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "What a rule can do" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Reset to starter rules" })).toBeVisible();
+    await expect(r1.getByRole("link", { name: "Open R-001" })).toHaveAttribute("href", "#/rules/R-001");
+  });
+
+  test("an alert id on the list opens its card in the Inbox", async ({ page }) => {
+    await rules(page);
+    await ruleCard(page, "R-001").getByRole("link", { name: "A-004" }).click();     // a follow-up: its card is A-001
+    await expect(page.locator('nav[aria-label="Views"] a[aria-current="page"]')).toHaveText(/^Inbox/);
+    expect(page.url()).toContain("open=A-001");
+  });
+
+  test("Open R-001 shows the rule, who made it and its test; an alert id opens that card", async ({ page }) => {
+    await rules(page);
+    await page.getByRole("link", { name: "Open R-001" }).click();
+    await expect(page.locator("main h1")).toHaveText("R-001 Hall: people during a booked event");
+    await expect(page.locator('nav[aria-label="Site rules"] a[aria-current="page"]')).toHaveText("Rules");
+    await expect(page.getByRole("link", { name: "All rules" })).toHaveAttribute("href", "#/rules");
+    await expect(page.locator("dt", { hasText: "Made by" }).locator("xpath=following-sibling::dd[1]")).toHaveText("Starter rule.");
+    await expect(page.getByText("R-001 explains 3 alerts and changes no other.")).toBeVisible();
+    await expect(page.getByText("It would save 3 agent calls.")).toBeVisible();
+    await expect(page.locator("ol.res li")).toHaveCount(3);
+    await expect(page.locator("ol.res li").first()).toContainText("Recorded: explained by the agent. With this rule: explained by rule R-001.");
+    await expect(page.locator("ol.res li").first()).toContainText("Roster: Hall booking (event of about 20 people), Event booking, 13:00 to 15:00, for Hall.");
+    await expect(page.locator(".tbl")).toContainText("An entry for the camera's area at the time of the alert.");
+    await expect(page.locator(".tbl")).toContainText("The agent is not called.");
+    await page.locator("ol.res li").first().getByRole("link", { name: "A-001" }).click();
+    await expect(page.locator('nav[aria-label="Views"] a[aria-current="page"]')).toHaveText(/^Inbox/);
+    expect(page.url()).toContain("open=A-001");
+  });
+
+  test("a rule with a video question and a rule that matches nothing show their boxes", async ({ page }) => {
+    await rules(page, "/#/rules/R-003");
+    await expect(page.getByText("This rule asks the video a question.")).toBeVisible();
+    await expect(page.getByText("It matches no alert of this run.", { exact: false }).first()).toBeVisible();
+    await expect(page.locator(".tbl")).toContainText("A granted badge at Main gate in the 2 minutes before.");
+    await expect(page.locator(".tbl")).toContainText("Is the moving object a vehicle? The agent is still called.");
+    await expect(page.locator("div.warn")).toHaveCount(0);       // the two statements are boxes of their own, not warnings
+    await page.goto("/#/rules/R-002");
+    await expect(page.getByText("You can still switch it on. It will apply to alerts that arrive later.")).toBeVisible();
+    await expect(page.getByText("This rule asks the video a question.")).toHaveCount(0);
+  });
+
+  test("Switch off on a rule changes its status, the table and the shift log", async ({ page }) => {
+    await rules(page);
+    const r1 = ruleCard(page, "R-001");
+    await r1.getByRole("button", { name: "Switch off" }).click();
+    await expect(r1.locator(".status")).toHaveText("Off");
+    await expect(r1.getByRole("button", { name: "Switch on" })).toBeVisible();
+    await expect(page.locator("table.ba tr.in").first().locator("td").last()).toHaveText("0");      // by a rule
+    await expect(r1.locator("dd").last()).toHaveText("Explains 3 of 11 alerts: A-001, A-004, A-006. Saves 3 agent calls.");   // alone, as if on
+    await goLog(page);
+    const row = logRow(page, "R-001 switched off:");
+    await expect(row).toHaveCount(1);
+    await expect(row.locator(".who2")).toHaveText("Guard on duty");
+    await expect(row.locator(".what")).toContainText("Hall: people during a booked event");
+  });
+
+  test("Edit R-002: the old version stays until the edited one is tested and switched on", async ({ page }) => {
+    await rules(page, "/#/rules/R-002/edit");
+    await expect(page.locator("main h1")).toHaveText("Edit R-002");
+    await expect(page.getByText("R-002 stays active as it is")).toBeVisible();
+    const words = "Visitors are welcome in the lobby and the waiting area on Sunday afternoon.";
+    await page.getByLabel("Words on the card").fill(words);
+    await expect(page.locator("section[aria-labelledby=pw2] dl")).toContainText(words);            // rewritten as it is typed
+    await page.getByRole("button", { name: "Check and test" }).click();
+    await expect(page.getByText("R-002 matches no alert of this run.", { exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Switch on the edited rule" })).toBeVisible();
+    const before = await (await page.request.get("/api/rules?run=20261204-121359-r1")).json();
+    expect(before.rules[1].rule.words).toBe("The lobby and the waiting area are open to visitors on Sunday from 13:00 to 15:00.");
+    await page.getByRole("button", { name: "Back to the form" }).click();
+    await expect(page.getByLabel("Words on the card")).toHaveValue(words);
+    await page.getByRole("button", { name: "Check and test" }).click();
+    await page.getByRole("button", { name: "Switch on the edited rule" }).click();
+    await expect(page.locator("main h1")).toHaveText("R-002 Lobby and waiting area: open to visitors on Sunday afternoon");
+    await expect(page.locator("dt", { hasText: "Words on the card" }).locator("xpath=following-sibling::dd[1]")).toHaveText(`\u201C${words}\u201D`);
+    await goLog(page);
+    await expect(logRow(page, "R-002 edited:")).toHaveCount(1);
+    await expect(logRow(page, "R-002 edited:").locator(".who2")).toHaveText("Guard on duty");
+  });
+
+  test("the edit form: a locked kind cannot be ticked for an explain rule, and the check refuses a fall set to low", async ({ page }) => {
+    await rules(page, "/#/rules/R-002/edit");
+    const fall = page.getByRole("checkbox", { name: "Person on the floor" });
+    await expect(fall).toBeDisabled();
+    await expect(page.getByRole("checkbox", { name: "Fight" })).toBeDisabled();
+    await expect(page.getByRole("checkbox", { name: "Unattended object" })).toBeDisabled();
+    await expect(page.locator("label.chk.locked")).toHaveCount(3);
+    await page.getByRole("radio", { name: "Set a priority" }).check();
+    await expect(fall).toBeEnabled();
+    await expect(page.getByLabel("Question for the video")).toHaveCount(0);
+    await fall.check();
+    await page.getByLabel("Priority", { exact: true }).selectOption("low");
+    await page.getByRole("button", { name: "Check and test" }).click();
+    const box = page.getByRole("alert").filter({ hasText: "This rule is not allowed." });
+    await expect(box).toContainText("A priority rule cannot put person_down below high.");
+    await page.getByRole("radio", { name: "Explain the alert" }).check();
+    await expect(fall).toBeDisabled();
+    await expect(fall).not.toBeChecked();
+  });
+
+  test("a rule that explains a fall is refused by the check, whatever the form", async ({ page }) => {
+    await rules(page, "/#/rules/R-002/edit");
+    const answer = await (await page.request.post("/api/rules/check", { data: { run: "20261204-121359-r1", rule: { name: "Fall", then: "explain", areas: ["Lobby"], kinds: ["person_down"], when: { days: [], from: "13:00", to: "15:00" }, words: "x" } } })).json();
+    expect(answer.ok).toBe(false);
+    expect(answer.problems[0]).toContain("A fall, a fight and an unattended object can never be explained by a rule.");
+  });
+
+  test("Drop asks first; Cancel keeps the rule; Drop R-003 removes it and the shift log says so", async ({ page }) => {
+    await rules(page, "/#/rules/R-003");
+    await page.getByRole("button", { name: "Drop", exact: true }).click();
+    const dialog = page.getByRole("alertdialog", { name: "Drop R-003?" });
+    await expect(dialog).toContainText("The rule leaves the working copy. Alerts it already explained stay as they are, each still waiting for a person. The change goes into the shift log.");
+    await dialog.getByRole("button", { name: "Cancel" }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(page.locator("main h1")).toHaveText("R-003 Drop-off loop: the guard arriving by car");
+    await page.getByRole("button", { name: "Drop", exact: true }).click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "Drop R-003" }).click();
+    await expect(page.locator("main h1")).toHaveText("Site rules");
+    await expect(page.locator(".rhead .rid")).toHaveText(["R-001", "R-002"]);
+    await goLog(page);
+    await expect(logRow(page, "R-003 dropped:")).toHaveCount(1);
+    await expect(logRow(page, "R-003 dropped:").locator(".who2")).toHaveText("Guard on duty");
+  });
+
+  test("Reset to starter rules asks first, puts the rules back and the shift log says so", async ({ page }) => {
+    await rules(page);
+    await ruleCard(page, "R-001").getByRole("button", { name: "Switch off" }).click();
+    await expect(ruleCard(page, "R-001").locator(".status")).toHaveText("Off");
+    await page.getByRole("button", { name: "Reset to starter rules" }).click();
+    const dialog = page.getByRole("alertdialog", { name: "Put the starter rules back?" });
+    await expect(dialog).toContainText("The working copy goes back to the 3 starter rules. Your edits are dropped. The change goes into the shift log.");
+    await dialog.getByRole("button", { name: "Cancel" }).click();
+    await expect(ruleCard(page, "R-001").locator(".status")).toHaveText("Off");
+    await page.getByRole("button", { name: "Reset to starter rules" }).click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "Reset to starter rules" }).click();
+    await expect(page.locator(".rhead .status")).toHaveText(["Active", "Active", "Active"]);
+    await goLog(page);
+    await expect(logRow(page, "Starter rules put back:")).toHaveCount(1);
+    await expect(logRow(page, "Starter rules put back:").locator(".who2")).toHaveText("Guard on duty");
+  });
+
+  test("while looking back every control that changes a rule is off, and the way back turns them on", async ({ page }) => {
+    await rules(page, "/?look=13:53:20#/rules");
+    const box = page.locator(".note2", { hasText: "Rules cannot be changed while you are looking back." });
+    await expect(box).toContainText("Return to the front, 13:59:55, to edit, test or switch a rule.");
+    const r1 = ruleCard(page, "R-001");
+    await expect(r1.getByRole("button", { name: "Switch off" })).toHaveAttribute("aria-disabled", "true");
+    await expect(page.getByRole("button", { name: "Reset to starter rules" })).toHaveAttribute("aria-disabled", "true");
+    await r1.getByRole("button", { name: "Switch off" }).click({ force: true });         // pressed anyway: nothing happens
+    await expect(r1.locator(".status")).toHaveText("Active");
+    await page.goto("/?look=13:53:20#/rules/R-002/edit");
+    await expect(page.getByLabel("Name", { exact: true })).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Check and test" })).toHaveAttribute("aria-disabled", "true");
+    await page.goto("/?look=13:53:20#/rules");
+    await page.locator("main").getByRole("button", { name: "Return to the front", exact: true }).click();
+    await expect(box).toHaveCount(0);
+    await expect(r1.getByRole("button", { name: "Switch off" })).not.toHaveAttribute("aria-disabled", "true");
+    await r1.getByRole("button", { name: "Switch off" }).click();
+    await expect(r1.locator(".status")).toHaveText("Off");
+  });
+
+  test("a run without site records: the navigation item is off and the rules address says why", async ({ page }) => {
+    await rules(page, `/?run=${NS}&t=12:03:30#/rules`, { run: NS, front: "12:03:30" });
+    const item = page.locator('nav[aria-label="Views"]').getByText("Site rules");
+    await expect(item).toHaveAttribute("aria-disabled", "true");
+    await expect(item).toContainText(", off for this run");
+    await expect(page.locator("main")).toContainText("Site rules are off for this run.");
+    await expect(page.locator("main")).toContainText("A rule reads the roster, the badge log and the closed zones. Run 20261204-141838, never-seen footage, has none of them.");
+    await expect(page.locator('nav[aria-label="Site rules"]')).toHaveCount(0);
+    await page.goto(`/?run=${NS}&t=12:03:30#/rules/R-001/edit`);
+    await expect(page.locator("main")).toContainText("Site rules are off for this run.");
+  });
+
+  test("a save that fails shows the server's sentence and Try again", async ({ page }) => {
+    await rules(page);
+    await page.route("**/api/rules/save", (route) => route.fulfill({ status: 500, json: { error: SAVE_FAILED } }));
+    const r1 = ruleCard(page, "R-001");
+    await r1.getByRole("button", { name: "Switch off" }).click();
+    const box = page.getByRole("alert").filter({ hasText: "The change was not saved." });
+    await expect(box).toContainText(SAVE_FAILED);
+    await expect(r1.locator(".status")).toHaveText("Active");
+    await page.unroute("**/api/rules/save");
+    await page.getByRole("button", { name: "Try again" }).click();
+    await expect(r1.locator(".status")).toHaveText("Off");
+    await expect(box).toHaveCount(0);
+  });
+
+  test("a keyboard alone runs the test of a rule again", async ({ page }) => {
+    await rules(page, "/#/rules/R-001");
+    await expect(page.getByText("R-001 explains 3 alerts and changes no other.")).toBeVisible();
+    let reached = false;
+    for (let i = 0; i < 120 && !reached; i++) {
+      await page.keyboard.press("Tab");
+      reached = await page.evaluate(() => document.activeElement?.textContent === "Test again");
+    }
+    expect(reached).toBe(true);
+    const asked = page.waitForRequest((r) => r.url().includes("/api/rules/test"));
+    await page.keyboard.press("Enter");
+    await asked;
+    await expect(page.getByText("R-001 explains 3 alerts and changes no other.")).toBeVisible();
+  });
+
+  test("Wishes: nothing yet, and a wish once the server has one", async ({ page }) => {
+    await rules(page, "/#/rules/wishes");
+    await expect(page.locator("main h1")).toHaveText("Wishes");
+    await expect(page.getByRole("heading", { name: "No wishes yet" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Describe the site to the assistant" })).toHaveAttribute("href", "#/rules/new/1");
+    await expect(page.locator('nav[aria-label="Site rules"] a[aria-current="page"]')).toHaveText(/^Wishes\s*0$/);
+    await page.request.post("/api/rules/wish", { data: { run: "20261204-121359-r1", text: "Detect smoke in the hall", needs: "perception" } });
+    await page.request.post("/api/rules/wish", { data: { run: "20261204-121359-r1", text: "Tell me when the door by the stairs is propped open", needs: "zones" } });
+    await page.reload();
+    await ready(page);
+    await expect(page.locator("main")).toContainText("\u201CDetect smoke in the hall\u201D");
+    await expect(page.locator("main")).toContainText("Needs the perception chain.");
+    await expect(page.locator("main")).toContainText("Needs a zone drawn on the image.");
+    await expect(page.locator('nav[aria-label="Site rules"] a[aria-current="page"]')).toHaveText(/^Wishes\s*2$/);
+  });
+
+  test("the New rule tab links to the first step of the new rule", async ({ page }) => {
+    await rules(page);
+    await page.locator('nav[aria-label="Site rules"]').getByRole("link", { name: "New rule" }).click();
+    await expect(page.locator("main h1")).toHaveText("New rule: describe it");
+    await expect(page.locator('nav[aria-label="Site rules"] a[aria-current="page"]')).toHaveText("New rule");
+  });
+
+  test("a rule that does not exist says so, and the rules view of the Header is the current one", async ({ page }) => {
+    await rules(page, "/#/rules/R-009");
+    await expect(page.locator("main h1")).toHaveText("There is no rule R-009.");
+    await expect(page.locator('nav[aria-label="Views"] a[aria-current="page"]')).toHaveText("Site rules");
+  });
+
+  test("a rule change keeps the cards on screen and moves nothing in the inbox that is already there", async ({ page }) => {
+    await rules(page);
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    const ids = await page.locator("section.board .strip .cid").allTextContents();
+    await page.goto("/#/rules");
+    await ruleCard(page, "R-001").getByRole("button", { name: "Switch off" }).click();
+    await expect(ruleCard(page, "R-001").locator(".status")).toHaveText("Off");
+    await page.locator("nav[aria-label=Views]").getByRole("link", { name: /^Inbox/ }).click();
+    await expect(page.locator("section.board .strip .cid")).toHaveText(ids);
+  });
+});
+
+test.describe("site rules: the tick before a switch-on", () => {
+  test("a test that warns needs the tick; only the last button writes the rule", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/#/rules/R-002/edit");
+    await ready(page);
+    await page.getByRole("checkbox", { name: "Lobby" }).uncheck();
+    await page.getByRole("checkbox", { name: "Waiting area" }).uncheck();
+    await page.getByRole("checkbox", { name: "Car park" }).check();
+    await page.getByRole("button", { name: "Check and test" }).click();
+    const warning = page.getByRole("note").filter({ hasText: "Warning." });
+    await expect(warning).toContainText("It explains 2 alerts that the recorded run sent to the guard: A-003, A-007.");
+    await expect(warning.getByRole("link")).toHaveText(["A-003", "A-007"]);
+    const save = page.getByRole("button", { name: "Switch on the edited rule" });
+    await expect(save).toHaveAttribute("aria-disabled", "true");
+    await save.click({ force: true });                                      // pressed anyway: nothing is written
+    const old = await (await page.request.get("/api/rules?run=20261204-121359-r1")).json();
+    expect(old.rules[1].rule.areas).toEqual(["Lobby", "Waiting area"]);
+    const tick = page.getByRole("checkbox", { name: "I have looked at A-003 and A-007. This activity is normal in the car park at that time." });
+    await tick.check();
+    await expect(save).not.toHaveAttribute("aria-disabled", "true");
+    await save.click();
+    await expect(page.locator("main h1")).toContainText("R-002");
+    const now = await (await page.request.get("/api/rules?run=20261204-121359-r1")).json();
+    expect(now.rules[1].rule.areas).toEqual(["Car park"]);
+    expect(now.starter).toBe(false);
+  });
+});
+
+test.describe("new rule", () => {
+  const RUN = "20261204-121359-r1";
+  const NAME = "Guard on duty";
+  const SENT = "It explains 2 alerts that the recorded run sent to the guard: A-003, A-007.";
+  const stepper = (page: Page) => page.locator('ol.stepper[aria-label="New rule, four steps"]');
+  const logRow = (page: Page, lead: string) => page.locator("ol.logt li", { has: page.locator(".what strong", { hasText: lead }) });
+  const afterCells = (page: Page) => page.locator("table.ba tbody tr td:not(:first-child)");
+  const api = async (page: Page) => (await page.request.get(`/api/rules?run=${RUN}`)).json();
+  const goLog = async (page: Page) => { await page.locator("nav[aria-label=Views]").getByRole("link", { name: "Shift log" }).click(); await expect(page.locator("ol.logt")).toBeVisible(); };
+
+  /** The panel of A-003 at 13:59:55, then "Suggest a rule from this alert". */
+  async function suggest(page: Page) {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55&open=A-003#/inbox");
+    await ready(page);
+    await page.getByRole("link", { name: "Suggest a rule from this alert" }).click();
+    await expect(page.locator("main h1")).toHaveText("New rule: describe it");
+    await expect(page.getByLabel("From", { exact: true })).toHaveValue("12:00");
+  }
+  /** The form of step 1, changed as test 2 of the brief says. */
+  async function changeTheDraft(page: Page) {
+    await page.getByLabel("From", { exact: true }).fill("13:00");
+    await page.getByLabel("Name", { exact: true }).fill("Car park: open on Sunday afternoon");
+    await page.getByLabel("Words on the card").fill("The car park is open on Sunday from 13:00 to 15:00.");
+  }
+  async function toStep4(page: Page) {
+    await suggest(page);
+    await changeTheDraft(page);
+    await page.getByRole("button", { name: "Go to the draft" }).click();
+    await page.getByRole("button", { name: "Test on the recorded alerts" }).click();
+    await page.getByRole("button", { name: "Go to Switch on" }).click();
+    await expect(page.locator("main h1")).toHaveText("New rule: switch it on");
+  }
+
+  test("Suggest a rule from the panel of A-003 makes the draft and fills in the form", async ({ page }) => {
+    await suggest(page);
+    expect(page.url()).toContain("#/rules/new/1?rule=R-004");
+    await expect(page.locator('nav[aria-label="Site rules"] a[aria-current="page"]')).toHaveText("New rule");
+    await expect(stepper(page).locator("li")).toHaveText(["1Describe", "2Draft", "3Test", "4Switch on"]);
+    await expect(stepper(page).locator('li[aria-current="step"]')).toHaveText("1Describe");
+    const note = page.locator(".note2");
+    await expect(note).toHaveText("Started from alert A-003: CAM-02 Car park, movement in a closed zone, Sunday 13:51:20. Saved as draft R-004.");
+    await expect(note.getByRole("link", { name: "A-003" })).toBeVisible();
+    await expect(page.getByRole("checkbox", { name: "Car park" })).toBeChecked();
+    await expect(page.getByRole("checkbox", { name: "Sun", exact: true })).toBeChecked();
+    await expect(page.getByRole("checkbox", { name: "Mon", exact: true })).not.toBeChecked();
+    await expect(page.getByLabel("From", { exact: true })).toHaveValue("12:00");
+    await expect(page.getByLabel("To", { exact: true })).toHaveValue("15:00");
+    await expect(page.getByLabel("Name", { exact: true })).toHaveValue("Car park: activity on Sunday around 13:00");
+    await expect(page.getByRole("heading", { name: "Fill in the form" })).toBeVisible();
+    await expect(page.getByText("Code only. No model call.")).toBeVisible();
+    await goLog(page);
+    const row = logRow(page, "R-004 created");
+    await expect(row).toHaveCount(1);
+    await expect(row.locator(".what")).toContainText("as a draft, from alert A-003.");
+    await expect(row.locator(".who2")).toHaveText(NAME);
+    expect((await api(page)).rules.map((r: any) => [r.rule.id, r.rule.status])).toEqual([["R-001", "active"], ["R-002", "active"], ["R-003", "active"], ["R-004", "draft"]]);
+  });
+
+  test("the four steps: describe, read the draft, test it, switch it on", async ({ page }) => {
+    await suggest(page);
+    await changeTheDraft(page);
+    await page.getByRole("button", { name: "Go to the draft" }).click();
+
+    await expect(page.locator("main h1")).toHaveText("New rule: read the draft");
+    expect(page.url()).toContain("#/rules/new/2?rule=R-004");
+    await expect(stepper(page).locator('li[aria-current="step"]')).toHaveText("2Draft");
+    await expect(stepper(page).locator("li").first()).toContainText("Describe, done");
+    const draft = page.locator("section.card.draft");
+    await expect(draft.locator(".rid")).toHaveText("R-004");
+    await expect(draft.getByRole("heading", { level: 2 })).toHaveText("Car park: open on Sunday afternoon");
+    await expect(draft.locator(".status")).toHaveText("Draft");
+    await expect(draft).toContainText("Area Car park.");
+    await expect(draft).toContainText("On Sunday, from 13:00 to 15:00.");
+    await expect(draft.getByRole("textbox", { name: "Words on the card" })).toHaveValue("The car park is open on Sunday from 13:00 to 15:00.");
+    await expect(page.locator(".note2").first()).toHaveText("Checked: this rule is allowed. It explains closed-zone alerts only.");
+    await expect(draft.getByRole("link", { name: "Edit where" })).toHaveAttribute("href", "#/rules/new/1?rule=R-004&focus=where");
+    await expect(page.getByRole("heading", { name: "What comes next" })).toBeVisible();
+    await expect(page.locator("section[aria-labelledby=nx2]")).toContainText("Code runs the rule on the 11 recorded alerts of run 20261204-121359-r1. No model call.");
+
+    await page.getByRole("button", { name: "Test on the recorded alerts" }).click();
+    await expect(page.locator("main h1")).toHaveText("New rule: test it");
+    expect(page.url()).toContain("#/rules/new/3?rule=R-004");
+    const test = page.locator("section.card.strong");
+    await expect(test.locator(".rid")).toHaveText("R-004");
+    await expect(test.locator(".status")).toHaveText("Draft");
+    await expect(test.locator("p strong").first()).toHaveText("R-004 explains 2 alerts and changes no other.");
+    await expect(test).toContainText("It would save 2 agent calls.");
+    const warning = page.getByRole("note").filter({ hasText: "Warning." });
+    await expect(warning).toHaveText(`Warning. ${SENT} With this rule on, they reach the guard marked as explained, not as high alerts.`);
+    await expect(warning.getByRole("link")).toHaveText(["A-003", "A-007"]);
+    await expect(test.locator("ol.res li")).toHaveCount(2);
+    await expect(page.getByRole("heading", { name: "All active rules, with R-004" })).toBeVisible();
+    expect((await afterCells(page).allTextContents()).filter((t) => t !== "")).toEqual(["8", "6", "3", "5", "0", "5", "3", "0", "5"]);
+    await expect(page.locator("p.fine")).toHaveText("R-001 explains A-001, A-004 and A-006. R-004 explains A-003 and A-007. The other 6 alerts do not change.");
+
+    await page.getByRole("button", { name: "Go to Switch on" }).click();
+    await expect(page.locator("main h1")).toHaveText("New rule: switch it on");
+    expect(page.url()).toContain("#/rules/new/4?rule=R-004");
+    const on = page.locator("section.card.strong");
+    await expect(on.locator("p.words")).toHaveText("\u201CThe car park is open on Sunday from 13:00 to 15:00.\u201D");
+    await expect(on).toContainText(`Switched on by ${NAME}, the name on shift.`);
+    const tick = page.getByRole("checkbox", { name: "I have looked at A-003 and A-007. This activity is normal in the car park at that time." });
+    await expect(tick).not.toBeChecked();
+    const switchOn = page.getByRole("button", { name: "Switch on R-004" });
+    await expect(switchOn).toHaveAttribute("aria-disabled", "true");
+    await switchOn.click({ force: true });                                // pressed anyway: nothing is written
+    expect((await api(page)).rules[3].rule.status).toBe("draft");
+    const reset = page.getByRole("button", { name: "Reset session and replay" });
+    await expect(reset).toHaveAttribute("aria-disabled", "true");
+    await expect(page.locator("section[aria-labelledby=w4] li")).toHaveCount(4);
+    await expect(page.locator("section[aria-labelledby=w4] .fine")).toHaveText("Ready once the rule is on. It starts the recording again at 13:50:00 with R-004 on. The session log is cleared and starts with the list of active rules.");
+    await tick.check();
+    await expect(switchOn).not.toHaveAttribute("aria-disabled", "true");
+    await switchOn.click();
+    await expect(on.locator(".status")).toHaveText("Active");
+    await expect(switchOn).toHaveCount(0);
+    await expect(page.locator(".note2").filter({ hasText: "R-004 is on." })).toHaveText("R-004 is on. It applies to alerts that arrive from now on. Alerts already in the inbox do not change.");
+    await expect(reset).not.toHaveAttribute("aria-disabled", "true");
+    expect((await api(page)).rules[3].rule.status).toBe("active");
+    await goLog(page);
+    await expect(logRow(page, "R-004 switched on:")).toHaveCount(1);
+    await expect(logRow(page, "R-004 switched on:").locator(".who2")).toHaveText(NAME);
+  });
+
+  test("after the switch-on the inbox keeps A-003 and A-007 high; after Reset session and replay both arrive explained by R-004", async ({ page }) => {
+    await toStep4(page);
+    await page.getByRole("checkbox", { name: /^I have looked at/ }).check();
+    await page.getByRole("button", { name: "Switch on R-004" }).click();
+    await expect(page.locator("section.card.strong .status")).toHaveText("Active");
+    // the inbox, on another page of the same session: nothing that is already there has changed
+    const other = await page.context().newPage();
+    await other.goto("/?t=13:59:55#/inbox");
+    await ready(other);
+    await expect(other.locator(".bhead > span")).toHaveText("5 high, 1 medium, 1 explained by records");
+    await expect(strip(other, "A-003")).not.toContainText("By rule R-004");
+    await expect(strip(other, "A-007")).not.toContainText("By rule R-004");
+    await other.close();
+    await expect(page.getByRole("button", { name: "Reset session and replay" })).not.toHaveAttribute("aria-disabled", "true");
+    await page.getByRole("button", { name: "Reset session and replay" }).click();
+    const dialog = page.getByRole("alertdialog", { name: "Reset this session?" });
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole("button", { name: "Reset session" }).click();
+    await expect(dialog).toHaveCount(0);
+    expect(page.url()).toContain("#/inbox");
+    await expect(clock(page)).toHaveText(/^13:50:0\d$/);
+    await expect(page.locator("footer").getByRole("button", { name: "Pause the replay" })).toBeVisible();     // it plays from the start
+    const first = (await (await page.request.get(`/api/session?run=${RUN}`)).json()).events[0];
+    expect(first.rules.map((r: any) => r.id)).toEqual(["R-001", "R-002", "R-003", "R-004"]);
+    await page.goto("/?t=13:59:55&open=A-003#/inbox");
+    await ready(page);
+    await expect(page.locator(".bhead > span")).toHaveText("3 high, 1 medium, 3 explained by records");
+    await expect(strip(page, "A-003").locator(".fact.two")).toContainText("By rule R-004.");
+    await expect(strip(page, "A-007").locator(".fact.two")).toContainText("By rule R-004.");
+    await goLog(page);
+    await expect(page.locator("ol.logt > li:not(.hd)").last().locator(".what")).toContainText("R-004");
+  });
+
+  test("an address with a rule that is not a draft goes to the page of that rule", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/#/rules/new/3?rule=R-001");
+    await ready(page);
+    await expect(page.locator("main h1")).toContainText("R-001");
+    expect(page.url()).toContain("#/rules/R-001");
+    await page.goto("/#/rules/new/2?rule=R-077");
+    await expect(page.getByText("There is no rule R-077.").first()).toBeVisible();
+  });
+
+  test("a new rule from nothing: a refused rule shows the check's message and stays on step 1", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/#/rules/new/1");
+    await ready(page);
+    await expect(page.locator("main h1")).toHaveText("New rule: describe it");
+    await expect(page.locator(".note2")).toHaveCount(0);                              // no alert started it
+    await page.getByLabel("Name", { exact: true }).fill("Car park: quiet");
+    await page.getByRole("checkbox", { name: "Person in a closed zone" }).check();
+    await page.getByRole("checkbox", { name: "Car park" }).check();
+    await page.getByLabel("Words on the card").fill("Nobody should be in the car park.");
+    await page.getByRole("button", { name: "Go to the draft" }).click();
+    const box = page.getByRole("alert").filter({ hasText: "This rule is not allowed." });
+    await expect(box).toContainText("An explain rule needs a time window, a roster entry or a badge.");
+    await expect(page.locator("main h1")).toHaveText("New rule: describe it");
+    expect((await api(page)).rules).toHaveLength(3);                                  // nothing was saved
+    await page.getByRole("link", { name: "Cancel" }).click();
+    await expect(page.locator("main h1")).toHaveText("Site rules");
+  });
+
+  test("Keep as a draft and leave: the list shows the draft, and opening it goes on from step 2", async ({ page }) => {
+    await suggest(page);
+    await page.getByRole("button", { name: "Go to the draft" }).click();
+    await page.getByRole("button", { name: "Test on the recorded alerts" }).click();
+    await expect(page.locator("main h1")).toHaveText("New rule: test it");
+    await page.getByRole("button", { name: "Keep as a draft and leave" }).click();
+    await expect(page.locator("main h1")).toHaveText("Site rules");
+    expect(page.url()).toContain("#/rules");
+    const card = page.locator('section.card[aria-labelledby="r-R-004 h-R-004"]');
+    await expect(card.locator(".status")).toHaveText("Draft");
+    await card.getByRole("link", { name: "Open R-004" }).click();
+    await expect(page.locator("main h1")).toHaveText("New rule: read the draft");
+    expect(page.url()).toContain("#/rules/new/2?rule=R-004");
+    await page.getByRole("link", { name: "Edit where" }).click();
+    await expect(page.locator("main h1")).toHaveText("New rule: describe it");
+    await expect(page.getByRole("checkbox", { name: "Car park" })).toBeFocused();
+    await page.getByRole("link", { name: "Cancel" }).click();                         // a draft that was only just made stays as it is
+    expect((await api(page)).rules[3].rule.status).toBe("draft");
+  });
+
+  test("keys alone go through the four steps to the switch-on", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55&open=A-003#/inbox");
+    await ready(page);
+    const pressTo = async (words: string) => {
+      for (let i = 0; i < 400; i++) {
+        const here = await page.evaluate((words) => {
+          const el = document.activeElement as HTMLElement | null;
+          const name = (el?.closest("label")?.textContent ?? el?.textContent ?? "").trim();
+          return name.startsWith(words);
+        }, words);
+        if (here) return;
+        await page.keyboard.press("Tab");
+      }
+      throw new Error(`The keyboard did not reach ${words}`);
+    };
+    await pressTo("Suggest a rule from this alert");
+    await page.keyboard.press("Enter");
+    await expect(page.locator("main h1")).toHaveText("New rule: describe it");
+    await pressTo("Go to the draft");
+    await page.keyboard.press("Enter");
+    await expect(page.locator("main h1")).toHaveText("New rule: read the draft");
+    await pressTo("Test on the recorded alerts");
+    await page.keyboard.press("Enter");
+    await expect(page.locator("main h1")).toHaveText("New rule: test it");
+    await pressTo("Go to Switch on");
+    await page.keyboard.press("Enter");
+    await expect(page.locator("main h1")).toHaveText("New rule: switch it on");
+    await pressTo("I have looked at A-003 and A-007.");
+    await page.keyboard.press("Space");
+    await pressTo("Switch on R-004");
+    await page.keyboard.press("Enter");
+    await expect(page.locator("section.card.strong .status")).toHaveText("Active");
+    expect((await api(page)).rules[3].rule.status).toBe("active");
+  });
+
+  test("a rule that matches nothing says so, and is switched on without a tick", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/#/rules/new/1");
+    await ready(page);
+    await page.getByLabel("Name", { exact: true }).fill("Staff room: quiet on Sunday");
+    await page.getByRole("checkbox", { name: "Person in a closed zone" }).check();
+    await page.getByRole("checkbox", { name: "Staff room" }).check();
+    await page.getByRole("checkbox", { name: "Sun", exact: true }).check();
+    await page.getByLabel("From", { exact: true }).fill("13:00");
+    await page.getByLabel("To", { exact: true }).fill("15:00");
+    await page.getByLabel("Words on the card").fill("The staff room is quiet on Sunday afternoon.");
+    await page.getByRole("button", { name: "Go to the draft" }).click();
+    await expect(page.locator("main h1")).toHaveText("New rule: read the draft");
+    await page.getByRole("button", { name: "Test on the recorded alerts" }).click();
+    await expect(page.locator(".note2").filter({ hasText: "It matches no alert of this run." })).toHaveText("It matches no alert of this run. You can still switch it on. It will apply to alerts that arrive later.");
+    await expect(page.locator("section.card.strong p strong").first()).toHaveText("R-004 matches no alert of this run.");
+    await page.getByRole("button", { name: "Go to Switch on" }).click();
+    await expect(page.getByRole("checkbox")).toHaveCount(0);
+    const switchOn = page.getByRole("button", { name: "Switch on R-004" });
+    await expect(switchOn).not.toHaveAttribute("aria-disabled", "true");
+    await switchOn.click();
+    await expect(page.locator("section.card.strong .status")).toHaveText("Active");
+  });
+
+  test("Ask the assistant is drawn and off: pressing it sends nothing", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/#/rules/new/1");
+    await ready(page);
+    const ask = page.getByRole("button", { name: "Ask the assistant" });
+    await expect(ask).toHaveAttribute("aria-disabled", "true");
+    await expect(page.getByLabel("What is normal on this site?")).toBeVisible();
+    await expect(page.getByText("Calls a model through the local server, about half a cent for a conversation. The assistant only writes a draft. A person tests it and switches it on.")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Recorded example, 4 December 2026" })).toHaveCount(0);   // step 11
+    await page.getByLabel("What is normal on this site?").fill("People are in the hall on Sunday afternoons");
+    const sent: string[] = [];
+    page.on("request", (r) => { if (r.url().includes("/api/")) sent.push(`${r.method()} ${r.url()}`); });
+    await ask.click({ force: true });
+    await page.waitForTimeout(400);
+    expect(sent).toEqual([]);
+    expect((await api(page)).rules).toHaveLength(3);
+  });
+
+  test("a suggestion that is refused says why, and the form stays empty", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/#/rules/new/1?from=A-001");
+    await ready(page);
+    await expect(page.getByRole("alert").filter({ hasText: "A-001 is already explained by rule R-001." })).toBeVisible();
+    expect((await api(page)).rules).toHaveLength(3);
+  });
+
+  test("while looking back the path shows the box and no form", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?look=13:53:20#/rules/new/1?from=A-003");
+    await ready(page);
+    await expect(page.locator("main h1")).toHaveText("New rule: describe it");
+    await expect(page.getByText("Rules cannot be changed while you are looking back.")).toBeVisible();
+    await expect(page.locator("form")).toHaveCount(0);
+    expect((await api(page)).rules).toHaveLength(3);                                  // looking back writes nothing
+  });
+
+  test("a failed switch-on says so, keeps the draft, and Try again writes it", async ({ page }) => {
+    await toStep4(page);
+    await page.getByRole("checkbox", { name: /^I have looked at/ }).check();
+    await page.route("**/api/rules/save", (route) => route.fulfill({ status: 500, json: { error: "The rule file could not be written: the disk is full. The rules in use have not changed." } }));
+    await page.getByRole("button", { name: "Switch on R-004" }).click();
+    const box = page.getByRole("alert").filter({ hasText: "R-004 was not switched on." });
+    await expect(box).toContainText("The rule file could not be written: the disk is full. The rules in use have not changed.");
+    await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
+    const failed = page.locator("section.card", { has: box });
+    await expect(failed.getByRole("button", { name: "Keep as a draft and leave" })).toBeVisible();
+    expect((await api(page)).rules[3].rule.status).toBe("draft");
+    await failed.getByRole("button", { name: "Keep as a draft and leave" }).click();
+    await expect(page.locator("main h1")).toHaveText("Site rules");
+    await expect(box).toHaveCount(0);                                                  // the box belongs to the page where it was asked for
+    await page.goBack();
+    await page.getByRole("checkbox", { name: /^I have looked at/ }).check();
+    await page.getByRole("button", { name: "Switch on R-004" }).click();
+    await expect(box).toBeVisible();
+    await page.unroute("**/api/rules/save");
+    await page.getByRole("button", { name: "Try again" }).click();
+    await expect(page.locator("section.card.strong .status")).toHaveText("Active");
+    await expect(box).toHaveCount(0);
+    await expect(page.locator("main h1")).toHaveText("New rule: switch it on");        // the page stays: the switch-on was made here
+  });
+
+  test("Suggest a rule is offered on a closed-zone alert only: not on a fall, an object, an explained alert or while looking back", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    const link = page.getByRole("link", { name: "Suggest a rule from this alert" });
+    for (const open of ["A-008", "A-009", "A-001"]) {
+      await page.goto(`/?t=13:59:55&open=${open}#/inbox`);
+      await ready(page);
+      await expect(page.locator("article.detail")).toContainText(open);
+      await expect(link).toHaveCount(0);
+    }
+    await page.goto("/?t=13:59:55&open=A-003#/inbox");
+    await ready(page);
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveAttribute("href", "#/rules/new/1?from=A-003");
+    await page.goto("/?look=13:53:20&open=A-002#/inbox");
+    await ready(page);
+    await expect(page.locator("article.detail")).toContainText("A-002");
+    await expect(link).toHaveCount(0);
+  });
+});

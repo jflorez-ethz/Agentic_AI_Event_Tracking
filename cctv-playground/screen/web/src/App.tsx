@@ -8,6 +8,7 @@ import { ResetDialog } from "./frame/ResetDialog";
 import { playTone } from "./frame/sound";
 import { Inbox } from "./inbox/Inbox";
 import { ShiftLog } from "./log/ShiftLog";
+import { Rules } from "./rules/Rules";
 import { useReplay } from "./replay/useReplay";
 import { useSession } from "./session/useSession";
 import { TYPING } from "./ui/typing";
@@ -24,7 +25,6 @@ function viewOfHash(hash: string): View {
   return "inbox";
 }
 
-const STAGE_TITLE: Record<View, string> = { inbox: "Inbox", log: "Shift log", rules: "Site rules" };
 const FALLBACK_START_COMMAND = "python -m screen.server";
 const REPORT_EVERY_MS = 5000;
 const NO_ALERTS: NewHigh[] = [];
@@ -35,7 +35,8 @@ export function App() {
   const [address] = useState(() => readAddress(window.location.search));
   const session = useSession(address.run);
   const { settings, model, events, started, log, reportFront } = session;
-  const [view, setView] = useState<View>(() => viewOfHash(window.location.hash));
+  const [hash, setHash] = useState(() => window.location.hash);
+  const view: View = viewOfHash(hash);
   // the address wins over the remembered value
   const [theme, setTheme] = useState<Theme>(() => address.theme ?? (recall("gs.theme", "light") === "dark" ? "dark" : "light"));
   const [images, setImages] = useState(() => recall("gs.images", "on") === "on");
@@ -45,9 +46,11 @@ export function App() {
   const [bar, setBar] = useState<"folded" | "open">(() => address.bar ?? (recall("gs.bar", "folded") === "open" ? "open" : "folded"));
   const [changing, setChanging] = useState(false);
   const [resetting, setResetting] = useState(false);
+  // "Reset session and replay" of a new rule: after the reset the screen goes to the Inbox
+  const toInbox = useRef(false);
 
   useEffect(() => {
-    const onHash = () => setView(viewOfHash(window.location.hash));
+    const onHash = () => setHash(window.location.hash);
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
@@ -185,8 +188,15 @@ export function App() {
     url.searchParams.delete("open");
     window.history.replaceState(null, "", url);
     setResetting(false);
+    if (toInbox.current) {
+      toInbox.current = false;
+      window.location.hash = "#/inbox";
+    }
     return null;
   }, [replay, resetCard, restart]);
+
+  const cancelReset = useCallback(() => { toInbox.current = false; setResetting(false); }, []);
+  const resetAndReplay = useCallback(() => { toInbox.current = true; setResetting(true); }, []);
 
   const setTheBar = useCallback((value: "folded" | "open") => { remember("gs.bar", value); setBar(value); }, []);
 
@@ -226,13 +236,14 @@ export function App() {
           ) : view === "log" ? (
             <ShiftLog model={model} events={events} t={replay.now} onOpen={openCard} />
           ) : (
-            <main className="stage"><h1 className="sr">{STAGE_TITLE[view]}</h1></main>
+            <Rules model={model} hash={hash} front={front} looking={looking} onReturn={replay.returnToFront} onOpen={openCard}
+              queue={session.queue} onWritten={session.reload} events={events} onShift={session.onShift} onResetAndReplay={resetAndReplay} />
           )}
-          <ReplayBar model={model} state={state} atFront={atFront} replay={{ ...replay, jumpTo }} onReset={() => setResetting(true)}
+          <ReplayBar model={model} state={state} atFront={atFront} replay={{ ...replay, jumpTo }} onReset={() => { toInbox.current = false; setResetting(true); }}
             bar={bar} onBar={() => setTheBar(bar === "open" ? "folded" : "open")} />
         </>
       )}
-      {model && started && resetting && <ResetDialog start={clock(model, 0)} onConfirm={confirmReset} onCancel={() => setResetting(false)} />}
+      {model && started && resetting && <ResetDialog start={clock(model, 0)} onConfirm={confirmReset} onCancel={cancelReset} />}
       {model && !started && <NamePrompt mode="start" onSubmit={startShift} />}
       {model && started && changing && (
         <NamePrompt mode="change" current={session.onShift ?? ""} onSubmit={changeName} onCancel={() => setChanging(false)} />

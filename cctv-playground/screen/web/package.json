@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
     "test:browser": "npm run build && PLAYWRIGHT_BROWSERS_PATH=0 playwright test",
-    "test:overlap:full": "npm run build && PLAYWRIGHT_BROWSERS_PATH=0 WIDTHS=320,360,390,414,480,540,600,768,820,1024,1180,1280,1366,1440,1536,1680,1920,2560 HEIGHTS=1080,800 THEMES=light,dark playwright test tests/no-overlap.spec.ts"
+    "test:overlap:full": "npm run build && PLAYWRIGHT_BROWSERS_PATH=0 WIDTHS=320,360,390,414,480,540,600,768,820,1024,1180,1280,1366,1440,1536,1680,1920,2560 HEIGHTS=1080,800 THEMES=light,dark playwright test tests/no-overlap.spec.ts --timeout 900000"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.0",

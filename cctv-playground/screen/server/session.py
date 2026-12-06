@@ -17,7 +17,8 @@ from pathlib import Path
 from .config import Settings
 from .errors import Refused
 from .model import build_model
-from .rules import active_of, listed, starter_events, starter_rules, write_explained
+from . import working
+from .rules import listed, starter_events, write_explained
 from .runfiles import RunFiles
 
 NAME_SENTENCE = "Give a name of 1 to 80 characters to start the shift."
@@ -115,7 +116,9 @@ class Session:
             self.folder.mkdir(parents=True, exist_ok=True)
             shutil.copytree(self.run.config.folder, self.copy)
             first = self.run.iso(0)
-            rules = listed(active_of(starter_rules(self.run)))
+            # the rules in force are those of the working copy (a fresh data folder: the starter file)
+            on = self.run.records is not None and self.run.config.rules is not None
+            rules = listed(working.active(self.settings, self.run)) if on else []
             self._keep(on_shift=name, front=first)
             self._write(self._line("session_start", first, name, run=self.run.config.id, rules=rules))
 

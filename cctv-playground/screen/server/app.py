@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from . import media
 from .config import ROOT, RunConfig, Settings
-from . import actions, report
+from . import actions, report, working
 from .errors import Refused
 from .model import run_line
 from .runfiles import RunFiles, load_run
@@ -173,6 +173,68 @@ def create_app(settings: Settings, *, report_writer=None, assistant_factory=None
         # run_sync starts its own event loop, so it runs in a worker thread, not in the server's loop
         answer = await run_in_threadpool(report.draft, session, card_id, report_writer)
         return {**answer, "front": session.front, "events": session.events()[lines:]}
+
+    # ---- site rules: the working copy of the rules (working.py) ----
+    def rule_of(body: dict) -> dict:
+        if not isinstance(body.get("rule"), dict):
+            raise Refused("The field rule must be a set of fields.")
+        return body["rule"]
+
+    def changed(session: Session, new: list[dict]) -> dict:
+        return {"front": session.front, "events": new, "rules": working.overview(session)}
+
+    @app.get("/api/rules")
+    def get_rules(run: str | None = None) -> dict:
+        return working.overview(session_of(run))
+
+    @app.post("/api/rules/check")
+    async def check_rule(request: Request) -> dict:
+        body = await body_of(request, "run", "rule")
+        files = run_of(text_of(body, "run"))
+        return working.check(files, rule_of(body), settings)
+
+    @app.post("/api/rules/test")
+    async def test_rule(request: Request) -> dict:
+        body = await body_of(request, "run")
+        files = run_of(text_of(body, "run"))
+        if "only" in body and body["only"] is not None:
+            return await run_in_threadpool(working.test, settings, files, None, text_of(body, "only"))
+        rule = rule_of(body) if body.get("rule") is not None else None
+        return await run_in_threadpool(working.test, settings, files, rule, None)
+
+    @app.post("/api/rules/save")
+    async def save_rule(request: Request) -> dict:
+        body = await body_of(request, "run", "rule", "replay_time")
+        session = session_of(text_of(body, "run"))
+        origin = text_of(body, "from_alert") if body.get("from_alert") else None
+        return changed(session, working.save(session, rule_of(body), text_of(body, "replay_time"), origin))
+
+    @app.post("/api/rules/suggest")
+    async def suggest_rule(request: Request) -> dict:
+        """A draft rule from the card's own alert. A second call for the same alert answers the same draft."""
+        body = await body_of(request, "run", "card", "replay_time")
+        session = session_of(text_of(body, "run"))
+        card = text_of(body, "card")
+        new = working.suggest(session, card, text_of(body, "replay_time"))
+        return {**changed(session, new), "rule": working.draft_from(session, card)}
+
+    @app.delete("/api/rules/{rule_id}")
+    def drop_rule(rule_id: str, replay_time: str, run: str | None = None) -> dict:
+        session = session_of(run)
+        return changed(session, working.drop(session, rule_id, replay_time))
+
+    @app.post("/api/rules/reset")
+    async def reset_rules(request: Request) -> dict:
+        body = await body_of(request, "run", "replay_time")
+        session = session_of(text_of(body, "run"))
+        return changed(session, working.reset(session, text_of(body, "replay_time")))
+
+    @app.post("/api/rules/wish")
+    async def add_wish(request: Request) -> dict:
+        body = await body_of(request, "run", "text", "needs")
+        session = session_of(text_of(body, "run"))
+        working.add_wish(session, text_of(body, "text"), text_of(body, "needs"))
+        return {"rules": working.overview(session)}
 
     @app.get("/api/media/{camera}")
     def get_media(camera: str, run: str | None = None, card: str | None = None, kind: str | None = None,

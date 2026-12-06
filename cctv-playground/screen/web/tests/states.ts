@@ -156,6 +156,88 @@ const draftIt = async (page: Page) => {
   await page.getByRole("button", { name: "Draft the report" }).click();
 };
 
+
+// ---- site rules ----------------------------------------------------------------------------------------------------------------------------
+const BASE_RUN = "20261204-121359-r1";
+const NEVER_SEEN = "20261204-141838";
+/** A fresh session with the front at 13:59:55 and the starter rules. */
+const rulesFresh = (page: Page) => fresh(page, { front: "13:59:55" });
+const SAVE_FAILED = "The rule file could not be written: the disk is full. The rules in use have not changed.";
+
+/** The edit form of R-002 changed into the car-park rule: the check allows it and the test warns. */
+async function carParkEdit(page: Page): Promise<void> {
+  await page.getByRole("checkbox", { name: "Lobby" }).uncheck();
+  await page.getByRole("checkbox", { name: "Waiting area" }).uncheck();
+  await page.getByRole("checkbox", { name: "Car park" }).check();
+  await page.getByRole("button", { name: "Check and test" }).click();
+  await page.getByRole("button", { name: "Switch on the edited rule" }).waitFor();
+}
+
+/** The answer of GET /api/rules with 12 rules, and the name and the words of each 200 characters long. */
+async function longRules(page: Page): Promise<void> {
+  const words = "A rule about a quiet corner of the site that is watched all day and night by cameras and records that a person can check ".repeat(2).slice(0, 200).trim();
+  await page.route("**/api/rules?*", async (route) => {
+    if (route.request().method() !== "GET") return route.fallback();
+    const response = await route.fetch();
+    const body = await response.json();
+    const first = body.rules;
+    for (let i = 0; first.length < 12; i++) {
+      const copy = structuredClone(first[i % 3]);
+      copy.rule.id = `R-${String(100 + i).padStart(3, "0")}`;
+      first.push(copy);
+    }
+    for (const row of first) {
+      row.rule.name = words;
+      row.rule.words = words;
+      row.plain.words = words;
+      row.plain.does = words;
+      row.summary = `${words} ${row.summary}`;
+    }
+    await route.fulfill({ response, json: body });
+  });
+}
+
+/** The answer to the test of a rule is held back, as a test that is still running. */
+async function testHeld(page: Page): Promise<void> {
+  await page.route("**/api/rules/test", async (route) => { unanswered.push(route); });
+}
+
+
+// ---- New rule (the four steps) ---------------------------------------------------------------------------------------------------------------
+/** The front of the states of New rule, as a string for the server. */
+const AT = "2018-03-11T13:59:55";
+
+/** A fresh session with the draft that "Suggest a rule" makes from A-003 (R-004), or from `rule` when it is given. */
+async function draftFresh(page: Page, rule?: Record<string, unknown>): Promise<void> {
+  await rulesFresh(page);
+  const made = rule
+    ? await page.request.post("/api/rules/save", { data: { run: BASE_RUN, rule, replay_time: AT } })
+    : await page.request.post("/api/rules/suggest", { data: { run: BASE_RUN, card: "A-003", replay_time: AT } });
+  if (!made.ok()) throw new Error(`the draft was not made: ${await made.text()}`);
+}
+
+/** A draft of the car-park rule, then its switch-on. */
+async function ruleOn(page: Page): Promise<void> {
+  await draftFresh(page);
+  const found = await (await page.request.get(`/api/rules?run=${BASE_RUN}`)).json();
+  const draft = found.rules.find((r: any) => r.rule.id === "R-004").rule;
+  await page.request.post("/api/rules/save", { data: { run: BASE_RUN, rule: { ...draft, status: "active" }, replay_time: AT } });
+}
+
+/** The rule that matches no alert: the staff room on a Sunday afternoon. */
+const STAFF_ROOM = {
+  name: "Staff room: quiet on Sunday", status: "draft", then: "explain", kinds: ["after_hours_person"], areas: ["Staff room"],
+  when: { days: ["sun"], from: "13:00", to: "15:00" }, words: "The staff room is quiet on Sunday afternoon.", source: "user",
+};
+
+/** A draft whose name and words are 200 characters long. */
+const LONG = "A rule about a quiet corner of the site that is watched all day and night by cameras and records that a person can check ".repeat(2).slice(0, 200).trim();
+
+const tickAndSwitchOn = async (page: Page) => {
+  await page.getByRole("checkbox", { name: /^I have looked at/ }).check();
+  await page.getByRole("button", { name: "Switch on R-004" }).click();
+};
+
 // Every screen and state that the browser tests walk through. Later steps add to this list.
 // Each starts with a fresh session, so no state depends on another.
 export const states: ScreenState[] = [
@@ -233,6 +315,90 @@ export const states: ScreenState[] = [
   { name: "camera-status", path: "/?run=status-fixture&t=13:59:55&open=A-009#/inbox", before: withRun("status-fixture") },
   { name: "camera-status-log", path: "/?run=status-fixture&t=13:59:55#/log", before: withRun("status-fixture"),
     setup: async (page) => { await page.getByRole("button", { name: "Cameras", exact: true }).click(); await page.locator("ol.logt .what", { hasText: "CAM-06 Lobby is degraded" }).waitFor(); } },
+  // site rules: the list, one rule, the edit form, the wishes, and each box of Rules-States.html
+  { name: "rules-list", path: "/?t=13:59:55#/rules", before: rulesFresh },
+  { name: "rule-open", path: "/?t=13:59:55#/rules/R-001", before: rulesFresh,
+    setup: async (page) => { await page.getByText("R-001 explains 3 alerts and changes no other.").waitFor(); } },
+  { name: "rule-open-testing", path: "/?t=13:59:55#/rules/R-001", before: async (page) => { await rulesFresh(page); await testHeld(page); },
+    setup: async (page) => { await page.getByRole("status").filter({ hasText: "Testing R-001 on 11 recorded alerts." }).waitFor(); } },
+  { name: "rule-open-no-match", path: "/?t=13:59:55#/rules/R-002", before: rulesFresh,
+    setup: async (page) => { await page.getByText("It matches no alert of this run.", { exact: true }).waitFor(); } },
+  { name: "rule-open-video-question", path: "/?t=13:59:55#/rules/R-003", before: rulesFresh,
+    setup: async (page) => { await page.getByText("This rule asks the video a question.").waitFor(); } },
+  { name: "rule-edit", path: "/?t=13:59:55#/rules/R-002/edit", before: rulesFresh },
+  { name: "rule-edit-refused", path: "/?t=13:59:55#/rules/R-002/edit", before: rulesFresh,
+    setup: async (page) => {
+      await page.getByRole("radio", { name: "Set a priority" }).check();
+      await page.getByRole("checkbox", { name: "Person on the floor" }).check();
+      await page.getByLabel("Priority", { exact: true }).selectOption("low");
+      await page.getByRole("button", { name: "Check and test" }).click();
+      await page.getByRole("alert").filter({ hasText: "This rule is not allowed." }).waitFor();
+    } },
+  { name: "rule-edit-tested", path: "/?t=13:59:55#/rules/R-002/edit", before: rulesFresh, setup: carParkEdit },
+  { name: "rules-wishes-empty", path: "/?t=13:59:55#/rules/wishes", before: rulesFresh },
+  { name: "rules-wishes-some", path: "/?t=13:59:55#/rules/wishes",
+    before: async (page) => {
+      await rulesFresh(page);
+      await page.request.post("/api/rules/wish", { data: { run: BASE_RUN, text: "Detect smoke in the hall", needs: "perception" } });
+      await page.request.post("/api/rules/wish", { data: { run: BASE_RUN, text: "Tell me when the door by the stairs is propped open", needs: "zones" } });
+    } },
+  { name: "rules-looking-back", path: "/?look=13:53:20#/rules", before: rulesFresh },
+  { name: "rules-off-for-run", path: `/?run=${NEVER_SEEN}&t=12:03:30#/rules`, before: (page) => fresh(page, { run: NEVER_SEEN }),
+    setup: async (page) => { await page.getByText("Site rules are off for this run.").first().waitFor(); } },
+  { name: "rules-save-failed", path: "/?t=13:59:55#/rules",
+    before: async (page) => { await rulesFresh(page); await page.route("**/api/rules/save", (route) => route.fulfill({ status: 500, json: { error: SAVE_FAILED } })); },
+    setup: async (page) => {
+      await page.locator('section.card[aria-labelledby="r-R-001 h-R-001"]').getByRole("button", { name: "Switch off" }).click();
+      await page.getByRole("alert").filter({ hasText: "The change was not saved." }).waitFor();
+    } },
+  { name: "rules-reset-dialog", path: "/?t=13:59:55#/rules", before: rulesFresh,
+    setup: async (page) => {
+      await page.getByRole("button", { name: "Reset to starter rules" }).click();
+      await page.getByRole("alertdialog", { name: "Put the starter rules back?" }).waitFor();
+    }, layer: ".dialog" },
+  { name: "rules-drop-dialog", path: "/?t=13:59:55#/rules/R-003", before: rulesFresh,
+    setup: async (page) => {
+      await page.getByRole("button", { name: "Drop", exact: true }).click();
+      await page.getByRole("alertdialog", { name: "Drop R-003?" }).waitFor();
+    }, layer: ".dialog" },
+  { name: "rules-long-content", path: "/?t=13:59:55#/rules", before: async (page) => { await rulesFresh(page); await longRules(page); },
+    setup: async (page) => { await page.locator(".rhead .rid").nth(11).waitFor(); } },
+  // New rule: the four steps, "Suggest a rule", and the inbox once the rule is on
+  { name: "new-rule-1", path: "/?t=13:59:55#/rules/new/1?from=A-003", before: rulesFresh,
+    setup: async (page) => { await page.getByText("Saved as draft R-004.").waitFor(); } },
+  { name: "new-rule-1-empty", path: "/?t=13:59:55#/rules/new/1", before: rulesFresh },
+  { name: "new-rule-1-refused", path: "/?t=13:59:55#/rules/new/1", before: rulesFresh,
+    setup: async (page) => {
+      await page.getByLabel("Name", { exact: true }).fill("Car park: quiet");
+      await page.getByRole("checkbox", { name: "Person in a closed zone" }).check();
+      await page.getByRole("checkbox", { name: "Car park" }).check();
+      await page.getByRole("button", { name: "Go to the draft" }).click();
+      await page.getByRole("alert").filter({ hasText: "This rule is not allowed." }).waitFor();
+    } },
+  { name: "new-rule-2", path: "/?t=13:59:55#/rules/new/2?rule=R-004", before: (page) => draftFresh(page),
+    setup: async (page) => { await page.getByText("Checked: this rule is allowed.").waitFor(); } },
+  { name: "new-rule-3", path: "/?t=13:59:55#/rules/new/3?rule=R-004", before: (page) => draftFresh(page),
+    setup: async (page) => { await page.getByText("R-004 explains 2 alerts and changes no other.").waitFor(); } },
+  { name: "new-rule-3-running", path: "/?t=13:59:55#/rules/new/3?rule=R-004", before: async (page) => { await draftFresh(page); await testHeld(page); },
+    setup: async (page) => { await page.getByRole("status").filter({ hasText: "Testing R-004 on 11 recorded alerts." }).waitFor(); } },
+  { name: "new-rule-3-no-match", path: "/?t=13:59:55#/rules/new/3?rule=R-004", before: (page) => draftFresh(page, STAFF_ROOM),
+    setup: async (page) => { await page.getByText("It matches no alert of this run.", { exact: true }).waitFor(); } },
+  { name: "new-rule-4", path: "/?t=13:59:55#/rules/new/4?rule=R-004", before: (page) => draftFresh(page),
+    setup: async (page) => { await page.getByRole("button", { name: "Switch on R-004" }).waitFor(); } },
+  { name: "new-rule-4-on", path: "/?t=13:59:55#/rules/new/4?rule=R-004", before: (page) => draftFresh(page),
+    setup: async (page) => { await tickAndSwitchOn(page); await page.getByText("R-004 is on.").waitFor(); } },
+  { name: "new-rule-save-failed", path: "/?t=13:59:55#/rules/new/4?rule=R-004",
+    before: async (page) => { await draftFresh(page); await page.route("**/api/rules/save", (route) => route.fulfill({ status: 500, json: { error: SAVE_FAILED } })); },
+    setup: async (page) => { await tickAndSwitchOn(page); await page.getByRole("alert").filter({ hasText: "R-004 was not switched on." }).waitFor(); } },
+  { name: "inbox-after-rule", path: "/?t=13:59:55&open=A-003#/inbox",
+    before: async (page) => {
+      await ruleOn(page);
+      await page.request.post("/api/session/reset", { data: { run: BASE_RUN, name: "Guard on duty" } });
+    },
+    setup: async (page) => { await page.locator(".bhead > span", { hasText: "3 explained by records" }).waitFor(); } },
+  { name: "new-rule-long-content", path: "/?t=13:59:55#/rules/new/4?rule=R-004",
+    before: (page) => draftFresh(page, { ...STAFF_ROOM, name: LONG, words: LONG, areas: ["Car park"], kinds: ["after_hours_person", "after_hours_activity"] }),
+    setup: async (page) => { await page.getByText("It explains 2 alerts that the recorded run sent to the guard").first().waitFor(); } },
 ];
 
 /** The path of a state with `theme=<theme>` in its query (before the hash). */

@@ -42,6 +42,8 @@ export interface SessionHook {
   reset(): Promise<string | null>;
   reload(): void;
   clearError(): void;
+  /** Run a call of the rules through the same queue as the lines of the log, so a rule change keeps its place in the log. */
+  queue<T>(job: () => Promise<T>): Promise<T>;
 }
 
 /**
@@ -203,6 +205,6 @@ export function useSession(wantedRun: string | null): SessionHook {
   return {
     settings, model: session?.model ?? null, events: session?.events ?? NO_EVENTS, started: session?.started ?? false,
     onShift: session?.on_shift ?? null, front: session && session.front ? toS(session.model, session.front) : null,
-    error, down, start, setName, reportFront, log, close, draft, reset, reload, clearError,
+    error, down, start, setName, reportFront, log, close, draft, reset, reload, clearError, queue: enqueue,
   };
 }
