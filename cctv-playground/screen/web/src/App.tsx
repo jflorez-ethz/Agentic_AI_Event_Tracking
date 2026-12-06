@@ -12,6 +12,7 @@ import { ShiftLog } from "./log/ShiftLog";
 import { Rules } from "./rules/Rules";
 import { useReplay } from "./replay/useReplay";
 import { useSession } from "./session/useSession";
+import { useSideBySide } from "./ui/layout";
 import { TYPING } from "./ui/typing";
 import { recall, remember } from "./settings";
 import { stateAt } from "./state/stateAt";
@@ -142,6 +143,18 @@ export function App() {
     if (!lookingNow.current) log("opened", card, frontNow.current);   // while looking back only the panel changes
   }, [log]);
 
+  // the queue beside the panel, or the page scrolling as a whole with an open card alone on the stage (ui/layout.ts)
+  const screen = useRef<HTMLDivElement>(null);
+  const side = useSideBySide(screen);
+
+  // "Back to the queue" of a card that took the stage: no card is open
+  const closeView = useCallback(() => {
+    setOpen(null);
+    const url = new URL(window.location.href);
+    url.searchParams.delete("open");
+    window.history.replaceState(null, "", url);
+  }, []);
+
   const acknowledgeCard = state?.panel?.can.acknowledge ? state.panel.card : null;
   const acknowledge = useCallback(() => { if (acknowledgeCard && !lookingNow.current) log("acknowledged", acknowledgeCard, frontNow.current); }, [acknowledgeCard, log]);
   const acknowledgeNow = useRef(acknowledge);
@@ -222,7 +235,7 @@ export function App() {
   const startCommand = settings?.start_command ?? FALLBACK_START_COMMAND;
 
   return (
-    <div className={`gs ${theme} fit`}>
+    <div className={`gs ${theme} fit${view === "inbox" ? ` onbox${side ? " side" : ""}` : ""}`} ref={screen}>
       {model && state && atFront && (
         <Header
           run={model.run}
@@ -253,7 +266,7 @@ export function App() {
       {model && state && atFront && (
         <>
           {view === "inbox" ? (
-            <Inbox model={model} state={state} onOpen={openCard} onAcknowledge={acknowledge} closing={closing} jumpTo={jumpTo} images={images} />
+            <Inbox model={model} state={state} onOpen={openCard} onBack={closeView} side={side} onAcknowledge={acknowledge} closing={closing} jumpTo={jumpTo} images={images} />
           ) : view === "log" ? (
             <ShiftLog model={model} events={events} t={replay.now} onOpen={openCard} />
           ) : (

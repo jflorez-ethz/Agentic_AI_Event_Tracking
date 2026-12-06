@@ -17,7 +17,7 @@ export function Queue({ model, state, onOpen }: Props) {
   return (
     <section className="board" aria-labelledby="q1">
       <div className="bhead">
-        <h2 id="q1">Not acknowledged <Count n={state.count} /></h2>
+        <h2 id="q1" tabIndex={-1}>Not acknowledged <Count n={state.count} /></h2>
         <span style={{ color: "var(--on-page)" }}>{state.summary}</span>
       </div>
       {empty ? (

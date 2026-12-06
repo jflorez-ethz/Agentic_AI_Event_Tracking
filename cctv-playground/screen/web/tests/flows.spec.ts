@@ -3560,8 +3560,6 @@ test.describe("the alert panel on a laptop", () => {
   for (const size of SIZES) {
     test.describe(size.name, () => {
       test.use({ viewport: { width: size.width, height: size.height } });
-      const scrollsInside = size.width >= 1340;
-
       test("with A-009 open the panel has two columns side by side", async ({ page }) => {
         await a009(page, size.width, size.height);
         const { left, right } = await columns(page);
@@ -3610,28 +3608,18 @@ test.describe("the alert panel on a laptop", () => {
           };
           return { close: one("Close this alert"), cancel: one("Cancel") };
         });
-        if (scrollsInside) {
-          // the panel scrolls inside: the buttons are in a bar under its scrolling part, tied to the form by the form attribute
-          const found = await where();
-          for (const b of [found.close, found.cancel]) {
-            expect(b.inWindow, "inside the window").toBe(true);
-            expect(b.inPanel, "inside the panel").toBe(true);
-            expect(b.inForm, "outside the form element").toBe(false);
-            expect(b.inBody, "outside the scrolling part").toBe(false);
-          }
-          expect(found.close.owner).toBe("FORM");
-          // and they stay there when the scrolling part is scrolled to its end
-          await page.locator(".detail .dbody").evaluate((el) => { el.scrollTop = el.scrollHeight; });
-          expect(await where()).toEqual(found);
-        } else {
-          // the page scrolls: the buttons stay in the form
-          const found = await where();
-          expect(found.close.inForm).toBe(true);
-          expect(found.cancel.inForm).toBe(true);
-          expect(found.close.inPanel).toBe(true);
-          await closeButton(page).scrollIntoViewIfNeeded();
-          expect((await where()).close.inWindow).toBe(true);
+        // the panel scrolls inside: the buttons are in a bar under its scrolling part, tied to the form by the form attribute
+        const found = await where();
+        for (const b of [found.close, found.cancel]) {
+          expect(b.inWindow, "inside the window").toBe(true);
+          expect(b.inPanel, "inside the panel").toBe(true);
+          expect(b.inForm, "outside the form element").toBe(false);
+          expect(b.inBody, "outside the scrolling part").toBe(false);
         }
+        expect(found.close.owner).toBe("FORM");
+        // and they stay there when the scrolling part is scrolled to its end
+        await page.locator(".detail .dbody").evaluate((el) => { el.scrollTop = el.scrollHeight; });
+        expect(await where()).toEqual(found);
       });
 
       test("the close button of the bar closes the card, and Cancel closes the form with the focus on its button", async ({ page }) => {
@@ -3703,5 +3691,242 @@ test.describe("the alert panel on a laptop", () => {
       expect(Math.abs(left.top - right.top), `at ${width}`).toBeLessThanOrEqual(1);
       expect(right.left, `at ${width}`).toBeGreaterThan(left.right);
     }
+  });
+});
+
+// ---- below 1340 px, opening a card shows it ----------------------------------------------------------------------
+
+test.describe("below 1340 px, opening a card shows it", () => {
+  const SIDES = [
+    { name: "1260x700", width: 1260, height: 700 }, { name: "1280x720", width: 1280, height: 720 },
+    { name: "1100x700", width: 1100, height: 700 }, { name: "1339x900", width: 1339, height: 900 },
+  ];
+  const OVER = [{ name: "1099x700", width: 1099, height: 700 }, { name: "390x800", width: 390, height: 800 }];
+  const queue = (page: Page) => page.locator("section.board");
+  const title = (page: Page) => panel(page).locator("h2.atitle");
+  const back = (page: Page) => panel(page).getByRole("button", { name: "Back to the queue", exact: true });
+  const openA009 = async (page: Page, width: number, height: number) => {
+    await page.setViewportSize({ width, height });
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    await page.waitForSelector("section.board .strip");
+  };
+  /** Where things are, in the window. */
+  const where = (page: Page) => page.evaluate(() => {
+    const rect = (sel: string) => { const el = document.querySelector(sel); if (!el) return null; const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width }; };
+    return {
+      pageY: window.scrollY, pageScrolls: document.documentElement.scrollHeight > window.innerHeight + 1, win: window.innerHeight,
+      winWidth: window.innerWidth, board: rect("section.board"), detail: rect("article.detail"), title: rect("article.detail h2.atitle"),
+    };
+  });
+
+  test.beforeEach(async ({ page }) => {
+    await page.route("**/report-draft", (route) => route.abort());     // the net: no model is reached from a test
+  });
+
+  for (const size of SIDES) {
+    test.describe(`${size.name}: the queue and the panel sit side by side`, () => {
+      test.use({ viewport: { width: size.width, height: size.height } });
+
+      test("opening A-009 shows its panel in the window, beside the queue, and the page does not scroll", async ({ page }) => {
+        await openA009(page, size.width, size.height);
+        await strip(page, "A-009").locator("button.open").click();
+        await expect(title(page)).toHaveText("Unattended object");
+        const at = await where(page);
+        expect(at.pageScrolls, "the page does not scroll").toBe(false);
+        expect(at.pageY).toBe(0);
+        expect(at.title!.top, "the title is inside the window").toBeGreaterThanOrEqual(0);
+        expect(at.title!.bottom).toBeLessThanOrEqual(at.win);
+        expect(at.detail!.bottom, "the panel ends inside the window").toBeLessThanOrEqual(at.win);
+        expect(at.detail!.left, "the panel is beside the queue").toBeGreaterThanOrEqual(at.board!.right);
+        expect(Math.abs(at.detail!.top - at.board!.top), "on the same row").toBeLessThanOrEqual(1);
+        expect(at.board!.width, "the queue keeps its strips readable").toBeGreaterThanOrEqual(419.5);
+        expect(at.detail!.right).toBeLessThanOrEqual(at.winWidth);
+        const found = await checkScroll(page);
+        expect(found.pageScrolls).toBe(false);
+        expect(found.nested).toEqual([]);
+        expect(found.emptyEnds).toEqual([]);
+        await expect(page.getByRole("button", { name: "Back to the queue" })).toHaveCount(0);
+      });
+
+      test("with no card open the empty block sits beside the queue", async ({ page }) => {
+        await openA009(page, size.width, size.height);
+        await expect(panel(page)).toContainText("No alert is open");
+        const at = await where(page);
+        expect(at.pageScrolls).toBe(false);
+        expect(at.detail!.left).toBeGreaterThanOrEqual(at.board!.right);
+        expect(Math.abs(at.detail!.top - at.board!.top)).toBeLessThanOrEqual(1);
+        expect(at.detail!.right).toBeLessThanOrEqual(at.winWidth);
+        expect(at.detail!.width, "the block has room for its text").toBeGreaterThanOrEqual(300);
+      });
+
+      test("the queue and the panel scroll inside, each with the page still", async ({ page }) => {
+        await page.setViewportSize({ width: size.width, height: size.height });
+        await fresh(page, { front: "14:00:40", events: [{ type: "acknowledged", card: "A-009", at: "14:00:40" }] });
+        await page.goto("/?t=14:00:40&open=A-009#/inbox");
+        await ready(page);
+        await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+        await expect(page.getByRole("form", { name: "Close this alert" })).toBeVisible();
+        const found = await checkScroll(page);
+        expect(found.pageScrolls).toBe(false);
+        expect(found.nested).toEqual([]);
+        expect(found.emptyEnds).toEqual([]);
+        // the buttons of the close form stay in the window, in the bar of the panel
+        for (const name of ["Close this alert", "Cancel"]) {
+          const box = await panel(page).getByRole("button", { name, exact: true }).boundingBox();
+          expect(box!.y + box!.height, `${name} is inside the window`).toBeLessThanOrEqual(size.height);
+        }
+      });
+    });
+  }
+
+  for (const size of OVER) {
+    test.describe(`${size.name}: the panel takes the stage`, () => {
+      test.use({ viewport: { width: size.width, height: size.height } });
+
+      test("opening A-009 hides the queue; the title is in view and has the focus", async ({ page }) => {
+        await openA009(page, size.width, size.height);
+        await expect(queue(page)).toBeVisible();
+        await strip(page, "A-009").locator("button.open").click();
+        await expect(title(page)).toHaveText("Unattended object");
+        await expect(queue(page)).toHaveCount(0);
+        await expect(title(page)).toBeFocused();
+        const at = await where(page);
+        expect(at.title!.top, "the title is in view").toBeGreaterThanOrEqual(0);
+        expect(at.title!.bottom).toBeLessThanOrEqual(at.win);
+        expect(at.detail!.left, "the panel has the whole width").toBeLessThanOrEqual(24.5);
+        expect(at.detail!.right).toBeGreaterThanOrEqual(at.winWidth - 24.5);
+        expect(at.detail!.right).toBeLessThanOrEqual(at.winWidth);
+        expect(await title(page).getAttribute("tabindex")).toBe("-1");
+        // the first button of the panel goes back, and it comes before the head
+        const first = await panel(page).evaluate((el) => {
+          const button = el.querySelector("button")!, head = el.querySelector(".dhead")!;
+          return { text: button.textContent!.trim(), before: !!(button.compareDocumentPosition(head) & Node.DOCUMENT_POSITION_FOLLOWING) };
+        });
+        expect(first).toEqual({ text: "Back to the queue", before: true });
+      });
+
+      test("Back to the queue shows the queue again with the focus on the strip of the card", async ({ page }) => {
+        await openA009(page, size.width, size.height);
+        await strip(page, "A-009").locator("button.open").click();
+        await expect(queue(page)).toHaveCount(0);
+        await back(page).click();
+        await expect(queue(page)).toBeVisible();
+        await expect(strip(page, "A-009").locator("button.open")).toBeFocused();
+        await expect(panel(page)).toContainText("No alert is open");
+        await expect(back(page)).toHaveCount(0);
+        expect(new URL(page.url()).searchParams.get("open"), "no card is open in the address").toBeNull();
+        // the card opens again, and then the keyboard goes back
+        await strip(page, "A-009").locator("button.open").click();
+        await expect(title(page)).toBeFocused();
+        await back(page).focus();
+        await page.keyboard.press("Enter");
+        await expect(strip(page, "A-009").locator("button.open")).toBeFocused();
+      });
+
+      test("a card opened from the middle of a long queue shows its panel at the top of the page", async ({ page }) => {
+        await openA009(page, size.width, size.height);
+        await strip(page, "A-001").scrollIntoViewIfNeeded();
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+        await strip(page, "A-001").locator("button.open").click();
+        await expect(title(page)).toHaveText(/./);
+        await expect(title(page)).toBeFocused();
+        const at = await where(page);
+        expect(at.title!.top).toBeGreaterThanOrEqual(0);
+        expect(at.title!.bottom).toBeLessThanOrEqual(at.win);
+        expect(at.detail!.top, "the panel's top is in the window").toBeGreaterThanOrEqual(-1);
+        expect(at.detail!.top).toBeLessThan(at.win);
+      });
+
+      test("the page scrolls as a whole and the close buttons stay in the form", async ({ page }) => {
+        await page.setViewportSize({ width: size.width, height: size.height });
+        await fresh(page, { front: "14:00:40", events: [{ type: "acknowledged", card: "A-009", at: "14:00:40" }] });
+        await page.goto("/?t=14:00:40&open=A-009#/inbox");
+        await ready(page);
+        await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+        const found = await checkScroll(page);
+        expect(found.pageScrolls).toBe(true);
+        expect(found.nested).toEqual([]);
+        expect(found.emptyEnds).toEqual([]);
+        expect(await panel(page).locator(".dbar").count(), "no bar: the buttons stay in the form").toBe(0);
+        await expect(page.getByRole("form", { name: "Close this alert" }).getByRole("button", { name: "Close this alert", exact: true })).toBeVisible();
+      });
+    });
+  }
+
+  test("a window too short for a usable stage (under 640 px) lets the page scroll, and opening a card still shows it", async ({ page }) => {
+    await page.setViewportSize({ width: 1300, height: 480 });
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    await page.waitForSelector("section.board .strip");
+    const before = await checkScroll(page);
+    expect(before.pageScrolls, "the page scrolls").toBe(true);
+    expect(before.nested).toEqual([]);
+    await strip(page, "A-009").locator("button.open").click();
+    await expect(title(page)).toBeFocused();
+    await expect(queue(page)).toHaveCount(0);
+    const at = await where(page);
+    expect(at.title!.top).toBeGreaterThanOrEqual(0);
+    expect(at.title!.bottom).toBeLessThanOrEqual(at.win);
+    const found = await checkScroll(page);
+    expect(found.nested).toEqual([]);
+    expect(found.emptyEnds).toEqual([]);
+  });
+
+  test("the queue is drawn beside the panel only while the stage keeps 320 px of height; otherwise the page scrolls and nothing scrolls inside", async ({ page }) => {
+    // the frame (header, bands, replay bar) takes a different height at each width and with the replay bar unfolded
+    const seen = new Set<string>();
+    for (const [width, height, bar] of [[1100, 700, ""], [1100, 640, ""], [1260, 700, ""], [1260, 700, "&bar=open"], [1339, 640, ""], [1339, 560, ""], [1440, 480, ""], [1600, 600, "&bar=open"], [1100, 900, "&bar=open"]] as const) {
+      await page.setViewportSize({ width, height });
+      await fresh(page, { front: "13:59:55" });
+      await page.goto(`/?t=13:59:55&open=A-009${bar}#/inbox`);
+      await ready(page);
+      await expect(title(page)).toHaveText("Unattended object");
+      const at = await where(page);
+      const found = await checkScroll(page);
+      const label = `${width}x${height}${bar}`;
+      expect(found.nested, label).toEqual([]);
+      expect(found.emptyEnds, label).toEqual([]);
+      if (at.board) {
+        seen.add("side");
+        expect(at.board.bottom - at.board.top, `${label}: the stage is high enough`).toBeGreaterThanOrEqual(320);
+        expect(at.pageScrolls, `${label}: the window does not scroll`).toBe(false);
+      } else {
+        seen.add("alone");
+        expect(at.pageScrolls || at.detail!.bottom <= at.win, `${label}: the card shows alone`).toBe(true);
+      }
+    }
+    expect([...seen].sort(), "both layouts were met").toEqual(["alone", "side"]);
+  });
+
+  test("when the frame grows the queue goes and the page scrolls; when it shrinks again the queue returns beside the panel", async ({ page }) => {
+    await page.setViewportSize({ width: 1100, height: 640 });
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55&open=A-009#/inbox");
+    await ready(page);
+    await expect(queue(page)).toBeVisible();
+    const folded = (await where(page)).board!;
+    expect(folded.bottom - folded.top).toBeGreaterThanOrEqual(320);
+    // the replay bar unfolds (about 60 px more): the stage is then too low for two boxes
+    await page.getByRole("button", { name: "Show cameras" }).click();
+    await expect(queue(page)).toHaveCount(0);
+    await expect(back(page)).toBeVisible();
+    await page.setViewportSize({ width: 1100, height: 900 });
+    await expect(queue(page)).toBeVisible();
+    await expect(back(page)).toHaveCount(0);
+  });
+
+  test("a window resized across 1100 px follows: the queue returns beside the panel", async ({ page }) => {
+    await openA009(page, 1200, 800);
+    await strip(page, "A-009").locator("button.open").click();
+    await expect(queue(page)).toBeVisible();
+    await page.setViewportSize({ width: 1000, height: 800 });
+    await expect(queue(page)).toHaveCount(0);
+    await expect(back(page)).toBeVisible();
+    await page.setViewportSize({ width: 1200, height: 800 });
+    await expect(queue(page)).toBeVisible();
+    await expect(back(page)).toHaveCount(0);
   });
 });

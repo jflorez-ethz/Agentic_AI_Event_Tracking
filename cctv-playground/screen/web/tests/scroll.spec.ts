@@ -57,8 +57,8 @@ test("the scroll check finds a box placed outside the flow that reaches past the
 // ---- one scroll bar at a time (item 2) ----------------------------------------------------------------------------------------------------
 
 test("the scroll check finds nothing nested when only the page scrolls, or only the panel scrolls", async ({ page }) => {
-  // 1260x700: the page scrolls as a whole, the queue and the panel are as tall as their content
-  await page.setViewportSize({ width: 1260, height: 700 });
+  // 1099x700: the page scrolls as a whole, the panel is as tall as its content
+  await page.setViewportSize({ width: 1099, height: 700 });
   await visit(page, state("alert-close-form"), "light");
   expect(await checkScroll(page)).toMatchObject({ pageScrolls: true, nested: [] });
   // 1440x900: the page fits, the panel scrolls inside
@@ -72,24 +72,25 @@ test("the scroll check finds a box that scrolls inside while the page scrolls to
   await page.setViewportSize({ width: 1260, height: 700 });
   await visit(page, state("alert-object"), "light");
   const before = await checkScroll(page);
-  expect(before.pageScrolls).toBe(true);
+  expect(before.pageScrolls).toBe(false);
   expect(before.nested).toEqual([]);
-  // the panel is held to 300 px and scrolls inside, and the page is still taller than the window
-  await page.addStyleTag({ content: "article.detail{max-height:300px!important;overflow:auto!important}" });
+  // the stage is made taller than the window, so the page scrolls, and the panel is held to 300 px: its body scrolls inside
+  await page.addStyleTag({ content: "main.stage{min-height:1400px!important}article.detail{max-height:300px!important}" });
   const found = await checkScroll(page);
   expect(found.pageScrolls).toBe(true);
-  expect(found.nested).toHaveLength(1);
-  expect(found.nested[0]).toContain('class="detail pane"');
+  // (the queue is as tall as the stage and scrolls too: the check names it)
+  expect(found.nested).toHaveLength(2);
+  expect(found.nested.filter((x) => x.includes('class="dbody"'))).toHaveLength(1);
 });
 
 test("the scroll check names every box that scrolls inside while the page scrolls, one entry each", async ({ page }) => {
   await page.setViewportSize({ width: 1260, height: 700 });
   await visit(page, state("alert-object"), "light");
-  await page.addStyleTag({ content: "article.detail,section.board{max-height:300px!important;overflow:auto!important}" });
+  await page.addStyleTag({ content: "main.stage{min-height:1400px!important}article.detail,section.board{max-height:300px!important}" });
   const found = await checkScroll(page);
   expect(found.nested).toHaveLength(2);
   expect(found.nested.join(" ")).toContain('class="board"');
-  expect(found.nested.join(" ")).toContain('class="detail pane"');
+  expect(found.nested.join(" ")).toContain('class="dbody"');
 });
 
 test("the scroll check finds the page that grows because the panel's hidden text reaches past it", async ({ page }) => {

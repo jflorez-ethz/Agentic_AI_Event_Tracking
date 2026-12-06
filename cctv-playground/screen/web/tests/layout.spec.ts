@@ -9,7 +9,7 @@ async function open(page: Page, width: number, height: number, path: string, the
   await page.setViewportSize({ width, height });
   await page.goto(`${path}${path.includes("?") ? "&" : "?"}theme=${theme}#/inbox`);
   await ready(page);
-  await page.waitForSelector("section.board .strip");
+  await page.waitForSelector("section.board .strip, article.detail h2.atitle");
 }
 
 const BASE = "/?t=13:59:55&open=A-009";
@@ -28,25 +28,28 @@ test.describe("the layout", () => {
     expect(sizes.detail.scroll).toBeLessThanOrEqual(sizes.detail.client);
   });
 
-  test("at 1340 px the queue gives the panel room for two columns; with no card open it keeps 880 px; at 1339 they stack and the page scrolls", async ({ page }) => {
-    await open(page, 1340, 900, BASE);
-    const wide = await page.evaluate(() => {
+  test("from 1100 px the queue gives the panel room for its columns, and with no card open it keeps up to 880 px; at 1099 the card shows alone", async ({ page }) => {
+    const beside = () => page.evaluate(() => {
       const board = document.querySelector(".board")!.getBoundingClientRect(), detail = document.querySelector(".detail")!.getBoundingClientRect();
-      return { width: board.width, besideX: detail.left >= board.right, sameRow: detail.top < board.bottom };
+      return { width: board.width, besideX: detail.left >= board.right, sameRow: detail.top < board.bottom, scrolls: document.documentElement.scrollHeight > window.innerHeight };
     });
-    expect(wide.besideX).toBe(true);
-    expect(wide.sameRow).toBe(true);
-    expect(wide.width, "the queue shrinks").toBeLessThan(880);
-    expect(wide.width, "but never below where its strips are still readable").toBeGreaterThanOrEqual(420);
+    for (const width of [1340, 1339, 1260, 1100]) {
+      await open(page, width, 900, BASE);
+      const wide = await beside();
+      expect(wide.besideX, `${width}: the panel is beside the queue`).toBe(true);
+      expect(wide.sameRow).toBe(true);
+      expect(wide.scrolls, `${width}: the window does not scroll`).toBe(false);
+      expect(wide.width, `${width}: the queue shrinks`).toBeLessThan(880);
+      expect(wide.width, "but never below where its strips are still readable").toBeGreaterThanOrEqual(420);
+    }
     await open(page, 1340, 900, "/?t=13:59:55");                // no card open: the queue keeps its 880 px
     expect(await page.evaluate(() => document.querySelector(".board")!.getBoundingClientRect().width)).toBe(880);
-    await open(page, 1340, 900, BASE);
-    await page.setViewportSize({ width: 1339, height: 900 });
-    const narrow = await page.evaluate(() => {
-      const board = document.querySelector(".board")!.getBoundingClientRect(), detail = document.querySelector(".detail")!.getBoundingClientRect();
-      return { below: detail.top >= board.bottom - 1, scrolls: document.documentElement.scrollHeight > window.innerHeight };
-    });
-    expect(narrow).toEqual({ below: true, scrolls: true });
+    await open(page, 1100, 900, "/?t=13:59:55");                // no card open, and the block beside it keeps room
+    const none = await beside();
+    expect(none).toMatchObject({ besideX: true, sameRow: true, scrolls: false });
+    expect(none.width).toBeLessThan(880);
+    await open(page, 1099, 900, BASE);
+    expect(await page.evaluate(() => ({ board: document.querySelectorAll(".board").length, scrolls: document.documentElement.scrollHeight > window.innerHeight }))).toEqual({ board: 0, scrolls: true });
   });
 
   test("at 1920 by 1080 the queue keeps its 880 px beside the open panel", async ({ page }) => {

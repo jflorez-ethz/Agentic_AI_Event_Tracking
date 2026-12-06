@@ -1,7 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { ReportDraft } from "../api";
 import type { PanelState, SessionEvent } from "../state/types";
-import { useMedia } from "../ui/media";
 import { isShortcut } from "../ui/typing";
 import { AlertLog } from "./AlertLog";
 import { Checked } from "./Checked";
@@ -39,16 +38,17 @@ interface Props {
   /** The card that "Next alert" of a closed card opens (the first strip of the queue), or null when none is waiting. */
   next: { card: string; text: string } | null;
   onOpen: (card: string) => void;
+  /** Where the card takes the stage alone: the button that goes back to the queue. null where the queue stands beside the panel. */
+  onBack: (() => void) | null;
+  /** The queue stands beside the panel: the panel scrolls inside and the close form's buttons sit in a bar under its body. */
+  inside: boolean;
   onAcknowledge: () => void;
 }
-
-/** Where the panel scrolls inside the stage instead of the page scrolling: the media query of the design's stage (app.css repeats it). */
-const SCROLLS_INSIDE = "(min-width:1340px)";
 
 const CHANGES_FACTS = ["acknowledged", "closed", "reopened"];
 
 /** The alert panel: one card, every word of it from the state function. The panel of a card is made new for each card. */
-export function Panel({ panel, closing, run, images, nearbyMinutes, next, onOpen, onAcknowledge }: Props) {
+export function Panel({ panel, closing, run, images, nearbyMinutes, next, onOpen, onBack, inside, onAcknowledge }: Props) {
   const card = panel.card;
   const [form, setForm] = useState<Form | null>(null);
   const [refusal, setRefusal] = useState<string | null>(null);
@@ -56,10 +56,10 @@ export function Panel({ panel, closing, run, images, nearbyMinutes, next, onOpen
   const [justClosed, setJustClosed] = useState(false);
   const shell = useRef<HTMLElement>(null);
   const box = useRef<HTMLDivElement>(null);
-  const inside = useMedia(SCROLLS_INSIDE);
   const [bar, setBar] = useState<HTMLDivElement | null>(null);
   const formId = useId();
   const closedLine = useRef<HTMLParagraphElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const mine = closing.events.filter((e) => e.card === card);
   const reopened = mine.some((e) => e.type === "reopened");
   const closedWhat = [...mine].reverse().find((e) => e.type === "closed")?.what ?? null;
@@ -119,6 +119,16 @@ export function Panel({ panel, closing, run, images, nearbyMinutes, next, onOpen
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // a card that opens alone on the stage: the page shows the panel's top and the focus goes to its title
+  const alone = useRef(onBack !== null);
+  useLayoutEffect(() => {
+    const heading = titleRef.current;
+    if (!alone.current || !heading) return;
+    heading.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+    if (heading.getBoundingClientRect().bottom > window.innerHeight) shell.current?.scrollIntoView({ block: "start" });
+  }, []);
+
   // after the guard's own close the panel shows its top: its own scroll when it scrolls inside, the window's when the page scrolls
   useLayoutEffect(() => {
     if (!justClosed || panel.mode !== "closed") return;
@@ -138,10 +148,11 @@ export function Panel({ panel, closing, run, images, nearbyMinutes, next, onOpen
   return (
     <article className="detail pane" aria-labelledby="t1" ref={shell}>
       <div className="dbody" ref={box}>
+        {onBack && <div className="dback"><button type="button" className="btn auto" onClick={onBack}>Back to the queue</button></div>}
         <div className="dhead">
           <div className="who">
             <span className={`tag ${cellClass(panel.standing)} sc`}><PriorityIcon standing={panel.standing} tag />{panel.word}</span>
-            <h2 className="atitle" id="t1">{panel.title}</h2>
+            <h2 className="atitle" id="t1" tabIndex={-1} ref={titleRef}>{panel.title}</h2>
             <p style={{ marginTop: 3, fontSize: 16, color: "var(--sub)" }}>
               <strong style={{ color: "var(--text)" }}>{panel.camera}</strong> {panel.area}, card <span className="num">{panel.card}</span>
             </p>

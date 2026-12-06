@@ -533,7 +533,11 @@ export const states: ScreenState[] = [
       await ruleOn(page);
       await page.request.post("/api/session/reset", { data: { run: BASE_RUN, name: "Guard on duty" } });
     },
-    setup: async (page) => { await page.locator(".bhead > span", { hasText: "3 explained by records" }).waitFor(); } },
+    // where the queue and the card do not fit side by side (a narrow window) the card shows alone and the queue is not drawn
+    setup: async (page) => {
+      await page.locator("article.detail h2.atitle").waitFor();
+      if (await page.locator("section.board").count()) await page.locator(".bhead > span", { hasText: "3 explained by records" }).waitFor();
+    } },
   { name: "new-rule-long-content", path: "/?t=13:59:55#/rules/new/4?rule=R-004",
     before: (page) => draftFresh(page, { ...STAFF_ROOM, name: LONG, words: LONG, areas: ["Car park"], kinds: ["after_hours_person", "after_hours_activity"] }),
     setup: async (page) => { await page.getByText("It explains 2 alerts that the recorded run sent to the guard").first().waitFor(); } },
