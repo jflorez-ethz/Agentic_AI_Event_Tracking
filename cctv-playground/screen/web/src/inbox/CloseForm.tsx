@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { PanelState } from "../state/types";
 import { firstSentenceSmall, readyToClose, type Answering } from "./closing";
 
@@ -31,8 +32,20 @@ export function CloseForm({ panel, answering, what }: Props) {
     setRefusal(sentence);
   };
 
+  // Where the panel scrolls inside, the buttons (and the server's refusal) are drawn in the bar under its scrolling part,
+  // so they stay in view. The submit button reaches the form through the form attribute.
+  const actions = (
+    <>
+      {refusal && <p className="hint" role="alert">{refusal}</p>}
+      <div className="btns">
+        <button type="submit" form={answering.formId} className="btn main auto" aria-disabled={ready ? undefined : true}>Close this alert</button>
+        <button type="button" className="btn auto" onClick={answering.cancel}>Cancel</button>
+      </div>
+    </>
+  );
+
   return (
-    <form className="form" style={{ marginTop: 10 }} aria-label="Close this alert" onSubmit={submit}>
+    <form id={answering.formId} className="form" style={{ marginTop: 10 }} aria-label="Close this alert" onSubmit={submit}>
       <fieldset>
         <legend>What was it?</legend>
         <label className="chk">
@@ -63,11 +76,7 @@ export function CloseForm({ panel, answering, what }: Props) {
           <span>Close {panel.sameCamera} with the same reason</span>
         </label>
       )}
-      {refusal && <p className="hint" role="alert">{refusal}</p>}
-      <div className="btns">
-        <button type="submit" className="btn main auto" aria-disabled={ready ? undefined : true}>Close this alert</button>
-        <button type="button" className="btn auto" onClick={answering.cancel}>Cancel</button>
-      </div>
+      {answering.bar ? createPortal(actions, answering.bar) : actions}
       <p className="fine flush">Closing writes one decision to the session log. It cannot be changed afterwards.</p>
     </form>
   );

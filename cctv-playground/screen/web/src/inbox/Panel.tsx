@@ -1,6 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { ReportDraft } from "../api";
 import type { PanelState, SessionEvent } from "../state/types";
+import { useMedia } from "../ui/media";
 import { isShortcut } from "../ui/typing";
 import { AlertLog } from "./AlertLog";
 import { Checked } from "./Checked";
@@ -41,6 +42,9 @@ interface Props {
   onAcknowledge: () => void;
 }
 
+/** Where the panel scrolls inside the stage instead of the page scrolling: the media query of the design's stage (app.css repeats it). */
+const SCROLLS_INSIDE = "(min-width:1340px)";
+
 const CHANGES_FACTS = ["acknowledged", "closed", "reopened"];
 
 /** The alert panel: one card, every word of it from the state function. The panel of a card is made new for each card. */
@@ -50,7 +54,11 @@ export function Panel({ panel, closing, run, images, nearbyMinutes, next, onOpen
   const [refusal, setRefusal] = useState<string | null>(null);
   // set when the guard's own answer closed this card: the panel then goes to its top and the focus to the "Closed by" line
   const [justClosed, setJustClosed] = useState(false);
-  const box = useRef<HTMLElement>(null);
+  const shell = useRef<HTMLElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const inside = useMedia(SCROLLS_INSIDE);
+  const [bar, setBar] = useState<HTMLDivElement | null>(null);
+  const formId = useId();
   const closedLine = useRef<HTMLParagraphElement>(null);
   const mine = closing.events.filter((e) => e.card === card);
   const reopened = mine.some((e) => e.type === "reopened");
@@ -86,6 +94,8 @@ export function Panel({ panel, closing, run, images, nearbyMinutes, next, onOpen
       requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-answer="${kind === "close" ? "close" : "not_right"}"]`)?.focus());
     },
     changeName: closing.changeName,
+    formId,
+    bar: inside ? bar : null,
   };
 
   // an answer that is no longer possible (the card was closed, or the replay looks back) closes its form
@@ -117,7 +127,7 @@ export function Panel({ panel, closing, run, images, nearbyMinutes, next, onOpen
     const el = box.current;
     if (!el) return;
     el.scrollTop = 0;
-    if (document.documentElement.scrollHeight > window.innerHeight + 1) el.scrollIntoView({ block: "start" });
+    if (document.documentElement.scrollHeight > window.innerHeight + 1) shell.current?.scrollIntoView({ block: "start" });
   }, [justClosed, panel.mode]);
 
   const version = mine.filter((e) => CHANGES_FACTS.includes(e.type)).length;
@@ -126,43 +136,46 @@ export function Panel({ panel, closing, run, images, nearbyMinutes, next, onOpen
     : form?.kind === "close" && panel.can.close ? { form: form.what } : null;
 
   return (
-    <article className="detail" aria-labelledby="t1" ref={box}>
-      <div className="dhead">
-        <div className="who">
-          <span className={`tag ${cellClass(panel.standing)} sc`}><PriorityIcon standing={panel.standing} tag />{panel.word}</span>
-          <h2 className="atitle" id="t1">{panel.title}</h2>
-          <p style={{ marginTop: 3, fontSize: 16, color: "var(--sub)" }}>
-            <strong style={{ color: "var(--text)" }}>{panel.camera}</strong> {panel.area}, card <span className="num">{panel.card}</span>
-          </p>
-        </div>
-        <div className="when">
-          <div className="pills sc">
-            <span className={`pill${panel.pill.inverse ? " inv" : ""}`}><Nums text={panel.pill.text} /></span>
-            <span className="small">{panel.pillNote}</span>
+    <article className="detail pane" aria-labelledby="t1" ref={shell}>
+      <div className="dbody" ref={box}>
+        <div className="dhead">
+          <div className="who">
+            <span className={`tag ${cellClass(panel.standing)} sc`}><PriorityIcon standing={panel.standing} tag />{panel.word}</span>
+            <h2 className="atitle" id="t1">{panel.title}</h2>
+            <p style={{ marginTop: 3, fontSize: 16, color: "var(--sub)" }}>
+              <strong style={{ color: "var(--text)" }}>{panel.camera}</strong> {panel.area}, card <span className="num">{panel.card}</span>
+            </p>
           </div>
-          <Lifeline steps={panel.lifeline} />
+          <div className="when">
+            <div className="pills sc">
+              <span className={`pill${panel.pill.inverse ? " inv" : ""}`}><Nums text={panel.pill.text} /></span>
+              <span className="small">{panel.pillNote}</span>
+            </div>
+            <Lifeline steps={panel.lifeline} />
+          </div>
+        </div>
+        {panel.mode === "closed" && panel.closedLine && (
+          <ClosedBlock
+            line={panel.closedLine} lineRef={closedLine} next={next} onOpen={onOpen}
+            report={reportMode && <Report run={run} card={card} mode={reportMode} version={version} draft={closing.draft} />}
+          />
+        )}
+        <div className="two">
+          <div className="left">
+            <YourPart panel={panel} onAcknowledge={onAcknowledge} answering={answering} />
+            <Checked panel={panel} />
+          </div>
+          <div className="right">
+            {reportMode && panel.mode !== "closed" && <Report run={run} card={card} mode={reportMode} version={version} draft={closing.draft} />}
+            <Figures panel={panel} run={run} images={images} />
+            {panel.rule && <RuleBox rule={panel.rule} />}
+            <AlertLog log={panel.log} />
+            <Nearby nearby={panel.nearby} minutes={nearbyMinutes} onOpen={onOpen} />
+            {panel.suggest && <SuggestRule card={panel.card} suggest={panel.suggest} />}
+          </div>
         </div>
       </div>
-      {panel.mode === "closed" && panel.closedLine && (
-        <ClosedBlock
-          line={panel.closedLine} lineRef={closedLine} next={next} onOpen={onOpen}
-          report={reportMode && <Report run={run} card={card} mode={reportMode} version={version} draft={closing.draft} />}
-        />
-      )}
-      <div className="two">
-        <div className="left">
-          <YourPart panel={panel} onAcknowledge={onAcknowledge} answering={answering} />
-          <Checked panel={panel} />
-          <Nearby nearby={panel.nearby} minutes={nearbyMinutes} onOpen={onOpen} />
-        </div>
-        <div className="right">
-          {reportMode && panel.mode !== "closed" && <Report run={run} card={card} mode={reportMode} version={version} draft={closing.draft} />}
-          <Figures panel={panel} run={run} images={images} />
-          {panel.rule && <RuleBox rule={panel.rule} />}
-          <AlertLog log={panel.log} />
-          {panel.suggest && <SuggestRule card={panel.card} suggest={panel.suggest} />}
-        </div>
-      </div>
+      {inside && <div className="dbar" ref={setBar} />}
     </article>
   );
 }

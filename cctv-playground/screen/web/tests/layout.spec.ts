@@ -28,13 +28,19 @@ test.describe("the layout", () => {
     expect(sizes.detail.scroll).toBeLessThanOrEqual(sizes.detail.client);
   });
 
-  test("at 1340 px the queue is 880 px wide and the panel is beside it; at 1339 they stack and the page scrolls", async ({ page }) => {
+  test("at 1340 px the queue gives the panel room for two columns; with no card open it keeps 880 px; at 1339 they stack and the page scrolls", async ({ page }) => {
     await open(page, 1340, 900, BASE);
     const wide = await page.evaluate(() => {
       const board = document.querySelector(".board")!.getBoundingClientRect(), detail = document.querySelector(".detail")!.getBoundingClientRect();
       return { width: board.width, besideX: detail.left >= board.right, sameRow: detail.top < board.bottom };
     });
-    expect(wide).toEqual({ width: 880, besideX: true, sameRow: true });
+    expect(wide.besideX).toBe(true);
+    expect(wide.sameRow).toBe(true);
+    expect(wide.width, "the queue shrinks").toBeLessThan(880);
+    expect(wide.width, "but never below where its strips are still readable").toBeGreaterThanOrEqual(420);
+    await open(page, 1340, 900, "/?t=13:59:55");                // no card open: the queue keeps its 880 px
+    expect(await page.evaluate(() => document.querySelector(".board")!.getBoundingClientRect().width)).toBe(880);
+    await open(page, 1340, 900, BASE);
     await page.setViewportSize({ width: 1339, height: 900 });
     const narrow = await page.evaluate(() => {
       const board = document.querySelector(".board")!.getBoundingClientRect(), detail = document.querySelector(".detail")!.getBoundingClientRect();
@@ -43,17 +49,9 @@ test.describe("the layout", () => {
     expect(narrow).toEqual({ below: true, scrolls: true });
   });
 
-  test("at 1560 px the panel's two columns are side by side; at 1559 px they are one column", async ({ page }) => {
-    await open(page, 1560, 1080, BASE);
-    const columns = () => page.evaluate(() => {
-      const left = document.querySelector(".detail .two > .left")!.getBoundingClientRect(), right = document.querySelector(".detail .two > .right")!.getBoundingClientRect();
-      return { beside: right.left >= left.right && right.top < left.bottom, below: right.top >= left.bottom - 1 };
-    });
-    expect(await columns()).toEqual({ beside: true, below: false });
-    await page.setViewportSize({ width: 1559, height: 1080 });
-    expect(await columns()).toEqual({ beside: false, below: true });
-    await page.setViewportSize({ width: 1561, height: 1080 });
-    expect(await columns()).toEqual({ beside: true, below: false });
+  test("at 1920 by 1080 the queue keeps its 880 px beside the open panel", async ({ page }) => {
+    await open(page, 1920, 1080, BASE);
+    expect(await page.evaluate(() => document.querySelector(".board")!.getBoundingClientRect().width)).toBe(880);
   });
 
   for (const theme of ["light", "dark"]) {

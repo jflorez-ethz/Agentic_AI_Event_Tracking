@@ -48,7 +48,7 @@ test("the scroll check finds a box placed outside the flow that reaches past the
   await visit(page, state("alert-object"), "light");
   expect(await checkScroll(page)).toMatchObject({ pageScrolls: false, emptyEnds: [] });
   // the text for screen readers is placed outside the flow: with no positioned box around it, its place below the fold stretches the page
-  await page.addStyleTag({ content: ".gs .stage,.gs .board,.gs .detail{position:static!important}" });
+  await page.addStyleTag({ content: ".gs .stage,.gs .board,.gs .detail,.gs .dbody{position:static!important}" });
   const found = await checkScroll(page);
   expect(found.pageScrolls).toBe(true);
   expect(found.emptyEnds).toEqual([expect.stringContaining("placed outside the flow reaches")]);
@@ -65,7 +65,7 @@ test("the scroll check finds nothing nested when only the page scrolls, or only 
   await page.setViewportSize({ width: 1440, height: 900 });
   await visit(page, state("alert-close-form"), "light");
   expect(await checkScroll(page)).toMatchObject({ pageScrolls: false, nested: [] });
-  expect(await page.locator("article.detail").evaluate((el) => el.scrollHeight > el.clientHeight + 1)).toBe(true);
+  expect(await page.locator("article.detail .dbody").evaluate((el) => el.scrollHeight > el.clientHeight + 1)).toBe(true);   // the scrolling part of the panel
 });
 
 test("the scroll check finds a box that scrolls inside while the page scrolls too", async ({ page }) => {
@@ -79,7 +79,7 @@ test("the scroll check finds a box that scrolls inside while the page scrolls to
   const found = await checkScroll(page);
   expect(found.pageScrolls).toBe(true);
   expect(found.nested).toHaveLength(1);
-  expect(found.nested[0]).toContain('class="detail"');
+  expect(found.nested[0]).toContain('class="detail pane"');
 });
 
 test("the scroll check names every box that scrolls inside while the page scrolls, one entry each", async ({ page }) => {
@@ -89,7 +89,7 @@ test("the scroll check names every box that scrolls inside while the page scroll
   const found = await checkScroll(page);
   expect(found.nested).toHaveLength(2);
   expect(found.nested.join(" ")).toContain('class="board"');
-  expect(found.nested.join(" ")).toContain('class="detail"');
+  expect(found.nested.join(" ")).toContain('class="detail pane"');
 });
 
 test("the scroll check finds the page that grows because the panel's hidden text reaches past it", async ({ page }) => {
@@ -97,8 +97,8 @@ test("the scroll check finds the page that grows because the panel's hidden text
   await page.setViewportSize({ width: 1512, height: 982 });
   await visit(page, state("alert-close-form"), "light");
   expect(await checkScroll(page)).toMatchObject({ pageScrolls: false, nested: [], emptyEnds: [] });
-  await page.addStyleTag({ content: ".gs .stage,.gs .board,.gs .detail{position:static!important}" });
+  await page.addStyleTag({ content: ".gs .stage,.gs .board,.gs .detail,.gs .dbody{position:static!important}" });
   const found = await checkScroll(page);
   expect(found.pageScrolls).toBe(true);
-  expect(found.nested.join(" ")).toContain('class="detail"');
+  expect(found.nested.join(" ")).toContain('class="dbody"');
 });

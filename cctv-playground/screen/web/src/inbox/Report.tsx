@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { getReportFacts, type ReportDraft, type ReportFacts } from "../api";
-import { Busy, Cross, Tick } from "../ui/Icon";
+import { Busy, Chevron, Cross, Tick } from "../ui/Icon";
 import { draftFailure } from "./closing";
 
 interface Props {
@@ -29,6 +29,9 @@ export function Report({ run, card, mode, version, draft: askDraft }: Props) {
   const [draft, setDraft] = useState<ReportDraft | null>(null);
   const [running, setRunning] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
+  // folded while the close form is open (the facts are one long block beside the form), open once the card is closed
+  const [open, setOpen] = useState(closed);
+  const bodyId = useId();
 
   useEffect(() => {
     if (noReport) return;
@@ -67,70 +70,74 @@ export function Report({ run, card, mode, version, draft: askDraft }: Props) {
   const failed = failure === null ? null : draftFailure(failure);
   return (
     <section className="report" aria-labelledby="r1">
-      <div>
-        <h3 id="r1" style={{ marginBottom: 2, fontSize: 17 }}>Report draft</h3>
+      <h3 id="r1" className="rfold">
+        <button type="button" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen((o) => !o)}>
+          Report draft <Chevron up={open} />
+        </button>
+      </h3>
+      <div id={bodyId} className="rbody" hidden={!open}>
         {facts && <p className="small sub">{facts.title}. The facts below come from the run files. No model wrote any of it.</p>}
-      </div>
-      {factsError && <p className="small" role="alert">{factsError}</p>}
-      {facts && (
-        <>
-          <dl className="kv">
-            {facts.fields.map(([label, value]) => (
-              <Row key={label} label={label} value={value ?? "Set when you close"} number={label === "Incident id" || label === "First seen (site time)"} />
-            ))}
-          </dl>
-          {(shown || failed || running || drafting) && (
-            <div>
-              {shown && (
-                <>
-                  <h4>Summary, written by the model</h4>
-                  <p className="slot">{shown.summary}</p>
-                </>
-              )}
-              {failed && (
-                <div className="warn" role="alert" style={{ marginTop: 8 }}>
-                  <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="9" /><path d="M11 6v6.5M11 15.4v.8" /></svg>
-                  <p><strong>{failed.lead}</strong> {failed.rest ? `${failed.rest} ` : ""}{FAILED_AFTER}</p>
-                </div>
-              )}
-              {running && <p role="status" className="small" style={{ marginTop: 8 }}><Busy /> The model is writing the report text. This calls a model, about 1 cent.</p>}
-              {drafting && (
-                <div className="btns" style={{ marginTop: shown || failed || running ? 8 : 0 }}>
-                  <button type="button" className="btn auto" aria-disabled={running ? true : undefined} onClick={press}>
-                    {failed ? "Try again" : shown ? "Draft it again" : "Draft the report"}
-                  </button>
-                  {!failed && (
-                    <span className="small sub" style={{ flex: "1 1 240px" }}>
-                      {shown ? "About 1 cent each time." : "Optional: draft a summary with the model, about 1 cent."}
-                    </span>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
-          <div>
-            <h4>Timeline</h4>
-            <dl className="kv times num">
-              {facts.timeline.map(([time, what], i) => <Row key={`${time}-${i}`} label={time} value={what} />)}
+        {factsError && <p className="small" role="alert">{factsError}</p>}
+        {facts && (
+          <>
+            <dl className="kv">
+              {facts.fields.map(([label, value]) => (
+                <Row key={label} label={label} value={value ?? "Set when you close"} number={label === "Incident id" || label === "First seen (site time)"} />
+              ))}
             </dl>
-          </div>
-          <div>
-            <h4>Context checked</h4>
-            {facts.context_checked.map((line) => <p key={line}>{line}</p>)}
-          </div>
-          <div>
-            <h4>Action taken</h4>
-            <p>{facts.action ?? (closed ? "No action approved." : "Set when you close: the logged action, or none.")}</p>
-          </div>
-          {shown && (
+            {(shown || failed || running || drafting) && (
+              <div>
+                {shown && (
+                  <>
+                    <h4>Summary, written by the model</h4>
+                    <p className="slot">{shown.summary}</p>
+                  </>
+                )}
+                {failed && (
+                  <div className="warn" role="alert" style={{ marginTop: 8 }}>
+                    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="9" /><path d="M11 6v6.5M11 15.4v.8" /></svg>
+                    <p><strong>{failed.lead}</strong> {failed.rest ? `${failed.rest} ` : ""}{FAILED_AFTER}</p>
+                  </div>
+                )}
+                {running && <p role="status" className="small" style={{ marginTop: 8 }}><Busy /> The model is writing the report text. This calls a model, about 1 cent.</p>}
+                {drafting && (
+                  <div className="btns" style={{ marginTop: shown || failed || running ? 8 : 0 }}>
+                    <button type="button" className="btn auto" aria-disabled={running ? true : undefined} onClick={press}>
+                      {failed ? "Try again" : shown ? "Draft it again" : "Draft the report"}
+                    </button>
+                    {!failed && (
+                      <span className="small sub" style={{ flex: "1 1 240px" }}>
+                        {shown ? "About 1 cent each time." : "Optional: draft a summary with the model, about 1 cent."}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
             <div>
-              <h4>Checks</h4>
-              <p>{shown.flags.length ? <Cross /> : <Tick />} {shown.checks}</p>
+              <h4>Timeline</h4>
+              <dl className="kv times num">
+                {facts.timeline.map(([time, what], i) => <Row key={`${time}-${i}`} label={time} value={what} />)}
+              </dl>
             </div>
-          )}
-          <p className="small sub">Reviewed by: {facts.reviewed_by ?? ""}. Draft: needs sign-off by the reviewer.</p>
-        </>
-      )}
+            <div>
+              <h4>Context checked</h4>
+              {facts.context_checked.map((line) => <p key={line}>{line}</p>)}
+            </div>
+            <div>
+              <h4>Action taken</h4>
+              <p>{facts.action ?? (closed ? "No action approved." : "Set when you close: the logged action, or none.")}</p>
+            </div>
+            {shown && (
+              <div>
+                <h4>Checks</h4>
+                <p>{shown.flags.length ? <Cross /> : <Tick />} {shown.checks}</p>
+              </div>
+            )}
+            <p className="small sub">Reviewed by: {facts.reviewed_by ?? ""}. Draft: needs sign-off by the reviewer.</p>
+          </>
+        )}
+      </div>
     </section>
   );
 }

@@ -49,6 +49,10 @@ export interface Answering {
   submitNotRight: (why: string) => Promise<string | null>;
   cancel: () => void;
   changeName: () => void;
+  /** The id of the close form, so that a button outside it can submit it. */
+  formId: string;
+  /** The bar at the bottom of the panel where the close form's buttons go, or null where the buttons stay in the form. */
+  bar: HTMLElement | null;
 }
 
 /** The card the "Next alert" button of a closed card opens: the first strip of the first bay, else of "Acknowledged, not closed". */

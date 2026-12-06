@@ -138,6 +138,8 @@ const closeForm = async (page: Page) => {
   await page.getByRole("button", { name: "Close with a reason" }).click();
   await page.getByRole("form", { name: "Close this alert" }).waitFor();
 };
+/** The report is folded while the close form is open: this opens it. */
+const unfoldReport = (page: Page) => page.getByRole("button", { name: "Report draft", exact: true }).click();
 /** The route of the report draft, answered by the test: a draft, a refusal, or no answer for a while. */
 /** Requests that a state left unanswered. They are aborted before the next visit: a route that is removed while a request
  *  waits on it would let that request go on to the server. */
@@ -160,6 +162,7 @@ export const DRAFTED = {
 };
 const draftIt = async (page: Page) => {
   await closeForm(page);
+  await unfoldReport(page);
   await page.getByRole("button", { name: "Draft the report" }).click();
 };
 
@@ -338,6 +341,9 @@ export const states: ScreenState[] = [
   { name: "strip-agent-adding-context", path: "/#/inbox", before: (page) => fresh(page, { front: "13:59:54" }) },
   // closing: the form, the report beside it, a closed card, and the explained card's two answers
   { name: "alert-close-form", path: "/?t=14:00:40&open=A-009#/inbox", before: ackedA009, setup: closeForm },
+  // the same form with the report unfolded: the facts beside the form
+  { name: "alert-close-form-report-open", path: "/?t=14:00:40&open=A-009#/inbox", before: ackedA009,
+    setup: async (page) => { await closeForm(page); await unfoldReport(page); await page.locator("section.report dl.kv").first().waitFor(); } },
   { name: "alert-close-form-other", path: "/?t=14:00:40&open=A-009#/inbox", before: ackedA009,
     setup: async (page) => { await closeForm(page); await page.getByLabel("Reason", { exact: true }).selectOption("Other, see the note"); } },
   // the close form with a long note: the panel grows, and at the laptop sizes only one thing scrolls (item 2 of the fix batch)
@@ -352,7 +358,7 @@ export const states: ScreenState[] = [
     setup: async (page) => {
       await closeForm(page);
       await page.getByLabel("Reason", { exact: true }).selectOption(SENT);
-      await page.getByRole("form", { name: "Close this alert" }).getByRole("button", { name: "Close this alert" }).click();
+      await page.locator("article.detail").getByRole("button", { name: "Close this alert", exact: true }).click();
       await page.getByRole("status").filter({ hasText: /^Closed by/ }).waitFor();
       await page.locator("section.report dl.kv").first().waitFor();       // the facts of the report are in
     } },
@@ -366,7 +372,7 @@ export const states: ScreenState[] = [
       await closeForm(page);
       await page.getByRole("radio", { name: /A false alarm/ }).check();
       await page.getByLabel("Reason", { exact: true }).selectOption("Camera mistake");
-      await page.getByRole("form", { name: "Close this alert" }).getByRole("button", { name: "Close this alert" }).click();
+      await page.locator("article.detail").getByRole("button", { name: "Close this alert", exact: true }).click();
       await page.getByRole("status").filter({ hasText: /^Closed by/ }).waitFor();
     } },
   // Confirm and close of an explained card

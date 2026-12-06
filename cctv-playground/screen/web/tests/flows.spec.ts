@@ -368,7 +368,7 @@ test.describe("the alert panel", () => {
     const p = panel(page);
     await expect(p.locator("h2")).toHaveCount(1);
     await expect(p.locator("h2")).toHaveText("Unattended object");
-    await expect(p.locator("h3")).toHaveText(["Your part", "What was checked", "Nearby", "Log of this alert"]);
+    await expect(p.locator("h3")).toHaveText(["Your part", "What was checked", "Log of this alert", "Nearby"]);   // Nearby is in the right column, under the log
     await expect(p).toHaveAttribute("aria-labelledby", "t1");
     await expect(page.locator("#t1")).toHaveText("Unattended object");
     await expect(strip(page, "A-009").locator("button.open")).toHaveAttribute("aria-current", "true");
@@ -661,7 +661,10 @@ test.describe("closing", () => {
   const SENT = "Guard sent, handled on site";
   const OTHER = "Other, see the note";
   const form = (page: Page) => page.getByRole("form", { name: "Close this alert" });
-  const closeButton = (page: Page) => form(page).getByRole("button", { name: "Close this alert" });
+  // the button is in the form, or (where the panel scrolls inside) in the bar under the panel's scrolling part
+  const closeButton = (page: Page) => panel(page).getByRole("button", { name: "Close this alert", exact: true });
+  /** The report is folded while the form is open: this opens it. */
+  const unfold = async (page: Page) => { const b = report(page).getByRole("button", { name: "Report draft", exact: true }); if ((await b.getAttribute("aria-expanded")) === "false") await b.click(); };
   const notRightForm = (page: Page) => page.getByRole("form", { name: "Not right" });
   const report = (page: Page) => panel(page).locator("section.report");
   const closedLines = async (page: Page) => (await lines(page, "closed")) as any[];
@@ -859,6 +862,8 @@ test.describe("closing", () => {
     await expect(report(page)).toHaveCount(0);                 // not before the form is open
     await panel(page).getByRole("button", { name: "Close with a reason" }).click();
     await expect(report(page).locator("h3").first()).toHaveText("Report draft");
+    await expect(report(page).getByRole("button", { name: "Report draft", exact: true })).toHaveAttribute("aria-expanded", "false");   // folded while the form is open
+    await unfold(page);
     await expect(report(page)).toContainText("Incident report A-009: Unattended object. The facts below come from the run files. No model wrote any of it.");
     const fields = report(page).locator("dl.kv").first();
     await expect(fields.locator("dt")).toHaveText(["Incident id", "Site", "Camera and zone", "Event type", "First seen (site time)", "Priority", "Agent verdict", "Decision", "Guard's note"]);
@@ -890,6 +895,7 @@ test.describe("closing", () => {
     const asked: any[] = [];
     await page.route("**/report-draft", async (route) => { asked.push(route.request().postDataJSON()); await route.fulfill({ json: DRAFT }); });
     await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+    await unfold(page);
     await report(page).getByRole("button", { name: "Draft the report" }).click();
     await expect(report(page).locator(".slot").first()).toHaveText(DRAFT.summary);
     await expect(report(page).locator("h4", { hasText: "Summary, written by the model" })).toBeVisible();
@@ -914,6 +920,7 @@ test.describe("closing", () => {
         : { json: DRAFT });
     });
     await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+    await unfold(page);
     await report(page).getByRole("button", { name: "Draft the report" }).click();
     const warn = report(page).locator(".warn");
     await expect(warn).toHaveAttribute("role", "alert");
@@ -932,6 +939,7 @@ test.describe("closing", () => {
     const held = new Promise<void>((resolve) => { release = resolve; });
     await page.route("**/report-draft", async (route) => { await held; await route.fulfill({ json: DRAFT }); });
     await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+    await unfold(page);
     await report(page).getByRole("button", { name: "Draft the report" }).click();
     const status = report(page).getByRole("status");
     await expect(status).toHaveText("The model is writing the report text. This calls a model, about 1 cent.");
@@ -947,7 +955,7 @@ test.describe("closing", () => {
     await panel(page).getByRole("button", { name: "Close with a reason" }).click();
     await form(page).getByLabel("Reason", { exact: true }).selectOption(SENT);
     await closeButton(page).click();
-    await expect(form(page).getByRole("alert")).toHaveText("A-009 is already closed.");
+    await expect(panel(page).getByRole("alert")).toHaveText("A-009 is already closed.");      // in the form, or in the bar under it
     await expect(form(page)).toBeVisible();
     await expect(strip(page, "A-009")).toHaveCount(1);
     expect(await closedLines(page)).toEqual([]);
@@ -956,7 +964,7 @@ test.describe("closing", () => {
   test("Cancel closes the form and gives the focus back to the button", async ({ page }) => {
     await a009(page);
     await panel(page).getByRole("button", { name: "Close with a reason" }).click();
-    await form(page).getByRole("button", { name: "Cancel" }).click();
+    await panel(page).getByRole("button", { name: "Cancel", exact: true }).click();
     await expect(form(page)).toHaveCount(0);
     await expect(report(page)).toHaveCount(0);
     await expect(panel(page).getByRole("button", { name: "Close with a reason" })).toBeFocused();
@@ -1317,6 +1325,7 @@ test.describe("the report draft goes through the session queue", () => {
       await page.goto("/?t=14:00:40&open=A-009#/inbox");
       await ready(page);
       await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+      await panel(page).getByRole("button", { name: "Report draft", exact: true }).click();      // the report is folded while the form is open
       await panel(page).getByRole("button", { name: "Draft the report" }).click();
       await expect.poll(() => order).toEqual(["draft asked"]);
       await strip(page, "A-010").locator("button.open").click();      // writes an opened line: it must wait
@@ -3252,8 +3261,8 @@ test.describe("one scroll bar at a time", () => {
           // the window fits the stage: the page stays still, the panel scrolls inside and ends inside the window
           expect(found.pageScrolls, "the page scrolls").toBe(false);
           const panel = await page.locator("article.detail").evaluate((el) => {
-            const box = el.getBoundingClientRect();
-            return { scrolls: el.scrollHeight > el.clientHeight + 1, bottom: box.bottom, top: box.top, doc: document.documentElement.scrollHeight, win: window.innerHeight };
+            const box = el.getBoundingClientRect(), body = el.querySelector(".dbody")!;      // the scrolling part of the panel
+            return { scrolls: body.scrollHeight > body.clientHeight + 1, bottom: box.bottom, top: box.top, doc: document.documentElement.scrollHeight, win: window.innerHeight };
           });
           expect(panel.scrolls, "the panel scrolls inside").toBe(true);
           expect(panel.bottom).toBeLessThanOrEqual(panel.win);
@@ -3297,6 +3306,7 @@ test.describe("the report shows the note and only a real summary", () => {
         await opened(page);
         await panel(page).getByRole("button", { name: "Close with a reason" }).click();
         await expect(report(page)).toBeVisible();
+        await report(page).getByRole("button", { name: "Report draft", exact: true }).click();      // folded while the form is open
         await expect(report(page).locator("h4", { hasText: "Summary" })).toHaveCount(0);
         await expect(report(page).locator("h4", { hasText: "Checks" })).toHaveCount(0);
         await expect(report(page)).not.toContainText("Empty");
@@ -3312,6 +3322,7 @@ test.describe("the report shows the note and only a real summary", () => {
         await page.route("**/report-draft", (route) => route.fulfill({ json: DRAFT }));
         await opened(page);
         await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+        await report(page).getByRole("button", { name: "Report draft", exact: true }).click();      // folded while the form is open
         await report(page).getByRole("button", { name: "Draft the report" }).click();
         await expect(report(page).locator("h4", { hasText: /^Summary, written by the model$/ })).toBeVisible();
         await expect(report(page).locator(".slot")).toHaveText(DRAFT.summary);
@@ -3350,6 +3361,7 @@ test.describe("the report shows the note and only a real summary", () => {
 test.describe("after Close this alert", () => {
   const SENT = "Guard sent, handled on site";
   const form = (page: Page) => page.getByRole("form", { name: "Close this alert" });
+  const closeButton = (page: Page) => panel(page).getByRole("button", { name: "Close this alert", exact: true });
   const closedLine = (page: Page) => panel(page).getByRole("status").filter({ hasText: /^Closed by|^Closed at/ });
   const report = (page: Page) => panel(page).locator("section.report");
   const nextCard = async (page: Page) => {
@@ -3362,10 +3374,10 @@ test.describe("after Close this alert", () => {
   const scrolled = (page: Page) => page.evaluate(() => {
     const box = document.querySelector("article.detail")!;
     const top = box.getBoundingClientRect().top;
-    return { panel: box.scrollTop, window: window.scrollY, top, inside: top >= 0 && top < window.innerHeight };
+    return { panel: document.querySelector("article.detail .dbody")!.scrollTop, window: window.scrollY, top, inside: top >= 0 && top < window.innerHeight };
   });
   const scrollDown = (page: Page) => page.evaluate(() => {
-    document.querySelector("article.detail")!.scrollTop = 100000;
+    document.querySelector("article.detail .dbody")!.scrollTop = 100000;
     window.scrollTo(0, 100000);
   });
 
@@ -3392,7 +3404,7 @@ test.describe("after Close this alert", () => {
         await scrollDown(page);
         const before = await scrolled(page);
         expect(before.panel + before.window, "the panel and the page are scrolled before the close").toBeGreaterThan(0);
-        await form(page).getByRole("button", { name: "Close this alert" }).click();
+        await closeButton(page).click();
 
         const line = closedLine(page);
         await expect(line).toHaveText(`Closed by ${NAME} at 14:00:40: ${SENT}.`);
@@ -3449,7 +3461,7 @@ test.describe("after Close this alert", () => {
         await form(page).getByRole("radio", { name: /A false alarm/ }).check();
         await form(page).getByLabel("Reason", { exact: true }).selectOption("Camera mistake");
         await scrollDown(page);
-        await form(page).getByRole("button", { name: "Close this alert" }).click();
+        await closeButton(page).click();
         await expect(closedLine(page)).toHaveText(`Closed by ${NAME} at 14:00:40: Camera mistake.`);
         await expect(closedLine(page)).toBeFocused();
         expect((await scrolled(page)).panel).toBe(0);
@@ -3465,7 +3477,7 @@ test.describe("after Close this alert", () => {
         await panel(page).getByRole("button", { name: "Close with a reason" }).click();
         await form(page).getByLabel("Reason", { exact: true }).selectOption("Other, see the note");
         await form(page).getByLabel("Note").fill("A cleaner moved the bag.");
-        await form(page).getByRole("button", { name: "Close this alert" }).click();
+        await closeButton(page).click();
         await expect(closedLine(page)).toHaveText(`Closed by ${NAME} at 14:00:40: Other, see the note (A cleaner moved the bag).`);
       });
 
@@ -3514,4 +3526,182 @@ test.describe("after Close this alert", () => {
       });
     });
   }
+});
+
+// ---- the alert panel on a laptop: two columns when they fit, a bar for the close buttons, a report that folds -------------------------
+
+test.describe("the alert panel on a laptop", () => {
+  const SENT = "Guard sent, handled on site";
+  const SIZES = [...LAPTOPS, { name: "1340x900", width: 1340, height: 900 }, { name: "1920x1080", width: 1920, height: 1080 }];
+  const form = (page: Page) => page.getByRole("form", { name: "Close this alert" });
+  const report = (page: Page) => panel(page).locator("section.report");
+  const fold = (page: Page) => report(page).getByRole("button", { name: "Report draft", exact: true });
+  /** The close and cancel buttons of the open form, wherever they are drawn (in the form, or in the bar of the panel). */
+  const closeButton = (page: Page) => panel(page).getByRole("button", { name: "Close this alert", exact: true });
+  const cancelButton = (page: Page) => panel(page).getByRole("button", { name: "Cancel", exact: true });
+
+  const columns = (page: Page) => page.evaluate(() => {
+    const box = (sel: string) => { const r = document.querySelector(sel)!.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width }; };
+    return { left: box(".detail .two > .left"), right: box(".detail .two > .right") };
+  });
+
+  async function a009(page: Page, width: number, height: number) {
+    await page.setViewportSize({ width, height });
+    await fresh(page, { front: "14:00:40", events: [{ type: "acknowledged", card: "A-009", at: "14:00:40" }] });
+    await page.goto("/?t=14:00:40&open=A-009#/inbox");
+    await ready(page);
+    await page.waitForSelector("section.board .strip");
+  }
+
+  test.beforeEach(async ({ page }) => {
+    await page.route("**/report-draft", (route) => route.abort());     // the net: no model is reached from a test
+  });
+
+  for (const size of SIZES) {
+    test.describe(size.name, () => {
+      test.use({ viewport: { width: size.width, height: size.height } });
+      const scrollsInside = size.width >= 1340;
+
+      test("with A-009 open the panel has two columns side by side", async ({ page }) => {
+        await a009(page, size.width, size.height);
+        const { left, right } = await columns(page);
+        expect(Math.abs(left.top - right.top), "the two columns start at the same height").toBeLessThanOrEqual(1);
+        expect(right.left, "the right column is to the right").toBeGreaterThan(left.left + 100);
+        expect(left.right, "they do not touch").toBeLessThanOrEqual(right.left - 24);
+        expect(left.width, "the left column is 340 to 400 px").toBeGreaterThanOrEqual(339.5);
+        expect(left.width).toBeLessThanOrEqual(400.5);
+        expect(right.width, "the right column is at least 320 px").toBeGreaterThanOrEqual(319.5);
+        expect(right.left - left.right, "the gap is 24 to 28 px").toBeGreaterThanOrEqual(23.5);
+        expect(right.left - left.right).toBeLessThanOrEqual(28.5);
+      });
+
+      test("Nearby comes after the log of this alert, in the document and on the screen", async ({ page }) => {
+        await a009(page, size.width, size.height);
+        const where = await page.evaluate(() => {
+          const log = document.querySelector("#l1")!, near = document.querySelector("#n1")!;
+          const a = log.getBoundingClientRect(), b = near.getBoundingClientRect();
+          return {
+            after: !!(log.compareDocumentPosition(near) & Node.DOCUMENT_POSITION_FOLLOWING),
+            below: b.top >= a.bottom - 1,
+            sameColumn: Math.abs(a.left - b.left) <= 1,
+            inRight: !!near.closest(".two > .right"),
+          };
+        });
+        expect(where).toEqual({ after: true, below: true, sameColumn: true, inRight: true });
+      });
+
+      test("with the close form open the buttons are in reach and inside the panel", async ({ page }) => {
+        await a009(page, size.width, size.height);
+        await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+        await expect(form(page)).toBeVisible();
+        await page.evaluate(() => { document.querySelectorAll(".detail, .detail .dbody").forEach((el) => { el.scrollTop = 0; }); window.scrollTo(0, 0); });
+        const where = async () => page.evaluate(() => {
+          const panelBox = document.querySelector(".detail")!.getBoundingClientRect();
+          const find = (name: string) => Array.from(document.querySelectorAll<HTMLButtonElement>(".detail button")).find((b) => b.textContent!.trim() === name)!;
+          const one = (name: string) => {
+            const button = find(name), r = button.getBoundingClientRect();
+            return {
+              inWindow: r.top >= 0 && r.bottom <= window.innerHeight && r.left >= 0 && r.right <= window.innerWidth,
+              inPanel: r.top >= panelBox.top && r.bottom <= panelBox.bottom && r.left >= panelBox.left && r.right <= panelBox.right,
+              inForm: !!button.closest("form"),
+              inBody: !!button.closest(".dbody"),
+              owner: button.getAttribute("form") !== null ? document.getElementById(button.getAttribute("form")!)?.tagName ?? null : button.closest("form")?.tagName ?? null,
+            };
+          };
+          return { close: one("Close this alert"), cancel: one("Cancel") };
+        });
+        if (scrollsInside) {
+          // the panel scrolls inside: the buttons are in a bar under its scrolling part, tied to the form by the form attribute
+          const found = await where();
+          for (const b of [found.close, found.cancel]) {
+            expect(b.inWindow, "inside the window").toBe(true);
+            expect(b.inPanel, "inside the panel").toBe(true);
+            expect(b.inForm, "outside the form element").toBe(false);
+            expect(b.inBody, "outside the scrolling part").toBe(false);
+          }
+          expect(found.close.owner).toBe("FORM");
+          // and they stay there when the scrolling part is scrolled to its end
+          await page.locator(".detail .dbody").evaluate((el) => { el.scrollTop = el.scrollHeight; });
+          expect(await where()).toEqual(found);
+        } else {
+          // the page scrolls: the buttons stay in the form
+          const found = await where();
+          expect(found.close.inForm).toBe(true);
+          expect(found.cancel.inForm).toBe(true);
+          expect(found.close.inPanel).toBe(true);
+          await closeButton(page).scrollIntoViewIfNeeded();
+          expect((await where()).close.inWindow).toBe(true);
+        }
+      });
+
+      test("the close button of the bar closes the card, and Cancel closes the form with the focus on its button", async ({ page }) => {
+        await a009(page, size.width, size.height);
+        await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+        await cancelButton(page).click();
+        await expect(form(page)).toHaveCount(0);
+        await expect(closeButton(page)).toHaveCount(0);
+        await expect(panel(page).getByRole("button", { name: "Close with a reason" })).toBeFocused();
+        await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+        await expect(closeButton(page)).toHaveAttribute("aria-disabled", "true");
+        await form(page).getByLabel("Reason", { exact: true }).selectOption(SENT);
+        await expect(closeButton(page)).not.toHaveAttribute("aria-disabled", "true");
+        await closeButton(page).click();
+        await expect(panel(page).getByRole("status").filter({ hasText: /^Closed by/ })).toHaveText(`Closed by ${NAME} at 14:00:40: ${SENT}.`);
+        await expect(closeButton(page)).toHaveCount(0);
+        expect(await panel(page).locator(".dbar > *").count(), "the bar is empty after the close").toBe(0);
+      });
+
+      test("the report is folded while the form is open, opens and folds again, and is open after a close", async ({ page }) => {
+        await a009(page, size.width, size.height);
+        await expect(report(page)).toHaveCount(0);
+        await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+        await expect(fold(page)).toHaveAttribute("aria-expanded", "false");
+        const id = await fold(page).getAttribute("aria-controls");
+        expect(id).toBeTruthy();
+        await expect(page.locator(`[id="${id}"]`)).toBeHidden();
+        await expect(report(page).locator("dl.kv").first()).toBeHidden();
+        await fold(page).click();
+        await expect(fold(page)).toHaveAttribute("aria-expanded", "true");
+        await expect(page.locator(`[id="${id}"]`)).toBeVisible();
+        await expect(report(page).locator("dl.kv").first()).toBeVisible();
+        await fold(page).click();
+        await expect(fold(page)).toHaveAttribute("aria-expanded", "false");
+        await expect(report(page).locator("dl.kv").first()).toBeHidden();
+        // the keyboard works too
+        await fold(page).focus();
+        await page.keyboard.press("Enter");
+        await expect(fold(page)).toHaveAttribute("aria-expanded", "true");
+        await form(page).getByLabel("Reason", { exact: true }).selectOption(SENT);
+        await closeButton(page).click();
+        await expect(panel(page).getByRole("status").filter({ hasText: /^Closed by/ })).toBeVisible();
+        await expect(fold(page)).toHaveAttribute("aria-expanded", "true");
+        await expect(report(page).locator("dl.kv").first()).toBeVisible();
+        // a person can fold it there too
+        await fold(page).click();
+        await expect(fold(page)).toHaveAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  test("below the width where two columns fit, the panel is one column", async ({ page }) => {
+    await page.setViewportSize({ width: 760, height: 900 });
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?t=13:59:55&open=A-009#/inbox");
+    await ready(page);
+    const { left, right } = await columns(page);
+    expect(right.top).toBeGreaterThanOrEqual(left.bottom - 1);
+    expect(Math.abs(right.left - left.left)).toBeLessThanOrEqual(1);
+  });
+
+  test("the two columns follow the panel's width, not the window's: a window of 1560 px with the queue open has them, and so does 1559", async ({ page }) => {
+    for (const width of [1559, 1560, 1561]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await fresh(page, { front: "13:59:55" });
+      await page.goto("/?t=13:59:55&open=A-009#/inbox");
+      await ready(page);
+      const { left, right } = await columns(page);
+      expect(Math.abs(left.top - right.top), `at ${width}`).toBeLessThanOrEqual(1);
+      expect(right.left, `at ${width}`).toBeGreaterThan(left.right);
+    }
+  });
 });

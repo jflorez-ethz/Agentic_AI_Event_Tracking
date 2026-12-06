@@ -36,7 +36,7 @@ function NoneOpen({ model, state, jumpTo }: Pick<Props, "model" | "state" | "jum
 export function Inbox({ model, state, onOpen, onAcknowledge, closing, jumpTo, images }: Props) {
   const panel = state.panel;
   return (
-    <main className="stage">
+    <main className={panel ? "stage haspanel" : "stage"}>
       <h1 className="sr">Inbox</h1>
       <Queue model={model} state={state} onOpen={onOpen} />
       {panel ? (
