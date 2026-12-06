@@ -183,6 +183,14 @@ export const states: ScreenState[] = [
   { name: "alert-not-right", path: "/?t=13:59:55&open=A-001#/inbox",
     before: (page) => fresh(page, { front: "13:59:55", closes: [{ card: "A-001", what: "not_right", reason: "Nobody booked the hall today.", at: "13:59:55" }] }) },
   { name: "alert-close-same-camera", path: "/?run=20261204-141838&t=12:03:30&open=A-015#/inbox", before: withRun("20261204-141838"), setup: closeForm },
+  // looking back: the band, the tall tape with its two flags, the panel off; the reset dialog
+  { name: "looking-back", path: "/?look=13:53:20&open=A-002#/inbox", before: (page) => fresh(page, { front: "13:59:55" }) },
+  { name: "looking-back-flags-close", path: "/?look=13:59:50#/inbox", before: (page) => fresh(page, { front: "13:59:55" }) },
+  { name: "reset-dialog", path: "/?t=13:59:55#/inbox", before: (page) => fresh(page, { front: "13:59:55" }),
+    setup: async (page) => {
+      await page.getByRole("button", { name: /^Reset session/ }).click();
+      await page.getByRole("alertdialog", { name: "Reset this session?" }).waitFor();
+    }, layer: ".dialog" },
 ];
 
 /** The path of a state with `theme=<theme>` in its query (before the hash). */

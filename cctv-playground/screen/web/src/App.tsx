@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { readAddress } from "./address";
+import { readAddress, readLook } from "./address";
+import { Bands } from "./frame/Bands";
 import { Header, type View } from "./frame/Header";
 import { NamePrompt } from "./frame/NamePrompt";
 import { ReplayBar } from "./frame/ReplayBar";
+import { ResetDialog } from "./frame/ResetDialog";
 import { Inbox } from "./inbox/Inbox";
 import { useReplay } from "./replay/useReplay";
 import { useSession } from "./session/useSession";
@@ -23,16 +25,6 @@ const STAGE_TITLE: Record<View, string> = { inbox: "Inbox", log: "Shift log", ru
 const FALLBACK_START_COMMAND = "python -m screen.server";
 const REPORT_EVERY_MS = 5000;
 
-function Alert({ children, action, label }: { children: React.ReactNode; action: () => void; label: string }) {
-  return (
-    <div className="band off" role="alert">
-      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="9" /><path d="M11 6v6.5M11 15.4v.8" /></svg>
-      <p className="msg">{children}</p>
-      <div className="acts"><button className="bbtn" onClick={action}>{label}</button></div>
-    </div>
-  );
-}
-
 export function App() {
   // The address is read once, at load.
   const [address] = useState(() => readAddress(window.location.search));
@@ -45,6 +37,7 @@ export function App() {
   const [sound, setSound] = useState(() => recall("gs.sound", "on") === "on");
   const [open, setOpen] = useState<string | null>(address.open);
   const [changing, setChanging] = useState(false);
+  const [resetting, setResetting] = useState(false);
 
   useEffect(() => {
     const onHash = () => setView(viewOfHash(window.location.hash));
@@ -53,12 +46,18 @@ export function App() {
   }, []);
 
   // The replay starts at the server's front, paused; t= in the address moves it there when that is later. Decided once.
-  const first = useRef<{ t: number } | null>(null);
-  if (model && !first.current) first.current = { t: Math.max(session.front ?? 0, readAddress(window.location.search, model).t ?? 0) };
+  // look= in the address looks back at that time on load, once the front is known.
+  const first = useRef<{ t: number; look: number | null } | null>(null);
+  if (model && !first.current) {
+    first.current = { t: Math.max(session.front ?? 0, readAddress(window.location.search, model).t ?? 0), look: readLook(window.location.search, model) };
+  }
   const replay = useReplay(model, first.current ?? undefined);
   const front = replay.front;
   const frontNow = useRef(front);
   frontNow.current = front;
+  const looking = replay.view !== null;
+  const lookingNow = useRef(looking);
+  lookingNow.current = looking;
 
   const state = useMemo(
     () => (model ? stateAt(model, events, replay.now, open ?? undefined, replay.front) : null),
@@ -72,15 +71,22 @@ export function App() {
   // ---- the front goes to the server ----
   const shown = useMemo(() => new Set(events.filter((e) => e.type === "displayed").map((e) => e.card)), [events]);
   // as soon as a card is on screen at the front without a displayed line
+  // (nothing goes to the server while looking back: the report waits for the return to the front)
   useEffect(() => {
-    if (started && model?.cards.some((c) => c.appears_at <= front && !shown.has(c.id))) reportFront(front);
-  }, [started, model, front, shown, reportFront, session.front]);
+    if (started && !looking && model?.cards.some((c) => c.appears_at <= front && !shown.has(c.id))) reportFront(front);
+  }, [started, looking, model, front, shown, reportFront, session.front]);
   // on Pause, and when the replay stops by itself at the end
   const wasPlaying = useRef(false);
   useEffect(() => {
-    if (wasPlaying.current && !replay.playing) reportFront(frontNow.current);
+    if (wasPlaying.current && !replay.playing && !lookingNow.current) reportFront(frontNow.current);
     wasPlaying.current = replay.playing;
   }, [replay.playing, reportFront]);
+  // back at the front after a look: the front is reported once (a no-op when the server already has it)
+  const wasLooking = useRef(false);
+  useEffect(() => {
+    if (wasLooking.current && !looking) reportFront(frontNow.current);
+    wasLooking.current = looking;
+  }, [looking, reportFront]);
   // every 5 seconds while playing
   useEffect(() => {
     if (!replay.playing || !started) return;
@@ -102,11 +108,11 @@ export function App() {
     const url = new URL(window.location.href);
     url.searchParams.set("open", card);
     window.history.replaceState(null, "", url);
-    log("opened", card, frontNow.current);
+    if (!lookingNow.current) log("opened", card, frontNow.current);   // while looking back only the panel changes
   }, [log]);
 
   const acknowledgeCard = state?.panel?.can.acknowledge ? state.panel.card : null;
-  const acknowledge = useCallback(() => { if (acknowledgeCard) log("acknowledged", acknowledgeCard, frontNow.current); }, [acknowledgeCard, log]);
+  const acknowledge = useCallback(() => { if (acknowledgeCard && !lookingNow.current) log("acknowledged", acknowledgeCard, frontNow.current); }, [acknowledgeCard, log]);
   const acknowledgeNow = useRef(acknowledge);
   acknowledgeNow.current = acknowledge;
   useEffect(() => {
@@ -120,7 +126,7 @@ export function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const { close: closeCard, onShift, settings: serverSettings } = session;
+  const { close: closeCard, draft: draftCard, reset: resetCard, onShift, settings: serverSettings } = session;
   const closing = useMemo(() => ({
     onShift,
     reasons: serverSettings?.reasons ?? { real: [], false_alarm: [] },
@@ -129,7 +135,8 @@ export function App() {
     close: (card: string, what: "real" | "false_alarm" | "confirm" | "not_right", reason: string, note: string) =>
       closeCard(card, what, reason, note, frontNow.current),
     changeName: () => setChanging(true),
-  }), [onShift, serverSettings, events, closeCard]);
+    draft: draftCard,
+  }), [onShift, serverSettings, events, closeCard, draftCard]);
 
   const startShift = useCallback(async (name: string) => {
     const refusal = await session.start(name);
@@ -141,6 +148,21 @@ export function App() {
     if (refusal === null) setChanging(false);
     return refusal;
   }, [session]);
+
+  // Reset session: the replay stops, the server starts a new session with the same name, and the recording begins again.
+  const { restart } = replay;
+  const confirmReset = useCallback(async () => {
+    replay.pause();
+    const refusal = await resetCard();
+    if (refusal !== null) return refusal;
+    restart();
+    setOpen(null);
+    const url = new URL(window.location.href);
+    url.searchParams.delete("open");
+    window.history.replaceState(null, "", url);
+    setResetting(false);
+    return null;
+  }, [replay, resetCard, restart]);
 
   const startCommand = settings?.start_command ?? FALLBACK_START_COMMAND;
 
@@ -163,12 +185,12 @@ export function App() {
           onTheme={(t) => { remember("gs.theme", t); setTheme(t); }}
         />
       )}
-      {session.down && (
-        <Alert action={session.reload} label="Try again">
-          <strong>The local server is not answering.</strong> Nothing can be saved or tested until it runs again. Start it on this Mac with <span className="num">{startCommand}</span>, then try again.
-        </Alert>
-      )}
-      {session.error && <Alert action={session.clearError} label="Hide this notice">{session.error}</Alert>}
+      <Bands
+        model={model} down={session.down} error={session.error} startCommand={startCommand}
+        onRetry={session.reload} onHideError={session.clearError}
+        look={replay.view !== null && replay.view < replay.front ? { view: replay.view, front: replay.front } : null}
+        onReturn={replay.returnToFront}
+      />
       {model && state && atFront && (
         <>
           {view === "inbox" ? (
@@ -176,9 +198,10 @@ export function App() {
           ) : (
             <main className="stage"><h1 className="sr">{STAGE_TITLE[view]}</h1></main>
           )}
-          <ReplayBar model={model} state={state} atFront={atFront} replay={{ ...replay, jumpTo }} />
+          <ReplayBar model={model} state={state} atFront={atFront} replay={{ ...replay, jumpTo }} onReset={() => setResetting(true)} />
         </>
       )}
+      {model && started && resetting && <ResetDialog start={clock(model, 0)} onConfirm={confirmReset} onCancel={() => setResetting(false)} />}
       {model && !started && <NamePrompt mode="start" onSubmit={startShift} />}
       {model && started && changing && (
         <NamePrompt mode="change" current={session.onShift ?? ""} onSubmit={changeName} onCancel={() => setChanging(false)} />

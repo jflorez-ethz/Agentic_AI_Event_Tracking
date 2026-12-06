@@ -8,6 +8,8 @@ interface Props {
   role?: "dialog" | "alertdialog";
   /** Escape closes the dialog only when there is a way to cancel. */
   onCancel?: () => void;
+  /** A selector inside the dialog for the element that takes the focus first. Without it, the first field or button. */
+  initialFocus?: string;
   children: ReactNode;
 }
 
@@ -16,7 +18,7 @@ interface Props {
  * (Tab and Shift+Tab stay inside, and the rest of the screen cannot be reached), and gives it back to the
  * element that had it. It is drawn inside the screen's own root so the tokens apply.
  */
-export function Dialog({ labelledBy, role = "dialog", onCancel, children }: Props) {
+export function Dialog({ labelledBy, role = "dialog", onCancel, initialFocus, children }: Props) {
   const backdrop = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const cancel = useRef(onCancel);
@@ -28,7 +30,8 @@ export function Dialog({ labelledBy, role = "dialog", onCancel, children }: Prop
     // everything else on the screen is out of reach while the dialog is open
     const others = shell ? [...shell.children].filter((el): el is HTMLElement => el instanceof HTMLElement && el !== backdrop.current && !el.inert) : [];
     others.forEach((el) => { el.inert = true; });
-    box.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+    const wanted = initialFocus ? box.current?.querySelector<HTMLElement>(initialFocus) : null;
+    (wanted ?? box.current?.querySelector<HTMLElement>(FOCUSABLE))?.focus();
     return () => {
       others.forEach((el) => { el.inert = false; });
       if (opener?.isConnected) opener.focus();

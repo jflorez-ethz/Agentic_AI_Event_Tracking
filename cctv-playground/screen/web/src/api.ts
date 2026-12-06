@@ -125,6 +125,6 @@ export interface ReportFacts {
 export const getReportFacts = (run: string, card: string) =>
   call<ReportFacts>(`/api/cards/${encodeURIComponent(card)}/report-facts?run=${encodeURIComponent(run)}`);
 
-/** The one paid call: it asks a model to write the report text. Only a press on "Draft the report" sends it. */
+/** The one paid call: it asks a model to write the report text. Only a press on "Draft the report" sends it. The answer also holds the session line it wrote (`report_drafted`). */
 export const draftReport = (run: string, card: string) =>
-  call<ReportDraft>(`/api/cards/${encodeURIComponent(card)}/report-draft`, { run, confirm_paid: true });
+  call<ReportDraft & Written>(`/api/cards/${encodeURIComponent(card)}/report-draft`, { run, confirm_paid: true });

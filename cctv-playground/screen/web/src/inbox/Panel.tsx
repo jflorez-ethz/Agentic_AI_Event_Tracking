@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { ReportDraft } from "../api";
 import type { PanelState, SessionEvent } from "../state/types";
 import { isShortcut } from "../ui/typing";
 import { AlertLog } from "./AlertLog";
@@ -23,6 +24,8 @@ export interface ClosingProps {
   /** Resolves to null when written, else to the server's sentence. */
   close: (card: string, what: "real" | "false_alarm" | "confirm" | "not_right", reason: string, note: string) => Promise<string | null>;
   changeName: () => void;
+  /** Ask a model for the report text of a card; it rejects with the server's sentence. */
+  draft: (card: string) => Promise<ReportDraft>;
 }
 
 interface Props {
@@ -125,7 +128,7 @@ export function Panel({ panel, closing, run, images, nearbyMinutes, onOpen, onAc
           <Nearby nearby={panel.nearby} minutes={nearbyMinutes} onOpen={onOpen} />
         </div>
         <div className="right">
-          {reportMode && <Report run={run} card={card} mode={reportMode} version={version} />}
+          {reportMode && <Report run={run} card={card} mode={reportMode} version={version} draft={closing.draft} />}
           <Figures panel={panel} run={run} images={images} />
           {panel.rule && <RuleBox rule={panel.rule} />}
           <AlertLog log={panel.log} />

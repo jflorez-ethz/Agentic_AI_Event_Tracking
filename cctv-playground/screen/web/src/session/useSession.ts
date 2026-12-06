@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  ApiError, ServerDown, closeCard, getSession, getSettings, postEvent, reportFront as sendFront, setOnShift, startSession,
-  type CloseWhat, type SessionAnswer, type SettingsAnswer, type Written,
+  ApiError, ServerDown, closeCard, draftReport, getSession, getSettings, postEvent, reportFront as sendFront, resetSession, setOnShift, startSession,
+  type CloseWhat, type ReportDraft, type SessionAnswer, type SettingsAnswer, type Written,
 } from "../api";
+import { mergeWritten } from "./merge";
 import { toIso, toS } from "../state/time";
 import type { RunModel, SessionEvent } from "../state/types";
 
@@ -32,6 +33,13 @@ export interface SessionHook {
    * Resolves to null when it was written, else to the server's sentence, which the form shows.
    */
   close(card: string, what: CloseWhat, reason: string, note: string, s: number): Promise<string | null>;
+  /**
+   * Ask a model to write the report text of a card, through the same queue as the other calls. The lines the server wrote
+   * for it (`report_drafted`) join the session's lines. Rejects with the server's sentence when it was refused.
+   */
+  draft(card: string): Promise<ReportDraft>;
+  /** Delete the session of this run and start a new one with the same name. Resolves to null when it was done, else to the sentence. */
+  reset(): Promise<string | null>;
   reload(): void;
   clearError(): void;
 }
@@ -73,12 +81,7 @@ export function useSession(wantedRun: string | null): SessionHook {
   const merge = useCallback((answer: Written) => {
     setDown(false);
     if (answer.front && latest.current) known.current = Math.max(known.current, toS(latest.current.model, answer.front));
-    setSession((s) => s && {
-      ...s,
-      front: answer.front ?? s.front,
-      on_shift: answer.on_shift ?? s.on_shift,
-      events: answer.events.length ? [...s.events, ...answer.events] : s.events,
-    });
+    setSession((s) => s && mergeWritten(s, answer));
   }, []);
 
   const load = useCallback(async () => {
@@ -174,9 +177,32 @@ export function useSession(wantedRun: string | null): SessionHook {
     }
   }), [enqueue, failed, merge]);
 
+  const draft = useCallback((card: string) => enqueue(async () => {
+    const current = latest.current;
+    if (!current) throw new Error(NOT_ANSWERING);
+    const answer = await draftReport(current.run, card);
+    merge({ front: answer.front ?? null, events: answer.events ?? [] });   // an answer without session lines changes nothing
+    return answer;
+  }), [enqueue, merge]);
+
+  const reset = useCallback(() => enqueue(async () => {
+    const current = latest.current;
+    if (!current) return NOT_ANSWERING;
+    try {
+      const answer = await resetSession(current.run);
+      known.current = asked.current = frontOf(answer);
+      waiting.current = null;
+      setSession(answer);
+      setDown(false);
+      return null;
+    } catch (err) {
+      return failed(err, false);
+    }
+  }), [enqueue, failed]);
+
   return {
     settings, model: session?.model ?? null, events: session?.events ?? NO_EVENTS, started: session?.started ?? false,
     onShift: session?.on_shift ?? null, front: session && session.front ? toS(session.model, session.front) : null,
-    error, down, start, setName, reportFront, log, close, reload, clearError,
+    error, down, start, setName, reportFront, log, close, draft, reset, reload, clearError,
   };
 }

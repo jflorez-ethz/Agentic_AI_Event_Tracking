@@ -938,3 +938,339 @@ test.describe("closing", () => {
     expect((await closedLines(page)).map((e: any) => e.by)).toEqual(["Second guard"]);
   });
 });
+
+// ---- looking back, the front, Reset session --------------------------------------------------------------
+
+test.describe("looking back", () => {
+  const FRONT = { front: "13:59:55" };
+  const bar = (page: Page) => page.locator("footer");
+  const band = (page: Page) => page.locator(".band.look");
+  const tape = (page: Page) => page.locator("footer .tape");
+  const returnBar = (page: Page) => bar(page).getByRole("button", { name: "Return to the front" });
+  const previous = (page: Page) => bar(page).getByRole("button", { name: "Go to the previous alert" });
+  const next = (page: Page) => bar(page).getByRole("button", { name: "Go to the next alert" });
+  const form = (page: Page) => page.getByRole("form", { name: "Close this alert" });
+  const WORDS = "Looking back at 13:53:20. This is what the screen showed then. The replay front stays at 13:59:55. Nothing you do here is logged, and Acknowledge and Close are off.";
+
+  /** A session with the front at 13:59:55 on the server, then the page. */
+  async function load(page: Page, path: string) {
+    await fresh(page, FRONT);
+    await page.goto(path);
+    await ready(page);
+  }
+
+  /** What the queue shows: the card ids and the waiting times of the first bay, in order. */
+  const queue = (page: Page) => page.locator(`${FIRST_BAY} .strip`).evaluateAll((rows) =>
+    rows.map((r) => `${r.querySelector(".cid")?.textContent} ${r.querySelector(".w strong")?.textContent}`));
+
+  /** A click on the tape at a time of the run (the second in the middle, so the whole second is the one asked for). */
+  async function clickTape(page: Page, second: number, duration = 840) {
+    const box = (await tape(page).boundingBox())!;
+    await tape(page).click({ position: { x: (box.width * (second + 0.5)) / duration, y: box.height / 2 } });
+  }
+
+  test("?look= shows the screen at that time: the band, the clock, the strips, the tall tape and Return to the front", async ({ page }) => {
+    await load(page, "/?look=13:53:20#/inbox");
+    await expect(band(page)).toHaveAttribute("role", "status");
+    await expect(band(page).locator(".msg")).toHaveText(WORDS);
+    await expect(band(page).locator(".msg strong")).toHaveText("Looking back at 13:53:20.");
+    await expect(band(page).getByRole("button", { name: "Return to the front, 13:59:55" })).toHaveClass(/\bbbtn\b.*\bsolid\b/);
+    await expect(clock(page)).toHaveText("13:53:20");
+    await expect(page.locator(`${FIRST_BAY} .cid`)).toHaveText(["A-002", "A-003", "A-001"]);
+    await expect(page.locator(`${FIRST_BAY} .w strong`)).toHaveText(["1 min 40 s", "1 min 37 s", "3 min 9 s"]);
+    await expect(page.locator(".bhead > span")).toHaveText("2 high, 1 explained by records");
+    await expect(tape(page)).toHaveClass(/\btall\b/);
+    await expect(tape(page).locator(".flag")).toHaveText(["Looking at 13:53:20", "Front 13:59:55"]);
+    await expect(tape(page).locator(".now")).toHaveCount(2);
+    await expect(tape(page).locator(".now.look")).toHaveCount(1);
+    await expect(bar(page).locator(".ctl").first().getByRole("button").first()).toHaveText("Return to the front");
+    await expect(bar(page).getByRole("button", { name: /^(Pause|Play) the replay/ })).toHaveCount(0);
+    await expect(bar(page).locator("p.sr")).toContainText("You are looking back at 13:53:20. The replay front is at 13:59:55.");
+    await expect(tape(page)).toHaveAttribute("aria-hidden", "true");
+  });
+
+  test("at the front there is no band, the tape is the short one, and the first control is Pause or Play", async ({ page }) => {
+    await load(page, "/#/inbox");
+    await expect(band(page)).toHaveCount(0);
+    await expect(tape(page)).not.toHaveClass(/\btall\b/);
+    await expect(tape(page).locator(".flag")).toHaveCount(0);
+    await expect(bar(page).getByRole("button", { name: "Play the replay" })).toBeVisible();
+  });
+
+  test("an open card while looking back: its words say it was at that time, and nothing can be done", async ({ page }) => {
+    await load(page, "/?look=13:53:20&open=A-002#/inbox");
+    const p = panel(page);
+    await expect(p.locator(".pill")).toHaveText("Not acknowledged, waiting 1 min 40 s at that time");
+    const ack = p.getByRole("button", { name: "Acknowledge" });
+    const close = p.getByRole("button", { name: "Close with a reason" });
+    await expect(ack).toHaveAttribute("aria-disabled", "true");
+    await expect(close).toHaveAttribute("aria-disabled", "true");
+    await expect(p.locator("section.part .fine", { hasText: "Off while looking back." })).toHaveText("Off while looking back. Return to the front to act.");
+    await expect(p.locator(".rail li").last()).toContainText("Not shown while you are looking back at 13:53:20.");
+    await expect(p.getByRole("button", { name: /Draft/ })).toHaveCount(0);
+    const before = (await session(page)).events.length;
+    for (const key of ["a", "c", "n"]) await page.keyboard.press(key);
+    await ack.click({ force: true });         // Playwright counts aria-disabled as not clickable; a person can still press it
+    await close.click({ force: true });
+    await page.waitForTimeout(500);
+    await expect(form(page)).toHaveCount(0);
+    await expect(page.getByRole("form", { name: "Not right" })).toHaveCount(0);
+    await expect(p.locator(".pill")).toHaveText("Not acknowledged, waiting 1 min 40 s at that time");
+    expect((await session(page)).events.length).toBe(before);
+  });
+
+  test("acceptance 13: nothing is sent while looking back, and Return to the front gives the same queue", async ({ page }) => {
+    await load(page, "/#/inbox");
+    const count = async () => (await session(page)).events.length;
+    const lineCount = await count();
+    const atFront = await queue(page);
+    expect(atFront).toHaveLength(7);
+    const sent: string[] = [];
+    page.on("request", (r) => { if (r.method() !== "GET") sent.push(`${r.method()} ${new URL(r.url()).pathname}`); });
+    await clickTape(page, 200);                                   // a click on the bare tape behind the front
+    await expect(band(page).locator("strong")).toHaveText("Looking back at 13:53:20.");
+    await strip(page, "A-002").locator("button.open").click();
+    await strip(page, "A-003").locator("button.open").click();
+    await expect(panel(page).locator("h2.atitle")).toBeVisible();
+    for (const key of ["a", "c", "n", "A", "C"]) await page.keyboard.press(key);
+    for (const name of ["Acknowledge", "Close with a reason", "Not right, treat as an alert"]) {
+      const button = panel(page).getByRole("button", { name });
+      if (await button.count()) await button.first().click({ force: true });
+    }
+    await page.waitForTimeout(1000);
+    expect(await count()).toBe(lineCount);
+    expect(sent).toEqual([]);
+    await returnBar(page).click();
+    await expect(band(page)).toHaveCount(0);
+    await expect(clock(page)).toHaveText("13:59:55");
+    await expect.poll(() => queue(page)).toEqual(atFront);
+    await page.waitForTimeout(500);
+    expect(await count()).toBe(lineCount);
+    expect(sent).toEqual([]);
+    expect((await session(page)).front).toBe("2018-03-11T13:59:55");   // the front never went back
+  });
+
+  test("Previous alert looks back from card to card, Next alert comes forward again and the last step returns to the front", async ({ page }) => {
+    await load(page, "/#/inbox");
+    const model = (await session(page)).model;
+    const times: string[] = [...new Set<number>(model.cards.filter((c: any) => c.appears_at < 595).map((c: any) => c.appears_at))]
+      .sort((a, b) => b - a)
+      .map((s) => new Date(Date.UTC(2018, 2, 11, 13, 50, s)).toISOString().slice(11, 19));
+    expect(times.slice(0, 2)).toEqual(["13:59:53", "13:59:42"]);
+    for (const t of times) {
+      await previous(page).click();
+      await expect(clock(page)).toHaveText(t);
+      await expect(band(page).locator("strong")).toHaveText(`Looking back at ${t}.`);
+    }
+    await expect(previous(page)).toHaveAttribute("aria-disabled", "true");
+    await previous(page).click({ force: true });
+    await expect(clock(page)).toHaveText(times[times.length - 1]);
+    for (const t of [...times].reverse().slice(1)) {
+      await next(page).click();
+      await expect(clock(page)).toHaveText(t);
+      await expect(band(page)).toHaveCount(1);
+    }
+    await next(page).click();                                       // nothing earlier than the front is left
+    await expect(band(page)).toHaveCount(0);
+    await expect(clock(page)).toHaveText("13:59:55");
+    await expect(previous(page)).not.toHaveAttribute("aria-disabled", "true");
+  });
+
+  test("a click on a mark looks back at its time; a click ahead of the front moves the front", async ({ page }) => {
+    await load(page, "/#/inbox");
+    await page.locator(".tape .mk").first().click();
+    await expect(band(page).locator("strong")).toHaveText("Looking back at 13:50:11.");
+    await expect(clock(page)).toHaveText("13:50:11");
+    await expect(tape(page)).toHaveClass(/\btall\b/);
+    await returnBar(page).click();
+    await expect(band(page)).toHaveCount(0);
+    await clickTape(page, 798);                                       // 95% of the tape
+    await expect(band(page)).toHaveCount(0);
+    await expect(clock(page)).toHaveText("14:03:18");
+    await expect.poll(async () => (await session(page)).front).toBe("2018-03-11T14:03:18");
+  });
+
+  test("a click ahead of the front while looking back moves the front and ends the look", async ({ page }) => {
+    await load(page, "/?look=13:53:20#/inbox");
+    await clickTape(page, 700);
+    await expect(band(page)).toHaveCount(0);
+    await expect(clock(page)).toHaveText("14:01:40");
+  });
+
+  test("a drag on the tape follows the pointer behind the front and never moves the front back", async ({ page }) => {
+    await load(page, "/#/inbox");
+    await tape(page).scrollIntoViewIfNeeded();        // the mouse does not scroll the page by itself
+    // the tape changes its width when the bar shows Return to the front, so it is measured again at every move
+    const moveTo = async (second: number, steps = 1) => {
+      const box = (await tape(page).boundingBox())!;
+      await page.mouse.move(box.x + (box.width * (second + 0.5)) / 840, box.y + box.height / 2, { steps });
+    };
+    await moveTo(300);
+    await page.mouse.down();
+    await expect(clock(page)).toHaveText("13:55:00");
+    await moveTo(250, 4);
+    await expect(clock(page)).toHaveText("13:54:10");
+    await moveTo(120, 4);
+    await expect(clock(page)).toHaveText("13:52:00");
+    await moveTo(800, 6);                             // past the front: back to the front, which does not move
+    await expect(band(page)).toHaveCount(0);
+    await expect(clock(page)).toHaveText("13:59:55");
+    await page.mouse.up();
+    expect((await session(page)).front).toBe("2018-03-11T13:59:55");
+    await expect(clock(page)).toHaveText("13:59:55");
+  });
+
+  test("pressing Play while looking back returns to the front first, and the clock goes on from there", async ({ page }) => {
+    // The bar has no Play button while looking back. Starting the shift does press Play, and a look is already in the address.
+    await fresh(page, { name: null });
+    await page.goto("/?t=13:59:55&look=13:53:20#/inbox");
+    await ready(page);
+    await expect(band(page)).toBeVisible();
+    await nameDialog(page).getByLabel("Name").fill(NAME);
+    await page.keyboard.press("Enter");
+    await expect(nameDialog(page)).toHaveCount(0);
+    await expect(band(page)).toHaveCount(0);
+    await expect(clock(page)).not.toHaveText("13:53:20");
+    await expect(clock(page)).toHaveText(/^13:59:5[5-9]$|^14:00:/);
+    await expect(bar(page).getByRole("button", { name: "Pause the replay" })).toBeVisible();
+  });
+
+  test("Return to the front keeps the replay paused", async ({ page }) => {
+    await load(page, "/?look=13:53:20#/inbox");
+    await returnBar(page).click();
+    await expect(bar(page).getByRole("button", { name: "Play the replay" })).toBeVisible();
+    await page.waitForTimeout(1200);
+    await expect(clock(page)).toHaveText("13:59:55");
+  });
+
+  test("the Shift log and the Site rules views show the band too", async ({ page }) => {
+    for (const view of ["log", "rules"]) {
+      await load(page, `/?look=13:53:20#/${view}`);
+      await expect(band(page).locator(".msg")).toHaveText(WORDS);
+      await expect(clock(page)).toHaveText("13:53:20");
+    }
+  });
+
+  test("the two flags stay apart when the view is close to the front", async ({ page }) => {
+    await load(page, "/?look=13:59:50#/inbox");
+    const flags = tape(page).locator(".flag");
+    await expect(flags).toHaveText(["Looking at 13:59:50", "Front 13:59:55"]);
+    const [a, b] = await flags.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()));
+    expect(a.right).toBeLessThanOrEqual(b.left);
+  });
+
+  test("the flags are centred on their lines when there is room", async ({ page }) => {
+    await load(page, "/?look=13:53:20#/inbox");
+    const flag = tape(page).locator(".flag").first();
+    const line = tape(page).locator(".now.look");
+    const [f, l] = [await flag.boundingBox(), await line.boundingBox()];
+    expect(Math.abs(f!.x + f!.width / 2 - (l!.x + l!.width / 2))).toBeLessThan(2);
+  });
+});
+
+test.describe("Reset session", () => {
+  const dialog = (page: Page) => page.getByRole("alertdialog", { name: "Reset this session?" });
+  const open = (page: Page) => page.locator("footer").getByRole("button", { name: "Reset session: clear the session log and start this recording again" });
+
+  test("it asks first, keeps the focus inside, and Escape gives the focus back to the button", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/#/inbox");
+    await ready(page);
+    await open(page).click();
+    await expect(dialog(page)).toBeVisible();
+    await expect(dialog(page)).toHaveAttribute("aria-modal", "true");
+    await expect(dialog(page).locator("p")).toHaveText("The session log is cleared: every acknowledge, close and opened card of this session. The recording starts again at 13:50:00. The recorded run and the rules are not touched.");
+    await expect(dialog(page).getByRole("button")).toHaveText(["Reset session", "Cancel"]);
+    expect(await insideDialog(page)).toBe(true);
+    for (let i = 0; i < 5; i++) { await page.keyboard.press("Tab"); expect(await insideDialog(page)).toBe(true); }
+    for (let i = 0; i < 5; i++) { await page.keyboard.press("Shift+Tab"); expect(await insideDialog(page)).toBe(true); }
+    await page.keyboard.press("Escape");
+    await expect(dialog(page)).toHaveCount(0);
+    await expect(open(page)).toBeFocused();
+    expect((await session(page)).events.length).toBeGreaterThan(1);       // nothing was reset
+    await open(page).click();
+    await dialog(page).getByRole("button", { name: "Cancel" }).click();
+    await expect(dialog(page)).toHaveCount(0);
+    await expect(open(page)).toBeFocused();
+  });
+
+  test("confirming starts the recording again: the clock at the start, an empty queue, one session_start line", async ({ page }) => {
+    await fresh(page, { front: "13:59:55", events: [{ type: "acknowledged", card: "A-009", at: "13:59:55" }] });
+    await page.goto("/?open=A-009#/inbox");
+    await ready(page);
+    expect((await session(page)).events.length).toBeGreaterThan(5);
+    await open(page).click();
+    await dialog(page).getByRole("button", { name: "Reset session" }).click();
+    await expect(dialog(page)).toHaveCount(0);
+    await expect(clock(page)).toHaveText(/^13:50:0\d$/);
+    await expect(page.locator("section.board .strip")).toHaveCount(0);
+    await expect(page.locator("p.empty").first()).toHaveText("No alerts. All 7 cameras are being analysed.");
+    await expect(page.locator("article.detail")).toContainText("No alert is open");
+    expect(page.url()).not.toContain("open=");
+    await expect(page.locator("footer").getByRole("button", { name: "Pause the replay" })).toBeVisible();     // it plays again
+    const now = await session(page);
+    expect(now.events.map((e: any) => [e.type, e.by])).toEqual([["session_start", NAME]]);
+    expect(now.on_shift).toBe(NAME);
+    await expect(headerName(page)).toContainText(NAME);
+  });
+
+  test("a reset while looking back clears the view too", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/?look=13:53:20#/inbox");
+    await ready(page);
+    await open(page).click();
+    await dialog(page).getByRole("button", { name: "Reset session" }).click();
+    await expect(dialog(page)).toHaveCount(0);
+    await expect(page.locator(".band.look")).toHaveCount(0);
+    await expect(clock(page)).toHaveText(/^13:50:0\d$/);
+  });
+
+  test("a refused reset keeps the dialog open and shows the server's sentence", async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    await page.goto("/#/inbox");
+    await ready(page);
+    await page.route("**/api/session/reset", (route) => route.fulfill({ status: 500, json: { error: "The session folder is not inside the data folder, so it was not deleted." } }));
+    await open(page).click();
+    await dialog(page).getByRole("button", { name: "Reset session" }).click();
+    await expect(dialog(page).getByRole("alert")).toHaveText("The session folder is not inside the data folder, so it was not deleted.");
+    await expect(dialog(page)).toBeVisible();
+    await expect(clock(page)).toHaveText("13:59:55");
+  });
+});
+
+test.describe("the report draft goes through the session queue", () => {
+  const DRAFTED = {
+    title: "Unattended bag", summary: "A person left a black bag by the bench at 13:58:59. The guard was asked to check it.",
+    timeline: [], context_checked: [], open_points: [], flags: [], checks: "All times and cameras match the evidence.",
+    front: "2018-03-11T14:00:40",
+    events: [{ type: "report_drafted", replay_time: "2018-03-11T14:00:40", wall_time: "2026-12-06T10:00:00", by: NAME, card: "A-009", flags: 0 }],
+  };
+
+  test("a call made while the draft is written waits for the answer, then goes on", async ({ page }) => {
+    await fresh(page, { front: "14:00:40", events: [{ type: "acknowledged", card: "A-009", at: "14:00:40" }] });
+    let release = () => {};
+    const held = new Promise<void>((resolve) => { release = resolve; });
+    const order: string[] = [];
+    // The test answers the draft itself, so no request reaches a model; the server also runs with --no-model.
+    await page.route("**/report-draft", async (route) => {
+      order.push("draft asked");
+      await held;
+      order.push("draft answered");
+      await route.fulfill({ json: DRAFTED });
+    });
+    page.on("request", (r) => { if (r.method() === "POST" && r.url().endsWith("/api/events")) order.push("event sent"); });
+    try {
+      await page.goto("/?t=14:00:40&open=A-009#/inbox");
+      await ready(page);
+      await panel(page).getByRole("button", { name: "Close with a reason" }).click();
+      await panel(page).getByRole("button", { name: "Draft the report" }).click();
+      await expect.poll(() => order).toEqual(["draft asked"]);
+      await strip(page, "A-010").locator("button.open").click();      // writes an opened line: it must wait
+      await page.waitForTimeout(600);
+      expect(order).toEqual(["draft asked"]);
+    } finally {
+      release();                                                       // the held request is always answered
+    }
+    await expect.poll(() => order).toEqual(["draft asked", "draft answered", "event sent"]);
+  });
+});

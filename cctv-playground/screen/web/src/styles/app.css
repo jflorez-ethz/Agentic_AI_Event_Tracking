@@ -9,3 +9,5 @@
 /* a dialog sits centred over a backdrop made from the frame colour */
 .gs .backdrop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--frame) 60%,transparent)}
 .gs .backdrop .dialog{width:min(460px,100%);max-height:100%;overflow:auto}
+/* the tape answers a press or a drag, so the pointer says so */
+.gs .tape{cursor:pointer;touch-action:pan-y;user-select:none}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { draftReport, getReportFacts, type ReportDraft, type ReportFacts } from "../api";
+import { getReportFacts, type ReportDraft, type ReportFacts } from "../api";
 import { Busy, Cross, Tick } from "../ui/Icon";
 import { draftFailure } from "./closing";
 
@@ -10,13 +10,15 @@ interface Props {
   mode: { form: "real" | "false_alarm" | null } | { closed: string };
   /** How many lines of this card change the facts (acknowledged, closed, reopened): the facts are asked again when it grows. */
   version: number;
+  /** Ask a model for the report text. It goes through the session's queue, so its session line is kept. */
+  draft: (card: string) => Promise<ReportDraft>;
 }
 
 const NO_REPORT = "No report for a false alarm. Your reason is kept in the shift log.";
 const FAILED_AFTER = "The report keeps its facts. You can close the alert now and draft later.";
 
 /** The report draft of a card: facts from the run files, then an optional model-written summary and its checks. */
-export function Report({ run, card, mode, version }: Props) {
+export function Report({ run, card, mode, version, draft: askDraft }: Props) {
   const closed = "closed" in mode;
   const noReport = closed ? mode.closed !== "real" : mode.form === "false_alarm";
   const drafting = !closed && mode.form === "real";
@@ -52,7 +54,7 @@ export function Report({ run, card, mode, version }: Props) {
     setRunning(true);
     setFailure(null);
     try {
-      setDraft(await draftReport(run, card));
+      setDraft(await askDraft(card));
       setAsked((n) => n + 1);
     } catch (err) {
       setFailure(err instanceof Error ? err.message : "The report text was not drafted.");

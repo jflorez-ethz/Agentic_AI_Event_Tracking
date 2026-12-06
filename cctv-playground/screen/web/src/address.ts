@@ -35,3 +35,9 @@ export function readAddress(search: string, model?: Pick<RunModel, "run">): Addr
     bar: text("bar") === "open" ? "open" : null,
   };
 }
+
+/** `look=13:53:20` as seconds since the run start: the time the screen looks back at on load. Only when the model is given. */
+export function readLook(search: string, model?: Pick<RunModel, "run">): number | null {
+  const look = new URLSearchParams(search).get("look");
+  return model && look ? timeToS(look, model) : null;
+}

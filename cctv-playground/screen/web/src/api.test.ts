@@ -74,3 +74,15 @@ describe("the calls of the close form and the report", () => {
     expect(error.message).toBe("A-009 is already closed.");
   });
 });
+
+describe("the report draft", () => {
+  it("answers the draft together with the session lines the server wrote for it", async () => {
+    const draft = { title: "t", summary: "s", timeline: [], context_checked: [], open_points: [], flags: [], checks: "c",
+      front: "2018-03-11T14:00:40", events: [{ type: "report_drafted", replay_time: "2018-03-11T14:00:40", by: "Guard on duty", card: "A-009", flags: 0 }] };
+    vi.stubGlobal("fetch", answer(200, draft));
+    const got = await draftReport("r1", "A-009");
+    expect(got.front).toBe("2018-03-11T14:00:40");
+    expect(got.events.map((e) => [e.type, e.card, e.flags])).toEqual([["report_drafted", "A-009", 0]]);
+    expect(got.summary).toBe("s");
+  });
+});

@@ -324,6 +324,26 @@ def test_reset_makes_a_new_session_and_leaves_the_other_run_alone(client, settin
     assert client.get("/api/session", params={"run": NEVER_SEEN}).json()["on_shift"] == "Other guard"
 
 
+def test_a_reset_gives_a_fresh_copy_without_the_decision_written_before_it(client, settings):
+    from agentlab import audit
+    start(client)
+    front(client, DAY + "14:00:40")
+    event(client, "acknowledged", "A-009", DAY + "14:00:40")
+    closed = client.post("/api/cards/A-009/close", json={"run": BASE, "what": "real", "reason": "Guard sent, handled on site",
+                                                         "note": "", "replay_time": DAY + "14:00:41"})
+    assert closed.status_code == 200
+    copy = folder_of(settings) / "run"
+    assert [e["decision"] for e in audit.read(copy) if e["type"] == "decision"] == ["approve"]
+    client.post("/api/session/reset", json={"run": BASE})
+    assert [e for e in audit.read(copy) if e["type"] == "decision"] == []          # the decision is gone with the old copy
+    assert [e["type"] for e in log_of(settings)] == ["session_start"]
+    front(client, DAY + "14:00:40")
+    event(client, "acknowledged", "A-009", DAY + "14:00:40")
+    again = client.post("/api/cards/A-009/close", json={"run": BASE, "what": "false_alarm", "reason": "Checked: nothing there",
+                                                        "note": "", "replay_time": DAY + "14:00:41"})
+    assert again.status_code == 200                                                # a card closed before the reset can be closed again
+
+
 def test_reset_with_a_name_and_reset_with_nothing_to_reset(client, settings):
     assert client.post("/api/session/reset", json={"run": BASE}).json()["started"] is False   # nothing to keep
     assert not folder_of(settings).exists()

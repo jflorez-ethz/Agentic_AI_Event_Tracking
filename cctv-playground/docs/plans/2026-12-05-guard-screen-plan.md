@@ -415,3 +415,8 @@ Choices taken where the brief and the notes are silent, or where two sources dif
 33. **`--no-model`.** A server started with this switch refuses the report draft, and later the assistant's turn, before a key is loaded. The browser tests always start their server with it.
 34. **Paid calls made by mistake on 6 December.** While step 6 was built, a browser test let nine report drafts through to the real model (claude-haiku-5-5, $0.0092 in all; the rows are in `runs/usage.jsonl`). The cause: a test left a request without an answer, and removing its stand-in sent it on to the server. Decision 33 is the fix. The test server could reach a model before that; it cannot now.
 35. **The draft answer carries its session line** (`front`, `events`), so the browser's log has `report_drafted` without loading the session again.
+36. **"Previous alert" is on the folded bar too.** The artboard shows it on the unfolded bar only. The tape is a pointer shortcut, so the keyboard needs the button to look back.
+37. **Dragging on the tape.** A drag that starts behind the front looks back and returns to the front when it passes it. It never moves the front. A press ahead of the front moves the front forward.
+38. **The reset dialog** puts the focus on Cancel first, the choice that changes nothing.
+39. **Returning to the front** reports the front once, so a card that appeared in the meantime gets its `displayed` line.
+40. **A report draft waits its turn.** It goes through the same queue as the other calls, so the log stays in order. While a draft is being written, later lines wait for it.
