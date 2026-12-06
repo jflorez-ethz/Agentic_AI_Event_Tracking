@@ -14,7 +14,7 @@ camera ─► 1. motion filter ─► 2. Gemini looks at a summary image ─► 
 1. **Motion filter (local, free).** The video is cut into 10-second windows. A filter on a 4×4 grid keeps only the windows where something moves or changes. It runs on an ordinary laptop CPU. A local rule raises a pre-alert at once when someone enters a forbidden area. Code: `src/security_augmented/`.
 2. **Analysis by Gemini.** Each kept window becomes one summary image (three zoomed regions and the whole scene, each at three moments). Gemini (`gemini-3.6-flash`) answers with up to three findings: person down, fight, abandoned object, intrusion. Findings at the same place within 60 s become one incident. Code: `src/security_augmented/hybrid.py`; design: `experiments/cv_filter/ARCHITECTURE.md`.
 3. **Agent that checks with the site.** The incidents go to an agent layer (`cctv-playground/`, by Joshua). Alerts of one event become one card. Falls, fights and objects are shown to the guard at once; a rule in code stops any model from dismissing them. Alerts in a closed zone are checked first by an agent (Claude Haiku, or Gemini): it reads the roster, the badge log and the procedures, can look at the video again, and explains its verdict.
-4. **Guard's screen.** `cctv-playground/review.py` shows each card with its reason and a video clip (`[o]` opens it). The guard approves or dismisses, and every decision is logged.
+4. **Guard's screen.** The guard screen (`cctv-playground/screen/`, by Joshua) is a local web page that replays a recorded agent run: inbox, alert panel with the clip, shift log, and site rules the manager can write, test and switch on. The guard acknowledges and closes each alert, and every action is logged. The terminal review, `cctv-playground/review.py`, still works (`[o]` opens the clip).
 
 ## Key results, with their limits
 
@@ -38,7 +38,7 @@ The agent layer, measured by Joshua ([`cctv-playground/README.md`](cctv-playgrou
 
 ## Run the rehearsal
 
-From the repository root, on `main` (tag `v1-final`):
+From the repository root, on `main` (tag `v1.1`):
 
 ```bash
 # environments (once)
@@ -53,7 +53,20 @@ PROVIDER=gemini bash rehearsal/g509/replay_agent.sh         # or PROVIDER=auto: 
 bash rehearsal/g509/rehearse.sh
 ```
 
-The G509 video is not in git (MEVA dataset, `data/meva/videos/`). Free checks: `.venv/bin/python -m pytest -q` (528 tests), `.venv/bin/python experiments/cv_filter/i1_check.py`, `cd cctv-playground && .venv/bin/python -m pytest -q` (773 tests).
+The G509 video is not in git (MEVA dataset, `data/meva/videos/`). Free checks: `.venv/bin/python -m pytest -q` (528 tests), `.venv/bin/python experiments/cv_filter/i1_check.py`, `cd cctv-playground && .venv/bin/python -m pytest -q tests` (776 tests).
+
+## Open the guard screen
+
+No key and no video needed: on a fresh clone it shows the sample runs in `cctv-playground/screen/sample/`. Needs Node 20 or later. Full walk-through, settings and tests: [cctv-playground/README.md](cctv-playground/README.md#the-guard-screen-5-dec-2026).
+
+```bash
+cd cctv-playground
+.venv/bin/python -m pip install -r requirements-screen.txt      # once: fastapi, uvicorn, httpx
+cd screen/web && npm install && npm run build && cd ../..         # once, and after a change to the front end
+.venv/bin/python -m screen.server --no-model                     # opens on http://127.0.0.1:8787; --no-model switches off the two paid buttons
+```
+
+It is a local demo: it replays a recorded run, with no live alerts and no login, and has had no security review. Do not open its port to a network.
 
 **API keys**, in the shell or in `cctv-playground/.env` (never committed):
 
@@ -71,9 +84,11 @@ Free key check: `cd cctv-playground && .venv/bin/python scripts/check_provider.p
 | `v1-gel` | the perception chain **as evaluated** (general evaluation of 3 December) |
 | `agent-v1` | Joshua's agent layer **as evaluated** (frozen 4 December) |
 | `v1-integration-provider-3` | the version of the end-to-end rehearsal (5 December) |
-| `v1-final` | this delivery (`main`) |
+| `v1-final` | the delivery as of 5 December, without the guard screen |
+| `v1.1` | **this delivery** (`main`, shown on 11 December): `v1-final` + Joshua's guard screen |
 
 **How the delivery differs from the evaluated versions:**
+- **Guard screen (`v1.1`):** new, in `cctv-playground/screen/`. It reads recorded runs and calls no model in the guard views. The only change outside `screen/` is a fix to the token count of the rules assistant (`agentlab/rules_assistant.py`). The perception chain and the agent's decisions are as in `v1-final`.
 - **Perception chain:** only the English translation of its texts and labels (commit `3dd4f12`). There is no change of logic, and the 528 tests and the filter check are unchanged.
 - **Agent layer:** besides the option to choose the model (Claude or Gemini, `--provider`), it has three things added for the rehearsal: a spending cap per run, a clip on every card, and a fix to the free key check. It also has Joshua's site rules, which are off unless `--site-rules` is given; his test shows that replays without them give the same results as before. Its default (Claude) is the evaluated setting. The rehearsal ran the agent on Gemini, which was not evaluated.
 

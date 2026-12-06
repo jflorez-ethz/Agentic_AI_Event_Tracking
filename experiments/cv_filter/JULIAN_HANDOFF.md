@@ -1,23 +1,26 @@
 # Validation handoff for Julian
 
-5 December 2026. From Christian (perception chain), with Joshua's agent layer. Everything here is in the repository at the tag below, except where marked *local only*.
+5 December 2026, updated 6 December for `v1.1` (the guard screen). From Christian (perception chain), with Joshua's agent layer. Everything here is in the repository at the tag below, except where marked *local only*.
 
 ## 1. The version to validate
 
 | | |
 |---|---|
-| **Tag to validate** | **`v1-final`** on `main` (group repository) |
+| **Tag to validate** | **`v1.1`** on `main` (group repository): the version shown on 11 December |
+| Guard screen | new in `v1.1` (Joshua, `cctv-playground/screen/`). `v1.1` = `v1-final` + the screen + a fix to the rules assistant's token count; `git diff v1-final v1.1 -- src tests` is empty |
 | Perception chain as evaluated | `v1-gel` (commit `83f835a`). `v1-final` differs only by the English translation of texts and labels (`3dd4f12`): `git diff v1-gel v1-final -- src tests` |
 | Agent layer as evaluated | `agent-v1` (Joshua, 4 December). `v1-final` adds Joshua's site rules (off unless `--site-rules`; his golden replay test shows results without them are unchanged), the perception-join tools, and, for the rehearsal: model choice Claude/Gemini (`--provider`, default Claude = evaluated), a spending cap per run, a clip on every card, and a fix to the free key check |
 | Rehearsal version | `v1-integration-provider-3` (same code as `v1-final` apart from this file, the README and one run-log field) |
 
-Checks that must pass on `v1-final` (all free, no model call):
+Checks that must pass on `v1.1` (all free, no model call):
 
 ```bash
 .venv/bin/python -m pytest -q                                   # 528 tests, about 16 min
 .venv/bin/python experiments/cv_filter/i1_check.py              # "OK" for G326, G421, G424
 .venv/bin/python experiments/cv_filter/arch_chain.py --demo-zone --cameras G509 --r1-confirm   # G509 fallback demo, identical runs
-cd cctv-playground && .venv/bin/python -m pytest -q             # 773 tests, about 2 min
+cd cctv-playground && .venv/bin/python -m pytest -q tests       # 776 tests, about 2 min
+.venv/bin/python -m pip install -r requirements-screen.txt && .venv/bin/python -m pytest -q screen/tests   # the screen's server tests (380 per Joshua)
+cd screen/web && npm install && npm test && npm run test:browser   # the screen's Vitest and Playwright tests (Playwright needs `npx playwright install chromium` once)
 ```
 
 ## 2. Where the results and run records are
@@ -50,6 +53,7 @@ cd cctv-playground && .venv/bin/python -m pytest -q             # 773 tests, abo
 | Agent and guard's screen on the rehearsal folder | `PROVIDER=gemini bash rehearsal/g509/replay_agent.sh` (or `PROVIDER=auto`) | about 0.01 USD, capped at 0.30 |
 | Whole rehearsal (video analysis, agent, screen) | `bash rehearsal/g509/rehearse.sh` | at most 0.10 USD for Gemini, plus the agent |
 | Free key check | `cd cctv-playground && .venv/bin/python scripts/check_provider.py --provider gemini` | free |
+| Guard screen on the recorded runs | `cd cctv-playground && .venv/bin/python -m screen.server --no-model` (after `npm run build` in `screen/web`; see the root README) | free with `--no-model` |
 
 Keys: `GEMINI_API_KEY` (video analysis; agent on Gemini), `ANTHROPIC_API_KEY` (agent on Claude). The videos are not in git: `data/` holds MEVA, CHAD, UCF-Crime, Le2i and ABODA locally (Christian's machine). Every paid script shows the maximum cost and waits for `send`.
 
@@ -78,6 +82,7 @@ Keys: `GEMINI_API_KEY` (video analysis; agent on Gemini), `ANTHROPIC_API_KEY` (a
 - **Guard's review time:** estimated at 20 s per alert in the cost; never timed.
 - **Agent on Gemini:** used in the rehearsal, never evaluated (Claude is the evaluated setting).
 - **False alerts:** the interval is too wide to decide; more hours of normal video would settle it.
+- **Guard screen:** a replay of recorded runs, not live; no login and no security review; never used by a real guard. Its tests were run by Joshua; on 6 December they had not yet been run on Christian's machine.
 
 ## 6. Delay to the guard's screen: joining Joshua's run log to our registry
 

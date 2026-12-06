@@ -266,7 +266,7 @@ Pour rejouer : `GEMINI_API_KEY=... .venv/bin/python experiments/cv_filter/gemini
 - **Merge:** only `cctv-playground/README.md` was changed on both sides; git merged it without conflict, and the result keeps both our "Choosing the model" section and Joshua's screen walk-through.
 - **Checks:** `cctv-playground/tests` 776 passed (773 before, plus the 3 new rules-assistant tests). **Not run:** the screen's Python tests (`screen/tests`, need `requirements-screen.txt`, not installed in `.venv`: the install was not allowed in this session) and its web tests (`screen/web`, npm and Playwright). Our `src/` suite was not rerun: nothing under `src/` or `tests/` changed.
 - **`v1-final` still points to `7bf123c`**: the version Julian validates does not include the screen.
-- **Tag `v1.1`** (decided by Christian): `v1-final` + the guard screen; `src/` and `tests/` as `v1-final`. **The delivery video of 11 December shows `v1.1`, with the screen.** README.md and JULIAN_HANDOFF.md still name `v1-final` as the delivery: to update, and Julian's validation should cover the screen.
+- **Tag `v1.1`** (decided by Christian): `v1-final` + the guard screen; `src/` and `tests/` as `v1-final`. **The delivery video of 11 December shows `v1.1`, with the screen.** README.md and JULIAN_HANDOFF.md now name `v1.1` as the delivery: README gains "Open the guard screen" and a `v1.1` row; the handoff asks Julian to validate `v1.1`, adds the screen's tests and command, and lists the screen's limits in section 5. The tag `v1.1` was moved to the commit with these documents before the first push. `main` and `v1.1` pushed to `group` on 6 December.
 
 **Delivery (5 December 2026, night, in English)**:
 - **Rehearsal checked on screen by Christian** at `v1-integration-provider-3`, run `cctv-playground/runs/triage/20261205-144731` (*local only*): card A-001 on G509, agent on Gemini, escalate, high. The 33 s clip opens with `[o]`, and the person appears at about 16:13:05. Agent 0.0081 USD, total 0.0169 USD. **The rehearsal is finished and validated.**
@@ -575,7 +575,7 @@ Détail, critères d'acceptation et replis : ARCHITECTURE.md, sections 11, 13 et
 | E | ~~Évaluation générale~~ **faite** : personne au sol réussite, bagarre échec, coût calme réussite, fausses alertes indéterminées | Opus ; Christian | fait le 3 déc. |
 | 5 | ~~End-to-end rehearsal~~ **done and checked on screen, 5 Dec** (G509, Gemini agent, 19.8–20.4 s, 0.0169 USD; ARCHITECTURE.md 13.4) | Christian | done |
 | 5 ter | **Validation by Julian** of `v1-final` (`JULIAN_HANDOFF.md`), now to include the screen (`v1.1`) | Julian | before 11 Dec |
-| 5 quater | **Guard screen checks**: install `requirements-screen.txt`, run `screen/tests` and the web tests; point README.md and JULIAN_HANDOFF.md to `v1.1` | Christian ; Opus | before 11 Dec |
+| 5 quater | **Guard screen checks**: install `requirements-screen.txt`, run `screen/tests` and the web tests (~~point README.md and JULIAN_HANDOFF.md to `v1.1`~~ **done 6 Dec**) | Christian | before 11 Dec |
 | 5 bis | Agent side: ~~`--provider`~~ **done** (tag `v1-integration-provider`). Chain side (`--provider` for the boards): still to do, on a branch, as proposed in section 5 | Opus | later |
 | 6 | **Vidéo de 5 minutes et rendu** sur `v1.1` (avec l'écran du garde), avec les verdicts de l'évaluation, échecs compris | équipe | ven. 11 déc. |
 
