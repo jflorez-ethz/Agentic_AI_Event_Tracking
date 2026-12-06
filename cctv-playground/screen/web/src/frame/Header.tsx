@@ -96,7 +96,7 @@ export function Header({ run, count, runs, onRun, view, clock, onShift, onName, 
         ))}
       </nav>
       <div className="right">
-        <span className="live">Replay, not live</span>
+        <span className="live"><span className="live-long" aria-hidden="true">Replay, not live</span><span className="live-short" aria-hidden="true">Not live</span><span className="sr">Replay, not live</span></span>
         <RunControl run={run} runs={runs} onRun={onRun} />
         <span className="sc num clock" aria-label={`Replay time ${clock}`}>{clock}</span>
         <button className="fbtn who" aria-label={`On shift ${onShift ?? "Not set"}. Change the name`}

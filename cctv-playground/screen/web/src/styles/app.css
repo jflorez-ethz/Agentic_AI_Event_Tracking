@@ -16,6 +16,17 @@
 /* a long name on shift wraps inside its button instead of pushing the header past the window */
 .gs .head1 .right{max-width:100%}
 .gs .fbtn.who{max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere;padding-top:4px;padding-bottom:4px}
+/* The header is one row from 1260 px. Below 1700 px, where the design's gaps no longer fit, the gaps, the buttons' padding and the type are tighter. */
+@media (max-width:1699px){
+  .gs .head1{gap:8px 12px;padding:8px 12px}
+  .gs .head1 .right{gap:8px 6px}
+  .gs .head1 .fbtn{padding-left:8px;padding-right:8px;gap:4px;font-size:14px}
+  .gs .head1 .fsub{font-size:12.5px}
+  .gs .head1 .fbtn .cnt{font-size:12.5px}
+  .gs .head1 .views{gap:2px}
+  .gs .head1 .clock{font-size:24px}
+  .gs .head1 .live{font-size:12.5px;padding:3px 7px}
+}
 /* from 1340 px the window does not scroll: a long shift log scrolls inside the stage */
 .gs.fit .stage.col{overflow:auto}
 /* The long views (shift log, site rules) are one column. As a flex column the stage measured a box that holds a container
@@ -88,3 +99,6 @@
 .gs .closedrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .gs .closedrow .closedline{flex:1 1 320px;min-width:0}
 .gs .closedrow .btns{flex:0 1 auto;min-width:0;max-width:100%}
+/* "Replay, not live" in full where the header has room for it in one row; below 1300 px the short "Not live" (a screen reader always hears the whole) */
+.gs .live .live-short{display:none}
+@media (max-width:1299px){.gs .live .live-long{display:none}.gs .live .live-short{display:inline}}

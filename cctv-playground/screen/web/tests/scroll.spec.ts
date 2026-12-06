@@ -16,7 +16,7 @@ test("the scroll check finds a tall empty box at the end of main when the page s
   await page.setViewportSize({ width: 1260, height: 700 });
   await visit(page, state("rules-wishes-empty"), "light");
   const before = await checkScroll(page);
-  expect(before).toMatchObject({ pageScrolls: true, emptyEnds: [] });   // the page scrolls because its content is taller than 700 px
+  expect(before.emptyEnds).toEqual([]);   // with the header in one row this view fits 700 px: the box below is what makes the page scroll
   await page.addStyleTag({ content: "main.stage::after{content:'';display:block;flex:none;height:1500px}" });
   const found = await checkScroll(page);
   expect(found.pageScrolls).toBe(true);
@@ -44,7 +44,7 @@ test("the scroll check finds a bordered box that is far taller than what is in i
 });
 
 test("the scroll check finds a box placed outside the flow that reaches past the end of the screen", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize({ width: 1440, height: 840 });
   await visit(page, state("alert-object"), "light");
   expect(await checkScroll(page)).toMatchObject({ pageScrolls: false, emptyEnds: [] });
   // the text for screen readers is placed outside the flow: with no positioned box around it, its place below the fold stretches the page

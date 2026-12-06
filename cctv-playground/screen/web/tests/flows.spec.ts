@@ -3930,3 +3930,94 @@ test.describe("below 1340 px, opening a card shows it", () => {
     await expect(back(page)).toHaveCount(0);
   });
 });
+
+// The header is one row at 1280 px and wider with the normal content (the run 20261204-121359-r1, the name "Guard on duty").
+// Nothing is removed: every control stays and every accessible name starts with its visible text.
+test.describe("the header in one row", () => {
+  const HEADER_HEIGHT_MAX = 64;   // a 44 px button plus the header's padding (the design measures about 60 px)
+  const SIZES = [...LAPTOPS, { width: 1920, height: 1080, name: "1920x1080" }];
+  const oneRun = async (page: Page) => {
+    await page.route("**/api/settings", async (route) => {
+      const response = await route.fetch();
+      const body = await response.json();
+      body.runs = body.runs.slice(0, 1);
+      await route.fulfill({ response, json: body });
+    });
+  };
+  /** The header's height, and the top and bottom of each of its parts: the three blocks of the header, and what is in the right block. */
+  const rowOf = (page: Page) => page.locator("header").evaluate((header) => {
+    const box = header.getBoundingClientRect();
+    const part = (e: Element) => {
+      const r = e.getBoundingClientRect();
+      return { what: (e.textContent ?? "").trim().slice(0, 24), top: Math.round(r.top - box.top), bottom: Math.round(r.bottom - box.top) };
+    };
+    const blocks = [...header.children].map(part);
+    const right = [...header.querySelectorAll(".right > *")].map(part);
+    return { height: box.height, width: box.width, scrollWidth: header.scrollWidth, blocks, right };
+  });
+
+  for (const size of SIZES) {
+    test.describe(size.name, () => {
+      test.use({ viewport: { width: size.width, height: size.height } });
+
+      for (const runs of ["three runs", "one run"]) {
+        test(`with ${runs} the header is one row`, async ({ page }) => {
+          if (runs === "one run") await oneRun(page);
+          await fresh(page, { front: "13:59:55" });
+          await page.goto("/?t=13:59:55#/inbox");
+          await ready(page);
+          const found = await rowOf(page);
+          expect(found.height, `the header is ${found.height} px high`).toBeLessThanOrEqual(HEADER_HEIGHT_MAX);
+          expect(found.scrollWidth).toBeLessThanOrEqual(found.width + 1);
+          // every part sits in the one row: each one starts above the bottom edge of every other one
+          for (const group of [found.blocks, found.right]) {
+            const lowest = Math.max(...group.map((p) => p.top));
+            const highest = Math.min(...group.map((p) => p.bottom));
+            expect(lowest, `the parts of the header: ${JSON.stringify(group.map((p) => [p.what, p.top, p.bottom]))}`).toBeLessThan(highest);
+          }
+        });
+      }
+
+      test("every control of the header is there, with an accessible name that starts with its visible text", async ({ page }) => {
+        await fresh(page, { front: "13:59:55" });
+        await page.goto("/?t=13:59:55#/inbox");
+        await ready(page);
+        const header = page.locator("header");
+        await expect(header.locator("strong.site-name")).toHaveText("Demo site (real clips)");
+        // the visible label is short; a screen reader still hears the whole of it
+        await expect(header.locator(".live")).toBeVisible();
+        // the whole label where it fits (1300 px and wider), the short one below; a screen reader always hears the whole of it
+        const shown = (await page.viewportSize())!.width >= 1300 ? "Replay, not live" : "Not live";
+        await expect(header.locator(".live [aria-hidden]:visible")).toHaveText(shown);
+        await expect(header.locator(".live .sr")).toHaveText("Replay, not live");
+        await expect(header.locator(".clock")).toHaveAttribute("aria-label", "Replay time 13:59:55");
+        await expect(header.getByRole("link", { name: /^Inbox/ })).toBeVisible();
+        await expect(header.getByRole("link", { name: "Shift log" })).toBeVisible();
+        await expect(header.getByRole("link", { name: "Site rules" })).toBeVisible();
+        await expect(header.getByRole("button", { name: /^Run 20261204-121359-r1\. Recorded run\. Choose another run$/ })).toBeVisible();
+        await expect(header.getByRole("button", { name: "On shift Guard on duty. Change the name" })).toBeVisible();
+        await expect(header.getByRole("switch", { name: /^Images/ })).toBeVisible();
+        await expect(header.getByRole("switch", { name: /^Sound/ })).toBeVisible();
+        await expect(header.getByRole("button", { name: "Light" })).toBeVisible();
+        await expect(header.getByRole("button", { name: "Dark" })).toBeVisible();
+        // the visible text of each button is the start of its accessible name
+        const pairs = await header.locator("button, a.fbtn").evaluateAll((els) => els.map((e) => ({
+          visible: (e.textContent ?? "").replace(/\s+/g, " ").trim(),
+          name: (e.getAttribute("aria-label") ?? e.textContent ?? "").replace(/\s+/g, " ").trim(),
+        })));
+        expect(pairs.length).toBe(9);
+        for (const p of pairs) expect(p.name.startsWith(p.visible), `"${p.name}" does not start with "${p.visible}"`).toBe(true);
+      });
+    });
+  }
+
+  test("a name of 60 characters may still wrap, and the header stays inside the window", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await fresh(page, { front: "13:59:55", name: "Maximiliane Alexandra Bartholomew-Christopherson, night crew" });
+    await page.goto("/?t=13:59:55#/inbox");
+    await ready(page);
+    const found = await rowOf(page);
+    expect(found.scrollWidth).toBeLessThanOrEqual(found.width + 1);
+    await expect(page.locator("header").getByRole("button", { name: /^On shift Maximiliane/ })).toBeVisible();
+  });
+});
