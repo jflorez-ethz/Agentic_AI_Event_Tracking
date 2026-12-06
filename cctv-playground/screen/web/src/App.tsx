@@ -14,7 +14,7 @@ import { TYPING } from "./ui/typing";
 import { recall, remember } from "./settings";
 import { stateAt } from "./state/stateAt";
 import { clock } from "./state/time";
-import type { NewHigh } from "./state/types";
+import type { CameraNote, NewHigh } from "./state/types";
 
 type Theme = "light" | "dark";
 
@@ -28,6 +28,7 @@ const STAGE_TITLE: Record<View, string> = { inbox: "Inbox", log: "Shift log", ru
 const FALLBACK_START_COMMAND = "python -m screen.server";
 const REPORT_EVERY_MS = 5000;
 const NO_ALERTS: NewHigh[] = [];
+const NO_CAMERAS: CameraNote[] = [];
 
 export function App() {
   // The address is read once, at load.
@@ -40,6 +41,8 @@ export function App() {
   const [images, setImages] = useState(() => recall("gs.images", "on") === "on");
   const [sound, setSound] = useState(() => recall("gs.sound", "on") === "on");
   const [open, setOpen] = useState<string | null>(address.open);
+  // the replay bar: one line or unfolded. The address wins over the remembered value.
+  const [bar, setBar] = useState<"folded" | "open">(() => address.bar ?? (recall("gs.bar", "folded") === "open" ? "open" : "folded"));
   const [changing, setChanging] = useState(false);
   const [resetting, setResetting] = useState(false);
 
@@ -185,6 +188,8 @@ export function App() {
     return null;
   }, [replay, resetCard, restart]);
 
+  const setTheBar = useCallback((value: "folded" | "open") => { remember("gs.bar", value); setBar(value); }, []);
+
   const startCommand = settings?.start_command ?? FALLBACK_START_COMMAND;
 
   return (
@@ -212,6 +217,7 @@ export function App() {
         look={replay.view !== null && replay.view < replay.front ? { view: replay.view, front: replay.front } : null}
         onReturn={replay.returnToFront}
         newHigh={looking ? NO_ALERTS : newHigh} front={front} sound={sound} onOpen={openCard}
+        cameras={state?.cameraNotes ?? NO_CAMERAS} onShowCameras={() => setTheBar("open")}
       />
       {model && state && atFront && (
         <>
@@ -222,7 +228,8 @@ export function App() {
           ) : (
             <main className="stage"><h1 className="sr">{STAGE_TITLE[view]}</h1></main>
           )}
-          <ReplayBar model={model} state={state} atFront={atFront} replay={{ ...replay, jumpTo }} onReset={() => setResetting(true)} />
+          <ReplayBar model={model} state={state} atFront={atFront} replay={{ ...replay, jumpTo }} onReset={() => setResetting(true)}
+            bar={bar} onBar={() => setTheBar(bar === "open" ? "folded" : "open")} />
         </>
       )}
       {model && started && resetting && <ResetDialog start={clock(model, 0)} onConfirm={confirmReset} onCancel={() => setResetting(false)} />}

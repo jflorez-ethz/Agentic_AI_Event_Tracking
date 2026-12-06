@@ -12,9 +12,13 @@ interface Props {
   replay: Replay;
   /** "Reset session" was pressed: the page asks first. */
   onReset: () => void;
+  /** The bar is one line (`folded`) or unfolded (`open`). The lanes of the unfolded bar are drawn from this value. */
+  bar: "folded" | "open";
+  /** "Show cameras" or "Fold to one line" was pressed. */
+  onBar: () => void;
 }
 
-export function ReplayBar({ model, state, atFront, replay, onReset }: Props) {
+export function ReplayBar({ model, state, atFront, replay, onReset, bar, onBar }: Props) {
   const looking = replay.view !== null;
   const next = state.nextAt;
   const goNext = () => {
@@ -24,7 +28,7 @@ export function ReplayBar({ model, state, atFront, replay, onReset }: Props) {
     else if (move.move === "return") replay.returnToFront();
   };
   return (
-    <footer className="frame foot folded" aria-label="Replay controls and run timeline">
+    <footer className={`frame foot${bar === "folded" ? " folded" : ""}`} aria-label="Replay controls and run timeline">
       <div className="ctl">
         {looking ? (
           <button className="fbtn solid" onClick={replay.returnToFront}>Return to the front</button>
@@ -52,7 +56,9 @@ export function ReplayBar({ model, state, atFront, replay, onReset }: Props) {
         <Tape model={model} marks={atFront.marks} front={replay.front} view={replay.view} onJump={replay.jumpTo} onLook={replay.lookAt} />
       </div>
       <div className="ctl">
-        <button className="fbtn" aria-expanded="false"><Chevron up />Show cameras</button>
+        <button className="fbtn" aria-expanded={bar === "open"} onClick={onBar}>
+          <Chevron up={bar === "folded"} />{bar === "open" ? "Fold to one line" : "Show cameras"}
+        </button>
         <button className="fbtn" aria-label="Reset session: clear the session log and start this recording again" onClick={onReset}>Reset session</button>
       </div>
     </footer>

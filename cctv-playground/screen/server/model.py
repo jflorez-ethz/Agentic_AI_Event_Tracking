@@ -27,6 +27,7 @@ from .cleaner import clean_sentence
 from .config import Settings
 from .rules import RuleBook
 from .runfiles import RunFiles
+from .status import read as read_status
 
 # The numbers of context/real/procedures.md, by kind. A run without site records has no procedures.
 PROCEDURE = {"after_hours_person": 2, "after_hours_activity": 2, "person_down": 3, "unattended_object": 7, "fight": 8}
@@ -194,6 +195,7 @@ def run_line(run: RunFiles) -> str:
 def build_model(run: RunFiles, events: list[dict], settings: Settings) -> dict:
     """The run model for one session: the cards with their alerts, each under the rules active on arrival."""
     book = RuleBook(run, events)
+    camera_status = read_status(run)
     cards = sorted((_card(run, book, row, settings) for row in run.cards), key=lambda c: (c["appears_at"], c["id"]))
     return {
         "run": {"id": run.config.id, "name": run.config.name, "line": run_line(run),
@@ -201,6 +203,6 @@ def build_model(run: RunFiles, events: list[dict], settings: Settings) -> dict:
                 "site_records": run.records is not None, "rules_on": run.records is not None},
         "targets_s": dict(settings.targets_s), "nearby_window_s": settings.nearby_window_s,
         "cameras": [{"id": c.id, "area": c.zone, "doors": list(c.doors), "neighbors": list(c.neighbors),
-                     "degraded": [], "not_judged": []} for c in run.site.cameras],
+                     **camera_status[c.id]} for c in run.site.cameras],
         "cards": cards,
     }

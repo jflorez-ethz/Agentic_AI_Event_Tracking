@@ -229,6 +229,10 @@ export const states: ScreenState[] = [
   { name: "band-new-high", path: "/?t=13:59:55#/inbox", before: bandOneNewHigh },
   { name: "band-several-sound-off", path: "/?t=13:59:55#/inbox", before: then(started, soundOff) },
   { name: "shift-log-long-content", path: "/?t=13:59:55#/log", before: async (page) => { await fresh(page, { name: LONG_NAME, front: "13:59:55" }); await longContent(page); } },
+  // the camera status: the band on the fixture run (CAM-06 degraded, CAM-07 not judged), on the inbox and on the log with its filter
+  { name: "camera-status", path: "/?run=status-fixture&t=13:59:55&open=A-009#/inbox", before: withRun("status-fixture") },
+  { name: "camera-status-log", path: "/?run=status-fixture&t=13:59:55#/log", before: withRun("status-fixture"),
+    setup: async (page) => { await page.getByRole("button", { name: "Cameras", exact: true }).click(); await page.locator("ol.logt .what", { hasText: "CAM-06 Lobby is degraded" }).waitFor(); } },
 ];
 
 /** The path of a state with `theme=<theme>` in its query (before the hash). */

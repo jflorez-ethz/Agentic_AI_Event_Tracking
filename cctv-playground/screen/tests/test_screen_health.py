@@ -15,10 +15,10 @@ def test_health_is_ok(client):
     assert response.json() == {"ok": True}
 
 
-def test_settings_lists_the_two_runs(client):
+def test_settings_lists_the_runs(client):
     answer = client.get("/api/settings").json()
     assert answer["start_command"] == "python -m screen.server"
-    first, second = answer["runs"]
+    first, second, third = answer["runs"]
     assert first["id"] == "20261204-121359-r1" and first["default"] is True
     assert first["name"] == "Demo site (real clips)"
     assert first["line"] == "Sunday 11 March 2018, closed all day"
@@ -34,6 +34,9 @@ def test_settings_lists_the_two_runs(client):
     assert second["cards"] == 19
     assert second["minutes"] == 10
     assert second["rules_on"] is False
+    assert third["id"] == "status-fixture" and third["default"] is False       # the first run again, for the camera status
+    assert third["name"] == "Camera status (test fixture)"
+    assert (third["cameras"], third["cards"], third["minutes"]) == (7, 8, 14) and third["rules_on"] is True
     assert set(answer["sources"]) == {"meva", "caucafall", "aboda"}
     for source in answer["sources"].values():
         assert set(source) == {"used", "show_images", "credit"}

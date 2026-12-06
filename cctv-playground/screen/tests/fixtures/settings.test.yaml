@@ -19,6 +19,15 @@ runs:
     index: never_seen/objects/index.json
     sample: screen/sample/20261204-141838
     site_records: null                         # no site records: site rules are off
+  - id: status-fixture
+    name: Camera status (test fixture)
+    folder: runs/triage/20261204-121359-r1
+    index: site_real/index.json
+    sample: screen/sample/20261204-121359-r1
+    site_records: context/real
+    rules: site_rules.real.yaml
+    site_profile: site_profile.real.yaml
+    perception: screen/tests/fixtures/perception-status   # CAM-06 degraded and CAM-07 not judged, for the camera status
 assistant_example: runs/rules/20261204-185059/conversation.json   # else screen/sample/assistant-example.json
 sources:                        # one entry per footage source; used: false leaves its cameras and their alerts out
   meva:

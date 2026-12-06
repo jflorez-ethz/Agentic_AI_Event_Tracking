@@ -1527,3 +1527,145 @@ test.describe("shift log and notices", () => {
     await bar(page).getByRole("button", { name: "Pause the replay" }).click();
   });
 });
+
+test.describe("camera status", () => {
+  const FIXTURE = "status-fixture";
+  const AT = "13:59:55";
+  const band = (page: Page) => page.locator(".band.cam");
+  const bar = (page: Page) => page.locator("footer");
+  const barButton = (page: Page) => bar(page).locator("button[aria-expanded]");
+  const cards = (page: Page) => page.locator(`${FIRST_BAY} .cid`);
+  const summary = (page: Page) => page.locator(".bhead > span");
+  const logRows = (page: Page) => page.locator("ol.logt > li:not(.hd)");
+  /** A fresh session of the run, then the Shift log (it has no queue to wait for). */
+  async function goLog(page: Page, run: string | null) {
+    await fresh(page, run ? { run } : {});
+    await page.goto(`/?${run ? `run=${run}&` : ""}t=${AT}#/log`);
+    await ready(page);
+    await page.waitForSelector("ol.logt");
+  }
+
+  /** The first bay of the base run at 13:59:55: the queue the fixture run must not change. */
+  async function baseQueue(page: Page) {
+    await go(page, `/?t=${AT}#/inbox`);
+    return { ids: await cards(page).allTextContents(), summary: await summary(page).textContent() };
+  }
+
+  test("at 13:59:55 the band names both cameras and the queue is the same as on the base run", async ({ page }) => {
+    const base = await baseQueue(page);
+    expect(base.ids).toHaveLength(7);
+    await go(page, `/?run=${FIXTURE}&t=${AT}#/inbox`);
+    await expect(band(page)).toHaveCount(1);
+    await expect(band(page)).toHaveAttribute("role", "status");
+    await expect(band(page)).toHaveAttribute("aria-label", "Camera status");
+    const words = band(page).locator("p.msg");
+    await expect(words).toContainText("Camera status.");
+    await expect(words).toContainText("CAM-06 Lobby is degraded since 13:57:17: its picture cannot be judged, so an alert there may be missed.");
+    await expect(words).toContainText("CAM-07 Stairwell door is not judged since 13:58:58: an alert there may be missed.");
+    await expect(words.locator("strong")).toHaveText(["Camera status.", "degraded", "not judged"]);
+    await expect(band(page).getByRole("button", { name: "Show cameras" })).toBeVisible();
+    await expect(band(page)).not.toContainText("mock-up");
+    await expect(cards(page)).toHaveText(base.ids);
+    await expect(summary(page)).toHaveText("5 high, 1 medium, 1 explained by records");
+    expect(base.summary).toBe("5 high, 1 medium, 1 explained by records");
+  });
+
+  test("before the first period there is no band", async ({ page }) => {
+    await go(page, `/?run=${FIXTURE}&t=13:55:00#/inbox`);
+    await expect(band(page)).toHaveCount(0);
+  });
+
+  test("only the camera that is degraded is named at 13:58:00", async ({ page }) => {
+    await go(page, `/?run=${FIXTURE}&t=13:58:00#/inbox`);
+    await expect(band(page).locator("p.msg")).toContainText("CAM-06 Lobby is degraded since 13:57:17");
+    await expect(band(page).locator("p.msg")).not.toContainText("CAM-07");
+  });
+
+  test("on the base run at 13:59:55 there is no band", async ({ page }) => {
+    await go(page, `/?t=${AT}#/inbox`);
+    await expect(band(page)).toHaveCount(0);
+  });
+
+  test("the band stands below the new-alert band and the looking-back band, and never makes a sound or an alert", async ({ page }) => {
+    await fresh(page, { run: FIXTURE, front: AT });
+    await page.goto(`/?run=${FIXTURE}&t=${AT}#/inbox`);
+    await ready(page);
+    await page.locator(".band.high").waitFor();
+    const classes = await page.locator("header ~ .band").evaluateAll((els) => els.map((e) => e.className));
+    expect(classes[0]).toContain("high");
+    expect(classes[classes.length - 1]).toContain("cam");
+    await expect(page.locator(".band.high .msg strong")).toHaveText("5 new high alerts.");   // the same words as without the camera status
+    await page.goto(`/?run=${FIXTURE}&look=13:59:00#/inbox`);
+    await ready(page);
+    await page.locator(".band.look").waitFor();
+    const looking = await page.locator("header ~ .band").evaluateAll((els) => els.map((e) => e.className));
+    expect(looking.findIndex((c) => c.includes("look"))).toBeLessThan(looking.findIndex((c) => c.includes("cam")));
+  });
+
+  test("looking back before the period shows no band", async ({ page }) => {
+    await fresh(page, { run: FIXTURE, front: AT });
+    await page.goto(`/?run=${FIXTURE}&look=13:55:00#/inbox`);
+    await ready(page);
+    await page.locator(".band.look").waitFor();
+    await expect(band(page)).toHaveCount(0);
+  });
+
+  test("the band is on the Shift log, and the filter Cameras lists both cameras", async ({ page }) => {
+    await goLog(page, FIXTURE);
+    await expect(band(page)).toHaveCount(1);
+    await page.locator('[aria-label="Show"]').getByRole("button", { name: "Cameras", exact: true }).click();
+    await expect(logRows(page)).toHaveCount(2);
+    await expect(logRows(page).locator(".what")).toHaveText([
+      "CAM-07 Stairwell door is not judged: an alert there may be missed.",
+      "CAM-06 Lobby is degraded: its picture cannot be judged, so an alert there may be missed.",
+    ]);
+    await expect(logRows(page).locator(".num")).toHaveText(["13:58:58", "13:57:17"]);
+    await expect(logRows(page).locator(".who2")).toHaveText(["Camera", "Camera"]);
+  });
+
+  test("the Shift log of the base run has no camera row", async ({ page }) => {
+    await goLog(page, null);
+    await page.locator('[aria-label="Show"]').getByRole("button", { name: "Cameras", exact: true }).click();
+    await expect(page.getByText("Nothing to show for this filter yet.")).toBeVisible();
+  });
+
+  test("Show cameras in the band unfolds the bar; the bar's own button sets the same remembered value", async ({ page }) => {
+    await go(page, `/?run=${FIXTURE}&t=${AT}#/inbox`);
+    await expect(barButton(page)).toHaveAttribute("aria-expanded", "false");
+    await expect(barButton(page)).toHaveText("Show cameras");
+    await expect(bar(page)).toHaveClass(/\bfolded\b/);
+    await band(page).getByRole("button", { name: "Show cameras" }).click();
+    await expect(barButton(page)).toHaveAttribute("aria-expanded", "true");
+    await expect(barButton(page)).toHaveText("Fold to one line");
+    await expect(bar(page)).not.toHaveClass(/\bfolded\b/);
+    expect(await page.evaluate(() => localStorage.getItem("gs.bar"))).toBe("open");
+    await band(page).getByRole("button", { name: "Show cameras" }).click();       // pressed again: it stays open
+    await expect(barButton(page)).toHaveAttribute("aria-expanded", "true");
+    await page.reload();                                                          // remembered in the browser
+    await ready(page);
+    await expect(barButton(page)).toHaveAttribute("aria-expanded", "true");
+    await barButton(page).click();
+    await expect(barButton(page)).toHaveAttribute("aria-expanded", "false");
+    await expect(barButton(page)).toHaveText("Show cameras");
+    expect(await page.evaluate(() => localStorage.getItem("gs.bar"))).toBe("folded");
+  });
+
+  test("the bar's own Show cameras button works on a run without any camera status", async ({ page }) => {
+    await go(page, `/?t=${AT}#/inbox`);
+    await expect(band(page)).toHaveCount(0);
+    await barButton(page).click();
+    await expect(barButton(page)).toHaveAttribute("aria-expanded", "true");
+  });
+
+  test("with three runs listed the header still shows the run and its name", async ({ page }) => {
+    const settings = await (await page.request.get("/api/settings")).json();
+    expect(settings.runs.map((r: any) => r.id)).toEqual(["20261204-121359-r1", "20261204-141838", FIXTURE]);
+    await go(page, `/?run=${FIXTURE}&t=${AT}#/inbox`);
+    const run = page.locator("header").getByRole("button", { name: /^Run status-fixture/ });
+    await expect(run).toBeVisible();
+    await expect(run).toHaveAttribute("aria-haspopup", "menu");
+    await expect(page.locator("header .site-name")).toHaveText("Camera status (test fixture)");
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+});

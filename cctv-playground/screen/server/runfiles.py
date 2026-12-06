@@ -69,10 +69,12 @@ def load_run(config: RunConfig, settings: Settings) -> RunFiles:
     names = ("run_log.jsonl", "alerts.jsonl", "updates.jsonl")
     stamp = tuple((config.folder / n).stat().st_mtime_ns if (config.folder / n).is_file() else 0 for n in names)
     used = tuple(sorted(name for name, source in settings.sources.items() if source.used))
-    key = (str(config.folder), str(config.index), str(config.live_folder), str(config.live_index),
+    # the whole entry is in the key: two runs of one folder (another perception folder, another id) are two runs
+    key = (config, str(config.folder), str(config.index), str(config.live_folder), str(config.live_index),
            str(config.site_records), config.from_sample, stamp, used)
     if key not in _CACHE:
-        _CACHE.clear()
+        while len(_CACHE) >= 8:  # a few runs are kept, so switching between two runs does not read them again
+            _CACHE.pop(next(iter(_CACHE)))
         _CACHE[key] = _read(config, settings)
     return _CACHE[key]
 

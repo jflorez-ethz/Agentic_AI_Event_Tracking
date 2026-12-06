@@ -23,13 +23,19 @@ def test_default_settings_load_with_two_runs_and_the_first_is_the_default():
     assert settings.root == ROOT
 
 
-def test_sample_only_uses_the_sample_for_both_runs(settings):
+def test_sample_only_uses_the_sample_for_every_run(settings):
     assert settings.port == 8791
-    for run in settings.runs:
+    assert [r.id for r in settings.runs] == RUN_IDS + ["status-fixture"]
+    for run in settings.runs[:2]:
         assert run.from_sample is True
         assert run.folder.as_posix().endswith(f"screen/sample/{run.id}/run")
         assert run.index.as_posix().endswith(f"screen/sample/{run.id}/index.json")
         assert run.live_folder.as_posix().endswith(f"runs/triage/{run.id}")
+    # the third run, for the camera status, is the first run's sample with its own perception folder
+    third = settings.runs[2]
+    assert third.from_sample is True and third.default is False
+    assert third.folder == settings.runs[0].folder and third.index == settings.runs[0].index
+    assert third.perception.as_posix().endswith("screen/tests/fixtures/perception-status")
 
 
 def test_without_live_folders_both_runs_fall_back_to_the_sample(tmp_path):

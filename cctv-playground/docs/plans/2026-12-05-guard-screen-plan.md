@@ -425,3 +425,6 @@ Choices taken where the brief and the notes are silent, or where two sources dif
 43. **Hiding the new-alert notice** lasts until the next new high alert, and is forgotten after a reset. The tone plays for a new high alert even when the notice is hidden, never on load, never while looking back.
 44. **Opening a card from the log or from the notice** writes an `opened` line, as a click on a strip does.
 45. **A long name on shift** wraps in the header instead of pushing it past the window.
+46. **Camera status times.** A status file gives microseconds from the start of the camera's own recording. The screen adds the camera's start in the site index to get site time. A period without an end runs to the end of the run. A broken status file gives no period and no error.
+47. **The band's "Show cameras"** only unfolds the bar. The bar's own button folds and unfolds it. Both are remembered.
+48. **The test settings list a third run,** `status-fixture`: the base sample with the camera-status fixture as its perception folder. The settings file of the screen itself is unchanged.
