@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { clock } from "../state/time";
 import type { RunModel, SessionEvent } from "../state/types";
+import { Assistant } from "./Assistant";
 import { NewRule } from "./NewRule";
 import { Note, Warn } from "./Pieces";
 import { DropRuleDialog, ResetRulesDialog } from "./RuleDialogs";
@@ -9,6 +10,7 @@ import { RuleOpen } from "./RuleOpen";
 import { RulesList } from "./RulesList";
 import { Wishes } from "./Wishes";
 import { routeOf, tabOf } from "./route";
+import { useAssistant } from "./useAssistant";
 import { useRules } from "./useRules";
 
 interface Props {
@@ -41,6 +43,8 @@ export function Rules({ model, hash, front, looking, onReturn, onOpen, queue, on
   const getFront = useCallback(() => frontNow.current, []);
   const rules = useRules(model, getFront, queue, onWritten);
   const { overview, unread, failure, clearFailure } = rules;
+  // the conversation with the assistant lives here, so it stays while the person looks back or moves between the rules views
+  const assistant = useAssistant(model, getFront, looking, rules, events[0]?.wall_time ?? "");
   // a box about a change that failed belongs to the page where it was asked for
   useEffect(() => { clearFailure(); }, [hash, clearFailure]);
   const [dialog, setDialog] = useState<{ ask: "reset" } | { ask: "drop"; id: string } | null>(null);
@@ -79,9 +83,12 @@ export function Rules({ model, hash, front, looking, onReturn, onOpen, queue, on
   } else if (missing) {
     body = <section className="card"><p>The rule list is at <a href="#/rules">All rules</a>.</p></section>;
   } else if (route.page === "new") {
-    body = looking ? null : <NewRule model={model} overview={overview} rules={rules} route={route} events={events} onShift={onShift} onOpen={onOpen} onReset={onResetAndReplay} />;
+    // while looking back there is no form; the assistant's box stays, with its button off
+    body = looking
+      ? (route.step === 1 ? <div className="split"><div className="side"><Assistant model={model} assistant={assistant} looking onOpen={onOpen} /></div></div> : null)
+      : <NewRule model={model} overview={overview} rules={rules} assistant={assistant} route={route} events={events} onShift={onShift} onOpen={onOpen} onReset={onResetAndReplay} />;
   } else if (route.page === "wishes") {
-    body = <Wishes overview={overview} />;
+    body = <Wishes overview={overview} onAsk={assistant.focusNext} />;
   } else if (route.page === "open" && row) {
     body = <RuleOpen model={model} overview={overview} rule={row} rules={rules} looking={looking} onOpen={onOpen}
       onAskDrop={() => setDialog({ ask: "drop", id: route.id })} />;

@@ -1,5 +1,5 @@
 // Every call to the local server goes through this file.
-import type { CheckAnswer, Overview, Rule, RuleChanged, Suggested, TestAnswer } from "./rules/types";
+import type { AssistantAnswer, AssistantExample, CheckAnswer, Overview, Rule, RuleChanged, Suggested, TestAnswer } from "./rules/types";
 import type { RunModel, SessionEvent } from "./state/types";
 
 /** The server refused the call. `message` is its own plain sentence. */
@@ -20,12 +20,12 @@ export class ServerDown extends Error {
   }
 }
 
-async function call<T>(url: string, body?: unknown, method?: "DELETE"): Promise<T> {
+async function call<T>(url: string, body?: unknown, method?: "DELETE", signal?: AbortSignal): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(url, method ? { method }
-      : body === undefined ? undefined
-      : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    response = await fetch(url, method ? { method, signal }
+      : body === undefined ? { signal }
+      : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal });
   } catch {
     throw new ServerDown();
   }
@@ -146,3 +146,15 @@ export const addWish = (run: string, text: string, needs: "perception" | "zones"
 /** A draft rule made from the card's own alert. A second call for the same alert answers the same draft. */
 export const suggestRule = (run: string, card: string, replayTime: string) =>
   call<Suggested>("/api/rules/suggest", { run, card, replay_time: replayTime });
+
+// ---- the rules assistant: a model call that costs about half a cent --------------------------------------------------
+
+/**
+ * One message to the assistant. This is the one paid call of the rules: only a press on "Ask the assistant" sends it, and it
+ * always carries confirm_paid: true. `signal` ends the request (the answer is then dropped). The call writes no line of the
+ * session and no rule: a person saves a draft with saveRule, and a wish with addWish.
+ */
+export const askAssistant = (run: string, text: string, replayTime: string, signal?: AbortSignal) =>
+  call<AssistantAnswer>("/api/assistant/turn", { run, text, replay_time: replayTime, confirm_paid: true }, undefined, signal);
+/** The recorded conversation. It calls no model. */
+export const getAssistantExample = () => call<AssistantExample>("/api/assistant/example");

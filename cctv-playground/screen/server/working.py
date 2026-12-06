@@ -244,6 +244,15 @@ def _test(run: RunFiles, data: dict, rule: dict | None = None, only: str | None 
     return answer
 
 
+def proposal_test(run: RunFiles, rule: dict, report: dict) -> dict:
+    """{"summary", "warnings"} of one proposed rule, as `test` makes them for a rule of the copy tested alone.
+    `report` is the tester's report of that rule alone (rules_tester.try_rules with only=its id)."""
+    result, explained = _one(run, rule, report["rules"][0])
+    warnings = [w for w in result["warnings"] if w != NO_MATCH and not w.startswith(VIDEO_WARNING)]
+    return {"summary": _summary(rule, result, explained, len(run.recorded)),
+            "warnings": warnings + report["warnings"] + report["errors"]}
+
+
 def test(settings: Settings, run: RunFiles, rule: dict | None = None, only: str | None = None) -> dict:
     """The rules on the recorded alerts, in code: a rule of the copy alone (`only`), a rule not yet saved with the
     active rules of the copy (`rule`), or the active rules together."""

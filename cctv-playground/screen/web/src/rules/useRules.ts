@@ -21,6 +21,8 @@ export interface RulesHook {
   clearFailure(): void;
   /** Write a rule into the working copy. `title` is the bold words of the box that shows a failure. Resolves to whether it was written. */
   save(rule: Rule | Partial<Rule>, title: string, fromAlert?: string): Promise<boolean>;
+  /** Save a rule of the assistant as a draft. Resolves to the id it was saved under (a taken id is given the next free one), or null when it failed. */
+  adopt(rule: Rule, title: string): Promise<string | null>;
   /** Make a draft from a card's own alert. Resolves to the draft, or to the sentence of the server when it refused. */
   suggest(card: string): Promise<{ rule: Rule } | { refused: string }>;
   drop(id: string): Promise<boolean>;
@@ -60,23 +62,29 @@ export function useRules(
   useEffect(() => { void load(); }, [load]);
 
   const clearFailure = useCallback(() => setFailure(null), []);
-  const change = useCallback(async (title: string, call: (replayTime: string) => Promise<RuleChanged>): Promise<boolean> => {
+  /** The answer of the change, or null when it failed (the failure box says why). */
+  const change = useCallback(async (title: string, call: (replayTime: string) => Promise<RuleChanged>): Promise<RuleChanged | null> => {
     setFailure(null);
     try {
       const answer = await queue(() => call(toIso(modelNow.current, front())));
       setOverview(answer.rules);
       if (answer.events.length > 0) written();
-      return true;
+      return answer;
     } catch (err) {
       setFailure({ title, sentence: sentenceOf(err), retry: () => { void change(title, call); } });
-      return false;
+      return null;
     }
   }, [queue, front, written]);
 
-  const save = useCallback((rule: Rule | Partial<Rule>, title: string, fromAlert?: string) =>
-    change(title, (at) => saveRule(run, rule, at, fromAlert)), [change, run]);
-  const drop = useCallback((id: string) => change("The change was not saved.", (at) => dropRule(run, id, at)), [change, run]);
-  const reset = useCallback(() => change("The change was not saved.", (at) => resetRules(run, at)), [change, run]);
+  const save = useCallback(async (rule: Rule | Partial<Rule>, title: string, fromAlert?: string) =>
+    (await change(title, (at) => saveRule(run, rule, at, fromAlert))) !== null, [change, run]);
+  const adopt = useCallback(async (rule: Rule, title: string): Promise<string | null> => {
+    const answer = await change(title, (at) => saveRule(run, rule, at));
+    if (!answer) return null;
+    return answer.events.find((e) => e.type === "rule_created")?.rule_id ?? rule.id;
+  }, [change, run]);
+  const drop = useCallback(async (id: string) => (await change("The change was not saved.", (at) => dropRule(run, id, at))) !== null, [change, run]);
+  const reset = useCallback(async () => (await change("The change was not saved.", (at) => resetRules(run, at))) !== null, [change, run]);
   const suggest = useCallback(async (card: string): Promise<{ rule: Rule } | { refused: string }> => {
     try {
       const answer = await queue(() => suggestRule(run, card, toIso(modelNow.current, front())));
@@ -96,5 +104,5 @@ export function useRules(
     }
   }, [run]);
 
-  return { overview, unread, failure, clearFailure, save, suggest, drop, reset, wish, reload: () => { void load(); } };
+  return { overview, unread, failure, clearFailure, save, adopt, suggest, drop, reset, wish, reload: () => { void load(); } };
 }

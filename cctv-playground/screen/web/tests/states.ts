@@ -238,6 +238,36 @@ const tickAndSwitchOn = async (page: Page) => {
   await page.getByRole("button", { name: "Switch on R-004" }).click();
 };
 
+// ---- the assistant (step 11) -----------------------------------------------------------------------------------------------------------------
+// No state reaches a model: every turn is answered here, or held back and aborted before the next visit (a route that is removed
+// while a request waits on it would let that request go on to the server, which runs with --no-model as a second guard).
+const ASK_TEXT = "People are in the hall on Sunday afternoons when it is booked, that is normal";
+const HALL_REPLY = "I proposed a rule for the hall. It is a draft and is not saved.";
+
+/** The car-park rule as the assistant would propose it: a draft, source assistant, checked by the server. */
+async function proposed(page: Page, name = "Car park: open on Sunday afternoon") {
+  const raw = { name, status: "draft", then: "explain", kinds: ["after_hours_person", "after_hours_activity"], areas: ["Car park"],
+    when: { days: ["sun"], from: "13:00", to: "15:00" }, words: "The car park is open on Sunday from 13:00 to 15:00.", source: "assistant" };
+  const checked = await (await page.request.post("/api/rules/check", { data: { run: BASE_RUN, rule: raw } })).json();
+  return { rule: checked.rule, plain: checked.plain, summary: "Explains 2 of 11 alerts: A-003, A-007. Saves 2 agent calls.",
+    warnings: ["It explains 2 alerts that the recorded run sent to the guard: A-003, A-007."] };
+}
+
+const assistantAnswer = (extra: Record<string, unknown> = {}, reply = HALL_REPLY) =>
+  ({ reply, proposals: [], wishes: [], cost_usd: 0.0012, requests: 2, turns: [{ person: ASK_TEXT, assistant: reply }], ...extra });
+
+/** The route of the assistant's turn, answered by the state: an answer, a refusal, or no answer for a while ("never"). */
+const turnAnswer = (status: number, json: unknown, never = false) => async (page: Page) => {
+  await page.route("**/api/assistant/turn", async (route) => {
+    if (never) unanswered.push(route);
+    else await route.fulfill({ status, json });
+  });
+};
+const askIt = async (page: Page) => {
+  await page.getByLabel("What is normal on this site?").fill(ASK_TEXT);
+  await page.getByRole("button", { name: "Ask the assistant" }).click();
+};
+
 // Every screen and state that the browser tests walk through. Later steps add to this list.
 // Each starts with a fresh session, so no state depends on another.
 export const states: ScreenState[] = [
@@ -390,6 +420,30 @@ export const states: ScreenState[] = [
   { name: "new-rule-save-failed", path: "/?t=13:59:55#/rules/new/4?rule=R-004",
     before: async (page) => { await draftFresh(page); await page.route("**/api/rules/save", (route) => route.fulfill({ status: 500, json: { error: SAVE_FAILED } })); },
     setup: async (page) => { await tickAndSwitchOn(page); await page.getByRole("alert").filter({ hasText: "R-004 was not switched on." }).waitFor(); } },
+  // the assistant's conversation (step 11)
+  { name: "assistant-idle", path: "/?t=13:59:55#/rules/new/1", before: rulesFresh,
+    setup: async (page) => { await page.getByRole("button", { name: "Show the example" }).click(); await page.getByRole("button", { name: "Hide the example" }).waitFor(); } },
+  { name: "assistant-running", path: "/?t=13:59:55#/rules/new/1", before: async (page) => { await rulesFresh(page); await turnAnswer(200, null, true)(page); },
+    setup: async (page) => { await askIt(page); await page.getByRole("status").filter({ hasText: "The assistant is writing a draft." }).waitFor(); } },
+  { name: "assistant-failed", path: "/?t=13:59:55#/rules/new/1",
+    before: async (page) => { await rulesFresh(page); await turnAnswer(502, { error: "The assistant did not answer. RuntimeError: no network." })(page); },
+    setup: async (page) => { await askIt(page); await page.getByRole("alert").filter({ hasText: "The assistant did not answer." }).waitFor(); } },
+  { name: "assistant-proposal", path: "/?t=13:59:55#/rules/new/1",
+    before: async (page) => {
+      await rulesFresh(page);
+      const wishes = [{ text: "Tell me when a door is propped open", needs: "perception" }];
+      await turnAnswer(200, assistantAnswer({ proposals: [await proposed(page)], wishes }))(page);
+    },
+    setup: async (page) => { await askIt(page); await page.getByRole("button", { name: "Use this draft" }).waitFor(); } },
+  { name: "assistant-long-content", path: "/?t=13:59:55#/rules/new/1",
+    before: async (page) => {
+      await rulesFresh(page);
+      const sentence = "A person on the floor is a fall, and the site procedures say those always go to the guard, whatever the time. ";
+      const reply = `${sentence.repeat(3)}\n\nWhat I can offer for the staff room:\n- ${sentence.trim()}\n- ${sentence.trim()}\n\n${sentence.repeat(3)}`.slice(0, 1200);
+      const wish = { text: LONG, needs: "zones" };
+      await turnAnswer(200, assistantAnswer({ proposals: [await proposed(page, LONG)], wishes: [wish] }, reply))(page);
+    },
+    setup: async (page) => { await askIt(page); await page.getByRole("button", { name: "Use this draft" }).waitFor(); } },
   { name: "inbox-after-rule", path: "/?t=13:59:55&open=A-003#/inbox",
     before: async (page) => {
       await ruleOn(page);

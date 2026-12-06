@@ -436,3 +436,8 @@ Choices taken where the brief and the notes are silent, or where two sources dif
 54. **After "Switch on the edited rule"** the screen shows that rule's own page, where its words are.
 55. **The tick before a warned switch-on** names the alerts and the place: "I have looked at A-003 and A-007. This activity is normal in the car park at that time."
 56. **The full no-overlap run** needs a longer time limit than Playwright's 30 seconds for each test; the npm script sets it.
+57. **The assistant on the screen.** One conversation is kept for one screen session; a reset or a new shift starts a new one. The assistant reads the run's own site and records, and the working copy of the rules as it is at each turn. It saves nothing: "Use this draft" is the person's act and writes `rule_created` with the name on shift.
+58. **Only the latest answer's drafts are shown.** A draft that is used or dropped leaves the page. A draft whose id is taken by then gets the next free id when it is saved.
+59. **"Stop"** drops the answer on the page. The call itself is not undone: a real call that was already sent is still paid.
+60. **The cost shown by the existing assistant.** `rules_assistant.Session.turn` counts the earlier answers of a conversation again from the second turn on, so its `requests` and `cost_usd`, and its rows in `runs/usage.jsonl`, run high in a long conversation. That module is not changed here. The page does not show these numbers.
+61. **A file written outside the folder by mistake.** While step 11 was built, a subagent copied one of its own source files to `/tmp/_a.py` and deleted it in the same session.

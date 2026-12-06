@@ -7,12 +7,15 @@ import { RuleForm } from "./RuleForm";
 import { EMPTY_FORM, formOf, ruleOf, type FormState } from "./formState";
 import { newRuleAddress, type Part, type RuleRoute } from "./route";
 import type { Overview, Rule } from "./types";
+import { Assistant } from "./Assistant";
+import type { AssistantHook } from "./useAssistant";
 import { sentenceOf, type RulesHook } from "./useRules";
 
 interface Props {
   model: RunModel;
   overview: Overview;
   rules: RulesHook;
+  assistant: AssistantHook;
   route: Extract<RuleRoute, { page: "new" }>;
   /** The draft of `route.rule`, when it exists. */
   draft: Overview["rules"][number] | undefined;
@@ -49,8 +52,8 @@ function StartedFrom({ model, alert, rule, onOpen }: { model: RunModel; alert: s
   );
 }
 
-/** Step 1, "New rule: describe it": the form (code only), and the box for the assistant (drawn, off until step 11). */
-export function StepDescribe({ model, overview, rules, route, draft, events, onOpen }: Props) {
+/** Step 1, "New rule: describe it": the form (code only), and the conversation with the assistant (a model, asked only by a press). */
+export function StepDescribe({ model, overview, rules, assistant, route, draft, events, onOpen }: Props) {
   const run = model.run.id;
   const was: Rule | null = draft?.rule ?? null;
   const [form, setForm] = useState<FormState>(() => (was ? formOf(was) : EMPTY_FORM));
@@ -120,13 +123,7 @@ export function StepDescribe({ model, overview, rules, route, draft, events, onO
           )}
         </section>
       </div><div className="side" style={{ flexBasis: 560 }}>
-        <section className="card" aria-labelledby="as1"><h2 id="as1">Or describe it in your own words</h2>
-          <div className="field"><label htmlFor="say">What is normal on this site?</label><textarea id="say" className="inp" rows={3} /></div>
-          <div className="btns" style={{ marginTop: 10 }}>
-            <button type="button" className="btn auto" aria-disabled="true">Ask the assistant</button>
-            <span className="small sub" style={{ flex: "1 1 260px" }}>Calls a model through the local server, about half a cent for a conversation. The assistant only writes a draft. A person tests it and switches it on.</span>
-          </div>
-        </section>
+        <Assistant model={model} assistant={assistant} looking={false} onOpen={onOpen} />
       </div></div>
     </>
   );

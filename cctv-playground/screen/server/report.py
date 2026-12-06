@@ -138,20 +138,25 @@ class _Keeper:
         return result
 
 
-def _load_key(session: Session) -> None:
-    """As report.py does: the key of the root's .env, with stray whitespace cut. Only when a draft is asked for."""
+def _load_key(session: Session, failed: str = NOT_DRAFTED) -> None:
+    """As report.py does: the key of the root's .env, with stray whitespace cut. Only when a paid call is asked for;
+    `failed` is the sentence that opens the refusal when there is no key."""
     from dotenv import load_dotenv
 
     load_dotenv(session.settings.root / ".env", override=True)
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     if not key:
-        raise Refused(f"{NOT_DRAFTED} Set ANTHROPIC_API_KEY in .env first.", 400)
+        raise Refused(f"{failed} Set ANTHROPIC_API_KEY in .env first.", 400)
     os.environ["ANTHROPIC_API_KEY"] = key
 
 
 def _reason(err: Exception, session: Session) -> str:
     """The error's type and message, with no path and no key, cut to 200 characters."""
-    text = f"{type(err).__name__}: {err}"
+    return tidy(f"{type(err).__name__}: {err}", session)
+
+
+def tidy(text: str, session: Session) -> str:
+    """Words that may be shown: no path, no key, cut to 200 characters, ending in a full stop."""
     private = [str(session.settings.root), str(session.settings.data_dir), os.environ.get("ANTHROPIC_API_KEY", "")]
     for secret in filter(None, private):
         text = text.replace(secret, "")

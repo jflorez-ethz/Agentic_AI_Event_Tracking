@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from . import media
 from .config import ROOT, RunConfig, Settings
-from . import actions, report, working
+from . import actions, assistant, report, working
 from .errors import Refused
 from .model import run_line
 from .runfiles import RunFiles, load_run
@@ -30,9 +30,12 @@ def _run_summary(settings: Settings, config: RunConfig) -> dict:
     }
 
 
-def create_app(settings: Settings, *, report_writer=None, assistant_factory=None, models: bool = True) -> FastAPI:
+def create_app(settings: Settings, *, report_writer=None, assistant_factory=None, assistant_model=None,
+               models: bool = True) -> FastAPI:
     """report_writer is the writer of the report draft (a test passes a fake; None builds the real one once a
-    draft is asked for). assistant_factory is kept for a later step and does nothing yet."""
+    draft is asked for). assistant_model is the model of the rules assistant (a test passes a FunctionModel; None
+    loads the key and uses the real one once a turn is asked for). assistant_factory is its old name."""
+    model_of_assistant = assistant_model if assistant_model is not None else assistant_factory
     app = FastAPI(title="Guard screen", docs_url=None, redoc_url=None, openapi_url=None)
     app.state.settings = settings
 
@@ -61,6 +64,7 @@ def create_app(settings: Settings, *, report_writer=None, assistant_factory=None
         }
 
     app.state.sessions = {}
+    app.state.desks = {}        # the rules assistant's conversation of each run: one for each screen session
 
     def session_of(run_id: str | None) -> Session:
         """The one Session of a run, made on first use."""
@@ -98,6 +102,7 @@ def create_app(settings: Settings, *, report_writer=None, assistant_factory=None
         body = await body_of(request, "run", "name")
         session = session_of(text_of(body, "run"))
         session.start(text_of(body, "name"))
+        app.state.desks.pop(session.run.config.id, None)
         return session.payload()
 
     @app.post("/api/session/reset")
@@ -108,6 +113,7 @@ def create_app(settings: Settings, *, report_writer=None, assistant_factory=None
             session.reset(forget=True)
         else:
             session.reset(text_of(body, "name") if "name" in body else None)
+        app.state.desks.pop(session.run.config.id, None)       # a new session, a new conversation
         return session.payload()
 
     @app.post("/api/session/on-shift")
@@ -235,6 +241,33 @@ def create_app(settings: Settings, *, report_writer=None, assistant_factory=None
         session = session_of(text_of(body, "run"))
         working.add_wish(session, text_of(body, "text"), text_of(body, "needs"))
         return {"rules": working.overview(session)}
+
+    # ---- the rules assistant: a paid call, and a recorded example that calls nothing ----
+    @app.post("/api/assistant/turn")
+    async def assistant_turn(request: Request) -> dict:
+        """One message to the assistant. Guarded in this order: confirm_paid exactly true, then a server that may
+        call a model, then the shift. The turn runs in a worker thread and writes nothing to the rules."""
+        body = await body_of(request, "run")
+        if body.get("confirm_paid") is not True:
+            raise Refused(f"Asking the assistant calls a model and costs {assistant.COST}. Send confirm_paid: true to go on.")
+        if not models:  # a server started with --no-model: refused before a key is loaded or a model is built
+            raise Refused(f"{assistant.NOT_ANSWERED} {NO_MODEL}", 502)
+        session = session_of(text_of(body, "run"))
+        working._need_rules(session.run)
+        if not session.started:
+            raise Refused("Start the shift first.", 409)
+        if body.get("replay_time") is not None:
+            if session.time_of(text_of(body, "replay_time")) < (session.front or ""):
+                raise Refused(f"This is before the front ({session.front[11:19]}). Nothing was logged.", 409)
+        text = text_of(body, "text") if "text" in body else ""
+        desk = app.state.desks.get(session.run.config.id)
+        if desk is None:
+            desk = app.state.desks[session.run.config.id] = assistant.Desk(session, model_of_assistant)
+        return await run_in_threadpool(desk.turn, text)
+
+    @app.get("/api/assistant/example")
+    def assistant_example() -> dict:
+        return assistant.example(settings)
 
     @app.get("/api/media/{camera}")
     def get_media(camera: str, run: str | None = None, card: str | None = None, kind: str | None = None,

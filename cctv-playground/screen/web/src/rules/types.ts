@@ -110,11 +110,45 @@ export interface TestAnswer {
 /** The answer of a change: the lines it wrote and the rules as they are now. */
 export interface RuleChanged {
   front: string | null;
-  events: { type: string }[];
+  events: { type: string; rule_id?: string }[];
   rules: Overview;
 }
 
 /** The answer of a suggestion: what a change answers, and the draft (the one that already existed, when there was one). */
 export interface Suggested extends RuleChanged {
   rule: Rule;
+}
+
+// ---- the rules assistant (screen/server/assistant.py) ------------------------------------------------------------------
+
+export interface AssistantTurn { person: string; assistant: string }
+
+/** A draft the assistant proposed: checked and tested in code, and not saved. */
+export interface Proposal {
+  rule: Rule;
+  plain: Plain;
+  /** "On this recording": what the rule does to the recorded alerts. */
+  summary: string;
+  warnings: string[];
+}
+
+export interface WishAsk { text: string; needs: "perception" | "zones" }
+
+export interface AssistantAnswer {
+  reply: string;
+  proposals: Proposal[];
+  wishes: WishAsk[];
+  cost_usd: number;
+  requests: number;
+  /** The whole conversation so far. */
+  turns: AssistantTurn[];
+}
+
+/** The recorded example conversation; with no turns the card is not shown. */
+export interface AssistantExample {
+  started?: string | null;
+  model?: string | null;
+  requests?: number | null;
+  cost_usd?: number | null;
+  turns: AssistantTurn[];
 }

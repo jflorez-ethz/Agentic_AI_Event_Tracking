@@ -7,12 +7,14 @@ import { StepSwitchOn } from "./StepSwitchOn";
 import { StepTest } from "./StepTest";
 import { leaveFor, type RuleRoute } from "./route";
 import type { Overview } from "./types";
+import type { AssistantHook } from "./useAssistant";
 import type { RulesHook } from "./useRules";
 
 interface Props {
   model: RunModel;
   overview: Overview;
   rules: RulesHook;
+  assistant: AssistantHook;
   route: Extract<RuleRoute, { page: "new" }>;
   events: SessionEvent[];
   /** The name on shift. */
@@ -22,7 +24,7 @@ interface Props {
 }
 
 /** The four steps of a new rule, under one stepper. The draft is in the working copy from the first step on. */
-export function NewRule({ model, overview, rules, route, events, onShift, onOpen, onReset }: Props) {
+export function NewRule({ model, overview, rules, assistant, route, events, onShift, onOpen, onReset }: Props) {
   const row = route.rule ? overview.rules.find((r) => r.rule.id === route.rule) : undefined;
   // a rule that was a draft when this view saw it and is on now stays on step 4: that is the switch-on that was just made
   const drafts = useRef(new Set<string>());
@@ -45,7 +47,7 @@ export function NewRule({ model, overview, rules, route, events, onShift, onOpen
   return (
     <>
       <Stepper step={route.step} />
-      {route.step === 1 && <StepDescribe key={route.rule ?? "new"} model={model} overview={overview} rules={rules} route={route} draft={row} events={events} onOpen={onOpen} />}
+      {route.step === 1 && <StepDescribe key={route.rule ?? "new"} model={model} overview={overview} rules={rules} assistant={assistant} route={route} draft={row} events={events} onOpen={onOpen} />}
       {route.step === 2 && row && <StepDraft overview={overview} run={model.run.id} row={row} rules={rules} />}
       {route.step === 3 && row && <StepTest model={model} overview={overview} row={row} onOpen={onOpen} />}
       {route.step === 4 && row && <StepSwitchOn model={model} overview={overview} row={row} rules={rules} onShift={onShift} onOpen={onOpen} onReset={onReset} />}

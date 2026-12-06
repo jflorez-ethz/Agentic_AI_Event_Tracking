@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type Route } from "@playwright/test";
 import { fresh } from "./session";
 import { guardLines, ready, states, visit } from "./states";
 
@@ -2246,7 +2246,7 @@ test.describe("new rule", () => {
     await expect(page.locator("section.card.strong .status")).toHaveText("Active");
   });
 
-  test("Ask the assistant is drawn and off: pressing it sends nothing", async ({ page }) => {
+  test("Ask the assistant is off while the text is empty: pressing it sends nothing", async ({ page }) => {
     await fresh(page, { front: "13:59:55" });
     await page.goto("/#/rules/new/1");
     await ready(page);
@@ -2254,8 +2254,8 @@ test.describe("new rule", () => {
     await expect(ask).toHaveAttribute("aria-disabled", "true");
     await expect(page.getByLabel("What is normal on this site?")).toBeVisible();
     await expect(page.getByText("Calls a model through the local server, about half a cent for a conversation. The assistant only writes a draft. A person tests it and switches it on.")).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Recorded example, 4 December 2026" })).toHaveCount(0);   // step 11
-    await page.getByLabel("What is normal on this site?").fill("People are in the hall on Sunday afternoons");
+    // step 11 made the box work: with a text it asks the assistant (the tests of "the assistant" answer that themselves),
+    // so this test keeps to the empty box, where the button is off and sends nothing
     const sent: string[] = [];
     page.on("request", (r) => { if (r.url().includes("/api/")) sent.push(`${r.method()} ${r.url()}`); });
     await ask.click({ force: true });
@@ -2324,5 +2324,245 @@ test.describe("new rule", () => {
     await ready(page);
     await expect(page.locator("article.detail")).toContainText("A-002");
     await expect(link).toHaveCount(0);
+  });
+});
+
+// ---- the assistant's conversation (step 11) ----------------------------------------------------------------------------------
+// The assistant is a paid model. No test here reaches it: the test server runs with --no-model, a net route aborts every turn,
+// and each test that needs an answer gives it itself. A request that a test holds back is always answered or aborted before the test ends.
+test.describe("the assistant", () => {
+  const RUN = "20261204-121359-r1";
+  const FIRST = "People are in the hall on Sunday afternoons when it is booked, that is normal";
+  const SECOND = "Explain away falls in the staff room";
+  const HALL_SUMMARY = "Explains 3 of 11 alerts: A-001, A-004, A-006. Saves 3 agent calls.";
+  const REPLY = "I proposed a rule for the hall. It is a draft and is not saved.";
+  const say = (page: Page) => page.getByLabel("What is normal on this site?");
+  const ask = (page: Page) => page.getByRole("button", { name: "Ask the assistant" });
+  const api = async (page: Page) => (await page.request.get(`/api/rules?run=${RUN}`)).json();
+  const goLog = async (page: Page) => { await page.locator("nav[aria-label=Views]").getByRole("link", { name: "Shift log" }).click(); await expect(page.locator("ol.logt")).toBeVisible(); };
+
+  /** The hall rule as the server writes it (checked by the server, so the page gets a real rule). */
+  async function hallRule(page: Page) {
+    const raw = { name: "Hall: people when the hall is booked", status: "draft", then: "explain", kinds: ["after_hours_person", "after_hours_activity"],
+      cameras: ["CAM-03"], when: { days: ["sun"], from: "12:00", to: "18:00" }, evidence: { roster: true },
+      words: "People in the hall on a Sunday afternoon are expected when the hall is booked.", source: "assistant" };
+    const checked = await (await page.request.post("/api/rules/check", { data: { run: RUN, rule: raw } })).json();
+    return { rule: checked.rule, plain: checked.plain, summary: HALL_SUMMARY, warnings: [] as string[] };
+  }
+  const answerOf = (extra: Record<string, unknown> = {}, turns = [{ person: FIRST, assistant: REPLY }]) =>
+    ({ reply: REPLY, proposals: [], wishes: [], cost_usd: 0.0012, requests: 2, turns, ...extra });
+
+  test.beforeEach(async ({ page }) => {
+    await fresh(page, { front: "13:59:55" });
+    // a net: a turn that a test did not answer is aborted, and never reaches the server
+    await page.route("**/api/assistant/turn", (route) => route.abort());
+  });
+
+  async function open(page: Page, path = "/?t=13:59:55#/rules/new/1") {
+    await page.goto(path);
+    await ready(page);
+    await expect(page.getByRole("heading", { name: "Or describe it in your own words" })).toBeVisible();
+  }
+
+  test("the recorded example opens and closes, and opening it calls nothing", async ({ page }) => {
+    const asked: string[] = [];
+    page.on("request", (r) => { if (r.url().includes("/api/assistant/turn")) asked.push(r.url()); });
+    await open(page);
+    const card = page.locator("section.card", { has: page.getByRole("heading", { name: "Recorded example, 4 December 2026" }) });
+    const toggle = card.getByRole("button", { name: "Show the example" });
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(card.locator(".chat")).toHaveCount(0);
+    await toggle.click();
+    await expect(card.getByRole("button", { name: "Hide the example" })).toHaveAttribute("aria-expanded", "true");
+    await expect(card.locator(".turn.person")).toHaveText([`Person${FIRST}`, `Person${SECOND}`]);
+    await expect(card.locator(".turn.asst .who")).toHaveText(["Assistant, a model", "Assistant, a model"]);
+    await expect(card.locator(".turn.asst").first()).toContainText("I've drafted a rule (R-001) for the Hall on Sunday afternoons");
+    await expect(card.locator(".turn.asst").last().locator("ul.ul li")).toHaveCount(2);
+    await expect(card.locator("p.fine")).toHaveText("Recorded with claude-haiku-5-5: 7 requests, $0.004846. Opening it calls nothing.");
+    await card.getByRole("button", { name: "Hide the example" }).click();
+    await expect(card.locator(".chat")).toHaveCount(0);
+    await expect(card.getByRole("button", { name: "Show the example" })).toHaveAttribute("aria-expanded", "false");
+    expect(asked).toEqual([]);
+  });
+
+  test("the button is off while the text is empty, and an answer shows the chat and a draft that goes to step 2", async ({ page }) => {
+    const bodies: any[] = [];
+    const proposal = await hallRule(page);
+    await page.route("**/api/assistant/turn", async (route) => {
+      bodies.push(route.request().postDataJSON());
+      await route.fulfill({ json: answerOf({ proposals: [proposal] }) });
+    });
+    await open(page);
+    await expect(ask(page)).toHaveAttribute("aria-disabled", "true");
+    await ask(page).click({ force: true });
+    expect(bodies).toEqual([]);                                                   // an off button sends nothing
+    await say(page).fill(FIRST);
+    await expect(ask(page)).not.toHaveAttribute("aria-disabled", "true");
+    await ask(page).click();
+    const chat = page.locator("section.card .chat").first();
+    await expect(chat.locator(".turn.person")).toHaveText(`Person${FIRST}`);
+    await expect(chat.locator(".turn.asst")).toHaveText(`Assistant, a model${REPLY}`);
+    await expect(say(page)).toHaveValue("");                                      // emptied, to go on with the conversation
+    const draft = page.locator("section.card.draft");
+    await expect(draft.locator(".rid")).toHaveText("R-004");
+    await expect(draft.getByRole("heading", { level: 2 })).toHaveText("Hall: people when the hall is booked");
+    await expect(draft.locator(".status")).toHaveText("Draft");
+    await expect(draft).toContainText("Camera CAM-03.");
+    await expect(draft.locator("dt").last()).toHaveText("On this recording");
+    await expect(draft.locator("dd").last()).toHaveText(HALL_SUMMARY);
+    await expect(draft).toContainText("The assistant wrote this draft. Nothing is saved until you press Use this draft.");
+    expect((await api(page)).rules).toHaveLength(3);                              // nothing is saved by an answer
+    await draft.getByRole("button", { name: "Use this draft" }).click();
+    await expect(page.locator("main h1")).toHaveText("New rule: read the draft");
+    expect(page.url()).toContain("#/rules/new/2?rule=R-004");
+    expect((await api(page)).rules.map((r: any) => [r.rule.id, r.rule.status, r.rule.source]).at(-1)).toEqual(["R-004", "draft", "assistant"]);
+    await goLog(page);
+    const row = page.locator("ol.logt li", { has: page.locator(".what strong", { hasText: "R-004 created" }) });
+    await expect(row).toHaveCount(1);
+    await expect(row.locator(".who2")).toHaveText("Guard on duty");
+  });
+
+  test("the request holds confirm_paid true, the run, the text and the replay time", async ({ page }) => {
+    let body: any = null;
+    await page.route("**/api/assistant/turn", async (route) => {
+      body = route.request().postDataJSON();
+      await route.fulfill({ json: answerOf() });
+    });
+    await open(page);
+    await say(page).fill(`  ${FIRST}  `);
+    await ask(page).click();
+    await expect(page.locator(".turn.asst")).toHaveCount(1);
+    expect(body).toMatchObject({ run: RUN, text: FIRST, confirm_paid: true });
+    expect(body.replay_time).toBe("2018-03-11T13:59:55");
+  });
+
+  test("Drop it removes the proposal from the page and saves nothing", async ({ page }) => {
+    const proposal = await hallRule(page);
+    await page.route("**/api/assistant/turn", (route) => route.fulfill({ json: answerOf({ proposals: [proposal] }) }));
+    await open(page);
+    await say(page).fill(FIRST);
+    await ask(page).click();
+    await page.locator("section.card.draft").getByRole("button", { name: "Drop it" }).click();
+    await expect(page.locator("section.card.draft")).toHaveCount(0);
+    await expect(page.locator(".turn.asst")).toHaveCount(1);                       // the conversation stays
+    expect((await api(page)).rules).toHaveLength(3);
+  });
+
+  test("a wish in the answer is noted only when the person presses Note this wish", async ({ page }) => {
+    const wish = { text: "Tell me when a door is propped open", needs: "perception" };
+    await page.route("**/api/assistant/turn", (route) => route.fulfill({ json: answerOf({ wishes: [wish, { text: "Mark the loading bay on the image", needs: "zones" }] }) }));
+    await open(page);
+    await say(page).fill("Tell me when a door is propped open");
+    await ask(page).click();
+    const boxes = page.locator(".note2", { hasText: "The assistant asks to note a wish:" });
+    await expect(boxes).toHaveCount(2);
+    await expect(boxes.first()).toHaveText("The assistant asks to note a wish: Tell me when a door is propped open (it needs the perception chain)Note this wishNo");
+    await expect(boxes.last()).toContainText("(it needs a zone drawn on the image)");
+    expect((await api(page)).wishes).toEqual([]);
+    await boxes.first().getByRole("button", { name: "Note this wish" }).click();
+    await expect(page.getByText("Noted under Wishes.")).toBeVisible();
+    await expect(page.locator('nav[aria-label="Site rules"] a').last()).toHaveText(/^Wishes\s*1$/);
+    await boxes.last().getByRole("button", { name: "No", exact: true }).click();
+    await expect(page.getByText("Mark the loading bay on the image")).toHaveCount(0);
+    expect((await api(page)).wishes).toEqual([wish]);
+    await page.locator('nav[aria-label="Site rules"]').getByRole("link", { name: /^Wishes/ }).click();
+    await expect(page.locator("section[aria-labelledby=w1] ul.ul li")).toHaveText([/Tell me when a door is propped open/]);
+  });
+
+  test("while the call runs the page says so, and Stop brings the button back and keeps the text", async ({ page }) => {
+    const held: Route[] = [];
+    await page.route("**/api/assistant/turn", async (route) => { held.push(route); });
+    try {
+      await open(page);
+      await say(page).fill(FIRST);
+      await ask(page).click();
+      await expect(page.getByRole("status").filter({ hasText: "The assistant is writing a draft. This calls a model, about half a cent." })).toBeVisible();
+      await expect(ask(page)).toHaveAttribute("aria-disabled", "true");
+      await page.getByRole("button", { name: "Stop" }).click();
+      await expect(page.getByRole("status").filter({ hasText: "The assistant is writing a draft." })).toHaveCount(0);
+      await expect(ask(page)).not.toHaveAttribute("aria-disabled", "true");
+      await expect(say(page)).toHaveValue(FIRST);
+      await expect(page.locator(".turn")).toHaveCount(0);                          // the answer is dropped
+    } finally {
+      for (const route of held) await route.abort().catch(() => undefined);        // the held request is always ended
+    }
+  });
+
+  test("a failed call shows the reason, keeps the text, and Try again asks again", async ({ page }) => {
+    let calls = 0;
+    await page.route("**/api/assistant/turn", async (route) => {
+      calls += 1;
+      if (calls === 1) await route.fulfill({ status: 502, json: { error: "The assistant did not answer. RuntimeError: no network." } });
+      else await route.fulfill({ json: answerOf() });
+    });
+    await open(page);
+    await say(page).fill(FIRST);
+    await ask(page).click();
+    const box = page.getByRole("alert").filter({ hasText: "The assistant did not answer." });
+    await expect(box).toHaveText("The assistant did not answer. RuntimeError: no network. Your text is kept. Try again, or fill in the form: the form calls no model.");
+    await expect(say(page)).toHaveValue(FIRST);
+    await page.getByRole("button", { name: "Try again" }).click();
+    await expect(page.locator(".turn.asst")).toHaveCount(1);
+    await expect(box).toHaveCount(0);
+    expect(calls).toBe(2);
+  });
+
+  test("a server that is not answering is said in the same box", async ({ page }) => {
+    await open(page);                                                              // the net aborts the call
+    await say(page).fill(FIRST);
+    await ask(page).click();
+    await expect(page.getByRole("alert").filter({ hasText: "The assistant did not answer." })).toContainText("Your text is kept.");
+    await expect(say(page)).toHaveValue(FIRST);
+  });
+
+  test("a second turn goes on with the conversation", async ({ page }) => {
+    let calls = 0;
+    await page.route("**/api/assistant/turn", async (route) => {
+      calls += 1;
+      const turns = [{ person: FIRST, assistant: REPLY }, ...(calls > 1 ? [{ person: SECOND, assistant: "I can't do that." }] : [])];
+      await route.fulfill({ json: answerOf({ reply: turns.at(-1)!.assistant }, turns) });
+    });
+    await open(page);
+    await say(page).fill(FIRST);
+    await ask(page).click();
+    await expect(page.locator(".turn.asst")).toHaveCount(1);
+    await say(page).fill(SECOND);
+    await ask(page).click();
+    await expect(page.locator(".turn.person")).toHaveText([`Person${FIRST}`, `Person${SECOND}`]);
+    await expect(page.locator(".turn.asst").last()).toHaveText("Assistant, a model" + "I can't do that.");
+  });
+
+  test("the text of the assistant is plain text: paragraphs, a list, and no HTML", async ({ page }) => {
+    const reply = "First paragraph <b>not bold</b> <img src=x onerror=\"window.hacked=1\">.\n\nWhat I can offer:\n- An instruction for the guard.\n- A priority.\n\nLast words.";
+    await page.route("**/api/assistant/turn", (route) => route.fulfill({ json: answerOf({ reply }, [{ person: FIRST, assistant: reply }]) }));
+    await open(page);
+    await say(page).fill(FIRST);
+    await ask(page).click();
+    const turn = page.locator(".turn.asst");
+    await expect(turn.locator("ul.ul li")).toHaveText(["An instruction for the guard.", "A priority."]);
+    await expect(turn).toContainText("First paragraph <b>not bold</b>");
+    await expect(turn.locator("b, img")).toHaveCount(0);
+    expect(await page.evaluate(() => (window as any).hacked)).toBeUndefined();
+  });
+
+  test("while looking back the button is off, and nothing is sent", async ({ page }) => {
+    const asked: string[] = [];
+    page.on("request", (r) => { if (r.url().includes("/api/assistant/turn")) asked.push(r.url()); });
+    await open(page, "/?look=13:53:20#/rules/new/1");
+    await expect(page.getByText("Rules cannot be changed while you are looking back.")).toBeVisible();
+    await say(page).fill(FIRST);
+    await expect(ask(page)).toHaveAttribute("aria-disabled", "true");
+    await ask(page).click({ force: true });
+    await page.waitForTimeout(300);
+    expect(asked).toEqual([]);
+    await expect(page.locator("form")).toHaveCount(0);
+  });
+
+  test("the link on the Wishes view goes to the first step and puts the focus in the text area", async ({ page }) => {
+    await page.goto("/?t=13:59:55#/rules/wishes");
+    await ready(page);
+    await page.getByRole("link", { name: "Describe the site to the assistant" }).first().click();
+    await expect(page.locator("main h1")).toHaveText("New rule: describe it");
+    await expect(say(page)).toBeFocused();
   });
 });
