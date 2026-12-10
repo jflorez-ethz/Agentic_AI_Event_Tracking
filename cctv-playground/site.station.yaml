@@ -1,0 +1,125 @@
+# Station demo site: 8 real cameras of a bus station, Thursday 15 March 2018, 15:15:00 to 15:20:00.
+# Written by hand in the format of site.real.yaml. Build: python scripts/build_site.py site.station.yaml --out site_station
+# Labels are in seconds of the source file. Times were read off frame sheets on 10 December 2026 (frames every 0.5 to 10 s).
+# Camera ids carry the prefix ST- because CAM-01 to CAM-07 belong to the development site in screen/settings.yaml.
+#
+# The six MEVA sources are mp4 copies of the .avi files, in clips/station_src/ (git-ignored), same names, same frames.
+# Read with "-ss 0", as build_site.py does, these .avi files lose their first 2.1 s, so the built clip would start at
+# 2.1 s and the perception chain, which counts frames from zero, would place every alert 2.1 s early. Read from the
+# start, they decode from 0 s. Make the copies once, from cctv-playground/:
+#     mkdir -p clips/station_src
+#     for f in ../../demo-footage/meva_bus_2018-03-15_1515/*.avi clips/meva_src/2018-03-15.15-15-00.15-20-00.bus.G331.r13.avi; do
+#         ffmpeg -i "$f" -map 0:v:0 -an -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -g 30 \
+#             "clips/station_src/$(basename "$f" .avi).mp4"; done
+# Sources: G509 (ST-02), G506 (ST-04), G508 (ST-07), G505 (ST-09), G340 (ST-13) from demo-footage/meva_bus_2018-03-15_1515/;
+# G331 (ST-06) from clips/meva_src/; ST-11 is never_seen/videos/NS-131.mp4 (ABODA video 11); ST-12 is the development
+# site's CAUCAFall sequence.
+
+site:
+  name: Station (demo site)
+  start: '2018-03-15T15:15:00'
+  duration_s: 300
+  fps: 10
+  size:
+  - 640
+  - 360
+context:
+  access_log: context/station/access_log.csv
+  roster: context/station/roster.csv
+  procedures: context/station/procedures.md
+cameras:
+- id: ST-02
+  zone: Underpass stairs
+  source: clips/station_src/2018-03-15.15-15-00.15-20-00.bus.G509.r13.mp4
+  align: meva_filename
+  neighbors:
+  - ST-07
+  labels:
+  - type: after_hours_person
+    start: 266.0
+    end: 286.0
+    real: true
+    note: 'underpass closed for cleaning: a passenger in a pink top with a light backpack enters at the bottom edge at 266 s,
+      walks down the stairs, reaches the dark tunnel mouth about 284 s and is out of sight by 286 s. Empty before (frames every
+      10 s from 0 s, every 0.5 to 2 s from 254 s)'
+- id: ST-04
+  zone: Staff entrance
+  source: clips/station_src/2018-03-15.15-15-01.15-20-01.bus.G506.r13.mp4
+  align: meva_filename
+  doors:
+  - Staff door
+  labels:
+  - type: after_hours_person
+    start: 0.0
+    end: 116.0
+    real: false
+    note: 'look-alike explained by the roster (station staff break, 15:00 to 15:30): two people sit on the bench right of the
+      double doors from the start; one walks off to the right about 82 to 84 s, the other stands up at 112 to 113 s and is out
+      of the frame on the right by 116 s. A third person goes in through the double doors at 0 to 4 s. Empty after 116 s, apart
+      from walkers far away in the car park'
+- id: ST-06
+  zone: Waiting room
+  source: clips/station_src/2018-03-15.15-15-00.15-20-00.bus.G331.r13.mp4
+  align: meva_filename
+  labels:
+  - type: unattended_object
+    start: 189.0
+    end: 300.0
+    real: true
+    note: 'bus station waiting room. The dark navy backpack is on the floor by the right-hand bench from the start; a woman in a
+      blue jacket picks it up at about 169 to 172 s (15:17:49 to 15:17:52) and sets it down again by the bench at 189 to 190 s
+      (15:18:09 to 15:18:10), then walks off (gone from the bench by 192 s); the bag stays to the end. A woman dressed like her
+      walks past the bag again at about 205 s and 240 s (15:18:25 and 15:19:00), and from about 250 s (15:19:10) a man sits on
+      that bench next to the bag. Look-alike: a seated person with a blue ''AVA'' bag on their back stays on the bench the whole
+      clip (MEVA abandon_package, 185.3 to 193.1 s; test clip T15)'
+- id: ST-07
+  zone: Underpass tunnel
+  source: clips/station_src/2018-03-15.15-15-00.15-20-00.bus.G508.r13.mp4
+  align: meva_filename
+  neighbors:
+  - ST-02
+  labels:
+  - type: after_hours_person
+    start: 0.0
+    end: 300.0
+    real: true
+    note: 'underpass closed for cleaning: people sit on the benches the whole clip (two on the far bench, one to three on the
+      near bench) and one stands by the poster until about 150 s'
+  - type: after_hours_person
+    start: 271.0
+    end: 300.0
+    real: true
+    note: 'underpass closed for cleaning: a passenger in a red jacket over a grey top comes down the far stairs from 271 s,
+      enters the tunnel about 288 s and walks towards the camera to the end; a person in a dark coat follows from about 293 s'
+- id: ST-09
+  zone: Bus bay
+  source: clips/station_src/2018-03-15.15-15-00.15-20-00.bus.G505.r13.mp4
+  align: meva_filename
+  labels: []   # no people; a few cars on the far road
+- id: ST-11
+  zone: Main concourse
+  source: never_seen/videos/NS-131.mp4
+  at: '15:17:30'
+  labels:
+  - type: unattended_object
+    start: 0.0
+    end: 150.0
+    real: true
+    note: 'ABODA video 11: a small orange bag on the checkered floor from the first frame to the last, with a crowd walking
+      past (frames every 2 to 10 s). The burned-in "fps" text at the top left is part of the source'
+- id: ST-12
+  zone: Staff room
+  source: clips/sequences/cam04_caucafall.mp4
+  at: '15:18:39'
+  labels:
+  - type: person_down
+    start: 36.0
+    end: 39.5
+    real: true
+    note: 'walks in, falls forward about 36.5 to 37.5 s, lies still to about 45 s, then gets up (frames every 0.5 s; CAUCAFall
+      S1). The clip is used up to 81 s, so the look-alike kneel at 81.5 s is outside the window'
+- id: ST-13
+  zone: Car park
+  source: clips/station_src/2018-03-15.15-15-04.15-20-04.bus.G340.r13.mp4
+  align: meva_filename
+  labels: []   # cars drive past; one person walks across the far car park in the first seconds
