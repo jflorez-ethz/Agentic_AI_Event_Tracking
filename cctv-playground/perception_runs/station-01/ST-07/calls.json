@@ -1,0 +1,2346 @@
+{
+ "camera": "ST-07",
+ "video": "cams/ST-07.mp4",
+ "video_sha256": "55e3b4c79d5e34185178808650a01aff9118d07669a2496131ff055878954c3d",
+ "zone": "ST-07.json",
+ "zone_sha256": "de50c66cd7ffd2531f8d5c2f23ba8977f20ba15b2257efb7031070110b04044c",
+ "detector": "rfdetr_nano_384",
+ "perception_commit": "3a4479cc4b04036499682df94a806992f7c76e8f",
+ "duration_s": 300.0,
+ "frame_size": [
+  640,
+  360
+ ],
+ "windows": 30,
+ "v3_windows": 28,
+ "rule_only_windows": 0,
+ "calls": [
+  {
+   "key": "ST-07|station-01|0|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 0,
+   "start_us": 0,
+   "end_us": 10000000,
+   "ready_us": 10000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "cec07ca41eaedb49.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      0,
+      1,
+      2,
+      12,
+      13,
+      14
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      4
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    },
+    {
+     "role": "R1",
+     "cells": [
+      8,
+      9,
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "42376ce38af11a2fa4f6aed697e337a0d974950c702304490910261a340c5f71",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|10000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 1,
+   "start_us": 10000000,
+   "end_us": 20000000,
+   "ready_us": 20000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "3f1996277159ff0d.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      0,
+      1,
+      2
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      4
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    },
+    {
+     "role": "R1",
+     "cells": [
+      8,
+      9,
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "1706821ed8585bfc36d9d97011c3a21a56274b7a6e4ed185317270baccaa1fc1",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|20000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 2,
+   "start_us": 20000000,
+   "end_us": 30000000,
+   "ready_us": 30000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "7166df7ef4799a1a.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      9,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      13,
+      14
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      9,
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "812821ae1cbd2c0c3a529d61465b93fe6010b5528840714ccb46683be4b56825",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|30000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 3,
+   "start_us": 30000000,
+   "end_us": 40000000,
+   "ready_us": 40000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "9e9c64bc0c5211af.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      9,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      13,
+      14
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      4,
+      8,
+      9
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "bb236f8cee61fe0caa192e8375a2b83ed93c023f8f9b35120f32165f1493b946",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|40000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 4,
+   "start_us": 40000000,
+   "end_us": 50000000,
+   "ready_us": 50000000,
+   "reasons": [
+    "V3",
+    "R1",
+    "person"
+   ],
+   "board": "b067a1e324d833e8.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      9,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      13,
+      14
+     ],
+     "roles": [
+      "R1",
+      "person"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      9,
+      12,
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    },
+    {
+     "role": "person",
+     "cells": [
+      4,
+      8,
+      9
+     ],
+     "anchor": [
+      4,
+      8,
+      9
+     ],
+     "rejected": false,
+     "note": {
+      "person": true,
+      "t_us": 40200000,
+      "confidence": 0.88,
+      "detector": "rfdetr_nano_384",
+      "checked_us": [
+       40200000
+      ]
+     },
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. In Z1, something has stayed still for at least 30 seconds and a person is there. A person standing, sitting or waiting there is not a finding; report PERSON_DOWN only if they are lying or collapsed. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "c02aeeeed7d1f57cb6655964c93974edb6632f02dee75032f3807974a8074f1b",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|50000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 5,
+   "start_us": 50000000,
+   "end_us": 60000000,
+   "ready_us": 60000000,
+   "reasons": [
+    "V3",
+    "R1",
+    "person"
+   ],
+   "board": "2caf82f8ba79dd33.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      13,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      14
+     ],
+     "roles": [
+      "R1",
+      "person"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      9,
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    },
+    {
+     "role": "person",
+     "cells": [
+      13
+     ],
+     "anchor": [
+      13
+     ],
+     "rejected": false,
+     "note": {
+      "person": true,
+      "t_us": 53800000,
+      "confidence": 0.881,
+      "detector": "rfdetr_nano_384",
+      "checked_us": [
+       53800000
+      ]
+     },
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. In Z1, something has stayed still for at least 30 seconds and a person is there. A person standing, sitting or waiting there is not a finding; report PERSON_DOWN only if they are lying or collapsed. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "88551101ac9b3a7d114a22ed77ca6403085ea8b07ceec0beeb636913c9b521ce",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|60000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 6,
+   "start_us": 60000000,
+   "end_us": 70000000,
+   "ready_us": 70000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "74812d68c35aa7be.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      0,
+      1,
+      2,
+      12,
+      13,
+      14
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      4
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    },
+    {
+     "role": "R1",
+     "cells": [
+      9,
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "0fd5a30d21e609837067e4bc23800f7a53e5a1cd1bbe39805ff7ed2c3a2c8fd8",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|70000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 7,
+   "start_us": 70000000,
+   "end_us": 80000000,
+   "ready_us": 80000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "4b526f3387dddb1b.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      9,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      13,
+      14
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      9,
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "12c31d1e7af4f0daed876cdd72b22629221dcacd87017399335a0f909b7a6ecc",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|80000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 8,
+   "start_us": 80000000,
+   "end_us": 90000000,
+   "ready_us": 90000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "53901e8ad6403d84.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      13,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      14
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "075aad1263aa3908b7c744905d74da5f36291dbe7ac465182e92b09e7b035308",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|90000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 9,
+   "start_us": 90000000,
+   "end_us": 100000000,
+   "ready_us": 100000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "f4630c3cd822798c.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      9,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      13,
+      14
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      9
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "c6a2c56957c5aa7b2ad4911dc81d6fab3419af9aa33b29f5e369dc7ea747bd63",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|100000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 10,
+   "start_us": 100000000,
+   "end_us": 110000000,
+   "ready_us": 110000000,
+   "reasons": [
+    "V3",
+    "R1",
+    "person"
+   ],
+   "board": "fc47ff2f0f279559.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      13,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      14
+     ],
+     "roles": [
+      "R1",
+      "person"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      9,
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    },
+    {
+     "role": "person",
+     "cells": [
+      9,
+      12
+     ],
+     "anchor": [
+      9,
+      12
+     ],
+     "rejected": false,
+     "note": {
+      "person": true,
+      "t_us": 106000000,
+      "confidence": 0.895,
+      "detector": "rfdetr_nano_384",
+      "checked_us": [
+       106000000
+      ]
+     },
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. In Z1, something has stayed still for at least 30 seconds and a person is there. A person standing, sitting or waiting there is not a finding; report PERSON_DOWN only if they are lying or collapsed. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "e3d49a2506d14fabf2759183764bfdef876f49f9ae975e95395fb31ff9e8c38a",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|110000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 11,
+   "start_us": 110000000,
+   "end_us": 120000000,
+   "ready_us": 120000000,
+   "reasons": [
+    "V3",
+    "R1",
+    "person"
+   ],
+   "board": "6c76bdd08a1a1a72.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      9,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      13,
+      14
+     ],
+     "roles": [
+      "R1",
+      "person"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      9,
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    },
+    {
+     "role": "person",
+     "cells": [
+      13
+     ],
+     "anchor": [
+      13
+     ],
+     "rejected": false,
+     "note": {
+      "person": true,
+      "t_us": 112200000,
+      "confidence": 0.877,
+      "detector": "rfdetr_nano_384",
+      "checked_us": [
+       112200000
+      ]
+     },
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. In Z1, something has stayed still for at least 30 seconds and a person is there. A person standing, sitting or waiting there is not a finding; report PERSON_DOWN only if they are lying or collapsed. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "9afbc0855aa351d11c922d2e7ab38c110e76fde8122154c7f769f47112141a83",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|120000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 12,
+   "start_us": 120000000,
+   "end_us": 130000000,
+   "ready_us": 130000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "febefeaa9bb4607e.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      9,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      13,
+      14
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      9,
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "8bd1a14311ea2a184cb108e23abd91283e1fa0a70b85170d3a613e1f49838ca2",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|130000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 13,
+   "start_us": 130000000,
+   "end_us": 140000000,
+   "ready_us": 140000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "ca6d744840dcc49d.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      13,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      14
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "f9fd9e5101e48efbbdc650d6ca8e077b753b7e27b0fde2b7820346b41c5962d4",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|140000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 14,
+   "start_us": 140000000,
+   "end_us": 150000000,
+   "ready_us": 150000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "9bb6397a17dfa077.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      13,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      14
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      9,
+      12,
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "dcaa7b74dec0e19ec13f5a5d0e5f9ec9bdc9a9e34aab882dbe9c16708732ea99",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|150000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 15,
+   "start_us": 150000000,
+   "end_us": 160000000,
+   "ready_us": 160000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "b6905658a80b8e47.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      0,
+      1,
+      2
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      4
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    },
+    {
+     "role": "R1",
+     "cells": [
+      8,
+      9,
+      12,
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "f1b912b690a3416fc5547885a594e75225138343335d1d76fa9ff0a5bfe89bfe",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|160000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 16,
+   "start_us": 160000000,
+   "end_us": 170000000,
+   "ready_us": 170000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "b5c21f30207502fd.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      0,
+      1,
+      2
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      4
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    },
+    {
+     "role": "R1",
+     "cells": [
+      8,
+      9,
+      12
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "673d14ddcc06c5410f2503d7f0af33c22a2c22dca78c5cf2b7568f7904332369",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|170000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 17,
+   "start_us": 170000000,
+   "end_us": 180000000,
+   "ready_us": 180000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "e473c7d944112706.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      0,
+      1,
+      2,
+      12,
+      13,
+      14
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      4
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    },
+    {
+     "role": "R1",
+     "cells": [
+      8,
+      9,
+      12,
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "19a3f3fda784a070957f67df150cfe0f5bac4a0a6daec34515077d6801a06f85",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|180000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 18,
+   "start_us": 180000000,
+   "end_us": 190000000,
+   "ready_us": 190000000,
+   "reasons": [
+    "V3",
+    "R1",
+    "person"
+   ],
+   "board": "e9f7334f1acadc79.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      12,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      13,
+      14
+     ],
+     "roles": [
+      "R1",
+      "person"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      12,
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    },
+    {
+     "role": "person",
+     "cells": [
+      12,
+      13
+     ],
+     "anchor": [
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": {
+      "person": true,
+      "t_us": 181600000,
+      "confidence": 0.946,
+      "detector": "rfdetr_nano_384",
+      "checked_us": [
+       181600000
+      ]
+     },
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. In Z1, something has stayed still for at least 30 seconds and a person is there. A person standing, sitting or waiting there is not a finding; report PERSON_DOWN only if they are lying or collapsed. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "92c6c5831f46759fe0068347c84ed7101393af5e2bcd4ee41aad3f119f03301d",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|190000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 19,
+   "start_us": 190000000,
+   "end_us": 200000000,
+   "ready_us": 200000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "771e5110f08ce6e1.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      0,
+      1,
+      2,
+      12,
+      13,
+      14
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      4
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    },
+    {
+     "role": "R1",
+     "cells": [
+      8,
+      9,
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "fbf0c4246b8a90d41a9335e06fc3b417fb6de3a450898a9d262eb2e7a2f9256e",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|200000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 20,
+   "start_us": 200000000,
+   "end_us": 210000000,
+   "ready_us": 210000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "4ad296081a52728b.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      13,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      14
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      9,
+      12,
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "a295716091e5b96f0dc52903bb3fff9474067eb5fbc26392eae9e85c2621fe4f",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|210000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 21,
+   "start_us": 210000000,
+   "end_us": 220000000,
+   "ready_us": 220000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "9232efd9db829f27.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      12,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      13,
+      14
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      12,
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "7e747e4e3b07dfaa599426bb0d053afdcfebb41cabfcf4d560c663b5e9b0924b",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|220000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 22,
+   "start_us": 220000000,
+   "end_us": 230000000,
+   "ready_us": 230000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "e5ac0ddeaefa4e77.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      0,
+      1,
+      2,
+      12,
+      13,
+      14
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      4
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    },
+    {
+     "role": "R1",
+     "cells": [
+      8,
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "ed03dd672a48917c034cc2d6750cf464a6027ddbc57d99dfe6df8eaad0c91815",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|230000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 23,
+   "start_us": 230000000,
+   "end_us": 240000000,
+   "ready_us": 250000000,
+   "reasons": [
+    "V3"
+   ],
+   "board": "af8d60daf5619502.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      13,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      14
+     ],
+     "roles": []
+    }
+   ],
+   "pieces": [],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "27d3be871ffd7a67050cba888c998690fc8b84c1c88663193886f23003fc586a",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|240000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 24,
+   "start_us": 240000000,
+   "end_us": 250000000,
+   "ready_us": 250000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "38d13d4c4736d932.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      13,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      14
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "821589c75d91bd8a2597d78a04035aab34dedf4a01e6facc4d318b7c5b24eb57",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|270000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 27,
+   "start_us": 270000000,
+   "end_us": 280000000,
+   "ready_us": 280000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "cc43279019edb28f.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      4,
+      0,
+      1,
+      2,
+      5,
+      6,
+      8,
+      9,
+      10
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      4
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    },
+    {
+     "role": "R1",
+     "cells": [
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": []
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "75b6f598f8140bb587e1d6250a7f2ef94f3e0f5e099f35dec0160041ea243731",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|280000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 28,
+   "start_us": 280000000,
+   "end_us": 290000000,
+   "ready_us": 290000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "69a65893e42bdc7f.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      0,
+      1,
+      2,
+      12,
+      13,
+      14
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      4
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    },
+    {
+     "role": "R1",
+     "cells": [
+      8,
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "a54f2e5e7c81b3d8f704b03118f11a9249a3750d63e5ad3a028429957434e3d3",
+   "frame_size": [
+    640,
+    360
+   ]
+  },
+  {
+   "key": "ST-07|station-01|290000000|v3",
+   "camera": "ST-07",
+   "session": "station-01",
+   "window": 29,
+   "start_us": 290000000,
+   "end_us": 300000000,
+   "ready_us": 300000000,
+   "reasons": [
+    "V3",
+    "R1"
+   ],
+   "board": "cb415cd55f8a67be.jpg",
+   "zooms": [
+    {
+     "name": "Z1",
+     "cells": [
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      0,
+      1,
+      2,
+      12,
+      13,
+      14
+     ],
+     "roles": [
+      "R1"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "role": "R1",
+     "cells": [
+      4
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    },
+    {
+     "role": "R1",
+     "cells": [
+      8,
+      9,
+      12,
+      13
+     ],
+     "anchor": [
+      4,
+      8,
+      9,
+      12,
+      13
+     ],
+     "rejected": false,
+     "note": null,
+     "zooms": [
+      "Z1"
+     ]
+    }
+   ],
+   "question": "This is a composite surveillance image. Rows Z1 to Z3 are zooms at full resolution on flagged places, at three instants t1, t2, t3 (columns); row V is the whole scene at the same instants; empty grey tiles mean no zoom. In any zoom or in V, report FIGHT if people are hitting, pushing, kicking or wrestling each other, PERSON_DOWN if a person is lying or collapsed on the ground, and OBJECT_LEFT if an object (bag, box, package) is left with no one attending it. People standing, walking or sitting, background, furniture and parked vehicles are not findings. Z1 is a FORBIDDEN ZONE: any person visible in Z1 at any instant is an INTRUSION, whatever their number, size, distance, direction or behaviour; people walking normally, passing through or far away are intruders too. Report it as INTRUSION with region Z1. Judge only what is visible. Answer with the JSON schema only: 'findings', a list of at most 3 items, each with 'verdict', 'region' (the zoom or V where you see it) and 'reason', one short sentence about what is visible, an empty list when there is nothing to report; and 'summary', one short sentence about the scene.",
+   "verdicts": [
+    "INTRUSION",
+    "PERSON_DOWN",
+    "FIGHT",
+    "OBJECT_LEFT"
+   ],
+   "regions": [
+    "Z1",
+    "V"
+   ],
+   "version": "v3",
+   "board_sha256": "568d9d836d53274ea686418904b21614d6872e23d059462a2827143411c4d3a9",
+   "frame_size": [
+    640,
+    360
+   ]
+  }
+ ]
+}

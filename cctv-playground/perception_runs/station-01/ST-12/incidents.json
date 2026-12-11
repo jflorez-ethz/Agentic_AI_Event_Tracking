@@ -1,0 +1,369 @@
+[
+ {
+  "id": "ST-12-20180315-0001",
+  "cls": "person_down",
+  "camera": "ST-12",
+  "cells": [
+   5,
+   6,
+   9,
+   10
+  ],
+  "opened_us": 250000000,
+  "last_end_us": 270000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 25,
+    "rule": "model",
+    "start_us": 250000000,
+    "end_us": 260000000,
+    "cells": [
+     9,
+     5,
+     6,
+     10
+    ],
+    "source": "model",
+    "clock": {
+     "window_end_us": 260000000,
+     "local_decision_us": 260000000,
+     "sent_us": 260000000,
+     "response_us": 261833000,
+     "incident_us": 261833000
+    },
+    "key": "ST-12|station-01|250000000|v3",
+    "board": {
+     "path": "data/boards/ST-12/04991ba4616d755aa8ea8b755b6837c44cadeb4b532df097d3337f91ac131320.jpg",
+     "sha256": "04991ba4616d755aa8ea8b755b6837c44cadeb4b532df097d3337f91ac131320",
+     "window": 25,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "finding": {
+      "verdict": "PERSON_DOWN",
+      "region": "Z1",
+      "reason": "A person is lying prone on the floor at t3."
+     }
+    }
+   },
+   {
+    "window": 26,
+    "rule": "model",
+    "start_us": 260000000,
+    "end_us": 270000000,
+    "cells": [
+     6,
+     5,
+     9,
+     10
+    ],
+    "source": "model",
+    "clock": {
+     "window_end_us": 270000000,
+     "local_decision_us": 270000000,
+     "sent_us": 270000000,
+     "response_us": 272142000,
+     "incident_us": 272142000
+    },
+    "key": "ST-12|station-01|260000000|v3",
+    "board": {
+     "path": "data/boards/ST-12/cca7792e78737ae87bea27f0ad9a59503e4a9c6747e4d6f3b176548055cd21be.jpg",
+     "sha256": "cca7792e78737ae87bea27f0ad9a59503e4a9c6747e4d6f3b176548055cd21be",
+     "window": 26,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "finding": {
+      "verdict": "PERSON_DOWN",
+      "region": "Z1",
+      "reason": "A person is seen lying face down on the floor at time t1."
+     }
+    }
+   }
+  ],
+  "pre_alert_at_us": null,
+  "verification": null,
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   5,
+   6,
+   9,
+   10
+  ],
+  "full_frame": false,
+  "source": "model",
+  "follows": null,
+  "clock": {
+   "window_end_us": 260000000,
+   "local_decision_us": 260000000,
+   "sent_us": 260000000,
+   "response_us": 261833000,
+   "incident_us": 261833000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "alert",
+    "at_us": 261833000,
+    "key": "ST-12|station-01|250000000|v3",
+    "at_wall": "2018-03-15T15:19:21.833"
+   },
+   {
+    "kind": "update",
+    "at_us": 272142000,
+    "key": "ST-12|station-01|260000000|v3",
+    "at_wall": "2018-03-15T15:19:32.142"
+   }
+  ],
+  "answers": [
+   {
+    "key": "ST-12|station-01|250000000|v3",
+    "window": 25,
+    "verdict": "PERSON_DOWN",
+    "region": "Z1",
+    "reason": "A person is lying prone on the floor at t3.",
+    "summary": "A person collapses and lies face down on the floor inside the room.",
+    "sent_us": 260000000,
+    "response_us": 261833000,
+    "board": {
+     "path": "data/boards/ST-12/04991ba4616d755aa8ea8b755b6837c44cadeb4b532df097d3337f91ac131320.jpg",
+     "sha256": "04991ba4616d755aa8ea8b755b6837c44cadeb4b532df097d3337f91ac131320",
+     "window": 25,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-15T15:19:21.833"
+   },
+   {
+    "key": "ST-12|station-01|260000000|v3",
+    "window": 26,
+    "verdict": "PERSON_DOWN",
+    "region": "Z1",
+    "reason": "A person is seen lying face down on the floor at time t1.",
+    "summary": "A person is lying on the floor at time t1, but stands up and walks around at t2 and t3.",
+    "sent_us": 270000000,
+    "response_us": 272142000,
+    "board": {
+     "path": "data/boards/ST-12/cca7792e78737ae87bea27f0ad9a59503e4a9c6747e4d6f3b176548055cd21be.jpg",
+     "sha256": "cca7792e78737ae87bea27f0ad9a59503e4a9c6747e4d6f3b176548055cd21be",
+     "window": 26,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-15T15:19:32.142"
+   }
+  ],
+  "board": {
+   "path": "data/boards/ST-12/04991ba4616d755aa8ea8b755b6837c44cadeb4b532df097d3337f91ac131320.jpg",
+   "sha256": "04991ba4616d755aa8ea8b755b6837c44cadeb4b532df097d3337f91ac131320",
+   "window": 25,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 60,
+  "cls_label": "Person down",
+  "frame_size": [
+   640,
+   360
+  ],
+  "anchor_box_px": [
+   160,
+   90,
+   480,
+   270
+  ],
+  "object": null,
+  "opened_wall": "2018-03-15T15:19:10.000",
+  "pre_alert_at_wall": null,
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": "2018-03-15T15:19:20.000",
+   "local_decision_wall": "2018-03-15T15:19:20.000",
+   "sent_wall": "2018-03-15T15:19:20.000",
+   "response_wall": "2018-03-15T15:19:21.833",
+   "incident_wall": "2018-03-15T15:19:21.833",
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ },
+ {
+  "id": "ST-12-20180315-0002",
+  "cls": "person_down",
+  "camera": "ST-12",
+  "cells": [],
+  "opened_us": 250000000,
+  "last_end_us": 270000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 25,
+    "rule": "model",
+    "start_us": 250000000,
+    "end_us": 260000000,
+    "cells": [],
+    "source": "model",
+    "clock": {
+     "window_end_us": 260000000,
+     "local_decision_us": 260000000,
+     "sent_us": 260000000,
+     "response_us": 261833000,
+     "incident_us": 261833000
+    },
+    "full_frame": true,
+    "key": "ST-12|station-01|250000000|v3",
+    "board": {
+     "path": "data/boards/ST-12/04991ba4616d755aa8ea8b755b6837c44cadeb4b532df097d3337f91ac131320.jpg",
+     "sha256": "04991ba4616d755aa8ea8b755b6837c44cadeb4b532df097d3337f91ac131320",
+     "window": 25,
+     "zoom": null
+    },
+    "confirmation": {
+     "finding": {
+      "verdict": "PERSON_DOWN",
+      "region": "V",
+      "reason": "A person is lying face down on the floor in the center of the room at t3."
+     }
+    }
+   },
+   {
+    "window": 26,
+    "rule": "model",
+    "start_us": 260000000,
+    "end_us": 270000000,
+    "cells": [],
+    "source": "model",
+    "clock": {
+     "window_end_us": 270000000,
+     "local_decision_us": 270000000,
+     "sent_us": 270000000,
+     "response_us": 272142000,
+     "incident_us": 272142000
+    },
+    "full_frame": true,
+    "key": "ST-12|station-01|260000000|v3",
+    "board": {
+     "path": "data/boards/ST-12/cca7792e78737ae87bea27f0ad9a59503e4a9c6747e4d6f3b176548055cd21be.jpg",
+     "sha256": "cca7792e78737ae87bea27f0ad9a59503e4a9c6747e4d6f3b176548055cd21be",
+     "window": 26,
+     "zoom": null
+    },
+    "confirmation": {
+     "finding": {
+      "verdict": "PERSON_DOWN",
+      "region": "V",
+      "reason": "A person is lying face down on the room floor at time t1."
+     }
+    }
+   }
+  ],
+  "pre_alert_at_us": null,
+  "verification": null,
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [],
+  "full_frame": true,
+  "source": "model",
+  "follows": null,
+  "clock": {
+   "window_end_us": 260000000,
+   "local_decision_us": 260000000,
+   "sent_us": 260000000,
+   "response_us": 261833000,
+   "incident_us": 261833000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "alert",
+    "at_us": 261833000,
+    "key": "ST-12|station-01|250000000|v3",
+    "at_wall": "2018-03-15T15:19:21.833"
+   },
+   {
+    "kind": "update",
+    "at_us": 272142000,
+    "key": "ST-12|station-01|260000000|v3",
+    "at_wall": "2018-03-15T15:19:32.142"
+   }
+  ],
+  "answers": [
+   {
+    "key": "ST-12|station-01|250000000|v3",
+    "window": 25,
+    "verdict": "PERSON_DOWN",
+    "region": "V",
+    "reason": "A person is lying face down on the floor in the center of the room at t3.",
+    "summary": "A person collapses and lies face down on the floor inside the room.",
+    "sent_us": 260000000,
+    "response_us": 261833000,
+    "board": {
+     "path": "data/boards/ST-12/04991ba4616d755aa8ea8b755b6837c44cadeb4b532df097d3337f91ac131320.jpg",
+     "sha256": "04991ba4616d755aa8ea8b755b6837c44cadeb4b532df097d3337f91ac131320",
+     "window": 25,
+     "zoom": null
+    },
+    "response_wall": "2018-03-15T15:19:21.833"
+   },
+   {
+    "key": "ST-12|station-01|260000000|v3",
+    "window": 26,
+    "verdict": "PERSON_DOWN",
+    "region": "V",
+    "reason": "A person is lying face down on the room floor at time t1.",
+    "summary": "A person is lying on the floor at time t1, but stands up and walks around at t2 and t3.",
+    "sent_us": 270000000,
+    "response_us": 272142000,
+    "board": {
+     "path": "data/boards/ST-12/cca7792e78737ae87bea27f0ad9a59503e4a9c6747e4d6f3b176548055cd21be.jpg",
+     "sha256": "cca7792e78737ae87bea27f0ad9a59503e4a9c6747e4d6f3b176548055cd21be",
+     "window": 26,
+     "zoom": null
+    },
+    "response_wall": "2018-03-15T15:19:32.142"
+   }
+  ],
+  "board": {
+   "path": "data/boards/ST-12/04991ba4616d755aa8ea8b755b6837c44cadeb4b532df097d3337f91ac131320.jpg",
+   "sha256": "04991ba4616d755aa8ea8b755b6837c44cadeb4b532df097d3337f91ac131320",
+   "window": 25,
+   "zoom": null
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 60,
+  "cls_label": "Person down",
+  "frame_size": [
+   640,
+   360
+  ],
+  "anchor_box_px": null,
+  "object": null,
+  "opened_wall": "2018-03-15T15:19:10.000",
+  "pre_alert_at_wall": null,
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": "2018-03-15T15:19:20.000",
+   "local_decision_wall": "2018-03-15T15:19:20.000",
+   "sent_wall": "2018-03-15T15:19:20.000",
+   "response_wall": "2018-03-15T15:19:21.833",
+   "incident_wall": "2018-03-15T15:19:21.833",
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ }
+]
