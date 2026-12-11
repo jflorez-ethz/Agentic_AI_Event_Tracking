@@ -192,7 +192,7 @@ A screen for a control-room guard, running on this machine only. It replays one 
 
 - All of it is in `screen/`: a small Python server (`screen/server/`), a React front end (`screen/web/`), its tests (`screen/tests/`, `screen/web/tests/`).
 - The guard views call no model. The server answers on `127.0.0.1` only and never sends the key or a file path to the browser.
-- The recorded run is never changed. A session works on a copy under `runs/screen/`, and rule changes go to `runs/screen/rules.working.yaml`. `site_rules.real.yaml` is never written.
+- The recorded run is never changed. A session works on a copy under `runs/screen/`, and rule changes go to the run's own working copy, `runs/screen/rules.working.<run id>.yaml` (since 11 Dec 2026; a working copy left from before, `runs/screen/rules.working.yaml`, is carried over to the run of its site and never deleted). `site_rules.real.yaml` is never written.
 - A fresh clone has no `runs/` and no videos. The screen then shows the sample under `screen/sample/` (the text files of both runs, no images), with labelled placeholders for the camera images.
 - Runs and footage sources are set in `screen/settings.yaml`. A source with `used: false` leaves its cameras and their alerts out; `show_images: false` hides its images only.
 
@@ -416,16 +416,20 @@ The agent run was made again after these fixes. No verdict, route or priority ch
 
 ### Run sheet
 
-Checked on 11 Dec 2026 with `--no-model`, at 1× speed.
+Checked on 11 Dec 2026 with `--no-model`, at 1× speed; the steps before the audience again on a fresh clone after the change to one working rules file per run.
 
 **Before the audience**
 
 1. From `cctv-playground/`, start the server: `.venv/bin/python -m screen.server --no-model`. It uses port 8787, or the next free one, as printed.
-2. If this machine has an earlier session, click **Reset session**, then **Reset session** again to confirm.
-3. Open `http://127.0.0.1:8787/?run=20261211-084027&t=15:18:25#/cameras`.
-   - `t=` takes effect only on a new session.
+2. Open `http://127.0.0.1:8787/?run=20261211-084027#/rules`.
+   - If the screen asks "Who is on shift?", type the guard's name and click **Start the shift**.
+   - If the name on shift in the top bar is not the guard's, click it and change it now: the next step clears the line this writes.
+3. Reset the station run's rules, so R-001 is not already on. If the list shows any rule, click **Reset to starter rules**, then **Reset to starter rules** again to confirm. The station's starter file has no rules, so the list is then empty.
+4. Click **Reset session**, then **Reset session** again to confirm. The shift log starts again with the same name on shift; the rules stay as step 3 left them.
+5. Open `http://127.0.0.1:8787/?run=20261211-084027&t=15:18:25#/cameras`. The clock reads 15:18:25, paused.
+   - `t=` takes effect only on a new session, as step 4 makes it.
    - From here on, use only the screen's own links and buttons. Typing an address or reloading pauses the replay.
-4. Type the guard's name and click **Start the shift**. The replay starts at once at 15:18:25.
+6. When the audience is ready, click **Play**.
 
 **The demo**
 
@@ -443,7 +447,7 @@ Checked on 11 Dec 2026 with `--no-model`, at 1× speed.
 **Notes**
 
 - Optional, on the bag card: **Acknowledge**, then **Close with a reason** → **A real incident** → **Guard sent, handled on site** → **Close this alert**, then **Report draft**. The draft is built from the run files, with no model call.
-- The rule made on screen is written to the screen's working copy under `runs/screen/`. `site_rules.station.yaml` stays empty.
+- The rule made on screen is written to the station run's own working copy, `runs/screen/rules.working.20261211-084027.yaml`. `site_rules.station.yaml` stays empty, and the demo site's rules are not touched.
 
 ## Earlier setup, with the stand-in detector (22 Nov 2026)
 
