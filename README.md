@@ -77,6 +77,12 @@ It is a local demo: it replays a recorded run, with no live alerts and no login,
 
 Free key check: `cd cctv-playground && .venv/bin/python scripts/check_provider.py --provider gemini` (or `claude`).
 
+## Station demo for the submission
+
+The eight-camera station replay is bundled with the guard screen. Start the server above, then open `http://127.0.0.1:8787/?run=20261211-084027#/cameras`. On a fresh clone, the replay shows recorded alerts and camera placeholders. No API keys or footage are needed. See the [station demo guide](cctv-playground/README.md#station-demo-site-10-dec-2026) for the run sheet and instructions for running with footage.
+
+Earlier experiment artifacts are available in the [pre-cleanup Git snapshot](https://github.com/jflorez-ethz/Agentic_AI_Event_Tracking/tree/7ef827d5446863f6343fe1bd634ce252bf5a910e/experiments).
+
 ## Versions (git tags)
 
 | Tag | What it is |

@@ -193,7 +193,7 @@ A screen for a control-room guard, running on this machine only. It replays one 
 - All of it is in `screen/`: a small Python server (`screen/server/`), a React front end (`screen/web/`), its tests (`screen/tests/`, `screen/web/tests/`).
 - The guard views call no model. The server answers on `127.0.0.1` only and never sends the key or a file path to the browser.
 - The recorded run is never changed. A session works on a copy under `runs/screen/`, and rule changes go to the run's own working copy, `runs/screen/rules.working.<run id>.yaml` (since 11 Dec 2026; a working copy left from before, `runs/screen/rules.working.yaml`, is carried over to the run of its site and never deleted). `site_rules.real.yaml` is never written.
-- A fresh clone has no `runs/` and no videos. The screen then shows the sample under `screen/sample/` (the text files of both runs, no images), with labelled placeholders for the camera images.
+- A fresh clone has no `runs/` and no videos. The screen then shows the sample under `screen/sample/` (recorded runs with no footage), with labelled placeholders for the camera images.
 - Runs and footage sources are set in `screen/settings.yaml`. A source with `used: false` leaves its cameras and their alerts out; `show_images: false` hides its images only.
 
 ```
@@ -358,18 +358,20 @@ Run from `cctv-playground/`. You need the footage (not in git) and the repositor
 # 1. the clips: copy the MEVA .avi files to mp4 first (command in the header of site.station.yaml), then
 .venv/bin/python scripts/build_site.py site.station.yaml --out site_station
 .venv/bin/python scripts/export_zones.py site_profile.station.yaml zones/station
-# 2. perception: free first step, then the paid step (asks for "send" at the terminal)
-../.venv/bin/python scripts/run_perception.py --run station-01 --site site_station/index.json --zones zones/station --perception .. --frozen-tag v1.1 --ceiling 1.20
-../.venv/bin/python scripts/run_perception.py --run station-01 --site site_station/index.json --zones zones/station --perception .. --frozen-tag v1.1 --ceiling 1.20 --send
-.venv/bin/python scripts/check_perception_run.py perception_runs/station-01 --index site_station/index.json
+# 2. perception: choose a new name so the committed station-01 results stay intact
+RUN="station-repro-$(date +%Y%m%d-%H%M%S)"
+# Free preparation, then the paid step (asks for "send" at the terminal)
+../.venv/bin/python scripts/run_perception.py --run "$RUN" --site site_station/index.json --zones zones/station --perception .. --frozen-tag v1.1 --ceiling 1.20
+../.venv/bin/python scripts/run_perception.py --run "$RUN" --site site_station/index.json --zones zones/station --perception .. --frozen-tag v1.1 --ceiling 1.20 --send
+.venv/bin/python scripts/check_perception_run.py "perception_runs/$RUN" --index site_station/index.json
 # 3. the agent: free key check, then the paid run
 .venv/bin/python scripts/check_provider.py --provider claude
-.venv/bin/python evaluate.py --index site_station/index.json --detector perception --perception-run perception_runs/station-01 --triage agent --site-profile site_profile.station.yaml --site-rules site_rules.station.yaml --provider claude --budget-usd 0.60
+.venv/bin/python evaluate.py --index site_station/index.json --detector perception --perception-run "perception_runs/$RUN" --triage agent --site-profile site_profile.station.yaml --site-rules site_rules.station.yaml --provider claude --budget-usd 0.60
 ```
 
 - **The mp4 copies.** Read with `-ss 0`, as `build_site.py` reads them, the MEVA `.avi` files lose their first 2.1 s. The chain counts frames from zero, so every alert would land 2.1 s early. Decoded once to mp4 from the start, every built clip starts at 0 s and lasts 300 s.
 - **No burned-in clock.** This machine's ffmpeg has no `drawtext`, so the clips carry no camera name or clock. The screen shows its own.
-- **On the screen.** The run `20261211-084027` is in `screen/settings.yaml`; it is not the default. Its run folder, `site_station/` and the clips stay on the machine that built them, because `runs/` and videos are never committed. The run has no sample, so it does not open on another machine.
+- **On the screen.** Select “Station (demo site)” to open the bundled replay. It shows the recorded alerts with placeholders for the camera footage. To load a reproduced run with video, set the station entry's `folder:` in `screen/settings.yaml` to the new `runs/triage/<timestamp>` folder printed by `evaluate.py`. Keep `index: site_station/index.json` and restart the guard screen.
 
 ### Results as measured (11 Dec 2026)
 
@@ -410,7 +412,7 @@ The agent run was made again after these fixes. No verdict, route or priority ch
 - **ST-11: the second look describes a set-down the frames do not show.** On A-007 the second look says a person carries the orange bag and walks on, leaving it alone. The first run said it was set down at about 15:17:56; the second says 4.7 s into its clip, about 15:17:50. On the frames the bag is already on the floor at 15:17:30, the first second the clip plays, and at 15:17:48.
 - **ST-12 shows a still frame until 15:18:39.** It shows a person at the door, because no frame of the sequence shows an empty room. Beat 1 starts at 15:18:25, so the still frame is on screen for the first 14 s; this was accepted.
 - **A rule changes only the alerts that arrive after it is switched on.** A-001 (ST-07) is in the inbox from 15:15:16, so it stays High. Its follow-up at 15:19:42 joins it; the log says "explained by rule R-001", but the card does not change.
-- **Tests on 11 Dec 2026:** `pytest tests -q` 775 passed, 1 failed; `pytest screen/tests -q` 380 passed; `npm test` 237 passed.
+- **Tests on 11 Dec 2026:** `pytest tests -q` 775 passed, 1 failed; `pytest screen/tests -q` 384 passed; `npm test` 237 passed.
   - The failure, `tests/test_providers.py::test_real_gemini_sdk_check_without_network`, was there before this branch's changes. It fails the same way with them set aside, with the installed `google-genai` 3.7.0, on "a test tried to open a network connection".
   - This branch changes no Python code that test uses.
 

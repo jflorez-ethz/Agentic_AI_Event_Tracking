@@ -1,5 +1,7 @@
 # Journal du projet — filtre de coût, règles et chemin Gemini
 
+**11 December 2026: submission cleanup.** Archived the earlier temporal-hypothesis, previews, first-visibility audit, person-continuity and tracking-contribution experiment folders from the current branch. Their files remain in the [station merge snapshot](https://github.com/jflorez-ethz/Agentic_AI_Event_Tracking/tree/7ef827d5446863f6343fe1bd634ce252bf5a910e/experiments). The station replay, production test fixtures and final evaluation evidence remain in the submission tree.
+
 Mis à jour le 3 décembre 2026, 22 h : **analyse des échecs de l'évaluation générale** (`GENERAL_EVAL_RESULTS.md`) ; travail intégré à la branche d'équipe `perception-prototype`. Évaluation : personne au sol RÉUSSITE (58/60), bagarre ÉCHEC (43/60), coût calme RÉUSSITE (0,63 $/h en 2027), fausses alertes indéterminées ; 1,91 $ dépensés.
 
 **Updated 11 December 2026: station demo site for the live demo of 16 December, branch `station-demo` from `v1.1`: all 10 steps of the brief done (clips, zones, records, perception run `station-01` 0.2407 USD, agent run on Claude 0.0803 USD after two record fixes, rules tester, guard screen entry, beat check, run sheet and README section "Station demo site"); not pushed (section 5, "Station demo site").**
