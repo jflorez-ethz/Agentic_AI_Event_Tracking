@@ -29,7 +29,13 @@ Leave the server running. Open [Station (demo site)](http://127.0.0.1:8787/?run=
 2. Select **Open the newest** to open **A-008**. You can also find it in **Inbox**. Select **Acknowledge** on the alert.
 3. Open **Shift log**. It should show that you acknowledged **A-008**, with your name and the replay time.
 
-The sample contains the alert records and their timeline. The camera tiles and clip area use placeholders because the source footage and evidence clips are supplied separately. To play the original footage, use the camera sources, built station index, and agent run described in the [station demo guide](cctv-playground/README.md#station-demo-site-10-dec-2026). The recorded replay runs with `--no-model`; producing a new run requires footage and model credentials.
+The bundled station sample contains alert records and their timeline. The camera tiles and clip area show placeholders for footage. The replay runs with `--no-model`; producing a new run requires footage and model credentials.
+
+### Footage and datasets
+
+The station demo uses footage from MEVA, CAUCAFall, and ABODA. The [dataset credits and source links](cctv-playground/README.md#the-real-videos-and-the-keys) identify where the footage comes from. Access and reuse are subject to each dataset's terms and attribution requirements.
+
+[Contact us through GitHub Issues](https://github.com/jflorez-ethz/Agentic_AI_Event_Tracking/issues) for help locating the datasets or reproducing the demo. If you already have the footage, the [station demo guide](cctv-playground/README.md#station-demo-site-10-dec-2026) explains how to build the station index and load a run with video.
 
 ## Architecture
 
