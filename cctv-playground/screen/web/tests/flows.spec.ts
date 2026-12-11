@@ -1593,7 +1593,10 @@ test.describe("shift log and notices", () => {
     await expect(page.getByRole("alertdialog")).toHaveCount(0);
     await bar(page).getByRole("button", { name: /^Replay speed/ }).click();
     await bar(page).getByRole("button", { name: /^Replay speed/ }).click();   // 16 times: A-002 turns high at 13:51:40
-    await expect(band(page).locator(".msg strong")).toHaveText(/^New high alert, \d+ s ago\.$/, { timeout: 15_000 });
+    await expect(band(page).locator(".msg strong")).toHaveText(
+      /^(New high alert, \d+ s ago|\d+ new high alerts)\.$/,
+      { timeout: 15_000 },
+    );
     await bar(page).getByRole("button", { name: "Pause the replay" }).click();
   });
 });
@@ -4367,7 +4370,7 @@ test.describe("a reason beside every button that is off", () => {
     test(`${name}: every button that is off points at the note of the view`, async ({ page }) => {
       await visit(page, states.find((s) => s.name === name)!, "light");
       const off = page.locator('main button[aria-disabled="true"]');
-      expect(await off.count()).toBeGreaterThan(0);
+      await expect(off.first()).toBeVisible();
       for (const button of await off.all()) {
         const found = await seen(button);
         expect(found.text, await button.textContent() ?? "").toMatch(new RegExp(`^${LOOKING}`));

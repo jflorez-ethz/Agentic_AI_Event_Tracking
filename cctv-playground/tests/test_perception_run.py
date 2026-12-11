@@ -102,6 +102,21 @@ def test_stub_perception_run_end_to_end(perception_site, tmp_path):
     assert {u["card"] for u in result["unmatched"]} == {c["card"] for c in cards if c["camera"] != "CAM-A"}
 
 
+def test_run_without_incidents_writes_empty_alert_log(perception_site, tmp_path):
+    index, _ = perception_site
+    perception = tmp_path / "quiet"
+    for camera in load_site(index).cameras:
+        folder = perception / camera.id
+        folder.mkdir(parents=True)
+        (folder / "incidents.json").write_text("[]")
+    triage = AgentTriage(run_dir=tmp_path / "agent", checker_factory=lambda kind, tag: FakeChecker())
+
+    result = evaluate.run_perception(str(index), perception, triage_fn=triage, keep_run=True)
+
+    assert result["cards"] == []
+    assert (triage.run_dir / "alerts.jsonl").read_text() == ""
+
+
 def test_no_label_reaches_the_alert_path(perception_site, tmp_path):
     index, run = perception_site
     triage = AgentTriage(run_dir=tmp_path / "agent", checker_factory=lambda kind, tag: FakeChecker())

@@ -228,6 +228,8 @@ def run_perception(index: str, perception_run: str | Path, triage_fn=None, keep_
     if keep_dir:
         run_log.write(keep_dir / "run_log.jsonl", rows)
         write_run_json(keep_dir, triage_fn, summary)
+        # A completed run without alerts still needs an alert log for the guard screen to load it.
+        (keep_dir / "alerts.jsonl").touch(exist_ok=True)
     out = {"summary": summary, "events": result["events"], "cards": rows, "unmatched": result["unmatched"]}
     if site_rules is not None:
         out["rule_errors"] = rule_errors
@@ -438,6 +440,7 @@ def main() -> None:
     ap.add_argument("--index", default=str(ROOT / "site" / "index.json"))
     ap.add_argument("--delay", type=float, default=10.0)
     ap.add_argument("--json", help="also write the results to this file")
+    ap.add_argument("--run-dir", type=Path, help="new output folder for one perception agent run")
     ap.add_argument("--triage", choices=["stub", "agent"], default="stub",
                     help="stub: the kit's fixed rules (free); agent: the step 5 agent (paid)")
     ap.add_argument("--model", default=None,
@@ -455,6 +458,11 @@ def main() -> None:
     args = ap.parse_args()
     if args.repeats < 1:
         raise SystemExit("--repeats must be 1 or more.")
+    if args.run_dir is not None:
+        if (args.detector, args.triage, args.repeats) != ("perception", "agent", 1):
+            ap.error("--run-dir requires one perception agent run")
+        args.run_dir = args.run_dir.resolve()
+        args.run_dir.mkdir(parents=True, exist_ok=False)
     rules = {}  # passed on only with --site-rules: without it no rule code is loaded
     if args.site_rules:
         if args.detector != "perception":
@@ -481,7 +489,7 @@ def main() -> None:
         if not args.perception_run:
             raise SystemExit("--detector perception needs --perception-run <folder>")
     if args.detector == "perception" and args.repeats == 1:
-        agent = agent_for(None) if args.triage == "agent" else None
+        agent = agent_for(args.run_dir) if args.triage == "agent" else None
         result = run_perception(args.index, args.perception_run, triage_fn=agent, keep_run=args.triage == "agent",
                                 **rules)
         print_table(result, agent.run_dir if agent else None)

@@ -109,30 +109,70 @@ Choose the path that matches what you want to check.
 | Goal | What you need | Where to start |
 | --- | --- | --- |
 | **Try the interface** | Bundled alert sample, Python and Node. | [Station quickstart](#run-the-station-replay) |
-| **Play the demo with original video** | Station camera files, the built camera index, and an existing agent run with clips. Start the screen with `--no-model` to replay those results locally. | [Station footage setup and run sheet](cctv-playground/README.md#station-demo-site-10-dec-2026) |
+| **Play the demo with original video** | The eight Station recordings and the bundled alerts. Build the local camera files and start the screen with `--no-model`. | [Play the Station replay with local footage](cctv-playground/README.md#play-the-station-replay-with-local-footage) |
+| **Test the full pipeline on your own footage** | One local video or a site index, Gemini credentials, and Chromium. | [End-to-end check](#run-the-end-to-end-check) |
 | **Generate new alerts** | Footage, FFmpeg, the repository's perception environment, and provider credentials. The station guide shows local preparation, the paid perception step, and the agent run in that order. | [Station reproduction steps](cctv-playground/README.md#reproduce-1) |
 | **Review in a terminal** | An existing agent run. Run `.venv/bin/python review.py --run latest` from `cctv-playground/`. | [Terminal review command](cctv-playground/review.py) |
+
+### Run the end-to-end check
+
+Start with the [guard screen quickstart](#run-the-station-replay). Install FFmpeg and ffprobe, run `uv sync --all-extras` at the repository root, and run `npx playwright install chromium` inside `cctv-playground/screen/web/`. Set `GEMINI_API_KEY` or `GOOGLE_API_KEY` privately in your shell or in `cctv-playground/.env`.
+
+**One video.** From the repository root, pass any supported local recording. The command reads its size, duration and frame rate and creates a single-camera site with a clock starting at 00:00:00. Perception can flag events such as falls or fights. Closed-zone checks require zone configuration.
+
+```bash
+cctv-playground/.venv/bin/python cctv-playground/scripts/run_e2e.py \
+  --video "/path/to/recording.mp4"
+```
+
+**Multiple cameras.** Build an index using [the site setup instructions](cctv-playground/README.md#reproduce-1). Each camera must start at the site's replay start. The index points to the local videos and any roster, access log or procedures. Pass `--zones`, `--site-profile` and `--site-rules` if the site uses them. For example, after building the station index and setting an Anthropic key for triage:
+
+```bash
+cctv-playground/.venv/bin/python cctv-playground/scripts/run_e2e.py \
+  --site cctv-playground/site_station/index.json \
+  --zones cctv-playground/zones/station \
+  --site-profile cctv-playground/site_profile.station.yaml \
+  --site-rules cctv-playground/site_rules.station.yaml \
+  --provider claude --perception-budget 1.20 --agent-budget 0.60
+```
+
+**What happens.** The command prepares footage locally and shows the perception cost estimate. Type `send` in the terminal to authorize the model calls and the following triage step. The default perception ceiling is USD 0.10 and the default agent budget is USD 0.30. Perception uses Gemini and triage defaults to Gemini. Increase the budgets if the estimated costs for your footage warrant it.
+
+The command verifies that the guard screen loads the new run and all its cameras. When an alert reaches the guard, Chromium plays its evidence clip, acknowledges the alert and checks the shift log. If the run produces no cards, Chromium checks that the inbox is empty. This checks the pipeline. A labelled evaluation is needed to measure detection accuracy.
+
+The test stops its temporary server when it finishes. To inspect the same run yourself, copy the server command printed after **Passed. Output folder**, leave it running, and open the printed link. If the server prints a different port, use that port in the link. This opens a separate guard session and reuses the recorded results without making new model calls.
+
+The output and test evidence stay in the ignored `cctv-playground/runs/` folder. The original video stays at the path you supplied. The Cameras view can show placeholders for sources outside the playground or formats the browser cannot play, while generated MP4 evidence clips can still play in the alert panel.
 
 <details>
 <summary>Model credentials and the G509 rehearsal</summary>
 
 Perception uses `GEMINI_API_KEY` or `GOOGLE_API_KEY`. The agent layer supports Claude with `ANTHROPIC_API_KEY` and Gemini with a Google key. Set keys privately in your shell or `cctv-playground/.env`. The station run used Claude for triage and Gemini for perception. The [provider guide](cctv-playground/README.md#choosing-the-model-claude-or-gemini-5-dec-2026) explains the supported configurations.
 
-The [G509 rehearsal](rehearsal/g509/) is a separate, single-camera example. `rehearsal/g509/replay_agent.sh` uses a previously prepared perception run and makes new agent calls. `rehearsal/g509/rehearse.sh` rebuilds the perception run from the source footage, then runs the agent. See the [rehearsal setup and commands](https://github.com/jflorez-ethz/Agentic_AI_Event_Tracking/blob/7ef827d5446863f6343fe1bd634ce252bf5a910e/README.md#run-the-rehearsal).
+To reproduce the five-minute G509 rehearsal, point the runner at your local copy of the original recording:
+
+```bash
+cctv-playground/.venv/bin/python cctv-playground/scripts/run_e2e.py \
+  --g509-video "/path/to/2018-03-11.16-10-00.16-15-00.bus.G509.r13.avi"
+```
+
+This loads the matching demo zone and site records. The check expects a high-priority closed-zone alert and a roster lookup. For the individual pipeline steps, see the [rehearsal setup and commands](https://github.com/jflorez-ethz/Agentic_AI_Event_Tracking/blob/7ef827d5446863f6343fe1bd634ce252bf5a910e/README.md#run-the-rehearsal).
 
 </details>
 
 ## Test the offline paths
 
-Use the same dependencies as the quickstart. Run these commands from the repository root:
+Use the dependencies from the end-to-end setup, including FFmpeg and the perception environment. Run these commands from the repository root:
 
 | Check | Command | Expected result |
 | --- | --- | --- |
+| Perception | `.venv/bin/python -m pytest -q tests` | Tests pass for video ingestion, filtering, alert files and model adapters. |
+| Agent layer | `(cd cctv-playground && .venv/bin/python -m pytest -q tests)` | Tests pass for incident linking, routing, the triage agent and site rules. |
 | Guard screen server and replay state | `(cd cctv-playground && .venv/bin/python -m pytest -q screen/tests)` | Tests pass, including switching between runs and changing rules independently. |
 | Browser UI logic | `(cd cctv-playground/screen/web && npm test)` | Tests pass for replay controls, alert states, and the UI. |
-| Alert contract and vision adapter | After `uv sync --extra dev`, run `uv run --extra dev python -m pytest -q tests/test_alert_contract.py tests/test_triage_gemini.py` | Tests pass with test doubles. No model calls or source footage are needed. |
+| Chromium | `(cd cctv-playground/screen/web && npm run test:browser -- --timeout 180000)` | Browser tests cover guard actions, replay, accessibility and layout. |
 
-For an end-to-end browser check, pair the smoke test above with the [Playwright test guide](cctv-playground/README.md#paid-features-tests-and-limits). The local perception filter also has a [reference check](experiments/cv_filter/i1_check.py) that requires the cached MEVA frames. The [station demo guide](cctv-playground/README.md#station-demo-site-10-dec-2026) lists the full recording and reproduction steps, including which steps call paid models.
+For the Chromium suite, first run `PLAYWRIGHT_BROWSERS_PATH=0 npx playwright install chromium` inside `cctv-playground/screen/web/`. The [Playwright test guide](cctv-playground/README.md#paid-features-tests-and-limits) describes the browser fixtures. The local perception filter also has a [reference check](experiments/cv_filter/i1_check.py) that requires the cached MEVA frames. The [station demo guide](cctv-playground/README.md#station-demo-site-10-dec-2026) lists the full recording and reproduction steps, including which steps call paid models.
 
 ## What we measured
 

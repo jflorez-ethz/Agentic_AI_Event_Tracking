@@ -350,6 +350,38 @@ A third run on the guard screen, "Station (demo site)", for the live demo of 16 
 
 The zone cells were drawn on frames and approved before any paid run. The labels were read off frame sheets: 7 events, 6 real and 1 look-alike (the staff break on ST-04).
 
+### Play the Station replay with local footage
+
+Use the source recordings listed in the [station site configuration](site.station.yaml) and the [dataset credits](#the-real-videos-and-the-keys). Keep the source recordings and generated clips local. The bundled alert records can be paired with the same eight videos without an API key.
+
+1. From `cctv-playground/`, convert the six MEVA AVI files to MP4 as shown in the header of [site.station.yaml](site.station.yaml). Place the converted ABODA video 11 at `never_seen/videos/NS-131.mp4`.
+2. Place the six Subject 1 CAUCAFall clips in `clips/caucafall/` using the names in [the sequence builder](scripts/make_real_site.py). Rebuild the sequence and the camera index:
+
+   ```bash
+   .venv/bin/python - <<'PY'
+   from pathlib import Path
+   from scripts.make_real_site import CAUCAFALL, CAUCAFALL_SEQ, GAP_S, LEAD_S, make_sequence
+
+   make_sequence([Path(path) for path in CAUCAFALL], CAUCAFALL_SEQ, GAP_S, LEAD_S)
+   PY
+   .venv/bin/python scripts/build_site.py site.station.yaml --out site_station
+   ```
+
+3. Copy the screen settings into a local file:
+
+   ```bash
+   mkdir -p runs
+   cp screen/settings.yaml runs/station-replay.yaml
+   ```
+
+4. In `runs/station-replay.yaml`, find the run with ID `20261211-084027`. Set `folder: screen/sample/20261211-084027/run` and keep `index: site_station/index.json`. Launch the screen in a separate session:
+
+   ```bash
+   .venv/bin/python -m screen.server --settings runs/station-replay.yaml --data-dir runs/station-replay --no-model
+   ```
+
+5. Open the [Station camera view](http://127.0.0.1:8787/?run=20261211-084027&t=15:19:26#/cameras) using the port printed by the server. At that replay time, all eight camera tiles should show video. Open alert **A-008** in **Inbox** to review the Staff room footage.
+
 ### Reproduce
 
 Run from `cctv-playground/`. You need the footage (not in git) and the repository root's `.venv` (`uv sync --all-extras` at the root).
