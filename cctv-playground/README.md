@@ -1,10 +1,10 @@
-# CCTV Playground
+# CCTV Playground technical guide
 
-Test bench for the agent layer of *Security, Augmented*: an agent checks each CCTV alert before it reaches a guard, and a person approves every action. Recorded clips are replayed as a live site, and the agent sees footage only up to the replay clock's "now".
+**Start with the [project README](../README.md)** to install the project, try the Station replay, or run the full pipeline on your footage.
 
-Member 4 (agent layer). Earlier name: fake-cctv. How the replay kit works: [docs/kit.md](docs/kit.md).
+This guide covers the replay kit, the triage agent, site rules, camera footage setup, and the detailed evaluation results. The replay clock limits the agent to footage available at the time of each alert.
 
-**Start here:** the guard screen is the part to open first. It runs on a fresh clone and needs no key and no videos. See [The guard screen](#the-guard-screen-5-dec-2026) and its walk-through, [Try it in five minutes](#try-it-in-five-minutes).
+[Station footage and run sheet](#station-demo-site-10-dec-2026) · [Site rules](#site-rules-4-dec-2026) · [Model configuration](#choosing-the-model-claude-or-gemini-5-dec-2026) · [Guard screen internals](#the-guard-screen-5-dec-2026) · [Replay kit reference](docs/kit.md)
 
 ![The guard screen: the inbox with one alert open](docs/screenshots/guard-screen-inbox.png)
 
@@ -196,20 +196,7 @@ A screen for a control-room guard, running on this machine only. It replays one 
 - A fresh clone has no `runs/` and no videos. The screen then shows the sample under `screen/sample/` (recorded runs with no footage), with labelled placeholders for the camera images.
 - Runs and footage sources are set in `screen/settings.yaml`. A source with `used: false` leaves its cameras and their alerts out; `show_images: false` hides its images only.
 
-```
-# first start on a fresh clone, from cctv-playground/: needs Python 3.13 or later (the team uses 3.14) and Node 20 or later
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt -r requirements-agent.txt -r requirements-screen.txt
-cd screen/web && npm install && npm run build && cd ../..
-python -m screen.server                            # prints: Guard screen: http://127.0.0.1:8787 (or the next free port)
-python -m screen.server --no-model                 # the same, with both paid buttons switched off
-
-# a normal start
-python -m screen.server
-
-# after a change to the front end
-cd screen/web && npm run build && cd ../..
-```
+Use the [project quickstart](../README.md#run-the-station-replay) for installation, rebuilding the frontend and starting the server.
 
 The never-seen run's videos are `.avi` files outside this folder, so the screen cannot play them as they are. One command converts them to mp4 inside `never_seen/videos/` (git-ignored) and writes an index there that the screen uses instead. It needs ffmpeg (`brew install ffmpeg`), asks before it overwrites anything, and prints what it wrote. The four MEVA videos are scaled down to 960 px wide.
 
@@ -218,11 +205,11 @@ The never-seen run's videos are `.avi` files outside this folder, so the screen 
 .venv/bin/python screen/tools/convert_videos.py
 ```
 
-Useful addresses: `http://127.0.0.1:8787/?t=13:59:55&open=A-009` opens the inbox at that replay time with a card open; `&theme=dark` and `&bar=open` choose the dark theme and the camera lanes; `?run=20261204-141838` opens the never-seen run.
+In the development replay, `http://127.0.0.1:8787/?run=20261204-121359-r1&t=13:59:55&open=A-009` opens the inbox with a card selected. Add `&theme=dark` for dark mode or `&bar=open` for the camera lanes. Use `?run=20261204-141838` for the never-seen replay.
 
 ### The real videos and the keys
 
-The repository holds no videos, no recorded runs and no keys. A fresh clone shows the sample with placeholders, which is enough for the walk-through below. For more:
+The repository includes recorded alert data for the bundled replays. Source videos, generated evidence clips and API keys stay local. For more:
 
 - **Real camera pictures** need the site videos (`site_real/cams/`), the recorded runs (`runs/triage/`) and, for the never-seen run, its videos and the convert command above. They are shared privately inside the team, because of the datasets' terms.
 - **The two paid buttons** need `ANTHROPIC_API_KEY` in `.env` (copy `.env.example`). A new perception run needs `GOOGLE_API_KEY` as well.
@@ -230,16 +217,18 @@ The repository holds no videos, no recorded runs and no keys. A fresh clone show
 - Anyone else can get the footage from its source: MEVA (mevadata.org, CC BY 4.0), CAUCAFall (Mendeley Data, doi:10.17632/7w7fccy7ky, CC BY 4.0) and ABODA (github.com/kevinlin311tw/ABODA, no licence file, research use).
 - Never commit `.env`, a video or a camera frame, and never paste a key into a chat.
 
-### Try it in five minutes
+<a name="try-it-in-five-minutes"></a>
 
-This works on a fresh clone. Without the videos and the recorded runs on the machine, the screen plays the sample and shows labelled placeholders where the camera images go, as in the pictures below. Every number below was checked on that sample on 6 December.
+### Development-site walkthrough
 
-**1. Start.** Run `python -m screen.server` and open `http://127.0.0.1:8787`.
+This walkthrough uses the earlier seven-camera run `20261204-121359-r1`. For the eight-camera submission demo, follow the [Station quickstart](../README.md#run-the-station-replay).
+
+**1. Start.** Start the server using the [project quickstart](../README.md#run-the-station-replay), then open [Demo site (real clips)](http://127.0.0.1:8787/?run=20261204-121359-r1).
 
 - The screen asks "Who is on shift?". Type any name and press "Start the shift".
 - You see an empty inbox, the clock at 13:50:00 and the label "Replay, not live".
 
-**2. Watch alerts arrive.** Open `http://127.0.0.1:8787/?t=13:59:40` and press Play.
+**2. Watch alerts arrive.** Open `http://127.0.0.1:8787/?run=20261204-121359-r1&t=13:59:40` and press Play.
 
 - At 13:59:42 the card A-009 appears: "Unattended object", medium, CAM-05 Waiting area.
 - At 13:59:53 the card A-010 appears: "Person on the floor", high, CAM-04 Staff room. A red band announces it on every view, with a short tone.
@@ -270,7 +259,7 @@ This works on a fresh clone. Without the videos and the recorded runs on the mac
 - Step 3 tests the draft on the recorded alerts and warns: "It explains 2 alerts that the recorded run sent to the guard: A-003, A-007." Alerts sent to the guard go from 8 to 6, and explained alerts from 3 to 5.
 - Step 4 asks for a tick, because the test warned. Press "Switch on R-004", then "Reset session and replay", and confirm.
 - The replay starts again and waits, paused, at 13:51:32 in the inbox, with A-003 marked "Explained by records, by rule R-004".
-- Open `http://127.0.0.1:8787/?t=13:59:55`. The queue now reads "3 high, 1 medium, 3 explained by records". No alert has disappeared: there are 7 cards, as before.
+- Open `http://127.0.0.1:8787/?run=20261204-121359-r1&t=13:59:55`. The seven cards are grouped as "3 high, 1 medium, 3 explained by records".
 - The oldest row of the shift log lists the active rules, R-004 among them.
 - To undo it: "Reset to starter rules" in Site rules, then "Reset session" in the replay bar.
 
@@ -285,7 +274,7 @@ This works on a fresh clone. Without the videos and the recorded runs on the mac
 - A band says "Looking back at" that time, and the screen shows what it showed then.
 - Acknowledge, Close and rule changes are off, and nothing is logged. "Return to the front" brings you back.
 
-**7. Watch the cameras.** Press "Cameras" in the header, or open `http://127.0.0.1:8787/?t=13:59:55#/cameras`.
+**7. Watch the cameras.** Press "Cameras" in the header, or open `http://127.0.0.1:8787/?run=20261204-121359-r1&t=13:59:55#/cameras`.
 
 - One tile per camera, each with its id, area, the replay time and the credit of its footage. All seven fit the window without scrolling.
 - A camera with an open alert shows its mark and word, for example CAM-05: "Medium, Unattended object, A-009". Click the tile, or Tab to it and press Enter, and the card opens in the Inbox.
@@ -298,7 +287,7 @@ This works on a fresh clone. Without the videos and the recorded runs on the mac
 
 **Other things to open**
 
-- `http://127.0.0.1:8787/?t=13:59:55&open=A-008&theme=dark&bar=open`: the dark theme, with one lane per camera in the replay bar.
+- `http://127.0.0.1:8787/?run=20261204-121359-r1&t=13:59:55&open=A-008&theme=dark&bar=open` opens the dark theme with one lane per camera in the replay bar.
 - `http://127.0.0.1:8787/?run=20261204-141838&t=12:03:30`: the never-seen run. It has 17 strips (1 high, 15 medium, 1 not confirmed by the agent), and Site rules is off, because that run has no site records.
 
 ![The dark theme with the camera lanes open](docs/screenshots/guard-screen-dark.png)
@@ -314,16 +303,7 @@ Two things on the screen call a model, each only after a person presses its butt
 
 A paid call is logged by the existing cost log, `runs/usage.jsonl`, like every other model call of this repository. It is the one file the screen's server writes outside `runs/screen/`.
 
-```
-# tests
-pytest tests -q                                    # the 726 existing tests
-pytest screen/tests -q                             # 380 tests of the screen's server: no model, no video, the sample only
-cd screen/web
-npm test                                           # Vitest, 237 tests: the state function and the other pure parts
-PLAYWRIGHT_BROWSERS_PATH=0 npx playwright install chromium    # once
-npm run test:browser                               # Playwright: flows, accessibility, contrast, no overlap and no empty scroll at 6 window sizes, nothing from the web
-npm run test:overlap:full                          # the full no-overlap run: 18 widths at 2 heights and 4 laptop sizes, 2 themes, every screen and state
-```
+Use the [offline test commands in the project README](../README.md#test-the-offline-paths) for the standard suites. The extended browser layout check, `npm run test:overlap:full` from `screen/web/`, covers 18 widths at two heights, four laptop sizes, and both themes.
 
 Limits:
 
@@ -584,17 +564,17 @@ First run on the real model, in run 4: 3 decisions, 2 simulated actions and 2 re
 
 ## Run it
 
-Python 3.14 or later and ffmpeg. The clips aren't in the repo (too large); their file names are in `labels.csv`. Without them, use the placeholder site in [docs/kit.md](docs/kit.md).
+These commands reproduce the development-site agent run. First follow the [project setup](../README.md#run-the-station-replay) and install FFmpeg. The required development footage is listed in `labels.csv`. To use the stand-in detector with generated footage, see the [replay kit reference](docs/kit.md).
 
 ```
-pip install -r requirements.txt -r requirements-agent.txt
-pytest tests -q                                    # 726 tests, no API key needed
-python scripts/make_real_site.py                   # needs the clips under clips/
-python scripts/build_site.py site.real.yaml --out site_real
-python evaluate.py --triage agent --index site_real/index.json   # paid, about $0.20; ANTHROPIC_API_KEY in .env
-python review.py --run latest
-python report.py --run latest --alert CAM-05-1     # paid, $0.01 or less
+.venv/bin/python scripts/make_real_site.py
+.venv/bin/python scripts/build_site.py site.real.yaml --out site_real
+.venv/bin/python evaluate.py --triage agent --index site_real/index.json
+.venv/bin/python review.py --run latest
+.venv/bin/python report.py --run latest --alert CAM-05-1
 ```
+
+Evaluation and report drafting use model calls. See [Model configuration](#choosing-the-model-claude-or-gemini-5-dec-2026) for credentials and budgets.
 
 ## Repo map
 

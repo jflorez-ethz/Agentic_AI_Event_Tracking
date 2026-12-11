@@ -4,7 +4,7 @@ Security, Augmented is a CCTV review prototype for control-room teams. It finds 
 
 The [bundled station replay](cctv-playground/screen/sample/20261211-084027/) recreates five minutes across eight cameras using recorded alerts. You can try it without model credentials or source footage.
 
-**[Quickstart](#run-the-station-replay)** · [Architecture](#architecture) · [Run with video](#run-with-footage-or-reproduce-a-run) · [Tests](#test-the-offline-paths) · [Results](#what-we-measured)
+**[Try the Station replay](#run-the-station-replay)** · [Run on your footage](#run-the-end-to-end-check) · [Architecture](#architecture) · [Tests](#test-the-offline-paths) · [Results](#what-we-measured) · [Technical guide](cctv-playground/README.md)
 
 ## Run the station replay
 
@@ -172,7 +172,7 @@ Use the dependencies from the end-to-end setup, including FFmpeg and the percept
 | Browser UI logic | `(cd cctv-playground/screen/web && npm test)` | Tests pass for replay controls, alert states, and the UI. |
 | Chromium | `(cd cctv-playground/screen/web && npm run test:browser -- --timeout 180000)` | Browser tests cover guard actions, replay, accessibility and layout. |
 
-For the Chromium suite, first run `PLAYWRIGHT_BROWSERS_PATH=0 npx playwright install chromium` inside `cctv-playground/screen/web/`. The [Playwright test guide](cctv-playground/README.md#paid-features-tests-and-limits) describes the browser fixtures. The local perception filter also has a [reference check](experiments/cv_filter/i1_check.py) that requires the cached MEVA frames. The [station demo guide](cctv-playground/README.md#station-demo-site-10-dec-2026) lists the full recording and reproduction steps, including which steps call paid models.
+For the Chromium suite, first run `PLAYWRIGHT_BROWSERS_PATH=0 npx playwright install chromium` inside `cctv-playground/screen/web/`. The [technical guide](cctv-playground/README.md#paid-features-tests-and-limits) also lists the extended browser layout check. The local perception filter has a [reference check](experiments/cv_filter/i1_check.py) that requires the cached MEVA frames. The [station demo guide](cctv-playground/README.md#station-demo-site-10-dec-2026) lists the full recording and reproduction steps, including which steps call paid models.
 
 ## What we measured
 
@@ -193,6 +193,7 @@ The experiments used recorded datasets and configured demo zones. The guard scre
 
 | Looking for | Open |
 | --- | --- |
+| Local footage setup, site rules and agent evaluation | [CCTV Playground technical guide](cctv-playground/README.md) |
 | Perception implementation | [`src/security_augmented/`](src/security_augmented/) |
 | Agent implementation and model tools | [Routing and replay](cctv-playground/cctv_playground/) · [Agent code](cctv-playground/agentlab/) |
 | Guard screen | [Python server](cctv-playground/screen/server/) · [React frontend](cctv-playground/screen/web/) |
