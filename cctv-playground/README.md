@@ -333,6 +333,13 @@ Limits:
 - Site rules are off for a run without site records (the never-seen run).
 - The run read from the sample never shows footage, even when the files are on the machine.
 
+## Station demo site (10 Dec 2026)
+
+A third run on the guard screen, "Station (demo site)": 8 cameras of a bus station, 15:15 to 15:20 on Thursday 15 March 2018, for the live demo of 16 December. Branch `station-demo`. How to reproduce it and the results as measured follow in this section once the beat check is done.
+
+- **On the screen:** the run `20261211-084027` in `screen/settings.yaml` (not the default). Its run folder, `site_station/` and the clips stay on the machine that built them (`runs/` and the videos are never committed) and the run has no sample, so on another machine it does not open.
+- **Tests on 11 Dec 2026:** `pytest tests -q` 775 passed, 1 failed; `pytest screen/tests -q` 380 passed; `npm test` 237 passed. The failure, `tests/test_providers.py::test_real_gemini_sdk_check_without_network`, was there before this branch's changes: it fails the same way with them set aside, with the installed `google-genai` 3.7.0, on "a test tried to open a network connection". This branch changes no Python code it uses.
+
 ## Earlier setup, with the stand-in detector (22 Nov 2026)
 
 ```

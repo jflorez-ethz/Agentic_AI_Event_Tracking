@@ -12,12 +12,13 @@ from screen.server.config import DEFAULT_SETTINGS, ROOT, load_settings
 
 TEST_SETTINGS = ROOT / "screen/tests/fixtures/settings.test.yaml"
 RUN_IDS = ["20261204-121359-r1", "20261204-141838"]
+STATION_RUN = "20261211-084027"  # the station demo site, added 11 Dec 2026; not in the sample-only fixture
 
 
 def test_default_settings_load_with_two_runs_and_the_first_is_the_default():
     settings = load_settings(DEFAULT_SETTINGS)
-    assert [r.id for r in settings.runs] == RUN_IDS
-    assert [r.default for r in settings.runs] == [True, False]
+    assert [r.id for r in settings.runs] == RUN_IDS + [STATION_RUN]
+    assert [r.default for r in settings.runs] == [True, False, False]
     assert settings.run().id == RUN_IDS[0]
     assert settings.port == 8787
     assert settings.root == ROOT
