@@ -31,6 +31,17 @@ Leave the server running. Open [Station (demo site)](http://127.0.0.1:8787/?run=
 
 The bundled station sample contains alert records and their timeline. The camera tiles and clip area show placeholders for footage. The replay runs with `--no-model`; producing a new run requires footage and model credentials.
 
+### Use the guard screen
+
+| View | What to do |
+| --- | --- |
+| **Cameras** | Use **Play**, **Pause**, and **Next alert** in the bottom bar to move through the recorded shift. Select a camera's alert to open its card. |
+| **Inbox** | Open a card to see what was flagged, why, and its clip when available. Select **Acknowledge** to record that you saw it. When you've decided how to respond, select **Close with a reason** and record the outcome. |
+| **Shift log** | Review who acknowledged or closed an alert, when they did it, and what rule changes were made during the shift. |
+| **Site rules** | Create a rule for a specific area and schedule, test it on recorded alerts, and review what it would explain before switching it on. Rules are saved separately for each replay. |
+
+For a worked example that switches on an underpass rule and observes the next alert, follow the [station run sheet](cctv-playground/README.md#run-sheet).
+
 ### Footage and datasets
 
 The station demo uses footage from MEVA, CAUCAFall, and ABODA. The [dataset credits and source links](cctv-playground/README.md#the-real-videos-and-the-keys) identify where the footage comes from. Access and reuse are subject to each dataset's terms and attribution requirements.
