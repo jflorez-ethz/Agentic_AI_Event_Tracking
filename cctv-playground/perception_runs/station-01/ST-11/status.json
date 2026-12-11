@@ -1,0 +1,197 @@
+{
+ "degraded": [],
+ "technical": [],
+ "not_judged": [],
+ "not_shown": [],
+ "secondary": [
+  {
+   "kind": "object_hint",
+   "cells": [
+    10,
+    5,
+    6,
+    9
+   ],
+   "t_us": 182330000,
+   "key": "ST-11|station-01|170000000|v3",
+   "window": 17,
+   "verdict": "OBJECT_LEFT",
+   "region": "Z1",
+   "reason": "An orange bag or object is left unattended on the floor near the queue area across all three timestamps.",
+   "summary": "A bright orange object is left unattended on the checkered floor of a busy indoor hall.",
+   "sent_us": 180000000,
+   "response_us": 182330000,
+   "board": {
+    "path": "data/boards/ST-11/c542d278a89f8161316b0bf478df6032935f71e95ec69e20ec8e49cf880cb825.jpg",
+    "sha256": "c542d278a89f8161316b0bf478df6032935f71e95ec69e20ec8e49cf880cb825",
+    "window": 17,
+    "zoom": "Z1"
+   },
+   "t_wall": "2018-03-15T15:18:02.330",
+   "sent_wall": "2018-03-15T15:18:00.000",
+   "response_wall": "2018-03-15T15:18:02.330"
+  },
+  {
+   "kind": "object_hint",
+   "cells": [
+    6,
+    5,
+    9,
+    10
+   ],
+   "t_us": 201873000,
+   "key": "ST-11|station-01|190000000|v3",
+   "window": 19,
+   "verdict": "OBJECT_LEFT",
+   "region": "Z1",
+   "reason": "An orange bag or package is left unattended on the floor across t1, t2, and t3.",
+   "summary": "An unattended object is left lying on the floor in a busy indoor hall.",
+   "sent_us": 200000000,
+   "response_us": 201873000,
+   "board": {
+    "path": "data/boards/ST-11/998974a5f775dfd8a291c90819837f7ef47e3d7aac94fa8c9c5a27bcbd772e78.jpg",
+    "sha256": "998974a5f775dfd8a291c90819837f7ef47e3d7aac94fa8c9c5a27bcbd772e78",
+    "window": 19,
+    "zoom": "Z1"
+   },
+   "t_wall": "2018-03-15T15:18:21.873",
+   "sent_wall": "2018-03-15T15:18:20.000",
+   "response_wall": "2018-03-15T15:18:21.873"
+  },
+  {
+   "kind": "object_hint",
+   "cells": [
+    10,
+    5,
+    6,
+    9
+   ],
+   "t_us": 211914000,
+   "key": "ST-11|station-01|200000000|v3",
+   "window": 20,
+   "verdict": "OBJECT_LEFT",
+   "region": "Z1",
+   "reason": "A red bag or box is left unattended on the open tiled floor.",
+   "summary": "An unattended red object is lying on the checkered floor in a public hall.",
+   "sent_us": 210000000,
+   "response_us": 211914000,
+   "board": {
+    "path": "data/boards/ST-11/b40fca6300b39bba0f359c76a5eb81ba6fb9917af0c737b8a986b80ee2c41c6a.jpg",
+    "sha256": "b40fca6300b39bba0f359c76a5eb81ba6fb9917af0c737b8a986b80ee2c41c6a",
+    "window": 20,
+    "zoom": "Z1"
+   },
+   "t_wall": "2018-03-15T15:18:31.914",
+   "sent_wall": "2018-03-15T15:18:30.000",
+   "response_wall": "2018-03-15T15:18:31.914"
+  },
+  {
+   "kind": "object_hint",
+   "cells": [
+    10,
+    5,
+    6,
+    9
+   ],
+   "t_us": 222009000,
+   "key": "ST-11|station-01|210000000|v3",
+   "window": 21,
+   "verdict": "OBJECT_LEFT",
+   "region": "Z1",
+   "reason": "An unattended orange box or bag sits on the open floor with no owner nearby.",
+   "summary": "An unattended orange object is left sitting alone on the tiled floor in a public hall.",
+   "sent_us": 220000000,
+   "response_us": 222009000,
+   "board": {
+    "path": "data/boards/ST-11/9980f89efa060100478af0420cda767b3dbcc66c5237f03b375d23ea0a5ed4cc.jpg",
+    "sha256": "9980f89efa060100478af0420cda767b3dbcc66c5237f03b375d23ea0a5ed4cc",
+    "window": 21,
+    "zoom": "Z1"
+   },
+   "t_wall": "2018-03-15T15:18:42.009",
+   "sent_wall": "2018-03-15T15:18:40.000",
+   "response_wall": "2018-03-15T15:18:42.009"
+  },
+  {
+   "kind": "object_hint",
+   "cells": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "t_us": 262802000,
+   "key": "ST-11|station-01|250000000|v3",
+   "window": 25,
+   "verdict": "OBJECT_LEFT",
+   "region": "Z1",
+   "reason": "An orange bag or container remains unattended on the checkered floor across t1, t2, and t3.",
+   "summary": "A large hall with checkered flooring where people are queuing normally, with an unattended object sitting on the floor.",
+   "sent_us": 260000000,
+   "response_us": 262802000,
+   "board": {
+    "path": "data/boards/ST-11/1e4126c6c0bbbe82b951cc51632afe511e84f9da50e554237d1f58cf81135b23.jpg",
+    "sha256": "1e4126c6c0bbbe82b951cc51632afe511e84f9da50e554237d1f58cf81135b23",
+    "window": 25,
+    "zoom": "Z1"
+   },
+   "t_wall": "2018-03-15T15:19:22.802",
+   "sent_wall": "2018-03-15T15:19:20.000",
+   "response_wall": "2018-03-15T15:19:22.802"
+  },
+  {
+   "kind": "object_hint",
+   "cells": [
+    6,
+    5,
+    9,
+    10
+   ],
+   "t_us": 272316000,
+   "key": "ST-11|station-01|260000000|v3",
+   "window": 26,
+   "verdict": "OBJECT_LEFT",
+   "region": "Z1",
+   "reason": "A red bag or box is left unattended on the floor in the hall at t2 and t3.",
+   "summary": "An unattended red object is abandoned on the floor of a public hall.",
+   "sent_us": 270000000,
+   "response_us": 272316000,
+   "board": {
+    "path": "data/boards/ST-11/d380955659a0051bf587e807c4a155375f61b8463263f19246051c5f9ce72053.jpg",
+    "sha256": "d380955659a0051bf587e807c4a155375f61b8463263f19246051c5f9ce72053",
+    "window": 26,
+    "zoom": "Z1"
+   },
+   "t_wall": "2018-03-15T15:19:32.316",
+   "sent_wall": "2018-03-15T15:19:30.000",
+   "response_wall": "2018-03-15T15:19:32.316"
+  },
+  {
+   "kind": "object_hint",
+   "cells": [
+    11,
+    6,
+    7,
+    10
+   ],
+   "t_us": 302456000,
+   "key": "ST-11|station-01|290000000|v3",
+   "window": 29,
+   "verdict": "OBJECT_LEFT",
+   "region": "Z1",
+   "reason": "A small red box or object is left unattended on the checkered floor across all timestamps.",
+   "summary": "An unattended red object is sitting alone on the floor in a busy public hall.",
+   "sent_us": 300000000,
+   "response_us": 302456000,
+   "board": {
+    "path": "data/boards/ST-11/a0ce2638b4ba1777fc1ff607324faa0bdacba4d694bcf3368b41f8c650d14d05.jpg",
+    "sha256": "a0ce2638b4ba1777fc1ff607324faa0bdacba4d694bcf3368b41f8c650d14d05",
+    "window": 29,
+    "zoom": "Z1"
+   },
+   "t_wall": "2018-03-15T15:20:02.456",
+   "sent_wall": "2018-03-15T15:20:00.000",
+   "response_wall": "2018-03-15T15:20:02.456"
+  }
+ ]
+}

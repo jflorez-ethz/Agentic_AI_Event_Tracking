@@ -1,0 +1,149 @@
+{
+ "name": "Station (demo site)",
+ "start": "2018-03-15T15:15:00",
+ "duration_s": 300.0,
+ "cameras": [
+  {
+   "id": "ST-02",
+   "zone": "Underpass stairs",
+   "file": "cams/ST-02.mp4",
+   "start": "2018-03-15T15:15:00",
+   "duration_s": 300.0,
+   "fps": 10,
+   "width": 640,
+   "height": 360,
+   "doors": [],
+   "neighbors": [
+    "ST-07"
+   ],
+   "source": "clips/station_src/2018-03-15.15-15-00.15-20-00.bus.G509.r13.mp4",
+   "source_on_site": [
+    "2018-03-15T15:15:00",
+    "2018-03-15T15:20:00"
+   ]
+  },
+  {
+   "id": "ST-04",
+   "zone": "Staff entrance",
+   "file": "cams/ST-04.mp4",
+   "start": "2018-03-15T15:15:00",
+   "duration_s": 300.0,
+   "fps": 10,
+   "width": 640,
+   "height": 360,
+   "doors": [
+    "Staff door"
+   ],
+   "neighbors": [],
+   "source": "clips/station_src/2018-03-15.15-15-01.15-20-01.bus.G506.r13.mp4",
+   "source_on_site": [
+    "2018-03-15T15:15:01",
+    "2018-03-15T15:20:00"
+   ]
+  },
+  {
+   "id": "ST-06",
+   "zone": "Waiting room",
+   "file": "cams/ST-06.mp4",
+   "start": "2018-03-15T15:15:00",
+   "duration_s": 300.0,
+   "fps": 10,
+   "width": 640,
+   "height": 360,
+   "doors": [],
+   "neighbors": [],
+   "source": "clips/station_src/2018-03-15.15-15-00.15-20-00.bus.G331.r13.mp4",
+   "source_on_site": [
+    "2018-03-15T15:15:00",
+    "2018-03-15T15:20:00"
+   ]
+  },
+  {
+   "id": "ST-07",
+   "zone": "Underpass tunnel",
+   "file": "cams/ST-07.mp4",
+   "start": "2018-03-15T15:15:00",
+   "duration_s": 300.0,
+   "fps": 10,
+   "width": 640,
+   "height": 360,
+   "doors": [],
+   "neighbors": [
+    "ST-02"
+   ],
+   "source": "clips/station_src/2018-03-15.15-15-00.15-20-00.bus.G508.r13.mp4",
+   "source_on_site": [
+    "2018-03-15T15:15:00",
+    "2018-03-15T15:20:00"
+   ]
+  },
+  {
+   "id": "ST-09",
+   "zone": "Bus bay",
+   "file": "cams/ST-09.mp4",
+   "start": "2018-03-15T15:15:00",
+   "duration_s": 300.0,
+   "fps": 10,
+   "width": 640,
+   "height": 360,
+   "doors": [],
+   "neighbors": [],
+   "source": "clips/station_src/2018-03-15.15-15-00.15-20-00.bus.G505.r13.mp4",
+   "source_on_site": [
+    "2018-03-15T15:15:00",
+    "2018-03-15T15:20:00"
+   ]
+  },
+  {
+   "id": "ST-11",
+   "zone": "Main concourse",
+   "file": "cams/ST-11.mp4",
+   "start": "2018-03-15T15:15:00",
+   "duration_s": 300.0,
+   "fps": 10,
+   "width": 640,
+   "height": 360,
+   "doors": [],
+   "neighbors": [],
+   "source": "never_seen/videos/NS-131.mp4",
+   "source_on_site": [
+    "2018-03-15T15:17:30",
+    "2018-03-15T15:20:00"
+   ]
+  },
+  {
+   "id": "ST-12",
+   "zone": "Staff room",
+   "file": "cams/ST-12.mp4",
+   "start": "2018-03-15T15:15:00",
+   "duration_s": 300.0,
+   "fps": 10,
+   "width": 640,
+   "height": 360,
+   "doors": [],
+   "neighbors": [],
+   "source": "clips/sequences/cam04_caucafall.mp4",
+   "source_on_site": [
+    "2018-03-15T15:18:39",
+    "2018-03-15T15:20:00"
+   ]
+  },
+  {
+   "id": "ST-13",
+   "zone": "Car park",
+   "file": "cams/ST-13.mp4",
+   "start": "2018-03-15T15:15:00",
+   "duration_s": 300.0,
+   "fps": 10,
+   "width": 640,
+   "height": 360,
+   "doors": [],
+   "neighbors": [],
+   "source": "clips/station_src/2018-03-15.15-15-04.15-20-04.bus.G340.r13.mp4",
+   "source_on_site": [
+    "2018-03-15T15:15:04",
+    "2018-03-15T15:20:00"
+   ]
+  }
+ ]
+}

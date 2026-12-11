@@ -1,0 +1,65 @@
+# Site profile: the station demo site (site.station.yaml), Thursday 15 March 2018, 15:15 to 15:20.
+# Read by the agent layer, and exported to the perception chain's zone files by:
+#     .venv/bin/python scripts/export_zones.py site_profile.station.yaml zones/station
+#
+# Zones use the perception chain's 4x4 grid: cells 0 to 15, row by row from the top left.
+# The cells were drawn on frames of the built clips with the grid overlaid, before any perception run on this site.
+
+site:
+  name: Station (demo site)
+  index: site_station/index.json
+  # The station is open. Only the zones below are closed: the underpass for cleaning, the staff terrace to the public.
+  closed: []
+
+cameras:
+  - id: ST-02
+    area: Underpass stairs
+    neighbors: [ST-07]
+    zones:
+      - name: Underpass stairs (closed for cleaning)
+        cells: [9, 10, 13, 14]
+        armed: [["15:00", "16:00"]]
+        left_out: The grass and the railings on both sides (cells 0 to 4, 7, 8, 11, 12 and 15) and the dark tunnel mouth (cells 5 and 6).
+  - id: ST-04
+    area: Staff entrance
+    doors: [Staff door]
+    zones:
+      - name: Staff entrance terrace
+        cells: [5, 6, 10]
+        armed: [["00:00", "24:00"]]
+        left_out: The car park (cells 0 to 3), the left bench and the open terrace in front (cells 4, 8, 9 and 12 to 14) and the driveway on the right (cells 7, 11 and 15).
+  - id: ST-06
+    area: Waiting room
+    zones: []   # open to passengers: unattended objects and falls only
+  - id: ST-07
+    area: Underpass tunnel
+    neighbors: [ST-02]
+    zones:
+      - name: Underpass tunnel (closed for cleaning)
+        cells: [4, 8, 9, 12, 13]
+        armed: [["15:00", "16:00"]]
+        left_out: The ceiling and its lights (cells 0 to 3), the poster wall (cell 5) and the wall on the right (cells 6, 7, 10, 11, 14 and 15).
+  - id: ST-09
+    area: Bus bay
+    zones: []
+  - id: ST-11
+    area: Main concourse
+    zones: []
+  - id: ST-12
+    area: Staff room
+    zones: []   # falls are alerted everywhere anyway
+  - id: ST-13
+    area: Car park
+    zones: []
+
+# What the guard is told about, and how.
+watch_list:
+  person_down: urgent      # shown at once, never dismissed by the agent
+  fight: urgent
+  object_left: urgent
+  zone: context            # the agent checks the records first and may dismiss with a cited reason
+
+records:
+  access_log: context/station/access_log.csv
+  roster: context/station/roster.csv
+  procedures: context/station/procedures.md

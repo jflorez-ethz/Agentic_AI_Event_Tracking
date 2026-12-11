@@ -1,0 +1,25 @@
+{
+ "written": "2026-12-11T08:41:31",
+ "provider": "claude",
+ "models": {
+  "triage": "claude-haiku-5-5",
+  "video": "claude-haiku-5-5",
+  "second_look": "claude-sonnet-5-5"
+ },
+ "models_used": [
+  "claude-haiku-5-5",
+  "claude-sonnet-5-5"
+ ],
+ "evaluated_configuration": true,
+ "key_check": {
+  "claude": "ok"
+ },
+ "settings_from": {
+  "provider": "command line",
+  "budget_usd": "command line"
+ },
+ "budget_usd": 0.6,
+ "agent_spent_usd": 0.080333,
+ "budget_stops": [],
+ "agent_cost_usd": 0.080333
+}

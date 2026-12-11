@@ -1,0 +1,17 @@
+# Site rules of the station demo site. Design: docs/design/2026-12-04-site-rules-design.md.
+#
+# Empty on purpose: the staff entrance alert is left to the agent and the roster, and the underpass alerts
+# reach the guard until a rule is made on screen during the demo.
+#
+# A rule is about a place, a time and records that code can check. It is never about who a person is.
+# A fall, a fight and an unattended object can never be explained by a rule.
+#
+# Test the rules on a recorded run before a run uses them (free, no model call):
+#     python rules_test.py --rules site_rules.station.yaml --run runs/triage/<run> --index site_station/index.json
+#
+# status: draft, active or off. Only a person makes a rule active.
+# then: explain, always_alert, priority or instruction.
+version: 1
+site: Station (demo site)
+rules: []
+wishes: []

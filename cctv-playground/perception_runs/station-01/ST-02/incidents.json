@@ -1,0 +1,179 @@
+[
+ {
+  "id": "ST-02-20180315-0001",
+  "cls": "intrusion",
+  "camera": "ST-02",
+  "cells": [
+   13,
+   14
+  ],
+  "opened_us": 260000000,
+  "last_end_us": 280000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 26,
+    "rule": "R1",
+    "start_us": 260000000,
+    "end_us": 270000000,
+    "cells": [
+     13,
+     14
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 270000000,
+     "local_decision_us": 270000000,
+     "incident_us": 270000000
+    },
+    "board": {
+     "path": "data/boards/ST-02/c753f8500b212ff1b77ad3e1eb5f8bce6ccae26136ac517de911f7cdcf2dc11b.jpg",
+     "sha256": "c753f8500b212ff1b77ad3e1eb5f8bce6ccae26136ac517de911f7cdcf2dc11b",
+     "window": 26,
+     "zoom": "Z1"
+    }
+   },
+   {
+    "window": 27,
+    "rule": "R1",
+    "start_us": 270000000,
+    "end_us": 280000000,
+    "cells": [
+     9,
+     13,
+     14
+    ],
+    "source": "rule",
+    "clock": {
+     "window_end_us": 280000000,
+     "local_decision_us": 280000000,
+     "incident_us": 280000000
+    },
+    "board": {
+     "path": "data/boards/ST-02/accbc596786540998a1ef1d4713d06e47232913037fa6f33e7f34b097b63be67.jpg",
+     "sha256": "accbc596786540998a1ef1d4713d06e47232913037fa6f33e7f34b097b63be67",
+     "window": 27,
+     "zoom": "Z1"
+    }
+   }
+  ],
+  "pre_alert_at_us": 270000000,
+  "verification": "confirmed",
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   9,
+   10,
+   13,
+   14
+  ],
+  "full_frame": false,
+  "source": "rule",
+  "follows": null,
+  "clock": {
+   "window_end_us": 270000000,
+   "local_decision_us": 270000000,
+   "sent_us": 270000000,
+   "response_us": 272281000,
+   "incident_us": 270000000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "pre_alert",
+    "at_us": 270000000,
+    "key": null,
+    "at_wall": "2018-03-15T15:19:30.000"
+   },
+   {
+    "kind": "label",
+    "at_us": 272281000,
+    "key": "ST-02|station-01|260000000|v3",
+    "label": "confirmed",
+    "at_wall": "2018-03-15T15:19:32.281"
+   },
+   {
+    "kind": "update",
+    "at_us": 280000000,
+    "key": null,
+    "at_wall": "2018-03-15T15:19:40.000"
+   }
+  ],
+  "answers": [
+   {
+    "key": "ST-02|station-01|260000000|v3",
+    "window": 26,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "A person wearing a pink jacket is visible entering forbidden zone Z1 down the stairs at t2 and t3.",
+    "summary": "An unauthorized person entered forbidden zone Z1 via the underpass stairs.",
+    "sent_us": 270000000,
+    "response_us": 272281000,
+    "board": {
+     "path": "data/boards/ST-02/c753f8500b212ff1b77ad3e1eb5f8bce6ccae26136ac517de911f7cdcf2dc11b.jpg",
+     "sha256": "c753f8500b212ff1b77ad3e1eb5f8bce6ccae26136ac517de911f7cdcf2dc11b",
+     "window": 26,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-15T15:19:32.281"
+   },
+   {
+    "key": "ST-02|station-01|270000000|v3",
+    "window": 27,
+    "verdict": "INTRUSION",
+    "region": "Z1",
+    "reason": "A person in a pink jacket is walking down the stairs into the restricted area Z1.",
+    "summary": "A person wearing a pink jacket with a backpack is walking down the stairs into an underpass entrance.",
+    "sent_us": 280000000,
+    "response_us": 282215000,
+    "board": {
+     "path": "data/boards/ST-02/accbc596786540998a1ef1d4713d06e47232913037fa6f33e7f34b097b63be67.jpg",
+     "sha256": "accbc596786540998a1ef1d4713d06e47232913037fa6f33e7f34b097b63be67",
+     "window": 27,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-15T15:19:42.215"
+   }
+  ],
+  "board": {
+   "path": "data/boards/ST-02/c753f8500b212ff1b77ad3e1eb5f8bce6ccae26136ac517de911f7cdcf2dc11b.jpg",
+   "sha256": "c753f8500b212ff1b77ad3e1eb5f8bce6ccae26136ac517de911f7cdcf2dc11b",
+   "window": 26,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 15,
+  "cls_label": "Intrusion into a forbidden area",
+  "frame_size": [
+   640,
+   360
+  ],
+  "anchor_box_px": [
+   160,
+   180,
+   480,
+   360
+  ],
+  "object": null,
+  "opened_wall": "2018-03-15T15:19:20.000",
+  "pre_alert_at_wall": "2018-03-15T15:19:30.000",
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": "2018-03-15T15:19:30.000",
+   "local_decision_wall": "2018-03-15T15:19:30.000",
+   "sent_wall": "2018-03-15T15:19:30.000",
+   "response_wall": "2018-03-15T15:19:32.281",
+   "incident_wall": "2018-03-15T15:19:30.000",
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ }
+]

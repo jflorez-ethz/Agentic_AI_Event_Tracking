@@ -1,0 +1,44 @@
+{
+ "written": "2026-12-11T03:06:15",
+ "run": "station-01",
+ "camera": "ST-11",
+ "video": "cams/ST-11.mp4",
+ "video_sha256": "3a428e05ec69bc33ce20c6641c26c249ed42e2b5ee7ecd8d307a607ba88680d2",
+ "origin": "2018-03-15T15:15:00",
+ "clock_start_s": 54900,
+ "zone": null,
+ "zone_sha256": null,
+ "perception": {
+  "commit": "3a4479cc4b04036499682df94a806992f7c76e8f",
+  "tag": "v1.1",
+  "same_as_tag": true,
+  "clean": true,
+  "frozen": true
+ },
+ "detector": "rfdetr_nano_384",
+ "model": "gemini-3.6-flash",
+ "thinking": "LOW",
+ "question_version": "v3",
+ "r1_confirm": false,
+ "windows": 30,
+ "calls": 16,
+ "attempts": 16,
+ "asked_now": 16,
+ "refused_by_ceiling": 0,
+ "cost_usd": 0.02917,
+ "not_judged": 0,
+ "invalid_answers": 0,
+ "degraded_s": 0.0,
+ "latency_s": {
+  "median": 1.93,
+  "max": 3.06
+ },
+ "incidents": {
+  "fight": 1
+ },
+ "board_root": ".",
+ "machine": {
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.12.15"
+ }
+}

@@ -49,18 +49,40 @@ def _need_rules(run: RunFiles) -> None:
 
 
 # ---- the file ---------------------------------------------------------------------------------------------------
-def path(settings: Settings) -> Path:
+def path(settings: Settings, run: RunFiles | None = None) -> Path:
+    """The working copy of one run's rules; with None, the default run's, as Settings.run reads None. Each run has
+    its own: two runs with site rules never share one file."""
+    run_id = run.config.id if run is not None else settings.run().id
+    return settings.data_dir / f"rules.working.{run_id}.yaml"
+
+
+def shared_path(settings: Settings) -> Path:
+    """The one working copy that every run shared before 11 Dec 2026. It is only read, never written or deleted."""
     return settings.data_dir / "rules.working.yaml"
+
+
+def _carried_over(settings: Settings, run: RunFiles) -> bool:
+    """A missing working copy starts from the shared one when that file is a rule file of this run's site, so the
+    rules made before the change are not lost. Anything else in it (another site, a broken file) is left alone."""
+    old = shared_path(settings)
+    if not old.is_file():
+        return False
+    try:
+        site_rules.load_rules(old, run.site)
+    except SystemExit:
+        return False
+    _replace_with(settings, run, old)
+    return True
 
 
 def _reason(err: OSError) -> str:
     return err.strerror or str(err)
 
 
-def _replace_with(settings: Settings, source: Path | None, data: dict | None = None) -> None:
+def _replace_with(settings: Settings, run: RunFiles, source: Path | None, data: dict | None = None) -> None:
     """Put a new file in place of the working copy in one step: the old file stays when anything fails. Either the
     bytes of `source` are copied, or `data` is written over a copy of the old file (its comment lines stay)."""
-    target = path(settings)
+    target = path(settings, run)
     temp = target.with_name(target.name + ".tmp")
     try:
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -78,11 +100,11 @@ def _replace_with(settings: Settings, source: Path | None, data: dict | None = N
 def load(settings: Settings, run: RunFiles) -> dict:
     """The working copy, checked. It is made from the starter file when it is not there."""
     _need_rules(run)
-    target = path(settings)
-    if not target.is_file():
+    target = path(settings, run)
+    if not target.is_file() and not _carried_over(settings, run):
         if not run.config.rules.is_file():
             raise Refused("The starter rule file is missing, so there are no rules to show.", 500)
-        _replace_with(settings, run.config.rules)
+        _replace_with(settings, run, run.config.rules)
     try:
         return site_rules.load_rules(target, run.site)
     except SystemExit as err:
@@ -340,7 +362,7 @@ def save(session, rule: dict, replay_time: str, from_alert: str | None = None) -
         if old == new:
             return []
         rules = [new if r["id"] == new["id"] else r for r in data["rules"]] if old else data["rules"] + [new]
-        _replace_with(settings, None, _kept(data, rules))
+        _replace_with(settings, run, None, _kept(data, rules))
         if old is None:
             kinds = ["rule_created"] + (["rule_switched_on"] if new["status"] == "active" else [])
         elif old["status"] != "active" and new["status"] == "active":
@@ -438,7 +460,7 @@ def drop(session, rule_id: str, replay_time: str) -> list[dict]:
         old = next((r for r in data["rules"] if r["id"] == rule_id), None)
         if old is None:
             raise Refused(f"There is no rule {rule_id}.", 404)
-        _replace_with(settings, None, _kept(data, [r for r in data["rules"] if r["id"] != rule_id]))
+        _replace_with(settings, run, None, _kept(data, [r for r in data["rules"] if r["id"] != rule_id]))
         return session.append("rule_dropped", replay_time, rule_id=old["id"], name=old["name"])
 
 
@@ -448,7 +470,7 @@ def reset(session, replay_time: str) -> list[dict]:
     with session._lock:
         _can_change(session, replay_time)
         load(settings, run)
-        _replace_with(settings, run.config.rules)
+        _replace_with(settings, run, run.config.rules)
         return session.append("rules_reset", replay_time, rules=listed(active_of(_starter(run))))
 
 
@@ -465,4 +487,4 @@ def add_wish(session, text: str, needs: str) -> None:
         raise Refused("Say what the wish needs: perception or zones.")
     with session._lock:
         data = load(settings, run)
-        _replace_with(settings, None, {**_kept(data, data["rules"]), "wishes": data["wishes"] + [{"text": words, "needs": needs}]})
+        _replace_with(settings, run, None, {**_kept(data, data["rules"]), "wishes": data["wishes"] + [{"text": words, "needs": needs}]})

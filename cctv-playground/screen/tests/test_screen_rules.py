@@ -92,10 +92,10 @@ def test_overview_of_the_base_run(settings):
 
 def test_the_working_copy_is_made_from_the_starter_file_and_the_starter_is_not_touched(settings):
     run = run_of(settings)
-    assert not working.path(settings).exists()
+    assert not working.path(settings, run).exists()
     working.load(settings, run)
-    assert working.path(settings).read_bytes() == run.config.rules.read_bytes()
-    assert working.path(settings) == settings.data_dir / "rules.working.yaml"
+    assert working.path(settings, run).read_bytes() == run.config.rules.read_bytes()
+    assert working.path(settings, run) == settings.data_dir / f"rules.working.{BASE}.yaml"
     assert [r["id"] for r in working.active(settings, run)] == ["R-001", "R-002", "R-003"]
 
 
@@ -552,3 +552,86 @@ def test_dropping_a_rule_without_a_time_is_a_plain_sentence(client):
     client.post("/api/session/start", json={"run": BASE, "name": "Guard on duty"})
     answer = client.delete("/api/rules/R-003", params={"run": BASE}, headers={"content-type": "application/json"})
     assert (answer.status_code, answer.json()) == (400, {"error": "The request lacks the field replay_time."})
+
+
+# ---- one working copy per run (11 Dec 2026) ---------------------------------------------------------------------
+# Two runs with site rules once shared one working copy: the run opened second was refused, because the file was
+# for the other site. The station demo site is the second run with site rules; its sample is in screen/sample/.
+STATION = "20261211-084027"
+STATION_DAY = "2018-03-15T"
+UNDERPASS = {"name": "Underpass: open to passengers again from 15:15", "status": "active", "then": "explain",
+             "areas": ["Underpass stairs", "Underpass tunnel"], "kinds": ["after_hours_person", "after_hours_activity"],
+             "when": {"days": ["thu"], "from": "15:15", "to": "16:00"},
+             "words": "The cleaning finished early; passengers are expected in the underpass from 15:15.", "source": "user"}
+
+
+@pytest.fixture
+def two_sites(tmp_path):
+    """The screen's own settings (three runs, two of them with site rules), read from the sample only."""
+    from screen.server.config import load_settings
+    from .conftest import ROOT
+    text = (ROOT / "screen/settings.yaml").read_text() + "\nsample_only: true\n"
+    (tmp_path / "settings.yaml").write_text(text)
+    return load_settings(tmp_path / "settings.yaml", data_dir=tmp_path / "data")
+
+
+def _site_of(path) -> str:
+    import yaml
+    return yaml.safe_load(path.read_text())["site"]
+
+
+@pytest.mark.parametrize("order", [(BASE, STATION), (STATION, BASE)])
+def test_two_runs_with_site_rules_open_in_either_order(two_sites, order):
+    from fastapi.testclient import TestClient
+    from screen.server.app import create_app
+    client = TestClient(create_app(two_sites))
+    for run_id in order:
+        answer = client.get("/api/rules", params={"run": run_id})
+        assert answer.status_code == 200, answer.json()
+        assert answer.json()["rules_on"] is True
+    sites = {run_id: _site_of(working.path(two_sites, run_of(two_sites, run_id))) for run_id in order}
+    assert sites == {BASE: "Demo site (real clips)", STATION: "Station (demo site)"}
+    assert not working.shared_path(two_sites).exists()
+
+
+def test_resetting_the_rules_of_one_run_leaves_the_other_run_alone(two_sites):
+    base, station = run_of(two_sites, BASE), run_of(two_sites, STATION)
+    on_base, on_station = Session(two_sites, base), Session(two_sites, station)
+    on_base.start(NAME)
+    on_station.start(NAME)
+    working.save(on_station, UNDERPASS, STATION_DAY + "15:15:00")
+    working.save(on_base, R004, DAY + "13:50:00")
+    assert [r["id"] for r in working.active(two_sites, station)] == ["R-001"]
+    assert [r["id"] for r in working.active(two_sites, base)] == ["R-001", "R-002", "R-003", "R-004"]
+
+    working.reset(on_station, STATION_DAY + "15:15:00")
+    assert working.active(two_sites, station) == []
+    assert working.path(two_sites, station).read_bytes() == station.config.rules.read_bytes()
+    assert [r["id"] for r in working.active(two_sites, base)] == ["R-001", "R-002", "R-003", "R-004"]
+
+    working.reset(on_base, DAY + "13:50:00")
+    assert [r["id"] for r in working.active(two_sites, base)] == ["R-001", "R-002", "R-003"]
+    assert working.active(two_sites, station) == []
+
+
+def test_the_shared_working_copy_of_before_is_carried_over_to_the_run_of_its_site_and_kept(two_sites):
+    base, station = run_of(two_sites, BASE), run_of(two_sites, STATION)
+    old = working.shared_path(two_sites)
+    old.parent.mkdir(parents=True)
+    data = site_rules.load_rules(base.config.rules, base.site)
+    data["rules"].append(site_rules.normalise(R004, base.site))  # R-004, made on screen before the change
+    site_rules.save_rules(old, data)
+    before = old.read_bytes()
+
+    working.load(two_sites, station)                           # another site: it starts from its own starter file
+    assert working.path(two_sites, station).read_bytes() == station.config.rules.read_bytes()
+    working.load(two_sites, base)                              # the same site: the old file goes on
+    assert working.path(two_sites, base).read_bytes() == before
+    assert [r["id"] for r in working.active(two_sites, base)] == ["R-001", "R-002", "R-003", "R-004"]
+    assert old.read_bytes() == before                          # never written, never deleted
+
+    on_base = Session(two_sites, base)
+    on_base.start(NAME)
+    working.reset(on_base, DAY + "13:50:00")                   # a reset goes back to the starter file, not to the old copy
+    assert [r["id"] for r in working.active(two_sites, base)] == ["R-001", "R-002", "R-003"]
+    assert old.read_bytes() == before

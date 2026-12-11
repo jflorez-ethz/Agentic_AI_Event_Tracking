@@ -47,7 +47,7 @@ class Desk:
             raise EOFError
 
         self.inner = rules_assistant.Session(
-            rules_path=working.path(settings), run_dir=config.folder, index=config.index,
+            rules_path=working.path(settings, run), run_dir=config.folder, index=config.index,
             profile_path=config.site_profile, out_dir=None, say=self.said.append, ask=ask)
         self.inner.site, self.inner.records = run.site, run.records     # the screen's own site has the roster's path
 

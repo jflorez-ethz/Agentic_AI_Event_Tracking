@@ -1,0 +1,140 @@
+[
+ {
+  "id": "ST-11-20180315-0001",
+  "cls": "fight",
+  "camera": "ST-11",
+  "cells": [
+   6,
+   7,
+   10,
+   11
+  ],
+  "opened_us": 150000000,
+  "last_end_us": 160000000,
+  "state": "open",
+  "evidence": [
+   {
+    "window": 15,
+    "rule": "model",
+    "start_us": 150000000,
+    "end_us": 160000000,
+    "cells": [
+     11,
+     6,
+     7,
+     10
+    ],
+    "source": "model",
+    "clock": {
+     "window_end_us": 160000000,
+     "local_decision_us": 160000000,
+     "sent_us": 161792000,
+     "response_us": 164857000,
+     "incident_us": 164857000
+    },
+    "key": "ST-11|station-01|150000000|v3",
+    "board": {
+     "path": "data/boards/ST-11/1bc4b37cc27ac089c0ee82f74986d2d274770137c52b9170cd0a6d214884e5f7.jpg",
+     "sha256": "1bc4b37cc27ac089c0ee82f74986d2d274770137c52b9170cd0a6d214884e5f7",
+     "window": 15,
+     "zoom": "Z1"
+    },
+    "confirmation": {
+     "finding": {
+      "verdict": "FIGHT",
+      "region": "Z1",
+      "reason": "Two individuals are physically engaging and fighting with each other on the right side of the hall."
+     }
+    }
+   }
+  ],
+  "pre_alert_at_us": null,
+  "verification": null,
+  "acknowledged_by": null,
+  "acknowledged_at_us": null,
+  "anchor": [
+   6,
+   7,
+   10,
+   11
+  ],
+  "full_frame": false,
+  "source": "model",
+  "follows": null,
+  "clock": {
+   "window_end_us": 160000000,
+   "local_decision_us": 160000000,
+   "sent_us": 161792000,
+   "response_us": 164857000,
+   "incident_us": 164857000,
+   "displayed_us": null,
+   "card_opened_us": null,
+   "acknowledged_us": null,
+   "closed_us": null
+  },
+  "notifications": [
+   {
+    "kind": "alert",
+    "at_us": 164857000,
+    "key": "ST-11|station-01|150000000|v3",
+    "at_wall": "2018-03-15T15:17:44.857"
+   }
+  ],
+  "answers": [
+   {
+    "key": "ST-11|station-01|150000000|v3",
+    "window": 15,
+    "verdict": "FIGHT",
+    "region": "Z1",
+    "reason": "Two individuals are physically engaging and fighting with each other on the right side of the hall.",
+    "summary": "A physical altercation occurs between two people in a large checkered hall.",
+    "sent_us": 161792000,
+    "response_us": 164857000,
+    "board": {
+     "path": "data/boards/ST-11/1bc4b37cc27ac089c0ee82f74986d2d274770137c52b9170cd0a6d214884e5f7.jpg",
+     "sha256": "1bc4b37cc27ac089c0ee82f74986d2d274770137c52b9170cd0a6d214884e5f7",
+     "window": 15,
+     "zoom": "Z1"
+    },
+    "response_wall": "2018-03-15T15:17:44.857"
+   }
+  ],
+  "board": {
+   "path": "data/boards/ST-11/1bc4b37cc27ac089c0ee82f74986d2d274770137c52b9170cd0a6d214884e5f7.jpg",
+   "sha256": "1bc4b37cc27ac089c0ee82f74986d2d274770137c52b9170cd0a6d214884e5f7",
+   "window": 15,
+   "zoom": "Z1"
+  },
+  "closed_by": null,
+  "closed_at_us": null,
+  "close_reason": null,
+  "deadline_s": 30,
+  "cls_label": "Fight",
+  "frame_size": [
+   640,
+   360
+  ],
+  "anchor_box_px": [
+   320,
+   90,
+   640,
+   270
+  ],
+  "object": null,
+  "opened_wall": "2018-03-15T15:17:30.000",
+  "pre_alert_at_wall": null,
+  "acknowledged_at_wall": null,
+  "closed_at_wall": null,
+  "clock_wall": {
+   "window_end_wall": "2018-03-15T15:17:40.000",
+   "local_decision_wall": "2018-03-15T15:17:40.000",
+   "sent_wall": "2018-03-15T15:17:41.792",
+   "response_wall": "2018-03-15T15:17:44.857",
+   "incident_wall": "2018-03-15T15:17:44.857",
+   "displayed_wall": null,
+   "card_opened_wall": null,
+   "acknowledged_wall": null,
+   "closed_wall": null
+  }
+ }
+]
