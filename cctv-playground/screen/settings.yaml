@@ -22,7 +22,8 @@ runs:
     videos: never_seen/videos/index.json       # the videos as mp4, made by screen/tools/convert_videos.py; used when there
   - id: 20261211-084027
     name: Station (demo site)
-    folder: runs/triage/20261211-084027          # the second agent run on Claude of 11 Dec; not committed, no sample
+    folder: runs/triage/20261211-084027          # the second agent run on Claude of 11 Dec; not committed
+    sample: screen/sample/20261211-084027
     index: site_station/index.json               # built by scripts/build_site.py from site.station.yaml (h264 mp4)
     site_records: context/station
     rules: site_rules.station.yaml
