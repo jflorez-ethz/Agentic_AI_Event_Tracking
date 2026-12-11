@@ -335,10 +335,115 @@ Limits:
 
 ## Station demo site (10 Dec 2026)
 
-A third run on the guard screen, "Station (demo site)": 8 cameras of a bus station, 15:15 to 15:20 on Thursday 15 March 2018, for the live demo of 16 December. Branch `station-demo`. How to reproduce it and the results as measured follow in this section once the beat check is done.
+A third run on the guard screen, "Station (demo site)", for the live demo of 16 December. It has 8 cameras of a bus station, from 15:15 to 15:20 on Thursday 15 March 2018. The work is on branch `station-demo`, from `v1.1`. The perception chain and the agent layer are unchanged: perception on Gemini through the frozen chain (`--frozen-tag v1.1`), and the agent on Claude only (Haiku 5.5 for triage, Sonnet 5.5 for the second look).
 
-- **On the screen:** the run `20261211-084027` in `screen/settings.yaml` (not the default). Its run folder, `site_station/` and the clips stay on the machine that built them (`runs/` and the videos are never committed) and the run has no sample, so on another machine it does not open.
-- **Tests on 11 Dec 2026:** `pytest tests -q` 775 passed, 1 failed; `pytest screen/tests -q` 380 passed; `npm test` 237 passed. The failure, `tests/test_providers.py::test_real_gemini_sdk_check_without_network`, was there before this branch's changes: it fails the same way with them set aside, with the installed `google-genai` 3.7.0, on "a test tried to open a network connection". This branch changes no Python code it uses.
+| Camera | Area | Footage | Zone (4×4 cells) |
+|---|---|---|---|
+| ST-02 | Underpass stairs | MEVA G509 | 9, 10, 13, 14; closed for cleaning, Thursday 15:00–16:00 |
+| ST-04 | Staff entrance | MEVA G506 | 5, 6, 10; staff only, all day |
+| ST-06 | Waiting room | MEVA G331 | none |
+| ST-07 | Underpass tunnel | MEVA G508 | 4, 8, 9, 12, 13; closed for cleaning, Thursday 15:00–16:00 |
+| ST-09 | Bus bay | MEVA G505 | none |
+| ST-11 | Main concourse | ABODA video 11, from 15:17:30 | none |
+| ST-12 | Staff room | CAUCAFall, from 15:18:39 | none |
+| ST-13 | Car park | MEVA G340 | none |
+
+The zone cells were drawn on frames and approved before any paid run. The labels were read off frame sheets: 7 events, 6 real and 1 look-alike (the staff break on ST-04).
+
+### Reproduce
+
+Run from `cctv-playground/`. You need the footage (not in git) and the repository root's `.venv` (`uv sync --all-extras` at the root).
+
+```
+# 1. the clips: copy the MEVA .avi files to mp4 first (command in the header of site.station.yaml), then
+.venv/bin/python scripts/build_site.py site.station.yaml --out site_station
+.venv/bin/python scripts/export_zones.py site_profile.station.yaml zones/station
+# 2. perception: free first step, then the paid step (asks for "send" at the terminal)
+../.venv/bin/python scripts/run_perception.py --run station-01 --site site_station/index.json --zones zones/station --perception .. --frozen-tag v1.1 --ceiling 1.20
+../.venv/bin/python scripts/run_perception.py --run station-01 --site site_station/index.json --zones zones/station --perception .. --frozen-tag v1.1 --ceiling 1.20 --send
+.venv/bin/python scripts/check_perception_run.py perception_runs/station-01 --index site_station/index.json
+# 3. the agent: free key check, then the paid run
+.venv/bin/python scripts/check_provider.py --provider claude
+.venv/bin/python evaluate.py --index site_station/index.json --detector perception --perception-run perception_runs/station-01 --triage agent --site-profile site_profile.station.yaml --site-rules site_rules.station.yaml --provider claude --budget-usd 0.60
+```
+
+- **The mp4 copies.** Read with `-ss 0`, as `build_site.py` reads them, the MEVA `.avi` files lose their first 2.1 s. The chain counts frames from zero, so every alert would land 2.1 s early. Decoded once to mp4 from the start, every built clip starts at 0 s and lasts 300 s.
+- **No burned-in clock.** This machine's ffmpeg has no `drawtext`, so the clips carry no camera name or clock. The screen shows its own.
+- **On the screen.** The run `20261211-084027` is in `screen/settings.yaml`; it is not the default. Its run folder, `site_station/` and the clips stay on the machine that built them, because `runs/` and videos are never committed. The run has no sample, so it does not open on another machine.
+
+### Results as measured (11 Dec 2026)
+
+**Perception (`perception_runs/station-01`).**
+- 142 of 240 ten-second pieces were sent to Gemini (`gemini-3.6-flash`), for **0.2407 USD**. None was refused and every answer was valid. The guaranteed maximum was 1.14 USD.
+- Raised: ST-02 1 intrusion, ST-04 2 intrusions, ST-07 1 intrusion (open from 15:15 to 15:20), ST-12 2 person-down alerts from one answer, and ST-11 1 fight.
+- Object hints: ST-06 1 (15:16:53), ST-11 7 (15:18:02 to 15:20:02).
+- Nothing on ST-09 or ST-13.
+
+**Agent (run `20261211-084027`).** Claude, budget 0.60 USD, spent **0.0803 USD**, no budget stop. There were 11 candidates: 8 cards and 2 follow-ups. Real events kept: 5 of 6. Median time to alert: 15.2 s.
+
+| Card | Camera | Route | Verdict | On the guard's screen | Label, time to alert |
+|---|---|---|---|---|---|
+| A-001 | ST-07 tunnel | agent first | escalate, high | 15:15:16; follow-ups A-005 15:17:21, A-010 15:19:42 | ST-07-1 16.4 s; ST-07-2 15.2 s |
+| A-002 | ST-04 staff entrance | agent first | dismiss, low: explained from the roster | as explained | ST-04-1 (look-alike) |
+| A-003 | ST-04 staff entrance | agent first | dismiss, low: explained from the roster | as explained | ST-04-1 (look-alike) |
+| A-004 | ST-06 waiting room | agent first, second look | escalate, medium | 15:17:33 | none (see limits) |
+| A-006 | ST-11 concourse | shown first | escalate, high | 15:17:44 | none: false fight |
+| A-007 | ST-11 concourse | agent first, second look | escalate, medium | 15:18:41 | ST-11-1 71.9 s from 15:17:30 |
+| A-008 | ST-12 staff room | shown first | escalate, high | 15:19:21 | ST-12-1 6.0 s |
+| A-009 | ST-02 stairs | agent first | escalate, high | 15:19:38 | ST-02-1 12.6 s |
+
+**Two records fixed after the first agent run.** The first run (`20261211-082013`, 0.0820 USD) gave the same verdicts. The beat check then found two mismatches between the station records and the screen, and both were fixed.
+- The screen counts a roster line only when its zones name the camera's area, as `context/real/roster.csv` does. The roster named the zone ("Staff entrance terrace"), so both ST-04 cards read "Explained by records" over "Roster: No entry", although the first run had already dismissed both alerts from the roster. It now says "Staff entrance".
+- The screen numbers procedures in its code, as the development site's file does (2 closed zone, 3 person down, 7 object, 8 fight). The station file now uses the same numbers.
+
+The agent run was made again after these fixes. No verdict, route or priority changed, and arrival times moved by at most 4 s.
+
+**Underpass rule (rules tester, free).** One rule: ST-02 and ST-07, person or movement in a closed zone, Thursday 15:15–16:00, "the cleaning finished early". It explains A-001, A-005, A-009 and A-010, and cards sent to the guard go from 8 to 4. With `--with-labels` it is flagged as too broad, because those alerts overlap events labelled real: the label is about the closure. The rule is not in `site_rules.station.yaml`; it is made on screen during the demo.
+
+### Limits
+
+- **ST-06: the bag set-down was missed.**
+  - Perception raised nothing on any of the 12 pieces after the bag was set down at 15:18:09.
+  - Its only hint came earlier, at 15:16:53, while the bags in the room still had their owners next to them.
+  - The agent escalated that hint as an unattended object although Sonnet's second look marked it not real: "a man in a blue jacket sets a black bag on the floor at right, then sits nearby and stays in the room, so it is not unattended". The ST-06 card is shown as it comes out; the demo uses the ST-11 bag instead.
+- **ST-11: a false fight.** At 15:17:44 perception reported "two individuals … fighting with each other on the right side of the hall". The frames of that piece (15:17:30–15:17:40) show people walking past the bag, with see-through, blurred figures in the video; nobody touches anyone. A fight is always shown at once and no model can lower it, so it reaches the guard as High. In the demo the guard closes it as a false alarm.
+- **ST-11: the second look describes a set-down the frames do not show.** On A-007 the second look says a person carries the orange bag and walks on, leaving it alone. The first run said it was set down at about 15:17:56; the second says 4.7 s into its clip, about 15:17:50. On the frames the bag is already on the floor at 15:17:30, the first second the clip plays, and at 15:17:48.
+- **ST-12 shows a still frame until 15:18:39.** It shows a person at the door, because no frame of the sequence shows an empty room. Beat 1 starts at 15:18:25, so the still frame is on screen for the first 14 s; this was accepted.
+- **A rule changes only the alerts that arrive after it is switched on.** A-001 (ST-07) is in the inbox from 15:15:16, so it stays High. Its follow-up at 15:19:42 joins it; the log says "explained by rule R-001", but the card does not change.
+- **Tests on 11 Dec 2026:** `pytest tests -q` 775 passed, 1 failed; `pytest screen/tests -q` 380 passed; `npm test` 237 passed.
+  - The failure, `tests/test_providers.py::test_real_gemini_sdk_check_without_network`, was there before this branch's changes. It fails the same way with them set aside, with the installed `google-genai` 3.7.0, on "a test tried to open a network connection".
+  - This branch changes no Python code that test uses.
+
+### Run sheet
+
+Checked on 11 Dec 2026 with `--no-model`, at 1× speed.
+
+**Before the audience**
+
+1. From `cctv-playground/`, start the server: `.venv/bin/python -m screen.server --no-model`. It uses port 8787, or the next free one, as printed.
+2. If this machine has an earlier session, click **Reset session**, then **Reset session** again to confirm.
+3. Open `http://127.0.0.1:8787/?run=20261211-084027&t=15:18:25#/cameras`.
+   - `t=` takes effect only on a new session.
+   - From here on, use only the screen's own links and buttons. Typing an address or reloading pauses the replay.
+4. Type the guard's name and click **Start the shift**. The replay starts at once at 15:18:25.
+
+**The demo**
+
+| Replay time | Beat | Click |
+|---|---|---|
+| 15:18:25 | Cameras: all 8 play. The red notice says "Fight, ST-11" (false). | none |
+| about 15:18:28 | Close the false fight before the bag arrives | **Pause** (bottom bar), then **Open the newest** (red notice), which opens A-006. **Close with a reason** → **A false alarm** → Reason **Camera mistake** → **Close this alert**. Then **Play**. |
+| 15:18:41 | The ST-11 bag card arrives (medium: no red notice; the Inbox count goes up by 1) | **Cameras**. The ST-11 tile now reads "Medium · Unattended object · A-007". Click it to open the card: second look and 30 s clip. |
+| about 15:18:55 | ST-04, explained by records | **Cameras**, then the ST-04 tile ("Explained by records"), which opens A-002: Roster **Listed** (station staff break, 15:00–15:30, Staff entrance). |
+| before 15:19:15 | Pause, make the rule | **Pause**. **Site rules** → **New rule**. Name "Underpass: open to passengers again from 15:15". Tick **Person in a closed zone** and **Movement in a closed zone**; areas **Underpass stairs** and **Underpass tunnel**; **Thu**; From **15:15**, To **16:00**. Words: "The cleaning finished early; passengers are expected in the underpass from 15:15." Then **Go to the draft** → **Test on the recorded alerts** (4 alerts explained, 8 → 4 to the guard) → **Go to Switch on** → tick the box → **Switch on R-001**. Then **Inbox** → **Play**. |
+| 15:19:21 | The fall interrupts: red notice "Person on the floor, ST-12 Staff room" | **Open A-008**: the 31 s clip from 15:19:10 plays. |
+| 15:19:32 | ST-02 arrives explained: "Explained by records · By rule R-001", with no agent call | **Inbox**, then A-009 |
+| any time | Shift log: the close, R-001 created and switched on with the guard's name, A-009 explained by R-001 | **Shift log** |
+
+**Notes**
+
+- Optional, on the bag card: **Acknowledge**, then **Close with a reason** → **A real incident** → **Guard sent, handled on site** → **Close this alert**, then **Report draft**. The draft is built from the run files, with no model call.
+- The rule made on screen is written to the screen's working copy under `runs/screen/`. `site_rules.station.yaml` stays empty.
 
 ## Earlier setup, with the stand-in detector (22 Nov 2026)
 
